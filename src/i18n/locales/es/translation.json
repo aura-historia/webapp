@@ -7457,7 +7457,7 @@
         "partnerApi": "API de socio"
       },
       "withoutMethod": "Sin método de importación",
-      "byMethod": "Por método de integración",
+      "byMethod": "Por método de importación",
       "methodNote": "Una fuente con varios métodos cuenta en cada uno, así que las filas suman más que las fuentes. Cada fila abre el directorio filtrado por ella."
     },
     "productListings": {
@@ -7518,7 +7518,9 @@
       "activeCount_one": "{{value}} activo",
       "activeCount_other": "{{value}} activos",
       "byAvailability": "Por disponibilidad",
-      "byAvailabilityNote": "La disponibilidad actual que indica la fuente. Las filas suman la proporción de Disponibilidad en Cobertura; el resto no indica ninguna."
+      "byAvailabilityNote": "La disponibilidad actual que indica la fuente. Las filas suman la proporción de Disponibilidad en Cobertura; el resto no indica ninguna.",
+      "exactCounts": "Exacto",
+      "exactCountsHint": "Por debajo de unos 100.000 anuncios, cada cifra es exacta"
     },
     "notCalculated": "Aún no calculado",
     "notCalculatedNote": "El primer cálculo tras un despliegue se guarda en unas seis horas.",
@@ -7558,7 +7560,6 @@
         "last30Days": "creadas en 30 días"
       },
       "perUser": "Por usuario",
-      "perUserColumn": "Por usuario",
       "perUserUnit": "por usuario",
       "usersWithOne": "Usuarios con al menos una",
       "atQuota": "En el límite de su plan",
@@ -7666,7 +7667,7 @@
     },
     "searchFilters": {
       "loading": "Cargando las estadísticas de búsquedas guardadas.",
-      "heading": "Búsquedas guardadas",
+      "heading": "Totales",
       "activeCount_one": "{{value}} activa",
       "activeCount_other": "{{value}} activas",
       "filterCount_one": "{{value}} búsqueda guardada",
@@ -7724,18 +7725,17 @@
       "noRun": "Aún no hay ejecuciones de coincidencia",
       "noRunNote": "Las búsquedas guardadas se comparan una vez al día. La primera ejecución aparece aquí en cuanto empieza.",
       "matches": "Coincidencias",
-      "matchesLead": "Cuenta las coincidencias que siguen existiendo en el momento del cálculo. Los usuarios pueden eliminar coincidencias, así que un periodo puede reducirse entre cálculos.",
+      "matchesLead": "Cuenta las coincidencias que siguen existiendo en el momento del cálculo. Las eliminadas junto con su búsqueda guardada o su anuncio no cuentan, así que un periodo puede reducirse entre cálculos.",
       "kept": "Coincidencias conservadas",
       "keptTotal": "en total",
       "perFilter": "Coincidencias por búsqueda guardada activa",
-      "perFilterMeta": "Últimos 7 días",
-      "perFilterColumn": "Por búsqueda guardada",
+      "perFilterMeta": "7 días antes del cálculo",
       "perFilterRow": "Coincidencias",
       "perFilterUnit": "por búsqueda guardada, incluidas las que no tienen",
-      "withoutMatches_one": "<strong>{{value}}</strong> búsqueda guardada activa sin coincidencias en 30 días",
-      "withoutMatches_other": "<strong>{{value}}</strong> búsquedas guardadas activas sin coincidencias en 30 días",
+      "withoutMatches_one": "<strong>{{value}}</strong> búsqueda guardada activa sin coincidencias en los 30 días antes del cálculo",
+      "withoutMatches_other": "<strong>{{value}}</strong> búsquedas guardadas activas sin coincidencias en los 30 días antes del cálculo",
       "feedback": "Valoraciones",
-      "feedbackMeta": "Coincidencias de los últimos 30 días",
+      "feedbackMeta": "Coincidencias de los 30 días antes del cálculo",
       "feedbackKeys": {
         "positive": "Positiva",
         "negative": "Negativa",

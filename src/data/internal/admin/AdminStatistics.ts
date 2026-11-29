@@ -50,6 +50,14 @@ export function count(value: number): number {
     return value;
 }
 
+/** A count the contract says is at least one (an entry of a "by …" list). */
+export function positiveCount(value: number): number {
+    if (count(value) < 1) {
+        throw new InvalidAdminStatisticsError("Listed statistics entries must count at least one");
+    }
+    return value;
+}
+
 /** A mean or percentile: a finite, non-negative number (percentiles may be fractional). */
 export function measure(value: number): number {
     if (!Number.isFinite(value) || value < 0) {

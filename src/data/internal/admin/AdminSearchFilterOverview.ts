@@ -4,7 +4,6 @@ import type {
     AdminMatchingEvidencePolicyCountsData,
     AdminSearchFilterMatchingRunData,
     AdminSearchFilterOverviewData,
-    LanguageData,
 } from "@/client";
 import {
     type AdminCountDistribution,
@@ -14,6 +13,7 @@ import {
     count,
     countDistribution,
     InvalidAdminStatisticsError,
+    positiveCount,
     tierCounts,
     timestamp,
     windowCounts,
@@ -106,7 +106,8 @@ export type AdminSearchFilterOverview = {
         >;
         /** Most first, as the API orders them. */
         readonly activeByLanguage: readonly {
-            readonly language: LanguageData;
+            /** ISO 639-1 code, as the API sends it. */
+            readonly language: string;
             readonly filters: number;
         }[];
         readonly created: AdminWindowCounts;
@@ -205,7 +206,7 @@ export function mapToAdminSearchFilterOverview(
             activeByMatchingEvidencePolicy: policies(filters.activeByMatchingEvidencePolicy),
             activeByLanguage: filters.activeByLanguage.map((entry) => ({
                 language: entry.language,
-                filters: count(entry.filters),
+                filters: positiveCount(entry.filters),
             })),
             created: windowCounts(filters.created),
             intentTranslation: {

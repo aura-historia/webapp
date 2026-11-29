@@ -151,9 +151,15 @@ function GroupContent({
 
 function CatalogueBlock({
     counts,
+    estimated,
     format,
 }: {
     readonly counts: AdminProductListingCounts;
+    /**
+     * The counts turn into estimates at the same size (about 100,000 listings) at which the
+     * content statistics switch to a sample, so the measurement tells which they are.
+     */
+    readonly estimated: boolean;
     readonly format: StatisticsFormat;
 }) {
     const { t } = useTranslation();
@@ -173,18 +179,29 @@ function CatalogueBlock({
             tags={
                 <>
                     <AdminLiveTag />
-                    <AdminStatisticsTag
-                        tone="sample"
-                        title={t("adminStatistics.productListings.estimatedHint")}
-                    >
-                        {t("adminStatistics.productListings.estimated")}
-                    </AdminStatisticsTag>
+                    {estimated ? (
+                        <AdminStatisticsTag
+                            tone="sample"
+                            title={t("adminStatistics.productListings.estimatedHint")}
+                        >
+                            {t("adminStatistics.productListings.estimated")}
+                        </AdminStatisticsTag>
+                    ) : (
+                        <AdminStatisticsTag
+                            tone="exact"
+                            title={t("adminStatistics.productListings.exactCountsHint")}
+                        >
+                            {t("adminStatistics.productListings.exactCounts")}
+                        </AdminStatisticsTag>
+                    )}
                 </>
             }
         >
-            <p className="-mt-1 text-meta leading-normal text-ink-secondary">
-                {t("adminStatistics.productListings.estimatedNote")}
-            </p>
+            {estimated && (
+                <p className="-mt-1 text-meta leading-normal text-ink-secondary">
+                    {t("adminStatistics.productListings.estimatedNote")}
+                </p>
+            )}
             <AdminStatTiles
                 label={t("adminStatistics.productListings.catalogue")}
                 desktopColumns={3}
@@ -318,7 +335,11 @@ export function AdminProductListingStatisticsPage({ language }: { readonly langu
     if (state.data) {
         content = (
             <div className="flex flex-col gap-14 md:gap-[72px]">
-                <CatalogueBlock counts={state.data.counts} format={format} />
+                <CatalogueBlock
+                    counts={state.data.counts}
+                    estimated={state.data.measurement === "SAMPLE"}
+                    format={format}
+                />
                 <ContentBlock overview={state.data} format={format} />
             </div>
         );

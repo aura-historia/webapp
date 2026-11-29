@@ -387,10 +387,13 @@ export type StackRow = {
 
 /** Rows that each split into the same parts: a key, then a summary line and a bar per row. */
 export function AdminStackRows({
+    label,
     parts,
     rows,
     format,
 }: {
+    /** Accessible name of the list. */
+    readonly label: string;
     readonly parts: readonly StackPart[];
     readonly rows: readonly StackRow[];
     readonly format: StatisticsFormat;
@@ -413,18 +416,18 @@ export function AdminStackRows({
                     </span>
                 ))}
             </p>
-            <dl className="border-t border-line">
+            <ul aria-label={label} className="border-t border-line">
                 {rows.map((row) => {
                     const total = row.values.reduce((sum, value) => sum + value, 0);
                     const share = (value: number) => (total > 0 ? value / total : 0);
                     return (
-                        <div
+                        <li
                             key={row.id}
                             className="flex flex-col gap-2 border-b border-line-subtle pt-3 pb-[11px]"
                         >
-                            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                                <dt className="text-sm">{row.label}</dt>
-                                <dd className="font-mono text-[11px] tracking-[0.04em] text-ink-secondary tabular-nums">
+                            <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                                <span className="text-sm">{row.label}</span>
+                                <span className="font-mono text-[11px] tracking-[0.04em] text-ink-secondary tabular-nums">
                                     {[
                                         ...parts.map(
                                             (part, index) =>
@@ -432,8 +435,8 @@ export function AdminStackRows({
                                         ),
                                         format.count(total),
                                     ].join(" · ")}
-                                </dd>
-                            </div>
+                                </span>
+                            </span>
                             <span
                                 aria-hidden="true"
                                 className="flex h-2 gap-0.5 overflow-hidden rounded-pill bg-surface-sunken"
@@ -448,10 +451,10 @@ export function AdminStackRows({
                                     />
                                 ))}
                             </span>
-                        </div>
+                        </li>
                     );
                 })}
-            </dl>
+            </ul>
         </>
     );
 }

@@ -543,7 +543,8 @@ export function AdminDistributionTable({
 }: {
     /** Accessible name of the table. */
     readonly label: string;
-    readonly firstColumn: string;
+    /** Heading of the row labels; the compact form has no table and needs none. */
+    readonly firstColumn?: string;
     readonly columns: readonly string[];
     readonly rows: readonly DistributionRow[];
     /** Always the stacked rows, for a half-width panel. */

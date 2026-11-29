@@ -1,9 +1,4 @@
-import type {
-    AdminIntegrationUsersData,
-    AdminUserOverviewData,
-    CurrencyData,
-    LanguageData,
-} from "@/client";
+import type { AdminIntegrationUsersData, AdminUserOverviewData } from "@/client";
 import type { AdminUserRoleKey } from "./AdminOverview.ts";
 import {
     type AdminTierKey,
@@ -12,6 +7,7 @@ import {
     count,
     difference,
     InvalidAdminStatisticsError,
+    positiveCount,
     tierCounts,
     windowCounts,
 } from "./AdminStatistics.ts";
@@ -72,9 +68,11 @@ export type AdminUserOverview = {
     };
     readonly preferences: {
         /** Most users first, as the API orders them. */
-        readonly byLanguage: readonly { readonly language: LanguageData; readonly users: number }[];
+        /** ISO 639-1 codes, as the API sends them. */
+        readonly byLanguage: readonly { readonly language: string; readonly users: number }[];
         readonly withoutLanguage: number;
-        readonly byCurrency: readonly { readonly currency: CurrencyData; readonly users: number }[];
+        /** ISO 4217 codes, as the API sends them. */
+        readonly byCurrency: readonly { readonly currency: string; readonly users: number }[];
         readonly withoutCurrency: number;
         readonly byMeasurementUnit: { readonly metric: number; readonly imperial: number };
         readonly withoutMeasurementUnit: number;
@@ -101,7 +99,7 @@ function integration(data: AdminIntegrationUsersData): AdminIntegrationUsers {
     return {
         host: data.host,
         name: data.name,
-        users: count(data.users),
+        users: positiveCount(data.users),
         usedLast7Days: count(data.usedLast7Days),
         signedUpThrough: count(data.signedUpThrough),
     };
@@ -151,12 +149,12 @@ export function mapToAdminUserOverview(data: AdminUserOverviewData): AdminUserOv
         preferences: {
             byLanguage: preferences.byLanguage.map((entry) => ({
                 language: entry.language,
-                users: count(entry.users),
+                users: positiveCount(entry.users),
             })),
             withoutLanguage: count(preferences.withoutLanguage),
             byCurrency: preferences.byCurrency.map((entry) => ({
                 currency: entry.currency,
-                users: count(entry.users),
+                users: positiveCount(entry.users),
             })),
             withoutCurrency: count(preferences.withoutCurrency),
             byMeasurementUnit: {
@@ -168,7 +166,7 @@ export function mapToAdminUserOverview(data: AdminUserOverviewData): AdminUserOv
                 address: count(preferences.browsingDestination.address),
                 byCountry: preferences.browsingDestination.byCountry.map((entry) => ({
                     country: entry.country,
-                    users: count(entry.users),
+                    users: positiveCount(entry.users),
                 })),
                 none: count(preferences.browsingDestination.none),
             },

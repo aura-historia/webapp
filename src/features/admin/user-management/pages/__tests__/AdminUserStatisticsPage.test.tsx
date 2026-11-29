@@ -120,6 +120,39 @@ describe("AdminUserStatisticsPage", () => {
         expect(screen.queryByText(/beyond the 25 listed/)).toBeNull();
     });
 
+    it("shows a look-alike host in ASCII and leaves a blank name out", () => {
+        renderWith({
+            data: mapToAdminUserOverview({
+                ...userOverviewFixture,
+                integrations: {
+                    ...userOverviewFixture.integrations,
+                    byIntegration: [
+                        {
+                            host: "сlaude.ai", // a Cyrillic "с"
+                            name: "Claude",
+                            users: 5,
+                            usedLast7Days: 1,
+                            signedUpThrough: 0,
+                        },
+                        {
+                            host: "agents.example.org",
+                            name: " ",
+                            users: 2,
+                            usedLast7Days: 0,
+                            signedUpThrough: 0,
+                        },
+                    ],
+                },
+            }),
+        });
+        const table = screen.getByRole("table", { name: t("adminStatistics.users.apps.title") });
+
+        expect(within(table).getByText("xn--laude-0ye.ai")).toBeTruthy();
+        expect(within(table).queryByText("сlaude.ai")).toBeNull();
+        const blank = within(table).getByRole("row", { name: /agents\.example\.org/ });
+        expect(blank.textContent).not.toContain("“");
+    });
+
     it("says when apps have users beyond the listed 25, and when there are none", () => {
         const beyond = renderWith({
             data: mapToAdminUserOverview({

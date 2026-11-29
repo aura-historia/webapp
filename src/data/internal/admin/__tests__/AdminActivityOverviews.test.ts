@@ -75,6 +75,16 @@ describe("mapToAdminUserOverview", () => {
             },
         ],
         [
+            "a listed language without users",
+            {
+                ...userOverviewFixture,
+                preferences: {
+                    ...userOverviewFixture.preferences,
+                    byLanguage: [{ language: "en", users: 0 }],
+                },
+            },
+        ],
+        [
             "an app without a host",
             {
                 ...userOverviewFixture,

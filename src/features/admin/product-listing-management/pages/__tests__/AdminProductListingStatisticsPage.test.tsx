@@ -106,14 +106,36 @@ describe("AdminProductListingStatisticsPage", () => {
         ).toEqual(["842.7", "96", "512", "2,140"]); // the glyph column is hidden like its header
     });
 
-    it("shows the catalogue counts as possibly estimated, and availability shares by scope", () => {
-        renderWith({ data: mapToAdminProductListingOverview(productListingOverviewFixture) });
+    it("labels the catalogue counts exact or estimated by the measurement", () => {
+        const exact = renderWith({
+            data: mapToAdminProductListingOverview(productListingOverviewFixture),
+        });
         const catalogue = region("adminStatistics.productListings.catalogue");
-
         expect(within(catalogue).getByText(t("adminStatistics.live"))).toBeTruthy();
         expect(
-            within(catalogue).getByText(t("adminStatistics.productListings.estimated")),
+            within(catalogue).getByText(t("adminStatistics.productListings.exactCounts")),
         ).toBeTruthy();
+        expect(screen.queryByText(t("adminStatistics.productListings.estimatedNote"))).toBeNull();
+        exact.unmount();
+
+        // Counts turn into estimates at the size where the content switches to a sample.
+        renderWith({
+            data: mapToAdminProductListingOverview({
+                ...productListingOverviewFixture,
+                measurement: "SAMPLE",
+            }),
+        });
+        expect(
+            within(region("adminStatistics.productListings.catalogue")).getByText(
+                t("adminStatistics.productListings.estimated"),
+            ),
+        ).toBeTruthy();
+        expect(screen.getByText(t("adminStatistics.productListings.estimatedNote"))).toBeTruthy();
+    });
+
+    it("shows the catalogue counts and availability shares by scope", () => {
+        renderWith({ data: mapToAdminProductListingOverview(productListingOverviewFixture) });
+        const catalogue = region("adminStatistics.productListings.catalogue");
         expect(within(catalogue).getByText("2,184,305")).toBeTruthy();
         const active = screen.getByRole("list", {
             name: t("adminStatistics.productListings.activeAvailability"),

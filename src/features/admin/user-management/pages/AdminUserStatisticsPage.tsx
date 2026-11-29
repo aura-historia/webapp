@@ -53,6 +53,18 @@ const TIER_TONES: Record<AdminTierKey, SplitSegment["tone"]> = {
 /** Apps a list shows before "Show all". */
 const COLLAPSED_APPS = 8;
 
+/**
+ * The host in ASCII (punycode), so a look-alike host in another script cannot pass for a known
+ * app; the host is what identifies an app.
+ */
+function asciiHost(host: string): string {
+    try {
+        return new URL(`https://${host}`).hostname;
+    } catch {
+        return host;
+    }
+}
+
 // ─── Blocks ─────────────────────────────────────────────────────────────────
 
 function AccountsBlock({
@@ -344,10 +356,13 @@ function IntegrationTable({
     });
     const appName = (app: AdminIntegrationUsers) => (
         <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="font-mono text-meta break-all text-ink">{app.host}</span>
-            <span className="text-meta break-words text-ink-secondary">
-                {t("adminStatistics.users.apps.selfChosenName", { name: app.name })}
-            </span>
+            <span className="font-mono text-meta break-all text-ink">{asciiHost(app.host)}</span>
+            {app.name.trim() && (
+                <span className="text-meta break-words text-ink-secondary">
+                    {/* Isolated, so direction marks in a self-chosen name cannot reorder the quotes. */}
+                    <bdi>{t("adminStatistics.users.apps.selfChosenName", { name: app.name })}</bdi>
+                </span>
+            )}
         </span>
     );
     return (

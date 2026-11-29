@@ -59,8 +59,10 @@ admin workflows in [admin workflows](admin-workflows.md).
     with both features than with one (the "only" parts are derived), an integration without a
     `host`, and a matching run status other than `RUNNING`, `COMPLETED` or `INTERRUPTED`. An
     integration is identified by its verified `host`; its self-asserted `name` is only ever shown
-    quoted under the host. `usersAtQuota` is shown as sent: the API counts `0` for a tier without a
-    limit, and the client does not guess the limits. The stored parts are optional and their
+    quoted under the host. `usersAtQuota` is shown as sent; for the watchlist the API counts `0` for a
+    tier without a limit, and the client does not guess the limits. Entries of the "by …" lists
+    must count at least one, as the contract says. The catalogue `counts` are labelled exact or
+    estimated by `measurement`, which switches to `SAMPLE` at the same size. The stored parts are optional and their
     absence is "Not calculated yet". The overview no longer maps or shows `methodAssignments`;
     Listing sources · Statistics shows them from its own endpoint, and Product listings · Statistics
     shows `counts` and the availability shares from its own. The query keys sit under the

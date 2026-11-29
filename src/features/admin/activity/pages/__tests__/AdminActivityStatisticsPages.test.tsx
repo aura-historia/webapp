@@ -126,6 +126,31 @@ describe("AdminSearchFilterStatisticsPage", () => {
         expect(screen.getByText(t("adminStatistics.searchFilters.noRun"))).toBeTruthy();
     });
 
+    it("shows a running run beside the last completed window", () => {
+        renderSearchFilters({
+            data: mapToAdminSearchFilterOverview({
+                ...searchFilterOverviewFixture,
+                matching: {
+                    latestRun: {
+                        windowEnd: "2026-11-29T02:00:00Z",
+                        status: "RUNNING",
+                        filters: 4790,
+                        failedFilters: 0,
+                    },
+                    lastCompletedRunWindowEnd: "2026-11-28T02:00:00Z",
+                    interruptedRunsLast30Days: 0,
+                },
+            }),
+        });
+
+        expect(region("adminStatistics.searchFilters.latestRun")).toHaveTextContent(
+            t("adminStatistics.searchFilters.runStatuses.RUNNING"),
+        );
+        expect(region("adminStatistics.searchFilters.runHistory")).toHaveTextContent(
+            /Nov 28, 2026/,
+        );
+    });
+
     it("labels the stored match statistics with their time and shows feedback by evidence", () => {
         renderSearchFilters({ data: searchFilters });
         const matches = region("adminStatistics.searchFilters.matches");

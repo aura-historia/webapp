@@ -2858,7 +2858,7 @@
       "title": "Recherches enregistrées"
     },
     "watchlist": {
-      "title": "Liste de suivi"
+      "title": "Liste de surveillance"
     }
   },
   "adminNavigation": {
@@ -2883,7 +2883,7 @@
       "oauthClients": "Clients OAuth",
       "contentNotices": "Signalements",
       "savedSearches": "Recherches enregistrées",
-      "watchlist": "Liste de suivi"
+      "watchlist": "Liste de surveillance"
     },
     "title": "Admin"
   },
@@ -7457,8 +7457,8 @@
         "partnerApi": "API partenaire"
       },
       "withoutMethod": "Sans méthode d’importation",
-      "byMethod": "Par mode d’intégration",
-      "methodNote": "Une source avec plusieurs modes compte pour chacun, si bien que les lignes dépassent le nombre de sources. Chaque ligne ouvre l’annuaire filtré en conséquence."
+      "byMethod": "Par méthode d’importation",
+      "methodNote": "Une source avec plusieurs méthodes compte pour chacune, si bien que les lignes dépassent le nombre de sources. Chaque ligne ouvre l’annuaire filtré en conséquence."
     },
     "productListings": {
       "loading": "Chargement des statistiques des annonces de produits.",
@@ -7518,7 +7518,9 @@
       "activeCount_one": "{{value}} active",
       "activeCount_other": "{{value}} actives",
       "byAvailability": "Par disponibilité",
-      "byAvailabilityNote": "La disponibilité actuelle indiquée par la source. Les lignes s’additionnent pour donner la part Disponibilité sous Couverture ; le reste n’en indique aucune."
+      "byAvailabilityNote": "La disponibilité actuelle indiquée par la source. Les lignes s’additionnent pour donner la part Disponibilité sous Couverture ; le reste n’en indique aucune.",
+      "exactCounts": "Exact",
+      "exactCountsHint": "En dessous d’environ 100 000 annonces, chaque chiffre est exact"
     },
     "notCalculated": "Pas encore calculé",
     "notCalculatedNote": "Le premier calcul après un déploiement est enregistré dans les six heures environ.",
@@ -7558,7 +7560,6 @@
         "last30Days": "créées en 30 jours"
       },
       "perUser": "Par utilisateur",
-      "perUserColumn": "Par utilisateur",
       "perUserUnit": "par utilisateur",
       "usersWithOne": "Utilisateurs en ayant au moins une",
       "atQuota": "À la limite de leur formule",
@@ -7598,17 +7599,17 @@
       "granted": "Accordé",
       "withdrawn": "Retiré",
       "engagement": "Utilisation",
-      "features": "Recherches enregistrées et liste de suivi",
-      "featuresNote": "Uniquement les entrées actives de la liste de suivi et les recherches enregistrées actives.",
+      "features": "Recherches enregistrées et liste de surveillance",
+      "featuresNote": "Uniquement les entrées actives de la liste de surveillance et les recherches enregistrées actives.",
       "featureParts": {
         "both": "Les deux",
-        "watchlistOnly": "Liste de suivi seule",
+        "watchlistOnly": "Liste de surveillance seule",
         "searchFilterOnly": "Recherches enregistrées seules",
         "neither": "Aucune"
       },
       "featureUsers": "Utilisateurs par fonction",
       "featureUsersMeta": "Actuellement",
-      "withActiveWatchlist": "avec une entrée active dans la liste de suivi",
+      "withActiveWatchlist": "avec une entrée active dans la liste de surveillance",
       "withActiveSearchFilter": "avec une recherche enregistrée active",
       "withPersonalAccessToken": "avec un jeton d’accès personnel",
       "tokenNote": "Un jeton d’accès personnel compte jusqu’à son expiration.",
@@ -7666,7 +7667,7 @@
     },
     "searchFilters": {
       "loading": "Chargement des statistiques des recherches enregistrées.",
-      "heading": "Recherches enregistrées",
+      "heading": "Totaux",
       "activeCount_one": "{{value}} active",
       "activeCount_other": "{{value}} actives",
       "filterCount_one": "{{value}} recherche enregistrée",
@@ -7705,8 +7706,8 @@
         "listingDates": "Dates des annonces",
         "lotDates": "Dates des lots"
       },
-      "runs": "Passes de correspondance",
-      "latestRun": "Dernière passe",
+      "runs": "Exécutions de la mise en correspondance",
+      "latestRun": "Dernière exécution",
       "runStatus": "État",
       "runStatuses": {
         "RUNNING": "En cours",
@@ -7719,23 +7720,22 @@
       "runHistory": "Historique",
       "lastCompleted": "Fin de la dernière période terminée",
       "noneCompleted": "Aucune pour l’instant",
-      "interrupted": "Passes interrompues en 30 jours",
-      "runNote": "Une passe compare les annonces de sa période à chaque recherche enregistrée active. Une passe interrompue n’est pas relancée.",
-      "noRun": "Aucune passe de correspondance pour l’instant",
-      "noRunNote": "Les recherches enregistrées sont comparées une fois par jour. La première passe apparaît ici dès qu’elle commence.",
+      "interrupted": "Exécutions interrompues en 30 jours",
+      "runNote": "Une exécution compare les annonces de sa période à chaque recherche enregistrée active. Une exécution interrompue n’est pas relancée.",
+      "noRun": "Aucune exécution de la mise en correspondance pour l’instant",
+      "noRunNote": "Les recherches enregistrées sont comparées une fois par jour. La première exécution apparaît ici dès qu’elle commence.",
       "matches": "Correspondances",
-      "matchesLead": "Compte les correspondances qui existent encore au moment du calcul. Les utilisateurs peuvent supprimer des correspondances, si bien qu’une période peut diminuer d’un calcul à l’autre.",
+      "matchesLead": "Compte les correspondances qui existent encore au moment du calcul. Celles supprimées avec leur recherche enregistrée ou leur annonce ne comptent pas, si bien qu’une période peut diminuer d’un calcul à l’autre.",
       "kept": "Correspondances conservées",
       "keptTotal": "au total",
       "perFilter": "Correspondances par recherche enregistrée active",
-      "perFilterMeta": "7 derniers jours",
-      "perFilterColumn": "Par recherche enregistrée",
+      "perFilterMeta": "7 jours avant le calcul",
       "perFilterRow": "Correspondances",
       "perFilterUnit": "par recherche enregistrée, y compris sans correspondance",
-      "withoutMatches_one": "<strong>{{value}}</strong> recherche enregistrée active sans correspondance en 30 jours",
-      "withoutMatches_other": "<strong>{{value}}</strong> recherches enregistrées actives sans correspondance en 30 jours",
+      "withoutMatches_one": "<strong>{{value}}</strong> recherche enregistrée active sans correspondance dans les 30 jours avant le calcul",
+      "withoutMatches_other": "<strong>{{value}}</strong> recherches enregistrées actives sans correspondance dans les 30 jours avant le calcul",
       "feedback": "Avis",
-      "feedbackMeta": "Correspondances des 30 derniers jours",
+      "feedbackMeta": "Correspondances des 30 jours avant le calcul",
       "feedbackKeys": {
         "positive": "Positif",
         "negative": "Négatif",
@@ -7745,7 +7745,7 @@
       "feedbackByPolicyNote": "Selon les critères de correspondance de la recherche au moment du calcul."
     },
     "watchlist": {
-      "loading": "Chargement des statistiques de la liste de suivi.",
+      "loading": "Chargement des statistiques de la liste de surveillance.",
       "entries": "Entrées",
       "entryCount_one": "{{value}} entrée",
       "entryCount_other": "{{value}} entrées",
@@ -7770,7 +7770,7 @@
       "bySourceType": "Par type de source",
       "bySourceTypeNote": "Le type actuel de la source de l’annonce.",
       "alerts": "Alertes",
-      "notifications": "Notifications de la liste de suivi",
+      "notifications": "Notifications de la liste de surveillance",
       "notificationsNote": "Compte les notifications qui existent encore au moment du calcul. Les utilisateurs peuvent les supprimer, et les comptes supprimés emportent les leurs, si bien qu’une période peut diminuer d’un calcul à l’autre.",
       "change": "Changement",
       "priceChanged": "Prix modifié",

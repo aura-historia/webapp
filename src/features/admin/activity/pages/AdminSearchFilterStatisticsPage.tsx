@@ -243,7 +243,6 @@ function PerUserBlock({
                     <AdminDistributionTable
                         compact
                         label={t("adminStatistics.searchFilters.perUser")}
-                        firstColumn={t("adminStatistics.activity.perUserColumn")}
                         columns={distributionColumns(t)}
                         rows={[
                             distributionRow(
@@ -463,7 +462,6 @@ function MatchesBlock({
                     <AdminDistributionTable
                         compact
                         label={t("adminStatistics.searchFilters.perFilter")}
-                        firstColumn={t("adminStatistics.searchFilters.perFilterColumn")}
                         columns={distributionColumns(t)}
                         rows={[
                             distributionRow(
@@ -506,6 +504,7 @@ function MatchesBlock({
                     className="lg:col-span-2"
                 >
                     <AdminStackRows
+                        label={t("adminStatistics.searchFilters.feedbackByPolicy")}
                         format={format}
                         parts={ADMIN_MATCH_FEEDBACK_KEYS.map(feedbackSegments)}
                         rows={ADMIN_MATCHING_EVIDENCE_POLICY_KEYS.map((policy) => ({

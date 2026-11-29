@@ -136,7 +136,6 @@ function PerUserBlock({
                     <AdminDistributionTable
                         compact
                         label={t("adminStatistics.watchlist.perUser")}
-                        firstColumn={t("adminStatistics.activity.perUserColumn")}
                         columns={distributionColumns(t)}
                         rows={[
                             distributionRow(

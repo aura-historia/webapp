@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import type { ListingIngestionMethodData } from "@/client";
 import {
     ADMIN_LISTING_SOURCE_PRESENCE_KEYS,
     ADMIN_LISTINGS_PER_SOURCE_KEYS,
@@ -19,6 +18,7 @@ import {
     type AdminStatisticsScope,
 } from "@/data/internal/admin/AdminStatistics.ts";
 import { formatCountryName, parseCountryCode } from "@/data/internal/geography/GeographicCodes.ts";
+import type { ADMIN_LISTING_SOURCE_INGESTION_METHODS } from "@/data/internal/listing-source/AdminListingSource.ts";
 import type { ListingSourceType } from "@/data/internal/listing-source/ListingSourceType.ts";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminSectionViews } from "@/features/admin/common/components/AdminSectionViews.tsx";
@@ -63,7 +63,9 @@ const LISTING_SOURCE_TYPE: Record<AdminSourceTypeKey, ListingSourceType> = {
     auctionPlatform: "AUCTION_PLATFORM",
 };
 
-const INGESTION_METHOD: Record<AdminIngestionMethodKey, ListingIngestionMethodData> = {
+type IngestionMethod = (typeof ADMIN_LISTING_SOURCE_INGESTION_METHODS)[number];
+
+const INGESTION_METHOD: Record<AdminIngestionMethodKey, IngestionMethod> = {
     webCrawl: "WEB_CRAWL",
     shopify: "SHOPIFY",
     woocommerce: "WOOCOMMERCE",
@@ -72,7 +74,7 @@ const INGESTION_METHOD: Record<AdminIngestionMethodKey, ListingIngestionMethodDa
 
 type DirectoryFilter = {
     readonly listingSourceType?: ListingSourceType;
-    readonly ingestionMethod?: ListingIngestionMethodData;
+    readonly ingestionMethod?: IngestionMethod;
     readonly country?: ReturnType<typeof parseCountryCode>;
     readonly platformTechnology?: string;
 };

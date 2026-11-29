@@ -7457,7 +7457,7 @@
         "partnerApi": "API partner"
       },
       "withoutMethod": "Senza metodo di importazione",
-      "byMethod": "Per metodo di integrazione",
+      "byMethod": "Per metodo di importazione",
       "methodNote": "Una fonte con più metodi conta per ciascuno, quindi le righe superano il numero delle fonti. Ogni riga apre la directory filtrata di conseguenza."
     },
     "productListings": {
@@ -7518,7 +7518,9 @@
       "activeCount_one": "{{value}} attivo",
       "activeCount_other": "{{value}} attivi",
       "byAvailability": "Per disponibilità",
-      "byAvailabilityNote": "La disponibilità attuale indicata dalla fonte. Le righe sommate danno la quota Disponibilità in Copertura; il resto non ne indica nessuna."
+      "byAvailabilityNote": "La disponibilità attuale indicata dalla fonte. Le righe sommate danno la quota Disponibilità in Copertura; il resto non ne indica nessuna.",
+      "exactCounts": "Esatto",
+      "exactCountsHint": "Sotto circa 100.000 annunci ogni numero è esatto"
     },
     "notCalculated": "Non ancora calcolato",
     "notCalculatedNote": "Il primo calcolo dopo un rilascio viene salvato entro circa sei ore.",
@@ -7558,7 +7560,6 @@
         "last30Days": "create in 30 giorni"
       },
       "perUser": "Per utente",
-      "perUserColumn": "Per utente",
       "perUserUnit": "per utente",
       "usersWithOne": "Utenti con almeno una",
       "atQuota": "Al limite del loro piano",
@@ -7645,7 +7646,7 @@
       "showAllCurrencies_other": "Mostra tutte le {{value}} valute",
       "measurementUnit": "Unità di misura",
       "units": {
-        "metric": "Metrico",
+        "metric": "Metrica",
         "imperial": "Imperiale",
         "notSet": "Non impostato"
       },
@@ -7666,7 +7667,7 @@
     },
     "searchFilters": {
       "loading": "Caricamento delle statistiche delle ricerche salvate.",
-      "heading": "Ricerche salvate",
+      "heading": "Totali",
       "activeCount_one": "{{value}} attiva",
       "activeCount_other": "{{value}} attive",
       "filterCount_one": "{{value}} ricerca salvata",
@@ -7724,18 +7725,17 @@
       "noRun": "Ancora nessuna esecuzione di corrispondenza",
       "noRunNote": "Le ricerche salvate vengono confrontate una volta al giorno. La prima esecuzione compare qui appena inizia.",
       "matches": "Corrispondenze",
-      "matchesLead": "Conta le corrispondenze ancora esistenti al momento del calcolo. Gli utenti possono eliminarle, quindi un periodo può ridursi tra un calcolo e l’altro.",
+      "matchesLead": "Conta le corrispondenze ancora esistenti al momento del calcolo. Quelle rimosse insieme alla loro ricerca salvata o al loro annuncio non contano, quindi un periodo può ridursi tra un calcolo e l’altro.",
       "kept": "Corrispondenze conservate",
       "keptTotal": "in totale",
       "perFilter": "Corrispondenze per ricerca salvata attiva",
-      "perFilterMeta": "Ultimi 7 giorni",
-      "perFilterColumn": "Per ricerca salvata",
+      "perFilterMeta": "7 giorni prima del calcolo",
       "perFilterRow": "Corrispondenze",
       "perFilterUnit": "per ricerca salvata, comprese quelle senza",
-      "withoutMatches_one": "<strong>{{value}}</strong> ricerca salvata attiva senza corrispondenze in 30 giorni",
-      "withoutMatches_other": "<strong>{{value}}</strong> ricerche salvate attive senza corrispondenze in 30 giorni",
+      "withoutMatches_one": "<strong>{{value}}</strong> ricerca salvata attiva senza corrispondenze nei 30 giorni prima del calcolo",
+      "withoutMatches_other": "<strong>{{value}}</strong> ricerche salvate attive senza corrispondenze nei 30 giorni prima del calcolo",
       "feedback": "Feedback",
-      "feedbackMeta": "Corrispondenze degli ultimi 30 giorni",
+      "feedbackMeta": "Corrispondenze dei 30 giorni prima del calcolo",
       "feedbackKeys": {
         "positive": "Positivo",
         "negative": "Negativo",
