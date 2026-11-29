@@ -111,7 +111,11 @@ export function AdminPartyDetailPage({
             )}
             <div className="flex flex-col gap-10 sm:gap-14">
                 {user ? (
-                    <PartyLocationWorkspace scope={{ viewerCacheKey: user.userId, partyId }} />
+                    <PartyLocationWorkspace
+                        scope={{ viewerCacheKey: user.userId, partyId }}
+                        organizationName={party?.name}
+                        showLocationIds
+                    />
                 ) : (
                     <span className={cn(ADMIN_SKELETON_CLASS, "h-48 w-full rounded-panel")} />
                 )}

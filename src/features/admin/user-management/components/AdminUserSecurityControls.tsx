@@ -299,7 +299,9 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             onClick={() => void reasonForm.handleSubmit(askSuspension)()}
                             className={ADMIN_SMALL_DANGER_OUTLINE_CLASS}
                         >
-                            {t("adminUsers.security.actions.suspend")}
+                            <span className="text-box-cap">
+                                {t("adminUsers.security.actions.suspend")}
+                            </span>
                         </button>
                         <button
                             type="button"
@@ -309,9 +311,11 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             className={SMALL_SECONDARY_PILL_CLASS}
                         >
                             {pending === "unsuspend" && <Spinner />}
-                            {pending === "unsuspend"
-                                ? t("adminUsers.security.actions.unsuspending")
-                                : t("adminUsers.security.actions.unsuspend")}
+                            <span className="text-box-cap">
+                                {pending === "unsuspend"
+                                    ? t("adminUsers.security.actions.unsuspending")
+                                    : t("adminUsers.security.actions.unsuspend")}
+                            </span>
                         </button>
                     </div>
                 )}
@@ -329,7 +333,9 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             onClick={() => ask("sessions")}
                             className={SMALL_SECONDARY_PILL_CLASS}
                         >
-                            {t("adminUsers.security.actions.confirmSessionRevocation")}
+                            <span className="text-box-cap">
+                                {t("adminUsers.security.actions.confirmSessionRevocation")}
+                            </span>
                         </button>
                     )}
                 </BlockHeader>
@@ -356,7 +362,9 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             onClick={() => ask("revoke-all")}
                             className={ADMIN_SMALL_DANGER_OUTLINE_CLASS}
                         >
-                            {t("adminUsers.security.actions.revokeAllTokens")}
+                            <span className="text-box-cap">
+                                {t("adminUsers.security.actions.revokeAllTokens")}
+                            </span>
                         </button>
                     )}
                 </BlockHeader>
@@ -398,7 +406,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             onClick={() => void tokenPages.refetch()}
                             className={SMALL_SECONDARY_PILL_CLASS}
                         >
-                            {t("adminCommon.retry")}
+                            <span className="text-box-cap">{t("adminCommon.retry")}</span>
                         </button>
                     </div>
                 )}
@@ -434,9 +442,11 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             className={SMALL_SECONDARY_PILL_CLASS}
                         >
                             {tokenPages.isFetchingNextPage && <Spinner />}
-                            {tokenPages.isFetchingNextPage
-                                ? t("adminCommon.loading")
-                                : t("adminUsers.security.tokens.loadMore")}
+                            <span className="text-box-cap">
+                                {tokenPages.isFetchingNextPage
+                                    ? t("adminCommon.loading")
+                                    : t("adminUsers.security.tokens.loadMore")}
+                            </span>
                         </button>
                     </div>
                 )}

@@ -143,6 +143,9 @@
     "press": {
       "title": "Press & Brand | Aura Historia",
       "description": "Press kit for Aura Historia: fact sheet with current catalogue figures, descriptions to quote, logos in SVG and PNG, brand colours, typefaces and the press contact."
+    },
+    "partnerLocations": {
+      "title": "Your locations | Aura Historia"
     }
   },
   "validation": {
@@ -2608,7 +2611,8 @@
       "providers": "Providers",
       "guides": "Guides",
       "customIntegration": "Custom API integration",
-      "partnerProgram": "Partner program"
+      "partnerProgram": "Partner program",
+      "locations": "Locations"
     },
     "heading": "Partner <em>dashboard.</em>",
     "navLabel": "Partner dashboard",
@@ -6350,20 +6354,15 @@
       "CORRESPONDENCE_ADDRESS": "Correspondence address"
     },
     "sections": {
-      "geography": "Address and region",
-      "position": "Geographic point",
-      "evidence": "Evidence"
+      "evidence": "Evidence",
+      "where": "Where"
     },
     "fields": {
       "label": "Label",
       "roles": "Business roles",
       "addressText": "Address",
-      "country": "Country",
-      "subdivision": "Region (ISO 3166-2)",
-      "postalCode": "Postal code",
       "latitude": "Latitude (decimal degrees)",
       "longitude": "Longitude (decimal degrees)",
-      "coordinates": "Coordinates",
       "precision": "Precision",
       "accuracyMetres": "Accuracy (metres)",
       "evidenceReference": "Evidence reference",
@@ -6372,14 +6371,17 @@
       "locationId": "Location ID",
       "notAsserted": "Not provided",
       "noRoles": "No roles",
-      "noGeography": "No address or region provided"
+      "noGeography": "No address or region provided",
+      "locateBy": "Locate by",
+      "labelPlaceholder": "For example: Gallery, Maximilianstraße",
+      "choosePrecision": "Choose…"
     },
     "hints": {
       "roles": "Roles describe how the business uses this location. They do not state where objects are kept, shipped from or collected.",
-      "geography": "All fields are optional and stored exactly as entered. The address is not verified or geocoded when you save.",
       "position": "Optional. A point needs its precision; the number of decimal places does not indicate accuracy.",
       "evidence": "Optional reference to the source of these details, such as a document number or web address. It is stored as text and never opened.",
-      "chooseCountry": "Choose a country first"
+      "where": "Locate this place by its address or by coordinates. A location has one or the other.",
+      "addressSearch": "While you type, we send your entry to Amazon Location Service to suggest matching addresses; suggestions are not stored. When you save, the address is located with Amazon Location Service."
     },
     "consequences": {
       "correct": "Correction keeps this location's identity. Listing sources that use it as their default keep it, and their inherited listing geography follows the corrected details after a short delay.",
@@ -6390,17 +6392,14 @@
     "editor": {
       "create": {
         "title": "Add location",
-        "description": "Record a business location for this organization. Partial details are allowed.",
         "submit": "Add location"
       },
       "correct": {
         "title": "Correct location",
-        "description": "Fix the details of this same physical location. Unchanged sections are kept; clearing all fields of a section removes it.",
         "submit": "Save correction"
       },
       "relocate": {
         "title": "Relocate this location",
-        "description": "Use this when the business has moved to a different place. Enter the details of the new location.",
         "submit": "Review relocation"
       },
       "unsupportedValues": "This location has stored values this app cannot display. Sections you leave unchanged keep them; changing or clearing a section replaces them.",
@@ -6462,10 +6461,6 @@
       "labelRequired": "Enter a label.",
       "labelInvalid": "The label must be a single line of 255 UTF-8 bytes or fewer.",
       "addressTextTooLong": "The address must be 4096 UTF-8 bytes or fewer.",
-      "postalCodeInvalid": "The postal code must be a single line of 64 UTF-8 bytes or fewer.",
-      "countryInvalid": "Choose a country from the list.",
-      "subdivisionInvalid": "Choose a region from the list.",
-      "subdivisionMismatch": "The region must belong to the selected country.",
       "latitudeInvalid": "Enter a latitude between -90 and 90.",
       "longitudeInvalid": "Enter a longitude between -180 and 180.",
       "precisionRequired": "Choose the precision of this point.",
@@ -6487,7 +6482,14 @@
         "ACTIVE": "Eligible",
         "RETIRED": "Not eligible",
         "UNKNOWN": "Not determined"
-      }
+      },
+      "locatedBy": "Located by",
+      "byAddress": "Address",
+      "byCoordinates": "Coordinates · {{point}}"
+    },
+    "locateBy": {
+      "address": "Search for the address",
+      "coordinates": "Enter coordinates"
     }
   },
   "comparison": {
@@ -7776,5 +7778,47 @@
       "priceChanged": "Price changed",
       "availabilityChanged": "Availability changed"
     }
+  },
+  "partnerLocations": {
+    "heading": "Your <em>locations.</em>",
+    "lead": "Record where the organizations you manage do business. Active locations can appear in search results; addresses, evidence and management details stay private.",
+    "loading": "Loading your organizations.",
+    "organization": "Organization",
+    "nameUnavailable": "Name not available",
+    "accessLabel": "Your access",
+    "access": {
+      "PARTNERSHIP_MEMBER": "Partnership member",
+      "LOCATION_GRANT": "Location access"
+    },
+    "switchOrganization": "Switch organization",
+    "organizationsTitle": "Organizations you manage",
+    "showMore": "Show more organizations",
+    "loadingMore": "Loading…",
+    "loadMoreError": "More organizations could not be loaded. Please try again.",
+    "close": "Close",
+    "public": {
+      "title": "Public while active",
+      "point": "The geographic point of the address or your coordinates",
+      "region": "Country and region",
+      "search": "Used in search results and radius searches",
+      "note": "Retire a location to remove it from public results; the update can take a short time."
+    },
+    "private": {
+      "title": "Only for authorized people",
+      "address": "The full address",
+      "evidence": "Evidence references",
+      "managers": "Who manages these locations"
+    },
+    "accessNote": "You can manage these locations because you are a member of the organization's partnership or Aura Historia gave you location access. Only Aura Historia can change who manages them.",
+    "emptyHeading": "No locations <em>to manage yet.</em>",
+    "emptyDescription": "Locations appear here when you are a member of an organization's active partnership, or when Aura Historia gives you access to an organization's locations.",
+    "viewApplications": "View applications",
+    "loadErrorHeading": "Your organizations <em>could not be loaded.</em>",
+    "loadError": "Location management is temporarily unavailable. Please try again shortly.",
+    "noLocationsHeading": "No locations <em>recorded yet.</em>",
+    "noLocationsDescription": "Add the places where this organization does business. A label is enough to start; everything else can follow.",
+    "accessEndedHeading": "You can no longer <em>manage these locations.</em>",
+    "accessEndedDescription": "Your access has ended, or the organization is no longer available. The locations shown before have been removed from this page.",
+    "backToOrganizations": "Back to your organizations"
   }
 }

@@ -536,7 +536,7 @@ export function ProductPriceChart({
                         )}
                     >
                         <RotateCcw aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
-                        {t("product.priceChart.resetZoom")}
+                        <span className="text-box-cap">{t("product.priceChart.resetZoom")}</span>
                     </button>
                 )}
                 <ClientOnly

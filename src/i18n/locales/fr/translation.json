@@ -143,6 +143,9 @@
     "press": {
       "title": "Presse et marque | Aura Historia",
       "description": "Kit presse d’Aura Historia : fiche d’information avec les chiffres actuels du catalogue, descriptions à citer, logos en SVG et PNG, couleurs de marque, polices et contact presse."
+    },
+    "partnerLocations": {
+      "title": "Vos sites | Aura Historia"
     }
   },
   "validation": {
@@ -3291,7 +3294,8 @@
       "providers": "Fournisseurs",
       "guides": "Guides",
       "customIntegration": "Intégration API personnalisée",
-      "partnerProgram": "Programme partenaire"
+      "partnerProgram": "Programme partenaire",
+      "locations": "Sites"
     },
     "heading": "Tableau de bord <em>partenaire.</em>",
     "navLabel": "Tableau de bord partenaire",
@@ -6350,20 +6354,15 @@
       "CORRESPONDENCE_ADDRESS": "Adresse de correspondance"
     },
     "sections": {
-      "geography": "Adresse et région",
-      "position": "Point géographique",
-      "evidence": "Justificatif"
+      "evidence": "Justificatif",
+      "where": "Emplacement"
     },
     "fields": {
       "label": "Libellé",
       "roles": "Fonctions commerciales",
       "addressText": "Adresse",
-      "country": "Pays",
-      "subdivision": "Région (ISO 3166-2)",
-      "postalCode": "Code postal",
       "latitude": "Latitude (degrés décimaux)",
       "longitude": "Longitude (degrés décimaux)",
-      "coordinates": "Coordonnées",
       "precision": "Niveau de précision",
       "accuracyMetres": "Exactitude (mètres)",
       "evidenceReference": "Référence du justificatif",
@@ -6372,14 +6371,17 @@
       "locationId": "ID du site",
       "notAsserted": "Non renseigné",
       "noRoles": "Aucune fonction",
-      "noGeography": "Aucune adresse ni région renseignée"
+      "noGeography": "Aucune adresse ni région renseignée",
+      "locateBy": "Localiser par",
+      "labelPlaceholder": "Par exemple : Galerie, Maximilianstraße",
+      "choosePrecision": "Choisir…"
     },
     "hints": {
       "roles": "Les fonctions décrivent l’usage que l’activité fait de ce site. Elles n’indiquent pas où les objets sont conservés, expédiés ou retirés.",
-      "geography": "Tous les champs sont facultatifs et enregistrés tels que saisis. L’adresse n’est ni vérifiée ni géocodée lors de l’enregistrement.",
       "position": "Facultatif. Un point nécessite son niveau de précision ; le nombre de décimales n’indique pas l’exactitude.",
       "evidence": "Référence facultative à la source de ces informations, par exemple un numéro de document ou une adresse web. Elle est enregistrée sous forme de texte et n’est jamais ouverte.",
-      "chooseCountry": "Choisissez d’abord un pays"
+      "where": "Localisez ce lieu par son adresse ou par des coordonnées. Un site a l’un ou l’autre.",
+      "addressSearch": "Pendant la saisie, nous envoyons votre texte à Amazon Location Service pour proposer des adresses ; les suggestions ne sont pas enregistrées. À l’enregistrement, l’adresse est localisée avec Amazon Location Service."
     },
     "consequences": {
       "correct": "La correction conserve l’identité de ce site. Les sources d’annonces qui l’utilisent par défaut le conservent, et leur géographie héritée suit les informations corrigées après un court délai.",
@@ -6390,17 +6392,14 @@
     "editor": {
       "create": {
         "title": "Ajouter un site",
-        "description": "Enregistrez un site commercial de cette organisation. Les informations partielles sont acceptées.",
         "submit": "Ajouter le site"
       },
       "correct": {
         "title": "Corriger le site",
-        "description": "Corrigez les informations de ce même site physique. Les sections inchangées sont conservées ; vider tous les champs d’une section la supprime.",
         "submit": "Enregistrer la correction"
       },
       "relocate": {
         "title": "Déplacer le site",
-        "description": "Utilisez cette option lorsque l’activité a déménagé. Saisissez les informations du nouveau site.",
         "submit": "Vérifier le déplacement"
       },
       "unsupportedValues": "Ce site contient des valeurs enregistrées que cette application ne peut pas afficher. Les sections que vous ne modifiez pas les conservent ; modifier ou vider une section les remplace.",
@@ -6462,10 +6461,6 @@
       "labelRequired": "Saisissez un libellé.",
       "labelInvalid": "Le libellé doit tenir sur une seule ligne et ne pas dépasser 255 octets UTF-8.",
       "addressTextTooLong": "L’adresse ne doit pas dépasser 4096 octets UTF-8.",
-      "postalCodeInvalid": "Le code postal doit tenir sur une seule ligne et ne pas dépasser 64 octets UTF-8.",
-      "countryInvalid": "Choisissez un pays dans la liste.",
-      "subdivisionInvalid": "Choisissez une région dans la liste.",
-      "subdivisionMismatch": "La région doit appartenir au pays sélectionné.",
       "latitudeInvalid": "Saisissez une latitude comprise entre -90 et 90.",
       "longitudeInvalid": "Saisissez une longitude comprise entre -180 et 180.",
       "precisionRequired": "Choisissez le niveau de précision de ce point.",
@@ -6487,7 +6482,14 @@
         "ACTIVE": "Éligible",
         "RETIRED": "Non éligible",
         "UNKNOWN": "Indéterminé"
-      }
+      },
+      "locatedBy": "Localisé par",
+      "byAddress": "Adresse",
+      "byCoordinates": "Coordonnées · {{point}}"
+    },
+    "locateBy": {
+      "address": "Rechercher l’adresse",
+      "coordinates": "Saisir des coordonnées"
     }
   },
   "comparison": {
@@ -7776,5 +7778,47 @@
       "priceChanged": "Prix modifié",
       "availabilityChanged": "Disponibilité modifiée"
     }
+  },
+  "partnerLocations": {
+    "heading": "Vos <em>sites.</em>",
+    "lead": "Indiquez où les organisations que vous gérez exercent leur activité. Les sites actifs peuvent apparaître dans les résultats de recherche ; les adresses, les justificatifs et les données de gestion restent privés.",
+    "loading": "Chargement de vos organisations.",
+    "organization": "Organisation",
+    "nameUnavailable": "Nom non disponible",
+    "accessLabel": "Votre accès",
+    "access": {
+      "PARTNERSHIP_MEMBER": "Membre du partenariat",
+      "LOCATION_GRANT": "Accès aux sites"
+    },
+    "switchOrganization": "Changer d’organisation",
+    "organizationsTitle": "Organisations que vous gérez",
+    "showMore": "Afficher plus d’organisations",
+    "loadingMore": "Chargement…",
+    "loadMoreError": "Impossible de charger d’autres organisations. Veuillez réessayer.",
+    "close": "Fermer",
+    "public": {
+      "title": "Public tant qu’il est actif",
+      "point": "Le point géographique de l’adresse ou vos coordonnées",
+      "region": "Pays et région",
+      "search": "Utilisé dans les résultats de recherche et les recherches par rayon",
+      "note": "Retirez un site pour le supprimer des résultats publics ; la mise à jour peut prendre un court délai."
+    },
+    "private": {
+      "title": "Réservé aux personnes autorisées",
+      "address": "L’adresse complète",
+      "evidence": "Les justificatifs",
+      "managers": "Qui gère ces sites"
+    },
+    "accessNote": "Vous pouvez gérer ces sites parce que vous êtes membre du partenariat de l’organisation ou qu’Aura Historia vous a donné accès aux sites. Seul Aura Historia peut modifier qui les gère.",
+    "emptyHeading": "Aucun site <em>à gérer pour l’instant.</em>",
+    "emptyDescription": "Les sites apparaissent ici lorsque vous êtes membre du partenariat actif d’une organisation ou qu’Aura Historia vous donne accès aux sites d’une organisation.",
+    "viewApplications": "Voir les candidatures",
+    "loadErrorHeading": "Vos organisations <em>n’ont pas pu être chargées.</em>",
+    "loadError": "La gestion des sites est temporairement indisponible. Veuillez réessayer dans quelques instants.",
+    "noLocationsHeading": "Aucun site <em>enregistré pour l’instant.</em>",
+    "noLocationsDescription": "Ajoutez les lieux où cette organisation exerce son activité. Un libellé suffit pour commencer ; le reste peut suivre.",
+    "accessEndedHeading": "Vous ne pouvez plus <em>gérer ces sites.</em>",
+    "accessEndedDescription": "Votre accès a pris fin ou l’organisation n’est plus disponible. Les sites affichés auparavant ont été retirés de cette page.",
+    "backToOrganizations": "Retour à vos organisations"
   }
 }

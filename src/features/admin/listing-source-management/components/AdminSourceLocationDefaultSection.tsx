@@ -26,7 +26,7 @@ import {
     usePartyLocationList,
 } from "@/features/party-locations/api/usePartyLocations.ts";
 import { PartyLocationSelector } from "@/features/party-locations/components/PartyLocationSelector.tsx";
-import { formatPartyLocationRegion } from "@/features/party-locations/lib/partyLocationSummary.ts";
+import { formatPartyLocationPlace } from "@/features/party-locations/lib/partyLocationSummary.ts";
 import { cn } from "@/lib/utils.ts";
 import {
     type AdminSourceLocationDefaultScope,
@@ -153,7 +153,7 @@ function ErrorRow({
             </span>
             {onRetry && (
                 <button type="button" onClick={onRetry} className={SMALL_SECONDARY_PILL_CLASS}>
-                    {t("adminCommon.retry")}
+                    <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
             )}
         </div>
@@ -322,11 +322,13 @@ function CurrentDefault({
             )}
             <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={onAssign} className={ADMIN_SMALL_PRIMARY_CLASS}>
-                    {t(
-                        assignment
-                            ? "adminListingSources.locationDefault.actions.replace"
-                            : "adminListingSources.locationDefault.actions.assign",
-                    )}
+                    <span className="text-box-cap">
+                        {t(
+                            assignment
+                                ? "adminListingSources.locationDefault.actions.replace"
+                                : "adminListingSources.locationDefault.actions.assign",
+                        )}
+                    </span>
                 </button>
                 {assignment && current.eligibility === "ACTIVE" && (
                     <button
@@ -334,12 +336,16 @@ function CurrentDefault({
                         onClick={onEditApplicability}
                         className={SMALL_SECONDARY_PILL_CLASS}
                     >
-                        {t("adminListingSources.locationDefault.actions.editApplicability")}
+                        <span className="text-box-cap">
+                            {t("adminListingSources.locationDefault.actions.editApplicability")}
+                        </span>
                     </button>
                 )}
                 {assignment && (
                     <button type="button" onClick={onClear} className={SMALL_SECONDARY_PILL_CLASS}>
-                        {t("adminListingSources.locationDefault.actions.clear")}
+                        <span className="text-box-cap">
+                            {t("adminListingSources.locationDefault.actions.clear")}
+                        </span>
                     </button>
                 )}
             </div>
@@ -372,7 +378,7 @@ function ReferencedLocation({
                 <>
                     <p className="font-serif text-xl break-words">{location.label}</p>
                     <p className="text-meta text-ink-secondary">
-                        {formatPartyLocationRegion(location, i18n.language, t)}
+                        {formatPartyLocationPlace(location, i18n.language, t)}
                     </p>
                 </>
             ) : (
@@ -414,7 +420,7 @@ function StaleBlock({
             {error && <p className={FIELD_ERROR_CLASS}>{error}</p>}
             <div className="flex flex-wrap justify-end gap-2">
                 <button type="button" onClick={onDiscard} className={SMALL_SECONDARY_PILL_CLASS}>
-                    {discardLabel}
+                    <span className="text-box-cap">{discardLabel}</span>
                 </button>
                 {onUseLatest && (
                     <button
@@ -422,12 +428,16 @@ function StaleBlock({
                         onClick={onUseLatest}
                         className={SMALL_SECONDARY_PILL_CLASS}
                     >
-                        {t("adminListingSources.locationDefault.actions.reviewLatest")}
+                        <span className="text-box-cap">
+                            {t("adminListingSources.locationDefault.actions.reviewLatest")}
+                        </span>
                     </button>
                 )}
                 {onKeep && (
                     <button type="button" onClick={onKeep} className={ADMIN_SMALL_PRIMARY_CLASS}>
-                        {t("adminListingSources.locationDefault.actions.keepDraft")}
+                        <span className="text-box-cap">
+                            {t("adminListingSources.locationDefault.actions.keepDraft")}
+                        </span>
                     </button>
                 )}
             </div>
@@ -455,7 +465,7 @@ function FormFooter({
                 onClick={onCancel}
                 className={SMALL_SECONDARY_PILL_CLASS}
             >
-                {t("adminCommon.cancel")}
+                <span className="text-box-cap">{t("adminCommon.cancel")}</span>
             </button>
             <button
                 type="submit"
@@ -463,7 +473,9 @@ function FormFooter({
                 aria-busy={pending}
                 className={ADMIN_SMALL_PRIMARY_CLASS}
             >
-                {pending ? t("adminCommon.saving") : submitLabel}
+                <span className="text-box-cap">
+                    {pending ? t("adminCommon.saving") : submitLabel}
+                </span>
             </button>
         </div>
     );

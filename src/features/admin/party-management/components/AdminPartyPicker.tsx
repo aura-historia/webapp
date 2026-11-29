@@ -84,7 +84,7 @@ export function AdminPartyPicker({
                     onClick={() => partiesQuery.refetch()}
                     className={ADMIN_ROW_ACTION_CLASS}
                 >
-                    {t("adminCommon.retry")}
+                    <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
             </PickerState>
         );
@@ -97,7 +97,9 @@ export function AdminPartyPicker({
                     params={true}
                     className={ADMIN_ROW_ACTION_CLASS}
                 >
-                    {t("adminParties.picker.openOrganizations")}
+                    <span className="text-box-cap">
+                        {t("adminParties.picker.openOrganizations")}
+                    </span>
                 </Link>
             </PickerState>
         );
@@ -158,9 +160,11 @@ export function AdminPartyPicker({
                         onClick={() => partiesQuery.fetchNextPage()}
                         className={cn(SMALL_SECONDARY_PILL_CLASS, "self-center")}
                     >
-                        {partiesQuery.isFetchingNextPage
-                            ? t("adminCommon.loading")
-                            : t("adminParties.list.loadMore")}
+                        <span className="text-box-cap">
+                            {partiesQuery.isFetchingNextPage
+                                ? t("adminCommon.loading")
+                                : t("adminParties.list.loadMore")}
+                        </span>
                     </button>
                 )}
             </>

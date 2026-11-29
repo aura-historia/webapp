@@ -179,7 +179,9 @@ function AdminAuctionUpdateForm({
                             onClick={() => void reloadLatest()}
                             className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
                         >
-                            {t("adminAuctions.actions.loadLatest")}
+                            <span className="text-box-cap">
+                                {t("adminAuctions.actions.loadLatest")}
+                            </span>
                         </button>
                     </div>
                 ) : (

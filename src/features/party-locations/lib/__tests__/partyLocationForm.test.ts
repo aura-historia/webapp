@@ -58,29 +58,25 @@ describe("partyLocationFormSchema", () => {
     });
 
     it("requires explicit precision and in-range coordinates for a point", () => {
-        expect(issues(values({ latitude: "91", longitude: "10" }))).toEqual([
+        const point = (patch: Partial<PartyLocationFormValues>) =>
+            values({ locateBy: "coordinates", ...patch });
+        expect(issues(point({ latitude: "91", longitude: "10" }))).toEqual([
             "partyLocations.validation.latitudeInvalid",
             "partyLocations.validation.precisionRequired",
         ]);
-        expect(issues(values({ precision: "STREET" }))).toEqual([
+        expect(issues(point({ precision: "STREET" }))).toEqual([
             "partyLocations.validation.latitudeInvalid",
             "partyLocations.validation.longitudeInvalid",
         ]);
     });
 
-    it("rejects multi-line labels, mismatched regions and dates without evidence", () => {
-        expect(
-            issues(
-                values({
-                    label: "A\nB",
-                    country: "FR",
-                    subdivision: "DE-BY",
-                    evidenceObservedOn: "2026-09-01",
-                }),
-            ),
-        ).toEqual([
+    it("ignores the coordinate fields while the location is placed by its address", () => {
+        expect(issues(values({ latitude: "91", precision: "" }))).toEqual([]);
+    });
+
+    it("rejects multi-line labels and dates without evidence", () => {
+        expect(issues(values({ label: "A\nB", evidenceObservedOn: "2026-09-01" }))).toEqual([
             "partyLocations.validation.labelInvalid",
-            "partyLocations.validation.subdivisionMismatch",
             "partyLocations.validation.evidenceReferenceRequired",
         ]);
     });
@@ -94,39 +90,59 @@ describe("buildCreatePartyLocationInput", () => {
         });
     });
 
-    it("keeps text verbatim and links a relocation to the expected revision", () => {
+    it("keeps text verbatim, sends a picked address and links a relocation", () => {
         expect(
             buildCreatePartyLocationInput(
                 values({
                     roles: ["WAREHOUSE", "BUSINESS_PREMISES"],
                     addressText: "  Rue 1 ",
-                    country: "FR",
-                    postalCode: "07500",
+                    // Entered before switching to the address; never sent with it.
                     latitude: "45,1",
                     longitude: "-0.5",
                     precision: "STREET",
-                    accuracyMetres: "25",
                     evidenceReference: "https://example.test/imprint",
                     evidenceScope: "CORRESPONDENCE_ADDRESS",
                     evidenceObservedOn: "2026-10-01",
                 }),
                 { id: "ploc_1", revision: 4 },
+                "place-1",
             ),
         ).toEqual({
             label: "Warehouse",
             roles: ["BUSINESS_PREMISES", "WAREHOUSE"],
-            geography: { addressText: "  Rue 1 ", country: "FR", postalCode: "07500" },
-            position: {
-                point: { latitude: 45.1, longitude: -0.5 },
-                precision: "STREET",
-                accuracyMetres: 25,
-            },
+            geography: { addressText: "  Rue 1 " },
             evidence: {
                 reference: "https://example.test/imprint",
                 scope: "CORRESPONDENCE_ADDRESS",
                 observedAt: new Date("2026-10-01T00:00:00.000Z"),
             },
             relocates: { id: "ploc_1", revision: 4 },
+            placeId: "place-1",
+        });
+    });
+
+    it("sends coordinates without the address or a pick", () => {
+        expect(
+            buildCreatePartyLocationInput(
+                values({
+                    locateBy: "coordinates",
+                    addressText: "Rue 1",
+                    latitude: "45,1",
+                    longitude: "-0.5",
+                    precision: "STREET",
+                    accuracyMetres: "25",
+                }),
+                undefined,
+                "place-1",
+            ),
+        ).toEqual({
+            label: "Warehouse",
+            roles: [],
+            position: {
+                point: { latitude: 45.1, longitude: -0.5 },
+                precision: "STREET",
+                accuracyMetres: 25,
+            },
         });
     });
 
@@ -174,21 +190,69 @@ describe("buildCorrectPartyLocationInput", () => {
         ).toEqual({ expectedRevision: 4, label: "Main showroom", roles: [], position: null });
     });
 
-    it("replaces the complete geography assertion when one of its fields changes", () => {
+    it("replaces a stored country, region and postal code once the address changes", () => {
+        const byAddress: PartyLocation = { ...partyLocation, position: undefined };
+        const draft = toPartyLocationFormValues(byAddress);
+        expect(draft.locateBy).toBe("address");
+        expect(
+            buildCorrectPartyLocationInput({ ...draft, label: "Renamed" }, byAddress, 4),
+        ).toEqual({
+            expectedRevision: 4,
+            label: "Renamed",
+        });
         expect(
             buildCorrectPartyLocationInput(
-                { ...toPartyLocationFormValues(partyLocation), postalCode: "80331" },
+                { ...draft, addressText: "Residenzstraße 1" },
+                byAddress,
+                4,
+            ),
+        ).toEqual({ expectedRevision: 4, geography: { addressText: "Residenzstraße 1" } });
+    });
+
+    it("sends a new pick with the address even when its text is unchanged", () => {
+        const byAddress: PartyLocation = { ...partyLocation, position: undefined };
+        expect(
+            buildCorrectPartyLocationInput(
+                toPartyLocationFormValues(byAddress),
+                byAddress,
+                4,
+                "place-1",
+            ),
+        ).toEqual({
+            expectedRevision: 4,
+            geography: { addressText: "Maximilianstraße 1\n  Hinterhaus" },
+            placeId: "place-1",
+        });
+    });
+
+    it("clears the way left behind when switching between address and coordinates", () => {
+        // The fixture has both, recorded before the editor offered one way; it opens on coordinates.
+        expect(toPartyLocationFormValues(partyLocation).locateBy).toBe("coordinates");
+        expect(
+            buildCorrectPartyLocationInput(
+                { ...toPartyLocationFormValues(partyLocation), locateBy: "address" },
                 partyLocation,
+                4,
+            ),
+        ).toEqual({ expectedRevision: 4, position: null });
+
+        const byAddress: PartyLocation = { ...partyLocation, position: undefined };
+        expect(
+            buildCorrectPartyLocationInput(
+                {
+                    ...toPartyLocationFormValues(byAddress),
+                    locateBy: "coordinates",
+                    latitude: "48.1",
+                    longitude: "11.5",
+                    precision: "LOCALITY",
+                },
+                byAddress,
                 4,
             ),
         ).toEqual({
             expectedRevision: 4,
-            geography: {
-                addressText: "Maximilianstraße 1\n  Hinterhaus",
-                country: "DE",
-                subdivision: "DE-BY",
-                postalCode: "80331",
-            },
+            position: { point: { latitude: 48.1, longitude: 11.5 }, precision: "LOCALITY" },
+            geography: null,
         });
     });
 

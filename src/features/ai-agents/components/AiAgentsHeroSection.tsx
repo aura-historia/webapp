@@ -60,7 +60,9 @@ export function AiAgentsHeroSection() {
                                         NAV_FOCUS_CLASS,
                                     )}
                                 >
-                                    {t(`aiAgentsPage.hero.nav.${sectionId}`)}
+                                    <span className="text-box-cap">
+                                        {t(`aiAgentsPage.hero.nav.${sectionId}`)}
+                                    </span>
                                 </a>
                             </li>
                         ))}

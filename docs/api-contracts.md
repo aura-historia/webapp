@@ -99,7 +99,14 @@ admin workflows in [admin workflows](admin-workflows.md).
     carry them. The query keys sit under the overview's key, so overview invalidations refresh
     them too.
   - **Parties the caller may manage** (backend#3174): `GET /v1/me/parties`
-    (`getMyManagedParties`) is generated only; no screen uses it yet.
+    (`getMyManagedParties`) lists the Parties whose locations the caller may manage, with the
+    access basis (`PARTNERSHIP_MEMBER`, `LOCATION_GRANT`). Decision: the partner dashboard's
+    Locations page (#1084) reads it as context only (`useManagedParties`: viewer-scoped
+    `managedParties` root, `no-store`, no retries, nothing cached after the page). The location
+    endpoints stay authoritative: a `?organization=pty_…` link opens that Party even when the
+    list leaves it out, and a `401`/`403`/`404` from them removes everything loaded for it.
+    Administrator authority is not enumerated, so administrators reach other Parties through the
+    admin organization page.
   - **Operator Party on administered ListingSources** (backend#3175): every
     `getMyListingSources` item carries a required `operatorPartyId`. Decision: the source picker
     does not need it, so `mapToOwnListingSource` leaves it out.
@@ -180,8 +187,9 @@ admin workflows in [admin workflows](admin-workflows.md).
     `Retry-After`, any other failure falls back to typing). `AddressSuggestion.ts` maps the
     list (an unknown `kind` becomes `OTHER`, an invalid attribution is dropped and the static
     Amazon Location attribution shown instead). `UserAddressInput.placeId` is sent only while
-    the text still equals the picked label; editing the text drops it. Party-location
-    `placeId` stays generated-only. The UI shows no background status: `PENDING` shows no
+    the text still equals the picked label; editing the text drops it. Party-location writes send
+    `placeId` the same way (#1084): only with `geography.addressText`, never with a position, and
+    on a correction also when a new pick keeps the text unchanged. The UI shows no background status: `PENDING` shows no
     location, every status other than `ACCEPTED` shows "Not located" with a prompt to pick a
     suggestion. The privacy policy and `privateAddress` disclosure describe the processing
     (see [privacy alignment](privacy-policy-alignment.md#geography)).
@@ -782,7 +790,8 @@ To sync a backend revision:
   [#1391](https://github.com/aura-historia/webapp/issues/1391)). The webapp only writes `NONE` or
   `ADDRESS`; `COUNTRY_POSTAL` is read but never offered. Every other geography
   operation is generated-only until its feature slice consumes it (`suggestAddresses` is
-  consumed by the address editor): public discovery (`discoverPartyLocations`) and the non-admin source
+  consumed by the address and location editors, and `getMyManagedParties` by the partner
+  Locations page, [#1084](https://github.com/aura-historia/webapp/issues/1084)): public discovery (`discoverPartyLocations`) and the non-admin source
   defaults (`getSourceLocationDefault`, `assignSourceLocationDefault`,
   `changeSourceLocationDefaultApplicability`, `clearSourceLocationDefault`) and the admin
   geocoding review (`listPartyLocationResolutionReviews`, `getPartyLocationResolution`,

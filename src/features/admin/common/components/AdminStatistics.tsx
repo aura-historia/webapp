@@ -240,7 +240,9 @@ export function AdminScopeSwitch({
                                 FOCUS_CLASS,
                             )}
                         >
-                            {t(`adminStatistics.scopes.${scope}`)}
+                            <span className="text-box-cap">
+                                {t(`adminStatistics.scopes.${scope}`)}
+                            </span>
                             {counts && (
                                 <span
                                     className={cn(

@@ -189,7 +189,7 @@ export function AdminProductListingImagesField({
                     className={cn(SMALL_SECONDARY_PILL_CLASS, "pl-3")}
                 >
                     <Plus aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
-                    {t("adminProductListings.edit.addImage")}
+                    <span className="text-box-cap">{t("adminProductListings.edit.addImage")}</span>
                 </button>
             </div>
         </>

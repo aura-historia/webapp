@@ -143,6 +143,9 @@
     "press": {
       "title": "Presse & Marke | Aura Historia",
       "description": "Pressepaket von Aura Historia: Factsheet mit aktuellen Katalogzahlen, Beschreibungen zum Zitieren, Logos als SVG und PNG, Markenfarben, Schriften und Pressekontakt."
+    },
+    "partnerLocations": {
+      "title": "Ihre Standorte | Aura Historia"
     }
   },
   "validation": {
@@ -2608,7 +2611,8 @@
       "providers": "Anbieter",
       "guides": "Anleitungen",
       "customIntegration": "Eigene API-Integration",
-      "partnerProgram": "Partnerprogramm"
+      "partnerProgram": "Partnerprogramm",
+      "locations": "Standorte"
     },
     "heading": "Partner-<em>Dashboard.</em>",
     "navLabel": "Partner-Dashboard",
@@ -6350,20 +6354,15 @@
       "CORRESPONDENCE_ADDRESS": "Korrespondenzanschrift"
     },
     "sections": {
-      "geography": "Adresse und Region",
-      "position": "Geografischer Punkt",
-      "evidence": "Nachweis"
+      "evidence": "Nachweis",
+      "where": "Ort"
     },
     "fields": {
       "label": "Bezeichnung",
       "roles": "Geschäftliche Rollen",
       "addressText": "Adresse",
-      "country": "Land",
-      "subdivision": "Region (ISO 3166-2)",
-      "postalCode": "Postleitzahl",
       "latitude": "Breitengrad (Dezimalgrad)",
       "longitude": "Längengrad (Dezimalgrad)",
-      "coordinates": "Koordinaten",
       "precision": "Genauigkeitsstufe",
       "accuracyMetres": "Genauigkeit (Meter)",
       "evidenceReference": "Nachweisreferenz",
@@ -6372,14 +6371,17 @@
       "locationId": "Standort-ID",
       "notAsserted": "Nicht angegeben",
       "noRoles": "Keine Rollen",
-      "noGeography": "Keine Adresse oder Region angegeben"
+      "noGeography": "Keine Adresse oder Region angegeben",
+      "locateBy": "Verorten nach",
+      "labelPlaceholder": "Zum Beispiel: Galerie, Maximilianstraße",
+      "choosePrecision": "Auswählen …"
     },
     "hints": {
       "roles": "Rollen beschreiben, wie das Geschäft diesen Standort nutzt. Sie sagen nichts darüber aus, wo Objekte gelagert, versendet oder abgeholt werden.",
-      "geography": "Alle Felder sind optional und werden genau so gespeichert, wie sie eingegeben wurden. Die Adresse wird beim Speichern weder geprüft noch geokodiert.",
       "position": "Optional. Ein Punkt benötigt seine Genauigkeitsstufe; die Anzahl der Nachkommastellen sagt nichts über die Genauigkeit aus.",
       "evidence": "Optionale Referenz auf die Quelle dieser Angaben, etwa eine Dokumentnummer oder Webadresse. Sie wird als Text gespeichert und nie aufgerufen.",
-      "chooseCountry": "Wählen Sie zuerst ein Land"
+      "where": "Verorten Sie diesen Ort über seine Adresse oder über Koordinaten. Ein Standort hat das eine oder das andere.",
+      "addressSearch": "Während Sie tippen, senden wir Ihre Eingabe an Amazon Location Service, um passende Adressen vorzuschlagen; die Vorschläge werden nicht gespeichert. Beim Speichern wird die Adresse mit Amazon Location Service verortet."
     },
     "consequences": {
       "correct": "Eine Korrektur behält die Identität dieses Standorts bei. Listing-Quellen, die ihn als Standard verwenden, behalten ihn; ihre übernommene Angebotsgeografie folgt nach kurzer Zeit den korrigierten Angaben.",
@@ -6390,17 +6392,14 @@
     "editor": {
       "create": {
         "title": "Standort hinzufügen",
-        "description": "Erfassen Sie einen Geschäftsstandort dieser Organisation. Unvollständige Angaben sind zulässig.",
         "submit": "Standort hinzufügen"
       },
       "correct": {
         "title": "Standort korrigieren",
-        "description": "Berichtigen Sie die Angaben zu diesem selben physischen Standort. Unveränderte Abschnitte bleiben erhalten; leeren Sie alle Felder eines Abschnitts, um ihn zu entfernen.",
         "submit": "Korrektur speichern"
       },
       "relocate": {
         "title": "Standort verlegen",
-        "description": "Verwenden Sie dies, wenn das Geschäft an einen anderen Ort umgezogen ist. Geben Sie die Angaben des neuen Standorts ein.",
         "submit": "Verlegung prüfen"
       },
       "unsupportedValues": "Dieser Standort enthält gespeicherte Werte, die diese Anwendung nicht anzeigen kann. Unveränderte Abschnitte behalten sie; wenn Sie einen Abschnitt ändern oder leeren, werden sie ersetzt.",
@@ -6462,10 +6461,6 @@
       "labelRequired": "Geben Sie eine Bezeichnung ein.",
       "labelInvalid": "Die Bezeichnung muss einzeilig sein und darf höchstens 255 UTF-8-Bytes umfassen.",
       "addressTextTooLong": "Die Adresse darf höchstens 4096 UTF-8-Bytes umfassen.",
-      "postalCodeInvalid": "Die Postleitzahl muss einzeilig sein und darf höchstens 64 UTF-8-Bytes umfassen.",
-      "countryInvalid": "Wählen Sie ein Land aus der Liste.",
-      "subdivisionInvalid": "Wählen Sie eine Region aus der Liste.",
-      "subdivisionMismatch": "Die Region muss zum ausgewählten Land gehören.",
       "latitudeInvalid": "Geben Sie einen Breitengrad zwischen -90 und 90 ein.",
       "longitudeInvalid": "Geben Sie einen Längengrad zwischen -180 und 180 ein.",
       "precisionRequired": "Wählen Sie die Genauigkeitsstufe dieses Punkts.",
@@ -6487,7 +6482,14 @@
         "ACTIVE": "Berechtigt",
         "RETIRED": "Nicht berechtigt",
         "UNKNOWN": "Nicht bestimmt"
-      }
+      },
+      "locatedBy": "Verortet über",
+      "byAddress": "Adresse",
+      "byCoordinates": "Koordinaten · {{point}}"
+    },
+    "locateBy": {
+      "address": "Adresse suchen",
+      "coordinates": "Koordinaten eingeben"
     }
   },
   "comparison": {
@@ -7776,5 +7778,47 @@
       "priceChanged": "Preis geändert",
       "availabilityChanged": "Verfügbarkeit geändert"
     }
+  },
+  "partnerLocations": {
+    "heading": "Ihre <em>Standorte.</em>",
+    "lead": "Halten Sie fest, wo die Organisationen, die Sie verwalten, geschäftlich tätig sind. Aktive Standorte können in Suchergebnissen erscheinen; Adressen, Nachweise und Verwaltungsangaben bleiben privat.",
+    "loading": "Ihre Organisationen werden geladen.",
+    "organization": "Organisation",
+    "nameUnavailable": "Name nicht verfügbar",
+    "accessLabel": "Ihr Zugriff",
+    "access": {
+      "PARTNERSHIP_MEMBER": "Mitglied der Partnerschaft",
+      "LOCATION_GRANT": "Standortzugriff"
+    },
+    "switchOrganization": "Organisation wechseln",
+    "organizationsTitle": "Organisationen, die Sie verwalten",
+    "showMore": "Weitere Organisationen anzeigen",
+    "loadingMore": "Wird geladen …",
+    "loadMoreError": "Weitere Organisationen konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "close": "Schließen",
+    "public": {
+      "title": "Öffentlich, solange aktiv",
+      "point": "Der geografische Punkt der Adresse oder Ihre Koordinaten",
+      "region": "Land und Region",
+      "search": "Verwendet in Suchergebnissen und der Umkreissuche",
+      "note": "Legen Sie einen Standort still, um ihn aus öffentlichen Ergebnissen zu entfernen; die Aktualisierung kann kurze Zeit dauern."
+    },
+    "private": {
+      "title": "Nur für berechtigte Personen",
+      "address": "Die vollständige Adresse",
+      "evidence": "Nachweise",
+      "managers": "Wer diese Standorte verwaltet"
+    },
+    "accessNote": "Sie können diese Standorte verwalten, weil Sie Mitglied der Partnerschaft der Organisation sind oder Aura Historia Ihnen Standortzugriff gegeben hat. Nur Aura Historia kann ändern, wer sie verwaltet.",
+    "emptyHeading": "Noch keine Standorte <em>zu verwalten.</em>",
+    "emptyDescription": "Standorte erscheinen hier, wenn Sie Mitglied der aktiven Partnerschaft einer Organisation sind oder Aura Historia Ihnen Zugriff auf die Standorte einer Organisation gibt.",
+    "viewApplications": "Anträge ansehen",
+    "loadErrorHeading": "Ihre Organisationen <em>konnten nicht geladen werden.</em>",
+    "loadError": "Die Standortverwaltung ist vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze erneut.",
+    "noLocationsHeading": "Noch keine Standorte <em>erfasst.</em>",
+    "noLocationsDescription": "Fügen Sie die Orte hinzu, an denen diese Organisation geschäftlich tätig ist. Eine Bezeichnung genügt für den Anfang; alles andere kann folgen.",
+    "accessEndedHeading": "Sie können diese Standorte <em>nicht mehr verwalten.</em>",
+    "accessEndedDescription": "Ihr Zugriff ist beendet oder die Organisation ist nicht mehr verfügbar. Die zuvor angezeigten Standorte wurden von dieser Seite entfernt.",
+    "backToOrganizations": "Zurück zu Ihren Organisationen"
   }
 }

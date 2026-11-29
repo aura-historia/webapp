@@ -479,8 +479,8 @@ export function RegionPlaces({
                                     : "text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
                             )}
                         >
-                            {chip.name}
-                            <span className="font-mono text-[10px] tracking-[0.08em] opacity-70">
+                            <span className="text-box-cap">{chip.name}</span>
+                            <span className="text-box-cap font-mono text-[10px] tracking-[0.08em] opacity-70">
                                 {chip.code}
                             </span>
                             <button
@@ -926,7 +926,7 @@ function OriginProblem({
                     FILTER_FOCUS_CLASS,
                 )}
             >
-                {t("search.location.useLocationAgain")}
+                <span className="text-box-cap">{t("search.location.useLocationAgain")}</span>
             </button>
         );
     } else if (origin.problem === "signedOut") {

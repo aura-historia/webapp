@@ -38,6 +38,7 @@ export type PageMetaKey =
     | "partnerApplications"
     | "partnerAccessTokens"
     | "partnerListingSources"
+    | "partnerLocations"
     | "compareArtsy"
     | "compareBarnebys"
     | "compareInvaluable"
@@ -132,6 +133,9 @@ const PAGE_META_KEYS: Record<PageMetaKey, { title: string; description?: string 
     },
     partnerListingSources: {
         title: "meta.partnerListingSources.title",
+    },
+    partnerLocations: {
+        title: "meta.partnerLocations.title",
     },
     compareArtsy: {
         title: "meta.compareArtsy.title",

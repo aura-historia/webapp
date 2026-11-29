@@ -293,7 +293,9 @@ function Breakdown({
                     onClick={() => setExpanded((open) => !open)}
                     className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
                 >
-                    {expanded ? t("adminStatistics.listingSources.showFewer") : showAllLabel}
+                    <span className="text-box-cap">
+                        {expanded ? t("adminStatistics.listingSources.showFewer") : showAllLabel}
+                    </span>
                     <ChevronDown
                         aria-hidden="true"
                         className={cn("size-[13px]", expanded && "rotate-180")}

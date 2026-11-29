@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { PartyLocationData } from "@/client";
@@ -11,12 +12,14 @@ const api = vi.hoisted(() => ({
     create: vi.fn(),
     correct: vi.fn(),
     lifecycle: vi.fn(),
+    suggest: vi.fn(),
 }));
 vi.mock("@/client", () => ({
     listPartyLocations: api.list,
     createPartyLocation: api.create,
     correctPartyLocation: api.correct,
     setPartyLocationLifecycle: api.lifecycle,
+    suggestAddresses: api.suggest,
 }));
 vi.mock("@tanstack/react-router", () => ({
     Link: ({ children }: { children: ReactNode }) => <a href="/privacy">{children}</a>,
@@ -42,13 +45,25 @@ const lost = () => ({ error: {}, response: undefined });
 /** Serves these locations from now on, as the backend would after a change. */
 const serve = (...items: PartyLocationData[]) => api.list.mockResolvedValue(ok({ items }));
 
-function renderWorkspace() {
+function renderWorkspace(props: { readonly showLocationIds?: boolean } = {}) {
     const client = new QueryClient();
     render(
         <QueryClientProvider client={client}>
-            <PartyLocationWorkspace scope={scope} />
+            <PartyLocationWorkspace scope={scope} {...props} />
         </QueryClientProvider>,
     );
+}
+
+/** The value of one card row, found by its label. */
+function rowValue(card: HTMLElement, label: string) {
+    return within(card).getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+}
+
+function card(label: string) {
+    const heading = screen.getByRole("heading", { name: label });
+    const article = heading.closest("article");
+    if (!article) throw new Error(`No card for ${label}`);
+    return article;
 }
 
 async function renderLoaded() {
@@ -58,8 +73,10 @@ async function renderLoaded() {
 
 describe("PartyLocationWorkspace", () => {
     beforeEach(() => {
-        vi.clearAllMocks();
+        // Resets one-time implementations too, so a failing test cannot leak them into the next.
+        vi.resetAllMocks();
         serve(dto());
+        api.suggest.mockResolvedValue(failure(503));
     });
 
     it("hides locations when the viewer is not authorized", async () => {
@@ -129,7 +146,11 @@ describe("PartyLocationWorkspace", () => {
         ).toBeInTheDocument();
         const label = screen.getByLabelText(t("partyLocations.fields.label"));
         expect(label).toHaveValue("Showroom");
-        expect(screen.getByLabelText(t("partyLocations.fields.country"))).toHaveValue("");
+        // A relocation starts from an empty address, searched as the user types.
+        expect(
+            screen.getByRole("radio", { name: t("partyLocations.locateBy.address") }),
+        ).toBeChecked();
+        expect(screen.getByLabelText(t("partyLocations.fields.addressText"))).toHaveValue("");
         fireEvent.change(label, { target: { value: "New showroom" } });
         fireEvent.change(screen.getByLabelText(t("partyLocations.fields.addressText")), {
             target: { value: "Rue 1" },
@@ -387,5 +408,174 @@ describe("PartyLocationWorkspace", () => {
 
         expect(await screen.findByText(t("partyLocations.editor.noChanges"))).toBeInTheDocument();
         expect(api.correct).not.toHaveBeenCalled();
+    });
+
+    describe("cards", () => {
+        it("says a location is located by its address and leaves out an unrecorded region", async () => {
+            serve(
+                dto({
+                    geography: {
+                        referenceRelease: "iso-codes-4.20.1",
+                        addressText: "Maximilianstraße 1\n80539 München",
+                    },
+                }),
+            );
+            await renderLoaded();
+
+            const showroom = card("Showroom");
+            expect(rowValue(showroom, t("partyLocations.card.locatedBy"))).toBe(
+                t("partyLocations.card.byAddress"),
+            );
+            expect(within(showroom).queryByText(t("partyLocations.card.countryRegion"))).toBeNull();
+            expect(within(showroom).getByText(/Maximilianstraße 1/)).toBeInTheDocument();
+        });
+
+        it("says a location is located by its coordinates with the point", async () => {
+            serve(
+                dto({
+                    geography: undefined,
+                    position: {
+                        latitudeDegrees: 48.1394,
+                        longitudeDegrees: 11.5843,
+                        precision: "PREMISES",
+                        accuracyMetres: 25,
+                    },
+                }),
+            );
+            await renderLoaded();
+
+            const locatedBy = rowValue(card("Showroom"), t("partyLocations.card.locatedBy"));
+            expect(locatedBy).toMatch(/^Koordinaten · /);
+            expect(locatedBy).toContain(`${t("partyLocations.precisions.PREMISES")}, ±25 m`);
+        });
+
+        it("shows a stored country and marks a location without address or point", async () => {
+            await renderLoaded();
+
+            const showroom = card("Showroom");
+            expect(rowValue(showroom, t("partyLocations.card.locatedBy"))).toBe(
+                t("partyLocations.fields.notAsserted"),
+            );
+            expect(rowValue(showroom, t("partyLocations.card.countryRegion"))).toBe("Deutschland");
+        });
+
+        it("hides the location ID unless asked to show it", async () => {
+            await renderLoaded();
+
+            expect(screen.queryByText(t("partyLocations.fields.locationId"))).toBeNull();
+            expect(screen.queryByText("ploc_1")).toBeNull();
+        });
+
+        it("shows the location ID when asked to", async () => {
+            renderWorkspace({ showLocationIds: true });
+            await screen.findByRole("heading", { name: "Showroom" });
+
+            expect(rowValue(card("Showroom"), t("partyLocations.fields.locationId"))).toBe(
+                "ploc_1",
+            );
+        });
+    });
+
+    describe("locating a new location", () => {
+        const PICKED = "Maximilianstraße 1, 80539 München";
+
+        beforeEach(() => {
+            api.suggest.mockResolvedValue(
+                ok({
+                    suggestions: [{ placeId: "place-1", label: PICKED, kind: "ADDRESS" }],
+                    attribution: { provider: "Esri", attributionUrl: "https://www.esri.com" },
+                }),
+            );
+            api.create.mockImplementation(async () => {
+                const created = dto({ id: "ploc_2", label: "Gallery", revision: 1 });
+                serve(dto(), created);
+                return ok(created, 201);
+            });
+        });
+
+        async function openCreateAndPick() {
+            await renderLoaded();
+            fireEvent.click(
+                screen.getByRole("button", { name: t("partyLocations.actions.create") }),
+            );
+            fireEvent.change(screen.getByLabelText(t("partyLocations.fields.label")), {
+                target: { value: "Gallery" },
+            });
+            const address = screen.getByRole("combobox", {
+                name: t("partyLocations.fields.addressText"),
+            });
+            fireEvent.focus(address);
+            fireEvent.change(address, { target: { value: "Maximilian" } });
+            // Suggestions are requested after the debounce.
+            fireEvent.click(
+                await screen.findByRole(
+                    "option",
+                    { name: /Maximilianstraße 1/ },
+                    { timeout: 2000 },
+                ),
+            );
+            expect(address).toHaveValue(PICKED);
+            expect(api.suggest.mock.calls.at(-1)?.[0].body).toEqual({
+                query: "Maximilian",
+                language: "de",
+            });
+        }
+
+        it("sends the picked suggestion's place ID with the address", async () => {
+            await openCreateAndPick();
+
+            fireEvent.click(
+                screen.getByRole("button", { name: t("partyLocations.editor.create.submit") }),
+            );
+
+            await waitFor(() => expect(api.create).toHaveBeenCalledTimes(1));
+            expect(api.create.mock.calls[0][0].body).toEqual({
+                label: "Gallery",
+                roles: [],
+                geography: { referenceRelease: "iso-codes-4.20.1", addressText: PICKED },
+                placeId: "place-1",
+            });
+        });
+
+        it("sends only the position after switching to coordinates", async () => {
+            const user = userEvent.setup();
+            await openCreateAndPick();
+
+            fireEvent.click(
+                screen.getByRole("radio", { name: t("partyLocations.locateBy.coordinates") }),
+            );
+            expect(
+                screen.queryByRole("combobox", { name: t("partyLocations.fields.addressText") }),
+            ).toBeNull();
+            fireEvent.change(screen.getByLabelText(t("partyLocations.fields.latitude")), {
+                target: { value: "48,1394" },
+            });
+            fireEvent.change(screen.getByLabelText(t("partyLocations.fields.longitude")), {
+                target: { value: "11.5843" },
+            });
+            await user.click(screen.getByLabelText(t("partyLocations.fields.precision")));
+            await user.click(
+                await screen.findByRole("option", {
+                    name: t("partyLocations.precisions.PREMISES"),
+                }),
+            );
+            fireEvent.click(
+                screen.getByRole("button", { name: t("partyLocations.editor.create.submit") }),
+            );
+
+            await waitFor(() => expect(api.create).toHaveBeenCalledTimes(1));
+            const body = api.create.mock.calls[0][0].body;
+            expect(body).toEqual({
+                label: "Gallery",
+                roles: [],
+                position: {
+                    latitudeDegrees: 48.1394,
+                    longitudeDegrees: 11.5843,
+                    precision: "PREMISES",
+                },
+            });
+            expect(body).not.toHaveProperty("geography");
+            expect(body).not.toHaveProperty("placeId");
+        });
     });
 });

@@ -12,7 +12,7 @@ import {
     type PartyLocationScope,
     usePartyLocationList,
 } from "../api/usePartyLocations.ts";
-import { formatPartyLocationRegion } from "../lib/partyLocationSummary.ts";
+import { formatPartyLocationPlace } from "../lib/partyLocationSummary.ts";
 
 /**
  * Chooses one active location of a Party, for example as a listing-source default. Retired
@@ -53,7 +53,7 @@ export function PartyLocationSelector({
                     onClick={() => query.refetch()}
                     className={SMALL_SECONDARY_PILL_CLASS}
                 >
-                    {t("partyLocations.actions.retry")}
+                    <span className="text-box-cap">{t("partyLocations.actions.retry")}</span>
                 </button>
             </div>
         );
@@ -97,7 +97,7 @@ export function PartyLocationSelector({
                                     {location.label}
                                 </span>
                                 <span id={`${id}-region`} className="text-meta text-ink-secondary">
-                                    {formatPartyLocationRegion(location, i18n.language, t)}
+                                    {formatPartyLocationPlace(location, i18n.language, t)}
                                 </span>
                             </span>
                         </label>
@@ -110,9 +110,11 @@ export function PartyLocationSelector({
                         onClick={() => query.fetchNextPage()}
                         className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
                     >
-                        {query.isFetchingNextPage
-                            ? t("partyLocations.list.loadingMore")
-                            : t("partyLocations.list.loadMore")}
+                        <span className="text-box-cap">
+                            {query.isFetchingNextPage
+                                ? t("partyLocations.list.loadingMore")
+                                : t("partyLocations.list.loadMore")}
+                        </span>
                     </button>
                 )}
             </div>

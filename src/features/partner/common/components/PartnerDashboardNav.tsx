@@ -6,6 +6,7 @@ import {
     FileText,
     KeyRound,
     LayoutGrid,
+    MapPin,
     Store,
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
@@ -23,6 +24,7 @@ type SectionPath =
     | "/$lng/partners"
     | "/$lng/partners/applications"
     | "/$lng/partners/shop-access"
+    | "/$lng/partners/locations"
     | "/$lng/partners/access-tokens";
 
 type Section = {
@@ -49,6 +51,11 @@ const SECTIONS: readonly Section[] = [
         to: "/$lng/partners/shop-access",
         labelKey: "partnerDashboard.nav.providers",
         icon: Store,
+    },
+    {
+        to: "/$lng/partners/locations",
+        labelKey: "partnerDashboard.nav.locations",
+        icon: MapPin,
     },
     {
         to: "/$lng/partners/access-tokens",

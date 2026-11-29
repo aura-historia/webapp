@@ -259,7 +259,9 @@ function StepsSection({ data }: { readonly data: OverviewData }) {
                             from="/$lng"
                             className={SMALL_SECONDARY_PILL_CLASS}
                         >
-                            {t("partnerProgram.integrations.customApi.title")}
+                            <span className="text-box-cap">
+                                {t("partnerProgram.integrations.customApi.title")}
+                            </span>
                             <ArrowRight aria-hidden="true" className="size-3" strokeWidth={1.8} />
                         </Link>
                     </div>
@@ -417,7 +419,7 @@ function StepAction({
                 FOCUS_CLASS,
             )}
         >
-            {children}
+            <span className="text-box-cap">{children}</span>
         </Link>
     );
 }
@@ -431,7 +433,7 @@ function ExternalChip({ href, children }: { readonly href: string; readonly chil
             rel="noopener noreferrer"
             className={SMALL_SECONDARY_PILL_CLASS}
         >
-            {children}
+            <span className="text-box-cap">{children}</span>
             <ArrowUpRight aria-hidden="true" className="size-3" strokeWidth={1.8} />
             <span className="sr-only">{t("partnerProgram.integrations.newTab")}</span>
         </a>

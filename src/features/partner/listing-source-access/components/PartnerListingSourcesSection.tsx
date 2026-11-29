@@ -178,7 +178,7 @@ function ProviderCard({ source }: { readonly source: OwnListingSource }) {
                 from="/$lng"
                 className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
             >
-                {t("partnerListingSources.publicPage")}
+                <span className="text-box-cap">{t("partnerListingSources.publicPage")}</span>
                 <ArrowRight aria-hidden="true" className="size-[13px]" strokeWidth={1.8} />
             </Link>
         </li>

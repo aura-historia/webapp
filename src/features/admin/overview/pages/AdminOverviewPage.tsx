@@ -412,7 +412,9 @@ function OverviewContent({
                                         params={{ lng: language }}
                                         className={cn(ADMIN_SMALL_PRIMARY_CLASS, "h-9 px-3.5")}
                                     >
-                                        {t("adminOverview.contentNotices.review")}
+                                        <span className="text-box-cap">
+                                            {t("adminOverview.contentNotices.review")}
+                                        </span>
                                     </Link>
                                 </div>
                             )}
@@ -455,7 +457,9 @@ function OverviewContent({
                                         params={{ lng: language }}
                                         className={cn(ADMIN_SMALL_PRIMARY_CLASS, "h-9 px-3.5")}
                                     >
-                                        {t("adminOverview.applications.review")}
+                                        <span className="text-box-cap">
+                                            {t("adminOverview.applications.review")}
+                                        </span>
                                     </Link>
                                 </div>
                             )}

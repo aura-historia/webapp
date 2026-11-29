@@ -8,6 +8,7 @@ const SECTIONS = [
     ["Übersicht", "/de/partners"],
     ["Partner-Anträge", "/de/partners/applications"],
     ["Anbieter", "/de/partners/shop-access"],
+    ["Standorte", "/de/partners/locations"],
     ["Zugriffstoken", "/de/partners/access-tokens"],
 ] as const;
 

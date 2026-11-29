@@ -195,12 +195,12 @@ export function NotificationChange({
         <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex h-[30px] items-center gap-2 rounded-pill px-3 text-meta text-ink-muted shadow-[inset_0_0_0_1px_var(--line)]">
                 <StatusDot tone={fromTone} />
-                <s>{parts.from}</s>
+                <s className="text-box-cap">{parts.from}</s>
             </span>
             <ChangeArrow size={size} />
             <span className="inline-flex h-[30px] items-center gap-2 rounded-pill px-3 text-meta font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]">
                 <StatusDot tone={toTone} />
-                {parts.to}
+                <span className="text-box-cap">{parts.to}</span>
             </span>
         </div>
     );

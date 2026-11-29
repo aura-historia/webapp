@@ -324,7 +324,9 @@ export function AdminShareList({
                     onClick={() => setExpanded((value) => !value)}
                     className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
                 >
-                    {expanded ? t("adminStatistics.showFewer") : showAllLabel(rows.length)}
+                    <span className="text-box-cap">
+                        {expanded ? t("adminStatistics.showFewer") : showAllLabel(rows.length)}
+                    </span>
                     <ChevronDown
                         aria-hidden="true"
                         className={cn("size-[13px]", expanded && "rotate-180")}

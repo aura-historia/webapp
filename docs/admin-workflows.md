@@ -174,11 +174,18 @@ Routes: `/$lng/admin/parties` (directory) and `/$lng/admin/parties/$partyId` (or
   with `no-store`, the query signal and no retries under the viewer-scoped `partyLocations` root.
   List pages carry every protected field, so cards render from the list and saved locations
   replace their loaded entry before the list refetches.
-- Locations may be partial or unresolved. The editor keeps address and postal text verbatim,
-  offers ISO countries and subdivisions from the pinned release, requires explicit precision for
-  a point, and stores evidence as an opaque reference. Roles describe business use only. The
-  `publicPartyLocation` disclosure appears on every form, and each card states whether the
-  location is publicly eligible.
+- Locations may be partial or unresolved: a label alone is enough. The editor places a location
+  either by its address or by coordinates, never both (#1084). The address is the same
+  search-as-you-type field as saved addresses (`AddressSearchField`); a picked suggestion sends
+  its `placeId` while the text still equals its label, and the backend locates the address. The
+  editor asks for no country, region or postal code: a location recorded earlier keeps them
+  until its address changes, and its card shows them in a "Country · region" row. Coordinates
+  need an explicit precision. Switching to the other way clears what the location had in the
+  way left behind (`geography` or `position` is sent as `null`); otherwise the hidden part is left
+  unchanged. Evidence is an opaque reference and roles describe business use only. The
+  `publicPartyLocation` disclosure appears on every form, the dialog names the organization as
+  its eyebrow, and each card says how the location is placed ("Located by") and whether it is
+  publicly eligible. Only the admin page shows the location ID.
 - Correction (`SAME_SITE`), relocation, retirement and restoration are separate actions on each
   card. Relocation is a create with `relocates` (new ID; the old location is retired atomically)
   and needs confirmation, as do lifecycle changes. Each action shows its consequence for public
