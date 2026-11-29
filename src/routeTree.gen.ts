@@ -55,6 +55,7 @@ import { Route as LngAuthOauthAuthorizeRouteImport } from './routes/$lng._auth.o
 import { Route as LngAuthPartnersIndexRouteImport } from './routes/$lng._auth.partners.index'
 import { Route as LngAuthPartnersAccessTokensRouteImport } from './routes/$lng._auth.partners.access-tokens'
 import { Route as LngAuthPartnersApplicationsRouteImport } from './routes/$lng._auth.partners.applications'
+import { Route as LngAuthPartnersLocationsRouteImport } from './routes/$lng._auth.partners.locations'
 import { Route as LngAuthPartnersShopAccessRouteImport } from './routes/$lng._auth.partners.shop-access'
 import { Route as LngShopsShopSlugIdIndexRouteImport } from './routes/$lng.shops.$shopSlugId.index'
 import { Route as ApiOauthAuthorizeApproveRouteImport } from './routes/api.oauth.authorize.approve'
@@ -316,6 +317,12 @@ const LngAuthPartnersApplicationsRoute =
     path: '/applications',
     getParentRoute: () => LngAuthPartnersRoute,
   } as any)
+const LngAuthPartnersLocationsRoute =
+  LngAuthPartnersLocationsRouteImport.update({
+    id: '/locations',
+    path: '/locations',
+    getParentRoute: () => LngAuthPartnersRoute,
+  } as any)
 const LngAuthPartnersShopAccessRoute =
   LngAuthPartnersShopAccessRouteImport.update({
     id: '/shop-access',
@@ -486,6 +493,7 @@ export interface FileRoutesByFullPath {
   '/$lng/oauth/authorize': typeof LngAuthOauthAuthorizeRoute
   '/$lng/partners/access-tokens': typeof LngAuthPartnersAccessTokensRoute
   '/$lng/partners/applications': typeof LngAuthPartnersApplicationsRoute
+  '/$lng/partners/locations': typeof LngAuthPartnersLocationsRoute
   '/$lng/partners/shop-access': typeof LngAuthPartnersShopAccessRoute
   '/api/oauth/authorize/approve': typeof ApiOauthAuthorizeApproveRoute
   '/$lng/admin/': typeof LngAuthAdminIndexRoute
@@ -550,6 +558,7 @@ export interface FileRoutesByTo {
   '/$lng/oauth/authorize': typeof LngAuthOauthAuthorizeRoute
   '/$lng/partners/access-tokens': typeof LngAuthPartnersAccessTokensRoute
   '/$lng/partners/applications': typeof LngAuthPartnersApplicationsRoute
+  '/$lng/partners/locations': typeof LngAuthPartnersLocationsRoute
   '/$lng/partners/shop-access': typeof LngAuthPartnersShopAccessRoute
   '/api/oauth/authorize/approve': typeof ApiOauthAuthorizeApproveRoute
   '/$lng/admin': typeof LngAuthAdminIndexRoute
@@ -620,6 +629,7 @@ export interface FileRoutesById {
   '/$lng/_auth/oauth/authorize': typeof LngAuthOauthAuthorizeRoute
   '/$lng/_auth/partners/access-tokens': typeof LngAuthPartnersAccessTokensRoute
   '/$lng/_auth/partners/applications': typeof LngAuthPartnersApplicationsRoute
+  '/$lng/_auth/partners/locations': typeof LngAuthPartnersLocationsRoute
   '/$lng/_auth/partners/shop-access': typeof LngAuthPartnersShopAccessRoute
   '/api/oauth/authorize/approve': typeof ApiOauthAuthorizeApproveRoute
   '/$lng/_auth/admin/': typeof LngAuthAdminIndexRoute
@@ -690,6 +700,7 @@ export interface FileRouteTypes {
     | '/$lng/oauth/authorize'
     | '/$lng/partners/access-tokens'
     | '/$lng/partners/applications'
+    | '/$lng/partners/locations'
     | '/$lng/partners/shop-access'
     | '/api/oauth/authorize/approve'
     | '/$lng/admin/'
@@ -754,6 +765,7 @@ export interface FileRouteTypes {
     | '/$lng/oauth/authorize'
     | '/$lng/partners/access-tokens'
     | '/$lng/partners/applications'
+    | '/$lng/partners/locations'
     | '/$lng/partners/shop-access'
     | '/api/oauth/authorize/approve'
     | '/$lng/admin'
@@ -823,6 +835,7 @@ export interface FileRouteTypes {
     | '/$lng/_auth/oauth/authorize'
     | '/$lng/_auth/partners/access-tokens'
     | '/$lng/_auth/partners/applications'
+    | '/$lng/_auth/partners/locations'
     | '/$lng/_auth/partners/shop-access'
     | '/api/oauth/authorize/approve'
     | '/$lng/_auth/admin/'
@@ -1183,6 +1196,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LngAuthPartnersApplicationsRouteImport
       parentRoute: typeof LngAuthPartnersRoute
     }
+    '/$lng/_auth/partners/locations': {
+      id: '/$lng/_auth/partners/locations'
+      path: '/locations'
+      fullPath: '/$lng/partners/locations'
+      preLoaderRoute: typeof LngAuthPartnersLocationsRouteImport
+      parentRoute: typeof LngAuthPartnersRoute
+    }
     '/$lng/_auth/partners/shop-access': {
       id: '/$lng/_auth/partners/shop-access'
       path: '/shop-access'
@@ -1384,6 +1404,7 @@ const LngAuthAdminRouteWithChildren = LngAuthAdminRoute._addFileChildren(
 interface LngAuthPartnersRouteChildren {
   LngAuthPartnersAccessTokensRoute: typeof LngAuthPartnersAccessTokensRoute
   LngAuthPartnersApplicationsRoute: typeof LngAuthPartnersApplicationsRoute
+  LngAuthPartnersLocationsRoute: typeof LngAuthPartnersLocationsRoute
   LngAuthPartnersShopAccessRoute: typeof LngAuthPartnersShopAccessRoute
   LngAuthPartnersIndexRoute: typeof LngAuthPartnersIndexRoute
 }
@@ -1391,6 +1412,7 @@ interface LngAuthPartnersRouteChildren {
 const LngAuthPartnersRouteChildren: LngAuthPartnersRouteChildren = {
   LngAuthPartnersAccessTokensRoute: LngAuthPartnersAccessTokensRoute,
   LngAuthPartnersApplicationsRoute: LngAuthPartnersApplicationsRoute,
+  LngAuthPartnersLocationsRoute: LngAuthPartnersLocationsRoute,
   LngAuthPartnersShopAccessRoute: LngAuthPartnersShopAccessRoute,
   LngAuthPartnersIndexRoute: LngAuthPartnersIndexRoute,
 }

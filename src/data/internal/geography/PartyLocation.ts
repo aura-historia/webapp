@@ -106,6 +106,11 @@ export type CreatePartyLocationInput = {
     readonly evidence?: PartyLocationEvidenceInput;
     /** Relocation: creates a new location and retires this one atomically. */
     readonly relocates?: { readonly id: string; readonly revision: number };
+    /**
+     * The picked address suggestion for `geography.addressText`, located exactly by the backend.
+     * Ignored there when a position is given or there is no address text.
+     */
+    readonly placeId?: string;
 };
 
 /**
@@ -119,6 +124,8 @@ export type CorrectPartyLocationInput = {
     readonly geography?: GeographicAssertionsInput | null;
     readonly position?: GeographicPosition | null;
     readonly evidence?: PartyLocationEvidenceInput | null;
+    /** A newly picked address suggestion for `geography.addressText`; see the create input. */
+    readonly placeId?: string;
 };
 
 export type PartyLocationValidationError =
@@ -218,6 +225,7 @@ export function mapToBackendCreatePartyLocation(
         ...(input.relocates
             ? { relocates: { id: input.relocates.id, revision: input.relocates.revision } }
             : {}),
+        ...(input.placeId && input.geography?.addressText ? { placeId: input.placeId } : {}),
     };
 }
 
@@ -237,6 +245,7 @@ export function mapToBackendCorrectPartyLocation(
             ? {}
             : { position: position && mapToBackendGeographicPosition(position) }),
         ...(evidence === undefined ? {} : { evidence: evidence && mapToBackendEvidence(evidence) }),
+        ...(input.placeId && geography?.addressText ? { placeId: input.placeId } : {}),
     };
 }
 

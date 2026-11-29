@@ -143,6 +143,9 @@
     "press": {
       "title": "Prensa y marca | Aura Historia",
       "description": "Kit de prensa de Aura Historia: ficha informativa con las cifras actuales del catálogo, descripciones para citar, logotipos en SVG y PNG, colores de marca, tipografías y contacto de prensa."
+    },
+    "partnerLocations": {
+      "title": "Sus ubicaciones | Aura Historia"
     }
   },
   "validation": {
@@ -3289,7 +3292,8 @@
       "providers": "Proveedores",
       "guides": "Guías",
       "customIntegration": "Integración API propia",
-      "partnerProgram": "Programa de socios"
+      "partnerProgram": "Programa de socios",
+      "locations": "Ubicaciones"
     },
     "heading": "Panel de <em>socios.</em>",
     "navLabel": "Panel de socios",
@@ -6348,20 +6352,15 @@
       "CORRESPONDENCE_ADDRESS": "Dirección de correspondencia"
     },
     "sections": {
-      "geography": "Dirección y región",
-      "position": "Punto geográfico",
-      "evidence": "Justificante"
+      "evidence": "Justificante",
+      "where": "Dónde"
     },
     "fields": {
       "label": "Nombre",
       "roles": "Funciones comerciales",
       "addressText": "Dirección",
-      "country": "País",
-      "subdivision": "Región (ISO 3166-2)",
-      "postalCode": "Código postal",
       "latitude": "Latitud (grados decimales)",
       "longitude": "Longitud (grados decimales)",
-      "coordinates": "Coordenadas",
       "precision": "Nivel de precisión",
       "accuracyMetres": "Exactitud (metros)",
       "evidenceReference": "Referencia del justificante",
@@ -6370,14 +6369,17 @@
       "locationId": "ID de la ubicación",
       "notAsserted": "No indicado",
       "noRoles": "Sin funciones",
-      "noGeography": "No se ha indicado dirección ni región"
+      "noGeography": "No se ha indicado dirección ni región",
+      "locateBy": "Ubicar por",
+      "labelPlaceholder": "Por ejemplo: Galería, Maximilianstraße",
+      "choosePrecision": "Elegir…"
     },
     "hints": {
       "roles": "Las funciones describen cómo usa el negocio esta ubicación. No indican dónde se guardan, desde dónde se envían ni dónde se recogen los objetos.",
-      "geography": "Todos los campos son opcionales y se guardan tal como se introducen. La dirección no se verifica ni se geocodifica al guardar.",
       "position": "Opcional. Un punto necesita su nivel de precisión; el número de decimales no indica exactitud.",
       "evidence": "Referencia opcional al origen de estos datos, como un número de documento o una dirección web. Se guarda como texto y nunca se abre.",
-      "chooseCountry": "Elija primero un país"
+      "where": "Ubique este lugar por su dirección o por coordenadas. Una ubicación tiene una cosa o la otra.",
+      "addressSearch": "Mientras escribe, enviamos su texto a Amazon Location Service para sugerir direcciones; las sugerencias no se guardan. Al guardar, la dirección se ubica con Amazon Location Service."
     },
     "consequences": {
       "correct": "La corrección conserva la identidad de esta ubicación. Las fuentes de anuncios que la usan como predeterminada la mantienen, y su geografía heredada sigue los datos corregidos tras un breve intervalo.",
@@ -6388,17 +6390,14 @@
     "editor": {
       "create": {
         "title": "Añadir ubicación",
-        "description": "Registre una ubicación comercial de esta organización. Se admiten datos parciales.",
         "submit": "Añadir ubicación"
       },
       "correct": {
         "title": "Corregir ubicación",
-        "description": "Corrija los datos de esta misma ubicación física. Las secciones sin cambios se conservan; vaciar todos los campos de una sección la elimina.",
         "submit": "Guardar corrección"
       },
       "relocate": {
         "title": "Trasladar ubicación",
-        "description": "Úselo cuando el negocio se haya mudado a otro lugar. Introduzca los datos de la nueva ubicación.",
         "submit": "Revisar traslado"
       },
       "unsupportedValues": "Esta ubicación tiene valores guardados que esta aplicación no puede mostrar. Las secciones que no cambie los conservan; si cambia o vacía una sección, se sustituyen.",
@@ -6460,10 +6459,6 @@
       "labelRequired": "Introduzca un nombre.",
       "labelInvalid": "El nombre debe ocupar una sola línea y tener como máximo 255 bytes UTF-8.",
       "addressTextTooLong": "La dirección puede tener como máximo 4096 bytes UTF-8.",
-      "postalCodeInvalid": "El código postal debe ocupar una sola línea y tener como máximo 64 bytes UTF-8.",
-      "countryInvalid": "Elija un país de la lista.",
-      "subdivisionInvalid": "Elija una región de la lista.",
-      "subdivisionMismatch": "La región debe pertenecer al país seleccionado.",
       "latitudeInvalid": "Introduzca una latitud entre -90 y 90.",
       "longitudeInvalid": "Introduzca una longitud entre -180 y 180.",
       "precisionRequired": "Elija el nivel de precisión de este punto.",
@@ -6485,7 +6480,14 @@
         "ACTIVE": "Apta",
         "RETIRED": "No apta",
         "UNKNOWN": "Sin determinar"
-      }
+      },
+      "locatedBy": "Ubicada por",
+      "byAddress": "Dirección",
+      "byCoordinates": "Coordenadas · {{point}}"
+    },
+    "locateBy": {
+      "address": "Buscar la dirección",
+      "coordinates": "Introducir coordenadas"
     }
   },
   "comparison": {
@@ -7495,5 +7497,47 @@
       },
       "emptyNote": "No se ha medido ningún anuncio activo de este tipo."
     }
+  },
+  "partnerLocations": {
+    "heading": "Sus <em>ubicaciones.</em>",
+    "lead": "Registre dónde desarrollan su actividad las organizaciones que gestiona. Las ubicaciones activas pueden aparecer en los resultados de búsqueda; las direcciones, los justificantes y los datos de gestión siguen siendo privados.",
+    "loading": "Cargando sus organizaciones.",
+    "organization": "Organización",
+    "nameUnavailable": "Nombre no disponible",
+    "accessLabel": "Su acceso",
+    "access": {
+      "PARTNERSHIP_MEMBER": "Miembro de la asociación",
+      "LOCATION_GRANT": "Acceso a ubicaciones"
+    },
+    "switchOrganization": "Cambiar de organización",
+    "organizationsTitle": "Organizaciones que gestiona",
+    "showMore": "Mostrar más organizaciones",
+    "loadingMore": "Cargando…",
+    "loadMoreError": "No se pudieron cargar más organizaciones. Inténtelo de nuevo.",
+    "close": "Cerrar",
+    "public": {
+      "title": "Público mientras esté activa",
+      "point": "El punto geográfico de la dirección o sus coordenadas",
+      "region": "País y región",
+      "search": "Se usa en los resultados de búsqueda y en las búsquedas por radio",
+      "note": "Retire una ubicación para eliminarla de los resultados públicos; la actualización puede tardar un poco."
+    },
+    "private": {
+      "title": "Solo para personas autorizadas",
+      "address": "La dirección completa",
+      "evidence": "Los justificantes",
+      "managers": "Quién gestiona estas ubicaciones"
+    },
+    "accessNote": "Puede gestionar estas ubicaciones porque es miembro de la asociación de la organización o porque Aura Historia le ha dado acceso a las ubicaciones. Solo Aura Historia puede cambiar quién las gestiona.",
+    "emptyHeading": "Aún no hay ubicaciones <em>que gestionar.</em>",
+    "emptyDescription": "Las ubicaciones aparecen aquí cuando es miembro de la asociación activa de una organización o cuando Aura Historia le da acceso a las ubicaciones de una organización.",
+    "viewApplications": "Ver solicitudes",
+    "loadErrorHeading": "No se pudieron <em>cargar sus organizaciones.</em>",
+    "loadError": "La gestión de ubicaciones no está disponible temporalmente. Inténtelo de nuevo en unos instantes.",
+    "noLocationsHeading": "Aún no hay <em>ubicaciones registradas.</em>",
+    "noLocationsDescription": "Añada los lugares donde esta organización desarrolla su actividad. Basta con un nombre para empezar; lo demás puede venir después.",
+    "accessEndedHeading": "Ya no puede <em>gestionar estas ubicaciones.</em>",
+    "accessEndedDescription": "Su acceso ha terminado o la organización ya no está disponible. Las ubicaciones mostradas antes se han retirado de esta página.",
+    "backToOrganizations": "Volver a sus organizaciones"
   }
 }

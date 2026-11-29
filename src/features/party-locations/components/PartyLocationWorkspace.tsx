@@ -20,12 +20,44 @@ import {
     type PartyLocationEditorIntent,
 } from "./PartyLocationEditorDialog.tsx";
 
+/** What a page's own header needs from the workspace. */
+export type PartyLocationWorkspaceHeader = {
+    readonly openCreate: () => void;
+    /** Access was refused; creating is not offered. */
+    readonly accessLost: boolean;
+};
+
 /**
  * Every business location of one Party, active and retired, with all details and actions in
  * place; creating, correcting and relocating open the editor. Callers own the entry point and
  * authorization context; every read and write is authorized by the backend.
+ *
+ * The organization page uses the default heading; the partner dashboard passes its own `header`,
+ * `intro`, `empty` and `accessLost` parts (boards "Admin · Organization" and "Partner dashboard ·
+ * Locations").
  */
-export function PartyLocationWorkspace({ scope }: { readonly scope: PartyLocationScope }) {
+export function PartyLocationWorkspace({
+    scope,
+    organizationName,
+    showLocationIds = false,
+    header,
+    intro,
+    empty,
+    accessLost: accessLostState,
+}: {
+    readonly scope: PartyLocationScope;
+    /** Names the organization in the editor. */
+    readonly organizationName?: string;
+    readonly showLocationIds?: boolean;
+    /** Replaces the default heading and Add location button. */
+    readonly header?: (props: PartyLocationWorkspaceHeader) => ReactNode;
+    /** Shown between the header and the locations. */
+    readonly intro?: ReactNode;
+    /** Replaces the default empty line. */
+    readonly empty?: ReactNode;
+    /** Replaces the whole workspace once access is refused, so nothing loaded stays visible. */
+    readonly accessLost?: ReactNode;
+}) {
     const { t } = useTranslation();
     const query = usePartyLocationList(scope);
     const [editor, setEditor] = useState<{
@@ -40,10 +72,13 @@ export function PartyLocationWorkspace({ scope }: { readonly scope: PartyLocatio
         editor && editor.intent.kind !== "create" ? editor.intent.location.id : undefined;
     const current = locations.find((location) => location.id === editedId);
 
+    if (accessLost && accessLostState) return accessLostState;
+
     const openEditor = (intent: PartyLocationEditorIntent) => {
         setEditor((previous) => ({ intent, key: (previous?.key ?? 0) + 1 }));
         setEditorOpen(true);
     };
+    const openCreate = () => openEditor({ kind: "create" });
     const correct = (location: PartyLocation) => openEditor({ kind: "correct", location });
     const relocate = (location: PartyLocation) => openEditor({ kind: "relocate", location });
 
@@ -74,7 +109,7 @@ export function PartyLocationWorkspace({ scope }: { readonly scope: PartyLocatio
             </div>
         );
     } else if (locations.length === 0) {
-        content = (
+        content = empty ?? (
             <p className="rounded-panel px-5 py-8 text-center text-sm text-ink-secondary shadow-ring">
                 {t("partyLocations.list.empty")}
             </p>
@@ -90,6 +125,7 @@ export function PartyLocationWorkspace({ scope }: { readonly scope: PartyLocatio
                                 location={location}
                                 onCorrect={correct}
                                 onRelocate={relocate}
+                                showLocationId={showLocationIds}
                             />
                         </li>
                     ))}
@@ -116,21 +152,30 @@ export function PartyLocationWorkspace({ scope }: { readonly scope: PartyLocatio
     }
 
     return (
-        <section className="flex flex-col gap-4" aria-labelledby="party-locations-title">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <h2 id="party-locations-title" className={ADMIN_PAGE_SECTION_TITLE_CLASS}>
-                    {t("partyLocations.title")}
-                </h2>
-                <button
-                    type="button"
-                    disabled={accessLost}
-                    onClick={() => openEditor({ kind: "create" })}
-                    className={cn(SECONDARY_PILL_CLASS, "pr-[18px] pl-3.5")}
-                >
-                    <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
-                    {t("partyLocations.actions.create")}
-                </button>
-            </div>
+        <section
+            className={cn("flex flex-col", header ? "gap-6" : "gap-4")}
+            aria-labelledby={header ? undefined : "party-locations-title"}
+            aria-label={header ? t("partyLocations.title") : undefined}
+        >
+            {header ? (
+                header({ openCreate, accessLost })
+            ) : (
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                    <h2 id="party-locations-title" className={ADMIN_PAGE_SECTION_TITLE_CLASS}>
+                        {t("partyLocations.title")}
+                    </h2>
+                    <button
+                        type="button"
+                        disabled={accessLost}
+                        onClick={openCreate}
+                        className={cn(SECONDARY_PILL_CLASS, "pr-[18px] pl-3.5")}
+                    >
+                        <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
+                        {t("partyLocations.actions.create")}
+                    </button>
+                </div>
+            )}
+            {intro}
             {content}
             {editor && (
                 <PartyLocationEditorDialog
@@ -140,6 +185,7 @@ export function PartyLocationWorkspace({ scope }: { readonly scope: PartyLocatio
                     current={current}
                     open={editorOpen}
                     onOpenChange={setEditorOpen}
+                    organizationName={organizationName}
                 />
             )}
         </section>

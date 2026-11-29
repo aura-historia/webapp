@@ -3,14 +3,8 @@ import {
     isBoundedSingleLine,
     isBoundedText,
     MAX_ADDRESS_TEXT_BYTES,
-    MAX_POSTAL_CODE_BYTES,
     type GeographicAssertionsInput,
 } from "@/data/internal/geography/GeographicAssertions.ts";
-import {
-    getSubdivisionCountry,
-    parseCountryCode,
-    parseSubdivisionCode,
-} from "@/data/internal/geography/GeographicCodes.ts";
 import {
     GEOGRAPHIC_PRECISIONS,
     parseGeographicPoint,
@@ -27,15 +21,20 @@ import {
     type PartyLocationEvidenceInput,
 } from "@/data/internal/geography/PartyLocation.ts";
 
+/**
+ * How a location is placed: by its address, which the backend locates (exactly when a suggestion
+ * was picked), or by coordinates the user enters. A location has one or the other.
+ */
+export const PARTY_LOCATION_LOCATE_BY = ["address", "coordinates"] as const;
+export type PartyLocationLocateBy = (typeof PARTY_LOCATION_LOCATE_BY)[number];
+
 /** Text fields hold the input verbatim; blank optional fields mean "not asserted". */
 export const partyLocationFormSchema = z
     .object({
         label: z.string(),
         roles: z.array(z.enum(PARTY_LOCATION_ROLES)),
+        locateBy: z.enum(PARTY_LOCATION_LOCATE_BY),
         addressText: z.string(),
-        country: z.string(),
-        subdivision: z.string(),
-        postalCode: z.string(),
         latitude: z.string(),
         longitude: z.string(),
         precision: z.union([z.literal(""), z.enum(GEOGRAPHIC_PRECISIONS)]),
@@ -55,31 +54,15 @@ export const partyLocationFormSchema = z
             issue("label", "partyLocations.validation.labelInvalid");
         }
 
-        if (
-            !isBlank(values.addressText) &&
-            !isBoundedText(values.addressText, MAX_ADDRESS_TEXT_BYTES)
-        ) {
-            issue("addressText", "partyLocations.validation.addressTextTooLong");
-        }
-        if (
-            !isBlank(values.postalCode) &&
-            !isBoundedSingleLine(values.postalCode, MAX_POSTAL_CODE_BYTES)
-        ) {
-            issue("postalCode", "partyLocations.validation.postalCodeInvalid");
-        }
-        const country = values.country ? parseCountryCode(values.country) : undefined;
-        if (values.country && !country) {
-            issue("country", "partyLocations.validation.countryInvalid");
-        }
-        if (values.subdivision) {
-            const subdivision = parseSubdivisionCode(values.subdivision);
-            if (!subdivision) issue("subdivision", "partyLocations.validation.subdivisionInvalid");
-            else if (country && getSubdivisionCountry(subdivision) !== country) {
-                issue("subdivision", "partyLocations.validation.subdivisionMismatch");
+        // Only the chosen way is validated and sent; the other one's fields are ignored.
+        if (values.locateBy === "address") {
+            if (
+                !isBlank(values.addressText) &&
+                !isBoundedText(values.addressText, MAX_ADDRESS_TEXT_BYTES)
+            ) {
+                issue("addressText", "partyLocations.validation.addressTextTooLong");
             }
-        }
-
-        if (hasPositionInput(values)) {
+        } else if (hasPositionInput(values)) {
             const latitude = parseDecimal(values.latitude);
             const longitude = parseDecimal(values.longitude);
             if (latitude === undefined || Math.abs(latitude) > 90) {
@@ -141,17 +124,23 @@ function parseUtcDay(value: string): Date | undefined {
         : date;
 }
 
+/**
+ * A location with a point opens on coordinates, every other one on the address. A stored
+ * location can have both (recorded before the editor offered only one way); the hidden part
+ * stays unchanged unless the user switches to the other way.
+ */
+export function initialLocateBy(location?: PartyLocation): PartyLocationLocateBy {
+    return location?.position ? "coordinates" : "address";
+}
+
 export function toPartyLocationFormValues(location?: PartyLocation): PartyLocationFormValues {
-    const geography = location?.geography;
     const position = location?.position;
     const evidence = location?.evidence;
     return {
         label: location?.label ?? "",
         roles: [...(location?.roles ?? [])],
-        addressText: geography?.addressText ?? "",
-        country: geography?.country ?? "",
-        subdivision: geography?.subdivision ?? "",
-        postalCode: geography?.postalCode ?? "",
+        locateBy: initialLocateBy(location),
+        addressText: location?.geography?.addressText ?? "",
         latitude: position ? String(position.point.latitude) : "",
         longitude: position ? String(position.point.longitude) : "",
         precision: position?.precision ?? "",
@@ -168,20 +157,16 @@ export function toRelocationFormValues(location: PartyLocation): PartyLocationFo
     return { ...toPartyLocationFormValues(), label: location.label, roles: [...location.roles] };
 }
 
+/** The address as entered; the backend derives country, region and point from it. */
 function toGeography(values: PartyLocationFormValues): GeographicAssertionsInput | undefined {
-    const country = parseCountryCode(values.country);
-    const subdivision = parseSubdivisionCode(values.subdivision);
-    const geography: GeographicAssertionsInput = {
-        ...(isBlank(values.addressText) ? {} : { addressText: values.addressText }),
-        ...(country ? { country } : {}),
-        ...(subdivision ? { subdivision } : {}),
-        ...(isBlank(values.postalCode) ? {} : { postalCode: values.postalCode }),
-    };
-    return Object.keys(geography).length > 0 ? geography : undefined;
+    if (values.locateBy !== "address" || isBlank(values.addressText)) return undefined;
+    return { addressText: values.addressText };
 }
 
 function toPosition(values: PartyLocationFormValues): GeographicPosition | undefined {
-    if (!hasPositionInput(values) || !values.precision) return undefined;
+    if (values.locateBy !== "coordinates" || !hasPositionInput(values) || !values.precision) {
+        return undefined;
+    }
     const point = parseGeographicPoint(
         parseDecimal(values.latitude),
         parseDecimal(values.longitude),
@@ -211,9 +196,14 @@ function sortedRoles(values: PartyLocationFormValues) {
     return PARTY_LOCATION_ROLES.filter((role) => values.roles.includes(role));
 }
 
+/**
+ * `placeId` is the picked suggestion, passed only while the address text is still its label; it
+ * is sent only with an address.
+ */
 export function buildCreatePartyLocationInput(
     values: PartyLocationFormValues,
     relocates?: CreatePartyLocationInput["relocates"],
+    placeId?: string,
 ): CreatePartyLocationInput {
     const geography = toGeography(values);
     const position = toPosition(values);
@@ -225,11 +215,46 @@ export function buildCreatePartyLocationInput(
         ...(position ? { position } : {}),
         ...(evidence ? { evidence } : {}),
         ...(relocates ? { relocates } : {}),
+        ...(geography && placeId ? { placeId } : {}),
     };
 }
 
 const same = (left: unknown, right: unknown) =>
     JSON.stringify(left ?? null) === JSON.stringify(right ?? null);
+
+/**
+ * The address and point parts of a correction. In the chosen way, a changed value is sent (`null`
+ * when cleared); a new pick is sent with the address even when the text is unchanged. Switching
+ * to the other way clears what the location had in the way left behind, so it never keeps both.
+ * Otherwise the hidden part is omitted, which keeps it as stored: an address with a country,
+ * region or postal code recorded earlier keeps them until the address itself changes.
+ */
+function correctedPlace(
+    values: PartyLocationFormValues,
+    original: PartyLocation,
+    placeId: string | undefined,
+): Pick<CorrectPartyLocationInput, "geography" | "position" | "placeId"> {
+    const switched = values.locateBy !== initialLocateBy(original);
+    if (values.locateBy === "address") {
+        const geography = toGeography(values);
+        const changed =
+            (geography?.addressText ?? "") !== (original.geography?.addressText ?? "") ||
+            (geography !== undefined && placeId !== undefined);
+        return {
+            ...(changed && (geography || original.geography)
+                ? { geography: geography ?? null }
+                : {}),
+            ...(switched && original.position ? { position: null } : {}),
+            ...(changed && geography && placeId ? { placeId } : {}),
+        };
+    }
+    const position = toPosition(values);
+    const stored = toPosition({ ...toPartyLocationFormValues(original), locateBy: "coordinates" });
+    return {
+        ...(same(position, stored) ? {} : { position: position ?? null }),
+        ...(switched && original.geography ? { geography: null } : {}),
+    };
+}
 
 /**
  * Same-location correction containing only the groups the draft changed relative to `original`,
@@ -241,20 +266,18 @@ export function buildCorrectPartyLocationInput(
     values: PartyLocationFormValues,
     original: PartyLocation,
     expectedRevision: number,
+    placeId?: string,
 ): CorrectPartyLocationInput | undefined {
     const before = toPartyLocationFormValues(original);
     const label = values.label.trim();
     const roles = sortedRoles(values);
-    const geography = toGeography(values);
-    const position = toPosition(values);
     const evidence = toEvidence(values);
 
     const input: CorrectPartyLocationInput = {
         expectedRevision,
         ...(label === before.label.trim() ? {} : { label }),
         ...(same(roles, sortedRoles(before)) ? {} : { roles }),
-        ...(same(geography, toGeography(before)) ? {} : { geography: geography ?? null }),
-        ...(same(position, toPosition(before)) ? {} : { position: position ?? null }),
+        ...correctedPlace(values, original, placeId),
         ...(same(evidence, toEvidence(before)) ? {} : { evidence: evidence ?? null }),
     };
     return Object.keys(input).length > 1 ? input : undefined;

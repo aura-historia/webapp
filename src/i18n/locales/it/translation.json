@@ -143,6 +143,9 @@
     "press": {
       "title": "Stampa e marchio | Aura Historia",
       "description": "Kit stampa di Aura Historia: scheda informativa con i numeri aggiornati del catalogo, descrizioni da citare, loghi in SVG e PNG, colori del marchio, caratteri e contatto stampa."
+    },
+    "partnerLocations": {
+      "title": "Le tue sedi | Aura Historia"
     }
   },
   "validation": {
@@ -3289,7 +3292,8 @@
       "providers": "Fornitori",
       "guides": "Guide",
       "customIntegration": "Integrazione API personalizzata",
-      "partnerProgram": "Programma partner"
+      "partnerProgram": "Programma partner",
+      "locations": "Sedi"
     },
     "heading": "Dashboard <em>partner.</em>",
     "navLabel": "Dashboard partner",
@@ -6348,20 +6352,15 @@
       "CORRESPONDENCE_ADDRESS": "Indirizzo di corrispondenza"
     },
     "sections": {
-      "geography": "Indirizzo e regione",
-      "position": "Punto geografico",
-      "evidence": "Prova"
+      "evidence": "Prova",
+      "where": "Dove"
     },
     "fields": {
       "label": "Nome",
       "roles": "Funzioni commerciali",
       "addressText": "Indirizzo",
-      "country": "Paese",
-      "subdivision": "Regione (ISO 3166-2)",
-      "postalCode": "Codice postale",
       "latitude": "Latitudine (gradi decimali)",
       "longitude": "Longitudine (gradi decimali)",
-      "coordinates": "Coordinate",
       "precision": "Livello di precisione",
       "accuracyMetres": "Accuratezza (metri)",
       "evidenceReference": "Riferimento della prova",
@@ -6370,14 +6369,17 @@
       "locationId": "ID della sede",
       "notAsserted": "Non indicato",
       "noRoles": "Nessuna funzione",
-      "noGeography": "Nessun indirizzo o regione indicati"
+      "noGeography": "Nessun indirizzo o regione indicati",
+      "locateBy": "Localizza tramite",
+      "labelPlaceholder": "Per esempio: Galleria, Maximilianstraße",
+      "choosePrecision": "Scegli…"
     },
     "hints": {
       "roles": "Le funzioni descrivono come l’attività utilizza questa sede. Non indicano dove gli oggetti sono custoditi, da dove vengono spediti o dove vengono ritirati.",
-      "geography": "Tutti i campi sono facoltativi e vengono salvati esattamente come inseriti. L’indirizzo non viene verificato né geocodificato al salvataggio.",
       "position": "Facoltativo. Un punto richiede il proprio livello di precisione; il numero di cifre decimali non indica l’accuratezza.",
       "evidence": "Riferimento facoltativo alla fonte di questi dati, ad esempio un numero di documento o un indirizzo web. Viene salvato come testo e non viene mai aperto.",
-      "chooseCountry": "Scegliete prima un paese"
+      "where": "Localizza questo luogo tramite il suo indirizzo o tramite coordinate. Una sede ha l’uno o le altre.",
+      "addressSearch": "Mentre scrivi, inviamo il testo ad Amazon Location Service per suggerire indirizzi; i suggerimenti non vengono salvati. Al salvataggio, l’indirizzo viene localizzato con Amazon Location Service."
     },
     "consequences": {
       "correct": "La correzione mantiene l’identità di questa sede. Le fonti di annunci che la usano come predefinita la mantengono, e la loro geografia ereditata segue i dati corretti dopo un breve intervallo.",
@@ -6388,17 +6390,14 @@
     "editor": {
       "create": {
         "title": "Aggiungi sede",
-        "description": "Registrate una sede commerciale di questa organizzazione. Sono ammessi dati parziali.",
         "submit": "Aggiungi sede"
       },
       "correct": {
         "title": "Correggi sede",
-        "description": "Correggete i dati di questa stessa sede fisica. Le sezioni non modificate restano invariate; svuotando tutti i campi di una sezione la si rimuove.",
         "submit": "Salva correzione"
       },
       "relocate": {
         "title": "Trasferisci sede",
-        "description": "Usate questa opzione quando l’attività si è spostata in un altro luogo. Inserite i dati della nuova sede.",
         "submit": "Verifica trasferimento"
       },
       "unsupportedValues": "Questa sede contiene valori salvati che questa applicazione non può visualizzare. Le sezioni che non modificate li mantengono; modificando o svuotando una sezione vengono sostituiti.",
@@ -6460,10 +6459,6 @@
       "labelRequired": "Inserite un nome.",
       "labelInvalid": "Il nome deve occupare una sola riga e non superare 255 byte UTF-8.",
       "addressTextTooLong": "L’indirizzo non deve superare 4096 byte UTF-8.",
-      "postalCodeInvalid": "Il codice postale deve occupare una sola riga e non superare 64 byte UTF-8.",
-      "countryInvalid": "Scegliete un paese dall’elenco.",
-      "subdivisionInvalid": "Scegliete una regione dall’elenco.",
-      "subdivisionMismatch": "La regione deve appartenere al paese selezionato.",
       "latitudeInvalid": "Inserite una latitudine compresa tra -90 e 90.",
       "longitudeInvalid": "Inserite una longitudine compresa tra -180 e 180.",
       "precisionRequired": "Scegliete il livello di precisione di questo punto.",
@@ -6485,7 +6480,14 @@
         "ACTIVE": "Idonea",
         "RETIRED": "Non idonea",
         "UNKNOWN": "Non determinata"
-      }
+      },
+      "locatedBy": "Localizzata tramite",
+      "byAddress": "Indirizzo",
+      "byCoordinates": "Coordinate · {{point}}"
+    },
+    "locateBy": {
+      "address": "Cerca l’indirizzo",
+      "coordinates": "Inserisci le coordinate"
     }
   },
   "comparison": {
@@ -7495,5 +7497,47 @@
       },
       "emptyNote": "Non è stato misurato alcun annuncio attivo di questo tipo."
     }
+  },
+  "partnerLocations": {
+    "heading": "Le tue <em>sedi.</em>",
+    "lead": "Registra dove operano le organizzazioni che gestisci. Le sedi attive possono comparire nei risultati di ricerca; indirizzi, prove e dati di gestione restano privati.",
+    "loading": "Caricamento delle tue organizzazioni.",
+    "organization": "Organizzazione",
+    "nameUnavailable": "Nome non disponibile",
+    "accessLabel": "Il tuo accesso",
+    "access": {
+      "PARTNERSHIP_MEMBER": "Membro della partnership",
+      "LOCATION_GRANT": "Accesso alle sedi"
+    },
+    "switchOrganization": "Cambia organizzazione",
+    "organizationsTitle": "Organizzazioni che gestisci",
+    "showMore": "Mostra altre organizzazioni",
+    "loadingMore": "Caricamento…",
+    "loadMoreError": "Non è stato possibile caricare altre organizzazioni. Riprova.",
+    "close": "Chiudi",
+    "public": {
+      "title": "Pubblico finché è attiva",
+      "point": "Il punto geografico dell’indirizzo o le tue coordinate",
+      "region": "Paese e regione",
+      "search": "Usato nei risultati di ricerca e nelle ricerche per raggio",
+      "note": "Dismetti una sede per rimuoverla dai risultati pubblici; l’aggiornamento può richiedere un breve tempo."
+    },
+    "private": {
+      "title": "Solo per le persone autorizzate",
+      "address": "L’indirizzo completo",
+      "evidence": "Le prove",
+      "managers": "Chi gestisce queste sedi"
+    },
+    "accessNote": "Puoi gestire queste sedi perché sei membro della partnership dell’organizzazione o perché Aura Historia ti ha dato accesso alle sedi. Solo Aura Historia può cambiare chi le gestisce.",
+    "emptyHeading": "Ancora nessuna sede <em>da gestire.</em>",
+    "emptyDescription": "Le sedi compaiono qui quando sei membro della partnership attiva di un’organizzazione o quando Aura Historia ti dà accesso alle sedi di un’organizzazione.",
+    "viewApplications": "Vedi richieste",
+    "loadErrorHeading": "Non è stato possibile <em>caricare le tue organizzazioni.</em>",
+    "loadError": "La gestione delle sedi non è temporaneamente disponibile. Riprova tra poco.",
+    "noLocationsHeading": "Ancora nessuna <em>sede registrata.</em>",
+    "noLocationsDescription": "Aggiungi i luoghi in cui opera questa organizzazione. Per iniziare basta un nome; il resto può seguire.",
+    "accessEndedHeading": "Non puoi più <em>gestire queste sedi.</em>",
+    "accessEndedDescription": "Il tuo accesso è terminato oppure l’organizzazione non è più disponibile. Le sedi mostrate prima sono state rimosse da questa pagina.",
+    "backToOrganizations": "Torna alle tue organizzazioni"
   }
 }

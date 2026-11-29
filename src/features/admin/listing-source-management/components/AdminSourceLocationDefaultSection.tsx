@@ -26,7 +26,7 @@ import {
     usePartyLocationList,
 } from "@/features/party-locations/api/usePartyLocations.ts";
 import { PartyLocationSelector } from "@/features/party-locations/components/PartyLocationSelector.tsx";
-import { formatPartyLocationRegion } from "@/features/party-locations/lib/partyLocationSummary.ts";
+import { formatPartyLocationPlace } from "@/features/party-locations/lib/partyLocationSummary.ts";
 import { cn } from "@/lib/utils.ts";
 import {
     type AdminSourceLocationDefaultScope,
@@ -372,7 +372,7 @@ function ReferencedLocation({
                 <>
                     <p className="font-serif text-xl break-words">{location.label}</p>
                     <p className="text-meta text-ink-secondary">
-                        {formatPartyLocationRegion(location, i18n.language, t)}
+                        {formatPartyLocationPlace(location, i18n.language, t)}
                     </p>
                 </>
             ) : (

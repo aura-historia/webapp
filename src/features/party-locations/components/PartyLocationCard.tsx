@@ -15,11 +15,21 @@ import {
     SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { AdminConfirmDialog } from "@/features/admin/party-management/components/AdminConfirmDialog.tsx";
-import { formatCoordinates } from "@/features/geography/lib/formatGeography.ts";
 import { cn, formatShortDate } from "@/lib/utils.ts";
 import { type PartyLocationScope, useSetPartyLocationLifecycle } from "../api/usePartyLocations.ts";
-import { formatPartyLocationRegion } from "../lib/partyLocationSummary.ts";
+import {
+    formatPartyLocationPoint,
+    formatPartyLocationRegion,
+} from "../lib/partyLocationSummary.ts";
 import { PartyLocationConsequence } from "./PartyLocationConsequence.tsx";
+
+type CardRow = {
+    readonly key: string;
+    readonly label: string;
+    readonly value: string;
+    readonly mono?: boolean;
+    readonly muted?: boolean;
+};
 
 const LIFECYCLE_TONE: Record<PartyLocation["lifecycle"], AdminMarkTone> = {
     ACTIVE: "ink",
@@ -38,11 +48,14 @@ export function PartyLocationCard({
     location,
     onCorrect,
     onRelocate,
+    showLocationId = false,
 }: {
     readonly scope: PartyLocationScope;
     readonly location: PartyLocation;
     readonly onCorrect: (location: PartyLocation) => void;
     readonly onRelocate: (location: PartyLocation) => void;
+    /** Administrators see the location ID; partners do not need it. */
+    readonly showLocationId?: boolean;
 }) {
     const { t, i18n } = useTranslation();
     const lifecycle = useSetPartyLocationLifecycle(scope);
@@ -81,23 +94,15 @@ export function PartyLocationCard({
         });
     };
 
-    const coordinates = position
-        ? [
-              formatCoordinates(position.point, i18n.language, t),
-              [
-                  t(`partyLocations.precisions.${position.precision}`),
-                  position.accuracyMetres === undefined
-                      ? undefined
-                      : `±${new Intl.NumberFormat(i18n.language, {
-                            style: "unit",
-                            unit: "meter",
-                            maximumFractionDigits: 1,
-                        }).format(position.accuracyMetres)}`,
-              ]
-                  .filter(Boolean)
-                  .join(", "),
-          ].join(" · ")
-        : undefined;
+    const region = formatPartyLocationRegion(location, i18n.language);
+    let locatedBy: string | undefined;
+    if (position) {
+        locatedBy = t("partyLocations.card.byCoordinates", {
+            point: formatPartyLocationPoint(position, i18n.language, t),
+        });
+    } else if (location.geography?.addressText) {
+        locatedBy = t("partyLocations.card.byAddress");
+    }
     const evidenceText = evidence
         ? [
               evidence.reference,
@@ -111,19 +116,16 @@ export function PartyLocationCard({
               .filter(Boolean)
               .join(" · ")
         : undefined;
-    const rows = [
+    const rows: readonly CardRow[] = [
         {
-            key: "region",
-            label: t("partyLocations.card.countryRegion"),
-            value: formatPartyLocationRegion(location, i18n.language, t),
+            key: "locatedBy",
+            label: t("partyLocations.card.locatedBy"),
+            value: locatedBy ?? notAsserted,
+            muted: !locatedBy,
         },
-        {
-            key: "coordinates",
-            label: t("partyLocations.fields.coordinates"),
-            value: coordinates ?? notAsserted,
-            mono: Boolean(coordinates),
-            muted: !coordinates,
-        },
+        ...(region
+            ? [{ key: "region", label: t("partyLocations.card.countryRegion"), value: region }]
+            : []),
         {
             key: "evidence",
             label: t("partyLocations.card.evidence"),
@@ -135,12 +137,16 @@ export function PartyLocationCard({
             label: t("partyLocations.card.publicResults"),
             value: t(`partyLocations.card.public.${location.lifecycle}`),
         },
-        {
-            key: "id",
-            label: t("partyLocations.fields.locationId"),
-            value: location.id,
-            mono: true,
-        },
+        ...(showLocationId
+            ? [
+                  {
+                      key: "id",
+                      label: t("partyLocations.fields.locationId"),
+                      value: location.id,
+                      mono: true,
+                  },
+              ]
+            : []),
     ];
 
     return (

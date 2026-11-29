@@ -17,6 +17,10 @@ export const geographyQueryKeys = {
     browsingDestination(viewerCacheKey: string) {
         return ["browsingDestination", viewerCacheKey] as const;
     },
+    /** Keyset pages of the Parties whose locations the viewer may manage (`GET /v1/me/parties`). */
+    managedParties(viewerCacheKey: string) {
+        return ["managedParties", viewerCacheKey] as const;
+    },
     partyLocations: ["partyLocations"] as const,
     /** Every cached read of one Party's locations for one viewer. */
     partyLocationScope(viewerCacheKey: string, partyId: string) {
@@ -42,6 +46,7 @@ export const geographyQueryKeys = {
 export const GEOGRAPHY_VIEWER_SCOPED_QUERY_ROOTS = [
     "userAddresses",
     "browsingDestination",
+    "managedParties",
     "partyLocations",
     "sourceLocationDefault",
     "partyLocationDiscovery",

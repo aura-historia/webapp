@@ -12,7 +12,7 @@ import {
     type PartyLocationScope,
     usePartyLocationList,
 } from "../api/usePartyLocations.ts";
-import { formatPartyLocationRegion } from "../lib/partyLocationSummary.ts";
+import { formatPartyLocationPlace } from "../lib/partyLocationSummary.ts";
 
 /**
  * Chooses one active location of a Party, for example as a listing-source default. Retired
@@ -97,7 +97,7 @@ export function PartyLocationSelector({
                                     {location.label}
                                 </span>
                                 <span id={`${id}-region`} className="text-meta text-ink-secondary">
-                                    {formatPartyLocationRegion(location, i18n.language, t)}
+                                    {formatPartyLocationPlace(location, i18n.language, t)}
                                 </span>
                             </span>
                         </label>
