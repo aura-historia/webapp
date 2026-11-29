@@ -12,7 +12,7 @@ import {
 } from "@/features/admin/listing-source-management/lib/adminListingSourceSearch.ts";
 import { AdminListingSourcesPage } from "@/features/admin/listing-source-management/pages/AdminListingSourcesPage.tsx";
 
-export const Route = createFileRoute("/$lng/_auth/admin/listing-sources")({
+export const Route = createFileRoute("/$lng/_auth/admin/listing-sources/")({
     validateSearch: validateAdminListingSourceUrlSearch,
     loaderDeps: ({ search }) =>
         withoutAdminListingSourceSelection(fromAdminListingSourceUrlSearch(search)),

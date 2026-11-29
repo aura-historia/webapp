@@ -41,14 +41,28 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
     ...(await importOriginal<typeof import("@tanstack/react-router")>()),
     Link: ({
         children,
+        to,
         params,
         className,
+        "aria-current": ariaCurrent,
     }: {
         readonly children?: ReactNode;
-        readonly params: (previous: Record<string, string>) => Record<string, string>;
+        readonly to: string;
+        readonly params:
+            | Record<string, string>
+            | ((previous: Record<string, string>) => Record<string, string>);
         readonly className?: string;
+        readonly "aria-current"?: "page";
     }) => (
-        <a href={`/de/admin/parties/${params({ lng: "de" }).partyId}`} className={className}>
+        <a
+            href={
+                typeof params === "function"
+                    ? `/de/admin/parties/${params({ lng: "de" }).partyId}`
+                    : to.replace("$lng", params.lng)
+            }
+            aria-current={ariaCurrent}
+            className={className}
+        >
             {children}
         </a>
     ),
@@ -174,6 +188,23 @@ describe("AdminListingSourcesPage", () => {
         expect(
             screen.getByText(t("adminCommon.result.loadedOfTotal", { loaded: "2", total: "2" })),
         ).toBeTruthy();
+    });
+
+    it("offers the statistics view beside the directory", () => {
+        mockList([summary]);
+        render(<Harness />);
+
+        const views = screen.getByRole("navigation", {
+            name: t("adminStatistics.views.label", {
+                section: t("adminNavigation.items.listingSources"),
+            }),
+        });
+        expect(
+            within(views).getByRole("link", { name: t("adminStatistics.views.directory") }),
+        ).toHaveAttribute("aria-current", "page");
+        expect(
+            within(views).getByRole("link", { name: t("adminStatistics.views.statistics") }),
+        ).toHaveAttribute("href", expect.stringMatching(/\/admin\/listing-sources\/statistics$/));
     });
 
     it("shows loading, empty, no-match and retryable error states", () => {
