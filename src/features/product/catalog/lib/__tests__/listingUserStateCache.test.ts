@@ -24,11 +24,10 @@ function userState(overrides: { watching?: boolean; unseen?: string[]; filterId?
         searchFilter: overrides.filterId
             ? {
                   matched: true,
-                  hidden: false,
                   userSearchFilterId: overrides.filterId,
                   userSearchFilterName: "Vases",
               }
-            : { matched: false, hidden: false },
+            : { matched: false },
     };
 }
 
@@ -185,7 +184,7 @@ describe("listingUserStateCache", () => {
         const [first, second] =
             queryClient.getQueryData<{ userState: { searchFilter: object } }[]>(listKey) ?? [];
         expect(first.userState.searchFilter).toMatchObject({ matched: true, matchFeedback: true });
-        expect(second.userState.searchFilter).toEqual({ matched: false, hidden: false });
+        expect(second.userState.searchFilter).toEqual({ matched: false });
     });
 
     it("removes a listing only from the given queries", () => {

@@ -11,7 +11,6 @@ import { SearchResultCard } from "@/features/search/products/components/results/
 import {
     RESULT_SECONDARY_BUTTON_CLASS,
     ResultStatePanel,
-    SearchHiddenMatchCard,
     SearchResultCardSkeleton,
 } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { useSearch } from "@/features/search/products/hooks/useSearch.ts";
@@ -175,7 +174,12 @@ export function SearchResults({
                 {wider && (
                     <button
                         type="button"
-                        onClick={() => changeLocation({ ...distanceLocation, radius: wider })}
+                        onClick={() =>
+                            changeLocation({
+                                ...distanceLocation,
+                                radius: wider,
+                            })
+                        }
                         className={RESULT_SECONDARY_BUTTON_CLASS}
                     >
                         {t("search.location.noResults.widen", {
@@ -228,17 +232,13 @@ export function SearchResults({
     return (
         <div>
             <div className={RESULT_GRID_CLASS}>
-                {allProducts.map((product) =>
-                    product.userState?.searchFilter?.hidden === true ? (
-                        <SearchHiddenMatchCard key={product.productListingId} />
-                    ) : (
-                        <SearchResultCard
-                            key={product.productListingId}
-                            product={product}
-                            distanceUnit={distanceLocation?.radius.unit}
-                        />
-                    ),
-                )}
+                {allProducts.map((product) => (
+                    <SearchResultCard
+                        key={product.productListingId}
+                        product={product}
+                        distanceUnit={distanceLocation?.radius.unit}
+                    />
+                ))}
             </div>
 
             {(isFetchingNextPage || allLoaded) && (

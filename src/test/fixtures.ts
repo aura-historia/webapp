@@ -23,7 +23,7 @@ export function makeProductListingUserState(
         watchlist: { watching: false, notifications: false },
         contentVisibility: { showUnassessedOrSensitiveContent: false },
         notification: { unseenNotificationIds: [], hasUnseenNotification: false },
-        searchFilter: { matched: false, hidden: false },
+        searchFilter: { matched: false },
         ...overrides,
     };
 }

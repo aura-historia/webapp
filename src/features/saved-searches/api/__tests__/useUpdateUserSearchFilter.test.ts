@@ -110,7 +110,6 @@ describe("useUpdateUserSearchFilter", () => {
             notification: { unseenNotificationIds: [] },
             searchFilter: {
                 matched: true,
-                hidden: false,
                 userSearchFilterId: "filter-1",
                 userSearchFilterName: "Alt",
             },

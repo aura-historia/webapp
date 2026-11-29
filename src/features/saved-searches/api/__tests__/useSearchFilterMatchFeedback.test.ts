@@ -142,7 +142,7 @@ describe("useSearchFilterMatchFeedback", () => {
         const state = {
             watchlist: { watching: false, notifications: false },
             notification: { unseenNotificationIds: [] },
-            searchFilter: { matched: true, hidden: false, userSearchFilterId: "f-1" },
+            searchFilter: { matched: true, userSearchFilterId: "f-1" },
         };
         expect(update(state).searchFilter.matchFeedback).toBe(false);
     });

@@ -28,7 +28,7 @@ const listing = {
         watchlist: { watching: true, notifications: false },
         contentVisibility: { showUnassessedOrSensitiveContent: false },
         notification: { unseenNotificationIds: [], hasUnseenNotification: false },
-        searchFilter: { matched: false, hidden: false },
+        searchFilter: { matched: false },
     },
 } as unknown as ProductListing;
 

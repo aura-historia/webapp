@@ -15,7 +15,6 @@ import {
 import {
     RESULT_SECONDARY_BUTTON_CLASS,
     ResultStatePanel,
-    SearchHiddenMatchCard,
     SearchResultCardSkeleton,
 } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
@@ -125,19 +124,13 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
         content = (
             <>
                 <div className={MATCH_GRID_CLASS}>
-                    {allProducts.map((product, index) => {
-                        const isHidden = product.userState?.searchFilter?.hidden === true;
-                        const key = isHidden ? `hidden-${index}` : product.productListingId;
-                        return isHidden ? (
-                            <SearchHiddenMatchCard key={key} />
-                        ) : (
-                            <SearchFilterMatchCard
-                                key={key}
-                                product={product}
-                                filterId={filterId}
-                            />
-                        );
-                    })}
+                    {allProducts.map((product) => (
+                        <SearchFilterMatchCard
+                            key={product.productListingId}
+                            product={product}
+                            filterId={filterId}
+                        />
+                    ))}
                 </div>
                 {showLoaderRow && (
                     <ListLoaderRow
@@ -179,7 +172,9 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                 </div>
                 {!isPending && !error && (
                     <span className={cn(MONO_LABEL_CLASS, "text-ink")}>
-                        {t("searchFilters.matchesCount", { count: totalProducts })}
+                        {t("searchFilters.matchesCount", {
+                            count: totalProducts,
+                        })}
                     </span>
                 )}
             </div>

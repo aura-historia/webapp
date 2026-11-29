@@ -93,7 +93,7 @@
     },
     "compareBarnebys": {
       "title": "Aura Historia vs Barnebys | Art and Antiques Search Engine Comparison",
-      "description": "Compare Aura Historia with Barnebys for art and antiques search, source coverage, multilingual discovery, near real-time alerts, and AI-assisted market monitoring."
+      "description": "Compare Aura Historia with Barnebys for art and antiques search, source coverage, multilingual discovery, daily search alerts, and AI-assisted market monitoring."
     },
     "compareInvaluable": {
       "title": "Aura Historia vs Invaluable | Art and Antiques Search Comparison",
@@ -402,7 +402,7 @@
         },
         "isFree": {
           "question": "Is Aura Historia free?",
-          "answer": "Yes. Searching needs no account, and a free account adds a private watchlist of 20 objects and one search alert. Collectors who follow many objects at once can choose a paid plan with more room for both."
+          "answer": "Yes. Searching needs no account, and a free account adds a private watchlist of 50 objects and three search alerts. Collectors who follow many objects at once can choose a paid plan with more room for both."
         },
         "buyDirectly": {
           "question": "Can I buy through Aura Historia?",
@@ -778,11 +778,6 @@
     "filtersWithCount_other": "Filters, {{count}} active",
     "saveSearch": "Save search",
     "scrollToTop": "Back to top",
-    "hiddenMatch": {
-      "label": "Hidden match",
-      "title": "This match is over your monthly quota",
-      "description": "Upgrade your account to see every result."
-    },
     "providers": {
       "resultsAll": "All <em>providers</em>",
       "hint": "Dealers, galleries and auction houses, matched by name",
@@ -1172,11 +1167,10 @@
         "description": "For first research sessions, spontaneous finds, and a small private shortlist.",
         "features": {
           "search": "Unlimited search across indexed providers",
-          "watchlistItems": "20 objects on the private watchlist",
-          "searchAlerts": "1 active search alert",
-          "alertMatches": "10 search-alert match notifications per month",
+          "watchlistItems": "50 objects on the private watchlist",
+          "searchAlerts": "3 active search alerts",
           "alertCriteria": "Search alerts by search term, availability, and price range",
-          "matching": "Matching on the listing title and description"
+          "matching": "Matches checked against the listing title and description"
         }
       },
       "pro": {
@@ -1184,26 +1178,25 @@
         "description": "For collectors who follow serious candidates across providers and over time.",
         "features": {
           "search": "Unlimited search across indexed providers",
-          "watchlistItems": "100 objects on the private watchlist",
-          "searchAlerts": "5 active search alerts",
-          "alertMatches": "Unlimited search-alert match notifications",
+          "watchlistItems": "200 objects on the private watchlist",
+          "searchAlerts": "7 active search alerts",
           "alertCriteria": "Search alerts also by provider, auction, date, location, and shipping",
-          "matching": "Matching on the listing text and up to 1 image"
+          "matching": "Matches also checked against the listing photos"
         }
       },
       "ultimate": {
         "name": "Ultimate",
-        "description": "For demanding collectors, decorators, and professionals who describe precisely what they are looking for.",
+        "description": "For demanding collectors who follow many searches and describe precisely what they are looking for.",
         "features": {
           "search": "Unlimited search across indexed providers",
           "watchlistItems": "Unlimited private watchlist",
           "searchAlerts": "20 active search alerts",
-          "alertMatches": "Unlimited search-alert match notifications",
           "alertCriteria": "Search alerts also by provider, auction, date, location, and shipping",
-          "matching": "Matching on the listing text and up to 4 images",
+          "matching": "Matches also checked against the listing photos",
           "searchInstructions": "Detailed search instructions for AI-Agent matching"
         }
       },
+      "alertTiming": "Search alerts are checked once a day. Watched objects update as changes happen.",
       "monthly": "Monthly",
       "yearly": "Yearly",
       "yearlySavings": "Save 2 months",
@@ -4154,7 +4147,7 @@
         "searchEngine": "art and antiques search engine",
         "auctionAggregation": "auction aggregation",
         "multilingualSearch": "multilingual art and antiques search",
-        "realTimeAlerts": "near real-time art and antiques alerts",
+        "searchAlerts": "art and antiques search alerts",
         "aiDiscovery": "AI-assisted art and antiques discovery"
       }
     },
@@ -4177,7 +4170,7 @@
       "secondaryCta": "See the scorecard",
       "quickAnswerEyebrow": "Quick answer",
       "quickAnswerTitle": "Barnebys is respected. <em>Aura Historia is broader.</em>",
-      "quickAnswerDescription": "<strong>Verdict:</strong> choose Barnebys for familiar auction-house browsing. Choose Aura Historia when you want auction houses, dealers, marketplaces, private sellers, translations, and near real-time monitoring in one search layer."
+      "quickAnswerDescription": "<strong>Verdict:</strong> choose Barnebys for familiar auction-house browsing. Choose Aura Historia when you want auction houses, dealers, marketplaces, private sellers, translations, and market monitoring in one search layer."
     },
     "quickVerdicts": {
       "auctionDiscovery": {
@@ -4200,7 +4193,7 @@
     "summary": {
       "title": "The short <em>version</em>",
       "paragraph1": "Aura Historia is the better Barnebys alternative for collectors, dealers, researchers, and anyone who needs broad art and antiques discovery rather than auction aggregation alone.",
-      "paragraph2": "Barnebys deserves credit for its history in auction search. Aura Historia wins the practical comparison by indexing more source types, translating and normalizing listing text, monitoring changes near real-time, and building on modern AI-assisted search."
+      "paragraph2": "Barnebys deserves credit for its history in auction search. Aura Historia wins the practical comparison by indexing more source types, translating and normalizing listing text, tracking price and availability changes on watched objects, and building on modern AI-assisted search."
     },
     "respect": {
       "title": "Barnebys helped define <em>auction aggregation</em>",
@@ -4209,16 +4202,16 @@
       "status": "Barnebys Group AB was declared bankrupt by the Stockholm District Court on 11 March 2026, on its own application. According to Barnebys' privacy policy (updated 3 August 2026), Boje Group AB has acquired the business and continues to operate the Barnebys service."
     },
     "advantages": {
-      "title": "More sources, near real-time signals, <em>fewer language barriers</em>",
-      "description": "The core difference is not a single feature. It is the compounding advantage of a broader index paired with cleaner data and near real-time alerts.",
+      "title": "More sources, cleaner data, <em>fewer language barriers</em>",
+      "description": "The core difference is not a single feature. It is the compounding advantage of a broader index paired with cleaner data and alerts on both new listings and the objects you watch.",
       "cards": {
         "marketBeyondAuctions": {
           "title": "The market beyond auction catalogues",
           "description": "Aura Historia is built to index the online places art and antiques are actually sold: auction houses, auction platforms, specialist dealers, private sellers, marketplaces, and more."
         },
-        "nearRealTimeAlerts": {
-          "title": "Near real-time alerts",
-          "description": "For rare pieces, a day can matter. Aura Historia monitors new listings, price changes, and availability close to when they happen."
+        "alertTiming": {
+          "title": "Alerts for new finds and watched objects",
+          "description": "Saved searches are checked against new listings once a day. Objects on your watchlist update as changes happen, and we notify you when their price or availability changes."
         },
         "languagePenalties": {
           "title": "Search without language penalties",
@@ -4273,7 +4266,7 @@
         "searchAlerts": {
           "criterion": "Saved-search alerts",
           "competitor": "Email alerts when new items matching a saved search are listed on Barnebys.",
-          "auraHistoria": "Near real-time monitoring of new listings, plus notifications about price and availability changes on watched objects.",
+          "auraHistoria": "Saved searches checked against new listings once a day, plus notifications about price and availability changes on watched objects.",
           "verdict": "Both offer search alerts"
         }
       }
@@ -4302,15 +4295,15 @@
           "description": "When terminology is translated and aligned, a collector is no longer limited by the language used by the seller or auctioneer."
         },
         "actEarly": {
-          "title": "Act when a listing appears",
-          "description": "Near real-time monitoring is built for scarce inventory where the best moment to decide is often the moment a listing appears."
+          "title": "Act while a piece is available",
+          "description": "Saved searches are checked once a day and watched objects update as changes happen, so scarce inventory stays in view without searching again."
         }
       }
     },
     "alerts": {
       "title": "An alert should <em>earn its place in your inbox</em>",
       "paragraph1": "Barnebys alerts are a useful way to keep an eye on auction-related searches, especially for broad watches: Barnebys emails you when new items matching a saved search are listed. Broad keyword matching can sometimes surface adjacent lots that are not quite what the collector meant.",
-      "paragraph2": "Aura Historia is built for a different standard: near real-time signals, translated terminology, normalized data, and alerts that aim to stay relevant while watching more of the market. If a notification asks for attention, should it not earn it?"
+      "paragraph2": "Aura Historia is built for a different standard: translated terminology, normalized data, and alerts that aim to stay relevant while watching more of the market. If a notification asks for attention, should it not earn it?"
     },
     "faq": {
       "title": "Common questions about <em>Aura Historia and Barnebys</em>",
@@ -4321,7 +4314,7 @@
         },
         "replace": {
           "question": "Does Aura Historia replace Barnebys?",
-          "answer": "If you only want a familiar way to browse established auction-house catalogues, Barnebys remains a respected option. If you want broader online art and antiques coverage, multilingual discovery, near real-time alerts, and AI-assisted matching, Aura Historia is designed to be the stronger choice."
+          "answer": "If you only want a familiar way to browse established auction-house catalogues, Barnebys remains a respected option. If you want broader online art and antiques coverage, multilingual discovery, daily search alerts, and AI-assisted matching, Aura Historia is designed to be the stronger choice."
         },
         "multilingualSearch": {
           "question": "Which service is better for multilingual art and antiques search?",
@@ -4337,7 +4330,7 @@
         },
         "alerts": {
           "question": "How do alerts work on Aura Historia and Barnebys?",
-          "answer": "Both send email alerts for saved searches. Barnebys emails you when new items matching a saved search are listed. Aura Historia monitors listings near real-time and also notifies you about price and availability changes on objects you watch."
+          "answer": "Both send email alerts for saved searches. Barnebys emails you when new items matching a saved search are listed. Aura Historia checks saved searches once a day and also notifies you about price and availability changes on objects you watch, which update as changes happen."
         }
       }
     },

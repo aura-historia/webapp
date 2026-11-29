@@ -176,7 +176,6 @@ export const PRICING_TIERS: readonly PricingTier[] = [
             { key: "landingPage.pricing.free.features.search" },
             { key: "landingPage.pricing.free.features.watchlistItems" },
             { key: "landingPage.pricing.free.features.searchAlerts" },
-            { key: "landingPage.pricing.free.features.alertMatches" },
             { key: "landingPage.pricing.free.features.alertCriteria" },
             { key: "landingPage.pricing.free.features.matching" },
         ],
@@ -191,7 +190,6 @@ export const PRICING_TIERS: readonly PricingTier[] = [
             { key: "landingPage.pricing.pro.features.search" },
             { key: "landingPage.pricing.pro.features.watchlistItems" },
             { key: "landingPage.pricing.pro.features.searchAlerts" },
-            { key: "landingPage.pricing.pro.features.alertMatches" },
             { key: "landingPage.pricing.pro.features.alertCriteria" },
             { key: "landingPage.pricing.pro.features.matching" },
         ],
@@ -207,7 +205,6 @@ export const PRICING_TIERS: readonly PricingTier[] = [
             { key: "landingPage.pricing.ultimate.features.search" },
             { key: "landingPage.pricing.ultimate.features.watchlistItems" },
             { key: "landingPage.pricing.ultimate.features.searchAlerts" },
-            { key: "landingPage.pricing.ultimate.features.alertMatches" },
             { key: "landingPage.pricing.ultimate.features.alertCriteria" },
             { key: "landingPage.pricing.ultimate.features.matching" },
             {

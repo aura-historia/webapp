@@ -16,7 +16,6 @@ export type ListingUserStateShape = {
     };
     readonly searchFilter?: {
         readonly matched: boolean;
-        readonly hidden: boolean;
         readonly userSearchFilterId?: string;
         readonly userSearchFilterName?: string;
         readonly matchFeedback?: boolean;
@@ -243,5 +242,5 @@ export function withSearchFilterName(
 
 /** A deleted saved search no longer matches; the following refetch supplies any other match. */
 export function withoutSearchFilterMatch(userSearchFilterId: string): ListingUserStateUpdate {
-    return forSearchFilter(userSearchFilterId, () => ({ matched: false, hidden: false }));
+    return forSearchFilter(userSearchFilterId, () => ({ matched: false }));
 }

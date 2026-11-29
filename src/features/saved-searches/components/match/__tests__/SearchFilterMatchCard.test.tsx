@@ -73,7 +73,7 @@ describe("SearchFilterMatchCard", () => {
                 watchlist: { watching: false, notifications: false },
                 notification: { unseenNotificationIds: [], hasUnseenNotification: false },
                 contentVisibility: { showUnassessedOrSensitiveContent: true },
-                searchFilter: { matched: true, hidden: false, matchFeedback: true },
+                searchFilter: { matched: true, matchFeedback: true },
             },
         };
         await act(() => {

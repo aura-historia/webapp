@@ -58,7 +58,7 @@ const createMockProduct = (overrides: Partial<ProductListing> = {}): ProductList
             watchlist: { watching: true, notifications: false },
             contentVisibility: { showUnassessedOrSensitiveContent: false },
             notification: { unseenNotificationIds: [], hasUnseenNotification: false },
-            searchFilter: { matched: false, hidden: false },
+            searchFilter: { matched: false },
         },
         ...overrides,
     }) as unknown as ProductListing;
@@ -212,7 +212,7 @@ describe("WatchlistPage", () => {
                     watchlist: { watching: true, notifications: true },
                     contentVisibility: { showUnassessedOrSensitiveContent: false },
                     notification: { unseenNotificationIds: [], hasUnseenNotification: false },
-                    searchFilter: { matched: false, hidden: false },
+                    searchFilter: { matched: false },
                 },
             });
             setInfiniteQueryMock({ products: [productWithNotifications] });

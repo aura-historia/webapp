@@ -801,6 +801,11 @@ DTO types belong only in mapper inputs, and timestamp strings become `Date` valu
   credential without that read scope); the mapper never defaults an omitted section, and
   `patchListingUserState` updates never create one. Display code may fall back to the
   conservative default (not watching, no unseen notifications, sensitive content hidden). `hasUnseenNotification` derives from a non-empty unseen-notification ID array.
+- The `searchFilter` section maps only `matched`, `userSearchFilterId`, `userSearchFilterName` and
+  `matchFeedback`. Its `hidden` flag marked matches over a monthly match quota; no plan limits
+  matches any more, so the backend keeps it deprecated and always `false` (#1404,
+  [backend#3176](https://github.com/aura-historia/backend/issues/3176)). The UI neither maps nor
+  reads it; drop it from fixtures when the regenerated client removes it.
 
 ### Listing history
 

@@ -18,7 +18,6 @@ export type ProductListingUserState = {
     };
     readonly searchFilter?: {
         readonly matched: boolean;
-        readonly hidden: boolean;
         readonly userSearchFilterId?: string;
         readonly userSearchFilterName?: string;
         readonly matchFeedback?: boolean;
@@ -30,6 +29,22 @@ type ProductListingUserStateDto = Omit<
     ProductListingUserStateData | ProductListingCollectionUserStateData,
     "shipping"
 >;
+
+/**
+ * Keeps only the match fields the UI reads. The deprecated `hidden` flag (once set for matches over a
+ * monthly quota, now always `false`) and the shipping valuation are not carried over.
+ */
+function mapSearchFilterUserState(
+    searchFilter: NonNullable<ProductListingUserStateDto["searchFilter"]>,
+): NonNullable<ProductListingUserState["searchFilter"]> {
+    const { matched, userSearchFilterId, userSearchFilterName, matchFeedback } = searchFilter;
+    return {
+        matched,
+        ...(userSearchFilterId === undefined ? {} : { userSearchFilterId }),
+        ...(userSearchFilterName === undefined ? {} : { userSearchFilterName }),
+        ...(matchFeedback === undefined ? {} : { matchFeedback }),
+    };
+}
 
 /** Maps the returned viewer-state sections and derives unread status from its ID collection. */
 export function mapProductListingUserState(
@@ -65,6 +80,6 @@ export function mapProductListingUserState(
                   },
               }
             : {}),
-        ...(searchFilter ? { searchFilter: { ...searchFilter } } : {}),
+        ...(searchFilter ? { searchFilter: mapSearchFilterUserState(searchFilter) } : {}),
     };
 }
