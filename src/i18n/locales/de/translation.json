@@ -7343,5 +7343,146 @@
       }
     },
     "newTab": "(öffnet in neuem Tab)"
+  },
+  "adminStatistics": {
+    "views": {
+      "label": "Ansichten: {{section}}",
+      "directory": "Verzeichnis",
+      "statistics": "Statistik"
+    },
+    "errors": {
+      "forbidden": "Sie sind nicht berechtigt, diese Statistik anzuzeigen.",
+      "unavailable": "Diese Statistik ist vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze erneut.",
+      "requestFailed": "Diese Statistik konnte nicht geladen werden."
+    },
+    "live": "Live",
+    "liveHint": "Bei jedem Aufruf gelesen",
+    "calculated": "Berechnet {{time}}",
+    "calculatedHint": "Gespeicherte Berechnung, genau zu diesem Zeitpunkt; wird etwa alle sechs Stunden neu berechnet",
+    "stale": "Älter als erwartet. Sie wird etwa alle sechs Stunden neu berechnet.",
+    "sourceType": "Quellentyp",
+    "scopes": {
+      "all": "Alle Typen",
+      "dealer": "Händler",
+      "auctionHouse": "Auktionshäuser",
+      "marketplace": "Marktplätze",
+      "auctionPlatform": "Auktionsplattformen"
+    },
+    "scopeWithCount": "{{scope}} · {{count}}",
+    "legend": {
+      "spread": "P10–P90",
+      "median": "Median",
+      "mean": "Mittelwert"
+    },
+    "columns": {
+      "listings": "Angebote",
+      "perListing": "Pro Angebot",
+      "mean": "Mittelwert",
+      "median": "Median",
+      "p10": "P10",
+      "p90": "P90",
+      "max": "Max."
+    },
+    "listingSources": {
+      "loading": "Statistik der Listing-Quellen wird geladen.",
+      "sources": "Quellen",
+      "allSources": "Alle Quellen",
+      "inDirectory": "im Verzeichnis",
+      "byCountry": "Nach Land",
+      "countryNote": "Das Land des Standard-Standorts der Quelle. Jede Zeile öffnet das danach gefilterte Verzeichnis.",
+      "withoutCountry": "Ohne Land",
+      "byPlatform": "Nach Plattformtechnologie",
+      "platformNote": "Wie an jeder Quelle erfasst. Jede Zeile öffnet das danach gefilterte Verzeichnis.",
+      "withoutPlatform": "Ohne Plattformtechnologie",
+      "showAllCountries_one": "Alle {{count}} Länder anzeigen",
+      "showAllCountries_other": "Alle {{count}} Länder anzeigen",
+      "showAllPlatforms_one": "Alle {{count}} Technologien anzeigen",
+      "showAllPlatforms_other": "Alle {{count}} Technologien anzeigen",
+      "showFewer": "Weniger anzeigen",
+      "listings": "Angebote",
+      "notCalculated": "Noch nicht berechnet",
+      "notCalculatedNote": "Die erste Berechnung nach einem Deployment liegt in etwa sechs Stunden vor.",
+      "presence": "Bestand",
+      "sourceCount_one": "{{value}} Quelle",
+      "sourceCount_other": "{{value}} Quellen",
+      "presenceKeys": {
+        "withActiveListings": "Mit aktiven Angeboten",
+        "onlyWithdrawnListings": "Nur zurückgezogene Angebote",
+        "withoutListings": "Ohne Angebote"
+      },
+      "activity": "Aktivität",
+      "last7Days": "Letzte 7 Tage",
+      "listingsCreated": "Angebote erstellt",
+      "sourcesAdding": "Quellen mit neuen Angeboten",
+      "quietSources_one": "<strong>{{value}}</strong> ruhige Quelle",
+      "quietSources_other": "<strong>{{value}}</strong> ruhige Quellen",
+      "quietNote": "Aktive Angebote, aber seit 30 Tagen kein neues. Möglicherweise wird nichts mehr erfasst.",
+      "perSource": "Angebote pro Quelle",
+      "withListings_one": "{{value}} Quelle mit Angeboten",
+      "withListings_other": "{{value}} Quellen mit Angeboten",
+      "perSourceNote": "Gezählt über die Quellen mit mindestens einem Angebot. Median und P90 werden zwischen Quellen interpoliert.",
+      "perSourceRows": {
+        "total": "Alle Angebote",
+        "active": "Aktiv",
+        "activeSoldOrUnavailable": "Verkauft oder nicht verfügbar",
+        "activeOther": "Übrige aktive",
+        "withdrawn": "Zurückgezogen"
+      },
+      "empty": {
+        "all": "Keine Listing-Quellen",
+        "dealer": "Keine Händler",
+        "auctionHouse": "Keine Auktionshäuser",
+        "marketplace": "Keine Marktplätze",
+        "auctionPlatform": "Keine Auktionsplattformen"
+      },
+      "emptyNote": "Es gibt keine Listing-Quellen dieses Typs."
+    },
+    "productListings": {
+      "loading": "Statistik der Produktangebote wird geladen.",
+      "content": "Inhalt",
+      "exact_one": "Genau · {{value}} aktives Angebot",
+      "exact_other": "Genau · {{value}} aktive Angebote",
+      "sample_one": "Stichprobe · {{value}} Angebot",
+      "sample_other": "Stichprobe · {{value}} Angebote",
+      "sampleNote": "Gemessen an einer Zufallsstichprobe von etwa 10.000 aktiven Angeboten, die Werte sind daher Näherungen.",
+      "coverage": "Abdeckung",
+      "coverageMeta": "Anteil der Angebote mit",
+      "coverageKeys": {
+        "title": "Titel",
+        "description": "Beschreibung",
+        "images": "Bildern",
+        "availability": "Verfügbarkeit",
+        "embedding": "Such-Embedding"
+      },
+      "embeddingNote": "Angebote ohne Such-Embedding fehlen in der semantischen Suche.",
+      "price": "Angebotspreis",
+      "priceMeta": "Nach Art",
+      "priceKinds": {
+        "monetary": "Festpreis",
+        "range": "Preisspanne",
+        "onRequest": "Preis auf Anfrage",
+        "none": "Kein Angebotspreis"
+      },
+      "lengths": "Länge und Bilder",
+      "lengthsNote": "Titel und Beschreibung über die Angebote, die sie haben; Bilder über alle Angebote. Längen zählen Zeichen.",
+      "distributionRows": {
+        "titleLength": "Titel",
+        "descriptionLength": "Beschreibung",
+        "imageCount": "Bilder"
+      },
+      "distributionUnits": {
+        "titleLength": "Zeichen",
+        "descriptionLength": "Zeichen",
+        "imageCount": "pro Angebot"
+      },
+      "empty": {
+        "all": "Keine aktiven Angebote",
+        "dealer": "Keine aktiven Angebote von Händlern",
+        "auctionHouse": "Keine aktiven Angebote von Auktionshäusern",
+        "marketplace": "Keine aktiven Angebote von Marktplätzen",
+        "auctionPlatform": "Keine aktiven Angebote von Auktionsplattformen"
+      },
+      "emptyNote": "Für diesen Typ wurde kein aktives Angebot gemessen."
+    }
   }
 }

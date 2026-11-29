@@ -42,7 +42,6 @@ import { Route as LngProductsProductListingTitleSlugIdRouteImport } from './rout
 import { Route as LngSearchShopsRouteImport } from './routes/$lng.search_.shops'
 import { Route as LngAuthAdminIndexRouteImport } from './routes/$lng._auth.admin.index'
 import { Route as LngAuthAdminContentNoticesRouteImport } from './routes/$lng._auth.admin.content-notices'
-import { Route as LngAuthAdminListingSourcesRouteImport } from './routes/$lng._auth.admin.listing-sources'
 import { Route as LngAuthAdminOauthClientsRouteImport } from './routes/$lng._auth.admin.oauth-clients'
 import { Route as LngAuthAdminOverviewRouteImport } from './routes/$lng._auth.admin.overview'
 import { Route as LngAuthAdminPartnershipApplicationsRouteImport } from './routes/$lng._auth.admin.partnership-applications'
@@ -62,10 +61,13 @@ import { Route as ApiOauthAuthorizeApproveRouteImport } from './routes/api.oauth
 import { Route as LngAuthAdminAuctionsIndexRouteImport } from './routes/$lng._auth.admin.auctions.index'
 import { Route as LngAuthAdminAuctionsAuctionIdRouteImport } from './routes/$lng._auth.admin.auctions.$auctionId'
 import { Route as LngAuthAdminAuctionsNewRouteImport } from './routes/$lng._auth.admin.auctions.new'
+import { Route as LngAuthAdminListingSourcesIndexRouteImport } from './routes/$lng._auth.admin.listing-sources.index'
+import { Route as LngAuthAdminListingSourcesStatisticsRouteImport } from './routes/$lng._auth.admin.listing-sources.statistics'
 import { Route as LngAuthAdminPartiesIndexRouteImport } from './routes/$lng._auth.admin.parties.index'
 import { Route as LngAuthAdminPartiesPartyIdRouteImport } from './routes/$lng._auth.admin.parties.$partyId'
 import { Route as LngAuthAdminProductListingsIndexRouteImport } from './routes/$lng._auth.admin.product-listings.index'
 import { Route as LngAuthAdminProductListingsProductListingIdRouteImport } from './routes/$lng._auth.admin.product-listings.$productListingId'
+import { Route as LngAuthAdminProductListingsStatisticsRouteImport } from './routes/$lng._auth.admin.product-listings.statistics'
 import { Route as LngAuthMeBillingManageRouteImport } from './routes/$lng._auth.me.billing.manage'
 import { Route as LngAuthMeSearchFilterFilterIdRouteImport } from './routes/$lng._auth.me.search-filter.$filterId'
 import { Route as ApiOauthBrokerWoocommerceApproveRouteImport } from './routes/api.oauth.broker.woocommerce.approve'
@@ -244,12 +246,6 @@ const LngAuthAdminContentNoticesRoute =
     path: '/content-notices',
     getParentRoute: () => LngAuthAdminRoute,
   } as any)
-const LngAuthAdminListingSourcesRoute =
-  LngAuthAdminListingSourcesRouteImport.update({
-    id: '/listing-sources',
-    path: '/listing-sources',
-    getParentRoute: () => LngAuthAdminRoute,
-  } as any)
 const LngAuthAdminOauthClientsRoute =
   LngAuthAdminOauthClientsRouteImport.update({
     id: '/oauth-clients',
@@ -354,6 +350,18 @@ const LngAuthAdminAuctionsNewRoute = LngAuthAdminAuctionsNewRouteImport.update({
   path: '/auctions/new',
   getParentRoute: () => LngAuthAdminRoute,
 } as any)
+const LngAuthAdminListingSourcesIndexRoute =
+  LngAuthAdminListingSourcesIndexRouteImport.update({
+    id: '/listing-sources/',
+    path: '/listing-sources/',
+    getParentRoute: () => LngAuthAdminRoute,
+  } as any)
+const LngAuthAdminListingSourcesStatisticsRoute =
+  LngAuthAdminListingSourcesStatisticsRouteImport.update({
+    id: '/listing-sources/statistics',
+    path: '/listing-sources/statistics',
+    getParentRoute: () => LngAuthAdminRoute,
+  } as any)
 const LngAuthAdminPartiesIndexRoute =
   LngAuthAdminPartiesIndexRouteImport.update({
     id: '/parties/',
@@ -376,6 +384,12 @@ const LngAuthAdminProductListingsProductListingIdRoute =
   LngAuthAdminProductListingsProductListingIdRouteImport.update({
     id: '/product-listings/$productListingId',
     path: '/product-listings/$productListingId',
+    getParentRoute: () => LngAuthAdminRoute,
+  } as any)
+const LngAuthAdminProductListingsStatisticsRoute =
+  LngAuthAdminProductListingsStatisticsRouteImport.update({
+    id: '/product-listings/statistics',
+    path: '/product-listings/statistics',
     getParentRoute: () => LngAuthAdminRoute,
   } as any)
 const LngAuthMeBillingManageRoute = LngAuthMeBillingManageRouteImport.update({
@@ -460,7 +474,6 @@ export interface FileRoutesByFullPath {
   '/$lng/search/shops': typeof LngSearchShopsRoute
   '/$lng/partner-program/': typeof LngPartnerProgramIndexRoute
   '/$lng/admin/content-notices': typeof LngAuthAdminContentNoticesRoute
-  '/$lng/admin/listing-sources': typeof LngAuthAdminListingSourcesRoute
   '/$lng/admin/oauth-clients': typeof LngAuthAdminOauthClientsRoute
   '/$lng/admin/overview': typeof LngAuthAdminOverviewRoute
   '/$lng/admin/partnership-applications': typeof LngAuthAdminPartnershipApplicationsRoute
@@ -480,8 +493,10 @@ export interface FileRoutesByFullPath {
   '/$lng/shops/$shopSlugId/': typeof LngShopsShopSlugIdIndexRoute
   '/$lng/admin/auctions/$auctionId': typeof LngAuthAdminAuctionsAuctionIdRoute
   '/$lng/admin/auctions/new': typeof LngAuthAdminAuctionsNewRoute
+  '/$lng/admin/listing-sources/statistics': typeof LngAuthAdminListingSourcesStatisticsRoute
   '/$lng/admin/parties/$partyId': typeof LngAuthAdminPartiesPartyIdRoute
   '/$lng/admin/product-listings/$productListingId': typeof LngAuthAdminProductListingsProductListingIdRoute
+  '/$lng/admin/product-listings/statistics': typeof LngAuthAdminProductListingsStatisticsRoute
   '/$lng/me/billing/manage': typeof LngAuthMeBillingManageRoute
   '/$lng/me/search-filter/$filterId': typeof LngAuthMeSearchFilterFilterIdRoute
   '/api/oauth/broker/woocommerce/approve': typeof ApiOauthBrokerWoocommerceApproveRoute
@@ -489,6 +504,7 @@ export interface FileRoutesByFullPath {
   '/api/oauth/broker/woocommerce/deny': typeof ApiOauthBrokerWoocommerceDenyRoute
   '/api/oauth/client/redirect-broker/woocommerce': typeof ApiOauthClientRedirectBrokerWoocommerceRoute
   '/$lng/admin/auctions/': typeof LngAuthAdminAuctionsIndexRoute
+  '/$lng/admin/listing-sources/': typeof LngAuthAdminListingSourcesIndexRoute
   '/$lng/admin/parties/': typeof LngAuthAdminPartiesIndexRoute
   '/$lng/admin/product-listings/': typeof LngAuthAdminProductListingsIndexRoute
   '/api/oauth/client/redirect-broker/woocommerce/transactions': typeof ApiOauthClientRedirectBrokerWoocommerceTransactionsRoute
@@ -522,7 +538,6 @@ export interface FileRoutesByTo {
   '/$lng/search/shops': typeof LngSearchShopsRoute
   '/$lng/partner-program': typeof LngPartnerProgramIndexRoute
   '/$lng/admin/content-notices': typeof LngAuthAdminContentNoticesRoute
-  '/$lng/admin/listing-sources': typeof LngAuthAdminListingSourcesRoute
   '/$lng/admin/oauth-clients': typeof LngAuthAdminOauthClientsRoute
   '/$lng/admin/overview': typeof LngAuthAdminOverviewRoute
   '/$lng/admin/partnership-applications': typeof LngAuthAdminPartnershipApplicationsRoute
@@ -542,8 +557,10 @@ export interface FileRoutesByTo {
   '/$lng/shops/$shopSlugId': typeof LngShopsShopSlugIdIndexRoute
   '/$lng/admin/auctions/$auctionId': typeof LngAuthAdminAuctionsAuctionIdRoute
   '/$lng/admin/auctions/new': typeof LngAuthAdminAuctionsNewRoute
+  '/$lng/admin/listing-sources/statistics': typeof LngAuthAdminListingSourcesStatisticsRoute
   '/$lng/admin/parties/$partyId': typeof LngAuthAdminPartiesPartyIdRoute
   '/$lng/admin/product-listings/$productListingId': typeof LngAuthAdminProductListingsProductListingIdRoute
+  '/$lng/admin/product-listings/statistics': typeof LngAuthAdminProductListingsStatisticsRoute
   '/$lng/me/billing/manage': typeof LngAuthMeBillingManageRoute
   '/$lng/me/search-filter/$filterId': typeof LngAuthMeSearchFilterFilterIdRoute
   '/api/oauth/broker/woocommerce/approve': typeof ApiOauthBrokerWoocommerceApproveRoute
@@ -551,6 +568,7 @@ export interface FileRoutesByTo {
   '/api/oauth/broker/woocommerce/deny': typeof ApiOauthBrokerWoocommerceDenyRoute
   '/api/oauth/client/redirect-broker/woocommerce': typeof ApiOauthClientRedirectBrokerWoocommerceRoute
   '/$lng/admin/auctions': typeof LngAuthAdminAuctionsIndexRoute
+  '/$lng/admin/listing-sources': typeof LngAuthAdminListingSourcesIndexRoute
   '/$lng/admin/parties': typeof LngAuthAdminPartiesIndexRoute
   '/$lng/admin/product-listings': typeof LngAuthAdminProductListingsIndexRoute
   '/api/oauth/client/redirect-broker/woocommerce/transactions': typeof ApiOauthClientRedirectBrokerWoocommerceTransactionsRoute
@@ -590,7 +608,6 @@ export interface FileRoutesById {
   '/$lng/search_/shops': typeof LngSearchShopsRoute
   '/$lng/partner-program/': typeof LngPartnerProgramIndexRoute
   '/$lng/_auth/admin/content-notices': typeof LngAuthAdminContentNoticesRoute
-  '/$lng/_auth/admin/listing-sources': typeof LngAuthAdminListingSourcesRoute
   '/$lng/_auth/admin/oauth-clients': typeof LngAuthAdminOauthClientsRoute
   '/$lng/_auth/admin/overview': typeof LngAuthAdminOverviewRoute
   '/$lng/_auth/admin/partnership-applications': typeof LngAuthAdminPartnershipApplicationsRoute
@@ -610,8 +627,10 @@ export interface FileRoutesById {
   '/$lng/shops/$shopSlugId/': typeof LngShopsShopSlugIdIndexRoute
   '/$lng/_auth/admin/auctions/$auctionId': typeof LngAuthAdminAuctionsAuctionIdRoute
   '/$lng/_auth/admin/auctions/new': typeof LngAuthAdminAuctionsNewRoute
+  '/$lng/_auth/admin/listing-sources/statistics': typeof LngAuthAdminListingSourcesStatisticsRoute
   '/$lng/_auth/admin/parties/$partyId': typeof LngAuthAdminPartiesPartyIdRoute
   '/$lng/_auth/admin/product-listings/$productListingId': typeof LngAuthAdminProductListingsProductListingIdRoute
+  '/$lng/_auth/admin/product-listings/statistics': typeof LngAuthAdminProductListingsStatisticsRoute
   '/$lng/_auth/me/billing/manage': typeof LngAuthMeBillingManageRoute
   '/$lng/_auth/me/search-filter/$filterId': typeof LngAuthMeSearchFilterFilterIdRoute
   '/api/oauth/broker/woocommerce/approve': typeof ApiOauthBrokerWoocommerceApproveRoute
@@ -619,6 +638,7 @@ export interface FileRoutesById {
   '/api/oauth/broker/woocommerce/deny': typeof ApiOauthBrokerWoocommerceDenyRoute
   '/api/oauth/client_/redirect-broker/woocommerce': typeof ApiOauthClientRedirectBrokerWoocommerceRoute
   '/$lng/_auth/admin/auctions/': typeof LngAuthAdminAuctionsIndexRoute
+  '/$lng/_auth/admin/listing-sources/': typeof LngAuthAdminListingSourcesIndexRoute
   '/$lng/_auth/admin/parties/': typeof LngAuthAdminPartiesIndexRoute
   '/$lng/_auth/admin/product-listings/': typeof LngAuthAdminProductListingsIndexRoute
   '/api/oauth/client_/redirect-broker/woocommerce_/transactions': typeof ApiOauthClientRedirectBrokerWoocommerceTransactionsRoute
@@ -658,7 +678,6 @@ export interface FileRouteTypes {
     | '/$lng/search/shops'
     | '/$lng/partner-program/'
     | '/$lng/admin/content-notices'
-    | '/$lng/admin/listing-sources'
     | '/$lng/admin/oauth-clients'
     | '/$lng/admin/overview'
     | '/$lng/admin/partnership-applications'
@@ -678,8 +697,10 @@ export interface FileRouteTypes {
     | '/$lng/shops/$shopSlugId/'
     | '/$lng/admin/auctions/$auctionId'
     | '/$lng/admin/auctions/new'
+    | '/$lng/admin/listing-sources/statistics'
     | '/$lng/admin/parties/$partyId'
     | '/$lng/admin/product-listings/$productListingId'
+    | '/$lng/admin/product-listings/statistics'
     | '/$lng/me/billing/manage'
     | '/$lng/me/search-filter/$filterId'
     | '/api/oauth/broker/woocommerce/approve'
@@ -687,6 +708,7 @@ export interface FileRouteTypes {
     | '/api/oauth/broker/woocommerce/deny'
     | '/api/oauth/client/redirect-broker/woocommerce'
     | '/$lng/admin/auctions/'
+    | '/$lng/admin/listing-sources/'
     | '/$lng/admin/parties/'
     | '/$lng/admin/product-listings/'
     | '/api/oauth/client/redirect-broker/woocommerce/transactions'
@@ -720,7 +742,6 @@ export interface FileRouteTypes {
     | '/$lng/search/shops'
     | '/$lng/partner-program'
     | '/$lng/admin/content-notices'
-    | '/$lng/admin/listing-sources'
     | '/$lng/admin/oauth-clients'
     | '/$lng/admin/overview'
     | '/$lng/admin/partnership-applications'
@@ -740,8 +761,10 @@ export interface FileRouteTypes {
     | '/$lng/shops/$shopSlugId'
     | '/$lng/admin/auctions/$auctionId'
     | '/$lng/admin/auctions/new'
+    | '/$lng/admin/listing-sources/statistics'
     | '/$lng/admin/parties/$partyId'
     | '/$lng/admin/product-listings/$productListingId'
+    | '/$lng/admin/product-listings/statistics'
     | '/$lng/me/billing/manage'
     | '/$lng/me/search-filter/$filterId'
     | '/api/oauth/broker/woocommerce/approve'
@@ -749,6 +772,7 @@ export interface FileRouteTypes {
     | '/api/oauth/broker/woocommerce/deny'
     | '/api/oauth/client/redirect-broker/woocommerce'
     | '/$lng/admin/auctions'
+    | '/$lng/admin/listing-sources'
     | '/$lng/admin/parties'
     | '/$lng/admin/product-listings'
     | '/api/oauth/client/redirect-broker/woocommerce/transactions'
@@ -787,7 +811,6 @@ export interface FileRouteTypes {
     | '/$lng/search_/shops'
     | '/$lng/partner-program/'
     | '/$lng/_auth/admin/content-notices'
-    | '/$lng/_auth/admin/listing-sources'
     | '/$lng/_auth/admin/oauth-clients'
     | '/$lng/_auth/admin/overview'
     | '/$lng/_auth/admin/partnership-applications'
@@ -807,8 +830,10 @@ export interface FileRouteTypes {
     | '/$lng/shops/$shopSlugId/'
     | '/$lng/_auth/admin/auctions/$auctionId'
     | '/$lng/_auth/admin/auctions/new'
+    | '/$lng/_auth/admin/listing-sources/statistics'
     | '/$lng/_auth/admin/parties/$partyId'
     | '/$lng/_auth/admin/product-listings/$productListingId'
+    | '/$lng/_auth/admin/product-listings/statistics'
     | '/$lng/_auth/me/billing/manage'
     | '/$lng/_auth/me/search-filter/$filterId'
     | '/api/oauth/broker/woocommerce/approve'
@@ -816,6 +841,7 @@ export interface FileRouteTypes {
     | '/api/oauth/broker/woocommerce/deny'
     | '/api/oauth/client_/redirect-broker/woocommerce'
     | '/$lng/_auth/admin/auctions/'
+    | '/$lng/_auth/admin/listing-sources/'
     | '/$lng/_auth/admin/parties/'
     | '/$lng/_auth/admin/product-listings/'
     | '/api/oauth/client_/redirect-broker/woocommerce_/transactions'
@@ -1066,13 +1092,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LngAuthAdminContentNoticesRouteImport
       parentRoute: typeof LngAuthAdminRoute
     }
-    '/$lng/_auth/admin/listing-sources': {
-      id: '/$lng/_auth/admin/listing-sources'
-      path: '/listing-sources'
-      fullPath: '/$lng/admin/listing-sources'
-      preLoaderRoute: typeof LngAuthAdminListingSourcesRouteImport
-      parentRoute: typeof LngAuthAdminRoute
-    }
     '/$lng/_auth/admin/oauth-clients': {
       id: '/$lng/_auth/admin/oauth-clients'
       path: '/oauth-clients'
@@ -1206,6 +1225,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LngAuthAdminAuctionsNewRouteImport
       parentRoute: typeof LngAuthAdminRoute
     }
+    '/$lng/_auth/admin/listing-sources/': {
+      id: '/$lng/_auth/admin/listing-sources/'
+      path: '/listing-sources'
+      fullPath: '/$lng/admin/listing-sources/'
+      preLoaderRoute: typeof LngAuthAdminListingSourcesIndexRouteImport
+      parentRoute: typeof LngAuthAdminRoute
+    }
+    '/$lng/_auth/admin/listing-sources/statistics': {
+      id: '/$lng/_auth/admin/listing-sources/statistics'
+      path: '/listing-sources/statistics'
+      fullPath: '/$lng/admin/listing-sources/statistics'
+      preLoaderRoute: typeof LngAuthAdminListingSourcesStatisticsRouteImport
+      parentRoute: typeof LngAuthAdminRoute
+    }
     '/$lng/_auth/admin/parties/': {
       id: '/$lng/_auth/admin/parties/'
       path: '/parties'
@@ -1232,6 +1265,13 @@ declare module '@tanstack/react-router' {
       path: '/product-listings/$productListingId'
       fullPath: '/$lng/admin/product-listings/$productListingId'
       preLoaderRoute: typeof LngAuthAdminProductListingsProductListingIdRouteImport
+      parentRoute: typeof LngAuthAdminRoute
+    }
+    '/$lng/_auth/admin/product-listings/statistics': {
+      id: '/$lng/_auth/admin/product-listings/statistics'
+      path: '/product-listings/statistics'
+      fullPath: '/$lng/admin/product-listings/statistics'
+      preLoaderRoute: typeof LngAuthAdminProductListingsStatisticsRouteImport
       parentRoute: typeof LngAuthAdminRoute
     }
     '/$lng/_auth/me/billing/manage': {
@@ -1295,7 +1335,6 @@ declare module '@tanstack/react-router' {
 
 interface LngAuthAdminRouteChildren {
   LngAuthAdminContentNoticesRoute: typeof LngAuthAdminContentNoticesRoute
-  LngAuthAdminListingSourcesRoute: typeof LngAuthAdminListingSourcesRoute
   LngAuthAdminOauthClientsRoute: typeof LngAuthAdminOauthClientsRoute
   LngAuthAdminOverviewRoute: typeof LngAuthAdminOverviewRoute
   LngAuthAdminPartnershipApplicationsRoute: typeof LngAuthAdminPartnershipApplicationsRoute
@@ -1304,16 +1343,18 @@ interface LngAuthAdminRouteChildren {
   LngAuthAdminIndexRoute: typeof LngAuthAdminIndexRoute
   LngAuthAdminAuctionsAuctionIdRoute: typeof LngAuthAdminAuctionsAuctionIdRoute
   LngAuthAdminAuctionsNewRoute: typeof LngAuthAdminAuctionsNewRoute
+  LngAuthAdminListingSourcesStatisticsRoute: typeof LngAuthAdminListingSourcesStatisticsRoute
   LngAuthAdminPartiesPartyIdRoute: typeof LngAuthAdminPartiesPartyIdRoute
   LngAuthAdminProductListingsProductListingIdRoute: typeof LngAuthAdminProductListingsProductListingIdRoute
+  LngAuthAdminProductListingsStatisticsRoute: typeof LngAuthAdminProductListingsStatisticsRoute
   LngAuthAdminAuctionsIndexRoute: typeof LngAuthAdminAuctionsIndexRoute
+  LngAuthAdminListingSourcesIndexRoute: typeof LngAuthAdminListingSourcesIndexRoute
   LngAuthAdminPartiesIndexRoute: typeof LngAuthAdminPartiesIndexRoute
   LngAuthAdminProductListingsIndexRoute: typeof LngAuthAdminProductListingsIndexRoute
 }
 
 const LngAuthAdminRouteChildren: LngAuthAdminRouteChildren = {
   LngAuthAdminContentNoticesRoute: LngAuthAdminContentNoticesRoute,
-  LngAuthAdminListingSourcesRoute: LngAuthAdminListingSourcesRoute,
   LngAuthAdminOauthClientsRoute: LngAuthAdminOauthClientsRoute,
   LngAuthAdminOverviewRoute: LngAuthAdminOverviewRoute,
   LngAuthAdminPartnershipApplicationsRoute:
@@ -1323,10 +1364,15 @@ const LngAuthAdminRouteChildren: LngAuthAdminRouteChildren = {
   LngAuthAdminIndexRoute: LngAuthAdminIndexRoute,
   LngAuthAdminAuctionsAuctionIdRoute: LngAuthAdminAuctionsAuctionIdRoute,
   LngAuthAdminAuctionsNewRoute: LngAuthAdminAuctionsNewRoute,
+  LngAuthAdminListingSourcesStatisticsRoute:
+    LngAuthAdminListingSourcesStatisticsRoute,
   LngAuthAdminPartiesPartyIdRoute: LngAuthAdminPartiesPartyIdRoute,
   LngAuthAdminProductListingsProductListingIdRoute:
     LngAuthAdminProductListingsProductListingIdRoute,
+  LngAuthAdminProductListingsStatisticsRoute:
+    LngAuthAdminProductListingsStatisticsRoute,
   LngAuthAdminAuctionsIndexRoute: LngAuthAdminAuctionsIndexRoute,
+  LngAuthAdminListingSourcesIndexRoute: LngAuthAdminListingSourcesIndexRoute,
   LngAuthAdminPartiesIndexRoute: LngAuthAdminPartiesIndexRoute,
   LngAuthAdminProductListingsIndexRoute: LngAuthAdminProductListingsIndexRoute,
 }

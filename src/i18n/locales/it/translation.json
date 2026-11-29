@@ -7343,5 +7343,146 @@
       }
     },
     "newTab": "(si apre in una nuova scheda)"
+  },
+  "adminStatistics": {
+    "views": {
+      "label": "Viste: {{section}}",
+      "directory": "Elenco",
+      "statistics": "Statistiche"
+    },
+    "errors": {
+      "forbidden": "Non hai l’autorizzazione per visualizzare queste statistiche.",
+      "unavailable": "Queste statistiche non sono temporaneamente disponibili. Riprova tra poco.",
+      "requestFailed": "Impossibile caricare queste statistiche."
+    },
+    "live": "In tempo reale",
+    "liveHint": "Letto a ogni visita",
+    "calculated": "Calcolato {{time}}",
+    "calculatedHint": "Calcolo salvato, esatto a quest’ora; ricalcolato circa ogni sei ore",
+    "stale": "Più vecchio del previsto. Viene ricalcolato circa ogni sei ore.",
+    "sourceType": "Tipo di fonte",
+    "scopes": {
+      "all": "Tutti i tipi",
+      "dealer": "Commercianti",
+      "auctionHouse": "Case d’asta",
+      "marketplace": "Marketplace",
+      "auctionPlatform": "Piattaforme d’asta"
+    },
+    "scopeWithCount": "{{scope}} · {{count}}",
+    "legend": {
+      "spread": "P10–P90",
+      "median": "Mediana",
+      "mean": "Media"
+    },
+    "columns": {
+      "listings": "Annunci",
+      "perListing": "Per annuncio",
+      "mean": "Media",
+      "median": "Mediana",
+      "p10": "P10",
+      "p90": "P90",
+      "max": "Max"
+    },
+    "listingSources": {
+      "loading": "Caricamento delle statistiche delle fonti di annunci.",
+      "sources": "Fonti",
+      "allSources": "Tutte le fonti",
+      "inDirectory": "nell’elenco",
+      "byCountry": "Per paese",
+      "countryNote": "Il paese della sede predefinita della fonte. Ogni riga apre l’elenco filtrato per quel paese.",
+      "withoutCountry": "Senza paese",
+      "byPlatform": "Per tecnologia della piattaforma",
+      "platformNote": "Come registrata su ogni fonte. Ogni riga apre l’elenco filtrato per quella tecnologia.",
+      "withoutPlatform": "Senza tecnologia della piattaforma",
+      "showAllCountries_one": "Mostra tutti i {{count}} paesi",
+      "showAllCountries_other": "Mostra tutti i {{count}} paesi",
+      "showAllPlatforms_one": "Mostra tutte le {{count}} tecnologie",
+      "showAllPlatforms_other": "Mostra tutte le {{count}} tecnologie",
+      "showFewer": "Mostra meno",
+      "listings": "Annunci",
+      "notCalculated": "Non ancora calcolato",
+      "notCalculatedNote": "Il primo calcolo dopo un rilascio viene salvato entro circa sei ore.",
+      "presence": "Presenza",
+      "sourceCount_one": "{{value}} fonte",
+      "sourceCount_other": "{{value}} fonti",
+      "presenceKeys": {
+        "withActiveListings": "Con annunci attivi",
+        "onlyWithdrawnListings": "Solo annunci ritirati",
+        "withoutListings": "Senza annunci"
+      },
+      "activity": "Attività",
+      "last7Days": "Ultimi 7 giorni",
+      "listingsCreated": "annunci creati",
+      "sourcesAdding": "fonti con nuovi annunci",
+      "quietSources_one": "<strong>{{value}}</strong> fonte inattiva",
+      "quietSources_other": "<strong>{{value}}</strong> fonti inattive",
+      "quietNote": "Annunci attivi, ma nessuno creato negli ultimi 30 giorni. L’importazione potrebbe essersi interrotta.",
+      "perSource": "Annunci per fonte",
+      "withListings_one": "{{value}} fonte con annunci",
+      "withListings_other": "{{value}} fonti con annunci",
+      "perSourceNote": "Calcolato sulle fonti con almeno un annuncio. Mediana e P90 sono interpolati tra le fonti.",
+      "perSourceRows": {
+        "total": "Tutti gli annunci",
+        "active": "Attivi",
+        "activeSoldOrUnavailable": "Venduti o non disponibili",
+        "activeOther": "Altri attivi",
+        "withdrawn": "Ritirati"
+      },
+      "empty": {
+        "all": "Nessuna fonte di annunci",
+        "dealer": "Nessun commerciante",
+        "auctionHouse": "Nessuna casa d’asta",
+        "marketplace": "Nessun marketplace",
+        "auctionPlatform": "Nessuna piattaforma d’asta"
+      },
+      "emptyNote": "Non esistono fonti di annunci di questo tipo."
+    },
+    "productListings": {
+      "loading": "Caricamento delle statistiche degli annunci di prodotti.",
+      "content": "Contenuto",
+      "exact_one": "Esatto · {{value}} annuncio attivo",
+      "exact_other": "Esatto · {{value}} annunci attivi",
+      "sample_one": "Campione · {{value}} annuncio",
+      "sample_other": "Campione · {{value}} annunci",
+      "sampleNote": "Misurato su un campione casuale di circa 10.000 annunci attivi, quindi i valori sono approssimativi.",
+      "coverage": "Copertura",
+      "coverageMeta": "Quota di annunci con",
+      "coverageKeys": {
+        "title": "Titolo",
+        "description": "Descrizione",
+        "images": "Immagini",
+        "availability": "Disponibilità",
+        "embedding": "Embedding di ricerca"
+      },
+      "embeddingNote": "Gli annunci senza embedding di ricerca non compaiono nella ricerca semantica.",
+      "price": "Prezzo richiesto",
+      "priceMeta": "Per tipo",
+      "priceKinds": {
+        "monetary": "Prezzo fisso",
+        "range": "Fascia di prezzo",
+        "onRequest": "Prezzo su richiesta",
+        "none": "Nessun prezzo richiesto"
+      },
+      "lengths": "Lunghezza e immagini",
+      "lengthsNote": "Titolo e descrizione sugli annunci che li hanno; immagini su tutti gli annunci. Le lunghezze contano i caratteri.",
+      "distributionRows": {
+        "titleLength": "Titolo",
+        "descriptionLength": "Descrizione",
+        "imageCount": "Immagini"
+      },
+      "distributionUnits": {
+        "titleLength": "caratteri",
+        "descriptionLength": "caratteri",
+        "imageCount": "per annuncio"
+      },
+      "empty": {
+        "all": "Nessun annuncio attivo",
+        "dealer": "Nessun annuncio attivo di commercianti",
+        "auctionHouse": "Nessun annuncio attivo di case d’asta",
+        "marketplace": "Nessun annuncio attivo di marketplace",
+        "auctionPlatform": "Nessun annuncio attivo di piattaforme d’asta"
+      },
+      "emptyNote": "Non è stato misurato alcun annuncio attivo di questo tipo."
+    }
   }
 }

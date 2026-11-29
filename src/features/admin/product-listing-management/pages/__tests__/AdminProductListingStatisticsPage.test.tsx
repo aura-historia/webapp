@@ -1,0 +1,171 @@
+import type { ReactNode } from "react";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import testI18n from "@/i18n/i18nForTests";
+import { mapToAdminProductListingOverview } from "@/data/internal/admin/AdminProductListingOverview.ts";
+import {
+    contentFixture,
+    productListingOverviewFixture,
+} from "@/data/internal/admin/__tests__/adminStatisticsFixtures.ts";
+import { AdminStatisticsRequestError } from "@/features/admin/common/lib/adminStatisticsQuery.ts";
+import { AdminProductListingStatisticsPage } from "../AdminProductListingStatisticsPage.tsx";
+
+const api = vi.hoisted(() => ({ useAdminProductListingOverview: vi.fn() }));
+vi.mock("../../api/useAdminProductListingOverview.ts", () => ({
+    useAdminProductListingOverview: api.useAdminProductListingOverview,
+}));
+vi.mock("@tanstack/react-router", () => ({
+    Link: ({
+        children,
+        to,
+        params,
+        className,
+        "aria-current": ariaCurrent,
+    }: {
+        readonly children: ReactNode;
+        readonly to: string;
+        readonly params: { lng: string };
+        readonly className?: string;
+        readonly "aria-current"?: "page";
+    }) => (
+        <a href={to.replace("$lng", params.lng)} className={className} aria-current={ariaCurrent}>
+            {children}
+        </a>
+    ),
+}));
+
+const t = testI18n.t.bind(testI18n);
+
+function renderWith(state: { data?: unknown; error?: unknown; refetch?: () => void }) {
+    api.useAdminProductListingOverview.mockReturnValue({
+        data: undefined,
+        error: null,
+        refetch: vi.fn(),
+        ...state,
+    });
+    return render(<AdminProductListingStatisticsPage language="en" />);
+}
+
+function region(titleKey: string) {
+    return screen.getByRole("region", { name: t(titleKey) });
+}
+
+function rowText(container: HTMLElement, label: string) {
+    return within(container).getByText(label).closest("div")?.textContent;
+}
+
+describe("AdminProductListingStatisticsPage", () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+    });
+
+    it("labels live, exact content figures and links back to the directory", () => {
+        renderWith({ data: mapToAdminProductListingOverview(productListingOverviewFixture) });
+        const content = region("adminStatistics.productListings.content");
+
+        expect(within(content).getByText(t("adminStatistics.live"))).toBeTruthy();
+        expect(
+            within(content).getByText(
+                t("adminStatistics.productListings.exact", { count: 2051770, value: "2,051,770" }),
+            ),
+        ).toBeTruthy();
+        expect(screen.queryByText(t("adminStatistics.productListings.sampleNote"))).toBeNull();
+        expect(
+            screen.getByRole("link", { name: t("adminStatistics.views.directory") }),
+        ).toHaveAttribute("href", "/en/admin/product-listings");
+        expect(
+            screen.getByRole("link", { name: t("adminStatistics.views.statistics") }),
+        ).toHaveAttribute("aria-current", "page");
+    });
+
+    it("shows coverage, asking-price kinds and the length distribution", () => {
+        renderWith({ data: mapToAdminProductListingOverview(productListingOverviewFixture) });
+
+        const coverage = region("adminStatistics.productListings.coverage");
+        expect(
+            rowText(coverage, t("adminStatistics.productListings.coverageKeys.description")),
+        ).toContain("87.4%");
+        const price = region("adminStatistics.productListings.price");
+        expect(rowText(price, t("adminStatistics.productListings.priceKinds.onRequest"))).toContain(
+            "18.4%",
+        );
+
+        const table = screen.getByRole("table", {
+            name: t("adminStatistics.productListings.lengths"),
+        });
+        const description = within(table).getByRole("row", {
+            name: new RegExp(
+                t("adminStatistics.productListings.distributionRows.descriptionLength"),
+            ),
+        });
+        expect(
+            within(description)
+                .getAllByRole("cell")
+                .map((cell) => cell.textContent),
+        ).toEqual(["", "842.7", "96", "512", "2,140"]);
+    });
+
+    it("says when the figures come from a sample", () => {
+        renderWith({
+            data: mapToAdminProductListingOverview({
+                ...productListingOverviewFixture,
+                measurement: "SAMPLE",
+                all: contentFixture(10012),
+            }),
+        });
+
+        expect(
+            screen.getByText(
+                t("adminStatistics.productListings.sample", { count: 10012, value: "10,012" }),
+            ),
+        ).toBeTruthy();
+        expect(screen.getByText(t("adminStatistics.productListings.sampleNote"))).toBeTruthy();
+    });
+
+    it("switches by source type and says when a type measured no listings", async () => {
+        const user = userEvent.setup();
+        renderWith({ data: mapToAdminProductListingOverview(productListingOverviewFixture) });
+        const group = screen.getByRole("group", { name: t("adminStatistics.sourceType") });
+
+        await user.click(
+            within(group).getByRole("button", { name: t("adminStatistics.scopes.marketplace") }),
+        );
+        expect(
+            rowText(
+                region("adminStatistics.productListings.coverage"),
+                t("adminStatistics.productListings.coverageKeys.description"),
+            ),
+        ).toContain("78.6%");
+
+        await user.click(
+            within(group).getByRole("button", {
+                name: t("adminStatistics.scopes.auctionPlatform"),
+            }),
+        );
+        expect(
+            screen.getByText(t("adminStatistics.productListings.empty.auctionPlatform")),
+        ).toBeTruthy();
+        expect(
+            screen.queryByRole("region", { name: t("adminStatistics.productListings.coverage") }),
+        ).toBeNull();
+    });
+
+    it("shows a loading state and a retryable error", async () => {
+        const user = userEvent.setup();
+        const loading = renderWith({});
+        expect(screen.getByText(t("adminStatistics.productListings.loading"))).toBeTruthy();
+        loading.unmount();
+
+        const refetch = vi.fn();
+        renderWith({
+            error: new AdminStatisticsRequestError(t("adminStatistics.errors.requestFailed"), 500),
+            refetch,
+        });
+        expect(screen.getByRole("alert")).toHaveTextContent(
+            t("adminStatistics.errors.requestFailed"),
+        );
+        await user.click(screen.getByRole("button", { name: t("adminCommon.retry") }));
+        expect(refetch).toHaveBeenCalled();
+    });
+});

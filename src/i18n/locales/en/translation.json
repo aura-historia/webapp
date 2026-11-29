@@ -7343,5 +7343,146 @@
       }
     },
     "newTab": "(opens in a new tab)"
+  },
+  "adminStatistics": {
+    "views": {
+      "label": "{{section}} views",
+      "directory": "Directory",
+      "statistics": "Statistics"
+    },
+    "errors": {
+      "forbidden": "You do not have permission to view these statistics.",
+      "unavailable": "These statistics are temporarily unavailable. Please try again shortly.",
+      "requestFailed": "These statistics could not be loaded."
+    },
+    "live": "Live",
+    "liveHint": "Read on every visit",
+    "calculated": "Calculated {{time}}",
+    "calculatedHint": "Stored calculation, exact as of this time; recalculated about every six hours",
+    "stale": "Older than expected. It is recalculated about every six hours.",
+    "sourceType": "Source type",
+    "scopes": {
+      "all": "All types",
+      "dealer": "Dealers",
+      "auctionHouse": "Auction houses",
+      "marketplace": "Marketplaces",
+      "auctionPlatform": "Auction platforms"
+    },
+    "scopeWithCount": "{{scope}} · {{count}}",
+    "legend": {
+      "spread": "P10–P90",
+      "median": "Median",
+      "mean": "Mean"
+    },
+    "columns": {
+      "listings": "Listings",
+      "perListing": "Per listing",
+      "mean": "Mean",
+      "median": "Median",
+      "p10": "P10",
+      "p90": "P90",
+      "max": "Max"
+    },
+    "listingSources": {
+      "loading": "Loading listing source statistics.",
+      "sources": "Sources",
+      "allSources": "All sources",
+      "inDirectory": "in the directory",
+      "byCountry": "By country",
+      "countryNote": "The country of the source’s default location. Each row opens the directory filtered to it.",
+      "withoutCountry": "Without country",
+      "byPlatform": "By platform technology",
+      "platformNote": "As recorded on each source. Each row opens the directory filtered to it.",
+      "withoutPlatform": "Without platform technology",
+      "showAllCountries_one": "Show all {{count}} countries",
+      "showAllCountries_other": "Show all {{count}} countries",
+      "showAllPlatforms_one": "Show all {{count}} technologies",
+      "showAllPlatforms_other": "Show all {{count}} technologies",
+      "showFewer": "Show fewer",
+      "listings": "Listings",
+      "notCalculated": "Not calculated yet",
+      "notCalculatedNote": "The first calculation after a deploy is stored within about six hours.",
+      "presence": "Presence",
+      "sourceCount_one": "{{value}} source",
+      "sourceCount_other": "{{value}} sources",
+      "presenceKeys": {
+        "withActiveListings": "With active listings",
+        "onlyWithdrawnListings": "Only withdrawn listings",
+        "withoutListings": "Without listings"
+      },
+      "activity": "Activity",
+      "last7Days": "Last 7 days",
+      "listingsCreated": "listings created",
+      "sourcesAdding": "sources added listings",
+      "quietSources_one": "<strong>{{value}}</strong> quiet source",
+      "quietSources_other": "<strong>{{value}}</strong> quiet sources",
+      "quietNote": "Active listings, but none created in 30 days. They may have stopped ingesting.",
+      "perSource": "Listings per source",
+      "withListings_one": "{{value}} source with listings",
+      "withListings_other": "{{value}} sources with listings",
+      "perSourceNote": "Counted over sources with at least one listing. Median and P90 interpolate between sources.",
+      "perSourceRows": {
+        "total": "All listings",
+        "active": "Active",
+        "activeSoldOrUnavailable": "Sold or unavailable",
+        "activeOther": "Other active",
+        "withdrawn": "Withdrawn"
+      },
+      "empty": {
+        "all": "No listing sources",
+        "dealer": "No dealers",
+        "auctionHouse": "No auction houses",
+        "marketplace": "No marketplaces",
+        "auctionPlatform": "No auction platforms"
+      },
+      "emptyNote": "There are no listing sources of this type."
+    },
+    "productListings": {
+      "loading": "Loading product listing statistics.",
+      "content": "Content",
+      "exact_one": "Exact · {{value}} active listing",
+      "exact_other": "Exact · {{value}} active listings",
+      "sample_one": "Sample · {{value}} listing",
+      "sample_other": "Sample · {{value}} listings",
+      "sampleNote": "Measured on a random sample of about 10,000 active listings, so the figures are approximate.",
+      "coverage": "Coverage",
+      "coverageMeta": "Share of listings with",
+      "coverageKeys": {
+        "title": "Title",
+        "description": "Description",
+        "images": "Images",
+        "availability": "Availability",
+        "embedding": "Search embedding"
+      },
+      "embeddingNote": "Listings without a search embedding are missing from semantic search.",
+      "price": "Asking price",
+      "priceMeta": "By kind",
+      "priceKinds": {
+        "monetary": "Fixed price",
+        "range": "Price range",
+        "onRequest": "Price on request",
+        "none": "No asking price"
+      },
+      "lengths": "Length and images",
+      "lengthsNote": "Title and description over the listings that have one; images over every listing. Lengths count characters.",
+      "distributionRows": {
+        "titleLength": "Title",
+        "descriptionLength": "Description",
+        "imageCount": "Images"
+      },
+      "distributionUnits": {
+        "titleLength": "characters",
+        "descriptionLength": "characters",
+        "imageCount": "per listing"
+      },
+      "empty": {
+        "all": "No active listings",
+        "dealer": "No active listings from dealers",
+        "auctionHouse": "No active listings from auction houses",
+        "marketplace": "No active listings from marketplaces",
+        "auctionPlatform": "No active listings from auction platforms"
+      },
+      "emptyNote": "No active listing of this type was measured."
+    }
   }
 }

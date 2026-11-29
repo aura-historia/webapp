@@ -295,7 +295,7 @@ export type ShippingMatchValuationData = {
 };
 
 /**
- * Bounded destination-independent shipping of a collection item, shared by every viewer. Its size never grows with the advertised policy: it contains no terms, zones, service lists, per-zone conversions or management metadata. Omitted when nothing is asserted or the listing is hidden/withdrawn; omission is not a no-shipping assertion. Current PostgreSQL state is used even when indexed membership lags. Invalid shipping dependencies return 500 SHIPPING_STORAGE_ERROR; unavailable shipping reads return 503 SHIPPING_TEMPORARILY_UNAVAILABLE.
+ * Bounded destination-independent shipping of a collection item, shared by every viewer. Its size never grows with the advertised policy: it contains no terms, zones, service lists, per-zone conversions or management metadata. Omitted when nothing is asserted or the listing is withdrawn; omission is not a no-shipping assertion. Current PostgreSQL state is used even when indexed membership lags. Invalid shipping dependencies return 500 SHIPPING_STORAGE_ERROR; unavailable shipping reads return 503 SHIPPING_TEMPORARILY_UNAVAILABLE.
  */
 export type ListingShippingSummaryData = {
   eligibility?: DeliveryAssessmentEligibility;
@@ -305,7 +305,7 @@ export type ListingShippingSummaryData = {
 };
 
 /**
- * Destination-independent shipping of a single listing read, shared by every viewer: the summary fields and effective advertised terms. Terms are omitted when none resolve; the summary then explains why. Omitted when nothing is asserted or the listing is hidden/withdrawn. Display conversion uses persisted browsing FX, never historical sale-observation FX. Missing snapshot or unavailable FX reads return 503; invalid snapshot, missing required quote or overflow return 500. Currency and query predicates isolate anonymous caches; credential-bearing responses and errors remain private, no-store.
+ * Destination-independent shipping of a single listing read, shared by every viewer: the summary fields and effective advertised terms. Terms are omitted when none resolve; the summary then explains why. Omitted when nothing is asserted or the listing is withdrawn. Display conversion uses persisted browsing FX, never historical sale-observation FX. Missing snapshot or unavailable FX reads return 503; invalid snapshot, missing required quote or overflow return 500. Currency and query predicates isolate anonymous caches; credential-bearing responses and errors remain private, no-store.
  */
 export type ListingShippingDetailData = {
   eligibility?: DeliveryAssessmentEligibility;
@@ -325,7 +325,7 @@ export type ShippingPricePreviewData = {
 };
 
 /**
- * Bounded assessment of a collection item for the authenticated owner's selected browsing destination, without echoing it. Omitted when nothing is assessed, no destination is selected, delegated personalization lacks users:read, or the listing is hidden/withdrawn. Owning addresses alone selects none. Authenticated responses are never cached.
+ * Bounded assessment of a collection item for the authenticated owner's selected browsing destination, without echoing it. Omitted when nothing is assessed, no destination is selected, delegated personalization lacks users:read, or the listing is withdrawn. Owning addresses alone selects none. Authenticated responses are never cached.
  */
 export type PersonalizedShippingSummaryData = {
   eligibility?: DeliveryAssessmentEligibility;
@@ -1147,13 +1147,13 @@ export type AdminProductListingPage = {
 };
 
 /**
- * Lightweight ProductListing summary for search and similar-listing results.
+ * Lightweight ProductListing summary for search and similar-listing results. These results hold only listings search covers, so `priceValuation` is `CURRENT` for them.
  */
 export type ProductListingSummaryData = {
   shipping?: ListingShippingSummaryData;
   productListingId: string;
   /**
-   * Immutable Aura-owned public locator. Omitted when the listing is redacted as hidden.
+   * Immutable Aura-owned public locator.
    */
   productListingTitleSlugId?: string;
   eventId: string;
@@ -1208,7 +1208,7 @@ export type ProductListingDetailsData = {
   shipping?: ListingShippingDetailData;
   productListingId: string;
   /**
-   * Immutable Aura-owned public locator. Omitted when the listing is redacted as hidden.
+   * Immutable Aura-owned public locator.
    */
   productListingTitleSlugId?: string;
   eventId: string;
@@ -1248,7 +1248,7 @@ export type ProductListingCollectionDetailsData = {
   shipping?: ListingShippingSummaryData;
   productListingId: string;
   /**
-   * Immutable Aura-owned public locator. Omitted when the listing is redacted as hidden.
+   * Immutable Aura-owned public locator.
    */
   productListingTitleSlugId?: string;
   eventId: string;
@@ -1385,8 +1385,7 @@ export type ProductListingSearchCursorData = {
  * `notification` requires `notifications:read`, `searchFilter` requires `search-filters:read`, and
  * `contentVisibility` and `shipping` require `users:read`. Sections without their scope are omitted rather
  * than defaulted.
- * Undisclosed state still applies: quota-hidden matches stay redacted and stored content preferences still
- * decide image visibility.
+ * Undisclosed state still applies: stored content preferences still decide image visibility.
  *
  */
 export type ProductListingUserStateData = {
@@ -1448,10 +1447,6 @@ export type NotificationUserStateData = {
  * `userSearchFilterId`, `userSearchFilterName`, and `matchFeedback` are only
  * present when `matched` is `true`.
  * Defaults to `matched: false` when the user has no saved search filters or none of them matched.
- * When `hidden` is `true`, the match exceeds the user's monthly search-filter match quota and the
- * product data is anonymized (valid synthetic object IDs, placeholder title, unknown enums, nulled timestamps).
- * Only matches ranked beyond the quota (by ascending match creation time) are hidden;
- * the first N matches (where N is the user's tier quota) remain fully visible.
  *
  */
 export type SearchFilterUserStateData = {
@@ -1464,12 +1459,12 @@ export type SearchFilterUserStateData = {
    */
   matched: boolean;
   /**
-   * Whether this match is hidden because the user has exceeded their monthly search-filter match quota.
-   * When `true`, the product data in the response is anonymized: object-ID fields are replaced with valid synthetic IDs using their documented prefixes,
-   * the title becomes a language-specific placeholder, enum fields are set to their unknown variants, optional fields are omitted, and
-   * timestamps are set to the Unix epoch.
-   * Defaults to `false`.
+   * Deprecated: always `false`. No plan hides saved-search matches any more; every match and its listing
+   * are returned in full. The field remains only so existing clients keep working and will be removed in a
+   * later release.
    *
+   *
+   * @deprecated
    */
   hidden: boolean;
   /**
@@ -2024,7 +2019,13 @@ export type ProductListingSearchData = {
    */
   auctionId?: Array<string> | null;
   price?: RangeQueryUInt64 | null;
+  /**
+   * Exact availability assertions, ORed. `SOLD_OUT`, `OUT_OF_STOCK` and `UNAVAILABLE` are accepted but match nothing, because search holds no such listings.
+   */
   availability?: Array<ListingAvailabilityData> | null;
+  /**
+   * Derived orderability groups, ORed. `NOT_ORDERABLE` matches only `RESERVED` listings.
+   */
   orderability?: Array<ListingOrderabilityData> | null;
   includeUnspecifiedAvailability?: boolean | null;
   created?: RangeQueryDateTime | null;
@@ -2141,7 +2142,13 @@ export type PatchProductListingSearchData = {
    */
   auctionId?: Array<string> | null;
   price?: RangeQueryUInt64 | null;
+  /**
+   * Exact availability assertions, ORed. `SOLD_OUT`, `OUT_OF_STOCK` and `UNAVAILABLE` are accepted but match nothing, because search holds no such listings.
+   */
   availability?: Array<ListingAvailabilityData> | null;
+  /**
+   * Derived orderability groups, ORed. `NOT_ORDERABLE` matches only `RESERVED` listings.
+   */
   orderability?: Array<ListingOrderabilityData> | null;
   includeUnspecifiedAvailability?: boolean | null;
   created?: RangeQueryDateTime | null;
@@ -3449,9 +3456,10 @@ export type ConfirmNewsletterSubscriptionData = {
 
 /**
  * The user's subscription tier, which determines limits and feature access (e.g. max watchlist entries, max search filters, allowed search filter fields).
- * - `FREE`: Default tier for all users. Allows up to 20 watchlist entries, up to 1 search filter (limited to `productQuery`, `price`, `state`, `excludeProductListingId`, and `lifecycle` filter fields), and up to 10 product matches per filter.
- * - `PRO`: Premium tier. Allows up to 100 watchlist entries, up to 5 search filters with access to all filter fields, and unlimited product matches per filter.
- * - `ULTIMATE`: Highest tier. Allows unlimited watchlist entries, up to 20 search filters with access to all filter fields, and unlimited product matches per filter.
+ * - `FREE`: Default tier for all users. Allows up to 50 active watchlist entries and up to 3 active search filters (limited to `language`, `currency`, `productQuery`, `price`, `excludeProductListingId`, `availability`, `orderability` and `includeUnspecifiedAvailability`).
+ * - `PRO`: Premium tier. Allows up to 200 active watchlist entries and up to 7 active search filters with access to all filter fields except `enhancedSearchDescription`.
+ * - `ULTIMATE`: Highest tier. Allows unlimited watchlist entries and up to 20 active search filters with access to all filter fields.
+ * No tier limits the number of saved-search matches.
  *
  */
 export type UserTierData = 'FREE' | 'PRO' | 'ULTIMATE';
@@ -3943,6 +3951,289 @@ export type SourcesIndexedByTypeData = {
    * Counted `AUCTION_PLATFORM` ListingSources.
    */
   auctionPlatforms: number;
+};
+
+/**
+ * Versioned administrator ListingSource metrics: live exact source counts, and per-source
+ * ProductListing statistics from a stored calculation; see `getAdminListingSourceOverview`.
+ *
+ */
+export type AdminListingSourceOverviewData = {
+  /**
+   * Response contract version.
+   */
+  schemaVersion: 1;
+  sources: AdminListingSourceCountsData;
+  /**
+   * **Stored calculation, exact as of `asOf`.** Recalculated about every six hours;
+   * omitted until the first calculation is stored.
+   *
+   */
+  listingStatistics?: AdminListingSourceListingStatisticsData;
+};
+
+/**
+ * **Live and exact.** Counts of the current ListingSources, read on every request.
+ * `byType`, `byCountry` plus `withoutCountry`, and `byPlatformTechnology` plus
+ * `withoutPlatformTechnology` each add up to `total`.
+ *
+ */
+export type AdminListingSourceCountsData = {
+  total: number;
+  byType: AdminListingSourceTypeCountsData;
+  /**
+   * Located sources per country, most sources first, then by country code. A source's
+   * country is the one the admin ListingSource search `country` filter matches: the
+   * country of its location default's active location with business-association or
+   * advertised-inventory evidence.
+   *
+   */
+  byCountry: Array<AdminListingSourceCountryCountData>;
+  /**
+   * Sources without such a located location default.
+   */
+  withoutCountry: number;
+  /**
+   * Sources per platform technology, most sources first, then by code.
+   */
+  byPlatformTechnology: Array<AdminListingSourcePlatformTechnologyCountData>;
+  /**
+   * Sources without a recorded platform technology.
+   */
+  withoutPlatformTechnology: number;
+};
+
+/**
+ * Count per ListingSource type.
+ */
+export type AdminListingSourceTypeCountsData = {
+  dealer: number;
+  auctionHouse: number;
+  marketplace: number;
+  auctionPlatform: number;
+};
+
+export type AdminListingSourceCountryCountData = {
+  /**
+   * ISO 3166-1 alpha-2 country code.
+   */
+  country: string;
+  sources: number;
+};
+
+export type AdminListingSourcePlatformTechnologyCountData = {
+  platformTechnology: string;
+  sources: number;
+};
+
+/**
+ * **Stored calculation, exact as of `asOf`.** Per-source ProductListing counts taken at
+ * `asOf` and grouped by each source's current type.
+ *
+ */
+export type AdminListingSourceListingStatisticsData = {
+  /**
+   * When the stored calculation's snapshot was taken.
+   */
+  asOf: string;
+  all: AdminListingSourceGroupStatisticsData;
+  /**
+   * The same statistics for the sources of each type; all zero for a type without sources.
+   */
+  byType: {
+    dealer: AdminListingSourceGroupStatisticsData;
+    auctionHouse: AdminListingSourceGroupStatisticsData;
+    marketplace: AdminListingSourceGroupStatisticsData;
+    auctionPlatform: AdminListingSourceGroupStatisticsData;
+  };
+};
+
+/**
+ * **Stored calculation, exact as of `asOf`.** Read together with the current sources:
+ * `presence.withoutListings` counts the group's sources that the calculation has no
+ * listing for.
+ *
+ */
+export type AdminListingSourceGroupStatisticsData = {
+  presence: AdminListingSourcePresenceData;
+  listingsPerSource: AdminListingsPerSourceData;
+  activity: AdminListingSourceActivityData;
+};
+
+/**
+ * The group's current sources by whether they had listings at `asOf`; the three counts add up to them.
+ */
+export type AdminListingSourcePresenceData = {
+  /**
+   * Sources with at least one `ACTIVE` listing.
+   */
+  withActiveListings: number;
+  /**
+   * Sources whose listings are all `WITHDRAWN`.
+   */
+  onlyWithdrawnListings: number;
+  /**
+   * Current sources without any listing at `asOf`, including sources created since.
+   */
+  withoutListings: number;
+};
+
+/**
+ * How many listings a source has, over the sources with at least one listing
+ * (`withActiveListings` plus `onlyWithdrawnListings`). `activeSoldOrUnavailable` and
+ * `activeOther` partition `active`; `active` and `withdrawn` partition `total`.
+ *
+ */
+export type AdminListingsPerSourceData = {
+  total: AdminListingCountDistributionData;
+  active: AdminListingCountDistributionData;
+  withdrawn: AdminListingCountDistributionData;
+  /**
+   * Active listings whose availability is `SOLD_OUT`, `UNAVAILABLE` or `OUT_OF_STOCK`.
+   */
+  activeSoldOrUnavailable: AdminListingCountDistributionData;
+  /**
+   * The other active listings, including `RESERVED` ones and those without availability.
+   */
+  activeOther: AdminListingCountDistributionData;
+};
+
+/**
+ * Distribution of a listing count over the group's sources. `median` and `p90` interpolate
+ * between sources, so they can be fractional. All zero for a group without such sources.
+ *
+ */
+export type AdminListingCountDistributionData = {
+  mean: number;
+  median: number;
+  p90: number;
+  max: number;
+};
+
+/**
+ * Listing creation in the windows before `asOf`.
+ */
+export type AdminListingSourceActivityData = {
+  /**
+   * Listings created in the 168 hours before `asOf`, whatever their lifecycle now.
+   */
+  listingsCreatedLast7Days: number;
+  /**
+   * Sources with at least one listing created in the 168 hours before `asOf`.
+   */
+  sourcesWithNewListingsLast7Days: number;
+  /**
+   * Sources with active listings whose newest listing was created more than 720 hours
+   * (30 days) before `asOf`. A quiet source may have stopped ingesting; changes to
+   * existing listings do not count, since enrichment also changes listings.
+   *
+   */
+  quietSources: number;
+};
+
+/**
+ * Versioned content statistics of the `ACTIVE` ProductListings. **Live**, and exact or
+ * sampled as `measurement` says; see `getAdminProductListingOverview`.
+ *
+ */
+export type AdminProductListingOverviewData = {
+  /**
+   * Response contract version.
+   */
+  schemaVersion: 1;
+  /**
+   * `EXACT` when every active listing was measured; `SAMPLE` when the figures come from
+   * a random sample of the table and are approximate.
+   *
+   */
+  measurement: 'EXACT' | 'SAMPLE';
+  all: AdminProductListingContentStatisticsData;
+  /**
+   * The same statistics for the listings of each source type; all zero for a type without measured listings.
+   */
+  byType: {
+    dealer: AdminProductListingContentStatisticsData;
+    auctionHouse: AdminProductListingContentStatisticsData;
+    marketplace: AdminProductListingContentStatisticsData;
+    auctionPlatform: AdminProductListingContentStatisticsData;
+  };
+};
+
+/**
+ * **Live; exact for `EXACT`, approximate for `SAMPLE`.** Lengths count Unicode characters,
+ * not bytes.
+ *
+ */
+export type AdminProductListingContentStatisticsData = {
+  /**
+   * Active listings measured; with `SAMPLE`, the sampled ones, not the catalogue size.
+   */
+  listings: number;
+  /**
+   * Title length in characters, over the measured listings with a title.
+   */
+  titleLength: AdminValueDistributionData;
+  /**
+   * Description length in characters, over the measured listings with a description.
+   */
+  descriptionLength: AdminValueDistributionData;
+  /**
+   * Images per listing, over every measured listing, including those without images.
+   */
+  imageCount: AdminValueDistributionData;
+  coverage: AdminProductListingCoverageData;
+};
+
+/**
+ * Mean and percentiles; percentiles interpolate between listings, so they can be
+ * fractional. All zero when no measured listing has the value.
+ *
+ */
+export type AdminValueDistributionData = {
+  mean: number;
+  p10: number;
+  median: number;
+  p90: number;
+};
+
+/**
+ * Shares of the measured listings, each from 0 to 1; all zero when no listing was measured.
+ */
+export type AdminProductListingCoverageData = {
+  /**
+   * Share with a title.
+   */
+  title: number;
+  /**
+   * Share with a description.
+   */
+  description: number;
+  /**
+   * Share with at least one image.
+   */
+  images: number;
+  /**
+   * Share with a current source availability assertion.
+   */
+  availability: number;
+  /**
+   * Share with a search embedding; listings without one are missing from semantic search.
+   */
+  embedding: number;
+  price: AdminPriceKindSharesData;
+};
+
+/**
+ * Shares of the measured listings by asking-price kind; they add up to 1 unless no listing was measured.
+ */
+export type AdminPriceKindSharesData = {
+  monetary: number;
+  range: number;
+  onRequest: number;
+  /**
+   * Share without an asking price.
+   */
+  none: number;
 };
 
 /**
@@ -4543,6 +4834,30 @@ export type AdministeredListingSourceData = {
   listingSourceId: string;
   listingSourceSlugId: string;
   name: string;
+  /**
+   * Party that operates this source; its locations (`/v1/parties/{party_id}/locations`) are the source's selectable sites. Context only: operations on the source still verify that the caller administers it.
+   */
+  operatorPartyId: string;
+};
+
+export type ManagedPartiesPageData = {
+  items: Array<ManagedPartyData>;
+  /**
+   * Opaque actor-bound continuation, absent when the page is complete. Pass as after.
+   */
+  next?: string;
+};
+
+export type ManagedPartyData = {
+  /**
+   * Party TypeID for the protected `/v1/parties/{party_id}/locations` endpoints.
+   */
+  partyId: string;
+  name: string;
+  /**
+   * Every current basis, in this order when both apply.
+   */
+  access: Array<'PARTNERSHIP_MEMBER' | 'LOCATION_GRANT'>;
 };
 
 /**
@@ -8236,11 +8551,11 @@ export type SimpleSearchProductListingsData = {
       max?: number;
     };
     /**
-     * Optional exact availability assertions. Values are ORed.
+     * Optional exact availability assertions. Values are ORed. `SOLD_OUT`, `OUT_OF_STOCK` and `UNAVAILABLE` match nothing, because search holds no such listings.
      */
     availability?: Array<ListingAvailabilityData>;
     /**
-     * Optional derived orderability groups. Values are ORed and combine with exact availability assertions.
+     * Optional derived orderability groups. Values are ORed and combine with exact availability assertions. `NOT_ORDERABLE` matches only `RESERVED` listings.
      */
     orderability?: Array<ListingOrderabilityData>;
     /**
@@ -11829,6 +12144,53 @@ export type GetMyListingSourcesResponses = {
 
 export type GetMyListingSourcesResponse = GetMyListingSourcesResponses[keyof GetMyListingSourcesResponses];
 
+export type GetMyManagedPartiesData = {
+  body?: never;
+  path?: never;
+  query?: {
+    size?: number;
+    /**
+     * Opaque next continuation from a preceding page for this authenticated caller.
+     */
+    after?: string;
+  };
+  url: '/v1/me/parties';
+};
+
+export type GetMyManagedPartiesErrors = {
+  /**
+   * Invalid size, unknown query parameter or continuation, including a continuation for another actor (BAD_QUERY_PARAMETER_VALUE).
+   */
+  400: ApiError;
+  /**
+   * Bearer authentication required (INVALID_CREDENTIALS).
+   */
+  401: ApiError;
+  /**
+   * Delegated credential without `parties:read` (FORBIDDEN).
+   */
+  403: ApiError;
+  /**
+   * Internal authentication failure or invalid persisted Party state (AUTH_INTERNAL_ERROR or PARTY_INTERNAL_ERROR).
+   */
+  500: ApiError;
+  /**
+   * Authentication or Party persistence temporarily unavailable (AUTH_TEMPORARILY_UNAVAILABLE or PARTY_TEMPORARILY_UNAVAILABLE).
+   */
+  503: ApiError;
+};
+
+export type GetMyManagedPartiesError = GetMyManagedPartiesErrors[keyof GetMyManagedPartiesErrors];
+
+export type GetMyManagedPartiesResponses = {
+  /**
+   * Success
+   */
+  200: ManagedPartiesPageData;
+};
+
+export type GetMyManagedPartiesResponse = GetMyManagedPartiesResponses[keyof GetMyManagedPartiesResponses];
+
 export type GetMyPartnershipApplicationsData = {
   body?: never;
   path?: never;
@@ -12022,7 +12384,7 @@ export type GetAdminOverviewErrors = {
    */
   401: ApiError;
   /**
-   * The caller does not have the persisted ADMIN role.
+   * The credential lacks `admin-overview:read` or the caller does not have the persisted ADMIN role.
    */
   403: ApiError;
   /**
@@ -12045,6 +12407,80 @@ export type GetAdminOverviewResponses = {
 };
 
 export type GetAdminOverviewResponse = GetAdminOverviewResponses[keyof GetAdminOverviewResponses];
+
+export type GetAdminListingSourceOverviewData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/v1/admin/listing-sources/overview';
+};
+
+export type GetAdminListingSourceOverviewErrors = {
+  /**
+   * Missing or invalid bearer credentials.
+   */
+  401: ApiError;
+  /**
+   * The credential lacks `admin-overview:read` or the caller does not have the persisted ADMIN role.
+   */
+  403: ApiError;
+  /**
+   * An invalid authoritative read model or internal overview failure occurred.
+   */
+  500: ApiError;
+  /**
+   * PostgreSQL or persisted administrator authorization is temporarily unavailable.
+   */
+  503: ApiError;
+};
+
+export type GetAdminListingSourceOverviewError = GetAdminListingSourceOverviewErrors[keyof GetAdminListingSourceOverviewErrors];
+
+export type GetAdminListingSourceOverviewResponses = {
+  /**
+   * ListingSource metrics returned successfully.
+   */
+  200: AdminListingSourceOverviewData;
+};
+
+export type GetAdminListingSourceOverviewResponse = GetAdminListingSourceOverviewResponses[keyof GetAdminListingSourceOverviewResponses];
+
+export type GetAdminProductListingOverviewData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/v1/admin/product-listings/overview';
+};
+
+export type GetAdminProductListingOverviewErrors = {
+  /**
+   * Missing or invalid bearer credentials.
+   */
+  401: ApiError;
+  /**
+   * The credential lacks `admin-overview:read` or the caller does not have the persisted ADMIN role.
+   */
+  403: ApiError;
+  /**
+   * An invalid authoritative read model or internal overview failure occurred.
+   */
+  500: ApiError;
+  /**
+   * PostgreSQL or persisted administrator authorization is temporarily unavailable.
+   */
+  503: ApiError;
+};
+
+export type GetAdminProductListingOverviewError = GetAdminProductListingOverviewErrors[keyof GetAdminProductListingOverviewErrors];
+
+export type GetAdminProductListingOverviewResponses = {
+  /**
+   * ProductListing content statistics returned successfully.
+   */
+  200: AdminProductListingOverviewData;
+};
+
+export type GetAdminProductListingOverviewResponse = GetAdminProductListingOverviewResponses[keyof GetAdminProductListingOverviewResponses];
 
 export type AdminSearchPartnershipsData = {
   body?: never;

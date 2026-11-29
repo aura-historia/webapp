@@ -7343,5 +7343,146 @@
       }
     },
     "newTab": "(s’ouvre dans un nouvel onglet)"
+  },
+  "adminStatistics": {
+    "views": {
+      "label": "Vues : {{section}}",
+      "directory": "Répertoire",
+      "statistics": "Statistiques"
+    },
+    "errors": {
+      "forbidden": "Vous n’êtes pas autorisé à consulter ces statistiques.",
+      "unavailable": "Ces statistiques sont temporairement indisponibles. Veuillez réessayer dans un instant.",
+      "requestFailed": "Ces statistiques n’ont pas pu être chargées."
+    },
+    "live": "En direct",
+    "liveHint": "Lu à chaque visite",
+    "calculated": "Calculé {{time}}",
+    "calculatedHint": "Calcul enregistré, exact à cette heure ; recalculé environ toutes les six heures",
+    "stale": "Plus ancien que prévu. Il est recalculé environ toutes les six heures.",
+    "sourceType": "Type de source",
+    "scopes": {
+      "all": "Tous les types",
+      "dealer": "Marchands",
+      "auctionHouse": "Maisons de ventes",
+      "marketplace": "Places de marché",
+      "auctionPlatform": "Plateformes d’enchères"
+    },
+    "scopeWithCount": "{{scope}} · {{count}}",
+    "legend": {
+      "spread": "P10–P90",
+      "median": "Médiane",
+      "mean": "Moyenne"
+    },
+    "columns": {
+      "listings": "Annonces",
+      "perListing": "Par annonce",
+      "mean": "Moyenne",
+      "median": "Médiane",
+      "p10": "P10",
+      "p90": "P90",
+      "max": "Max."
+    },
+    "listingSources": {
+      "loading": "Chargement des statistiques des sources d’annonces.",
+      "sources": "Sources",
+      "allSources": "Toutes les sources",
+      "inDirectory": "dans le répertoire",
+      "byCountry": "Par pays",
+      "countryNote": "Le pays de l’emplacement par défaut de la source. Chaque ligne ouvre le répertoire filtré sur ce pays.",
+      "withoutCountry": "Sans pays",
+      "byPlatform": "Par technologie de plateforme",
+      "platformNote": "Telle qu’enregistrée sur chaque source. Chaque ligne ouvre le répertoire filtré sur cette technologie.",
+      "withoutPlatform": "Sans technologie de plateforme",
+      "showAllCountries_one": "Afficher les {{count}} pays",
+      "showAllCountries_other": "Afficher les {{count}} pays",
+      "showAllPlatforms_one": "Afficher les {{count}} technologies",
+      "showAllPlatforms_other": "Afficher les {{count}} technologies",
+      "showFewer": "Afficher moins",
+      "listings": "Annonces",
+      "notCalculated": "Pas encore calculé",
+      "notCalculatedNote": "Le premier calcul après un déploiement est enregistré dans un délai d’environ six heures.",
+      "presence": "Présence",
+      "sourceCount_one": "{{value}} source",
+      "sourceCount_other": "{{value}} sources",
+      "presenceKeys": {
+        "withActiveListings": "Avec des annonces actives",
+        "onlyWithdrawnListings": "Uniquement des annonces retirées",
+        "withoutListings": "Sans annonces"
+      },
+      "activity": "Activité",
+      "last7Days": "7 derniers jours",
+      "listingsCreated": "annonces créées",
+      "sourcesAdding": "sources ayant ajouté des annonces",
+      "quietSources_one": "<strong>{{value}}</strong> source inactive",
+      "quietSources_other": "<strong>{{value}}</strong> sources inactives",
+      "quietNote": "Des annonces actives, mais aucune créée depuis 30 jours. L’import s’est peut-être arrêté.",
+      "perSource": "Annonces par source",
+      "withListings_one": "{{value}} source avec des annonces",
+      "withListings_other": "{{value}} sources avec des annonces",
+      "perSourceNote": "Calculé sur les sources ayant au moins une annonce. La médiane et le P90 sont interpolés entre les sources.",
+      "perSourceRows": {
+        "total": "Toutes les annonces",
+        "active": "Actives",
+        "activeSoldOrUnavailable": "Vendues ou indisponibles",
+        "activeOther": "Autres actives",
+        "withdrawn": "Retirées"
+      },
+      "empty": {
+        "all": "Aucune source d’annonces",
+        "dealer": "Aucun marchand",
+        "auctionHouse": "Aucune maison de ventes",
+        "marketplace": "Aucune place de marché",
+        "auctionPlatform": "Aucune plateforme d’enchères"
+      },
+      "emptyNote": "Il n’existe aucune source d’annonces de ce type."
+    },
+    "productListings": {
+      "loading": "Chargement des statistiques des annonces de produits.",
+      "content": "Contenu",
+      "exact_one": "Exact · {{value}} annonce active",
+      "exact_other": "Exact · {{value}} annonces actives",
+      "sample_one": "Échantillon · {{value}} annonce",
+      "sample_other": "Échantillon · {{value}} annonces",
+      "sampleNote": "Mesuré sur un échantillon aléatoire d’environ 10 000 annonces actives ; les chiffres sont donc approximatifs.",
+      "coverage": "Couverture",
+      "coverageMeta": "Part des annonces avec",
+      "coverageKeys": {
+        "title": "Titre",
+        "description": "Description",
+        "images": "Images",
+        "availability": "Disponibilité",
+        "embedding": "Embedding de recherche"
+      },
+      "embeddingNote": "Les annonces sans embedding de recherche n’apparaissent pas dans la recherche sémantique.",
+      "price": "Prix demandé",
+      "priceMeta": "Par type",
+      "priceKinds": {
+        "monetary": "Prix fixe",
+        "range": "Fourchette de prix",
+        "onRequest": "Prix sur demande",
+        "none": "Aucun prix demandé"
+      },
+      "lengths": "Longueur et images",
+      "lengthsNote": "Titre et description sur les annonces qui en ont un ; images sur toutes les annonces. Les longueurs comptent les caractères.",
+      "distributionRows": {
+        "titleLength": "Titre",
+        "descriptionLength": "Description",
+        "imageCount": "Images"
+      },
+      "distributionUnits": {
+        "titleLength": "caractères",
+        "descriptionLength": "caractères",
+        "imageCount": "par annonce"
+      },
+      "empty": {
+        "all": "Aucune annonce active",
+        "dealer": "Aucune annonce active de marchands",
+        "auctionHouse": "Aucune annonce active de maisons de ventes",
+        "marketplace": "Aucune annonce active de places de marché",
+        "auctionPlatform": "Aucune annonce active de plateformes d’enchères"
+      },
+      "emptyNote": "Aucune annonce active de ce type n’a été mesurée."
+    }
   }
 }

@@ -9,20 +9,30 @@ import {
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 
-/** A directory page's header: the section name and, where there is one, its create action. */
+/**
+ * A directory page's header: the section name and, where there is one, its create action. A
+ * section with several views (Directory, Statistics) passes its switch as `views`, under the title.
+ */
 export function AdminPageHeader({
     title,
     action,
+    views,
 }: {
     readonly title: string;
     readonly action?: ReactNode;
+    readonly views?: ReactNode;
 }) {
     return (
-        <header className="mb-8 flex flex-wrap items-center justify-between gap-5">
-            <h1 className={ADMIN_PAGE_TITLE_CLASS}>{title}</h1>
-            {action && (
-                <div className="flex w-full sm:w-auto [&>*]:w-full sm:[&>*]:w-auto">{action}</div>
-            )}
+        <header className="mb-8 flex flex-col gap-6">
+            <div className="flex flex-wrap items-center justify-between gap-5">
+                <h1 className={ADMIN_PAGE_TITLE_CLASS}>{title}</h1>
+                {action && (
+                    <div className="flex w-full sm:w-auto [&>*]:w-full sm:[&>*]:w-auto">
+                        {action}
+                    </div>
+                )}
+            </div>
+            {views}
         </header>
     );
 }

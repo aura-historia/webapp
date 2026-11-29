@@ -10,13 +10,13 @@ admin workflows in [admin workflows](admin-workflows.md).
   (`public/partner-products.openapi.json`) from the same pinned contract, `openapi/swagger.yaml`.
   Generation never fetches a moving contract. Never hand-edit either output.
 - The pinned capture is the complete backend `docs/swagger.yaml` at `develop`
-  `97f4d03d264c7de810a807450a403ed58d8ca36b` (2026-11-23,
-  [backend#3110](https://github.com/aura-historia/backend/pull/3110)). Git blob
-  `71de213c6c308a0b122acb1b230d9d3c4a3d027c`; file SHA-256
-  `cdcdb38d809d729b8a1b4999d38d079d1d6cc61d38a1a7e9520bbf5fd8e5a9b7`; canonical parsed-JSON
+  `16ac2192594a6a97c609d902de52fc5e08a9ba00` (2026-11-29,
+  [backend#3182](https://github.com/aura-historia/backend/pull/3182)). Git blob
+  `8c19ae49bcf6daf0c54c0615bca311027f747dc7`; file SHA-256
+  `25ba2fbe42ae0e96230bf611f1db5f7f4ddf39b467428ba7a7419f6391ee5887`; canonical parsed-JSON
   SHA-256 (recorded as `x-source-contract-sha256` in the partner reference):
-  `ffdf7f02865fd0ea1f4422872dcbcda68346545c6b70e687b09a7982bc06c476`. It replaces the
-  `7a96cc88` capture (2026-11-18).
+  `3e91e7b5d9c0339a8aeece7e88bce769f60549309bd85c7653f5f2523a94e5d1`. It replaces the
+  `97f4d03d` capture (2026-11-23).
 - Every REST operation lives under `/v1/...` on `https://api.aura-historia.com` (production) and
   `https://api.stage.aura-historia.com`; `/api/v1/...` is gone without aliases
   ([backend#2216](https://github.com/aura-historia/backend/issues/2216)). The generated client and
@@ -41,7 +41,36 @@ admin workflows in [admin workflows](admin-workflows.md).
   Treat the sentence as stale until the backend corrects it. A duplicate Shopify domain answers
   with the same `409 CONFLICT` as a concurrent edit, so the form cannot tell them apart and
   reports both as "changed elsewhere".
-- Changes against the previous pin (`7a96cc88`, 2026-11-18), with their decisions:
+- Changes against the previous pin (`97f4d03d`, 2026-11-23), with their decisions:
+  - **Admin ListingSource and ProductListing overviews**
+    ([backend#3181](https://github.com/aura-historia/backend/issues/3181),
+    [#1408](https://github.com/aura-historia/webapp/issues/1408)): new
+    `GET /v1/admin/listing-sources/overview` (`getAdminListingSourceOverview`) and
+    `GET /v1/admin/product-listings/overview` (`getAdminProductListingOverview`), both admin-only,
+    `admin-overview:read` for delegated credentials, `no-store`, and the admin overview's problems.
+    Decisions: `mapToAdminListingSourceOverview` and `mapToAdminProductListingOverview`
+    (`src/data/internal/admin/`) accept `schemaVersion` 1 only and reject negative or non-integer
+    counts, negative or non-finite means and percentiles, shares outside 0–1, an unreadable `asOf`
+    and a `measurement` other than `EXACT`/`SAMPLE`; the query then fails as "could not be
+    loaded" rather than mislabel a figure. `listingStatistics` is optional and its absence is the
+    "Not calculated yet" state. Fractional medians and P90s are kept. Countries stay the API's
+    codes; a code the vendored ISO list does not know is shown as the code and is not a directory
+    link. The Listing sources and Product listings Statistics views show only what these two
+    endpoints return; they do not read `GET /v1/admin/overview` for its ingestion-method,
+    lifecycle or availability counts, which stay on the overview until the section endpoints
+    carry them. The query keys sit under the overview's key, so overview invalidations refresh
+    them too.
+  - **Parties the caller may manage** (backend#3174): `GET /v1/me/parties`
+    (`getMyManagedParties`) is generated only; no screen uses it yet.
+  - **Operator Party on administered ListingSources** (backend#3175): every
+    `getMyListingSources` item carries a required `operatorPartyId`. Decision: the source picker
+    does not need it, so `mapToOwnListingSource` leaves it out.
+  - **Saved-search matches are never hidden** (backend#3176): `userState.searchFilter.hidden` is
+    always `false` and `deprecated`; the plan wording and limits were already aligned in #1404.
+    Search, availability and similar-listing descriptions changed with the backend behaviour of
+    2026-11-23 and 2026-11-24 and need no client change.
+- The MCP tool snapshot is re-synced to the same commit (see "MCP tool snapshot").
+- Changes adopted with the `97f4d03d` capture (against `7a96cc88`, 2026-11-18), with their decisions:
   - **Asking-price ranges** ([backend#3107](https://github.com/aura-historia/backend/issues/3107),
     [#1378](https://github.com/aura-historia/webapp/issues/1378)): `ProductListingPriceData` and
     `AdminProductListingPrice` gain `ProductListingPriceRangeData`
@@ -79,7 +108,8 @@ admin workflows in [admin workflows](admin-workflows.md).
   - Release this webapp with or after a backend that serves this capture: an older backend rejects
     a `RANGE` written by the admin form. Reads accept both, including history projections without
     `type`.
-- The MCP tool snapshot of the same commit is unchanged (`--check` passes), so it is not re-synced.
+- The MCP tool snapshot of the `97f4d03d` commit was unchanged (`--check` passed), so it was not
+  re-synced then.
 - Changes adopted with the `7a96cc88` capture (against `8c678cb`, 2026-11-16), with their decisions:
   - **Anonymous reports of illegal content and the role `OTHER`**
     ([backend#3011](https://github.com/aura-historia/backend/issues/3011)): `name` and `email` of
@@ -597,7 +627,15 @@ To adopt a backend revision:
   and it is the same for production and stage (backend `docs/mcp.md`, "Tool snapshot"). The sync
   keeps `name`, `description`, `inputSchema`, `annotations` and `_meta` and drops the output
   schemas, which make up most of the 710 KB. Never hand-edit the result.
-- The synced capture is backend `338af42f64870999c515a33221ef96df8beb7ed7` (2026-11-13, the head
+- The synced capture is backend `develop` `16ac2192594a6a97c609d902de52fc5e08a9ba00` (2026-11-29),
+  the same commit as the pinned `openapi/swagger.yaml`. Git blob
+  `61e2f773d01ae518eabebf318a9e03e2cdbc58d9`; file SHA-256
+  `aec9f1fea8a8011f233d34ac258b599c9d480308f3c4beb7d1bf8efb637d3def`. Same 37 tools, 11 of them
+  public, with the same names and arguments. Only descriptions changed: the `availability` and
+  `orderability` arguments of the search and saved-search tools say that sold-out, out-of-stock
+  and unavailable listings are no longer in search, and `getSimilarProductListings` describes the
+  empty result for listings that are not for sale.
+- The capture before was backend `338af42f64870999c515a33221ef96df8beb7ed7` (2026-11-13, the head
   of [backend#2933](https://github.com/aura-historia/backend/pull/2933), the same commit as the
   pinned `openapi/swagger.yaml`). Git blob `6c7a8c771ce47706e20ca0b9d6602410cbb3b8a6`; file SHA-256
   `a7ea5b229b546f515053a76af93a26b981c9c620b6fe0233d21736478d310a99`. Same 37 tools, 11 of them
@@ -607,7 +645,7 @@ To adopt a backend revision:
   12 tools of the previous capture plus the four saved-search tools that return listing-source
   cards ([backend#2902](https://github.com/aura-historia/backend/pull/2902)). Re-sync with the
   swagger once backend#2933 merges.
-- The capture before was backend `develop` `e4b385bb76ca09ef25ea05e29e0e57048911b6d6` (2026-11-11,
+- The capture before that was backend `develop` `e4b385bb76ca09ef25ea05e29e0e57048911b6d6` (2026-11-11,
   [backend#2901](https://github.com/aura-historia/backend/pull/2901)). Git blob
   `8147716558c42f4d666164791ef81a9147d5a681`; file SHA-256
   `d7d8f4258561994746abfc0f5e2f9a51572a21c9c2a23e46e49e599b7c8bc2db`. Same 37 tools, 11 of them
@@ -615,7 +653,7 @@ To adopt a backend revision:
   tools whose result has a `viewUrl` end their description with a statement that `viewUrl`, not
   `url`, is the referral-tagged provider link meant to be shared. Backend#2901 only added `viewUrl`
   descriptions to the swagger, which the pinned `openapi/swagger.yaml` (`04ed6d06`) includes.
-- The capture before that was backend `develop` `b7477308184e8c1eed7b5dd855bfb020d7af20df` (2026-11-10,
+- Before that: backend `develop` `b7477308184e8c1eed7b5dd855bfb020d7af20df` (2026-11-10,
   [backend#2857](https://github.com/aura-historia/backend/pull/2857)), the same commit as the
   pinned `openapi/swagger.yaml`. Git blob `ca07e302bfd3dff9d6a3e99017631518bfd64063`; file SHA-256
   `6747f9adb101a4c2470b7b58cabd47a82def7201776f751c2df503606283500d`. It has 37 tools, 11 of them
