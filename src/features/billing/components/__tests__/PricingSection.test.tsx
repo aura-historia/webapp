@@ -153,7 +153,7 @@ describe("PricingSection", () => {
         ).toBeInTheDocument();
         expect(
             screen.getByText(
-                "Für anspruchsvolle Sammler, Interior-Profis und Fachleute, die genau beschreiben, wonach sie suchen.",
+                "Für anspruchsvolle Sammler, die viele Suchaufträge verfolgen und genau beschreiben, wonach sie suchen.",
             ),
         ).toBeInTheDocument();
     });
@@ -259,34 +259,25 @@ describe("PricingSection", () => {
     });
 
     it("renders free tier features", () => {
-        expect(screen.getByText("20 Objekte in der privaten Merkliste")).toBeInTheDocument();
-        expect(screen.getByText("1 aktiver Suchauftrag")).toBeInTheDocument();
-        expect(
-            screen.getByText("10 Trefferbenachrichtigungen aus Suchaufträgen pro Monat"),
-        ).toBeInTheDocument();
+        expect(screen.getByText("50 Objekte in der privaten Merkliste")).toBeInTheDocument();
+        expect(screen.getByText("3 aktive Suchaufträge")).toBeInTheDocument();
         expect(
             screen.getByText("Suchaufträge nach Suchbegriff, Verfügbarkeit und Preisspanne"),
         ).toBeInTheDocument();
         expect(
-            screen.getByText("Abgleich anhand von Titel und Beschreibung des Angebots"),
+            screen.getByText("Treffer werden mit Titel und Beschreibung des Angebots abgeglichen"),
         ).toBeInTheDocument();
     });
 
     it("renders pro tier features", () => {
-        expect(screen.getByText("100 Objekte in der privaten Merkliste")).toBeInTheDocument();
-        expect(screen.getByText("5 aktive Suchaufträge")).toBeInTheDocument();
-        expect(
-            screen.getByText("Abgleich anhand des Angebotstexts und bis zu 1 Bild"),
-        ).toBeInTheDocument();
+        expect(screen.getByText("200 Objekte in der privaten Merkliste")).toBeInTheDocument();
+        expect(screen.getByText("7 aktive Suchaufträge")).toBeInTheDocument();
     });
 
     it("renders ultimate tier features", () => {
         expect(screen.getByText("Unbegrenzte Merkliste")).toBeInTheDocument();
         expect(screen.getByText("20 aktive Suchaufträge")).toBeInTheDocument();
         expect(screen.queryByText("Unbegrenzt viele aktive Suchaufträge")).not.toBeInTheDocument();
-        expect(
-            screen.getByText("Abgleich anhand des Angebotstexts und bis zu 4 Bildern"),
-        ).toBeInTheDocument();
         expect(
             screen.getByText("Detaillierte Suchanweisungen für den Abgleich per KI-Agent"),
         ).toBeInTheDocument();
@@ -298,10 +289,27 @@ describe("PricingSection", () => {
         ).toHaveLength(3);
     });
 
-    it("renders unlimited match notifications and the full alert criteria for both paid tiers", () => {
+    it("checks both paid tiers' matches against listing photos", () => {
+        const photoRows = screen.getAllByText(
+            "Treffer werden zusätzlich mit den Fotos des Angebots abgeglichen",
+        );
         expect(
-            screen.getAllByText("Unbegrenzte Trefferbenachrichtigungen aus Suchaufträgen"),
-        ).toHaveLength(2);
+            photoRows.map((row) => row.closest("article")?.getAttribute("aria-labelledby")),
+        ).toEqual(["pricing-pro", "pricing-ultimate"]);
+    });
+
+    it("renders no match quota on any plan", () => {
+        expect(screen.queryByText(/Trefferbenachrichtigungen|pro Monat$|Kontingent/)).toBeNull();
+    });
+
+    it("says once for all plans how often alerts and watched objects update", () => {
+        const note = screen.getByText(
+            "Suchaufträge werden einmal täglich geprüft. Beobachtete Objekte werden aktualisiert, sobald sich etwas ändert.",
+        );
+        expect(note.closest("article")).toBeNull();
+    });
+
+    it("renders the full alert criteria for both paid tiers", () => {
         expect(
             screen.getAllByText(
                 "Suchaufträge auch nach Anbieter, Auktion, Datum, Standort und Versand",
@@ -342,9 +350,9 @@ describe("PricingSection", () => {
     });
 
     it("renders check icons for all features", () => {
-        // Free: 6, Pro: 6, Ultimate: 7 = 19 total features
+        // Free: 5, Pro: 5, Ultimate: 6 = 16 total features
         const checkIcons = document.querySelectorAll("li");
-        expect(checkIcons).toHaveLength(19);
+        expect(checkIcons).toHaveLength(16);
     });
 
     it("highlights the custom search instructions feature", () => {

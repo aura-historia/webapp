@@ -138,6 +138,10 @@ function setMock({
 
 const SEARCH_PLACEHOLDER = "Suchaufträge durchsuchen…";
 
+/** `count` active filters, enough to reach the Free plan's quota of three. */
+const freeActive = (count: number) =>
+    Array.from({ length: count }, (_, index) => buildFilter({ id: `free-${index}` }));
+
 describe("SearchFiltersPage", () => {
     beforeEach(() => {
         vi.clearAllMocks();
@@ -161,7 +165,7 @@ describe("SearchFiltersPage", () => {
         it("shows the quota for finite plans", () => {
             setMock({ filters: [buildFilter()], subscriptionType: "pro" });
             renderWithQueryClient(<SearchFiltersPage />);
-            expect(screen.getByText("1 von 5 im Tarif „Pro“")).toBeInTheDocument();
+            expect(screen.getByText("1 von 7 im Tarif „Pro“")).toBeInTheDocument();
         });
 
         it("shows the quota for the Ultimate plan, which is capped at 20", () => {
@@ -180,7 +184,7 @@ describe("SearchFiltersPage", () => {
                 subscriptionType: "pro",
             });
             renderWithQueryClient(<SearchFiltersPage />);
-            expect(screen.getByText("1 von 5 im Tarif „Pro“")).toBeInTheDocument();
+            expect(screen.getByText("1 von 7 im Tarif „Pro“")).toBeInTheDocument();
         });
 
         it("hides the name search when there are no filters", () => {
@@ -431,14 +435,35 @@ describe("SearchFiltersPage", () => {
             expect(screen.getByTestId("wizard")).toHaveAttribute("data-mode", "create");
         });
 
+        it("lets Free create up to three active filters", () => {
+            setMock({ filters: freeActive(2), subscriptionType: "free" });
+            renderWithQueryClient(<SearchFiltersPage />);
+            expect(screen.getByRole("button", { name: "Suchauftrag anlegen" })).toBeEnabled();
+            expect(screen.getByText("2 von 3 im Tarif „Kostenlos“")).toBeInTheDocument();
+        });
+
         it("disables creating and duplicating when the quota is reached", () => {
-            setMock({ filters: [buildFilter()], subscriptionType: "free" });
+            setMock({ filters: freeActive(3), subscriptionType: "free" });
             renderWithQueryClient(<SearchFiltersPage />);
             expect(screen.getByRole("button", { name: "Suchauftrag anlegen" })).toBeDisabled();
-            expect(screen.getByTestId("search-filter-card")).toHaveAttribute(
-                "data-can-duplicate",
-                "false",
-            );
+            for (const card of screen.getAllByTestId("search-filter-card")) {
+                expect(card).toHaveAttribute("data-can-duplicate", "false");
+            }
+        });
+
+        it("stops Pro at seven active filters", () => {
+            const active = (count: number) =>
+                Array.from({ length: count }, (_, index) => buildFilter({ id: `f${index}` }));
+
+            setMock({ filters: active(6), subscriptionType: "pro" });
+            const { unmount } = renderWithQueryClient(<SearchFiltersPage />);
+            expect(screen.getByRole("button", { name: "Suchauftrag anlegen" })).toBeEnabled();
+            unmount();
+
+            setMock({ filters: active(7), subscriptionType: "pro" });
+            renderWithQueryClient(<SearchFiltersPage />);
+            expect(screen.getByRole("button", { name: "Suchauftrag anlegen" })).toBeDisabled();
+            expect(screen.getByText("7 von 7 im Tarif „Pro“")).toBeInTheDocument();
         });
 
         it("does not count paused filters toward the quota", () => {
@@ -480,7 +505,7 @@ describe("SearchFiltersPage", () => {
         });
 
         it("points Free and Pro to an upgrade at the limit", async () => {
-            setMock({ filters: [buildFilter()], subscriptionType: "free" });
+            setMock({ filters: freeActive(3), subscriptionType: "free" });
             renderWithQueryClient(<SearchFiltersPage />);
             await userEvent.hover(screen.getByRole("button", { name: "Suchauftrag anlegen" }));
             expect(await screen.findByRole("tooltip")).toHaveTextContent(
@@ -524,12 +549,14 @@ describe("SearchFiltersPage", () => {
         });
 
         it("passes the upgrade hint to filters of Free and Pro at the quota", () => {
-            setMock({ filters: [buildFilter()], subscriptionType: "free" });
+            setMock({ filters: freeActive(3), subscriptionType: "free" });
             renderWithQueryClient(<SearchFiltersPage />);
-            expect(screen.getByTestId("search-filter-card")).toHaveAttribute(
-                "data-duplicate-hint",
-                "Upgraden Sie Ihr Konto, um mehr Suchaufträge zu erstellen",
-            );
+            for (const card of screen.getAllByTestId("search-filter-card")) {
+                expect(card).toHaveAttribute(
+                    "data-duplicate-hint",
+                    "Upgraden Sie Ihr Konto, um mehr Suchaufträge zu erstellen",
+                );
+            }
         });
 
         it("allows duplicating below the quota", () => {

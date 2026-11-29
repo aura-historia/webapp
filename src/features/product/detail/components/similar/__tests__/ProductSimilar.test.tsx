@@ -1,4 +1,4 @@
-import { makeProductListing, makeProductListingUserState } from "@/test/fixtures.ts";
+import { makeProductListing } from "@/test/fixtures.ts";
 import { renderWithQueryClient } from "@/test/utils.tsx";
 import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
 import { screen } from "@testing-library/react";
@@ -195,25 +195,6 @@ describe("ProductSimilar", () => {
         renderWithQueryClient(<ProductSimilar {...defaultProps} />);
 
         expect(screen.getByText("Keine ähnlichen Artikel")).toBeInTheDocument();
-    });
-
-    it("should render HiddenMatchCard instead of ProductGridItem when product is hidden", () => {
-        const hiddenProduct = makeProductListing({
-            userState: makeProductListingUserState({
-                searchFilter: { matched: true, hidden: true },
-            }),
-        });
-        vi.mocked(useSimilarProducts).mockReturnValue({
-            data: { isEmbeddingsPending: false, products: [hiddenProduct] },
-            isLoading: false,
-            isError: false,
-            error: null,
-        } as never);
-
-        renderWithQueryClient(<ProductSimilar {...defaultProps} />);
-
-        expect(screen.getByText(/Verborgen/i)).toBeInTheDocument();
-        expect(screen.queryByText(mockProducts[0].title ?? "")).not.toBeInTheDocument();
     });
 
     it("should render similar products correctly in grid", () => {

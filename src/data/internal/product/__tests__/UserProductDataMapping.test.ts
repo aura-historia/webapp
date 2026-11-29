@@ -22,8 +22,35 @@ describe("mapProductListingUserState", () => {
                 unseenNotificationIds: ["ntf_02", "ntf_01"],
                 hasUnseenNotification: true,
             },
-            searchFilter: { matched: true, hidden: false, userSearchFilterId: "filter_01" },
+            searchFilter: { matched: true, userSearchFilterId: "filter_01" },
         });
+    });
+
+    it("keeps only the match fields the UI reads, dropping the deprecated hidden flag", () => {
+        const result = mapProductListingUserState({
+            searchFilter: {
+                matched: true,
+                hidden: false,
+                userSearchFilterId: "filter_01",
+                userSearchFilterName: "Vases",
+                matchFeedback: true,
+            },
+        });
+
+        expect(result?.searchFilter).toEqual({
+            matched: true,
+            userSearchFilterId: "filter_01",
+            userSearchFilterName: "Vases",
+            matchFeedback: true,
+        });
+        expect(result?.searchFilter).not.toHaveProperty("hidden");
+    });
+
+    it("leaves optional match fields absent when the backend omits them", () => {
+        expect(
+            mapProductListingUserState({ searchFilter: { matched: false, hidden: false } })
+                ?.searchFilter,
+        ).toEqual({ matched: false });
     });
 
     it("derives read state from an empty unseen ID array", () => {
@@ -63,7 +90,6 @@ describe("mapProductListingUserState", () => {
         });
         expect(result?.searchFilter).toEqual({
             matched: true,
-            hidden: false,
             shippingMatchValuation: {
                 interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1",
                 fxRateId: "fx_01",

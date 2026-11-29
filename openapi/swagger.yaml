@@ -4712,11 +4712,11 @@ paths:
 
         The number of allowed search filters and the set of usable search filter fields depend on the user's tier:
 
-        - `FREE`: Up to 1 active search filter. Allowed search fields are `language`, `currency`, `productQuery`,
+        - `FREE`: Up to 3 active search filters. Allowed search fields are `language`, `currency`, `productQuery`,
         `price`, `excludeProductListingId`, `availability`, `orderability`, and `includeUnspecifiedAvailability`.
         Other search fields, including `geography` and `shipping`, return `SEARCH_FILTER_RESTRICTED_FEATURE`.
 
-        - `PRO`: Up to 5 active search filters. All search fields, including `geography` and `shipping`, are allowed
+        - `PRO`: Up to 7 active search filters. All search fields, including `geography` and `shipping`, are allowed
         except `enhancedSearchDescription`.
 
         - `ULTIMATE`: Up to 20 active search filters. All search fields are allowed.
@@ -4875,7 +4875,7 @@ paths:
                     status: 422
                     title: Unprocessable Content
                     error: SEARCH_FILTER_QUOTA_EXCEEDED
-                    detail: Exceeded the maximum amount of search filters. There are already 1/1 active search filters occupied.
+                    detail: Exceeded the maximum amount of search filters. There are already 3/3 active search filters occupied.
                 restricted_feature:
                   summary: Search filter contains a field not available for the user's tier
                   value:
@@ -5318,7 +5318,7 @@ paths:
 
 
         Setting `state` to `ACTIVE` on an inactive search filter counts against the user's tier limit of active search
-        filters (`FREE`: 1, `PRO`: 5, `ULTIMATE`: 20) and returns `SEARCH_FILTER_QUOTA_EXCEEDED` once the limit is
+        filters (`FREE`: 3, `PRO`: 7, `ULTIMATE`: 20) and returns `SEARCH_FILTER_QUOTA_EXCEEDED` once the limit is
         reached. Inactive search filters do not count.
 
 
@@ -5539,7 +5539,7 @@ paths:
                     status: 422
                     title: Unprocessable Content
                     error: SEARCH_FILTER_QUOTA_EXCEEDED
-                    detail: Exceeded the maximum amount of search filters. There are already 1/1 active search filters occupied.
+                    detail: Exceeded the maximum amount of search filters. There are already 3/3 active search filters occupied.
         "409":
           description: >-
             Conflict - the search filter changed concurrently while this patch was applied, including a concurrent
@@ -6143,7 +6143,7 @@ paths:
 
         The request body requires canonical `productListingId` and may set `notifications`; notifications default to `true`.
 
-        Active-entry quota depends on the user's tier: Free users may have 20, Pro users 100,
+        Active-entry quota depends on the user's tier: Free users may have 50, Pro users 200,
 
         and Ultimate users have no active-entry limit. Adding beyond the active quota returns
 
@@ -6276,7 +6276,7 @@ paths:
                 title: Unprocessable Content
                 error: WATCHLIST_QUOTA_EXCEEDED
                 detail:
-                  Exceeded the maximum amount of watchlist entries. There are already 20/20 active watchlist entries
+                  Exceeded the maximum amount of watchlist entries. There are already 50/50 active watchlist entries
                   occupied.
         "500":
           description: Internal server error
@@ -10347,7 +10347,7 @@ paths:
 
         Returns personalized product data (`item` and `userState`) after applying the update, including
         for an empty `{}` no-op. `userState.watchlist.watching` reflects whether the entry is active, and
-        `userState.watchlist.notifications` reflects the stored notification setting. Hidden and withdrawn
+        `userState.watchlist.notifications` reflects the stored notification setting. Withdrawn
         listings retain their usual redaction.
 
         Requires a valid user bearer credential. Delegated credentials require `watchlist:write` for the update.
@@ -10531,7 +10531,7 @@ paths:
                 title: Unprocessable Content
                 error: WATCHLIST_QUOTA_EXCEEDED
                 detail:
-                  Exceeded the maximum amount of watchlist entries. There are already 20/20 active watchlist entries
+                  Exceeded the maximum amount of watchlist entries. There are already 50/50 active watchlist entries
                   occupied.
         "409":
           description: Watchlist entry was changed concurrently, or a withdrawn ProductListing cannot be reactivated
@@ -13649,6 +13649,85 @@ paths:
       security:
         - BearerAuth: []
         - AccessTokenAuth: []
+  /v1/me/parties:
+    get:
+      summary: List Parties whose locations the caller may manage
+      description: >-
+        Live keyset page of the Parties whose locations the authenticated user may currently
+        manage through membership in the Party's active partnership (`PARTNERSHIP_MEMBER`) or an
+        explicit location-management grant (`LOCATION_GRANT`); `access` lists every current basis.
+        Every page rechecks authority as `listPartyLocations` does: suspended users, dissolved
+        partnerships, removed memberships and revoked grants drop out. Administrator authority is
+        not enumerated, so administrators see only Parties they also manage through a listed basis.
+        A caller who manages no Party receives an empty page, not 403. Ordered by Party name
+        (bytewise ascending) and Party ID ascending. Continuations are versioned and bound to this
+        actor and ordering; they do not provide a snapshot. The result is navigation context only:
+        the protected location endpoints stay authoritative for every read and write. Delegated
+        credentials require `parties:read`. Unknown query parameters are rejected.
+      operationId: getMyManagedParties
+      tags:
+        - Party
+      security:
+        - BearerAuth: []
+        - AccessTokenAuth: []
+      parameters:
+        - in: query
+          name: size
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - in: query
+          name: after
+          description: Opaque next continuation from a preceding page for this authenticated caller.
+          schema: { type: string, maxLength: 4096 }
+      responses:
+        "200":
+          description: Success
+          headers:
+            Cache-Control:
+              schema: { type: string, enum: [no-store] }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedPartiesPageData"
+        "400":
+          description: Invalid size, unknown query parameter or continuation, including a continuation for another actor (BAD_QUERY_PARAMETER_VALUE).
+          headers:
+            Cache-Control:
+              schema: { type: string, enum: [no-store] }
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/ApiError" }
+        "401":
+          description: Bearer authentication required (INVALID_CREDENTIALS).
+          headers:
+            Cache-Control:
+              schema: { type: string, enum: [no-store] }
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/ApiError" }
+        "403":
+          description: Delegated credential without `parties:read` (FORBIDDEN).
+          headers:
+            Cache-Control:
+              schema: { type: string, enum: [no-store] }
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/ApiError" }
+        "500":
+          description: Internal authentication failure or invalid persisted Party state (AUTH_INTERNAL_ERROR or PARTY_INTERNAL_ERROR).
+          headers:
+            Cache-Control:
+              schema: { type: string, enum: [no-store] }
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/ApiError" }
+        "503":
+          description: Authentication or Party persistence temporarily unavailable (AUTH_TEMPORARILY_UNAVAILABLE or PARTY_TEMPORARILY_UNAVAILABLE).
+          headers:
+            Cache-Control:
+              schema: { type: string, enum: [no-store] }
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/ApiError" }
   /v1/me/partnership-applications:
     get:
       summary: List caller PartnershipApplications
@@ -13913,69 +13992,115 @@ paths:
               schema:
                 $ref: "#/components/schemas/AdminOverviewData"
         "401":
-          description: Missing or invalid bearer credentials.
-          headers:
-            Cache-Control:
-              description: Error responses are never stored.
-              schema:
-                type: string
-              example: no-store
-          content:
-            application/problem+json:
-              schema:
-                $ref: "#/components/schemas/ApiError"
-              example:
-                status: 401
-                title: Unauthorized
-                error: INVALID_CREDENTIALS
+          $ref: "#/components/responses/AdminOverviewUnauthorized"
         "403":
-          description: The caller does not have the persisted ADMIN role.
-          headers:
-            Cache-Control:
-              description: Error responses are never stored.
-              schema:
-                type: string
-              example: no-store
-          content:
-            application/problem+json:
-              schema:
-                $ref: "#/components/schemas/ApiError"
-              example:
-                status: 403
-                title: Forbidden
-                error: FORBIDDEN
+          $ref: "#/components/responses/AdminOverviewForbidden"
         "500":
-          description: An invalid authoritative read model or internal overview failure occurred.
-          headers:
-            Cache-Control:
-              description: Error responses are never stored.
-              schema:
-                type: string
-              example: no-store
-          content:
-            application/problem+json:
-              schema:
-                $ref: "#/components/schemas/ApiError"
-              example:
-                status: 500
-                title: Internal Server Error
-                error: ADMIN_OVERVIEW_INTERNAL_ERROR
+          $ref: "#/components/responses/AdminOverviewInternalError"
         "503":
-          description: PostgreSQL or persisted administrator authorization is temporarily unavailable.
+          $ref: "#/components/responses/AdminOverviewTemporarilyUnavailable"
+  /v1/admin/listing-sources/overview:
+    get:
+      summary: Get the administrator ListingSource overview
+      description: |
+        Delegated Aura access tokens require `admin-overview:read`; missing scope returns `403 FORBIDDEN`.
+        Returns ListingSource metrics for authenticated administrators. `schemaVersion` is
+        required so clients can select a compatible response decoder. Every figure is read from
+        PostgreSQL; OpenSearch is not used. Responses contain no PII or secrets and always use
+        `Cache-Control: no-store`.
+
+        The response has two parts, each fresh and exact in its own way:
+
+        | Part | Freshness | Exactness |
+        | --- | --- | --- |
+        | `sources` | Live: read on every request. | Exact. |
+        | `listingStatistics` | Stored calculation, recalculated about every six hours; `asOf` is when its snapshot was taken. | Exact as of `asOf`; listings created, changed or withdrawn since are not reflected. |
+
+        `listingStatistics` is omitted until the first calculation is stored, for example right
+        after this endpoint is deployed. Its groups use each source's current type, and
+        `presence.withoutListings` counts the current sources that had no listing at `asOf`, so
+        a source created since counts there until the next calculation.
+      operationId: getAdminListingSourceOverview
+      tags:
+        - Administration
+      security:
+        - BearerAuth: []
+        - AccessTokenAuth: []
+      responses:
+        "200":
+          description: ListingSource metrics returned successfully.
           headers:
             Cache-Control:
-              description: Error responses are never stored.
+              description: Administrator overview responses are never stored.
               schema:
                 type: string
               example: no-store
           content:
-            application/problem+json:
+            application/json:
               schema:
-                $ref: "#/components/schemas/ApiError"
-              example:
-                status: 503
-                title: Service Unavailable
-                error: ADMIN_OVERVIEW_TEMPORARILY_UNAVAILABLE
+                $ref: "#/components/schemas/AdminListingSourceOverviewData"
+        "401":
+          $ref: "#/components/responses/AdminOverviewUnauthorized"
+        "403":
+          $ref: "#/components/responses/AdminOverviewForbidden"
+        "500":
+          $ref: "#/components/responses/AdminOverviewInternalError"
+        "503":
+          $ref: "#/components/responses/AdminOverviewTemporarilyUnavailable"
+  /v1/admin/product-listings/overview:
+    get:
+      summary: Get the administrator ProductListing content overview
+      description: |
+        Delegated Aura access tokens require `admin-overview:read`; missing scope returns `403 FORBIDDEN`.
+        Returns content statistics of the `ACTIVE` ProductListings for authenticated
+        administrators: title and description length, image count, and the shares of listings
+        with a title, description, image, availability, search embedding and each asking-price
+        kind, overall and by the type of the listing's source. `schemaVersion` is required so
+        clients can select a compatible response decoder. Every figure is read from PostgreSQL;
+        OpenSearch is not used. Responses contain no PII or secrets and always use
+        `Cache-Control: no-store`.
+
+        | Freshness | Exactness |
+        | --- | --- |
+        | Live: measured on every request. | `measurement` says which: `EXACT` measures every active listing; `SAMPLE` measures the active listings in a random sample of the table and is approximate. |
+
+        From an estimated 100,000 ProductListings on, each request reads a random sample of
+        about 10,000 listings of every lifecycle and measures the active ones among them, so its
+        cost stays flat as the catalogue grows. The sample is drawn by table block with a fixed
+        seed: repeated requests read the same blocks, and the figures move only as the data
+        changes. Listings stored together often come from the same source, so a block sample is
+        less precise than as many independently drawn listings, and its error persists between
+        requests rather than averaging out. A small group, such as a source type with few
+        listings, is measured from few sampled listings; `listings` says how many. Below the
+        limit, or before the table was first analyzed, every active listing is measured and
+        `measurement` is `EXACT`.
+      operationId: getAdminProductListingOverview
+      tags:
+        - Administration
+      security:
+        - BearerAuth: []
+        - AccessTokenAuth: []
+      responses:
+        "200":
+          description: ProductListing content statistics returned successfully.
+          headers:
+            Cache-Control:
+              description: Administrator overview responses are never stored.
+              schema:
+                type: string
+              example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminProductListingOverviewData"
+        "401":
+          $ref: "#/components/responses/AdminOverviewUnauthorized"
+        "403":
+          $ref: "#/components/responses/AdminOverviewForbidden"
+        "500":
+          $ref: "#/components/responses/AdminOverviewInternalError"
+        "503":
+          $ref: "#/components/responses/AdminOverviewTemporarilyUnavailable"
   /v1/admin/partnerships:
     get:
       summary: List Partnerships for administration
@@ -20264,6 +20389,70 @@ components:
         pattern: '^[\x21-\x2B\x2D-\x7E]{1,128}$'
       example: catalog-sync-2026-09-29
   responses:
+    AdminOverviewUnauthorized:
+      description: Missing or invalid bearer credentials.
+      headers:
+        Cache-Control:
+          description: Error responses are never stored.
+          schema:
+            type: string
+          example: no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+          example:
+            status: 401
+            title: Unauthorized
+            error: INVALID_CREDENTIALS
+    AdminOverviewForbidden:
+      description: The credential lacks `admin-overview:read` or the caller does not have the persisted ADMIN role.
+      headers:
+        Cache-Control:
+          description: Error responses are never stored.
+          schema:
+            type: string
+          example: no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+          example:
+            status: 403
+            title: Forbidden
+            error: FORBIDDEN
+    AdminOverviewInternalError:
+      description: An invalid authoritative read model or internal overview failure occurred.
+      headers:
+        Cache-Control:
+          description: Error responses are never stored.
+          schema:
+            type: string
+          example: no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+          example:
+            status: 500
+            title: Internal Server Error
+            error: ADMIN_OVERVIEW_INTERNAL_ERROR
+    AdminOverviewTemporarilyUnavailable:
+      description: PostgreSQL or persisted administrator authorization is temporarily unavailable.
+      headers:
+        Cache-Control:
+          description: Error responses are never stored.
+          schema:
+            type: string
+          example: no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+          example:
+            status: 503
+            title: Service Unavailable
+            error: ADMIN_OVERVIEW_TEMPORARILY_UNAVAILABLE
     PartyLocationResolutionError400:
       description: Invalid path, query or body (INVALID_OBJECT_ID, BAD_QUERY_PARAMETER_VALUE or BAD_BODY_VALUE), including an unacceptable or unknown candidate index.
       headers:
@@ -20862,7 +21051,7 @@ components:
       description: >-
         Bounded destination-independent shipping of a collection item, shared by every viewer. Its size never
         grows with the advertised policy: it contains no terms, zones, service lists, per-zone conversions or
-        management metadata. Omitted when nothing is asserted or the listing is hidden/withdrawn; omission is
+        management metadata. Omitted when nothing is asserted or the listing is withdrawn; omission is
         not a no-shipping assertion. Current PostgreSQL state is used even when indexed membership lags.
         Invalid shipping dependencies return 500 SHIPPING_STORAGE_ERROR; unavailable shipping reads return 503
         SHIPPING_TEMPORARILY_UNAVAILABLE.
@@ -20878,7 +21067,7 @@ components:
       description: >-
         Destination-independent shipping of a single listing read, shared by every viewer: the summary fields
         and effective advertised terms. Terms are omitted when none resolve; the summary then explains why.
-        Omitted when nothing is asserted or the listing is hidden/withdrawn.
+        Omitted when nothing is asserted or the listing is withdrawn.
         Display conversion uses persisted browsing FX, never historical sale-observation FX. Missing snapshot
         or unavailable FX reads return 503; invalid snapshot, missing required quote or overflow return 500.
         Currency and query predicates isolate anonymous caches; credential-bearing responses and errors remain
@@ -20910,7 +21099,7 @@ components:
       description: >-
         Bounded assessment of a collection item for the authenticated owner's selected browsing destination,
         without echoing it. Omitted when nothing is assessed, no destination is selected, delegated
-        personalization lacks users:read, or the listing is hidden/withdrawn. Owning addresses alone selects
+        personalization lacks users:read, or the listing is withdrawn. Owning addresses alone selects
         none. Authenticated responses are never cached.
       properties:
         eligibility: {$ref: '#/components/schemas/DeliveryAssessmentEligibility'}
@@ -22741,7 +22930,7 @@ components:
           minLength: 8
           maxLength: 120
           pattern: "^[a-z0-9]+(-[a-z0-9]+)*-[0-9a-f]{6}$"
-          description: Immutable Aura-owned public locator. Omitted when the listing is redacted as hidden.
+          description: Immutable Aura-owned public locator.
           example: museum-cabinet-18-19-century-a1b2c3
         eventId:
           type: string
@@ -22843,7 +23032,7 @@ components:
           minLength: 8
           maxLength: 120
           pattern: "^[a-z0-9]+(-[a-z0-9]+)*-[0-9a-f]{6}$"
-          description: Immutable Aura-owned public locator. Omitted when the listing is redacted as hidden.
+          description: Immutable Aura-owned public locator.
           example: museum-cabinet-18-19-century-a1b2c3
         eventId:
           type: string
@@ -22925,7 +23114,7 @@ components:
           minLength: 8
           maxLength: 120
           pattern: "^[a-z0-9]+(-[a-z0-9]+)*-[0-9a-f]{6}$"
-          description: Immutable Aura-owned public locator. Omitted when the listing is redacted as hidden.
+          description: Immutable Aura-owned public locator.
           example: museum-cabinet-18-19-century-a1b2c3
         eventId:
           type: string
@@ -23155,9 +23344,7 @@ components:
 
         than defaulted.
 
-        Undisclosed state still applies: quota-hidden matches stay redacted and stored content preferences still
-
-        decide image visibility.
+        Undisclosed state still applies: stored content preferences still decide image visibility.
 
         "
       properties:
@@ -23234,14 +23421,6 @@ components:
 
         Defaults to `matched: false` when the user has no saved search filters or none of them matched.
 
-        When `hidden` is `true`, the match exceeds the user's monthly search-filter match quota and the
-
-        product data is anonymized (valid synthetic object IDs, placeholder title, unknown enums, nulled timestamps).
-
-        Only matches ranked beyond the quota (by ascending match creation time) are hidden;
-
-        the first N matches (where N is the user's tier quota) remain fully visible.
-
         "
       required:
         - matched
@@ -23257,16 +23436,13 @@ components:
           example: true
         hidden:
           type: boolean
+          deprecated: true
           description:
-            "Whether this match is hidden because the user has exceeded their monthly search-filter match quota.
+            "Deprecated: always `false`. No plan hides saved-search matches any more; every match and its listing
 
-            When `true`, the product data in the response is anonymized: object-ID fields are replaced with valid synthetic IDs using their documented prefixes,
+            are returned in full. The field remains only so existing clients keep working and will be removed in a
 
-            the title becomes a language-specific placeholder, enum fields are set to their unknown variants, optional fields are omitted, and
-
-            timestamps are set to the Unix epoch.
-
-            Defaults to `false`.
+            later release.
 
             "
           default: false
@@ -26339,14 +26515,17 @@ components:
         "The user's subscription tier, which determines limits and feature access (e.g. max watchlist entries,
         max search filters, allowed search filter fields).
 
-        - `FREE`: Default tier for all users. Allows up to 20 watchlist entries, up to 1 search filter (limited to `productQuery`,
-        `price`, `state`, `excludeProductListingId`, and `lifecycle` filter fields), and up to 10 product matches per filter.
+        - `FREE`: Default tier for all users. Allows up to 50 active watchlist entries and up to 3 active search
+        filters (limited to `language`, `currency`, `productQuery`, `price`, `excludeProductListingId`,
+        `availability`, `orderability` and `includeUnspecifiedAvailability`).
 
-        - `PRO`: Premium tier. Allows up to 100 watchlist entries, up to 5 search filters with access to all filter fields,
-        and unlimited product matches per filter.
+        - `PRO`: Premium tier. Allows up to 200 active watchlist entries and up to 7 active search filters with
+        access to all filter fields except `enhancedSearchDescription`.
 
-        - `ULTIMATE`: Highest tier. Allows unlimited watchlist entries, up to 20 search filters with access to all filter
-        fields, and unlimited product matches per filter.
+        - `ULTIMATE`: Highest tier. Allows unlimited watchlist entries and up to 20 active search filters with
+        access to all filter fields.
+
+        No tier limits the number of saved-search matches.
 
         "
       enum:
@@ -27114,6 +27293,335 @@ components:
           minimum: 0
           description: Counted `AUCTION_PLATFORM` ListingSources.
           example: 3
+    AdminListingSourceOverviewData:
+      type: object
+      description: |
+        Versioned administrator ListingSource metrics: live exact source counts, and per-source
+        ProductListing statistics from a stored calculation; see `getAdminListingSourceOverview`.
+      required: [schemaVersion, sources]
+      properties:
+        schemaVersion:
+          type: integer
+          minimum: 1
+          enum: [1]
+          description: Response contract version.
+        sources:
+          $ref: "#/components/schemas/AdminListingSourceCountsData"
+        listingStatistics:
+          description: |
+            **Stored calculation, exact as of `asOf`.** Recalculated about every six hours;
+            omitted until the first calculation is stored.
+          allOf:
+            - $ref: "#/components/schemas/AdminListingSourceListingStatisticsData"
+    AdminListingSourceCountsData:
+      type: object
+      description: |
+        **Live and exact.** Counts of the current ListingSources, read on every request.
+        `byType`, `byCountry` plus `withoutCountry`, and `byPlatformTechnology` plus
+        `withoutPlatformTechnology` each add up to `total`.
+      required:
+        [
+          total,
+          byType,
+          byCountry,
+          withoutCountry,
+          byPlatformTechnology,
+          withoutPlatformTechnology,
+        ]
+      properties:
+        total: { type: integer, format: int64, minimum: 0 }
+        byType:
+          $ref: "#/components/schemas/AdminListingSourceTypeCountsData"
+        byCountry:
+          type: array
+          description: |
+            Located sources per country, most sources first, then by country code. A source's
+            country is the one the admin ListingSource search `country` filter matches: the
+            country of its location default's active location with business-association or
+            advertised-inventory evidence.
+          items:
+            $ref: "#/components/schemas/AdminListingSourceCountryCountData"
+        withoutCountry:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Sources without such a located location default.
+        byPlatformTechnology:
+          type: array
+          description: Sources per platform technology, most sources first, then by code.
+          items:
+            $ref: "#/components/schemas/AdminListingSourcePlatformTechnologyCountData"
+        withoutPlatformTechnology:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Sources without a recorded platform technology.
+    AdminListingSourceTypeCountsData:
+      type: object
+      description: Count per ListingSource type.
+      required: [dealer, auctionHouse, marketplace, auctionPlatform]
+      properties:
+        dealer: { type: integer, format: int64, minimum: 0 }
+        auctionHouse: { type: integer, format: int64, minimum: 0 }
+        marketplace: { type: integer, format: int64, minimum: 0 }
+        auctionPlatform: { type: integer, format: int64, minimum: 0 }
+    AdminListingSourceCountryCountData:
+      type: object
+      required: [country, sources]
+      properties:
+        country:
+          type: string
+          pattern: "^[A-Z]{2}$"
+          description: ISO 3166-1 alpha-2 country code.
+          example: DE
+        sources: { type: integer, format: int64, minimum: 1 }
+    AdminListingSourcePlatformTechnologyCountData:
+      type: object
+      required: [platformTechnology, sources]
+      properties:
+        platformTechnology:
+          type: string
+          pattern: "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"
+          maxLength: 64
+          example: SHOPIFY
+        sources: { type: integer, format: int64, minimum: 1 }
+    AdminListingSourceListingStatisticsData:
+      type: object
+      description: |
+        **Stored calculation, exact as of `asOf`.** Per-source ProductListing counts taken at
+        `asOf` and grouped by each source's current type.
+      required: [asOf, all, byType]
+      properties:
+        asOf:
+          type: string
+          format: date-time
+          description: When the stored calculation's snapshot was taken.
+        all:
+          $ref: "#/components/schemas/AdminListingSourceGroupStatisticsData"
+        byType:
+          type: object
+          description: The same statistics for the sources of each type; all zero for a type without sources.
+          required: [dealer, auctionHouse, marketplace, auctionPlatform]
+          properties:
+            dealer:
+              $ref: "#/components/schemas/AdminListingSourceGroupStatisticsData"
+            auctionHouse:
+              $ref: "#/components/schemas/AdminListingSourceGroupStatisticsData"
+            marketplace:
+              $ref: "#/components/schemas/AdminListingSourceGroupStatisticsData"
+            auctionPlatform:
+              $ref: "#/components/schemas/AdminListingSourceGroupStatisticsData"
+    AdminListingSourceGroupStatisticsData:
+      type: object
+      description: |
+        **Stored calculation, exact as of `asOf`.** Read together with the current sources:
+        `presence.withoutListings` counts the group's sources that the calculation has no
+        listing for.
+      required: [presence, listingsPerSource, activity]
+      properties:
+        presence:
+          $ref: "#/components/schemas/AdminListingSourcePresenceData"
+        listingsPerSource:
+          $ref: "#/components/schemas/AdminListingsPerSourceData"
+        activity:
+          $ref: "#/components/schemas/AdminListingSourceActivityData"
+    AdminListingSourcePresenceData:
+      type: object
+      description: The group's current sources by whether they had listings at `asOf`; the three counts add up to them.
+      required: [withActiveListings, onlyWithdrawnListings, withoutListings]
+      properties:
+        withActiveListings:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Sources with at least one `ACTIVE` listing.
+        onlyWithdrawnListings:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Sources whose listings are all `WITHDRAWN`.
+        withoutListings:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Current sources without any listing at `asOf`, including sources created since.
+    AdminListingsPerSourceData:
+      type: object
+      description: |
+        How many listings a source has, over the sources with at least one listing
+        (`withActiveListings` plus `onlyWithdrawnListings`). `activeSoldOrUnavailable` and
+        `activeOther` partition `active`; `active` and `withdrawn` partition `total`.
+      required: [total, active, withdrawn, activeSoldOrUnavailable, activeOther]
+      properties:
+        total:
+          $ref: "#/components/schemas/AdminListingCountDistributionData"
+        active:
+          $ref: "#/components/schemas/AdminListingCountDistributionData"
+        withdrawn:
+          $ref: "#/components/schemas/AdminListingCountDistributionData"
+        activeSoldOrUnavailable:
+          description: Active listings whose availability is `SOLD_OUT`, `UNAVAILABLE` or `OUT_OF_STOCK`.
+          allOf:
+            - $ref: "#/components/schemas/AdminListingCountDistributionData"
+        activeOther:
+          description: The other active listings, including `RESERVED` ones and those without availability.
+          allOf:
+            - $ref: "#/components/schemas/AdminListingCountDistributionData"
+    AdminListingCountDistributionData:
+      type: object
+      description: |
+        Distribution of a listing count over the group's sources. `median` and `p90` interpolate
+        between sources, so they can be fractional. All zero for a group without such sources.
+      required: [mean, median, p90, max]
+      properties:
+        mean: { type: number, format: double, minimum: 0 }
+        median: { type: number, format: double, minimum: 0 }
+        p90: { type: number, format: double, minimum: 0 }
+        max: { type: integer, format: int64, minimum: 0 }
+    AdminListingSourceActivityData:
+      type: object
+      description: Listing creation in the windows before `asOf`.
+      required: [listingsCreatedLast7Days, sourcesWithNewListingsLast7Days, quietSources]
+      properties:
+        listingsCreatedLast7Days:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Listings created in the 168 hours before `asOf`, whatever their lifecycle now.
+        sourcesWithNewListingsLast7Days:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Sources with at least one listing created in the 168 hours before `asOf`.
+        quietSources:
+          type: integer
+          format: int64
+          minimum: 0
+          description: |
+            Sources with active listings whose newest listing was created more than 720 hours
+            (30 days) before `asOf`. A quiet source may have stopped ingesting; changes to
+            existing listings do not count, since enrichment also changes listings.
+    AdminProductListingOverviewData:
+      type: object
+      description: |
+        Versioned content statistics of the `ACTIVE` ProductListings. **Live**, and exact or
+        sampled as `measurement` says; see `getAdminProductListingOverview`.
+      required: [schemaVersion, measurement, all, byType]
+      properties:
+        schemaVersion:
+          type: integer
+          minimum: 1
+          enum: [1]
+          description: Response contract version.
+        measurement:
+          type: string
+          enum: [EXACT, SAMPLE]
+          description: |
+            `EXACT` when every active listing was measured; `SAMPLE` when the figures come from
+            a random sample of the table and are approximate.
+        all:
+          $ref: "#/components/schemas/AdminProductListingContentStatisticsData"
+        byType:
+          type: object
+          description: The same statistics for the listings of each source type; all zero for a type without measured listings.
+          required: [dealer, auctionHouse, marketplace, auctionPlatform]
+          properties:
+            dealer:
+              $ref: "#/components/schemas/AdminProductListingContentStatisticsData"
+            auctionHouse:
+              $ref: "#/components/schemas/AdminProductListingContentStatisticsData"
+            marketplace:
+              $ref: "#/components/schemas/AdminProductListingContentStatisticsData"
+            auctionPlatform:
+              $ref: "#/components/schemas/AdminProductListingContentStatisticsData"
+    AdminProductListingContentStatisticsData:
+      type: object
+      description: |
+        **Live; exact for `EXACT`, approximate for `SAMPLE`.** Lengths count Unicode characters,
+        not bytes.
+      required: [listings, titleLength, descriptionLength, imageCount, coverage]
+      properties:
+        listings:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Active listings measured; with `SAMPLE`, the sampled ones, not the catalogue size.
+        titleLength:
+          description: Title length in characters, over the measured listings with a title.
+          allOf:
+            - $ref: "#/components/schemas/AdminValueDistributionData"
+        descriptionLength:
+          description: Description length in characters, over the measured listings with a description.
+          allOf:
+            - $ref: "#/components/schemas/AdminValueDistributionData"
+        imageCount:
+          description: Images per listing, over every measured listing, including those without images.
+          allOf:
+            - $ref: "#/components/schemas/AdminValueDistributionData"
+        coverage:
+          $ref: "#/components/schemas/AdminProductListingCoverageData"
+    AdminValueDistributionData:
+      type: object
+      description: |
+        Mean and percentiles; percentiles interpolate between listings, so they can be
+        fractional. All zero when no measured listing has the value.
+      required: [mean, p10, median, p90]
+      properties:
+        mean: { type: number, format: double, minimum: 0 }
+        p10: { type: number, format: double, minimum: 0 }
+        median: { type: number, format: double, minimum: 0 }
+        p90: { type: number, format: double, minimum: 0 }
+    AdminProductListingCoverageData:
+      type: object
+      description: Shares of the measured listings, each from 0 to 1; all zero when no listing was measured.
+      required: [title, description, images, availability, embedding, price]
+      properties:
+        title:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+          description: Share with a title.
+        description:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+          description: Share with a description.
+        images:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+          description: Share with at least one image.
+        availability:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+          description: Share with a current source availability assertion.
+        embedding:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+          description: Share with a search embedding; listings without one are missing from semantic search.
+        price:
+          $ref: "#/components/schemas/AdminPriceKindSharesData"
+    AdminPriceKindSharesData:
+      type: object
+      description: Shares of the measured listings by asking-price kind; they add up to 1 unless no listing was measured.
+      required: [monetary, range, onRequest, none]
+      properties:
+        monetary: { type: number, format: double, minimum: 0, maximum: 1 }
+        range: { type: number, format: double, minimum: 0, maximum: 1 }
+        onRequest: { type: number, format: double, minimum: 0, maximum: 1 }
+        none:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+          description: Share without an asking price.
     AdminOverviewData:
       type: object
       description: Versioned bounded administrator operational summary sourced from PostgreSQL; `productListings` may be estimated.
@@ -27978,6 +28486,7 @@ components:
         - listingSourceId
         - listingSourceSlugId
         - name
+        - operatorPartyId
       properties:
         listingSourceId:
           type: string
@@ -27985,6 +28494,45 @@ components:
           type: string
         name:
           type: string
+        operatorPartyId:
+          type: string
+          pattern: ^pty_
+          description: >-
+            Party that operates this source; its locations (`/v1/parties/{party_id}/locations`)
+            are the source's selectable sites. Context only: operations on the source still
+            verify that the caller administers it.
+          example: pty_11bczr8va9ek4abckdkrqda538
+    ManagedPartiesPageData:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/ManagedPartyData"
+        next:
+          type: string
+          description: Opaque actor-bound continuation, absent when the page is complete. Pass as after.
+    ManagedPartyData:
+      type: object
+      required: [partyId, name, access]
+      properties:
+        partyId:
+          type: string
+          pattern: ^pty_
+          description: Party TypeID for the protected `/v1/parties/{party_id}/locations` endpoints.
+        name:
+          type: string
+        access:
+          type: array
+          minItems: 1
+          maxItems: 2
+          uniqueItems: true
+          description: Every current basis, in this order when both apply.
+          items:
+            type: string
+            enum: [PARTNERSHIP_MEMBER, LOCATION_GRANT]
     ListingSourceSearchCollectionData:
       type: object
       description: "Cursor-paginated safe ListingSource summaries for the admin search endpoint. `searchAfter` is an opaque cursor and is omitted when the current page is terminal."

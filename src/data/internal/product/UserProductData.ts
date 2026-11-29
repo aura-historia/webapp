@@ -32,7 +32,6 @@ export type ProductListingUserState<
     };
     readonly searchFilter?: {
         readonly matched: boolean;
-        readonly hidden: boolean;
         readonly userSearchFilterId?: string;
         readonly userSearchFilterName?: string;
         readonly matchFeedback?: boolean;
@@ -50,6 +49,25 @@ type ProductListingUserStateDto = Omit<
     ProductListingUserStateData | ProductListingCollectionUserStateData,
     "shipping"
 >;
+
+/**
+ * Keeps only the match fields the UI reads, plus the mapped shipping FX valuation of the match.
+ * The deprecated `hidden` flag (once set for matches over a monthly quota, now always `false`) is
+ * not carried over.
+ */
+function mapSearchFilterUserState(
+    searchFilter: NonNullable<ProductListingUserStateDto["searchFilter"]>,
+): NonNullable<ProductListingUserState["searchFilter"]> {
+    const { matched, userSearchFilterId, userSearchFilterName, matchFeedback } = searchFilter;
+    const shippingMatchValuation = mapToShippingMatchValuation(searchFilter.shippingMatchValuation);
+    return {
+        matched,
+        ...(userSearchFilterId === undefined ? {} : { userSearchFilterId }),
+        ...(userSearchFilterName === undefined ? {} : { userSearchFilterName }),
+        ...(matchFeedback === undefined ? {} : { matchFeedback }),
+        ...(shippingMatchValuation ? { shippingMatchValuation } : {}),
+    };
+}
 
 /**
  * Maps the shared viewer-state sections and derives unread status from its ID collection.
@@ -88,16 +106,8 @@ export function mapProductListingUserState(
                   },
               }
             : {}),
-        ...(searchFilter ? { searchFilter: mapSearchFilterState(searchFilter) } : {}),
+        ...(searchFilter ? { searchFilter: mapSearchFilterUserState(searchFilter) } : {}),
     };
-}
-
-function mapSearchFilterState(
-    searchFilter: NonNullable<ProductListingUserStateDto["searchFilter"]>,
-): NonNullable<ProductListingUserState["searchFilter"]> {
-    const { shippingMatchValuation: valuationData, ...state } = searchFilter;
-    const shippingMatchValuation = mapToShippingMatchValuation(valuationData);
-    return { ...state, ...(shippingMatchValuation ? { shippingMatchValuation } : {}) };
 }
 
 /** Collection items: the private shipping summary for the selected destination. */

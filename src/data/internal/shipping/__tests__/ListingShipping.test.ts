@@ -20,7 +20,7 @@ type ShippingFixture = {
     userState?: { shipping?: unknown };
 };
 
-/** The four merged backend read fixtures (backend `develop` `cb2b1f1`), copied verbatim. */
+/** The four merged backend read fixtures (backend `develop` `16ac219`), copied verbatim. */
 function readFixture(name: string): ShippingFixture {
     return JSON.parse(
         readFileSync(

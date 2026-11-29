@@ -14,6 +14,7 @@ import {
     AdminSortSelect,
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
+import { AdminSectionViews } from "@/features/admin/common/components/AdminSectionViews.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
 import {
@@ -187,7 +188,17 @@ export function AdminListingSourcesPage({
 
     return (
         <>
-            <AdminPageHeader title={t("adminListingSources.heading")} action={createAction} />
+            <AdminPageHeader
+                title={t("adminListingSources.heading")}
+                action={createAction}
+                views={
+                    <AdminSectionViews
+                        section="listing-sources"
+                        current="directory"
+                        language={i18n.language}
+                    />
+                }
+            />
             <AdminListingSourceToolbar filters={filters} onFiltersChange={onFiltersChange} />
             {content}
             <AdminListingSourceDetailDialog

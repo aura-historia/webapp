@@ -87,7 +87,7 @@
     },
     "compareBarnebys": {
       "title": "Aura Historia vs Barnebys | Confronto sulla ricerca di arte e antiquariato",
-      "description": "Confronta Aura Historia e Barnebys per ricerca di arte e antiquariato, copertura delle fonti, ricerca multilingue, avvisi rapidi e monitoraggio del mercato con IA."
+      "description": "Confronta Aura Historia e Barnebys per ricerca di arte e antiquariato, copertura delle fonti, ricerca multilingue, avvisi di ricerca giornalieri e monitoraggio del mercato con IA."
     },
     "compareInvaluable": {
       "title": "Aura Historia vs Invaluable | Confronto sulla ricerca di arte e antiquariato",
@@ -280,7 +280,7 @@
         },
         "alerts": {
           "title": "Avvisi di ricerca",
-          "description": "Descrivi una volta ciò che cerchi e controlliamo gli annunci appena indicizzati e aggiornati alla ricerca di risultati. I piani a pagamento aggiungono criteri come fornitore, luogo e spedizione; con Ultimate scrivi istruzioni con parole tue, confrontate con il testo dell’annuncio e fino a quattro immagini.",
+          "description": "Descrivi una volta ciò che cerchi e controlliamo gli annunci appena indicizzati e aggiornati alla ricerca di risultati. I piani a pagamento aggiungono criteri come fornitore, luogo e spedizione; con Ultimate scrivi istruzioni con parole tue, confrontate con il testo e le foto dell’annuncio.",
           "cta": "Crea un avviso di ricerca"
         },
         "partners": {
@@ -304,10 +304,10 @@
           "source": "Fonte: Art Basel & UBS Art Market Report 2026"
         },
         "alerts": {
-          "title": "Avvisi man mano che gli annunci cambiano",
-          "figure": "Continuo",
-          "figureLabel": "Nuovi annunci, prezzi, disponibilità",
-          "description": "Controlliamo continuamente nuovi annunci, variazioni di prezzo e disponibilità, e ti avvisiamo quando qualcosa corrisponde."
+          "title": "Avvisi su nuovi annunci e oggetti seguiti",
+          "figure": "Giornaliero",
+          "figureLabel": "Controllo degli avvisi",
+          "description": "Confrontiamo i nuovi annunci con i tuoi avvisi di ricerca una volta al giorno e aggiorniamo gli oggetti che segui appena cambiano prezzo o disponibilità."
         },
         "languages": {
           "title": "Cinque lingue, un solo vocabolario",
@@ -402,7 +402,7 @@
         },
         "isFree": {
           "question": "Aura Historia è gratuita?",
-          "answer": "Sì. La ricerca non richiede un account, e un account gratuito aggiunge una lista privata di 20 oggetti e un avviso di ricerca. Se segui molti oggetti contemporaneamente, puoi scegliere un piano a pagamento con più spazio per entrambi."
+          "answer": "Sì. La ricerca non richiede un account, e un account gratuito aggiunge una lista privata di 50 oggetti e tre avvisi di ricerca. Se segui molti oggetti contemporaneamente, puoi scegliere un piano a pagamento con più spazio per entrambi."
         },
         "buyDirectly": {
           "question": "Posso acquistare tramite Aura Historia?",
@@ -414,7 +414,7 @@
         },
         "barnebys": {
           "question": "In cosa si differenzia Aura Historia da Barnebys?",
-          "answer": "Barnebys è più forte sulle case d’asta. Aura Historia indicizza anche antiquari, negozi specializzati e marketplace, allinea gli annunci in cinque lingue e controlla continuamente le variazioni. La nostra pagina di confronto illustra le differenze nel dettaglio."
+          "answer": "Barnebys è più forte sulle case d’asta. Aura Historia indicizza anche antiquari, negozi specializzati e marketplace, allinea gli annunci in cinque lingue e segue le variazioni di prezzo e disponibilità degli oggetti seguiti. La nostra pagina di confronto illustra le differenze nel dettaglio."
         },
         "contact": {
           "question": "Come posso contattare Aura Historia?",
@@ -778,11 +778,6 @@
     "filtersWithCount_other": "Filtri, {{count}} attivi",
     "saveSearch": "Salva ricerca",
     "scrollToTop": "Torna su",
-    "hiddenMatch": {
-      "label": "Risultato nascosto",
-      "title": "Questo risultato supera la tua quota mensile",
-      "description": "Effettua l’upgrade del tuo account per vedere tutti i risultati."
-    },
     "providers": {
       "resultsAll": "Tutti i <em>fornitori</em>",
       "hint": "Antiquari, gallerie e case d’asta, cercati per nome",
@@ -1173,11 +1168,10 @@
         "description": "Per prime ricerche, ritrovamenti spontanei e una piccola selezione privata.",
         "features": {
           "search": "Ricerca illimitata tra tutti i fornitori indicizzati",
-          "watchlistItems": "20 oggetti nella lista privata",
-          "searchAlerts": "1 avviso di ricerca attivo",
-          "alertMatches": "10 notifiche di risultati da avviso al mese",
+          "watchlistItems": "50 oggetti nella lista privata",
+          "searchAlerts": "3 avvisi di ricerca attivi",
           "alertCriteria": "Avvisi per termine di ricerca, disponibilità e fascia di prezzo",
-          "matching": "Confronto su titolo e descrizione dell’annuncio"
+          "matching": "Risultati verificati su titolo e descrizione dell’annuncio"
         }
       },
       "pro": {
@@ -1185,26 +1179,25 @@
         "description": "Per collezionisti che seguono pezzi importanti tra fornitori diversi e nel tempo.",
         "features": {
           "search": "Ricerca illimitata tra tutti i fornitori indicizzati",
-          "watchlistItems": "100 oggetti nella lista privata",
-          "searchAlerts": "5 avvisi di ricerca attivi",
-          "alertMatches": "Notifiche illimitate di risultati da avviso",
+          "watchlistItems": "200 oggetti nella lista privata",
+          "searchAlerts": "7 avvisi di ricerca attivi",
           "alertCriteria": "Avvisi anche per fornitore, asta, data, posizione e spedizione",
-          "matching": "Confronto su testo dell’annuncio e fino a 1 immagine"
+          "matching": "Risultati verificati anche sulle foto dell’annuncio"
         }
       },
       "ultimate": {
         "name": "Ultimate",
-        "description": "Per collezionisti esigenti, interior designer e professionisti che descrivono con precisione ciò che cercano.",
+        "description": "Per collezionisti esigenti che seguono molte ricerche e descrivono con precisione ciò che cercano.",
         "features": {
           "search": "Ricerca illimitata tra tutti i fornitori indicizzati",
           "watchlistItems": "Lista privata illimitata",
           "searchAlerts": "20 avvisi di ricerca attivi",
-          "alertMatches": "Notifiche illimitate di risultati da avviso",
           "alertCriteria": "Avvisi anche per fornitore, asta, data, posizione e spedizione",
-          "matching": "Confronto su testo dell’annuncio e fino a 4 immagini",
+          "matching": "Risultati verificati anche sulle foto dell’annuncio",
           "searchInstructions": "Istruzioni di ricerca dettagliate per il confronto tramite agente IA"
         }
       },
+      "alertTiming": "Gli avvisi di ricerca vengono controllati una volta al giorno. Gli oggetti seguiti si aggiornano appena cambiano.",
       "monthly": "Mensile",
       "yearly": "Annuale",
       "yearlySavings": "Risparmia 2 mesi",
@@ -1293,7 +1286,7 @@
       "agent": {
         "kicker": "Istruzioni di ricerca",
         "title": "Descrivilo una volta. Il tuo avviso resta attento.",
-        "body": "Con Ultimate, aggiungi a un avviso di ricerca istruzioni scritte con parole tue (epoca, forma, dimensioni, condizioni, budget, uso previsto). I nuovi annunci vengono valutati in base al testo e a un massimo di quattro immagini, e ti avvisiamo dei risultati.",
+        "body": "Con Ultimate, aggiungi a un avviso di ricerca istruzioni scritte con parole tue (epoca, forma, dimensioni, condizioni, budget, uso previsto). I nuovi annunci vengono valutati in base al testo e alle foto, e ti avvisiamo dei risultati.",
         "demoLabel": "Esempio di istruzioni di ricerca per un avviso e i suoi due risultati più recenti",
         "review": "Vedi",
         "examples": {
@@ -1961,7 +1954,7 @@
     "BAD_BODY_VALUE": "Alcuni dettagli non sono corretti. Controlla i tuoi dati.",
     "BAD_SORT_VALUE": "Ordinamento non valido.",
     "BAD_ORDER_VALUE": "Ordine di ordinamento non valido.",
-    "WATCHLIST_QUOTA_EXCEEDED": "Hai raggiunto il numero massimo di articoli nella tua lista dei preferiti. Ci sono già 5/5 voci occupate.",
+    "WATCHLIST_QUOTA_EXCEEDED": "Hai raggiunto il numero massimo di articoli nella tua lista dei preferiti. Passa a un piano superiore per avere più spazio.",
     "SEARCH_FILTER_QUOTA_EXCEEDED": "Hai raggiunto il numero massimo di ricerche salvate attive per il tuo account.",
     "STRIPE_CUSTOMER_ALREADY_EXISTS": "Hai già un abbonamento attivo. Utilizza il portale clienti per gestirlo.",
     "STRIPE_CUSTOMER_DOES_NOT_EXIST": "Non è stato trovato alcun abbonamento esistente. Avvia un nuovo processo di pagamento.",
@@ -3929,7 +3922,7 @@
         "searchEngine": "motore di ricerca per arte e antiquariato",
         "auctionAggregation": "aggregazione di aste",
         "multilingualSearch": "ricerca multilingue di arte e antiquariato",
-        "realTimeAlerts": "avvisi per arte e antiquariato quasi in tempo reale",
+        "searchAlerts": "avvisi di ricerca per arte e antiquariato",
         "aiDiscovery": "ricerca di arte e antiquariato assistita dall’IA"
       }
     },
@@ -3952,7 +3945,7 @@
       "secondaryCta": "Vedi il confronto",
       "quickAnswerEyebrow": "In breve",
       "quickAnswerTitle": "Barnebys è affermato. <em>Aura Historia guarda più lontano.</em>",
-      "quickAnswerDescription": "<strong>Verdetto:</strong> Barnebys va bene se vuoi soprattutto consultare cataloghi d’asta noti. Aura Historia è più adatto se vuoi riunire case d’asta, commercianti, marketplace, venditori privati, traduzioni e monitoraggio quasi in tempo reale in un’unica ricerca."
+      "quickAnswerDescription": "<strong>Verdetto:</strong> Barnebys va bene se vuoi soprattutto consultare cataloghi d’asta noti. Aura Historia è più adatto se vuoi riunire case d’asta, commercianti, marketplace, venditori privati, traduzioni e monitoraggio del mercato in un’unica ricerca."
     },
     "quickVerdicts": {
       "auctionDiscovery": {
@@ -3975,7 +3968,7 @@
     "summary": {
       "title": "La versione <em>breve</em>",
       "paragraph1": "Aura Historia è l’alternativa più completa a Barnebys per collezionisti, commercianti, ricercatori e per chi vuole trovare arte e antiquariato oltre i soli cataloghi d’asta.",
-      "paragraph2": "Barnebys merita riconoscimento per il suo ruolo nella ricerca di aste. Nell’uso pratico, Aura Historia guadagna vantaggio grazie a più tipi di fonti, annunci tradotti e armonizzati, monitoraggio quasi in tempo reale e ricerca moderna assistita dall’IA."
+      "paragraph2": "Barnebys merita riconoscimento per il suo ruolo nella ricerca di aste. Nell’uso pratico, Aura Historia guadagna vantaggio grazie a più tipi di fonti, annunci tradotti e armonizzati, notifiche sulle variazioni di prezzo e disponibilità degli oggetti seguiti e ricerca moderna assistita dall’IA."
     },
     "respect": {
       "title": "Barnebys ha segnato la <em>ricerca nelle aste</em>",
@@ -3984,16 +3977,16 @@
       "status": "Barnebys Group AB è stata dichiarata fallita dal tribunale distrettuale di Stoccolma l’11 marzo 2026, su propria istanza. Secondo l’informativa sulla privacy di Barnebys (aggiornata al 3 agosto 2026), Boje Group AB ha acquisito l’attività e continua a gestire il servizio Barnebys."
     },
     "advantages": {
-      "title": "Più fonti. Segnali quasi in tempo reale. <em>Meno barriere linguistiche.</em>",
-      "description": "La differenza non sta in una singola funzione. Nasce dall’unione di un indice più ampio, dati preparati meglio e avvisi quasi in tempo reale.",
+      "title": "Più fonti. Dati più puliti. <em>Meno barriere linguistiche.</em>",
+      "description": "La differenza non sta in una singola funzione. Nasce dall’unione di un indice più ampio, dati preparati meglio e avvisi sia sui nuovi annunci sia sugli oggetti che segui.",
       "cards": {
         "marketBeyondAuctions": {
           "title": "Il mercato oltre i cataloghi d’asta",
           "description": "Aura Historia indicizza i luoghi online in cui l’arte e l’antiquariato vengono realmente proposti: case d’asta, piattaforme d’asta, commercianti specializzati, venditori privati, marketplace e altre fonti."
         },
-        "nearRealTimeAlerts": {
-          "title": "Avvisi quasi in tempo reale",
-          "description": "Per un pezzo raro, un giorno può contare. Aura Historia segue nuovi annunci, variazioni di prezzo e disponibilità il più vicino possibile al momento in cui cambiano."
+        "alertTiming": {
+          "title": "Avvisi per nuove scoperte e oggetti seguiti",
+          "description": "Le ricerche salvate vengono confrontate con i nuovi annunci una volta al giorno. Gli oggetti della tua lista si aggiornano appena cambiano, e ti avvisiamo quando cambiano prezzo o disponibilità."
         },
         "languagePenalties": {
           "title": "Cercare senza barriera linguistica",
@@ -4048,7 +4041,7 @@
         "searchAlerts": {
           "criterion": "Avvisi di ricerca",
           "competitor": "Avvisi via e-mail quando su Barnebys vengono pubblicati nuovi oggetti che corrispondono a una ricerca salvata.",
-          "auraHistoria": "Monitoraggio quasi in tempo reale dei nuovi annunci, oltre a notifiche sulle variazioni di prezzo e disponibilità degli oggetti seguiti.",
+          "auraHistoria": "Ricerche salvate confrontate con i nuovi annunci una volta al giorno, oltre a notifiche sulle variazioni di prezzo e disponibilità degli oggetti seguiti.",
           "verdict": "Entrambi offrono avvisi di ricerca"
         }
       }
@@ -4077,15 +4070,15 @@
           "description": "Quando i termini vengono tradotti e armonizzati, i collezionisti non sono più limitati dalla lingua del venditore o del banditore."
         },
         "actEarly": {
-          "title": "Agire quando compare l’annuncio",
-          "description": "Il monitoraggio quasi in tempo reale è pensato per pezzi scarsi, quando il momento migliore per decidere è spesso quello in cui compare l’annuncio."
+          "title": "Agire finché il pezzo è disponibile",
+          "description": "Le ricerche salvate vengono controllate una volta al giorno e gli oggetti seguiti si aggiornano appena cambiano, così i pezzi rari restano in vista senza dover cercare di nuovo."
         }
       }
     },
     "alerts": {
       "title": "Un avviso dovrebbe <em>meritarsi il suo posto nella casella di posta</em>",
       "paragraph1": "Gli avvisi di Barnebys sono utili per seguire ricerche legate alle aste, soprattutto se ampie: Barnebys invia un’e-mail quando vengono pubblicati nuovi oggetti che corrispondono a una ricerca salvata. Un matching ampio per parole chiave può talvolta mostrare lotti solo vicini al tema.",
-      "paragraph2": "Aura Historia punta a un altro standard: segnali quasi in tempo reale, terminologia tradotta, dati normalizzati e avvisi che restano pertinenti mentre osservano più mercato. Se una notifica chiede attenzione, non dovrebbe meritarla?"
+      "paragraph2": "Aura Historia punta a un altro standard: terminologia tradotta, dati normalizzati e avvisi che restano pertinenti mentre osservano più mercato. Se una notifica chiede attenzione, non dovrebbe meritarla?"
     },
     "faq": {
       "title": "Domande frequenti su <em>Aura Historia e Barnebys</em>",
@@ -4096,7 +4089,7 @@
         },
         "replace": {
           "question": "Aura Historia sostituisce Barnebys?",
-          "answer": "Se vuoi soprattutto consultare cataloghi d’asta affermati in un ambiente familiare, Barnebys resta un’opzione rispettata. Se cerchi una copertura online più ampia di arte e antiquariato, ricerca multilingue, avvisi rapidi e corrispondenze assistite dall’IA, Aura Historia è progettato per questo."
+          "answer": "Se vuoi soprattutto consultare cataloghi d’asta affermati in un ambiente familiare, Barnebys resta un’opzione rispettata. Se cerchi una copertura online più ampia di arte e antiquariato, ricerca multilingue, avvisi di ricerca giornalieri e corrispondenze assistite dall’IA, Aura Historia è progettato per questo."
         },
         "multilingualSearch": {
           "question": "Quale servizio è più adatto alla ricerca multilingue di arte e antiquariato?",
@@ -4112,7 +4105,7 @@
         },
         "alerts": {
           "question": "Come funzionano gli avvisi su Aura Historia e su Barnebys?",
-          "answer": "Entrambi inviano avvisi via e-mail per le ricerche salvate. Barnebys ti scrive quando vengono pubblicati nuovi oggetti che corrispondono a una ricerca salvata. Aura Historia segue gli annunci quasi in tempo reale e ti avvisa anche delle variazioni di prezzo e disponibilità degli oggetti che segui."
+          "answer": "Entrambi inviano avvisi via e-mail per le ricerche salvate. Barnebys ti scrive quando vengono pubblicati nuovi oggetti che corrispondono a una ricerca salvata. Aura Historia controlla le ricerche salvate una volta al giorno e ti avvisa anche delle variazioni di prezzo e disponibilità degli oggetti che segui, che si aggiornano appena cambiano."
         }
       }
     },
@@ -7360,5 +7353,147 @@
       }
     },
     "newTab": "(si apre in una nuova scheda)"
+  },
+  "adminStatistics": {
+    "views": {
+      "label": "Viste: {{section}}",
+      "directory": "Elenco",
+      "statistics": "Statistiche"
+    },
+    "errors": {
+      "forbidden": "Non hai l’autorizzazione per visualizzare queste statistiche.",
+      "unavailable": "Queste statistiche non sono temporaneamente disponibili. Riprova tra poco.",
+      "requestFailed": "Impossibile caricare queste statistiche.",
+      "outOfDate": "Aggiornamento non riuscito. Questi valori potrebbero non essere aggiornati."
+    },
+    "live": "In tempo reale",
+    "liveHint": "Letto a ogni visita",
+    "calculated": "Calcolato {{time}}",
+    "calculatedHint": "Calcolo salvato, esatto a quest’ora; ricalcolato circa ogni sei ore",
+    "stale": "Il calcolo è più vecchio del previsto. Viene ricalcolato circa ogni sei ore.",
+    "sourceType": "Tipo di fonte",
+    "scopes": {
+      "all": "Tutti i tipi",
+      "dealer": "Commercianti",
+      "auctionHouse": "Case d’asta",
+      "marketplace": "Marketplace",
+      "auctionPlatform": "Piattaforme d’asta"
+    },
+    "scopeWithCount": "{{scope}} · {{count}}",
+    "legend": {
+      "spread": "P10–P90",
+      "median": "Mediana",
+      "mean": "Media"
+    },
+    "columns": {
+      "listings": "Annunci",
+      "perListing": "Per annuncio",
+      "mean": "Media",
+      "median": "Mediana",
+      "p10": "P10",
+      "p90": "P90",
+      "max": "Max"
+    },
+    "listingSources": {
+      "loading": "Caricamento delle statistiche delle fonti di annunci.",
+      "sources": "Fonti",
+      "allSources": "Tutte le fonti",
+      "inDirectory": "nell’elenco",
+      "byCountry": "Per paese",
+      "countryNote": "Il paese della sede predefinita della fonte. Ogni riga apre l’elenco filtrato per quel paese.",
+      "withoutCountry": "Senza paese",
+      "byPlatform": "Per tecnologia della piattaforma",
+      "platformNote": "Come registrata su ogni fonte. Ogni riga apre l’elenco filtrato per quella tecnologia.",
+      "withoutPlatform": "Senza tecnologia della piattaforma",
+      "showAllCountries_one": "Mostra tutti i {{count}} paesi",
+      "showAllCountries_other": "Mostra tutti i {{count}} paesi",
+      "showAllPlatforms_one": "Mostra tutte le {{count}} tecnologie",
+      "showAllPlatforms_other": "Mostra tutte le {{count}} tecnologie",
+      "showFewer": "Mostra meno",
+      "listings": "Annunci",
+      "notCalculated": "Non ancora calcolato",
+      "notCalculatedNote": "Il primo calcolo dopo un rilascio viene salvato entro circa sei ore.",
+      "presence": "Presenza",
+      "sourceCount_one": "{{value}} fonte",
+      "sourceCount_other": "{{value}} fonti",
+      "presenceKeys": {
+        "withActiveListings": "Con annunci attivi",
+        "onlyWithdrawnListings": "Solo annunci ritirati",
+        "withoutListings": "Senza annunci"
+      },
+      "activity": "Attività",
+      "listingsCreated": "annunci creati",
+      "sourcesAdding": "fonti con nuovi annunci",
+      "quietSources_one": "<strong>{{value}}</strong> fonte inattiva",
+      "quietSources_other": "<strong>{{value}}</strong> fonti inattive",
+      "quietNote": "Annunci attivi, ma nessuno creato negli ultimi 30 giorni. L’importazione potrebbe essersi interrotta.",
+      "perSource": "Annunci per fonte",
+      "withListings_one": "{{value}} fonte con annunci",
+      "withListings_other": "{{value}} fonti con annunci",
+      "perSourceNote": "Calcolato sulle fonti con almeno un annuncio. Mediana e P90 sono interpolati tra le fonti.",
+      "perSourceRows": {
+        "total": "Tutti gli annunci",
+        "active": "Attivi",
+        "activeSoldOrUnavailable": "Venduti o non disponibili",
+        "activeOther": "Altri attivi",
+        "withdrawn": "Ritirati"
+      },
+      "empty": {
+        "all": "Nessuna fonte di annunci",
+        "dealer": "Nessun commerciante",
+        "auctionHouse": "Nessuna casa d’asta",
+        "marketplace": "Nessun marketplace",
+        "auctionPlatform": "Nessuna piattaforma d’asta"
+      },
+      "emptyNote": "Non esistono fonti di annunci di questo tipo.",
+      "activityWindow": "7 giorni prima del calcolo"
+    },
+    "productListings": {
+      "loading": "Caricamento delle statistiche degli annunci di prodotti.",
+      "content": "Contenuto",
+      "exact_one": "Esatto · {{value}} annuncio attivo",
+      "exact_other": "Esatto · {{value}} annunci attivi",
+      "sample_one": "Campione · {{value}} annuncio",
+      "sample_other": "Campione · {{value}} annunci",
+      "sampleNote": "Misurato sugli annunci attivi di un campione del catalogo, quindi i valori sono approssimativi.",
+      "coverage": "Copertura",
+      "coverageMeta": "Quota di annunci con",
+      "coverageKeys": {
+        "title": "Titolo",
+        "description": "Descrizione",
+        "images": "Immagini",
+        "availability": "Disponibilità",
+        "embedding": "Embedding di ricerca"
+      },
+      "embeddingNote": "Gli annunci senza embedding di ricerca non compaiono nella ricerca semantica.",
+      "price": "Prezzo richiesto",
+      "priceMeta": "Per tipo",
+      "priceKinds": {
+        "monetary": "Prezzo fisso",
+        "range": "Fascia di prezzo",
+        "onRequest": "Prezzo su richiesta",
+        "none": "Nessun prezzo richiesto"
+      },
+      "lengths": "Lunghezza e immagini",
+      "lengthsNote": "Titolo e descrizione sugli annunci che li hanno; immagini su tutti gli annunci. Le lunghezze contano i caratteri.",
+      "distributionRows": {
+        "titleLength": "Titolo",
+        "descriptionLength": "Descrizione",
+        "imageCount": "Immagini"
+      },
+      "distributionUnits": {
+        "titleLength": "caratteri",
+        "descriptionLength": "caratteri",
+        "imageCount": "per annuncio"
+      },
+      "empty": {
+        "all": "Nessun annuncio attivo",
+        "dealer": "Nessun annuncio attivo di commercianti",
+        "auctionHouse": "Nessun annuncio attivo di case d’asta",
+        "marketplace": "Nessun annuncio attivo di marketplace",
+        "auctionPlatform": "Nessun annuncio attivo di piattaforme d’asta"
+      },
+      "emptyNote": "Non è stato misurato alcun annuncio attivo di questo tipo."
+    }
   }
 }

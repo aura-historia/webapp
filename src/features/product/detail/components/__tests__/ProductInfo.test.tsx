@@ -304,7 +304,6 @@ describe("ProductInfo", () => {
         const userState = makeProductListingUserState({
             searchFilter: {
                 matched: true,
-                hidden: false,
                 userSearchFilterId: "filter-1",
                 userSearchFilterName: "My filter",
             },
@@ -314,18 +313,6 @@ describe("ProductInfo", () => {
             "href",
             "/de/me/search-filter/filter-1",
         );
-    });
-    it("does not show hidden filter details", () => {
-        const userState = makeProductListingUserState({
-            searchFilter: {
-                matched: true,
-                hidden: true,
-                userSearchFilterId: "filter-1",
-                userSearchFilterName: "My filter",
-            },
-        });
-        renderWithQueryClient(<ProductInfo product={{ ...product, userState }} />);
-        expect(screen.queryByText("My filter")).not.toBeInTheDocument();
     });
     it("shows the estimate under the price", () => {
         renderWithQueryClient(

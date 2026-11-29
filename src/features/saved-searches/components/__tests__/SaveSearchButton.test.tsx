@@ -100,8 +100,20 @@ describe("SaveSearchButton", () => {
     });
 
     it.each([
-        ["free", 1],
-        ["pro", 5],
+        ["free", 2],
+        ["pro", 6],
+    ] as const)(
+        "lets %s save below its quota with %i active filters",
+        (subscriptionType, active) => {
+            setMock({ filters: activeFilters(active), subscriptionType });
+            renderButton();
+            expect(saveButton()).toBeEnabled();
+        },
+    );
+
+    it.each([
+        ["free", 3],
+        ["pro", 7],
     ] as const)("points %s to an upgrade at the quota of %i", async (subscriptionType, quota) => {
         setMock({ filters: activeFilters(quota), subscriptionType });
         renderButton();

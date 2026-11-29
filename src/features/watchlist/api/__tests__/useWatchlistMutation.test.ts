@@ -37,7 +37,7 @@ function makeListing(productListingId: string, watching: boolean): ProductListin
             watchlist: { watching, notifications: true },
             contentVisibility: { showUnassessedOrSensitiveContent: false },
             notification: { unseenNotificationIds: [], hasUnseenNotification: false },
-            searchFilter: { matched: false, hidden: false },
+            searchFilter: { matched: false },
         },
     } as unknown as ProductListing;
 }

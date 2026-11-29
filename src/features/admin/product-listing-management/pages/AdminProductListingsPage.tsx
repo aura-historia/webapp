@@ -20,6 +20,7 @@ import {
     AdminToolbar,
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
+import { AdminSectionViews } from "@/features/admin/common/components/AdminSectionViews.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { SECONDARY_PILL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminProductListingSummary } from "@/data/internal/product/AdminProductListing.ts";
@@ -69,7 +70,16 @@ export function AdminProductListingsPage({
 
     return (
         <>
-            <AdminPageHeader title={t("adminNavigation.items.productListings")} />
+            <AdminPageHeader
+                title={t("adminNavigation.items.productListings")}
+                views={
+                    <AdminSectionViews
+                        section="product-listings"
+                        current="directory"
+                        language={language}
+                    />
+                }
+            />
             <AdminProductListingToolbar filters={filters} onFiltersChange={onFiltersChange} />
             <AdminProductListingResults
                 language={language}
