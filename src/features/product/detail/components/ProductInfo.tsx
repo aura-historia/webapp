@@ -52,8 +52,7 @@ export function ProductInfo({
     const price = usePriceDisplay(product);
     const isWithdrawn = product.lifecycle === "WITHDRAWN";
     const searchFilter = product.userState?.searchFilter;
-    const matchedFilterId =
-        searchFilter?.matched && !searchFilter.hidden ? searchFilter.userSearchFilterId : undefined;
+    const matchedFilterId = searchFilter?.matched ? searchFilter.userSearchFilterId : undefined;
     const title = product.title ?? t("product.untitled");
     const showSensitiveContent =
         product.userState?.contentVisibility?.showUnassessedOrSensitiveContent ?? false;

@@ -261,115 +261,122 @@ export default function PricingSection() {
                 <IntervalToggle value={billingInterval} onChange={setBillingInterval} />
             </div>
 
-            <div className="grid grid-cols-1 items-stretch gap-3 sm:gap-4 lg:grid-cols-3">
-                {PRICING_TIERS.map((tier, index) => {
-                    const price = prices[index];
-                    const isInk = tier.isHighlighted === true;
+            <div className="flex flex-col gap-5 sm:gap-6">
+                <div className="grid grid-cols-1 items-stretch gap-3 sm:gap-4 lg:grid-cols-3">
+                    {PRICING_TIERS.map((tier, index) => {
+                        const price = prices[index];
+                        const isInk = tier.isHighlighted === true;
 
-                    return (
-                        <article
-                            key={tier.id}
-                            aria-labelledby={`pricing-${tier.id}`}
-                            data-theme={isInk ? "dark" : undefined}
-                            className={cn(
-                                "flex flex-col gap-7 rounded-card p-[22px] text-ink sm:p-[clamp(24px,3vw,36px)]",
-                                isInk
-                                    ? "bg-surface shadow-[0_0_0_1px_rgba(184,147,90,0.45)]"
-                                    : "bg-surface-raised shadow-ring",
-                            )}
-                        >
-                            <div className="flex flex-col gap-2.5">
-                                <div className="flex items-center justify-between gap-3">
-                                    <h3
-                                        id={`pricing-${tier.id}`}
-                                        className={cn(
-                                            "font-mono text-[10px] font-normal tracking-[0.16em] uppercase sm:text-kicker",
-                                            isInk ? "text-brass" : "text-brass-ink",
-                                        )}
-                                    >
-                                        {t(tier.nameKey)}
-                                    </h3>
-                                    {isInk && (
-                                        <span className="rounded-sm bg-oxblood px-2 py-[3px] font-mono text-tag text-on-oxblood uppercase">
-                                            {t("landingPage.pricing.mostPopular")}
-                                        </span>
-                                    )}
-                                </div>
-                                <p className="text-body-sm text-ink-secondary">{t(tier.descKey)}</p>
-                            </div>
-
-                            <div className="flex flex-col gap-2 border-t border-line pt-[22px]">
-                                <div className="flex flex-wrap items-baseline gap-3">
-                                    <span
-                                        className={cn(
-                                            "font-serif leading-none",
-                                            hasLongPrice
-                                                ? "text-[clamp(34px,11vw,40px)] sm:text-[48px] lg:text-[clamp(36px,3.4vw,48px)]"
-                                                : "text-[min(52px,16vw)] sm:text-[clamp(48px,4.6vw,64px)]",
-                                        )}
-                                    >
-                                        {price.current}
-                                    </span>
-                                    {price.regular && (
-                                        <s className="font-serif text-[22px] text-ink-muted">
-                                            <span className="sr-only">
-                                                {t("landingPage.pricing.regularPrice")}{" "}
+                        return (
+                            <article
+                                key={tier.id}
+                                aria-labelledby={`pricing-${tier.id}`}
+                                data-theme={isInk ? "dark" : undefined}
+                                className={cn(
+                                    "flex flex-col gap-7 rounded-card p-[22px] text-ink sm:p-[clamp(24px,3vw,36px)]",
+                                    isInk
+                                        ? "bg-surface shadow-[0_0_0_1px_rgba(184,147,90,0.45)]"
+                                        : "bg-surface-raised shadow-ring",
+                                )}
+                            >
+                                <div className="flex flex-col gap-2.5">
+                                    <div className="flex items-center justify-between gap-3">
+                                        <h3
+                                            id={`pricing-${tier.id}`}
+                                            className={cn(
+                                                "font-mono text-[10px] font-normal tracking-[0.16em] uppercase sm:text-kicker",
+                                                isInk ? "text-brass" : "text-brass-ink",
+                                            )}
+                                        >
+                                            {t(tier.nameKey)}
+                                        </h3>
+                                        {isInk && (
+                                            <span className="rounded-sm bg-oxblood px-2 py-[3px] font-mono text-tag text-on-oxblood uppercase">
+                                                {t("landingPage.pricing.mostPopular")}
                                             </span>
-                                            {price.regular}
-                                        </s>
-                                    )}
+                                        )}
+                                    </div>
+                                    <p className="text-body-sm text-ink-secondary">
+                                        {t(tier.descKey)}
+                                    </p>
                                 </div>
-                                <span className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase sm:text-label">
-                                    {noteFor(tier)}
-                                </span>
-                            </div>
 
-                            <ul className="flex flex-col gap-3 text-body-sm leading-[1.45] text-ink-secondary">
-                                {tier.features.map((feature) => (
-                                    <li
-                                        key={feature.key}
-                                        className={cn(
-                                            "flex gap-2.5",
-                                            feature.isAccent && "font-semibold text-ink",
+                                <div className="flex flex-col gap-2 border-t border-line pt-[22px]">
+                                    <div className="flex flex-wrap items-baseline gap-3">
+                                        <span
+                                            className={cn(
+                                                "font-serif leading-none",
+                                                hasLongPrice
+                                                    ? "text-[clamp(34px,11vw,40px)] sm:text-[48px] lg:text-[clamp(36px,3.4vw,48px)]"
+                                                    : "text-[min(52px,16vw)] sm:text-[clamp(48px,4.6vw,64px)]",
+                                            )}
+                                        >
+                                            {price.current}
+                                        </span>
+                                        {price.regular && (
+                                            <s className="font-serif text-[22px] text-ink-muted">
+                                                <span className="sr-only">
+                                                    {t("landingPage.pricing.regularPrice")}{" "}
+                                                </span>
+                                                {price.regular}
+                                            </s>
                                         )}
-                                    >
-                                        {feature.isAccent ? (
-                                            <Sparkles
-                                                aria-hidden="true"
-                                                className="mt-0.5 size-4 shrink-0 text-brass-ink"
-                                                strokeWidth={1.8}
-                                            />
-                                        ) : (
-                                            <Check
-                                                aria-hidden="true"
-                                                className={cn(
-                                                    "mt-0.5 size-4 shrink-0",
-                                                    isInk ? "text-brass" : "text-oxblood",
-                                                )}
-                                                strokeWidth={2}
-                                            />
-                                        )}
-                                        {t(feature.key)}
-                                    </li>
-                                ))}
-                            </ul>
+                                    </div>
+                                    <span className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase sm:text-label">
+                                        {noteFor(tier)}
+                                    </span>
+                                </div>
 
-                            <PricingCtaControl
-                                cta={pricingCtaFor(tier.id, currentPlan)}
-                                isInk={isInk}
-                                canSignUp={isAuthResolved && !isAuthenticated}
-                                isBusy={isLoading}
-                                isPlanPending={isPlanPending}
-                                onSelect={() =>
-                                    handleSubscribe(
-                                        billingPlanFor(tier.id, currentPlan),
-                                        billingCycle,
-                                    )
-                                }
-                            />
-                        </article>
-                    );
-                })}
+                                <ul className="flex flex-col gap-3 text-body-sm leading-[1.45] text-ink-secondary">
+                                    {tier.features.map((feature) => (
+                                        <li
+                                            key={feature.key}
+                                            className={cn(
+                                                "flex gap-2.5",
+                                                feature.isAccent && "font-semibold text-ink",
+                                            )}
+                                        >
+                                            {feature.isAccent ? (
+                                                <Sparkles
+                                                    aria-hidden="true"
+                                                    className="mt-0.5 size-4 shrink-0 text-brass-ink"
+                                                    strokeWidth={1.8}
+                                                />
+                                            ) : (
+                                                <Check
+                                                    aria-hidden="true"
+                                                    className={cn(
+                                                        "mt-0.5 size-4 shrink-0",
+                                                        isInk ? "text-brass" : "text-oxblood",
+                                                    )}
+                                                    strokeWidth={2}
+                                                />
+                                            )}
+                                            {t(feature.key)}
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                <PricingCtaControl
+                                    cta={pricingCtaFor(tier.id, currentPlan)}
+                                    isInk={isInk}
+                                    canSignUp={isAuthResolved && !isAuthenticated}
+                                    isBusy={isLoading}
+                                    isPlanPending={isPlanPending}
+                                    onSelect={() =>
+                                        handleSubscribe(
+                                            billingPlanFor(tier.id, currentPlan),
+                                            billingCycle,
+                                        )
+                                    }
+                                />
+                            </article>
+                        );
+                    })}
+                </div>
+                <p className="text-center text-body-sm text-pretty text-ink-muted">
+                    {t("landingPage.pricing.alertTiming")}
+                </p>
             </div>
         </LandingSection>
     );

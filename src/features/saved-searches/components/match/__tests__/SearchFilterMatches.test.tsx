@@ -189,34 +189,6 @@ describe("SearchFilterMatches", () => {
             expect(screen.getByText("Vase 2")).toBeInTheDocument();
         });
 
-        it("renders the hidden match card instead of a product card for hidden products", () => {
-            setMatchesMock({
-                products: [
-                    buildProduct({ productListingId: "p1", title: "Sichtbar" }),
-                    buildProduct({
-                        productListingId: "p2",
-                        title: "Verborgen",
-                        userState: {
-                            watchlist: { watching: false, notifications: false },
-                            notification: {
-                                unseenNotificationIds: [],
-                                hasUnseenNotification: false,
-                            },
-                            contentVisibility: { showUnassessedOrSensitiveContent: false },
-                            searchFilter: { matched: true, hidden: true },
-                        },
-                    }),
-                ],
-                total: 2,
-            });
-            renderWithQueryClient(<SearchFilterMatches filterId="filter-1" />);
-            expect(screen.getByTestId("search-filter-match-card")).toBeInTheDocument();
-            expect(
-                screen.getByRole("article", { name: "Verborgener Treffer" }),
-            ).toBeInTheDocument();
-            expect(screen.queryByText("Verborgen")).not.toBeInTheDocument();
-        });
-
         it("renders the section heading", () => {
             setMatchesMock({ products: [buildProduct()], total: 1 });
             renderWithQueryClient(<SearchFilterMatches filterId="filter-1" />);

@@ -124,12 +124,11 @@ describe("useDeleteUserSearchFilter", () => {
             notification: { unseenNotificationIds: [] },
             searchFilter: {
                 matched: true,
-                hidden: false,
                 userSearchFilterId: "filter-99",
                 userSearchFilterName: "Vases",
             },
         };
-        expect(update(state).searchFilter).toEqual({ matched: false, hidden: false });
+        expect(update(state).searchFilter).toEqual({ matched: false });
         expect(mockInvalidateListingQueries).toHaveBeenCalled();
     });
 

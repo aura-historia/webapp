@@ -93,7 +93,7 @@
     },
     "compareBarnebys": {
       "title": "Aura Historia vs. Barnebys | Kunst- und Antiquitätensuche im Vergleich",
-      "description": "Aura Historia und Barnebys im Vergleich: Quellenabdeckung, mehrsprachige Suche, schnelle Benachrichtigungen und KI-gestützte Marktbeobachtung für Kunst und Antiquitäten."
+      "description": "Aura Historia und Barnebys im Vergleich: Quellenabdeckung, mehrsprachige Suche, tägliche Suchaufträge und KI-gestützte Marktbeobachtung für Kunst und Antiquitäten."
     },
     "compareInvaluable": {
       "title": "Aura Historia vs. Invaluable | Kunst- und Antiquitätensuche im Vergleich",
@@ -280,7 +280,7 @@
         },
         "alerts": {
           "title": "Suchaufträge",
-          "description": "Beschreiben Sie einmal, wonach Sie suchen, und wir prüfen neu erfasste und aktualisierte Angebote auf Treffer. Bezahlte Tarife ergänzen Kriterien wie Anbieter, Standort und Versand; mit Ultimate formulieren Sie Anweisungen in Ihren eigenen Worten, abgeglichen mit dem Angebotstext und bis zu vier Bildern.",
+          "description": "Beschreiben Sie einmal, wonach Sie suchen, und wir prüfen neu erfasste und aktualisierte Angebote auf Treffer. Bezahlte Tarife ergänzen Kriterien wie Anbieter, Standort und Versand; mit Ultimate formulieren Sie Anweisungen in Ihren eigenen Worten, abgeglichen mit dem Angebotstext und den Fotos.",
           "cta": "Suchauftrag anlegen"
         },
         "partners": {
@@ -304,10 +304,10 @@
           "source": "Quelle: Art Basel & UBS Art Market Report 2026"
         },
         "alerts": {
-          "title": "Benachrichtigungen, sobald sich Angebote ändern",
-          "figure": "Laufend",
-          "figureLabel": "Neue Angebote, Preise, Verfügbarkeit",
-          "description": "Wir prüfen neue Angebote, Preisänderungen und Verfügbarkeit laufend und benachrichtigen Sie bei Treffern."
+          "title": "Hinweise zu neuen Angeboten und beobachteten Objekten",
+          "figure": "Täglich",
+          "figureLabel": "Abgleich der Suchaufträge",
+          "description": "Wir gleichen neue Angebote einmal täglich mit Ihren Suchaufträgen ab und aktualisieren beobachtete Objekte, sobald sich Preis oder Verfügbarkeit ändern."
         },
         "languages": {
           "title": "Fünf Sprachen, ein Vokabular",
@@ -402,7 +402,7 @@
         },
         "isFree": {
           "question": "Ist Aura Historia kostenlos?",
-          "answer": "Ja. Die Suche funktioniert ohne Konto, und ein kostenloses Konto ergänzt eine private Merkliste mit 20 Objekten und einen Suchauftrag. Wer viele Objekte gleichzeitig verfolgt, kann einen bezahlten Tarif mit mehr Raum für beides wählen."
+          "answer": "Ja. Die Suche funktioniert ohne Konto, und ein kostenloses Konto ergänzt eine private Merkliste mit 50 Objekten und drei Suchaufträge. Wer viele Objekte gleichzeitig verfolgt, kann einen bezahlten Tarif mit mehr Raum für beides wählen."
         },
         "buyDirectly": {
           "question": "Kann ich über Aura Historia kaufen?",
@@ -414,7 +414,7 @@
         },
         "barnebys": {
           "question": "Was unterscheidet Aura Historia von Barnebys?",
-          "answer": "Barnebys ist bei Auktionshäusern am stärksten. Aura Historia erfasst auch Händler, Fachgeschäfte und Marktplätze, gleicht Angebote über fünf Sprachen hinweg ab und prüft laufend auf Änderungen. Unsere Vergleichsseite stellt die Unterschiede im Detail dar."
+          "answer": "Barnebys ist bei Auktionshäusern am stärksten. Aura Historia erfasst auch Händler, Fachgeschäfte und Marktplätze, gleicht Angebote über fünf Sprachen hinweg ab und verfolgt Preis- und Verfügbarkeitsänderungen bei beobachteten Objekten. Unsere Vergleichsseite stellt die Unterschiede im Detail dar."
         },
         "contact": {
           "question": "Wie erreiche ich Aura Historia?",
@@ -778,11 +778,6 @@
     "filtersWithCount_other": "Filter, {{count}} aktiv",
     "saveSearch": "Suche speichern",
     "scrollToTop": "Nach oben",
-    "hiddenMatch": {
-      "label": "Verborgener Treffer",
-      "title": "Dieser Treffer liegt über Ihrem Monatskontingent",
-      "description": "Upgraden Sie Ihr Konto, um alle Ergebnisse zu sehen."
-    },
     "providers": {
       "resultsAll": "Alle <em>Anbieter</em>",
       "hint": "Händler, Galerien und Auktionshäuser, gefunden über ihren Namen",
@@ -1172,11 +1167,10 @@
         "description": "Für erste Recherchen, spontane Funde und eine kleine private Auswahl.",
         "features": {
           "search": "Unbegrenzte Suche über alle indexierten Anbieter",
-          "watchlistItems": "20 Objekte in der privaten Merkliste",
-          "searchAlerts": "1 aktiver Suchauftrag",
-          "alertMatches": "10 Trefferbenachrichtigungen aus Suchaufträgen pro Monat",
+          "watchlistItems": "50 Objekte in der privaten Merkliste",
+          "searchAlerts": "3 aktive Suchaufträge",
           "alertCriteria": "Suchaufträge nach Suchbegriff, Verfügbarkeit und Preisspanne",
-          "matching": "Abgleich anhand von Titel und Beschreibung des Angebots"
+          "matching": "Treffer werden mit Titel und Beschreibung des Angebots abgeglichen"
         }
       },
       "pro": {
@@ -1184,26 +1178,25 @@
         "description": "Für Sammler, die ernsthafte Kandidaten über Anbieter und Zeit hinweg verfolgen.",
         "features": {
           "search": "Unbegrenzte Suche über alle indexierten Anbieter",
-          "watchlistItems": "100 Objekte in der privaten Merkliste",
-          "searchAlerts": "5 aktive Suchaufträge",
-          "alertMatches": "Unbegrenzte Trefferbenachrichtigungen aus Suchaufträgen",
+          "watchlistItems": "200 Objekte in der privaten Merkliste",
+          "searchAlerts": "7 aktive Suchaufträge",
           "alertCriteria": "Suchaufträge auch nach Anbieter, Auktion, Datum, Standort und Versand",
-          "matching": "Abgleich anhand des Angebotstexts und bis zu 1 Bild"
+          "matching": "Treffer werden zusätzlich mit den Fotos des Angebots abgeglichen"
         }
       },
       "ultimate": {
         "name": "Ultimate",
-        "description": "Für anspruchsvolle Sammler, Interior-Profis und Fachleute, die genau beschreiben, wonach sie suchen.",
+        "description": "Für anspruchsvolle Sammler, die viele Suchaufträge verfolgen und genau beschreiben, wonach sie suchen.",
         "features": {
           "search": "Unbegrenzte Suche über alle indexierten Anbieter",
           "watchlistItems": "Unbegrenzte Merkliste",
           "searchAlerts": "20 aktive Suchaufträge",
-          "alertMatches": "Unbegrenzte Trefferbenachrichtigungen aus Suchaufträgen",
           "alertCriteria": "Suchaufträge auch nach Anbieter, Auktion, Datum, Standort und Versand",
-          "matching": "Abgleich anhand des Angebotstexts und bis zu 4 Bildern",
+          "matching": "Treffer werden zusätzlich mit den Fotos des Angebots abgeglichen",
           "searchInstructions": "Detaillierte Suchanweisungen für den Abgleich per KI-Agent"
         }
       },
+      "alertTiming": "Suchaufträge werden einmal täglich geprüft. Beobachtete Objekte werden aktualisiert, sobald sich etwas ändert.",
       "monthly": "Monatlich",
       "yearly": "Jährlich",
       "yearlySavings": "2 Monate sparen",
@@ -1292,7 +1285,7 @@
       "agent": {
         "kicker": "Suchanweisungen",
         "title": "Einmal beschreiben. Ihr Suchauftrag bleibt aufmerksam.",
-        "body": "Mit Ultimate ergänzen Sie einen Suchauftrag um Anweisungen in Ihren eigenen Worten – Epoche, Form, Maßstab, Zustand, Budget, Verwendungszweck. Neue Angebote werden anhand ihres Textes und bis zu vier Bildern abgeglichen, und wir benachrichtigen Sie über Treffer.",
+        "body": "Mit Ultimate ergänzen Sie einen Suchauftrag um Anweisungen in Ihren eigenen Worten – Epoche, Form, Maßstab, Zustand, Budget, Verwendungszweck. Neue Angebote werden anhand ihres Textes und ihrer Fotos abgeglichen, und wir benachrichtigen Sie über Treffer.",
         "demoLabel": "Beispiel für Suchanweisungen in einem Suchauftrag und seine zwei neuesten Treffer",
         "review": "Ansehen",
         "examples": {
@@ -1960,7 +1953,7 @@
     "BAD_BODY_VALUE": "Einige Angaben sind nicht korrekt. Bitte überprüfen Sie Ihre Eingaben.",
     "BAD_SORT_VALUE": "Ungültige Sortierung.",
     "BAD_ORDER_VALUE": "Ungültige Sortierreihenfolge.",
-    "WATCHLIST_QUOTA_EXCEEDED": "Sie haben die maximale Anzahl an Artikeln auf Ihrer Merkliste erreicht. Es können maximal 5 Artikel gespeichert werden.",
+    "WATCHLIST_QUOTA_EXCEEDED": "Sie haben die maximale Anzahl an Artikeln auf Ihrer Merkliste erreicht. Wechseln Sie in einen höheren Tarif, um mehr Objekte zu speichern.",
     "SEARCH_FILTER_QUOTA_EXCEEDED": "Sie haben die maximale Anzahl aktiver Suchaufträge für Ihren Account erreicht.",
     "STRIPE_CUSTOMER_ALREADY_EXISTS": "Sie haben bereits ein aktives Abonnement. Bitte nutzen Sie das Kundenportal zur Verwaltung.",
     "STRIPE_CUSTOMER_DOES_NOT_EXIST": "Es wurde kein bestehendes Abonnement gefunden. Bitte starten Sie einen neuen Checkout.",
@@ -4154,7 +4147,7 @@
         "searchEngine": "Suchmaschine für Kunst und Antiquitäten",
         "auctionAggregation": "Auktionssuche und Auktionsaggregation",
         "multilingualSearch": "mehrsprachige Suche nach Kunst und Antiquitäten",
-        "realTimeAlerts": "Benachrichtigungen für Kunst und Antiquitäten nahezu in Echtzeit",
+        "searchAlerts": "Suchaufträge für Kunst und Antiquitäten",
         "aiDiscovery": "KI-gestützte Kunst- und Antiquitätensuche"
       }
     },
@@ -4177,7 +4170,7 @@
       "secondaryCta": "Vergleich ansehen",
       "quickAnswerEyebrow": "Kurz gesagt",
       "quickAnswerTitle": "Barnebys ist etabliert. <em>Aura Historia blickt weiter.</em>",
-      "quickAnswerDescription": "<strong>Fazit:</strong> Barnebys eignet sich gut, wenn Sie vor allem in bekannten Auktionskatalogen stöbern möchten. Aura Historia ist die bessere Wahl, wenn Sie Auktionshäuser, Händler, Marktplätze, private Verkäufer, Übersetzungen und nahezu Echtzeit-Monitoring in einer Suche verbinden wollen."
+      "quickAnswerDescription": "<strong>Fazit:</strong> Barnebys eignet sich gut, wenn Sie vor allem in bekannten Auktionskatalogen stöbern möchten. Aura Historia ist die bessere Wahl, wenn Sie Auktionshäuser, Händler, Marktplätze, private Verkäufer, Übersetzungen und Marktbeobachtung in einer Suche verbinden wollen."
     },
     "quickVerdicts": {
       "auctionDiscovery": {
@@ -4200,7 +4193,7 @@
     "summary": {
       "title": "Die <em>Kurzfassung</em>",
       "paragraph1": "Aura Historia ist die stärkere Barnebys-Alternative für Sammler, Händler und alle, die Kunst und Antiquitäten nicht nur in Auktionskatalogen finden möchten.",
-      "paragraph2": "Barnebys verdient Anerkennung für seine Rolle in der Auktionssuche. Im praktischen Vergleich punktet Aura Historia jedoch mit mehr Quellentypen, übersetzten und vereinheitlichten Angebotstexten, nahezu Echtzeit-Monitoring und moderner KI-gestützter Suche."
+      "paragraph2": "Barnebys verdient Anerkennung für seine Rolle in der Auktionssuche. Im praktischen Vergleich punktet Aura Historia jedoch mit mehr Quellentypen, übersetzten und vereinheitlichten Angebotstexten, verfolgten Preis- und Verfügbarkeitsänderungen bei beobachteten Objekten und moderner KI-gestützter Suche."
     },
     "respect": {
       "title": "Barnebys hat die <em>Auktionssuche</em> mitgeprägt",
@@ -4209,16 +4202,16 @@
       "status": "Über die Barnebys Group AB wurde am 11. März 2026 auf eigenen Antrag vom Bezirksgericht Stockholm der Konkurs eröffnet. Laut der Datenschutzerklärung von Barnebys (Stand: 3. August 2026) hat die Boje Group AB das Geschäft übernommen und betreibt den Dienst Barnebys weiter."
     },
     "advantages": {
-      "title": "Mehr Quellen. Hinweise nahezu in Echtzeit. <em>Weniger Sprachgrenzen.</em>",
-      "description": "Der Unterschied liegt nicht in einem einzelnen Feature. Er entsteht aus der Kombination eines breiteren Index, sauberer aufbereiteter Daten und Benachrichtigungen nahezu in Echtzeit.",
+      "title": "Mehr Quellen. Sauberere Daten. <em>Weniger Sprachgrenzen.</em>",
+      "description": "Der Unterschied liegt nicht in einem einzelnen Feature. Er entsteht aus der Kombination eines breiteren Index, sauberer aufbereiteter Daten und Benachrichtigungen zu neuen Angeboten wie zu beobachteten Objekten.",
       "cards": {
         "marketBeyondAuctions": {
           "title": "Der Markt jenseits der Auktionskataloge",
           "description": "Aura Historia indexiert die Online-Orte, an denen Kunst und Antiquitäten tatsächlich angeboten werden: Auktionshäuser, Auktionsplattformen, spezialisierte Händler, private Verkäufer, Marktplätze und weitere Quellen."
         },
-        "nearRealTimeAlerts": {
-          "title": "Benachrichtigungen nahezu in Echtzeit",
-          "description": "Bei seltenen Stücken kann ein Tag entscheidend sein. Aura Historia beobachtet neue Angebote, Preisänderungen und Verfügbarkeit möglichst nah am Zeitpunkt der Änderung."
+        "alertTiming": {
+          "title": "Hinweise zu neuen Funden und beobachteten Objekten",
+          "description": "Gespeicherte Suchen werden einmal täglich mit neuen Angeboten abgeglichen. Objekte auf Ihrer Merkliste werden aktualisiert, sobald sich etwas ändert, und wir benachrichtigen Sie, wenn sich Preis oder Verfügbarkeit ändern."
         },
         "languagePenalties": {
           "title": "Suchen ohne Sprachbarriere",
@@ -4273,7 +4266,7 @@
         "searchAlerts": {
           "criterion": "Suchbenachrichtigungen",
           "competitor": "E-Mail-Benachrichtigungen, sobald neue Objekte zu einer gespeicherten Suche bei Barnebys gelistet werden.",
-          "auraHistoria": "Monitoring nahezu in Echtzeit für neue Angebote sowie Benachrichtigungen zu Preis- und Verfügbarkeitsänderungen bei beobachteten Objekten.",
+          "auraHistoria": "Gespeicherte Suchen werden einmal täglich mit neuen Angeboten abgeglichen, dazu Benachrichtigungen zu Preis- und Verfügbarkeitsänderungen bei beobachteten Objekten.",
           "verdict": "Beide bieten Suchbenachrichtigungen"
         }
       }
@@ -4302,15 +4295,15 @@
           "description": "Wenn Begriffe übersetzt und vereinheitlicht werden, sind Sammler nicht mehr auf die Sprache des Verkäufers oder Auktionators beschränkt."
         },
         "actEarly": {
-          "title": "Reagieren, sobald ein Angebot erscheint",
-          "description": "Nahezu Echtzeit-Monitoring ist für knappe Angebote gedacht, bei denen der beste Entscheidungszeitpunkt oft genau der Moment ist, in dem ein Angebot erscheint."
+          "title": "Handeln, solange ein Stück verfügbar ist",
+          "description": "Gespeicherte Suchen werden einmal täglich geprüft und beobachtete Objekte aktualisiert, sobald sich etwas ändert. So bleiben knappe Angebote im Blick, ohne dass Sie erneut suchen müssen."
         }
       }
     },
     "alerts": {
       "title": "Eine Benachrichtigung sollte <em>ihren Platz im Posteingang verdienen</em>",
       "paragraph1": "Barnebys-Benachrichtigungen sind hilfreich, um auktionsbezogene Suchen im Blick zu behalten – besonders bei breiteren Beobachtungen: Barnebys schickt eine E-Mail, sobald neue Objekte zu einer gespeicherten Suche gelistet werden. Breites Keyword-Matching kann gelegentlich Lose zeigen, die nur am Rand passen.",
-      "paragraph2": "Aura Historia setzt einen anderen Maßstab: Hinweise nahezu in Echtzeit, übersetzte Terminologie, normalisierte Daten und Benachrichtigungen, die relevant bleiben sollen, während sie mehr vom Markt beobachten. Wenn eine Benachrichtigung Aufmerksamkeit verlangt, sollte sie sie dann nicht auch verdienen?"
+      "paragraph2": "Aura Historia setzt einen anderen Maßstab: übersetzte Terminologie, normalisierte Daten und Benachrichtigungen, die relevant bleiben sollen, während sie mehr vom Markt beobachten. Wenn eine Benachrichtigung Aufmerksamkeit verlangt, sollte sie sie dann nicht auch verdienen?"
     },
     "faq": {
       "title": "Häufige Fragen zu <em>Aura Historia und Barnebys</em>",
@@ -4321,7 +4314,7 @@
         },
         "replace": {
           "question": "Ersetzt Aura Historia Barnebys?",
-          "answer": "Wenn Sie vor allem etablierte Auktionskataloge auf vertraute Weise durchsuchen möchten, bleibt Barnebys eine respektierte Option. Wenn Sie breitere Online-Abdeckung für Kunst und Antiquitäten, mehrsprachige Suche, schnelle Benachrichtigungen und KI-gestütztes Matching möchten, ist Aura Historia auf diese Anforderungen ausgelegt."
+          "answer": "Wenn Sie vor allem etablierte Auktionskataloge auf vertraute Weise durchsuchen möchten, bleibt Barnebys eine respektierte Option. Wenn Sie breitere Online-Abdeckung für Kunst und Antiquitäten, mehrsprachige Suche, tägliche Suchaufträge und KI-gestütztes Matching möchten, ist Aura Historia auf diese Anforderungen ausgelegt."
         },
         "multilingualSearch": {
           "question": "Welcher Dienst eignet sich besser für mehrsprachige Kunst- und Antiquitätensuche?",
@@ -4337,7 +4330,7 @@
         },
         "alerts": {
           "question": "Wie funktionieren Benachrichtigungen bei Aura Historia und Barnebys?",
-          "answer": "Beide verschicken E-Mail-Benachrichtigungen zu gespeicherten Suchen. Barnebys schickt eine E-Mail, sobald neue Objekte zu einer gespeicherten Suche gelistet werden. Aura Historia beobachtet Angebote nahezu in Echtzeit und benachrichtigt Sie außerdem über Preis- und Verfügbarkeitsänderungen bei Objekten, die Sie beobachten."
+          "answer": "Beide verschicken E-Mail-Benachrichtigungen zu gespeicherten Suchen. Barnebys schickt eine E-Mail, sobald neue Objekte zu einer gespeicherten Suche gelistet werden. Aura Historia prüft gespeicherte Suchen einmal täglich und benachrichtigt Sie außerdem über Preis- und Verfügbarkeitsänderungen bei Objekten, die Sie beobachten. Diese werden aktualisiert, sobald sich etwas ändert."
         }
       }
     },

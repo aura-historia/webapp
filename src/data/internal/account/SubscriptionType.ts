@@ -12,8 +12,8 @@ export const SUBSCRIPTION_TYPE_TRANSLATION_KEYS: Record<SubscriptionType, string
 
 /** Maximum number of active search filters per plan, as enforced by the backend. */
 export const SEARCH_FILTER_QUOTA: Record<SubscriptionType, number> = {
-    free: 1,
-    pro: 5,
+    free: 3,
+    pro: 7,
     ultimate: 20,
 };
 

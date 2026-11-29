@@ -29,7 +29,7 @@ export const FIXTURE_COMPARISON = {
     ],
     advantages: [
         { key: "marketBeyondAuctions", icon: Store },
-        { key: "nearRealTimeAlerts", icon: Bell },
+        { key: "alertTiming", icon: Bell },
     ],
     scorecardRows: [
         { key: "auctionHeritage", winner: "competitor" },

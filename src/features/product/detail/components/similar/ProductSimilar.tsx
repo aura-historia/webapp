@@ -9,10 +9,7 @@ import { ProductCarouselNavButtons } from "@/features/product/detail/components/
 import { ProductRailState } from "@/features/product/detail/components/ProductRailState.tsx";
 import { ProductSectionHeading } from "@/features/product/detail/components/ProductSectionHeading.tsx";
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
-import {
-    SearchHiddenMatchCard,
-    SearchResultCardSkeleton,
-} from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
+import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 
 const HEADING_ID = "product-similar-title";
 const ITEM_CLASS = "basis-[72%] pl-3 sm:basis-1/2 sm:pl-6 lg:basis-1/3";
@@ -144,11 +141,7 @@ export function ProductSimilar({ productListingId, created, loadedAt }: ProductS
                 <CarouselContent className="-ml-3 sm:-ml-6">
                     {data.products.map((product) => (
                         <CarouselItem key={product.productListingId} className={ITEM_CLASS}>
-                            {product.userState?.searchFilter?.hidden === true ? (
-                                <SearchHiddenMatchCard />
-                            ) : (
-                                <SearchResultCard product={product} />
-                            )}
+                            <SearchResultCard product={product} />
                         </CarouselItem>
                     ))}
                 </CarouselContent>

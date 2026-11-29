@@ -44,7 +44,7 @@ export const BARNEBYS_COMPARISON = {
     ],
     advantages: [
         { key: "marketBeyondAuctions", icon: Store },
-        { key: "nearRealTimeAlerts", icon: Bell },
+        { key: "alertTiming", icon: Bell },
         { key: "languagePenalties", icon: Languages },
         { key: "aiForwardMatching", icon: Sun },
     ],
@@ -85,7 +85,7 @@ export const BARNEBYS_COMPARISON = {
         "searchEngine",
         "auctionAggregation",
         "multilingualSearch",
-        "realTimeAlerts",
+        "searchAlerts",
         "aiDiscovery",
     ],
     positioningKey: "compareBarnebysPage.positioning",

@@ -128,10 +128,9 @@ function SearchResultCardComponent({
     const hasUnseenNotification = unseenNotificationIds.length > 0;
     const markSeen = useMarkNotificationsSeen();
     const searchFilterData = product.userState?.searchFilter;
-    const matchedFilterId =
-        searchFilterData?.matched && !searchFilterData.hidden
-            ? searchFilterData.userSearchFilterId
-            : undefined;
+    const matchedFilterId = searchFilterData?.matched
+        ? searchFilterData.userSearchFilterId
+        : undefined;
     const isWithdrawn = product.lifecycle === "WITHDRAWN";
     const merchantUrl = product.viewLink?.url.href ?? product.url?.href;
     const showSensitiveContent =

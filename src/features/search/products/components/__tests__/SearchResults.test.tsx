@@ -1,4 +1,4 @@
-import { makeProductListing, makeProductListingUserState } from "@/test/fixtures.ts";
+import { makeProductListing } from "@/test/fixtures.ts";
 import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -140,21 +140,6 @@ describe("SearchResults", () => {
         );
 
         expect(onTotalChange).toHaveBeenCalledWith(0);
-    });
-
-    it("renders HiddenMatchCard instead of ProductCard when product is hidden", () => {
-        const hiddenProduct = makeProductListing({
-            title: "Inhalt verborgen",
-            userState: makeProductListingUserState({
-                searchFilter: { matched: true, hidden: true },
-            }),
-        });
-        setSearchMock({ products: [hiddenProduct] });
-        renderWithQueryClient(
-            <SearchResults searchFilters={{ q: "test" }} onResetFilters={vi.fn()} />,
-        );
-        expect(screen.getByText(/Verborgen/i)).toBeInTheDocument();
-        expect(screen.getByText(/Kontingent/i)).toBeInTheDocument();
     });
 
     it("renders a list of product cards when products are found", () => {
