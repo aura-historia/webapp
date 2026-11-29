@@ -88,7 +88,7 @@ export function AdminOAuthClientDetailDialog({
                     onClick={() => void query.refetch()}
                     className={SMALL_SECONDARY_PILL_CLASS}
                 >
-                    {t("adminCommon.retry")}
+                    <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
             </div>
         );

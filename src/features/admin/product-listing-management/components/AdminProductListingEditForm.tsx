@@ -193,7 +193,9 @@ export function AdminProductListingEditForm({
                                 onClick={keepDraft}
                                 className={ADMIN_SMALL_PRIMARY_CLASS}
                             >
-                                {t("adminProductListings.actions.keepDraft")}
+                                <span className="text-box-cap">
+                                    {t("adminProductListings.actions.keepDraft")}
+                                </span>
                             </button>
                         )}
                         <button
@@ -201,7 +203,9 @@ export function AdminProductListingEditForm({
                             onClick={discardDraft}
                             className={SMALL_SECONDARY_PILL_CLASS}
                         >
-                            {t("adminProductListings.actions.discardDraft")}
+                            <span className="text-box-cap">
+                                {t("adminProductListings.actions.discardDraft")}
+                            </span>
                         </button>
                     </div>
                 </div>

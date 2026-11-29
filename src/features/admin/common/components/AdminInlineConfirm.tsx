@@ -65,7 +65,7 @@ export function AdminInlineConfirm({
                     disabled={pending}
                     className={SMALL_SECONDARY_PILL_CLASS}
                 >
-                    {t("adminCommon.cancel")}
+                    <span className="text-box-cap">{t("adminCommon.cancel")}</span>
                 </button>
                 <button
                     type="button"

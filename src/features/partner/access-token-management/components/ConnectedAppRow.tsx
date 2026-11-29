@@ -216,7 +216,7 @@ export function ConnectedAppRow({
                         )}
                     >
                         <Unplug aria-hidden="true" className="size-[15px]" strokeWidth={1.7} />
-                        <span className="hidden xl:inline">
+                        <span className="text-box-cap hidden xl:inline">
                             {t("partnerAccessTokens.connectedApps.disconnect.open")}
                         </span>
                     </button>

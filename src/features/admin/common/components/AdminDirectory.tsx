@@ -626,7 +626,7 @@ export function AdminCheckGroup({
                                 }
                                 className="size-[15px] accent-oxblood"
                             />
-                            {option.label}
+                            <span className="text-box-cap">{option.label}</span>
                         </label>
                     );
                 })}

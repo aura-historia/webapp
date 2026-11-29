@@ -252,14 +252,18 @@ export function PartyLocationEditorDialog({
                                     onClick={keepDraft}
                                     className={SMALL_SECONDARY_PILL_CLASS}
                                 >
-                                    {t("partyLocations.editor.keepDraft")}
+                                    <span className="text-box-cap">
+                                        {t("partyLocations.editor.keepDraft")}
+                                    </span>
                                 </button>
                                 <button
                                     type="button"
                                     onClick={discardDraft}
                                     className={SMALL_SECONDARY_PILL_CLASS}
                                 >
-                                    {t("partyLocations.editor.discardDraft")}
+                                    <span className="text-box-cap">
+                                        {t("partyLocations.editor.discardDraft")}
+                                    </span>
                                 </button>
                             </div>
                         )}
@@ -287,7 +291,9 @@ export function PartyLocationEditorDialog({
                                 onClick={() => setPendingRelocation(undefined)}
                                 className={SMALL_SECONDARY_PILL_CLASS}
                             >
-                                {t("partyLocations.actions.back")}
+                                <span className="text-box-cap">
+                                    {t("partyLocations.actions.back")}
+                                </span>
                             </button>
                             <button
                                 type="button"
@@ -295,9 +301,11 @@ export function PartyLocationEditorDialog({
                                 onClick={() => saveCreated(pendingRelocation)}
                                 className={ADMIN_SMALL_DANGER_CLASS}
                             >
-                                {pending
-                                    ? t("partyLocations.actions.saving")
-                                    : t("partyLocations.actions.confirmRelocate")}
+                                <span className="text-box-cap">
+                                    {pending
+                                        ? t("partyLocations.actions.saving")
+                                        : t("partyLocations.actions.confirmRelocate")}
+                                </span>
                             </button>
                         </div>
                     </div>
@@ -380,7 +388,7 @@ function ReconciliationStatus({
                     onClick={onRefresh}
                     className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
                 >
-                    {t("partyLocations.actions.refresh")}
+                    <span className="text-box-cap">{t("partyLocations.actions.refresh")}</span>
                 </button>
             </div>
         );

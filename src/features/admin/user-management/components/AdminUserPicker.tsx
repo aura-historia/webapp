@@ -119,7 +119,7 @@ export function AdminUserPicker({
                     onClick={() => void usersQuery.refetch()}
                     className={ADMIN_ROW_ACTION_CLASS}
                 >
-                    {t("adminCommon.retry")}
+                    <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
             </PickerState>
         );
@@ -179,9 +179,11 @@ export function AdminUserPicker({
                         onClick={() => void usersQuery.fetchNextPage()}
                         className={cn(SMALL_SECONDARY_PILL_CLASS, "self-center")}
                     >
-                        {usersQuery.isFetchingNextPage
-                            ? t("adminCommon.loading")
-                            : t("adminUsers.list.loadMoreUsers")}
+                        <span className="text-box-cap">
+                            {usersQuery.isFetchingNextPage
+                                ? t("adminCommon.loading")
+                                : t("adminUsers.list.loadMoreUsers")}
+                        </span>
                     </button>
                 )}
             </>

@@ -39,7 +39,7 @@ export function OnThisPageNav({ label, links }: OnThisPageNavProps) {
                                 NAV_FOCUS_CLASS,
                             )}
                         >
-                            {link.label}
+                            <span className="text-box-cap">{link.label}</span>
                         </a>
                     </li>
                 ))}

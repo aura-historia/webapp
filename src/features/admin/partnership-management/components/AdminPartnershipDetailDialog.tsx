@@ -109,7 +109,7 @@ export function AdminPartnershipDetailDialog({
                         onClick={() => detailQuery.refetch()}
                         className={SMALL_SECONDARY_PILL_CLASS}
                     >
-                        {t("adminCommon.retry")}
+                        <span className="text-box-cap">{t("adminCommon.retry")}</span>
                     </button>
                 </div>
             )}
@@ -310,7 +310,9 @@ function ReferenceRows({
                                 onClick={() => setAsking(id)}
                                 className={ADMIN_ROW_ACTION_CLASS}
                             >
-                                {t("adminPartnerships.actions.revoke")}
+                                <span className="text-box-cap">
+                                    {t("adminPartnerships.actions.revoke")}
+                                </span>
                             </button>
                         </>
                     )}
@@ -350,7 +352,7 @@ function RowConfirm({
                     onClick={onCancel}
                     className={cn(ADMIN_ROW_ACTION_CLASS, "px-3")}
                 >
-                    {t("adminCommon.cancel")}
+                    <span className="text-box-cap">{t("adminCommon.cancel")}</span>
                 </button>
                 <button
                     type="button"
@@ -362,7 +364,7 @@ function RowConfirm({
                         FOCUS_CLASS,
                     )}
                 >
-                    {t("adminPartnerships.actions.revoke")}
+                    <span className="text-box-cap">{t("adminPartnerships.actions.revoke")}</span>
                 </button>
             </span>
         </fieldset>
@@ -601,7 +603,9 @@ function SourcesInset({ partnership }: { readonly partnership: AdminPartnershipD
                         onClick={() => void run("grant")}
                         className={ADMIN_SMALL_PRIMARY_CLASS}
                     >
-                        {t("adminPartnerships.actions.grantSource")}
+                        <span className="text-box-cap">
+                            {t("adminPartnerships.actions.grantSource")}
+                        </span>
                     </button>
                     <button
                         type="button"
@@ -609,7 +613,9 @@ function SourcesInset({ partnership }: { readonly partnership: AdminPartnershipD
                         onClick={() => void run("revoke")}
                         className={SMALL_SECONDARY_PILL_CLASS}
                     >
-                        {t("adminPartnerships.actions.revokeSource")}
+                        <span className="text-box-cap">
+                            {t("adminPartnerships.actions.revokeSource")}
+                        </span>
                     </button>
                 </div>
             </div>

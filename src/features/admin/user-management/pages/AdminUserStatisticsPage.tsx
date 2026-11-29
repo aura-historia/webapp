@@ -461,12 +461,14 @@ function IntegrationTable({
                     onClick={() => setExpanded((value) => !value)}
                     className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
                 >
-                    {expanded
-                        ? t("adminStatistics.showFewer")
-                        : t("adminStatistics.users.apps.showAll", {
-                              count: apps.length,
-                              value: format.count(apps.length),
-                          })}
+                    <span className="text-box-cap">
+                        {expanded
+                            ? t("adminStatistics.showFewer")
+                            : t("adminStatistics.users.apps.showAll", {
+                                  count: apps.length,
+                                  value: format.count(apps.length),
+                              })}
+                    </span>
                 </button>
             )}
         </>

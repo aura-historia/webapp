@@ -83,7 +83,7 @@ export function PartnerApplicationDetailDialog({
                         className={SMALL_SECONDARY_PILL_CLASS}
                         onClick={() => refetch()}
                     >
-                        {t("partnerDashboard.tryAgain")}
+                        <span className="text-box-cap">{t("partnerDashboard.tryAgain")}</span>
                     </button>
                 </div>
             </div>

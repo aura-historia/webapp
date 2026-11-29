@@ -69,7 +69,9 @@ export function AuctionListingSourcePicker({
                         )}
                     >
                         <X aria-hidden="true" className="size-[13px]" strokeWidth={1.9} />
-                        {t("adminAuctions.actions.clearSource")}
+                        <span className="text-box-cap">
+                            {t("adminAuctions.actions.clearSource")}
+                        </span>
                     </button>
                 </div>
             ) : (
@@ -148,7 +150,7 @@ function ListingSourceResults({
                         onClick={() => sourceSearch.refetch()}
                         className={ADMIN_ROW_ACTION_CLASS}
                     >
-                        {t("adminCommon.retry")}
+                        <span className="text-box-cap">{t("adminCommon.retry")}</span>
                     </button>
                 }
             >
@@ -193,9 +195,11 @@ function ListingSourceResults({
                     onClick={() => sourceSearch.fetchNextPage()}
                     className={cn(SMALL_SECONDARY_PILL_CLASS, "self-center")}
                 >
-                    {sourceSearch.isFetchingNextPage
-                        ? t("adminCommon.loading")
-                        : t("adminAuctions.sourceSearch.loadMore")}
+                    <span className="text-box-cap">
+                        {sourceSearch.isFetchingNextPage
+                            ? t("adminCommon.loading")
+                            : t("adminAuctions.sourceSearch.loadMore")}
+                    </span>
                 </button>
             )}
         </>

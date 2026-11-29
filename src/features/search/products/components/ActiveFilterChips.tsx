@@ -68,8 +68,8 @@ export function ActiveFilterChips({
                             FOCUS_CLASS,
                         )}
                     >
-                        <span className="text-ink-muted">{key}</span>
-                        {value}
+                        <span className="text-box-cap text-ink-muted">{key}</span>
+                        <span className="text-box-cap">{value}</span>
                         <X aria-hidden="true" className="size-3 text-ink-muted" strokeWidth={2.2} />
                     </button>
                 );

@@ -55,10 +55,10 @@ export function AccountPage() {
                             FOCUS_CLASS,
                         )}
                     >
-                        <span className="font-mono text-tag text-ink-muted">
+                        <span className="text-box-cap font-mono text-tag text-ink-muted">
                             {String(index + 1).padStart(2, "0")}
                         </span>
-                        {t(section.titleKey)}
+                        <span className="text-box-cap">{t(section.titleKey)}</span>
                     </a>
                 ))}
             </nav>

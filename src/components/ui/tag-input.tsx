@@ -72,7 +72,7 @@ export function TagInput({
                         key={tag}
                         className="inline-flex h-8 items-center gap-1 rounded-pill bg-ink pr-1 pl-3 text-meta text-surface"
                     >
-                        {tag}
+                        <span className="text-box-cap">{tag}</span>
                         <button
                             type="button"
                             onClick={() => removeTag(tag)}

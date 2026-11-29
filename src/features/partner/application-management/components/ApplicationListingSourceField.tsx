@@ -49,7 +49,7 @@ export function ApplicationListingSourceField({
                         className={SMALL_SECONDARY_PILL_CLASS}
                         onClick={() => refetch()}
                     >
-                        {t("partnerDashboard.tryAgain")}
+                        <span className="text-box-cap">{t("partnerDashboard.tryAgain")}</span>
                     </button>
                 </div>
             );
@@ -127,7 +127,9 @@ export function ApplicationListingSourceField({
                         className={cn(SMALL_SECONDARY_PILL_CLASS, "h-9")}
                         onClick={() => onChange(null)}
                     >
-                        {t("partnerApplications.search.change")}
+                        <span className="text-box-cap">
+                            {t("partnerApplications.search.change")}
+                        </span>
                     </button>
                 </div>
             ) : (

@@ -96,7 +96,7 @@ export function AdminUserCredentialList({
                 onClick={() => onAsk(key)}
                 className={ADMIN_ROW_ACTION_CLASS}
             >
-                {t("adminUsers.security.actions.revokeToken")}
+                <span className="text-box-cap">{t("adminUsers.security.actions.revokeToken")}</span>
             </button>
         );
     };

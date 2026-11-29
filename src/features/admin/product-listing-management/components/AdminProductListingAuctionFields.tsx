@@ -176,7 +176,9 @@ function AuctionMembership({
                         onClick={() => setChoosing((value) => !value)}
                         className={ADMIN_ROW_ACTION_CLASS}
                     >
-                        {t(pickerToggleKey(open, Boolean(current)))}
+                        <span className="text-box-cap">
+                            {t(pickerToggleKey(open, Boolean(current)))}
+                        </span>
                     </button>
                     {current && (
                         <button
@@ -184,7 +186,9 @@ function AuctionMembership({
                             onClick={() => auctionId.onChange("")}
                             className={ADMIN_ROW_ACTION_CLASS}
                         >
-                            {t("adminProductListings.actions.detach")}
+                            <span className="text-box-cap">
+                                {t("adminProductListings.actions.detach")}
+                            </span>
                         </button>
                     )}
                 </span>
@@ -297,7 +301,7 @@ function AuctionPicker({
                             onClick={() => auctionsQuery.refetch()}
                             className={ADMIN_ROW_ACTION_CLASS}
                         >
-                            {t("adminCommon.retry")}
+                            <span className="text-box-cap">{t("adminCommon.retry")}</span>
                         </button>
                     }
                 >
@@ -357,9 +361,11 @@ function AuctionPicker({
                             onClick={() => auctionsQuery.fetchNextPage()}
                             className={cn(SMALL_SECONDARY_PILL_CLASS, "self-center")}
                         >
-                            {auctionsQuery.isFetchingNextPage
-                                ? t("adminCommon.loading")
-                                : t("adminProductListings.auctionSearch.loadMore")}
+                            <span className="text-box-cap">
+                                {auctionsQuery.isFetchingNextPage
+                                    ? t("adminCommon.loading")
+                                    : t("adminProductListings.auctionSearch.loadMore")}
+                            </span>
                         </button>
                     )}
                 </>

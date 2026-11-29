@@ -164,7 +164,7 @@ function DialogContent({
             <div className="flex flex-wrap items-center justify-between gap-3.5">
                 <AdminErrorLine message={error.message} className="text-sm" />
                 <button type="button" onClick={onRetry} className={SMALL_SECONDARY_PILL_CLASS}>
-                    {t("adminCommon.retry")}
+                    <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
             </div>
         );

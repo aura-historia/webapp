@@ -162,7 +162,7 @@ function WorkspaceContent({
                     onClick={() => query.refetch()}
                     className={SMALL_SECONDARY_PILL_CLASS}
                 >
-                    {t("partyLocations.actions.retry")}
+                    <span className="text-box-cap">{t("partyLocations.actions.retry")}</span>
                 </button>
             </div>
         );

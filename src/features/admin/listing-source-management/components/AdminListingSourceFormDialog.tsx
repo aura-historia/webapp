@@ -430,11 +430,13 @@ function CreateListingSourceForm({
                                 }}
                                 className="sr-only"
                             />
-                            {t(
-                                value === "EXISTING"
-                                    ? "adminListingSources.operator.existingShort"
-                                    : "adminListingSources.operator.newShort",
-                            )}
+                            <span className="text-box-cap">
+                                {t(
+                                    value === "EXISTING"
+                                        ? "adminListingSources.operator.existingShort"
+                                        : "adminListingSources.operator.newShort",
+                                )}
+                            </span>
                         </label>
                     ))}
                 </div>
@@ -1151,7 +1153,7 @@ function AddMethodMenu({
                 className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start pl-3")}
             >
                 <Plus aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
-                {t("adminListingSources.actions.addMethod")}
+                <span className="text-box-cap">{t("adminListingSources.actions.addMethod")}</span>
             </DropdownMenuTrigger>
             <DropdownMenuContent
                 align="start"

@@ -48,7 +48,7 @@ export function AdminUserAccessCard({
                 disabled={disabled}
                 className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
             >
-                {saving ? t("adminCommon.saving") : saveLabel}
+                <span className="text-box-cap">{saving ? t("adminCommon.saving") : saveLabel}</span>
             </button>
         </form>
     );

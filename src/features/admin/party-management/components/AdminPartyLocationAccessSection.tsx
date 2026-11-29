@@ -195,7 +195,7 @@ function PartyLocationManagerList({
                     onClick={() => managersQuery.refetch()}
                     className={SMALL_SECONDARY_PILL_CLASS}
                 >
-                    {t("adminCommon.retry")}
+                    <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
             </div>
         );
@@ -228,9 +228,11 @@ function PartyLocationManagerList({
                         onClick={() => managersQuery.fetchNextPage()}
                         className={cn(SMALL_SECONDARY_PILL_CLASS, "self-center")}
                     >
-                        {managersQuery.isFetchingNextPage
-                            ? t("adminCommon.loading")
-                            : t("adminParties.list.loadMore")}
+                        <span className="text-box-cap">
+                            {managersQuery.isFetchingNextPage
+                                ? t("adminCommon.loading")
+                                : t("adminParties.list.loadMore")}
+                        </span>
                     </button>
                 )}
             </>
@@ -282,7 +284,9 @@ function PartyLocationManagerItem({
                         onClick={onRevoke}
                         className={ADMIN_ROW_ACTION_CLASS}
                     >
-                        {t("adminParties.locationAccess.confirmRevokeButton")}
+                        <span className="text-box-cap">
+                            {t("adminParties.locationAccess.confirmRevokeButton")}
+                        </span>
                     </button>
                 )}
             </div>
@@ -321,7 +325,7 @@ function SelectedUserAccess({
                     onClick={() => accessQuery.refetch()}
                     className={SMALL_SECONDARY_PILL_CLASS}
                 >
-                    {t("adminCommon.retry")}
+                    <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
             </div>
         );

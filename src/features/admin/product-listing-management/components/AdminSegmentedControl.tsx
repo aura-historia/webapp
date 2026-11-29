@@ -67,7 +67,10 @@ export function AdminSegmentedControl<T extends string>({
                             onChange={() => onChange(option.value)}
                             className="sr-only"
                         />
-                        <span aria-hidden={option.ariaLabel ? true : undefined}>
+                        <span
+                            className="text-box-cap"
+                            aria-hidden={option.ariaLabel ? true : undefined}
+                        >
                             {option.label}
                         </span>
                     </label>

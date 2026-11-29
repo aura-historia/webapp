@@ -105,7 +105,7 @@ export function AdminUserDetailDialog({
                         onClick={() => void user.refetch()}
                         className={SMALL_SECONDARY_PILL_CLASS}
                     >
-                        {t("adminCommon.retry")}
+                        <span className="text-box-cap">{t("adminCommon.retry")}</span>
                     </button>
                 </div>
             )}
@@ -413,7 +413,7 @@ function DeleteBlock({
                     }}
                     className={cn(ADMIN_SMALL_DANGER_OUTLINE_CLASS, "self-start")}
                 >
-                    {t("adminUsers.actions.delete")}
+                    <span className="text-box-cap">{t("adminUsers.actions.delete")}</span>
                 </button>
             )}
         </div>
