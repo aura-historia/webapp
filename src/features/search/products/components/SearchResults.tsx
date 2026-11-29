@@ -174,12 +174,7 @@ export function SearchResults({
                 {wider && (
                     <button
                         type="button"
-                        onClick={() =>
-                            changeLocation({
-                                ...distanceLocation,
-                                radius: wider,
-                            })
-                        }
+                        onClick={() => changeLocation({ ...distanceLocation, radius: wider })}
                         className={RESULT_SECONDARY_BUTTON_CLASS}
                     >
                         {t("search.location.noResults.widen", {

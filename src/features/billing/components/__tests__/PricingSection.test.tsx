@@ -153,7 +153,7 @@ describe("PricingSection", () => {
         ).toBeInTheDocument();
         expect(
             screen.getByText(
-                "Für anspruchsvolle Sammler, die viele Suchen verfolgen und genau beschreiben, wonach sie suchen.",
+                "Für anspruchsvolle Sammler, die viele Suchaufträge verfolgen und genau beschreiben, wonach sie suchen.",
             ),
         ).toBeInTheDocument();
     });

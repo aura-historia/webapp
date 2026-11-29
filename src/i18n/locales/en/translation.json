@@ -280,7 +280,7 @@
         },
         "alerts": {
           "title": "Search alerts",
-          "description": "Describe what you are looking for once, and we check newly indexed and updated listings for matches. Paid plans add criteria such as provider, location and shipping; with Ultimate, you write instructions in your own words, matched against listing text and up to four images.",
+          "description": "Describe what you are looking for once, and we check newly indexed and updated listings for matches. Paid plans add criteria such as provider, location and shipping; with Ultimate, you write instructions in your own words, matched against listing text and photos.",
           "cta": "Create a search alert"
         },
         "partners": {
@@ -304,10 +304,10 @@
           "source": "Source: Art Basel & UBS Art Market Report 2026"
         },
         "alerts": {
-          "title": "Alerts as listings change",
-          "figure": "Continuous",
-          "figureLabel": "New listings, prices, availability",
-          "description": "We check new listings, price changes and availability continuously, and notify you when something matches."
+          "title": "Alerts on new listings and watched objects",
+          "figure": "Daily",
+          "figureLabel": "Search-alert checks",
+          "description": "We check new listings against your search alerts once a day, and update the objects you watch as soon as their price or availability changes."
         },
         "languages": {
           "title": "Five languages, one vocabulary",
@@ -414,7 +414,7 @@
         },
         "barnebys": {
           "question": "How is Aura Historia different from Barnebys?",
-          "answer": "Barnebys is strongest around auction houses. Aura Historia also indexes dealers, specialist shops and marketplaces, aligns listings across five languages and checks for changes continuously. Our comparison page sets out the differences in detail."
+          "answer": "Barnebys is strongest around auction houses. Aura Historia also indexes dealers, specialist shops and marketplaces, aligns listings across five languages and follows price and availability changes on watched objects. Our comparison page sets out the differences in detail."
         },
         "contact": {
           "question": "How do I contact Aura Historia?",
@@ -1285,7 +1285,7 @@
       "agent": {
         "kicker": "Search instructions",
         "title": "Describe it once. Your search alert keeps watching.",
-        "body": "With Ultimate, add instructions in your own words to a search alert — era, form, scale, condition, budget, intended use. New listings are matched using their text and up to four images, and we notify you of matches.",
+        "body": "With Ultimate, add instructions in your own words to a search alert — era, form, scale, condition, budget, intended use. New listings are matched using their text and photos, and we notify you of matches.",
         "demoLabel": "Example search instructions for a search alert and its two latest matches",
         "review": "Review",
         "examples": {
@@ -1953,7 +1953,7 @@
     "BAD_BODY_VALUE": "Some details are incorrect. Please check your input.",
     "BAD_SORT_VALUE": "Invalid sorting.",
     "BAD_ORDER_VALUE": "Invalid sort order.",
-    "WATCHLIST_QUOTA_EXCEEDED": "You've reached the maximum number of items on your watchlist. There are already 5/5 watchlist entries occupied.",
+    "WATCHLIST_QUOTA_EXCEEDED": "You've reached the maximum number of items on your watchlist. Upgrade your plan for more room.",
     "SEARCH_FILTER_QUOTA_EXCEEDED": "You have reached the maximum number of active search filters for your account.",
     "STRIPE_CUSTOMER_ALREADY_EXISTS": "You already have an active subscription. Please use the customer portal to manage it.",
     "STRIPE_CUSTOMER_DOES_NOT_EXIST": "No existing subscription was found. Please start a new checkout.",

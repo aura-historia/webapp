@@ -280,7 +280,7 @@
         },
         "alerts": {
           "title": "Alertas de búsqueda",
-          "description": "Describe una vez lo que buscas y revisamos los anuncios recién indexados y actualizados en busca de coincidencias. Los planes de pago añaden criterios como proveedor, ubicación y envío; con Ultimate, escribes instrucciones con tus propias palabras, que se comparan con el texto del anuncio y hasta cuatro imágenes.",
+          "description": "Describe una vez lo que buscas y revisamos los anuncios recién indexados y actualizados en busca de coincidencias. Los planes de pago añaden criterios como proveedor, ubicación y envío; con Ultimate, escribes instrucciones con tus propias palabras, que se comparan con el texto y las fotos del anuncio.",
           "cta": "Crear una alerta de búsqueda"
         },
         "partners": {
@@ -304,10 +304,10 @@
           "source": "Fuente: Art Basel & UBS Art Market Report 2026"
         },
         "alerts": {
-          "title": "Alertas a medida que cambian los anuncios",
-          "figure": "Continuo",
-          "figureLabel": "Nuevos anuncios, precios, disponibilidad",
-          "description": "Revisamos continuamente nuevos anuncios, cambios de precio y disponibilidad, y te avisamos cuando algo coincide."
+          "title": "Alertas de nuevos anuncios y objetos seguidos",
+          "figure": "Diario",
+          "figureLabel": "Comprobación de alertas",
+          "description": "Comparamos los nuevos anuncios con tus alertas de búsqueda una vez al día y actualizamos los objetos que sigues en cuanto cambia su precio o su disponibilidad."
         },
         "languages": {
           "title": "Cinco idiomas, un vocabulario",
@@ -414,7 +414,7 @@
         },
         "barnebys": {
           "question": "¿En qué se diferencia Aura Historia de Barnebys?",
-          "answer": "Barnebys tiene su punto fuerte en las casas de subastas. Aura Historia indexa también comerciantes, tiendas especializadas y marketplaces, unifica los anuncios en cinco idiomas y revisa los cambios continuamente. Nuestra página comparativa detalla las diferencias."
+          "answer": "Barnebys tiene su punto fuerte en las casas de subastas. Aura Historia indexa también comerciantes, tiendas especializadas y marketplaces, unifica los anuncios en cinco idiomas y registra los cambios de precio y disponibilidad de los objetos seguidos. Nuestra página comparativa detalla las diferencias."
         },
         "contact": {
           "question": "¿Cómo contacto con Aura Historia?",
@@ -1285,7 +1285,7 @@
       "agent": {
         "kicker": "Instrucciones de búsqueda",
         "title": "Descríbelo una vez. Tu alerta de búsqueda sigue atenta.",
-        "body": "Con Ultimate, añade a una alerta de búsqueda instrucciones con tus propias palabras (época, forma, escala, estado, presupuesto, uso previsto). Los nuevos anuncios se evalúan a partir de su texto y de hasta cuatro imágenes, y te avisamos de las coincidencias.",
+        "body": "Con Ultimate, añade a una alerta de búsqueda instrucciones con tus propias palabras (época, forma, escala, estado, presupuesto, uso previsto). Los nuevos anuncios se evalúan a partir de su texto y sus fotos, y te avisamos de las coincidencias.",
         "demoLabel": "Ejemplo de instrucciones de búsqueda para una alerta y sus dos coincidencias más recientes",
         "review": "Revisar",
         "examples": {
@@ -1954,7 +1954,7 @@
     "BAD_SORT_VALUE": "Ordenación no válida.",
     "BAD_ORDER_VALUE": "Orden de clasificación no válido.",
     "unknown": "Se produjo un error inesperado.",
-    "WATCHLIST_QUOTA_EXCEEDED": "Has alcanzado el número máximo de artículos en tu lista de seguimiento. Ya hay 5/5 entradas ocupadas en la lista de seguimiento.",
+    "WATCHLIST_QUOTA_EXCEEDED": "Has alcanzado el número máximo de artículos en tu lista de seguimiento. Cambia a un plan superior para tener más espacio.",
     "SEARCH_FILTER_QUOTA_EXCEEDED": "Has alcanzado el número máximo de búsquedas guardadas activas de tu cuenta.",
     "STRIPE_CUSTOMER_ALREADY_EXISTS": "Ya tiene una suscripción activa. Por favor, utilice el portal de cliente para gestionarla.",
     "STRIPE_CUSTOMER_DOES_NOT_EXIST": "No se encontró ninguna suscripción existente. Por favor, inicie un nuevo proceso de pago.",
@@ -3976,7 +3976,7 @@
         },
         "alertTiming": {
           "title": "Alertas de nuevos hallazgos y objetos seguidos",
-          "description": "Las búsquedas guardadas se comparan con los nuevos anuncios una vez al día. Los objetos de tu lista se actualizan en cuanto cambian, y te avisamos cuando cambian su precio o su disponibilidad."
+          "description": "Las búsquedas guardadas se comparan con los nuevos anuncios una vez al día. Los objetos de tu lista se actualizan en cuanto cambian, y te avisamos cuando cambia su precio o su disponibilidad."
         },
         "languagePenalties": {
           "title": "Buscar sin barrera lingüística",

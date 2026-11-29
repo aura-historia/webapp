@@ -180,10 +180,7 @@ function SearchResultCardComponent({
                         <TooltipTrigger asChild>
                             <Link
                                 to="/$lng/me/search-filter/$filterId"
-                                params={(current) => ({
-                                    ...current,
-                                    filterId: matchedFilterId,
-                                })}
+                                params={(current) => ({ ...current, filterId: matchedFilterId })}
                                 from="/$lng"
                                 className={cn(BADGE_CLASS, FOCUS_CLASS)}
                             >
@@ -243,10 +240,7 @@ function SearchResultCardComponent({
                 <div className="flex min-w-0 items-center gap-2">
                     <Link
                         to="/$lng/shops/$shopSlugId"
-                        params={(current) => ({
-                            ...current,
-                            shopSlugId: product.source.slugId,
-                        })}
+                        params={(current) => ({ ...current, shopSlugId: product.source.slugId })}
                         from="/$lng"
                         title={provider}
                         className={cn(

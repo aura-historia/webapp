@@ -280,7 +280,7 @@
         },
         "alerts": {
           "title": "Alertes de recherche",
-          "description": "Décrivez une fois ce que vous cherchez, et nous vérifions si les annonces nouvellement indexées ou mises à jour y correspondent. Les formules payantes ajoutent des critères comme le fournisseur, le lieu et l’expédition ; avec Ultimate, vous rédigez des consignes avec vos propres mots, comparées au texte des annonces et à quatre images au plus.",
+          "description": "Décrivez une fois ce que vous cherchez, et nous vérifions si les annonces nouvellement indexées ou mises à jour y correspondent. Les formules payantes ajoutent des critères comme le fournisseur, le lieu et l’expédition ; avec Ultimate, vous rédigez des consignes avec vos propres mots, comparées au texte et aux photos des annonces.",
           "cta": "Créer une alerte de recherche"
         },
         "partners": {
@@ -304,10 +304,10 @@
           "source": "Source : Art Basel & UBS Art Market Report 2026"
         },
         "alerts": {
-          "title": "Des alertes au fil des changements",
-          "figure": "En continu",
-          "figureLabel": "Nouvelles annonces, prix, disponibilité",
-          "description": "Nous vérifions en continu les nouvelles annonces, les changements de prix et la disponibilité, et vous prévenons dès qu’une annonce correspond."
+          "title": "Des alertes sur les nouvelles annonces et les objets suivis",
+          "figure": "Quotidien",
+          "figureLabel": "Vérification des alertes",
+          "description": "Nous comparons les nouvelles annonces à vos alertes de recherche une fois par jour et mettons à jour les objets que vous suivez dès que leur prix ou leur disponibilité change."
         },
         "languages": {
           "title": "Cinq langues, un seul vocabulaire",
@@ -414,7 +414,7 @@
         },
         "barnebys": {
           "question": "En quoi Aura Historia diffère-t-il de Barnebys ?",
-          "answer": "Barnebys est surtout fort auprès des maisons de ventes. Aura Historia indexe aussi marchands, boutiques spécialisées et places de marché, harmonise les annonces dans cinq langues et vérifie les changements en continu. Notre page de comparaison détaille les différences."
+          "answer": "Barnebys est surtout fort auprès des maisons de ventes. Aura Historia indexe aussi marchands, boutiques spécialisées et places de marché, harmonise les annonces dans cinq langues et suit les changements de prix et de disponibilité des objets suivis. Notre page de comparaison détaille les différences."
         },
         "contact": {
           "question": "Comment contacter Aura Historia ?",
@@ -1285,7 +1285,7 @@
       "agent": {
         "kicker": "Consignes de recherche",
         "title": "Décrivez-le une fois. Votre alerte reste attentive.",
-        "body": "Avec Ultimate, ajoutez à une alerte de recherche des consignes rédigées avec vos propres mots (époque, forme, dimensions, état, budget, usage prévu). Les nouvelles annonces sont analysées à partir de leur texte et de quatre images au plus, et nous vous informons des correspondances.",
+        "body": "Avec Ultimate, ajoutez à une alerte de recherche des consignes rédigées avec vos propres mots (époque, forme, dimensions, état, budget, usage prévu). Les nouvelles annonces sont analysées à partir de leur texte et de leurs photos, et nous vous informons des correspondances.",
         "demoLabel": "Exemple de consignes de recherche pour une alerte et ses deux derniers résultats",
         "review": "Consulter",
         "examples": {
@@ -1954,7 +1954,7 @@
     "BAD_SORT_VALUE": "Tri invalide.",
     "BAD_ORDER_VALUE": "Ordre de tri invalide.",
     "unknown": "Une erreur inattendue s'est produite.",
-    "WATCHLIST_QUOTA_EXCEEDED": "Vous avez atteint le nombre maximum d'articles dans votre liste de suivi. Il y a déjà 5/5 entrées de liste de suivi occupées.",
+    "WATCHLIST_QUOTA_EXCEEDED": "Vous avez atteint le nombre maximum d'articles dans votre liste de suivi. Passez à une formule supérieure pour avoir plus de place.",
     "SEARCH_FILTER_QUOTA_EXCEEDED": "Vous avez atteint le nombre maximum de recherches sauvegardées actives pour votre compte.",
     "STRIPE_CUSTOMER_ALREADY_EXISTS": "Vous avez déjà un abonnement actif. Veuillez utiliser le portail client pour le gérer.",
     "STRIPE_CUSTOMER_DOES_NOT_EXIST": "Aucun abonnement existant n'a été trouvé. Veuillez démarrer un nouveau processus de paiement.",

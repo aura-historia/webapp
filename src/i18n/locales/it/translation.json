@@ -280,7 +280,7 @@
         },
         "alerts": {
           "title": "Avvisi di ricerca",
-          "description": "Descrivi una volta ciò che cerchi e controlliamo gli annunci appena indicizzati e aggiornati alla ricerca di risultati. I piani a pagamento aggiungono criteri come fornitore, luogo e spedizione; con Ultimate scrivi istruzioni con parole tue, confrontate con il testo dell’annuncio e fino a quattro immagini.",
+          "description": "Descrivi una volta ciò che cerchi e controlliamo gli annunci appena indicizzati e aggiornati alla ricerca di risultati. I piani a pagamento aggiungono criteri come fornitore, luogo e spedizione; con Ultimate scrivi istruzioni con parole tue, confrontate con il testo e le foto dell’annuncio.",
           "cta": "Crea un avviso di ricerca"
         },
         "partners": {
@@ -304,10 +304,10 @@
           "source": "Fonte: Art Basel & UBS Art Market Report 2026"
         },
         "alerts": {
-          "title": "Avvisi man mano che gli annunci cambiano",
-          "figure": "Continuo",
-          "figureLabel": "Nuovi annunci, prezzi, disponibilità",
-          "description": "Controlliamo continuamente nuovi annunci, variazioni di prezzo e disponibilità, e ti avvisiamo quando qualcosa corrisponde."
+          "title": "Avvisi su nuovi annunci e oggetti seguiti",
+          "figure": "Giornaliero",
+          "figureLabel": "Controllo degli avvisi",
+          "description": "Confrontiamo i nuovi annunci con i tuoi avvisi di ricerca una volta al giorno e aggiorniamo gli oggetti che segui appena cambiano prezzo o disponibilità."
         },
         "languages": {
           "title": "Cinque lingue, un solo vocabolario",
@@ -414,7 +414,7 @@
         },
         "barnebys": {
           "question": "In cosa si differenzia Aura Historia da Barnebys?",
-          "answer": "Barnebys è più forte sulle case d’asta. Aura Historia indicizza anche antiquari, negozi specializzati e marketplace, allinea gli annunci in cinque lingue e controlla continuamente le variazioni. La nostra pagina di confronto illustra le differenze nel dettaglio."
+          "answer": "Barnebys è più forte sulle case d’asta. Aura Historia indicizza anche antiquari, negozi specializzati e marketplace, allinea gli annunci in cinque lingue e segue le variazioni di prezzo e disponibilità degli oggetti seguiti. La nostra pagina di confronto illustra le differenze nel dettaglio."
         },
         "contact": {
           "question": "Come posso contattare Aura Historia?",
@@ -1285,7 +1285,7 @@
       "agent": {
         "kicker": "Istruzioni di ricerca",
         "title": "Descrivilo una volta. Il tuo avviso resta attento.",
-        "body": "Con Ultimate, aggiungi a un avviso di ricerca istruzioni scritte con parole tue (epoca, forma, dimensioni, condizioni, budget, uso previsto). I nuovi annunci vengono valutati in base al testo e a un massimo di quattro immagini, e ti avvisiamo dei risultati.",
+        "body": "Con Ultimate, aggiungi a un avviso di ricerca istruzioni scritte con parole tue (epoca, forma, dimensioni, condizioni, budget, uso previsto). I nuovi annunci vengono valutati in base al testo e alle foto, e ti avvisiamo dei risultati.",
         "demoLabel": "Esempio di istruzioni di ricerca per un avviso e i suoi due risultati più recenti",
         "review": "Vedi",
         "examples": {
@@ -1953,7 +1953,7 @@
     "BAD_BODY_VALUE": "Alcuni dettagli non sono corretti. Controlla i tuoi dati.",
     "BAD_SORT_VALUE": "Ordinamento non valido.",
     "BAD_ORDER_VALUE": "Ordine di ordinamento non valido.",
-    "WATCHLIST_QUOTA_EXCEEDED": "Hai raggiunto il numero massimo di articoli nella tua lista dei preferiti. Ci sono già 5/5 voci occupate.",
+    "WATCHLIST_QUOTA_EXCEEDED": "Hai raggiunto il numero massimo di articoli nella tua lista dei preferiti. Passa a un piano superiore per avere più spazio.",
     "SEARCH_FILTER_QUOTA_EXCEEDED": "Hai raggiunto il numero massimo di ricerche salvate attive per il tuo account.",
     "STRIPE_CUSTOMER_ALREADY_EXISTS": "Hai già un abbonamento attivo. Utilizza il portale clienti per gestirlo.",
     "STRIPE_CUSTOMER_DOES_NOT_EXIST": "Non è stato trovato alcun abbonamento esistente. Avvia un nuovo processo di pagamento.",

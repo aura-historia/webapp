@@ -280,7 +280,7 @@
         },
         "alerts": {
           "title": "Suchaufträge",
-          "description": "Beschreiben Sie einmal, wonach Sie suchen, und wir prüfen neu erfasste und aktualisierte Angebote auf Treffer. Bezahlte Tarife ergänzen Kriterien wie Anbieter, Standort und Versand; mit Ultimate formulieren Sie Anweisungen in Ihren eigenen Worten, abgeglichen mit dem Angebotstext und bis zu vier Bildern.",
+          "description": "Beschreiben Sie einmal, wonach Sie suchen, und wir prüfen neu erfasste und aktualisierte Angebote auf Treffer. Bezahlte Tarife ergänzen Kriterien wie Anbieter, Standort und Versand; mit Ultimate formulieren Sie Anweisungen in Ihren eigenen Worten, abgeglichen mit dem Angebotstext und den Fotos.",
           "cta": "Suchauftrag anlegen"
         },
         "partners": {
@@ -304,10 +304,10 @@
           "source": "Quelle: Art Basel & UBS Art Market Report 2026"
         },
         "alerts": {
-          "title": "Benachrichtigungen, sobald sich Angebote ändern",
-          "figure": "Laufend",
-          "figureLabel": "Neue Angebote, Preise, Verfügbarkeit",
-          "description": "Wir prüfen neue Angebote, Preisänderungen und Verfügbarkeit laufend und benachrichtigen Sie bei Treffern."
+          "title": "Hinweise zu neuen Angeboten und beobachteten Objekten",
+          "figure": "Täglich",
+          "figureLabel": "Abgleich der Suchaufträge",
+          "description": "Wir gleichen neue Angebote einmal täglich mit Ihren Suchaufträgen ab und aktualisieren beobachtete Objekte, sobald sich Preis oder Verfügbarkeit ändern."
         },
         "languages": {
           "title": "Fünf Sprachen, ein Vokabular",
@@ -414,7 +414,7 @@
         },
         "barnebys": {
           "question": "Was unterscheidet Aura Historia von Barnebys?",
-          "answer": "Barnebys ist bei Auktionshäusern am stärksten. Aura Historia erfasst auch Händler, Fachgeschäfte und Marktplätze, gleicht Angebote über fünf Sprachen hinweg ab und prüft laufend auf Änderungen. Unsere Vergleichsseite stellt die Unterschiede im Detail dar."
+          "answer": "Barnebys ist bei Auktionshäusern am stärksten. Aura Historia erfasst auch Händler, Fachgeschäfte und Marktplätze, gleicht Angebote über fünf Sprachen hinweg ab und verfolgt Preis- und Verfügbarkeitsänderungen bei beobachteten Objekten. Unsere Vergleichsseite stellt die Unterschiede im Detail dar."
         },
         "contact": {
           "question": "Wie erreiche ich Aura Historia?",
@@ -1186,7 +1186,7 @@
       },
       "ultimate": {
         "name": "Ultimate",
-        "description": "Für anspruchsvolle Sammler, die viele Suchen verfolgen und genau beschreiben, wonach sie suchen.",
+        "description": "Für anspruchsvolle Sammler, die viele Suchaufträge verfolgen und genau beschreiben, wonach sie suchen.",
         "features": {
           "search": "Unbegrenzte Suche über alle indexierten Anbieter",
           "watchlistItems": "Unbegrenzte Merkliste",
@@ -1285,7 +1285,7 @@
       "agent": {
         "kicker": "Suchanweisungen",
         "title": "Einmal beschreiben. Ihr Suchauftrag bleibt aufmerksam.",
-        "body": "Mit Ultimate ergänzen Sie einen Suchauftrag um Anweisungen in Ihren eigenen Worten – Epoche, Form, Maßstab, Zustand, Budget, Verwendungszweck. Neue Angebote werden anhand ihres Textes und bis zu vier Bildern abgeglichen, und wir benachrichtigen Sie über Treffer.",
+        "body": "Mit Ultimate ergänzen Sie einen Suchauftrag um Anweisungen in Ihren eigenen Worten – Epoche, Form, Maßstab, Zustand, Budget, Verwendungszweck. Neue Angebote werden anhand ihres Textes und ihrer Fotos abgeglichen, und wir benachrichtigen Sie über Treffer.",
         "demoLabel": "Beispiel für Suchanweisungen in einem Suchauftrag und seine zwei neuesten Treffer",
         "review": "Ansehen",
         "examples": {
@@ -1953,7 +1953,7 @@
     "BAD_BODY_VALUE": "Einige Angaben sind nicht korrekt. Bitte überprüfen Sie Ihre Eingaben.",
     "BAD_SORT_VALUE": "Ungültige Sortierung.",
     "BAD_ORDER_VALUE": "Ungültige Sortierreihenfolge.",
-    "WATCHLIST_QUOTA_EXCEEDED": "Sie haben die maximale Anzahl an Artikeln auf Ihrer Merkliste erreicht. Es können maximal 5 Artikel gespeichert werden.",
+    "WATCHLIST_QUOTA_EXCEEDED": "Sie haben die maximale Anzahl an Artikeln auf Ihrer Merkliste erreicht. Wechseln Sie in einen höheren Tarif, um mehr Objekte zu speichern.",
     "SEARCH_FILTER_QUOTA_EXCEEDED": "Sie haben die maximale Anzahl aktiver Suchaufträge für Ihren Account erreicht.",
     "STRIPE_CUSTOMER_ALREADY_EXISTS": "Sie haben bereits ein aktives Abonnement. Bitte nutzen Sie das Kundenportal zur Verwaltung.",
     "STRIPE_CUSTOMER_DOES_NOT_EXIST": "Es wurde kein bestehendes Abonnement gefunden. Bitte starten Sie einen neuen Checkout.",

@@ -172,9 +172,7 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                 </div>
                 {!isPending && !error && (
                     <span className={cn(MONO_LABEL_CLASS, "text-ink")}>
-                        {t("searchFilters.matchesCount", {
-                            count: totalProducts,
-                        })}
+                        {t("searchFilters.matchesCount", { count: totalProducts })}
                     </span>
                 )}
             </div>
