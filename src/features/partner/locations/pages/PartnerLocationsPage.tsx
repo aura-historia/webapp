@@ -86,7 +86,7 @@ export function PartnerLocationsPage() {
                     key={`${partyId}:${attempt}`}
                     scope={{ viewerCacheKey: user.userId, partyId }}
                     organizationName={party?.name}
-                    header={({ openCreate, accessLost }) => (
+                    renderHeader={({ openCreate, accessLost }) => (
                         <PartnerOrganizationBar
                             partyId={partyId}
                             party={party}
