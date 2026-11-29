@@ -5,7 +5,6 @@ import { Trans, useTranslation } from "react-i18next";
 import {
     ADMIN_APPLICATION_STATE_KEYS,
     ADMIN_CONTENT_NOTICE_STATE_KEYS,
-    ADMIN_INGESTION_METHOD_KEYS,
     ADMIN_LISTING_AVAILABILITY_KEYS,
     ADMIN_LISTING_LIFECYCLE_KEYS,
     ADMIN_USER_TIER_KEYS,
@@ -83,7 +82,7 @@ type Total = {
 const PHONE_COLUMNS = 2;
 const DESKTOP_COLUMNS = 3;
 /** One tile per entry of `totals` in `OverviewContent`; the loading skeleton mirrors it. */
-const TOTAL_TILE_COUNT = 7;
+const TOTAL_TILE_COUNT = 9;
 
 /**
  * A last tile that would sit alone in its row spans the row, so it does not leave a lone tile
@@ -273,8 +272,26 @@ function OverviewContent({
             id: "users",
             label: t("adminOverview.users.title"),
             value: users.total,
-            detail: counted("adminOverview.totals.administrators", users.byRole.admin),
+            detail: t("adminOverview.totals.usersDetail", {
+                count: users.signupsLast7Days,
+                signups: format(users.signupsLast7Days),
+                consent: format(users.withMarketingConsent),
+            }),
             to: "/$lng/admin/users",
+        },
+        {
+            id: "saved-searches",
+            label: t("adminOverview.savedSearches.title"),
+            value: overview.searchFilters.active,
+            detail: t("adminOverview.totals.activeSavedSearches"),
+            to: "/$lng/admin/saved-searches",
+        },
+        {
+            id: "watchlist",
+            label: t("adminOverview.watchlist.title"),
+            value: overview.watchlist.activeEntries,
+            detail: t("adminOverview.totals.activeEntries"),
+            to: "/$lng/admin/watchlist",
         },
         {
             id: "applications",
@@ -357,7 +374,7 @@ function OverviewContent({
                     {t("adminOverview.breakdown")}
                 </h2>
                 <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
-                    {/* Users and listing sources share a column beside the taller applications panel. */}
+                    {/* Users and content notices share a column beside the taller applications panel. */}
                     <div className="flex min-w-0 flex-col gap-5">
                         <Panel id="users" title={t("adminOverview.users.title")}>
                             <CountGroup
@@ -366,75 +383,6 @@ function OverviewContent({
                                     t(`adminOverview.users.tiers.${key}`),
                                 )}
                                 base={users.total}
-                                format={format}
-                            />
-                        </Panel>
-
-                        <Panel id="listing-sources" title={t("adminOverview.listingSources.title")}>
-                            <CountGroup
-                                title={t("adminOverview.listingSources.methodAssignments")}
-                                rows={[
-                                    ...rowsFor(
-                                        listingSources.methodAssignments,
-                                        ADMIN_INGESTION_METHOD_KEYS,
-                                        (key) => t(`adminOverview.listingSources.methods.${key}`),
-                                    ),
-                                    {
-                                        id: "withoutIngestionMethod",
-                                        label: t(
-                                            "adminOverview.listingSources.withoutIngestionMethod",
-                                        ),
-                                        value: listingSources.withoutIngestionMethod,
-                                        remainder: true,
-                                    },
-                                ]}
-                                base={listingSources.total}
-                                format={format}
-                            />
-                            <p className="text-xs leading-normal text-ink-muted">
-                                {t("adminOverview.listingSources.overlapNote")}
-                            </p>
-                        </Panel>
-                    </div>
-
-                    {/* Applications and content notices share the second column. */}
-                    <div className="flex min-w-0 flex-col gap-5">
-                        <Panel id="applications" title={t("adminOverview.applications.label")}>
-                            {awaitingReview > 0 && (
-                                <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
-                                    <p className="flex items-center gap-2.5 text-sm">
-                                        <AdminMark tone="brass" />
-                                        <span>
-                                            <Trans
-                                                i18nKey="adminOverview.applications.awaitingReview"
-                                                count={awaitingReview}
-                                                values={{ value: format(awaitingReview) }}
-                                                components={{
-                                                    strong: (
-                                                        <strong className="font-semibold tabular-nums" />
-                                                    ),
-                                                }}
-                                            />
-                                        </span>
-                                    </p>
-                                    <Link
-                                        to="/$lng/admin/partnership-applications"
-                                        params={{ lng: language }}
-                                        className={cn(ADMIN_SMALL_PRIMARY_CLASS, "h-9 px-3.5")}
-                                    >
-                                        {t("adminOverview.applications.review")}
-                                    </Link>
-                                </div>
-                            )}
-                            <CountGroup
-                                title={t("adminOverview.applications.byState")}
-                                rows={rowsFor(
-                                    applicationStates,
-                                    ADMIN_APPLICATION_STATE_KEYS,
-                                    (key) => t(`adminOverview.applications.states.${key}`),
-                                    (key) => APPLICATION_MARKS[key],
-                                )}
-                                base={partnershipApplications.total}
                                 format={format}
                             />
                         </Panel>
@@ -477,6 +425,49 @@ function OverviewContent({
                                     () => "hollow",
                                 )}
                                 base={contentNotices.total}
+                                format={format}
+                            />
+                        </Panel>
+                    </div>
+
+                    {/* Applications take the second column. */}
+                    <div className="flex min-w-0 flex-col gap-5">
+                        <Panel id="applications" title={t("adminOverview.applications.label")}>
+                            {awaitingReview > 0 && (
+                                <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
+                                    <p className="flex items-center gap-2.5 text-sm">
+                                        <AdminMark tone="brass" />
+                                        <span>
+                                            <Trans
+                                                i18nKey="adminOverview.applications.awaitingReview"
+                                                count={awaitingReview}
+                                                values={{ value: format(awaitingReview) }}
+                                                components={{
+                                                    strong: (
+                                                        <strong className="font-semibold tabular-nums" />
+                                                    ),
+                                                }}
+                                            />
+                                        </span>
+                                    </p>
+                                    <Link
+                                        to="/$lng/admin/partnership-applications"
+                                        params={{ lng: language }}
+                                        className={cn(ADMIN_SMALL_PRIMARY_CLASS, "h-9 px-3.5")}
+                                    >
+                                        {t("adminOverview.applications.review")}
+                                    </Link>
+                                </div>
+                            )}
+                            <CountGroup
+                                title={t("adminOverview.applications.byState")}
+                                rows={rowsFor(
+                                    applicationStates,
+                                    ADMIN_APPLICATION_STATE_KEYS,
+                                    (key) => t(`adminOverview.applications.states.${key}`),
+                                    (key) => APPLICATION_MARKS[key],
+                                )}
+                                base={partnershipApplications.total}
                                 format={format}
                             />
                         </Panel>

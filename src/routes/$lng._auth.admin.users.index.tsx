@@ -10,7 +10,7 @@ import {
     withoutAdminUserSelection,
 } from "@/features/admin/user-management/lib/adminUserSearch.ts";
 
-export const Route = createFileRoute("/$lng/_auth/admin/users")({
+export const Route = createFileRoute("/$lng/_auth/admin/users/")({
     validateSearch: validateAdminUserSearch,
     loaderDeps: ({ search }) => withoutAdminUserSelection(search),
     // The backend enforces admin authorization; prefetch failures fall back to the client query.

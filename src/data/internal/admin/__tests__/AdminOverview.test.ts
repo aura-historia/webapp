@@ -11,7 +11,11 @@ describe("mapToAdminOverview", () => {
             total: 12,
             byTier: { free: 9, pro: 2, ultimate: 1 },
             byRole: { user: 11, admin: 1 },
+            withMarketingConsent: 4,
+            signupsLast7Days: 3,
         });
+        expect(overview.searchFilters).toEqual({ active: 7 });
+        expect(overview.watchlist).toEqual({ activeEntries: 19 });
         expect(overview.partnershipApplications.byState.rejected).toBe(0);
         expect(overview.parties.total).toBe(0);
         expect(overview.partnerships.total).toBe(2);
@@ -19,18 +23,11 @@ describe("mapToAdminOverview", () => {
         expect(overview.productListings.activeWithoutAvailability).toBe(2);
     });
 
-    it("keeps overlapping method assignments separate from the distinct source total", () => {
+    it("keeps the sources without an ingestion method for the listing sources tile", () => {
         const overview = mapToAdminOverview(adminOverviewFixture);
 
-        expect(overview.listingSources.total).toBe(3);
-        expect(overview.listingSources.withoutIngestionMethod).toBe(1);
-        // 4 assignments across 3 sources: values are passed through, never normalised.
-        expect(overview.listingSources.methodAssignments).toEqual({
-            webCrawl: 2,
-            shopify: 1,
-            woocommerce: 0,
-            partnerApi: 1,
-        });
+        // The method breakdown lives on the listing source statistics, not on the overview.
+        expect(overview.listingSources).toEqual({ total: 3, withoutIngestionMethod: 1 });
     });
 
     it("maps content notice counts and ignores states it does not know yet", () => {

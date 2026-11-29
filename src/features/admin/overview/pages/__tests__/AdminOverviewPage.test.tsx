@@ -71,9 +71,13 @@ describe("AdminOverviewPage", () => {
         expect(within(summaryTile("adminOverview.users.title")).getByText("12")).toBeTruthy();
         expect(
             within(summaryTile("adminOverview.users.title")).getByText(
-                t("adminOverview.totals.administrators", { count: 1, value: "1" }),
+                t("adminOverview.totals.usersDetail", { count: 3, signups: "3", consent: "4" }),
             ),
         ).toBeTruthy();
+        expect(
+            within(summaryTile("adminOverview.savedSearches.title")).getByText("7"),
+        ).toBeTruthy();
+        expect(within(summaryTile("adminOverview.watchlist.title")).getByText("19")).toBeTruthy();
         expect(
             within(summaryTile("adminOverview.applications.label")).getByText(
                 t("adminOverview.totals.awaitingReview", { count: 3, value: "3" }),
@@ -172,10 +176,10 @@ describe("AdminOverviewPage", () => {
 
         const totals = screen.getByRole("list", { name: t("adminOverview.summary.label") });
         const tiles = within(totals).getAllByRole("listitem");
-        expect(tiles).toHaveLength(7);
-        // Seven tiles: the last would sit alone in the second column on phones, the third on desktop.
-        expect(tiles[6]).toHaveClass("col-span-2", "md:col-span-3");
-        for (const tile of tiles.slice(0, 6)) {
+        expect(tiles).toHaveLength(9);
+        // Nine tiles: the last sits alone on phones (two columns), but fills the third row on desktop.
+        expect(tiles[8]).toHaveClass("col-span-2", "md:col-span-1");
+        for (const tile of tiles.slice(0, 8)) {
             expect(tile.className).not.toMatch(/col-span/);
         }
     });
@@ -197,21 +201,17 @@ describe("AdminOverviewPage", () => {
         ).toBe("/de/admin/content-notices");
     });
 
-    it("shows overlapping method assignments without summing them into a source total", () => {
+    it("leaves the ingestion methods to the listing source statistics", () => {
         renderLoaded();
 
         expect(
-            within(summaryTile("adminOverview.listingSources.title")).getByText("3"),
+            within(summaryTile("adminOverview.listingSources.title")).getByText(
+                t("adminOverview.totals.withoutIngestionMethod", { count: 1, value: "1" }),
+            ),
         ).toBeTruthy();
-        const sources = card("adminOverview.listingSources.title");
-        // Three sources, four assignments: no summed figure appears.
-        expect(within(sources).queryByText("4")).toBeNull();
-        expect(countFor(sources, "adminOverview.listingSources.methods.webCrawl")).toBe("2");
-        expect(countFor(sources, "adminOverview.listingSources.methods.partnerApi")).toBe("1");
-        expect(countFor(sources, "adminOverview.listingSources.withoutIngestionMethod")).toBe("1");
         expect(
-            within(sources).getByText(t("adminOverview.listingSources.overlapNote")),
-        ).toBeTruthy();
+            screen.queryByRole("region", { name: t("adminOverview.listingSources.title") }),
+        ).toBeNull();
     });
 
     it("links every total to its admin section, and no panel carries a section link", () => {
@@ -219,6 +219,8 @@ describe("AdminOverviewPage", () => {
 
         const tiles: [string, string][] = [
             ["adminOverview.users.title", "/de/admin/users"],
+            ["adminOverview.savedSearches.title", "/de/admin/saved-searches"],
+            ["adminOverview.watchlist.title", "/de/admin/watchlist"],
             ["adminOverview.applications.label", "/de/admin/partnership-applications"],
             ["adminOverview.partnerships.title", "/de/admin/partnerships"],
             ["adminOverview.parties.title", "/de/admin/parties"],
@@ -230,7 +232,6 @@ describe("AdminOverviewPage", () => {
             expect(within(summaryTile(key)).getByRole("link").getAttribute("href")).toBe(href);
         }
         expect(within(card("adminOverview.users.title")).queryByRole("link")).toBeNull();
-        expect(within(card("adminOverview.listingSources.title")).queryByRole("link")).toBeNull();
         expect(within(card("adminOverview.productListings.title")).queryByRole("link")).toBeNull();
     });
 

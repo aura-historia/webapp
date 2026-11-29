@@ -14,6 +14,12 @@ vi.mock("../../components/AdminUserDetailDialog.tsx", () => ({
 vi.mock("../../components/AdminUserSecurityControls.tsx", () => ({
     AdminUserSecurityControls: () => null,
 }));
+// The switch's links need a router; its own tests cover them.
+vi.mock("@/features/admin/common/components/AdminSectionViews.tsx", () => ({
+    AdminSectionViews: ({ section, current }: { section: string; current: string }) => (
+        <nav aria-label="section views" data-section={section} data-current={current} />
+    ),
+}));
 
 const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
 
@@ -68,6 +74,11 @@ describe("AdminUsersPage", () => {
         expect(
             screen.getByRole("heading", { level: 1, name: t("adminUsers.pageTitle") }),
         ).toBeInTheDocument();
+        // Users has a directory and statistics, so the switch sits under the title.
+        expect(screen.getByRole("navigation", { name: "section views" })).toHaveAttribute(
+            "data-current",
+            "directory",
+        );
         expect(screen.getByRole("status")).toHaveTextContent(
             t("adminCommon.result.loadedOfTotal", { loaded: "2", total: "12.480" }),
         );

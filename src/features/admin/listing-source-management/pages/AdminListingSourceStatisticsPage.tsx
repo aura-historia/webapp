@@ -2,12 +2,17 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
+import type { ListingIngestionMethodData } from "@/client";
 import {
     ADMIN_LISTING_SOURCE_PRESENCE_KEYS,
     ADMIN_LISTINGS_PER_SOURCE_KEYS,
     type AdminListingSourceGroupStatistics,
     type AdminListingSourceOverview,
 } from "@/data/internal/admin/AdminListingSourceOverview.ts";
+import {
+    ADMIN_INGESTION_METHOD_KEYS,
+    type AdminIngestionMethodKey,
+} from "@/data/internal/admin/AdminOverview.ts";
 import {
     ADMIN_SOURCE_TYPE_KEYS,
     type AdminSourceTypeKey,
@@ -58,8 +63,16 @@ const LISTING_SOURCE_TYPE: Record<AdminSourceTypeKey, ListingSourceType> = {
     auctionPlatform: "AUCTION_PLATFORM",
 };
 
+const INGESTION_METHOD: Record<AdminIngestionMethodKey, ListingIngestionMethodData> = {
+    webCrawl: "WEB_CRAWL",
+    shopify: "SHOPIFY",
+    woocommerce: "WOOCOMMERCE",
+    partnerApi: "PARTNER_API",
+};
+
 type DirectoryFilter = {
     readonly listingSourceType?: ListingSourceType;
+    readonly ingestionMethod?: ListingIngestionMethodData;
     readonly country?: ReturnType<typeof parseCountryCode>;
     readonly platformTechnology?: string;
 };
@@ -202,6 +215,7 @@ function Breakdown({
     showAllLabel,
     language,
     format,
+    wide = false,
 }: {
     readonly id: string;
     readonly title: string;
@@ -209,17 +223,26 @@ function Breakdown({
     readonly rows: readonly BreakdownRow[];
     readonly remainder: BreakdownRow;
     readonly total: number;
-    readonly showAllLabel: string;
+    /** Needed when there can be more rows than the collapsed list shows. */
+    readonly showAllLabel?: string;
     readonly language: string;
     readonly format: StatisticsFormat;
+    /** Two columns of rows from 768px, for a panel across the block. */
+    readonly wide?: boolean;
 }) {
     const { t } = useTranslation();
     const [expanded, setExpanded] = useState(false);
     const listId = `admin-statistics-${id}-rows`;
     const shown = expanded ? rows : rows.slice(0, COLLAPSED_ROWS);
     return (
-        <AdminStatPanel id={id} title={title} note={note}>
-            <ul id={listId} className="border-t border-line">
+        <AdminStatPanel id={id} title={title} note={note} className={cn(wide && "lg:col-span-2")}>
+            <ul
+                id={listId}
+                className={cn(
+                    "grid grid-cols-1 gap-x-7 border-t border-line",
+                    wide && "md:grid-cols-2",
+                )}
+            >
                 {[...shown, remainder].map((row) => {
                     const content = (
                         <AdminShareRowContent
@@ -260,7 +283,7 @@ function Breakdown({
                     );
                 })}
             </ul>
-            {rows.length > COLLAPSED_ROWS && (
+            {rows.length > COLLAPSED_ROWS && showAllLabel && (
                 <button
                     type="button"
                     aria-expanded={expanded}
@@ -353,6 +376,27 @@ function SourcesBlock({
                     })}
                     language={language}
                     format={format}
+                />
+                <Breakdown
+                    id="methods"
+                    title={t("adminStatistics.listingSources.byMethod")}
+                    note={t("adminStatistics.listingSources.methodNote")}
+                    rows={ADMIN_INGESTION_METHOD_KEYS.map((key) => ({
+                        id: key,
+                        label: t(`adminStatistics.listingSources.methods.${key}`),
+                        value: sources.methodAssignments[key],
+                        filter: { ingestionMethod: INGESTION_METHOD[key] },
+                    }))}
+                    remainder={{
+                        id: "withoutIngestionMethod",
+                        label: t("adminStatistics.listingSources.withoutMethod"),
+                        value: sources.withoutIngestionMethod,
+                        remainder: true,
+                    }}
+                    total={sources.total}
+                    language={language}
+                    format={format}
+                    wide
                 />
             </div>
         </AdminStatisticsBlock>

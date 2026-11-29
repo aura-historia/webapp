@@ -1,5 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
+    BellRing,
+    Bookmark,
     Building2,
     Check,
     ChevronDown,
@@ -29,6 +31,8 @@ import { cn } from "@/lib/utils.ts";
 export type AdminSectionRoute =
     | "/$lng/admin/overview"
     | "/$lng/admin/users"
+    | "/$lng/admin/saved-searches"
+    | "/$lng/admin/watchlist"
     | "/$lng/admin/partnership-applications"
     | "/$lng/admin/partnerships"
     | "/$lng/admin/parties"
@@ -61,6 +65,22 @@ export const ADMIN_NAV_GROUPS: readonly AdminNavGroup[] = [
                 icon: LayoutGrid,
             },
             { to: "/$lng/admin/users", labelKey: "adminNavigation.items.users", icon: Users },
+        ],
+    },
+    {
+        id: "activity",
+        labelKey: "adminNavigation.groups.activity",
+        items: [
+            {
+                to: "/$lng/admin/saved-searches",
+                labelKey: "adminNavigation.items.savedSearches",
+                icon: BellRing,
+            },
+            {
+                to: "/$lng/admin/watchlist",
+                labelKey: "adminNavigation.items.watchlist",
+                icon: Bookmark,
+            },
         ],
     },
     {

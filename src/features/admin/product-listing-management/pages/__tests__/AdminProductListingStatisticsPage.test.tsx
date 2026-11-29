@@ -106,6 +106,31 @@ describe("AdminProductListingStatisticsPage", () => {
         ).toEqual(["842.7", "96", "512", "2,140"]); // the glyph column is hidden like its header
     });
 
+    it("shows the catalogue counts as possibly estimated, and availability shares by scope", () => {
+        renderWith({ data: mapToAdminProductListingOverview(productListingOverviewFixture) });
+        const catalogue = region("adminStatistics.productListings.catalogue");
+
+        expect(within(catalogue).getByText(t("adminStatistics.live"))).toBeTruthy();
+        expect(
+            within(catalogue).getByText(t("adminStatistics.productListings.estimated")),
+        ).toBeTruthy();
+        expect(within(catalogue).getByText("2,184,305")).toBeTruthy();
+        const active = screen.getByRole("list", {
+            name: t("adminStatistics.productListings.activeAvailability"),
+        });
+        expect(within(active).getAllByRole("listitem").at(-1)).toHaveTextContent(
+            t("adminOverview.productListings.activeWithoutAvailability"),
+        );
+        expect(rowText(active, t("adminOverview.productListings.availability.soldOut"))).toContain(
+            "231,877",
+        );
+
+        const shares = region("adminStatistics.productListings.byAvailability");
+        expect(
+            rowText(shares, t("adminOverview.productListings.availability.available")),
+        ).toContain("53.9%");
+    });
+
     it("says when the figures come from a sample", () => {
         renderWith({
             data: mapToAdminProductListingOverview({

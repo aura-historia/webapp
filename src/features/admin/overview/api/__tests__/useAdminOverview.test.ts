@@ -35,7 +35,7 @@ describe("useAdminOverview", () => {
         expect(api.overview).toHaveBeenCalledWith(
             expect.objectContaining({ cache: "no-store", signal: expect.any(AbortSignal) }),
         );
-        expect(result.current.data?.listingSources.methodAssignments.webCrawl).toBe(2);
+        expect(result.current.data?.searchFilters.active).toBe(7);
         expect(client.getQueryData(ADMIN_OVERVIEW_QUERY_KEY)).toBe(result.current.data);
     });
 

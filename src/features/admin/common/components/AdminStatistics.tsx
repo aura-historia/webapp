@@ -320,6 +320,7 @@ export function AdminShareRowContent({
     code,
     mono = false,
     value,
+    percent,
     share,
     remainder = false,
     trailing,
@@ -330,6 +331,8 @@ export function AdminShareRowContent({
     /** Show the label itself in mono (platform technology codes). */
     readonly mono?: boolean;
     readonly value: string;
+    /** The row's share as text, shown in mono before the value. */
+    readonly percent?: string;
     readonly share: number;
     readonly remainder?: boolean;
     readonly trailing?: ReactNode;
@@ -353,6 +356,11 @@ export function AdminShareRowContent({
                     )}
                 </span>
                 <span className="inline-flex shrink-0 items-baseline gap-2">
+                    {percent && (
+                        <span className="font-mono text-[11px] text-ink-muted tabular-nums">
+                            {percent}
+                        </span>
+                    )}
                     <span className="font-serif text-lg tabular-nums lining-nums">{value}</span>
                     {trailing}
                 </span>
@@ -380,7 +388,7 @@ export type SplitSegment = {
     readonly tone: AdminMarkTone | "brassFill" | "line";
 };
 
-const SEGMENT_CLASS: Record<SplitSegment["tone"], string> = {
+export const SEGMENT_CLASS: Record<SplitSegment["tone"], string> = {
     ink: "bg-ink",
     muted: "bg-ink-muted",
     brassFill: "bg-brass",
@@ -443,7 +451,8 @@ export function AdminSplitBar({ segments }: { readonly segments: readonly SplitS
 // ─── Distribution table ─────────────────────────────────────────────────────
 
 export type DistributionGlyph = {
-    readonly p10: number;
+    /** Without it (counts per user or per search), the span runs from the median to P90. */
+    readonly p10?: number;
     readonly median: number;
     readonly p90: number;
     readonly mean: number;
@@ -464,7 +473,10 @@ function glyphStyle(glyph: DistributionGlyph) {
     const scale = glyph.p90 * 1.15 || 1;
     const at = (value: number) => `${Math.min((value / scale) * 100, 100).toFixed(1)}%`;
     return {
-        spread: { left: at(glyph.p10), width: at(glyph.p90 - glyph.p10) },
+        spread: {
+            left: at(glyph.p10 ?? glyph.median),
+            width: at(glyph.p90 - (glyph.p10 ?? glyph.median)),
+        },
         median: { left: at(glyph.median) },
         mean: { left: at(glyph.mean) },
     };
@@ -488,8 +500,12 @@ function Glyph({ glyph }: { readonly glyph: DistributionGlyph }) {
     );
 }
 
-/** The glyph's key: P10–P90 span, median tick, mean dot. */
-export function AdminDistributionLegend() {
+/** The glyph's key: P10–P90 (or median–P90) span, median tick, mean dot. */
+export function AdminDistributionLegend({
+    spread = "p10",
+}: {
+    readonly spread?: "p10" | "median";
+} = {}) {
     const { t } = useTranslation();
     return (
         <span
@@ -498,7 +514,9 @@ export function AdminDistributionLegend() {
         >
             <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-[18px] rounded-pill bg-line-strong" />
-                {t("adminStatistics.legend.spread")}
+                {spread === "p10"
+                    ? t("adminStatistics.legend.spread")
+                    : t("adminStatistics.legend.upperSpread")}
             </span>
             <span className="inline-flex items-center gap-1.5">
                 <span className="h-3 w-0.5 bg-ink" />
@@ -521,75 +539,80 @@ export function AdminDistributionTable({
     firstColumn,
     columns,
     rows,
+    compact = false,
 }: {
     /** Accessible name of the table. */
     readonly label: string;
     readonly firstColumn: string;
     readonly columns: readonly string[];
     readonly rows: readonly DistributionRow[];
+    /** Always the stacked rows, for a half-width panel. */
+    readonly compact?: boolean;
 }) {
     const hasGlyph = rows.some((row) => row.glyph);
     const headClass = cn(MONO_LABEL_CLASS, "pb-2.5 font-normal");
     return (
         <>
-            <div className="hidden md:block">
-                <table aria-label={label} className="w-full border-collapse">
-                    <thead>
-                        <tr className="border-b border-line">
-                            <th scope="col" className={cn(headClass, "text-left")}>
-                                {firstColumn}
-                            </th>
-                            {hasGlyph && <td className="w-[220px] pb-2.5" aria-hidden="true" />}
-                            {columns.map((column) => (
-                                <th
-                                    key={column}
-                                    scope="col"
-                                    className={cn(headClass, "w-24 text-right lg:w-28")}
-                                >
-                                    {column}
+            {!compact && (
+                <div className="hidden md:block">
+                    <table aria-label={label} className="w-full border-collapse">
+                        <thead>
+                            <tr className="border-b border-line">
+                                <th scope="col" className={cn(headClass, "text-left")}>
+                                    {firstColumn}
                                 </th>
-                            ))}
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {rows.map((row) => (
-                            <tr key={row.id} className="border-b border-line-subtle">
-                                <th
-                                    scope="row"
-                                    className={cn(
-                                        "py-3 text-left text-sm font-normal",
-                                        row.sub ? "pl-5 text-ink-secondary" : "text-ink",
-                                    )}
-                                >
-                                    <span className="flex flex-col gap-0.5">
-                                        {row.label}
-                                        {row.unit && (
-                                            <span className="text-xs text-ink-muted">
-                                                {row.unit}
-                                            </span>
-                                        )}
-                                    </span>
-                                </th>
-                                {hasGlyph && (
-                                    // Decoration only, like its header cell: the figures carry the meaning.
-                                    <td aria-hidden="true" className="py-3 pr-6">
-                                        {row.glyph && <Glyph glyph={row.glyph} />}
-                                    </td>
-                                )}
-                                {row.cells.map((cell, index) => (
-                                    <td
-                                        key={columns[index]}
-                                        className="py-3 text-right font-serif text-lg tabular-nums lining-nums"
+                                {hasGlyph && <td className="w-[220px] pb-2.5" aria-hidden="true" />}
+                                {columns.map((column) => (
+                                    <th
+                                        key={column}
+                                        scope="col"
+                                        className={cn(headClass, "w-24 text-right lg:w-28")}
                                     >
-                                        {cell}
-                                    </td>
+                                        {column}
+                                    </th>
                                 ))}
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-            <ul aria-label={label} className="border-t border-line md:hidden">
+                        </thead>
+                        <tbody>
+                            {rows.map((row) => (
+                                <tr key={row.id} className="border-b border-line-subtle">
+                                    <th
+                                        scope="row"
+                                        className={cn(
+                                            "py-3 text-left text-sm font-normal",
+                                            row.sub ? "pl-5 text-ink-secondary" : "text-ink",
+                                        )}
+                                    >
+                                        <span className="flex flex-col gap-0.5">
+                                            {row.label}
+                                            {row.unit && (
+                                                <span className="text-xs text-ink-muted">
+                                                    {row.unit}
+                                                </span>
+                                            )}
+                                        </span>
+                                    </th>
+                                    {hasGlyph && (
+                                        // Decoration only, like its header cell: the figures carry the meaning.
+                                        <td aria-hidden="true" className="py-3 pr-6">
+                                            {row.glyph && <Glyph glyph={row.glyph} />}
+                                        </td>
+                                    )}
+                                    {row.cells.map((cell, index) => (
+                                        <td
+                                            key={columns[index]}
+                                            className="py-3 text-right font-serif text-lg tabular-nums lining-nums"
+                                        >
+                                            {cell}
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+            <ul aria-label={label} className={cn("border-t border-line", !compact && "md:hidden")}>
                 {rows.map((row) => (
                     <li
                         key={row.id}

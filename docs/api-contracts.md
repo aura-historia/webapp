@@ -10,13 +10,13 @@ admin workflows in [admin workflows](admin-workflows.md).
   (`public/partner-products.openapi.json`) from the same pinned contract, `openapi/swagger.yaml`.
   Generation never fetches a moving contract. Never hand-edit either output.
 - The pinned capture is the complete backend `docs/swagger.yaml` at `develop`
-  `16ac2192594a6a97c609d902de52fc5e08a9ba00` (2026-11-29,
-  [backend#3182](https://github.com/aura-historia/backend/pull/3182)). Git blob
-  `8c19ae49bcf6daf0c54c0615bca311027f747dc7`; file SHA-256
-  `25ba2fbe42ae0e96230bf611f1db5f7f4ddf39b467428ba7a7419f6391ee5887`; canonical parsed-JSON
+  `dd5d946566eeb1e8082660d5f0e503515b58d072` (2026-11-29; its last contract change is
+  [backend#3199](https://github.com/aura-historia/backend/pull/3199)). Git blob
+  `30a9f6872c1c8ee5a376abe5f7dfcc49ac1bb48b`; file SHA-256
+  `8921e4d2a71162c8248a30e079bff5813f3857ca989a913957291e3ccdbadf5e`; canonical parsed-JSON
   SHA-256 (recorded as `x-source-contract-sha256` in the partner reference):
-  `3e91e7b5d9c0339a8aeece7e88bce769f60549309bd85c7653f5f2523a94e5d1`. It replaces the
-  `97f4d03d` capture (2026-11-23).
+  `468d48facb6b09cfeb356da269e3346f0d3765caf9fddac0d62c5ca9fc25324c`. It replaces the
+  `16ac2192` capture (2026-11-29).
 - Every REST operation lives under `/v1/...` on `https://api.aura-historia.com` (production) and
   `https://api.stage.aura-historia.com`; `/api/v1/...` is gone without aliases
   ([backend#2216](https://github.com/aura-historia/backend/issues/2216)). The generated client and
@@ -41,7 +41,43 @@ admin workflows in [admin workflows](admin-workflows.md).
   Treat the sentence as stale until the backend corrects it. A duplicate Shopify domain answers
   with the same `409 CONFLICT` as a concurrent edit, so the form cannot tell them apart and
   reports both as "changed elsewhere".
-- Changes against the previous pin (`97f4d03d`, 2026-11-23), with their decisions:
+- Changes against the previous pin (`16ac2192`, 2026-11-29), with their decisions:
+  - **Admin user, saved-search and watchlist overviews**
+    ([backend#3192](https://github.com/aura-historia/backend/issues/3192),
+    [#1413](https://github.com/aura-historia/webapp/issues/1413)): new
+    `GET /v1/admin/users/overview` (`getAdminUserOverview`, all live),
+    `GET /v1/admin/search-filters/overview` (`getAdminSearchFilterOverview`, live plus the stored
+    `matchStatistics`) and `GET /v1/admin/watchlist/overview` (`getAdminWatchlistOverview`, live
+    plus the stored `alerts`), with the same access, `no-store` and problems as the other section
+    overviews. `getAdminOverview` adds `users.withMarketingConsent`, `users.signupsLast7Days`,
+    `searchFilters.active` and `watchlist.activeEntries`; `getAdminListingSourceOverview` adds
+    `sources.withoutIngestionMethod` and `sources.methodAssignments`; `getAdminProductListingOverview`
+    adds `counts` (the overview's `productListings`, estimated above about 100,000 listings) and
+    `coverage.byAvailability`. Decisions: `mapToAdminUserOverview`, `mapToAdminSearchFilterOverview`
+    and `mapToAdminWatchlistOverview` (`src/data/internal/admin/`) apply the statistics checks
+    above and also reject windows where a shorter one counts more than a longer one, more users
+    with both features than with one (the "only" parts are derived), an integration without a
+    `host`, and a matching run status other than `RUNNING`, `COMPLETED` or `INTERRUPTED`. An
+    integration is identified by its verified `host`; its self-asserted `name` is only ever shown
+    quoted under the host. `usersAtQuota` is shown as sent: the API counts `0` for a tier without a
+    limit, and the client does not guess the limits. The stored parts are optional and their
+    absence is "Not calculated yet". The overview no longer maps or shows `methodAssignments`;
+    Listing sources · Statistics shows them from its own endpoint, and Product listings · Statistics
+    shows `counts` and the availability shares from its own. The query keys sit under the
+    overview's key.
+  - **Provider location on the public profile** (backend#3186, breaking for `GET
+    /v1/party-locations`): `PublicPartyLocationData` drops `label` and adds required `roles` and an
+    optional `attribution`; `getPublicListingSourceBySlug` returns `PublicListingSourceProfileData`,
+    the card plus an optional `location`. Decisions: `mapToPublicPartyLocation` no longer maps a
+    label (nothing showed it) and maps `roles`, dropping values it does not know. `attribution` and
+    the profile `location` are generated only; a screen that shows such geography must show its
+    attribution beside it.
+  - **Public listing source filters** (backend#3185): `searchPublicListingSources` accepts
+    repeatable `type` and single `country` and `subdivision`, and `PublicListingSourceData` carries a
+    required `type` and optional `country` and `subdivision`. Generated only: the provider search
+    and `mapPublicListingSource` do not use them yet.
+- The MCP tool snapshot is re-synced to the same commit (see "MCP tool snapshot").
+- Changes adopted with the `16ac2192` capture (against `97f4d03d`, 2026-11-23), with their decisions:
   - **Admin ListingSource and ProductListing overviews**
     ([backend#3181](https://github.com/aura-historia/backend/issues/3181),
     [#1408](https://github.com/aura-historia/webapp/issues/1408)): new
@@ -633,15 +669,22 @@ To adopt a backend revision:
   and it is the same for production and stage (backend `docs/mcp.md`, "Tool snapshot"). The sync
   keeps `name`, `description`, `inputSchema`, `annotations` and `_meta` and drops the output
   schemas, which make up most of the 710 KB. Never hand-edit the result.
-- The synced capture is backend `develop` `16ac2192594a6a97c609d902de52fc5e08a9ba00` (2026-11-29),
+- The synced capture is backend `develop` `dd5d946566eeb1e8082660d5f0e503515b58d072` (2026-11-29),
   the same commit as the pinned `openapi/swagger.yaml`. Git blob
+  `eed59b010b35d496b818b84f8ad1cfe56da3a52b`; file SHA-256
+  `9d076da5743be2febf3cf77a3158e5a2d657a64c4534622459b92078c3895ed2`. Same 37 tools, 11 of them
+  public, with the same names. `searchPublicListingSources` gains the `type`, `country` and
+  `subdivision` arguments of backend#3185, and `getPublicListingSourceBySlug` describes the
+  provider profile with its location (backend#3186); the admin overviews are no MCP tools.
+- The capture before was backend `develop` `16ac2192594a6a97c609d902de52fc5e08a9ba00` (2026-11-29),
+  the same commit as the pinned `openapi/swagger.yaml` then. Git blob
   `61e2f773d01ae518eabebf318a9e03e2cdbc58d9`; file SHA-256
   `aec9f1fea8a8011f233d34ac258b599c9d480308f3c4beb7d1bf8efb637d3def`. Same 37 tools, 11 of them
   public, with the same names and arguments. Only descriptions changed: the `availability` and
   `orderability` arguments of the search and saved-search tools say that sold-out, out-of-stock
   and unavailable listings are no longer in search, and `getSimilarProductListings` describes the
   empty result for listings that are not for sale.
-- The capture before was backend `338af42f64870999c515a33221ef96df8beb7ed7` (2026-11-13, the head
+- The capture before that was backend `338af42f64870999c515a33221ef96df8beb7ed7` (2026-11-13, the head
   of [backend#2933](https://github.com/aura-historia/backend/pull/2933), the same commit as the
   pinned `openapi/swagger.yaml`). Git blob `6c7a8c771ce47706e20ca0b9d6602410cbb3b8a6`; file SHA-256
   `a7ea5b229b546f515053a76af93a26b981c9c620b6fe0233d21736478d310a99`. Same 37 tools, 11 of them
@@ -651,7 +694,7 @@ To adopt a backend revision:
   12 tools of the previous capture plus the four saved-search tools that return listing-source
   cards ([backend#2902](https://github.com/aura-historia/backend/pull/2902)). Re-sync with the
   swagger once backend#2933 merges.
-- The capture before that was backend `develop` `e4b385bb76ca09ef25ea05e29e0e57048911b6d6` (2026-11-11,
+- An earlier capture was backend `develop` `e4b385bb76ca09ef25ea05e29e0e57048911b6d6` (2026-11-11,
   [backend#2901](https://github.com/aura-historia/backend/pull/2901)). Git blob
   `8147716558c42f4d666164791ef81a9147d5a681`; file SHA-256
   `d7d8f4258561994746abfc0f5e2f9a51572a21c9c2a23e46e49e599b7c8bc2db`. Same 37 tools, 11 of them

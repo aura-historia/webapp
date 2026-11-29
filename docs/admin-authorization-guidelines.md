@@ -15,9 +15,11 @@ management with security controls, auction management, product listing administr
 [admin workflows](admin-workflows.md#product-listing-administration)), and the admin overview. The
 overview reads only the `getAdminOverview` aggregate with a `no-store` request under the
 private `["admin", "overview"]` query key; it never derives totals from paginated
-collections, shows loading and error states instead of zero for unavailable counts, and
-labels ingestion method assignments as overlapping rather than summing them into a source
-total. Admin mutations that change any aggregate invalidate that key. Auction search, read,
+collections and shows loading and error states instead of zero for unavailable counts. The
+section statistics (users, saved searches, watchlist, listing sources, product listings) each
+read their own `no-store` overview endpoint under keys below that one; listing sources label
+ingestion method assignments as overlapping rather than summing them into a source total.
+Admin mutations that change any aggregate invalidate that key. Auction search, read,
 create and update use `Cache-Control: no-store`; product listing search, detail, edit, withdrawal
 and restoration do too, show canonical image URLs only as deliberate previews, and never treat a
 delegated `product-listings:*` scope as administrator access. For auctions, listing-source
