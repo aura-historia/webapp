@@ -21,10 +21,12 @@ import {
     AdminStatisticsBlock,
     AdminStatisticsError,
     AdminStatisticsNotice,
+    AdminStatisticsOutOfDate,
     AdminStatisticsTag,
     AdminStatPanel,
     type SplitSegment,
     type StatisticsFormat,
+    statisticsQueryState,
     useStatisticsFormat,
 } from "@/features/admin/common/components/AdminStatistics.tsx";
 import {
@@ -61,9 +63,9 @@ function GroupContent({
                     meta={t("adminStatistics.productListings.coverageMeta")}
                     note={t("adminStatistics.productListings.embeddingNote")}
                 >
-                    <dl className="border-t border-line">
+                    <ul className="border-t border-line">
                         {ADMIN_LISTING_COVERAGE_KEYS.map((key) => (
-                            <div
+                            <li
                                 key={key}
                                 className="flex flex-col gap-1.5 border-b border-line-subtle pt-2.5 pb-[9px]"
                             >
@@ -72,9 +74,9 @@ function GroupContent({
                                     value={format.percent(group.coverage[key])}
                                     share={group.coverage[key]}
                                 />
-                            </div>
+                            </li>
                         ))}
-                    </dl>
+                    </ul>
                 </AdminStatPanel>
                 <AdminStatPanel
                     id="price"
@@ -198,10 +200,11 @@ export function AdminProductListingStatisticsPage({ language }: { readonly langu
     const format = useStatisticsFormat(language);
 
     let content: ReactNode;
-    if (query.data) {
-        content = <ContentBlock overview={query.data} format={format} />;
-    } else if (query.error) {
-        content = <AdminStatisticsError error={query.error} onRetry={() => void query.refetch()} />;
+    const state = statisticsQueryState(query);
+    if (state.data) {
+        content = <ContentBlock overview={state.data} format={format} />;
+    } else if (state.error) {
+        content = <AdminStatisticsError error={state.error} onRetry={() => void query.refetch()} />;
     } else {
         content = <StatisticsSkeleton />;
     }
@@ -218,6 +221,7 @@ export function AdminProductListingStatisticsPage({ language }: { readonly langu
                     />
                 }
             />
+            {state.outOfDate && <AdminStatisticsOutOfDate />}
             {content}
         </>
     );

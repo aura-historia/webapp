@@ -7353,13 +7353,14 @@
     "errors": {
       "forbidden": "Sie sind nicht berechtigt, diese Statistik anzuzeigen.",
       "unavailable": "Diese Statistik ist vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze erneut.",
-      "requestFailed": "Diese Statistik konnte nicht geladen werden."
+      "requestFailed": "Diese Statistik konnte nicht geladen werden.",
+      "outOfDate": "Aktualisierung fehlgeschlagen. Die Werte sind möglicherweise veraltet."
     },
     "live": "Live",
     "liveHint": "Bei jedem Aufruf gelesen",
     "calculated": "Berechnet {{time}}",
     "calculatedHint": "Gespeicherte Berechnung, genau zu diesem Zeitpunkt; wird etwa alle sechs Stunden neu berechnet",
-    "stale": "Älter als erwartet. Sie wird etwa alle sechs Stunden neu berechnet.",
+    "stale": "Die Berechnung ist älter als erwartet. Sie wird etwa alle sechs Stunden erneuert.",
     "sourceType": "Quellentyp",
     "scopes": {
       "all": "Alle Typen",
@@ -7411,11 +7412,10 @@
         "withoutListings": "Ohne Angebote"
       },
       "activity": "Aktivität",
-      "last7Days": "Letzte 7 Tage",
       "listingsCreated": "Angebote erstellt",
       "sourcesAdding": "Quellen mit neuen Angeboten",
-      "quietSources_one": "<strong>{{value}}</strong> ruhige Quelle",
-      "quietSources_other": "<strong>{{value}}</strong> ruhige Quellen",
+      "quietSources_one": "<strong>{{value}}</strong> inaktive Quelle",
+      "quietSources_other": "<strong>{{value}}</strong> inaktive Quellen",
       "quietNote": "Aktive Angebote, aber seit 30 Tagen kein neues. Möglicherweise wird nichts mehr erfasst.",
       "perSource": "Angebote pro Quelle",
       "withListings_one": "{{value}} Quelle mit Angeboten",
@@ -7435,7 +7435,8 @@
         "marketplace": "Keine Marktplätze",
         "auctionPlatform": "Keine Auktionsplattformen"
       },
-      "emptyNote": "Es gibt keine Listing-Quellen dieses Typs."
+      "emptyNote": "Es gibt keine Listing-Quellen dieses Typs.",
+      "activityWindow": "7 Tage vor der Berechnung"
     },
     "productListings": {
       "loading": "Statistik der Produktangebote wird geladen.",
@@ -7444,13 +7445,13 @@
       "exact_other": "Genau · {{value}} aktive Angebote",
       "sample_one": "Stichprobe · {{value}} Angebot",
       "sample_other": "Stichprobe · {{value}} Angebote",
-      "sampleNote": "Gemessen an einer Zufallsstichprobe von etwa 10.000 aktiven Angeboten, die Werte sind daher Näherungen.",
+      "sampleNote": "Gemessen an den aktiven Angeboten einer Stichprobe des Katalogs; die Werte sind daher Näherungen.",
       "coverage": "Abdeckung",
-      "coverageMeta": "Anteil der Angebote mit",
+      "coverageMeta": "Anteil der Angebote",
       "coverageKeys": {
         "title": "Titel",
         "description": "Beschreibung",
-        "images": "Bildern",
+        "images": "Bilder",
         "availability": "Verfügbarkeit",
         "embedding": "Such-Embedding"
       },

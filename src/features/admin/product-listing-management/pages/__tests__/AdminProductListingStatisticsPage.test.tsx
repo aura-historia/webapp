@@ -52,7 +52,7 @@ function region(titleKey: string) {
 }
 
 function rowText(container: HTMLElement, label: string) {
-    return within(container).getByText(label).closest("div")?.textContent;
+    return within(container).getByText(label).closest("li, div")?.textContent;
 }
 
 describe("AdminProductListingStatisticsPage", () => {
@@ -103,7 +103,7 @@ describe("AdminProductListingStatisticsPage", () => {
             within(description)
                 .getAllByRole("cell")
                 .map((cell) => cell.textContent),
-        ).toEqual(["", "842.7", "96", "512", "2,140"]);
+        ).toEqual(["842.7", "96", "512", "2,140"]); // the glyph column is hidden like its header
     });
 
     it("says when the figures come from a sample", () => {
@@ -146,6 +146,28 @@ describe("AdminProductListingStatisticsPage", () => {
         expect(
             screen.getByText(t("adminStatistics.productListings.empty.auctionPlatform")),
         ).toBeTruthy();
+        expect(
+            screen.queryByRole("region", { name: t("adminStatistics.productListings.coverage") }),
+        ).toBeNull();
+    });
+
+    it("keeps earlier figures with an out-of-date line when a refresh fails", () => {
+        renderWith({
+            data: mapToAdminProductListingOverview(productListingOverviewFixture),
+            error: new AdminStatisticsRequestError(t("adminStatistics.errors.unavailable"), 503),
+        });
+
+        expect(screen.getByRole("alert")).toHaveTextContent(t("adminStatistics.errors.outOfDate"));
+        expect(region("adminStatistics.productListings.coverage")).toBeTruthy();
+    });
+
+    it("drops earlier figures once access is gone", () => {
+        renderWith({
+            data: mapToAdminProductListingOverview(productListingOverviewFixture),
+            error: new AdminStatisticsRequestError(t("adminStatistics.errors.forbidden"), 403),
+        });
+
+        expect(screen.getByRole("alert")).toHaveTextContent(t("adminStatistics.errors.forbidden"));
         expect(
             screen.queryByRole("region", { name: t("adminStatistics.productListings.coverage") }),
         ).toBeNull();

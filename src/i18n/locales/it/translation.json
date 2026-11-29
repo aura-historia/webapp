@@ -7353,13 +7353,14 @@
     "errors": {
       "forbidden": "Non hai l’autorizzazione per visualizzare queste statistiche.",
       "unavailable": "Queste statistiche non sono temporaneamente disponibili. Riprova tra poco.",
-      "requestFailed": "Impossibile caricare queste statistiche."
+      "requestFailed": "Impossibile caricare queste statistiche.",
+      "outOfDate": "Aggiornamento non riuscito. Questi valori potrebbero non essere aggiornati."
     },
     "live": "In tempo reale",
     "liveHint": "Letto a ogni visita",
     "calculated": "Calcolato {{time}}",
     "calculatedHint": "Calcolo salvato, esatto a quest’ora; ricalcolato circa ogni sei ore",
-    "stale": "Più vecchio del previsto. Viene ricalcolato circa ogni sei ore.",
+    "stale": "Il calcolo è più vecchio del previsto. Viene ricalcolato circa ogni sei ore.",
     "sourceType": "Tipo di fonte",
     "scopes": {
       "all": "Tutti i tipi",
@@ -7411,7 +7412,6 @@
         "withoutListings": "Senza annunci"
       },
       "activity": "Attività",
-      "last7Days": "Ultimi 7 giorni",
       "listingsCreated": "annunci creati",
       "sourcesAdding": "fonti con nuovi annunci",
       "quietSources_one": "<strong>{{value}}</strong> fonte inattiva",
@@ -7435,7 +7435,8 @@
         "marketplace": "Nessun marketplace",
         "auctionPlatform": "Nessuna piattaforma d’asta"
       },
-      "emptyNote": "Non esistono fonti di annunci di questo tipo."
+      "emptyNote": "Non esistono fonti di annunci di questo tipo.",
+      "activityWindow": "7 giorni prima del calcolo"
     },
     "productListings": {
       "loading": "Caricamento delle statistiche degli annunci di prodotti.",
@@ -7444,7 +7445,7 @@
       "exact_other": "Esatto · {{value}} annunci attivi",
       "sample_one": "Campione · {{value}} annuncio",
       "sample_other": "Campione · {{value}} annunci",
-      "sampleNote": "Misurato su un campione casuale di circa 10.000 annunci attivi, quindi i valori sono approssimativi.",
+      "sampleNote": "Misurato sugli annunci attivi di un campione del catalogo, quindi i valori sono approssimativi.",
       "coverage": "Copertura",
       "coverageMeta": "Quota di annunci con",
       "coverageKeys": {

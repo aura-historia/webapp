@@ -7353,13 +7353,14 @@
     "errors": {
       "forbidden": "No tiene permiso para ver estas estadísticas.",
       "unavailable": "Estas estadísticas no están disponibles temporalmente. Inténtelo de nuevo en breve.",
-      "requestFailed": "No se han podido cargar estas estadísticas."
+      "requestFailed": "No se han podido cargar estas estadísticas.",
+      "outOfDate": "No se ha podido actualizar. Estas cifras pueden estar desactualizadas."
     },
     "live": "En directo",
     "liveHint": "Se lee en cada visita",
     "calculated": "Calculado {{time}}",
     "calculatedHint": "Cálculo guardado, exacto a esta hora; se recalcula aproximadamente cada seis horas",
-    "stale": "Más antiguo de lo esperado. Se recalcula aproximadamente cada seis horas.",
+    "stale": "El cálculo es más antiguo de lo esperado. Se recalcula aproximadamente cada seis horas.",
     "sourceType": "Tipo de fuente",
     "scopes": {
       "all": "Todos los tipos",
@@ -7411,7 +7412,6 @@
         "withoutListings": "Sin anuncios"
       },
       "activity": "Actividad",
-      "last7Days": "Últimos 7 días",
       "listingsCreated": "anuncios creados",
       "sourcesAdding": "fuentes con anuncios nuevos",
       "quietSources_one": "<strong>{{value}}</strong> fuente inactiva",
@@ -7435,7 +7435,8 @@
         "marketplace": "No hay marketplaces",
         "auctionPlatform": "No hay plataformas de subastas"
       },
-      "emptyNote": "No hay fuentes de anuncios de este tipo."
+      "emptyNote": "No hay fuentes de anuncios de este tipo.",
+      "activityWindow": "7 días antes del cálculo"
     },
     "productListings": {
       "loading": "Cargando las estadísticas de los anuncios de productos.",
@@ -7444,7 +7445,7 @@
       "exact_other": "Exacto · {{value}} anuncios activos",
       "sample_one": "Muestra · {{value}} anuncio",
       "sample_other": "Muestra · {{value}} anuncios",
-      "sampleNote": "Medido sobre una muestra aleatoria de unos 10.000 anuncios activos, por lo que las cifras son aproximadas.",
+      "sampleNote": "Medido sobre los anuncios activos de una muestra del catálogo, por lo que las cifras son aproximadas.",
       "coverage": "Cobertura",
       "coverageMeta": "Proporción de anuncios con",
       "coverageKeys": {

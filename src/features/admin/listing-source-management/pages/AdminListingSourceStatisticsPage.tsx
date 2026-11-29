@@ -26,10 +26,12 @@ import {
     AdminStatisticsBlock,
     AdminStatisticsError,
     AdminStatisticsNotice,
+    AdminStatisticsOutOfDate,
     AdminStatisticsTag,
     AdminStatPanel,
     type SplitSegment,
     type StatisticsFormat,
+    statisticsQueryState,
     shareOf,
     useCalculationAge,
     useStatisticsFormat,
@@ -407,7 +409,7 @@ function GroupStatistics({
                 <AdminStatPanel
                     id="activity"
                     title={t("adminStatistics.listingSources.activity")}
-                    meta={t("adminStatistics.listingSources.last7Days")}
+                    meta={t("adminStatistics.listingSources.activityWindow")}
                 >
                     <dl className="grid grid-cols-2 border-t border-line">
                         <div className="flex flex-col-reverse gap-1.5 border-b border-line-subtle py-4 pr-4">
@@ -617,15 +619,16 @@ export function AdminListingSourceStatisticsPage({ language }: { readonly langua
     const format = useStatisticsFormat(language);
 
     let content: ReactNode;
-    if (query.data) {
+    const state = statisticsQueryState(query);
+    if (state.data) {
         content = (
             <div className="flex flex-col gap-14 md:gap-[72px]">
-                <SourcesBlock sources={query.data.sources} language={language} format={format} />
-                <ListingsBlock overview={query.data} language={language} format={format} />
+                <SourcesBlock sources={state.data.sources} language={language} format={format} />
+                <ListingsBlock overview={state.data} language={language} format={format} />
             </div>
         );
-    } else if (query.error) {
-        content = <AdminStatisticsError error={query.error} onRetry={() => void query.refetch()} />;
+    } else if (state.error) {
+        content = <AdminStatisticsError error={state.error} onRetry={() => void query.refetch()} />;
     } else {
         content = <StatisticsSkeleton />;
     }
@@ -642,6 +645,7 @@ export function AdminListingSourceStatisticsPage({ language }: { readonly langua
                     />
                 }
             />
+            {state.outOfDate && <AdminStatisticsOutOfDate />}
             {content}
         </>
     );

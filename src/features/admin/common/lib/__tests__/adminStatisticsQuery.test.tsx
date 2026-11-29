@@ -56,12 +56,19 @@ describe("admin statistics queries", () => {
         expect(listings.result.current.data?.measurement).toBe("EXACT");
     });
 
-    it("keeps its caches under the overview key, so overview invalidation refreshes them", () => {
-        for (const key of Object.values(ADMIN_STATISTICS_QUERY_KEYS)) {
-            expect(key.slice(0, ADMIN_OVERVIEW_QUERY_KEY.length)).toEqual([
-                ...ADMIN_OVERVIEW_QUERY_KEY,
-            ]);
-        }
+    it("refreshes when the overview's aggregates are invalidated", async () => {
+        api.sources.mockResolvedValue(ok(listingSourceOverviewFixture));
+        api.listings.mockResolvedValue(ok(productListingOverviewFixture));
+        const sources = renderHook(() => useAdminListingSourceOverview(), { wrapper });
+        const listings = renderHook(() => useAdminProductListingOverview(), { wrapper });
+        await waitFor(() => expect(sources.result.current.isSuccess).toBe(true));
+        await waitFor(() => expect(listings.result.current.isSuccess).toBe(true));
+
+        await client.invalidateQueries({ queryKey: ADMIN_OVERVIEW_QUERY_KEY });
+
+        expect(api.sources).toHaveBeenCalledTimes(2);
+        expect(api.listings).toHaveBeenCalledTimes(2);
+        expect(client.getQueryData(ADMIN_STATISTICS_QUERY_KEYS.listingSources)).toBeDefined();
     });
 
     it.each([

@@ -139,6 +139,8 @@ export function AdminStatisticsTag({
         >
             {mark}
             {children}
+            {/* The tooltip never reaches keyboard, touch or screen-reader users; say it here too. */}
+            {title && <span className="sr-only">{` (${title})`}</span>}
         </span>
     );
 }
@@ -568,7 +570,8 @@ export function AdminDistributionTable({
                                     </span>
                                 </th>
                                 {hasGlyph && (
-                                    <td className="py-3 pr-6">
+                                    // Decoration only, like its header cell: the figures carry the meaning.
+                                    <td aria-hidden="true" className="py-3 pr-6">
                                         {row.glyph && <Glyph glyph={row.glyph} />}
                                     </td>
                                 )}
@@ -654,6 +657,35 @@ export function AdminStatisticsNotice({
             </span>
         </div>
     );
+}
+
+/** A refresh failed while earlier figures are still shown. */
+export function AdminStatisticsOutOfDate() {
+    const { t } = useTranslation();
+    return (
+        <p
+            role="alert"
+            className="mb-8 flex gap-2.5 rounded-md px-3.5 py-3 text-sm leading-normal shadow-[inset_0_0_0_1.5px_var(--brass)]"
+        >
+            <AdminMark tone="brass" className="mt-1.5" />
+            {t("adminStatistics.errors.outOfDate")}
+        </p>
+    );
+}
+
+/**
+ * What a statistics view shows for its query: the figures (with an out-of-date line when a
+ * refresh failed), the error when nothing can be shown or access is gone, else the skeleton.
+ */
+export function statisticsQueryState<Data>(query: {
+    readonly data?: Data;
+    readonly error: Error | null;
+}): { readonly data?: Data; readonly error?: Error; readonly outOfDate: boolean } {
+    const forbidden = Boolean(query.error && "forbidden" in query.error && query.error.forbidden);
+    if (query.data !== undefined && !forbidden) {
+        return { data: query.data, outOfDate: Boolean(query.error) };
+    }
+    return { error: query.error ?? undefined, outOfDate: false };
 }
 
 /** A statistics request failed: its message, and Try again unless access is gone. */

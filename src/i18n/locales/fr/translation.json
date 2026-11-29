@@ -7353,13 +7353,14 @@
     "errors": {
       "forbidden": "Vous n’êtes pas autorisé à consulter ces statistiques.",
       "unavailable": "Ces statistiques sont temporairement indisponibles. Veuillez réessayer dans un instant.",
-      "requestFailed": "Ces statistiques n’ont pas pu être chargées."
+      "requestFailed": "Ces statistiques n’ont pas pu être chargées.",
+      "outOfDate": "Actualisation impossible. Ces chiffres sont peut-être obsolètes."
     },
     "live": "En direct",
     "liveHint": "Lu à chaque visite",
     "calculated": "Calculé {{time}}",
     "calculatedHint": "Calcul enregistré, exact à cette heure ; recalculé environ toutes les six heures",
-    "stale": "Plus ancien que prévu. Il est recalculé environ toutes les six heures.",
+    "stale": "Le calcul est plus ancien que prévu. Il est refait environ toutes les six heures.",
     "sourceType": "Type de source",
     "scopes": {
       "all": "Tous les types",
@@ -7411,7 +7412,6 @@
         "withoutListings": "Sans annonces"
       },
       "activity": "Activité",
-      "last7Days": "7 derniers jours",
       "listingsCreated": "annonces créées",
       "sourcesAdding": "sources ayant ajouté des annonces",
       "quietSources_one": "<strong>{{value}}</strong> source inactive",
@@ -7435,7 +7435,8 @@
         "marketplace": "Aucune place de marché",
         "auctionPlatform": "Aucune plateforme d’enchères"
       },
-      "emptyNote": "Il n’existe aucune source d’annonces de ce type."
+      "emptyNote": "Il n’existe aucune source d’annonces de ce type.",
+      "activityWindow": "7 jours avant le calcul"
     },
     "productListings": {
       "loading": "Chargement des statistiques des annonces de produits.",
@@ -7444,7 +7445,7 @@
       "exact_other": "Exact · {{value}} annonces actives",
       "sample_one": "Échantillon · {{value}} annonce",
       "sample_other": "Échantillon · {{value}} annonces",
-      "sampleNote": "Mesuré sur un échantillon aléatoire d’environ 10 000 annonces actives ; les chiffres sont donc approximatifs.",
+      "sampleNote": "Mesuré sur les annonces actives d’un échantillon du catalogue ; les chiffres sont donc approximatifs.",
       "coverage": "Couverture",
       "coverageMeta": "Part des annonces avec",
       "coverageKeys": {

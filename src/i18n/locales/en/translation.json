@@ -7353,13 +7353,14 @@
     "errors": {
       "forbidden": "You do not have permission to view these statistics.",
       "unavailable": "These statistics are temporarily unavailable. Please try again shortly.",
-      "requestFailed": "These statistics could not be loaded."
+      "requestFailed": "These statistics could not be loaded.",
+      "outOfDate": "Could not refresh. These figures may be out of date."
     },
     "live": "Live",
     "liveHint": "Read on every visit",
     "calculated": "Calculated {{time}}",
     "calculatedHint": "Stored calculation, exact as of this time; recalculated about every six hours",
-    "stale": "Older than expected. It is recalculated about every six hours.",
+    "stale": "The calculation is older than expected. It is recalculated about every six hours.",
     "sourceType": "Source type",
     "scopes": {
       "all": "All types",
@@ -7411,7 +7412,6 @@
         "withoutListings": "Without listings"
       },
       "activity": "Activity",
-      "last7Days": "Last 7 days",
       "listingsCreated": "listings created",
       "sourcesAdding": "sources added listings",
       "quietSources_one": "<strong>{{value}}</strong> quiet source",
@@ -7435,7 +7435,8 @@
         "marketplace": "No marketplaces",
         "auctionPlatform": "No auction platforms"
       },
-      "emptyNote": "There are no listing sources of this type."
+      "emptyNote": "There are no listing sources of this type.",
+      "activityWindow": "7 days before the calculation"
     },
     "productListings": {
       "loading": "Loading product listing statistics.",
@@ -7444,7 +7445,7 @@
       "exact_other": "Exact · {{value}} active listings",
       "sample_one": "Sample · {{value}} listing",
       "sample_other": "Sample · {{value}} listings",
-      "sampleNote": "Measured on a random sample of about 10,000 active listings, so the figures are approximate.",
+      "sampleNote": "Measured on the active listings in a sample of the catalogue, so the figures are approximate.",
       "coverage": "Coverage",
       "coverageMeta": "Share of listings with",
       "coverageKeys": {

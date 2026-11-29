@@ -169,11 +169,29 @@ describe("AdminListingSourceStatisticsPage", () => {
         ).toEqual(["130.5", "31.5", "288", "9,640"]);
     });
 
-    it("flags a calculation older than twelve hours", () => {
+    it("flags a calculation only once it is older than twelve hours", () => {
+        vi.spyOn(Date, "now").mockReturnValue(asOf + 12 * 60 * 60 * 1000);
+        const atLimit = renderWith({ data: overview });
+        expect(screen.queryByText(t("adminStatistics.stale"))).toBeNull();
+        atLimit.unmount();
+
         vi.spyOn(Date, "now").mockReturnValue(asOf + 14 * 60 * 60 * 1000);
         renderWith({ data: overview });
 
         expect(screen.getByText(t("adminStatistics.stale"))).toBeTruthy();
+        expect(screen.getByTitle(t("adminStatistics.calculatedHint"))).toHaveTextContent(
+            /14 hr\. ago/,
+        );
+    });
+
+    it("keeps earlier figures with an out-of-date line when a refresh fails", () => {
+        renderWith({
+            data: overview,
+            error: new AdminStatisticsRequestError(t("adminStatistics.errors.requestFailed"), 500),
+        });
+
+        expect(screen.getByRole("alert")).toHaveTextContent(t("adminStatistics.errors.outOfDate"));
+        expect(block("adminStatistics.listingSources.sources")).toBeTruthy();
     });
 
     it("switches the stored figures by source type and says when a type has no sources", async () => {
