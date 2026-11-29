@@ -553,13 +553,10 @@ function CalculatedListings({
             }
         >
             {age.stale && (
-                <p
-                    role="status"
-                    className="flex items-center gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-sm"
-                >
+                <output className="flex items-center gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-sm">
                     <AdminMark tone="brass" />
                     {t("adminStatistics.stale")}
-                </p>
+                </output>
             )}
             <AdminScopeSwitch value={scope} onChange={setScope} counts={counts} format={format} />
             {empty ? (

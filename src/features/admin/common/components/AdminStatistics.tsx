@@ -222,7 +222,8 @@ export function AdminScopeSwitch({
             : t(`adminStatistics.scopes.${scope}`);
     return (
         <>
-            <div role="group" aria-label={label} className="hidden flex-wrap gap-1.5 md:flex">
+            <fieldset className="m-0 hidden min-w-0 flex-wrap gap-1.5 border-0 p-0 md:flex">
+                <legend className="sr-only">{label}</legend>
                 {ADMIN_STATISTICS_SCOPES.map((scope) => {
                     const pressed = scope === value;
                     return (
@@ -253,7 +254,7 @@ export function AdminScopeSwitch({
                         </button>
                     );
                 })}
-            </div>
+            </fieldset>
             <div className="flex flex-col gap-2 md:hidden">
                 <label htmlFor={selectId} className={MONO_LABEL_CLASS}>
                     {label}
@@ -577,8 +578,7 @@ export function AdminDistributionTable({
                                 )}
                                 {row.cells.map((cell, index) => (
                                     <td
-                                        // biome-ignore lint/suspicious/noArrayIndexKey: cells follow the fixed columns
-                                        key={index}
+                                        key={columns[index]}
                                         className="py-3 text-right font-serif text-lg tabular-nums lining-nums"
                                     >
                                         {cell}
@@ -612,11 +612,7 @@ export function AdminDistributionTable({
                         {row.glyph && <Glyph glyph={row.glyph} />}
                         <dl className="grid grid-cols-4 gap-2">
                             {row.cells.map((cell, index) => (
-                                <div
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: cells follow the fixed columns
-                                    key={index}
-                                    className="flex flex-col-reverse gap-0.5"
-                                >
+                                <div key={columns[index]} className="flex flex-col-reverse gap-0.5">
                                     <dt className="font-mono text-[9px] tracking-[0.12em] text-ink-muted uppercase">
                                         {columns[index]}
                                     </dt>
@@ -646,16 +642,13 @@ export function AdminStatisticsNotice({
     readonly children: ReactNode;
 }) {
     return (
-        <div
-            role="status"
-            className={cn(ADMIN_PANEL_CLASS, "flex items-start gap-4 px-5 py-[22px] md:p-7")}
-        >
+        <output className={cn(ADMIN_PANEL_CLASS, "flex items-start gap-4 px-5 py-[22px] md:p-7")}>
             <AdminMark tone={tone} className="mt-1.5 size-3" />
             <span className="flex flex-col gap-1.5">
                 <span className="font-serif text-[22px] leading-[1.2]">{title}</span>
                 <span className="text-sm leading-normal text-ink-secondary">{children}</span>
             </span>
-        </div>
+        </output>
     );
 }
 
