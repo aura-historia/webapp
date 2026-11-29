@@ -3,24 +3,21 @@ import type {
     AdminListingSourceGroupStatisticsData,
     AdminListingSourceOverviewData,
 } from "@/client";
+import { ADMIN_INGESTION_METHOD_KEYS, type AdminIngestionMethodKey } from "./AdminOverview.ts";
 import {
     ADMIN_SOURCE_TYPE_KEYS,
+    type AdminCountDistribution,
     type AdminSourceTypeKey,
     type AdminStatisticsScope,
     byScope,
     checkSchemaVersion,
     count,
-    InvalidAdminStatisticsError,
-    measure,
+    countDistribution,
+    timestamp,
 } from "./AdminStatistics.ts";
 
 /** Mean, median, P90 and max of a per-source listing count. */
-export type AdminListingCountDistribution = {
-    readonly mean: number;
-    readonly median: number;
-    readonly p90: number;
-    readonly max: number;
-};
+export type AdminListingCountDistribution = AdminCountDistribution;
 
 export type AdminListingsPerSourceKey =
     | "total"
@@ -86,6 +83,12 @@ export type AdminListingSourceOverview = {
         readonly withoutCountry: number;
         readonly byPlatformTechnology: readonly AdminListingSourcePlatformCount[];
         readonly withoutPlatformTechnology: number;
+        readonly withoutIngestionMethod: number;
+        /**
+         * Source-method assignments. A source with several methods counts for each, so these
+         * values may add up to more than `total`.
+         */
+        readonly methodAssignments: Readonly<Record<AdminIngestionMethodKey, number>>;
     };
     /**
      * A stored calculation, exact as of `asOf` and refreshed about every six hours. Absent until
@@ -98,12 +101,7 @@ export type AdminListingSourceOverview = {
 };
 
 function distribution(data: AdminListingCountDistributionData): AdminListingCountDistribution {
-    return {
-        mean: measure(data.mean),
-        median: measure(data.median),
-        p90: measure(data.p90),
-        max: count(data.max),
-    };
+    return countDistribution(data);
 }
 
 function group(data: AdminListingSourceGroupStatisticsData): AdminListingSourceGroupStatistics {
@@ -128,14 +126,6 @@ function group(data: AdminListingSourceGroupStatisticsData): AdminListingSourceG
     };
 }
 
-function timestamp(value: string): Date {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) {
-        throw new InvalidAdminStatisticsError("Statistics asOf must be a date-time");
-    }
-    return date;
-}
-
 export function mapToAdminListingSourceOverview(
     data: AdminListingSourceOverviewData,
 ): AdminListingSourceOverview {
@@ -157,6 +147,13 @@ export function mapToAdminListingSourceOverview(
                 sources: count(entry.sources),
             })),
             withoutPlatformTechnology: count(sources.withoutPlatformTechnology),
+            withoutIngestionMethod: count(sources.withoutIngestionMethod),
+            methodAssignments: Object.fromEntries(
+                ADMIN_INGESTION_METHOD_KEYS.map((key) => [
+                    key,
+                    count(sources.methodAssignments[key]),
+                ]),
+            ) as Record<AdminIngestionMethodKey, number>,
         },
         ...(listingStatistics && {
             listingStatistics: {

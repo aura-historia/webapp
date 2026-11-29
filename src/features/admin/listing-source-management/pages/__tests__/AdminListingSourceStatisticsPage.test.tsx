@@ -119,6 +119,29 @@ describe("AdminListingSourceStatisticsPage", () => {
         ).toBeTruthy();
     });
 
+    it("counts sources per ingestion method, with links into the filtered directory", () => {
+        renderWith({ data: overview });
+        const methods = panel("adminStatistics.listingSources.byMethod");
+
+        const shopify = within(methods).getByRole("link", {
+            name: new RegExp(t("adminStatistics.listingSources.methods.shopify")),
+        });
+        expect(shopify).toHaveAttribute("href", expect.stringContaining("ingestionMethod=SHOPIFY"));
+        expect(within(shopify).getByText("142")).toBeTruthy();
+        // A source can have several methods; the note says the rows overlap.
+        expect(
+            within(methods).getByText(t("adminStatistics.listingSources.methodNote")),
+        ).toBeTruthy();
+        expect(
+            within(methods).queryByRole("link", {
+                name: new RegExp(t("adminStatistics.listingSources.withoutMethod")),
+            }),
+        ).toBeNull();
+        expect(
+            within(methods).getByText(t("adminStatistics.listingSources.withoutMethod")),
+        ).toBeTruthy();
+    });
+
     it("shows eight countries until all are asked for", async () => {
         const user = userEvent.setup();
         renderWith({ data: overview });

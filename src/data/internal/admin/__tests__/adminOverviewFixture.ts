@@ -2,7 +2,15 @@ import type { AdminOverviewData } from "@/client";
 
 export const adminOverviewFixture: AdminOverviewData = {
     schemaVersion: 1,
-    users: { total: 12, byTier: { free: 9, pro: 2, ultimate: 1 }, byRole: { user: 11, admin: 1 } },
+    users: {
+        total: 12,
+        byTier: { free: 9, pro: 2, ultimate: 1 },
+        byRole: { user: 11, admin: 1 },
+        withMarketingConsent: 4,
+        signupsLast7Days: 3,
+    },
+    searchFilters: { active: 7 },
+    watchlist: { activeEntries: 19 },
     partnershipApplications: {
         total: 5,
         byState: { submitted: 2, inReview: 1, approved: 1, rejected: 0, withdrawn: 1 },

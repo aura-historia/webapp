@@ -34,7 +34,12 @@ export type AdminOverview = {
         readonly total: number;
         readonly byTier: AdminOverviewBreakdown<AdminUserTierKey>;
         readonly byRole: AdminOverviewBreakdown<AdminUserRoleKey>;
+        readonly withMarketingConsent: number;
+        /** Users created in the 168 hours before the read. */
+        readonly signupsLast7Days: number;
     };
+    readonly searchFilters: { readonly active: number };
+    readonly watchlist: { readonly activeEntries: number };
     readonly partnershipApplications: {
         readonly total: number;
         readonly byState: AdminOverviewBreakdown<AdminApplicationStateKey>;
@@ -49,11 +54,6 @@ export type AdminOverview = {
     readonly listingSources: {
         readonly total: number;
         readonly withoutIngestionMethod: number;
-        /**
-         * Source-method assignment rows. A source may have several methods, so these values
-         * overlap and must not be summed into a distinct source total.
-         */
-        readonly methodAssignments: AdminOverviewBreakdown<AdminIngestionMethodKey>;
     };
     readonly productListings: {
         readonly total: number;
@@ -131,7 +131,11 @@ export function mapToAdminOverview(data: AdminOverviewData): AdminOverview {
             total: count(data.users.total),
             byTier: breakdown(data.users.byTier, ADMIN_USER_TIER_KEYS),
             byRole: breakdown(data.users.byRole, ADMIN_USER_ROLE_KEYS),
+            withMarketingConsent: count(data.users.withMarketingConsent),
+            signupsLast7Days: count(data.users.signupsLast7Days),
         },
+        searchFilters: { active: count(data.searchFilters.active) },
+        watchlist: { activeEntries: count(data.watchlist.activeEntries) },
         partnershipApplications: {
             total: count(data.partnershipApplications.total),
             byState: breakdown(data.partnershipApplications.byState, ADMIN_APPLICATION_STATE_KEYS),
@@ -145,10 +149,6 @@ export function mapToAdminOverview(data: AdminOverviewData): AdminOverview {
         listingSources: {
             total: count(data.listingSources.total),
             withoutIngestionMethod: count(data.listingSources.withoutIngestionMethod),
-            methodAssignments: breakdown(
-                data.listingSources.methodAssignments,
-                ADMIN_INGESTION_METHOD_KEYS,
-            ),
         },
         productListings: {
             total: count(data.productListings.total),

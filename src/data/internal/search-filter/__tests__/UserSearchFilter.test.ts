@@ -113,6 +113,7 @@ describe("mapToInternalUserSearchFilter", () => {
             listingSourceId,
             listingSourceSlugId: `${listingSourceId}-slug`,
             name,
+            type: "DEALER" as const,
             operator,
         });
         const result = mapToInternalUserSearchFilter({

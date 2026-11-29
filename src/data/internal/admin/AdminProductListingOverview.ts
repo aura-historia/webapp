@@ -4,6 +4,12 @@ import type {
     AdminValueDistributionData,
 } from "@/client";
 import {
+    ADMIN_LISTING_AVAILABILITY_KEYS,
+    ADMIN_LISTING_LIFECYCLE_KEYS,
+    type AdminListingAvailabilityKey,
+    type AdminListingLifecycleKey,
+} from "./AdminOverview.ts";
+import {
     type AdminStatisticsScope,
     byScope,
     checkSchemaVersion,
@@ -63,10 +69,25 @@ export type AdminListingContentStatistics = {
     readonly coverage: Readonly<Record<AdminListingCoverageKey, number>>;
     /** Shares by asking-price kind, from 0 to 1. */
     readonly priceKinds: Readonly<Record<AdminListingPriceKindKey, number>>;
+    /** Shares per current source availability, from 0 to 1; they add up to `coverage.availability`. */
+    readonly availability: Readonly<Record<AdminListingAvailabilityKey, number>>;
+};
+
+/**
+ * Live listing counts, the `productListings` part of the landing overview: exact below about
+ * 100,000 listings, estimated from database statistics above.
+ */
+export type AdminProductListingCounts = {
+    readonly total: number;
+    readonly byLifecycle: Readonly<Record<AdminListingLifecycleKey, number>>;
+    /** Active listings only. */
+    readonly activeAvailability: Readonly<Record<AdminListingAvailabilityKey, number>>;
+    readonly activeWithoutAvailability: number;
 };
 
 /** Live content statistics of the active product listings. */
 export type AdminProductListingOverview = {
+    readonly counts: AdminProductListingCounts;
     readonly measurement: AdminListingMeasurement;
     readonly groups: Readonly<Record<AdminStatisticsScope, AdminListingContentStatistics>>;
 };
@@ -101,6 +122,25 @@ function content(data: AdminProductListingContentStatisticsData): AdminListingCo
             onRequest: share(data.coverage.price.onRequest),
             none: share(data.coverage.price.none),
         },
+        availability: Object.fromEntries(
+            ADMIN_LISTING_AVAILABILITY_KEYS.map((key) => [
+                key,
+                share(data.coverage.byAvailability[key]),
+            ]),
+        ) as Record<AdminListingAvailabilityKey, number>,
+    };
+}
+
+function counts(data: AdminProductListingOverviewData["counts"]): AdminProductListingCounts {
+    const record = <Key extends string>(
+        source: Readonly<Record<Key, number>>,
+        keys: readonly Key[],
+    ) => Object.fromEntries(keys.map((key) => [key, count(source[key])])) as Record<Key, number>;
+    return {
+        total: count(data.total),
+        byLifecycle: record(data.byLifecycle, ADMIN_LISTING_LIFECYCLE_KEYS),
+        activeAvailability: record(data.activeAvailability, ADMIN_LISTING_AVAILABILITY_KEYS),
+        activeWithoutAvailability: count(data.activeWithoutAvailability),
     };
 }
 
@@ -115,6 +155,7 @@ export function mapToAdminProductListingOverview(
         );
     }
     return {
+        counts: counts(data.counts),
         measurement: data.measurement,
         groups: byScope(data.all, data.byType, content),
     };

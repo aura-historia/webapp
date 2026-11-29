@@ -6,6 +6,7 @@ const base: PublicListingSourceData = {
     listingSourceId: "ls_01TESTSOURCE",
     listingSourceSlugId: "antique-store",
     name: "Antique Store",
+    type: "DEALER",
     operator: { name: "Antique Operator", partner: false },
 };
 

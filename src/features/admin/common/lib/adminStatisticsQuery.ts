@@ -9,9 +9,12 @@ import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdmin
 export const ADMIN_STATISTICS_QUERY_KEYS = {
     listingSources: [...ADMIN_OVERVIEW_QUERY_KEY, "listing-sources"] as const,
     productListings: [...ADMIN_OVERVIEW_QUERY_KEY, "product-listings"] as const,
+    users: [...ADMIN_OVERVIEW_QUERY_KEY, "users"] as const,
+    searchFilters: [...ADMIN_OVERVIEW_QUERY_KEY, "search-filters"] as const,
+    watchlist: [...ADMIN_OVERVIEW_QUERY_KEY, "watchlist"] as const,
 };
 
-/** Both statistics endpoints reuse the overview's problems; the copy names the statistics. */
+/** The statistics endpoints reuse the overview's problems; the copy names the statistics. */
 export class AdminStatisticsRequestError extends Error {
     constructor(
         message: string,

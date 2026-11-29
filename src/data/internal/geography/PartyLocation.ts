@@ -281,7 +281,8 @@ export type PublicPartyLocation = {
     readonly partyId: string;
     readonly partyName: string;
     readonly locationId: string;
-    readonly label: string;
+    /** The site's business use, possibly empty; roles this client does not know are dropped. */
+    readonly roles: readonly PartyLocationRole[];
     readonly basis: PublicPartyLocationBasis;
     readonly country?: CountryCode;
     readonly subdivision?: SubdivisionCode;
@@ -311,7 +312,9 @@ export function mapToPublicPartyLocation(data: PublicPartyLocationData): PublicP
         partyId: data.partyId,
         partyName: data.partyName,
         locationId: data.locationId,
-        label: data.label,
+        roles: data.roles.filter((role): role is PartyLocationRole =>
+            (PARTY_LOCATION_ROLES as readonly string[]).includes(role),
+        ),
         basis: PUBLIC_PARTY_LOCATION_BASES.find((value) => value === data.basis) ?? "UNKNOWN",
         ...(country ? { country } : {}),
         ...(subdivision && (!country || getSubdivisionCountry(subdivision) === country)

@@ -3693,16 +3693,7 @@
       "review": "Review"
     },
     "listingSources": {
-      "title": "Listing sources",
-      "withoutIngestionMethod": "Without ingestion method",
-      "methodAssignments": "Ingestion method assignments",
-      "methods": {
-        "webCrawl": "Web crawl",
-        "shopify": "Shopify",
-        "woocommerce": "WooCommerce",
-        "partnerApi": "Partner API"
-      },
-      "overlapNote": "Methods overlap; do not add them up."
+      "title": "Listing sources"
     },
     "parties": {
       "title": "Organizations"
@@ -3740,8 +3731,6 @@
     "breakdown": "Breakdown",
     "unavailable": "Counts unavailable",
     "totals": {
-      "administrators_one": "{{value}} administrator",
-      "administrators_other": "{{value}} administrators",
       "awaitingReview_one": "{{value}} awaiting review",
       "awaitingReview_other": "{{value}} awaiting review",
       "withoutIngestionMethod_one": "{{value}} without an ingestion method",
@@ -3749,7 +3738,11 @@
       "active_one": "{{value}} active",
       "active_other": "{{value}} active",
       "noticesSubmitted_one": "{{value}} submitted",
-      "noticesSubmitted_other": "{{value}} submitted"
+      "noticesSubmitted_other": "{{value}} submitted",
+      "usersDetail_one": "{{signups}} sign-up in 7 days · {{consent}} with newsletter consent",
+      "usersDetail_other": "{{signups}} sign-ups in 7 days · {{consent}} with newsletter consent",
+      "activeSavedSearches": "active",
+      "activeEntries": "active entries"
     },
     "contentNotices": {
       "title": "Content notices",
@@ -3760,6 +3753,12 @@
       "submitted_one": "<strong>{{value}}</strong> submitted",
       "submitted_other": "<strong>{{value}}</strong> submitted",
       "review": "Review"
+    },
+    "savedSearches": {
+      "title": "Saved searches"
+    },
+    "watchlist": {
+      "title": "Watchlist"
     }
   },
   "adminNavigation": {
@@ -3769,7 +3768,8 @@
       "partners": "Partners",
       "catalogue": "Catalogue",
       "integrations": "Integrations",
-      "moderation": "Moderation"
+      "moderation": "Moderation",
+      "activity": "Activity"
     },
     "items": {
       "overview": "Overview",
@@ -3781,7 +3781,9 @@
       "auctions": "Auctions",
       "productListings": "Product listings",
       "oauthClients": "OAuth clients",
-      "contentNotices": "Content notices"
+      "contentNotices": "Content notices",
+      "savedSearches": "Saved searches",
+      "watchlist": "Watchlist"
     },
     "title": "Admin"
   },
@@ -7385,7 +7387,8 @@
     "legend": {
       "spread": "P10–P90",
       "median": "Median",
-      "mean": "Mean"
+      "mean": "Mean",
+      "upperSpread": "Median–P90"
     },
     "columns": {
       "listings": "Listings",
@@ -7448,7 +7451,16 @@
         "auctionPlatform": "No auction platforms"
       },
       "emptyNote": "There are no listing sources of this type.",
-      "activityWindow": "7 days before the calculation"
+      "activityWindow": "7 days before the calculation",
+      "methods": {
+        "webCrawl": "Web crawl",
+        "shopify": "Shopify",
+        "woocommerce": "WooCommerce",
+        "partnerApi": "Partner API"
+      },
+      "withoutMethod": "Without ingestion method",
+      "byMethod": "By ingestion method",
+      "methodNote": "A source with several methods counts for each, so the rows add up to more than the sources. Each row opens the directory filtered to it."
     },
     "productListings": {
       "loading": "Loading product listing statistics.",
@@ -7495,7 +7507,276 @@
         "marketplace": "No active listings from marketplaces",
         "auctionPlatform": "No active listings from auction platforms"
       },
-      "emptyNote": "No active listing of this type was measured."
+      "emptyNote": "No active listing of this type was measured.",
+      "catalogue": "Catalogue",
+      "estimated": "Estimated",
+      "estimatedHint": "Exact below about 100,000 listings; above that, estimated from database statistics",
+      "estimatedNote": "Above about 100,000 listings these counts are estimates from database statistics: the total follows within a minute, the breakdown can trail recent changes by a few percent.",
+      "tiles": {
+        "total": "Product listings",
+        "totalDetail": "in every lifecycle"
+      },
+      "activeAvailability": "Availability of active listings",
+      "activeCount_one": "{{value}} active",
+      "activeCount_other": "{{value}} active",
+      "byAvailability": "By availability",
+      "byAvailabilityNote": "The current availability the source reports. The rows add up to the Availability share under Coverage; the rest report none.",
+      "exactCounts": "Exact",
+      "exactCountsHint": "Below about 100,000 listings every count is exact"
+    },
+    "notCalculated": "Not calculated yet",
+    "notCalculatedNote": "The first calculation after a deploy is stored within about six hours.",
+    "showFewer": "Show fewer",
+    "windows": {
+      "last24Hours": "24 h",
+      "last7Days": "7 days",
+      "last30Days": "30 days"
+    },
+    "windowsIn": {
+      "last24Hours": "in 24 hours",
+      "last7Days": "in 7 days",
+      "last30Days": "in 30 days"
+    },
+    "windowsNote": "Windows count the 24, 168 and 720 hours before this visit.",
+    "activity": {
+      "everyState": "in every state",
+      "whateverState": "whatever their state now",
+      "ofActive": "{{percent}} of active",
+      "tiles": {
+        "active": "Active",
+        "withNotifications": "With notifications",
+        "createdLast7Days": "Created in 7 days"
+      },
+      "byState": "By state",
+      "byStateNote": "Paused by the plan: over the limit of the user’s current tier.",
+      "states": {
+        "active": "Active",
+        "inactiveByUser": "Paused by the user",
+        "inactiveByRestrictedPlan": "Paused by the plan"
+      },
+      "created": "Created",
+      "createdMeta": "Whatever their state now",
+      "createdIn": {
+        "last24Hours": "created in 24 hours",
+        "last7Days": "created in 7 days",
+        "last30Days": "created in 30 days"
+      },
+      "perUser": "Per user",
+      "perUserUnit": "per user",
+      "usersWithOne": "Users with one or more",
+      "atQuota": "At their plan’s limit",
+      "atQuotaMeta": "Users",
+      "atCalculation": "At the calculation",
+      "beforeCalculation": "Before the calculation"
+    },
+    "users": {
+      "loading": "Loading user statistics.",
+      "userCount_one": "{{value}} user",
+      "userCount_other": "{{value}} users",
+      "accounts": "Accounts",
+      "tiles": {
+        "total": "Users",
+        "totalDetail": "in the directory",
+        "paying": "Paying",
+        "payingDetail": "Pro and Ultimate · {{percent}}",
+        "suspended": "Suspended",
+        "stripeCustomersOnFree": "Free with a Stripe customer",
+        "stripeCustomersOnFreeDetail": "churned or abandoned checkout",
+        "administrators": "Administrators"
+      },
+      "byTier": "By tier",
+      "signups": "Sign-ups",
+      "signupsMeta": "Accounts created",
+      "consent": "Newsletter consent",
+      "consentSplit": "Consent",
+      "consentNote": "The consent stored with the account. It does not prove the email provider will deliver.",
+      "withConsent": "With consent",
+      "withoutConsent": "Without consent",
+      "consentByTier": "With consent by tier",
+      "shareOfTier": "Share of the tier",
+      "consentChanges": "Changes",
+      "consentChangesMeta": "Last changed in the window",
+      "consentChangesNote": "A user counts once, in the windows of their latest change.",
+      "consentColumn": "Consent",
+      "granted": "Granted",
+      "withdrawn": "Withdrawn",
+      "engagement": "Engagement",
+      "features": "Saved searches and watchlist",
+      "featuresNote": "Active watchlist entries and active saved searches only.",
+      "featureParts": {
+        "both": "Both",
+        "watchlistOnly": "Watchlist only",
+        "searchFilterOnly": "Saved searches only",
+        "neither": "Neither"
+      },
+      "featureUsers": "Users of each feature",
+      "featureUsersMeta": "Now",
+      "withActiveWatchlist": "with an active watchlist entry",
+      "withActiveSearchFilter": "with an active saved search",
+      "withPersonalAccessToken": "with a personal access token",
+      "tokenNote": "A personal access token counts until it expires.",
+      "apps": {
+        "heading": "Connected apps",
+        "lead": "Third-party apps, such as ChatGPT or Claude, that users connected to their account. Registered OAuth clients and personal access tokens are not counted.",
+        "summary": "Users",
+        "withIntegration": "with a connected app",
+        "withIntegrationUsedLast7Days": "used one in 7 days",
+        "withMultipleIntegrations": "with several apps",
+        "withoutIntegration": "without a connected app",
+        "title": "By app",
+        "top": "Top 25 by users",
+        "app": "App · verified host",
+        "users": "Users",
+        "usedLast7Days": "Used in 7 days",
+        "signedUpThrough": "Signed up through it",
+        "selfChosenName": "“{{name}}”",
+        "note": "The host is verified: Aura fetches the app’s metadata from it. The name in quotes is what the app calls itself. A user with several apps counts once for each.",
+        "showAll_one": "Show all {{value}} apps",
+        "showAll_other": "Show all {{value}} apps",
+        "unlisted_one": "{{value}} more app has users beyond the 25 listed.",
+        "unlisted_other": "{{value}} more apps have users beyond the 25 listed.",
+        "none": "No connected apps yet",
+        "noneNote": "Apps appear here once a user connects one, such as ChatGPT or Claude."
+      },
+      "preferences": "Preferences",
+      "language": "Language",
+      "currency": "Currency",
+      "notSet": "Not set",
+      "showAllLanguages_one": "Show all {{value}} languages",
+      "showAllLanguages_other": "Show all {{value}} languages",
+      "showAllCurrencies_one": "Show all {{value}} currencies",
+      "showAllCurrencies_other": "Show all {{value}} currencies",
+      "measurementUnit": "Measurement unit",
+      "units": {
+        "metric": "Metric",
+        "imperial": "Imperial",
+        "notSet": "Not set"
+      },
+      "sensitiveContent_one": "<strong>{{value}}</strong> user sees unassessed or sensitive content",
+      "sensitiveContent_other": "<strong>{{value}}</strong> users see unassessed or sensitive content",
+      "sensitiveContentNote": "They chose to in their preferences.",
+      "destination": "Browsing destination",
+      "destinationNote": "Where users browse from: one of their saved addresses, or a country.",
+      "savedAddress": "A saved address",
+      "noDestination": "None",
+      "showAllDestinations_one": "Show all {{value}} destinations",
+      "showAllDestinations_other": "Show all {{value}} destinations",
+      "deletions": "Deletions",
+      "deletedAccounts": "Deleted accounts",
+      "providerDeletionPending_one": "<strong>{{value}}</strong> deletion at the identity provider still pending",
+      "providerDeletionPending_other": "<strong>{{value}}</strong> deletions at the identity provider still pending",
+      "providerDeletionNote": "The account is gone here; its sign-in record is removed shortly after."
+    },
+    "searchFilters": {
+      "loading": "Loading saved-search statistics.",
+      "heading": "Totals",
+      "activeCount_one": "{{value}} active",
+      "activeCount_other": "{{value}} active",
+      "filterCount_one": "{{value}} saved search",
+      "filterCount_other": "{{value}} saved searches",
+      "tiles": {
+        "total": "Saved searches"
+      },
+      "policy": "Matching evidence",
+      "policies": {
+        "textOnly": "Text only",
+        "textAndOneImage": "Text and one image",
+        "enhancedTextAndFourImages": "Enhanced text and four images"
+      },
+      "byLanguage": "By language",
+      "translation": "Intent translations",
+      "translationMeta": "Active saved searches",
+      "translationPending": "waiting for an English intent",
+      "translationFailed": "failed since the last edit",
+      "translationNote": "Searches with a text query or an enhanced description need an English intent before they can match. Failed ones are retried when the user edits the search.",
+      "perUser": "Active saved searches per user",
+      "perUserRow": "Saved searches",
+      "quotaNote": "Users whose active saved searches reach their tier’s limit.",
+      "criteria": "Criteria",
+      "criteriaUsed": "Used by active saved searches",
+      "criteriaNote": "A saved search counts once for each criterion it uses. An empty list or a range without bounds is not used.",
+      "criteriaKeys": {
+        "text": "Text query",
+        "enhancedDescription": "Enhanced description",
+        "price": "Price",
+        "availability": "Availability",
+        "geography": "Location",
+        "shipping": "Shipping",
+        "listingSources": "Listing sources",
+        "excludedListingSources": "Excluded listing sources",
+        "auctions": "Auctions",
+        "listingDates": "Listing dates",
+        "lotDates": "Lot dates"
+      },
+      "runs": "Matching runs",
+      "latestRun": "Latest run",
+      "runStatus": "Status",
+      "runStatuses": {
+        "RUNNING": "Running",
+        "COMPLETED": "Completed",
+        "INTERRUPTED": "Interrupted"
+      },
+      "windowEnd": "Window ends",
+      "runFilters": "Saved searches matched",
+      "runFailed": "With a failed attempt",
+      "runHistory": "History",
+      "lastCompleted": "Last completed window ended",
+      "noneCompleted": "None yet",
+      "interrupted": "Interrupted runs in 30 days",
+      "runNote": "A run matches the listings of its window against every active saved search. An interrupted run is not repeated.",
+      "noRun": "No matching run yet",
+      "noRunNote": "Saved searches are matched once a day. The first run appears here once it starts.",
+      "matches": "Matches",
+      "matchesLead": "Counts the matches that still exist at the calculation. Matches removed with their saved search or listing are not counted, so a window can shrink between calculations.",
+      "kept": "Matches kept",
+      "keptTotal": "in total",
+      "perFilter": "Matches per active saved search",
+      "perFilterMeta": "7 days before the calculation",
+      "perFilterRow": "Matches",
+      "perFilterUnit": "per saved search, including those without",
+      "withoutMatches_one": "<strong>{{value}}</strong> active saved search without a match in the 30 days before the calculation",
+      "withoutMatches_other": "<strong>{{value}}</strong> active saved searches without a match in the 30 days before the calculation",
+      "feedback": "Feedback",
+      "feedbackMeta": "Matches of the 30 days before the calculation",
+      "feedbackKeys": {
+        "positive": "Positive",
+        "negative": "Negative",
+        "none": "None"
+      },
+      "feedbackByPolicy": "Feedback by matching evidence",
+      "feedbackByPolicyNote": "By the saved search’s matching evidence at the calculation."
+    },
+    "watchlist": {
+      "loading": "Loading watchlist statistics.",
+      "entries": "Entries",
+      "entryCount_one": "{{value}} entry",
+      "entryCount_other": "{{value}} entries",
+      "tiles": {
+        "total": "Entries"
+      },
+      "perUser": "Active entries per user",
+      "perUserRow": "Entries",
+      "quotaNote": "Users whose active entries reach their tier’s limit. A tier without a limit counts none.",
+      "watched": "Watched listings",
+      "watchedLead": "Product listings with at least one active entry, each counted once.",
+      "listings": "Listings",
+      "listingCount_one": "{{value}} listing",
+      "listingCount_other": "{{value}} listings",
+      "watchedTotal": "watched listings",
+      "withMultipleWatchers": "with several watchers",
+      "maxWatchers": "watchers on the most watched listing",
+      "byLifecycle": "By lifecycle",
+      "soldOrUnavailable_one": "<strong>{{value}}</strong> active listing is sold or unavailable",
+      "soldOrUnavailable_other": "<strong>{{value}}</strong> active listings are sold or unavailable",
+      "soldOrUnavailableNote": "Sold out, unavailable or out of stock: their watchers may wait in vain.",
+      "bySourceType": "By source type",
+      "bySourceTypeNote": "The current type of the listing’s source.",
+      "alerts": "Alerts",
+      "notifications": "Watchlist notifications",
+      "notificationsNote": "Counts the notifications that still exist at the calculation. Users can delete them, and deleted accounts take theirs along, so a window can shrink between calculations.",
+      "change": "Change",
+      "priceChanged": "Price changed",
+      "availabilityChanged": "Availability changed"
     }
   },
   "partnerLocations": {

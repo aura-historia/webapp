@@ -3693,16 +3693,7 @@
       "review": "Prüfen"
     },
     "listingSources": {
-      "title": "Listing-Quellen",
-      "withoutIngestionMethod": "Ohne Erfassungsmethode",
-      "methodAssignments": "Zuordnungen von Erfassungsmethoden",
-      "methods": {
-        "webCrawl": "Web-Crawl",
-        "shopify": "Shopify",
-        "woocommerce": "WooCommerce",
-        "partnerApi": "Partner-API"
-      },
-      "overlapNote": "Methoden überschneiden sich; nicht addieren."
+      "title": "Listing-Quellen"
     },
     "parties": {
       "title": "Organisationen"
@@ -3740,8 +3731,6 @@
     "breakdown": "Aufschlüsselung",
     "unavailable": "Zahlen nicht verfügbar",
     "totals": {
-      "administrators_one": "{{value}} Administrator",
-      "administrators_other": "{{value}} Administratoren",
       "awaitingReview_one": "{{value}} zur Prüfung offen",
       "awaitingReview_other": "{{value}} zur Prüfung offen",
       "withoutIngestionMethod_one": "{{value}} ohne Erfassungsmethode",
@@ -3749,7 +3738,11 @@
       "active_one": "{{value}} aktiv",
       "active_other": "{{value}} aktiv",
       "noticesSubmitted_one": "{{value}} eingegangen",
-      "noticesSubmitted_other": "{{value}} eingegangen"
+      "noticesSubmitted_other": "{{value}} eingegangen",
+      "usersDetail_one": "{{signups}} Registrierung in 7 Tagen · {{consent}} mit Newsletter-Einwilligung",
+      "usersDetail_other": "{{signups}} Registrierungen in 7 Tagen · {{consent}} mit Newsletter-Einwilligung",
+      "activeSavedSearches": "aktiv",
+      "activeEntries": "aktive Einträge"
     },
     "contentNotices": {
       "title": "Meldungen",
@@ -3760,6 +3753,12 @@
       "submitted_one": "<strong>{{value}}</strong> eingegangen",
       "submitted_other": "<strong>{{value}}</strong> eingegangen",
       "review": "Prüfen"
+    },
+    "savedSearches": {
+      "title": "Suchaufträge"
+    },
+    "watchlist": {
+      "title": "Merkliste"
     }
   },
   "adminNavigation": {
@@ -3769,7 +3768,8 @@
       "partners": "Partner",
       "catalogue": "Katalog",
       "integrations": "Integrationen",
-      "moderation": "Moderation"
+      "moderation": "Moderation",
+      "activity": "Aktivität"
     },
     "items": {
       "overview": "Übersicht",
@@ -3781,7 +3781,9 @@
       "auctions": "Auktionen",
       "productListings": "Produktangebote",
       "oauthClients": "OAuth-Clients",
-      "contentNotices": "Meldungen"
+      "contentNotices": "Meldungen",
+      "savedSearches": "Suchaufträge",
+      "watchlist": "Merkliste"
     },
     "title": "Admin"
   },
@@ -7385,7 +7387,8 @@
     "legend": {
       "spread": "P10–P90",
       "median": "Median",
-      "mean": "Mittelwert"
+      "mean": "Mittelwert",
+      "upperSpread": "Median–P90"
     },
     "columns": {
       "listings": "Angebote",
@@ -7448,7 +7451,16 @@
         "auctionPlatform": "Keine Auktionsplattformen"
       },
       "emptyNote": "Es gibt keine Listing-Quellen dieses Typs.",
-      "activityWindow": "7 Tage vor der Berechnung"
+      "activityWindow": "7 Tage vor der Berechnung",
+      "methods": {
+        "webCrawl": "Web-Crawl",
+        "shopify": "Shopify",
+        "woocommerce": "WooCommerce",
+        "partnerApi": "Partner-API"
+      },
+      "withoutMethod": "Ohne Erfassungsmethode",
+      "byMethod": "Nach Erfassungsmethode",
+      "methodNote": "Eine Quelle mit mehreren Erfassungsmethoden zählt bei jeder, daher ergeben die Zeilen mehr als die Quellen. Jede Zeile öffnet das danach gefilterte Verzeichnis."
     },
     "productListings": {
       "loading": "Statistik der Produktangebote wird geladen.",
@@ -7495,7 +7507,276 @@
         "marketplace": "Keine aktiven Angebote von Marktplätzen",
         "auctionPlatform": "Keine aktiven Angebote von Auktionsplattformen"
       },
-      "emptyNote": "Für diesen Typ wurde kein aktives Angebot gemessen."
+      "emptyNote": "Für diesen Typ wurde kein aktives Angebot gemessen.",
+      "catalogue": "Katalog",
+      "estimated": "Geschätzt",
+      "estimatedHint": "Genau unter etwa 100.000 Angeboten; darüber aus Datenbankstatistiken geschätzt",
+      "estimatedNote": "Ab etwa 100.000 Angeboten sind diese Zahlen Schätzungen aus Datenbankstatistiken: Die Gesamtzahl folgt innerhalb einer Minute, die Aufschlüsselung kann jüngeren Änderungen um einige Prozent hinterherhinken.",
+      "tiles": {
+        "total": "Produktangebote",
+        "totalDetail": "in jedem Lebenszyklus"
+      },
+      "activeAvailability": "Verfügbarkeit aktiver Angebote",
+      "activeCount_one": "{{value}} aktiv",
+      "activeCount_other": "{{value}} aktiv",
+      "byAvailability": "Nach Verfügbarkeit",
+      "byAvailabilityNote": "Die aktuelle Verfügbarkeit laut Quelle. Die Zeilen ergeben zusammen den Verfügbarkeitsanteil unter Abdeckung; der Rest meldet keine.",
+      "exactCounts": "Genau",
+      "exactCountsHint": "Unter etwa 100.000 Angeboten ist jede Zahl genau"
+    },
+    "notCalculated": "Noch nicht berechnet",
+    "notCalculatedNote": "Die erste Berechnung nach einem Deployment liegt in etwa sechs Stunden vor.",
+    "showFewer": "Weniger anzeigen",
+    "windows": {
+      "last24Hours": "24 Std.",
+      "last7Days": "7 Tage",
+      "last30Days": "30 Tage"
+    },
+    "windowsIn": {
+      "last24Hours": "in 24 Stunden",
+      "last7Days": "in 7 Tagen",
+      "last30Days": "in 30 Tagen"
+    },
+    "windowsNote": "Die Zeiträume umfassen die 24, 168 und 720 Stunden vor diesem Aufruf.",
+    "activity": {
+      "everyState": "in jedem Status",
+      "whateverState": "gleich welcher Status jetzt",
+      "ofActive": "{{percent}} der aktiven",
+      "tiles": {
+        "active": "Aktiv",
+        "withNotifications": "Mit Benachrichtigungen",
+        "createdLast7Days": "In 7 Tagen erstellt"
+      },
+      "byState": "Nach Status",
+      "byStateNote": "Durch den Tarif pausiert: über dem Limit des aktuellen Tarifs.",
+      "states": {
+        "active": "Aktiv",
+        "inactiveByUser": "Vom Benutzer pausiert",
+        "inactiveByRestrictedPlan": "Durch den Tarif pausiert"
+      },
+      "created": "Erstellt",
+      "createdMeta": "Gleich welcher Status jetzt",
+      "createdIn": {
+        "last24Hours": "in 24 Stunden erstellt",
+        "last7Days": "in 7 Tagen erstellt",
+        "last30Days": "in 30 Tagen erstellt"
+      },
+      "perUser": "Pro Benutzer",
+      "perUserUnit": "pro Benutzer",
+      "usersWithOne": "Benutzer mit mindestens einem",
+      "atQuota": "Am Limit ihres Tarifs",
+      "atQuotaMeta": "Benutzer",
+      "atCalculation": "Zum Berechnungszeitpunkt",
+      "beforeCalculation": "Vor der Berechnung"
+    },
+    "users": {
+      "loading": "Benutzerstatistik wird geladen.",
+      "userCount_one": "{{value}} Benutzer",
+      "userCount_other": "{{value}} Benutzer",
+      "accounts": "Konten",
+      "tiles": {
+        "total": "Benutzer",
+        "totalDetail": "im Verzeichnis",
+        "paying": "Zahlend",
+        "payingDetail": "Pro und Ultimate · {{percent}}",
+        "suspended": "Gesperrt",
+        "stripeCustomersOnFree": "Free mit Stripe-Kunde",
+        "stripeCustomersOnFreeDetail": "gekündigt oder Checkout abgebrochen",
+        "administrators": "Administratoren"
+      },
+      "byTier": "Nach Tarif",
+      "signups": "Registrierungen",
+      "signupsMeta": "Angelegte Konten",
+      "consent": "Newsletter-Einwilligung",
+      "consentSplit": "Einwilligung",
+      "consentNote": "Die am Konto gespeicherte Einwilligung. Sie belegt nicht, dass der E-Mail-Anbieter zustellt.",
+      "withConsent": "Mit Einwilligung",
+      "withoutConsent": "Ohne Einwilligung",
+      "consentByTier": "Mit Einwilligung nach Tarif",
+      "shareOfTier": "Anteil am Tarif",
+      "consentChanges": "Änderungen",
+      "consentChangesMeta": "Zuletzt im Zeitraum geändert",
+      "consentChangesNote": "Ein Benutzer zählt einmal, in den Zeiträumen seiner letzten Änderung.",
+      "consentColumn": "Einwilligung",
+      "granted": "Erteilt",
+      "withdrawn": "Widerrufen",
+      "engagement": "Nutzung",
+      "features": "Suchaufträge und Merkliste",
+      "featuresNote": "Nur aktive Merklisten-Einträge und aktive Suchaufträge.",
+      "featureParts": {
+        "both": "Beides",
+        "watchlistOnly": "Nur Merkliste",
+        "searchFilterOnly": "Nur Suchaufträge",
+        "neither": "Keines"
+      },
+      "featureUsers": "Benutzer je Funktion",
+      "featureUsersMeta": "Jetzt",
+      "withActiveWatchlist": "mit aktivem Merklisten-Eintrag",
+      "withActiveSearchFilter": "mit aktivem Suchauftrag",
+      "withPersonalAccessToken": "mit persönlichem Zugangstoken",
+      "tokenNote": "Ein persönliches Zugangstoken zählt, bis es abläuft.",
+      "apps": {
+        "heading": "Verbundene Apps",
+        "lead": "Apps von Drittanbietern wie ChatGPT oder Claude, die Benutzer mit ihrem Konto verbunden haben. Registrierte OAuth-Clients und persönliche Zugangstokens zählen nicht.",
+        "summary": "Benutzer",
+        "withIntegration": "mit verbundener App",
+        "withIntegrationUsedLast7Days": "haben in 7 Tagen eine genutzt",
+        "withMultipleIntegrations": "mit mehreren Apps",
+        "withoutIntegration": "ohne verbundene App",
+        "title": "Nach App",
+        "top": "Top 25 nach Benutzern",
+        "app": "App · geprüfter Host",
+        "users": "Benutzer",
+        "usedLast7Days": "In 7 Tagen genutzt",
+        "signedUpThrough": "Darüber registriert",
+        "selfChosenName": "„{{name}}“",
+        "note": "Der Host ist geprüft: Aura lädt die Metadaten der App von ihm. Der Name in Anführungszeichen ist der, den sich die App selbst gibt. Ein Benutzer mit mehreren Apps zählt bei jeder einmal.",
+        "showAll_one": "Alle {{value}} Apps anzeigen",
+        "showAll_other": "Alle {{value}} Apps anzeigen",
+        "unlisted_one": "{{value}} weitere App hat Benutzer jenseits der 25 aufgeführten.",
+        "unlisted_other": "{{value}} weitere Apps haben Benutzer jenseits der 25 aufgeführten.",
+        "none": "Noch keine verbundenen Apps",
+        "noneNote": "Apps erscheinen hier, sobald ein Benutzer eine verbindet, etwa ChatGPT oder Claude."
+      },
+      "preferences": "Einstellungen",
+      "language": "Sprache",
+      "currency": "Währung",
+      "notSet": "Nicht festgelegt",
+      "showAllLanguages_one": "Alle {{value}} Sprachen anzeigen",
+      "showAllLanguages_other": "Alle {{value}} Sprachen anzeigen",
+      "showAllCurrencies_one": "Alle {{value}} Währungen anzeigen",
+      "showAllCurrencies_other": "Alle {{value}} Währungen anzeigen",
+      "measurementUnit": "Maßeinheit",
+      "units": {
+        "metric": "Metrisch",
+        "imperial": "Imperial",
+        "notSet": "Nicht festgelegt"
+      },
+      "sensitiveContent_one": "<strong>{{value}}</strong> Benutzer sieht ungeprüfte oder sensible Inhalte",
+      "sensitiveContent_other": "<strong>{{value}}</strong> Benutzer sehen ungeprüfte oder sensible Inhalte",
+      "sensitiveContentNote": "Sie haben das in ihren Einstellungen gewählt.",
+      "destination": "Suchstandort",
+      "destinationNote": "Von wo Benutzer suchen: von einer ihrer gespeicherten Adressen oder einem Land.",
+      "savedAddress": "Eine gespeicherte Adresse",
+      "noDestination": "Keiner",
+      "showAllDestinations_one": "Alle {{value}} Standorte anzeigen",
+      "showAllDestinations_other": "Alle {{value}} Standorte anzeigen",
+      "deletions": "Löschungen",
+      "deletedAccounts": "Gelöschte Konten",
+      "providerDeletionPending_one": "<strong>{{value}}</strong> Löschung beim Identitätsanbieter steht noch aus",
+      "providerDeletionPending_other": "<strong>{{value}}</strong> Löschungen beim Identitätsanbieter stehen noch aus",
+      "providerDeletionNote": "Das Konto ist hier gelöscht; sein Anmeldedatensatz wird kurz danach entfernt."
+    },
+    "searchFilters": {
+      "loading": "Statistik der Suchaufträge wird geladen.",
+      "heading": "Gesamtzahlen",
+      "activeCount_one": "{{value}} aktiv",
+      "activeCount_other": "{{value}} aktiv",
+      "filterCount_one": "{{value}} Suchauftrag",
+      "filterCount_other": "{{value}} Suchaufträge",
+      "tiles": {
+        "total": "Suchaufträge"
+      },
+      "policy": "Abgleichsgrundlage",
+      "policies": {
+        "textOnly": "Nur Text",
+        "textAndOneImage": "Text und ein Bild",
+        "enhancedTextAndFourImages": "Erweiterter Text und vier Bilder"
+      },
+      "byLanguage": "Nach Sprache",
+      "translation": "Absichtsübersetzungen",
+      "translationMeta": "Aktive Suchaufträge",
+      "translationPending": "warten auf eine englische Absicht",
+      "translationFailed": "seit der letzten Änderung fehlgeschlagen",
+      "translationNote": "Suchaufträge mit Suchtext oder erweiterter Beschreibung brauchen eine englische Absicht, bevor sie Treffer finden. Fehlgeschlagene werden erneut versucht, wenn der Benutzer den Suchauftrag ändert.",
+      "perUser": "Aktive Suchaufträge pro Benutzer",
+      "perUserRow": "Suchaufträge",
+      "quotaNote": "Benutzer, deren aktive Suchaufträge das Limit ihres Tarifs erreichen.",
+      "criteria": "Kriterien",
+      "criteriaUsed": "Von aktiven Suchaufträgen genutzt",
+      "criteriaNote": "Ein Suchauftrag zählt bei jedem Kriterium, das er nutzt, einmal. Eine leere Liste oder ein Bereich ohne Grenzen gilt als nicht genutzt.",
+      "criteriaKeys": {
+        "text": "Suchtext",
+        "enhancedDescription": "Erweiterte Beschreibung",
+        "price": "Preis",
+        "availability": "Verfügbarkeit",
+        "geography": "Standort",
+        "shipping": "Versand",
+        "listingSources": "Listing-Quellen",
+        "excludedListingSources": "Ausgeschlossene Listing-Quellen",
+        "auctions": "Auktionen",
+        "listingDates": "Angebotsdaten",
+        "lotDates": "Losdaten"
+      },
+      "runs": "Abgleichsläufe",
+      "latestRun": "Letzter Lauf",
+      "runStatus": "Status",
+      "runStatuses": {
+        "RUNNING": "Läuft",
+        "COMPLETED": "Abgeschlossen",
+        "INTERRUPTED": "Abgebrochen"
+      },
+      "windowEnd": "Zeitfenster endet",
+      "runFilters": "Abgeglichene Suchaufträge",
+      "runFailed": "Mit fehlgeschlagenem Versuch",
+      "runHistory": "Verlauf",
+      "lastCompleted": "Letztes abgeschlossenes Zeitfenster endete",
+      "noneCompleted": "Noch keines",
+      "interrupted": "Abgebrochene Läufe in 30 Tagen",
+      "runNote": "Ein Lauf gleicht die Angebote seines Zeitfensters mit jedem aktiven Suchauftrag ab. Ein abgebrochener Lauf wird nicht wiederholt.",
+      "noRun": "Noch kein Abgleichslauf",
+      "noRunNote": "Suchaufträge werden einmal täglich abgeglichen. Der erste Lauf erscheint hier, sobald er beginnt.",
+      "matches": "Treffer",
+      "matchesLead": "Zählt die Treffer, die zum Berechnungszeitpunkt noch bestehen. Treffer, die mit ihrem Suchauftrag oder Angebot entfernt wurden, zählen nicht, daher kann ein Zeitraum zwischen zwei Berechnungen schrumpfen.",
+      "kept": "Erhaltene Treffer",
+      "keptTotal": "insgesamt",
+      "perFilter": "Treffer pro aktivem Suchauftrag",
+      "perFilterMeta": "7 Tage vor der Berechnung",
+      "perFilterRow": "Treffer",
+      "perFilterUnit": "pro Suchauftrag, auch ohne Treffer",
+      "withoutMatches_one": "<strong>{{value}}</strong> aktiver Suchauftrag ohne Treffer in den 30 Tagen vor der Berechnung",
+      "withoutMatches_other": "<strong>{{value}}</strong> aktive Suchaufträge ohne Treffer in den 30 Tagen vor der Berechnung",
+      "feedback": "Feedback",
+      "feedbackMeta": "Treffer der 30 Tage vor der Berechnung",
+      "feedbackKeys": {
+        "positive": "Positiv",
+        "negative": "Negativ",
+        "none": "Keines"
+      },
+      "feedbackByPolicy": "Feedback nach Abgleichsgrundlage",
+      "feedbackByPolicyNote": "Nach der Abgleichsgrundlage des Suchauftrags zum Berechnungszeitpunkt."
+    },
+    "watchlist": {
+      "loading": "Statistik der Merkliste wird geladen.",
+      "entries": "Einträge",
+      "entryCount_one": "{{value}} Eintrag",
+      "entryCount_other": "{{value}} Einträge",
+      "tiles": {
+        "total": "Einträge"
+      },
+      "perUser": "Aktive Einträge pro Benutzer",
+      "perUserRow": "Einträge",
+      "quotaNote": "Benutzer, deren aktive Einträge das Limit ihres Tarifs erreichen. Ein Tarif ohne Limit zählt keine.",
+      "watched": "Gemerkte Angebote",
+      "watchedLead": "Produktangebote mit mindestens einem aktiven Eintrag, jedes einmal gezählt.",
+      "listings": "Angebote",
+      "listingCount_one": "{{value}} Angebot",
+      "listingCount_other": "{{value}} Angebote",
+      "watchedTotal": "gemerkte Angebote",
+      "withMultipleWatchers": "von mehreren gemerkt",
+      "maxWatchers": "Merkende beim meistgemerkten Angebot",
+      "byLifecycle": "Nach Lebenszyklus",
+      "soldOrUnavailable_one": "<strong>{{value}}</strong> aktives Angebot ist verkauft oder nicht verfügbar",
+      "soldOrUnavailable_other": "<strong>{{value}}</strong> aktive Angebote sind verkauft oder nicht verfügbar",
+      "soldOrUnavailableNote": "Ausverkauft, nicht verfügbar oder nicht vorrätig: Wer sie gemerkt hat, wartet womöglich vergebens.",
+      "bySourceType": "Nach Quellentyp",
+      "bySourceTypeNote": "Der aktuelle Typ der Quelle des Angebots.",
+      "alerts": "Benachrichtigungen",
+      "notifications": "Merklisten-Benachrichtigungen",
+      "notificationsNote": "Zählt die Benachrichtigungen, die zum Berechnungszeitpunkt noch bestehen. Benutzer können sie löschen, und gelöschte Konten nehmen ihre mit, daher kann ein Zeitraum zwischen zwei Berechnungen schrumpfen.",
+      "change": "Änderung",
+      "priceChanged": "Preis geändert",
+      "availabilityChanged": "Verfügbarkeit geändert"
     }
   },
   "partnerLocations": {

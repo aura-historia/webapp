@@ -13,6 +13,7 @@ import {
     AdminSortSelect,
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
+import { AdminSectionViews } from "@/features/admin/common/components/AdminSectionViews.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import {
     ADMIN_STRONG_TAG_CLASS,
@@ -151,7 +152,16 @@ export function AdminUsersPage({
 
     return (
         <>
-            <AdminPageHeader title={t("adminUsers.pageTitle")} />
+            <AdminPageHeader
+                title={t("adminUsers.pageTitle")}
+                views={
+                    <AdminSectionViews
+                        section="users"
+                        current="directory"
+                        language={i18n.language}
+                    />
+                }
+            />
             <AdminUserToolbar filters={filters} onFiltersChange={onFiltersChange} />
             {content}
             <AdminUserDetailDialog
