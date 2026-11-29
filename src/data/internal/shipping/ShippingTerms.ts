@@ -32,6 +32,7 @@ import {
     parseShippingActor,
     parseShippingArea,
     parseShippingMoney,
+    parseShippingMoneyRange,
     parseShippingQuantity,
     parseShippingRateComponents,
     parseShippingThreshold,
@@ -287,14 +288,8 @@ export function parseShippingPriceTerms(
             return amount ? { kind: price.kind, amount } : undefined;
         }
         case "ESTIMATED_RANGE": {
-            const minimum = parseShippingMoney(price.minimum);
-            const maximum = parseShippingMoney(price.maximum);
-            return minimum &&
-                maximum &&
-                minimum.currency === maximum.currency &&
-                minimum.amountMinor <= maximum.amountMinor
-                ? { kind: "ESTIMATED_RANGE", minimum, maximum }
-                : undefined;
+            const range = parseShippingMoneyRange(price.minimum, price.maximum);
+            return range ? { kind: "ESTIMATED_RANGE", ...range } : undefined;
         }
         default:
             return undefined;
@@ -479,7 +474,7 @@ export function parseShippingCollectionPolicy(
 export function mapToAdvertisedDeliveryTerms(
     terms: AdvertisedDeliveryTermsData | null | undefined,
 ): AdvertisedDeliveryTerms | undefined {
-    if (terms == null || terms.schema !== "SHIP_TERMS_V1") return undefined;
+    if (terms?.schema !== "SHIP_TERMS_V1") return undefined;
     const shipping = nullable(terms.shipping, parseShippingPolicyTerms);
     const collection = nullable(terms.collection, parseShippingCollectionPolicy);
     if (shipping === undefined || collection === undefined) return undefined;

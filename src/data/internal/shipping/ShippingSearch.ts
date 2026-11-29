@@ -102,6 +102,34 @@ export function mapToBackendShippingSearch(search: ShippingSearch): ShippingSear
     };
 }
 
+/** `null` for a destination that selects no country, `UNSUPPORTED` for one this app cannot read. */
+function parseSearchDestination(
+    destination: ShippingSearchData["destination"],
+): CountryCode | null | UnsupportedShippingSearch {
+    const value = destination as { kind?: unknown; country?: unknown } | undefined;
+    if (value == null || value.kind === "NONE") return null;
+    if (value.kind !== "COUNTRY") return UNSUPPORTED_SHIPPING_SEARCH;
+    return parseCountryCode(value.country) ?? UNSUPPORTED_SHIPPING_SEARCH;
+}
+
+function parseSearchInterpretation(
+    interpretation: ShippingSearchData["interpretation"],
+): ShippingSearchInterpretation | undefined {
+    if (interpretation == null) return "WHOLE_COUNTRY_PER_ITEM_V1";
+    return SHIPPING_SEARCH_INTERPRETATIONS.find((value) => value === interpretation);
+}
+
+function hasReadableOptionalMembers(data: ShippingSearchData): boolean {
+    const maximum = data.maximumPerItem;
+    const readableMaximum =
+        maximum == null || (isMinorUnitAmount(maximum.amount) && isCurrency(maximum.currency));
+    return (
+        readableMaximum &&
+        (data.service == null || typeof data.service === "string") &&
+        (data.collectionOffered == null || typeof data.collectionOffered === "boolean")
+    );
+}
+
 /**
  * Reads a stored or echoed predicate. Any value this app does not recognize makes the whole
  * predicate `UNSUPPORTED` rather than a narrower one that would silently match more. A predicate
@@ -111,44 +139,31 @@ export function mapToShippingSearch(
     data: ShippingSearchData | null | undefined,
 ): ShippingSearch | UnsupportedShippingSearch | undefined {
     if (data == null) return undefined;
-    const destination = data.destination as { kind?: unknown; country?: unknown } | undefined;
-    let country: CountryCode | undefined;
-    if (destination?.kind === "COUNTRY") {
-        country = parseCountryCode(destination.country);
-        if (!country) return UNSUPPORTED_SHIPPING_SEARCH;
-    } else if (destination != null && destination.kind !== "NONE") {
-        return UNSUPPORTED_SHIPPING_SEARCH;
-    }
-
+    const country = parseSearchDestination(data.destination);
     const referenceRelease =
         data.referenceRelease == null
             ? GEOGRAPHIC_REFERENCE_RELEASE
             : parseGeographicReferenceRelease(data.referenceRelease);
-    const interpretation =
-        data.interpretation == null
-            ? "WHOLE_COUNTRY_PER_ITEM_V1"
-            : SHIPPING_SEARCH_INTERPRETATIONS.find((value) => value === data.interpretation);
-    const maximum = data.maximumPerItem;
+    const interpretation = parseSearchInterpretation(data.interpretation);
     if (
+        country === UNSUPPORTED_SHIPPING_SEARCH ||
         !referenceRelease ||
         !interpretation ||
-        (data.service != null && typeof data.service !== "string") ||
-        (maximum != null &&
-            (!isMinorUnitAmount(maximum.amount) || !isCurrency(maximum.currency))) ||
-        (data.collectionOffered != null && typeof data.collectionOffered !== "boolean")
+        !hasReadableOptionalMembers(data)
     ) {
         return UNSUPPORTED_SHIPPING_SEARCH;
     }
 
     if (!country && data.collectionOffered !== true) return undefined;
+    const maximum = data.maximumPerItem;
     const search: ShippingSearch = {
         ...(country ? { country } : {}),
         referenceRelease,
         interpretation,
-        ...(data.service != null ? { service: data.service } : {}),
-        ...(maximum != null
-            ? { maximumPerItem: { amount: maximum.amount, currency: maximum.currency } }
-            : {}),
+        ...(data.service == null ? {} : { service: data.service }),
+        ...(maximum == null
+            ? {}
+            : { maximumPerItem: { amount: maximum.amount, currency: maximum.currency } }),
         ...(data.collectionOffered === true ? { collectionOffered: true as const } : {}),
     };
     return validateShippingSearch(search) === undefined ? search : UNSUPPORTED_SHIPPING_SEARCH;

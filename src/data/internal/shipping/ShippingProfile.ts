@@ -106,15 +106,17 @@ export type ShippingDefault = {
     readonly eligibility?: ShippingDefaultEligibility;
 };
 
+function mapDefaultEligibility(
+    eligibility: ShippingDefaultData["eligibility"],
+): ShippingDefaultEligibility | undefined {
+    if (eligibility == null) return undefined;
+    const known =
+        eligibility === "ACTIVE" || eligibility === "RETIRED" || eligibility === "MISSING";
+    return known ? eligibility : "UNKNOWN";
+}
+
 export function mapToShippingDefault(data: ShippingDefaultData): ShippingDefault {
-    const eligibility =
-        data.eligibility == null
-            ? undefined
-            : data.eligibility === "ACTIVE" ||
-                data.eligibility === "RETIRED" ||
-                data.eligibility === "MISSING"
-              ? data.eligibility
-              : "UNKNOWN";
+    const eligibility = mapDefaultEligibility(data.eligibility);
     return {
         listingSourceId: data.listingSourceId,
         revision: data.revision,

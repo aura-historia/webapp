@@ -42,6 +42,7 @@ import {
     parseShippingActor,
     parseShippingArea,
     parseShippingMoney,
+    parseShippingMoneyRange,
     parseShippingQuantity,
     parseShippingRateComponents,
     parseShippingThreshold,
@@ -365,14 +366,8 @@ export function mapShippingPrice(
             return amount ? { kind: value.kind, amount } : undefined;
         }
         case "ESTIMATED_RANGE": {
-            const minimum = parseShippingMoney(value.minimum as never);
-            const maximum = parseShippingMoney(value.maximum as never);
-            return minimum &&
-                maximum &&
-                minimum.currency === maximum.currency &&
-                minimum.amountMinor <= maximum.amountMinor
-                ? { kind: "ESTIMATED_RANGE", minimum, maximum }
-                : undefined;
+            const range = parseShippingMoneyRange(value.minimum as never, value.maximum as never);
+            return range ? { kind: "ESTIMATED_RANGE", ...range } : undefined;
         }
         default:
             return undefined;

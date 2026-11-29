@@ -118,6 +118,19 @@ export function toBackendShippingMoney(money: ShippingMoney): {
     return { amount_minor: money.amountMinor, currency: money.currency };
 }
 
+/** An estimated range: both bounds in one currency, `minimum` never above `maximum`. */
+export function parseShippingMoneyRange(
+    minimumData: Parameters<typeof parseShippingMoney>[0],
+    maximumData: Parameters<typeof parseShippingMoney>[0],
+): { readonly minimum: ShippingMoney; readonly maximum: ShippingMoney } | undefined {
+    const minimum = parseShippingMoney(minimumData);
+    const maximum = parseShippingMoney(maximumData);
+    if (!minimum || !maximum) return undefined;
+    const ordered =
+        minimum.currency === maximum.currency && minimum.amountMinor <= maximum.amountMinor;
+    return ordered ? { minimum, maximum } : undefined;
+}
+
 /** Ordered inclusive bounds; `minimum` never exceeds `maximum`. */
 export type ShippingQuantity = { readonly minimum: number; readonly maximum: number };
 
