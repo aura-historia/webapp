@@ -224,7 +224,9 @@ export function PartyLocationCard({
                                 onClick={() => onCorrect(location)}
                                 className={SMALL_SECONDARY_PILL_CLASS}
                             >
-                                {t("partyLocations.actions.correct")}
+                                <span className="text-box-cap">
+                                    {t("partyLocations.actions.correct")}
+                                </span>
                             </button>
                             <button
                                 type="button"
@@ -232,7 +234,9 @@ export function PartyLocationCard({
                                 onClick={() => onRelocate(location)}
                                 className={SMALL_SECONDARY_PILL_CLASS}
                             >
-                                {t("partyLocations.actions.relocate")}
+                                <span className="text-box-cap">
+                                    {t("partyLocations.actions.relocate")}
+                                </span>
                             </button>
                             <button
                                 ref={lifecycleButton}
@@ -241,7 +245,9 @@ export function PartyLocationCard({
                                 onClick={() => confirm("RETIRED")}
                                 className={ADMIN_SMALL_DANGER_OUTLINE_CLASS}
                             >
-                                {t("partyLocations.actions.retire")}
+                                <span className="text-box-cap">
+                                    {t("partyLocations.actions.retire")}
+                                </span>
                             </button>
                         </>
                     ) : (
@@ -252,7 +258,9 @@ export function PartyLocationCard({
                             onClick={() => confirm("ACTIVE")}
                             className={SMALL_SECONDARY_PILL_CLASS}
                         >
-                            {t("partyLocations.actions.restore")}
+                            <span className="text-box-cap">
+                                {t("partyLocations.actions.restore")}
+                            </span>
                         </button>
                     )}
                 </div>

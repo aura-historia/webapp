@@ -138,8 +138,7 @@ export function PartyLocationFields({
                                             <Check className="size-[11px]" strokeWidth={3} />
                                         )}
                                     </span>
-                                    {/* Trimmed to the cap height, so the label centres on the box in any font. */}
-                                    <span className="[text-box:trim-both_cap_alphabetic]">
+                                    <span className="text-box-cap">
                                         {t(`partyLocations.roles.${role}`)}
                                     </span>
                                 </label>

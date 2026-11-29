@@ -596,6 +596,14 @@ code {
     box-shadow: var(--shadow-ring);
 }
 
+/*
+ * Trims a label to its cap height and baseline, so a flex row centres the letters themselves
+ * (e.g. on an icon or checkbox) instead of the font's line box, whose spacing differs by font.
+ */
+@utility text-box-cap {
+    text-box: trim-both cap alphabetic;
+}
+
 @utility shadow-field {
     box-shadow: var(--shadow-field);
 }
