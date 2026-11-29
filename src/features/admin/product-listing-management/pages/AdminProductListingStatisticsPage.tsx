@@ -1,11 +1,16 @@
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+    ADMIN_LISTING_AVAILABILITY_KEYS,
+    ADMIN_LISTING_LIFECYCLE_KEYS,
+} from "@/data/internal/admin/AdminOverview.ts";
+import {
     ADMIN_LISTING_CONTENT_DISTRIBUTION_KEYS,
     ADMIN_LISTING_COVERAGE_KEYS,
     ADMIN_LISTING_PRICE_KIND_KEYS,
     type AdminListingContentStatistics,
     type AdminListingPriceKindKey,
+    type AdminProductListingCounts,
     type AdminProductListingOverview,
 } from "@/data/internal/admin/AdminProductListingOverview.ts";
 import type { AdminStatisticsScope } from "@/data/internal/admin/AdminStatistics.ts";
@@ -26,6 +31,7 @@ import {
     AdminStatPanel,
     type SplitSegment,
     type StatisticsFormat,
+    shareOf,
     statisticsQueryState,
     useStatisticsFormat,
 } from "@/features/admin/common/components/AdminStatistics.tsx";
@@ -34,6 +40,10 @@ import {
     ADMIN_SKELETON_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import {
+    AdminShareList,
+    AdminStatTiles,
+} from "@/features/admin/common/components/AdminStatisticsFigures.tsx";
 import { useAdminProductListingOverview } from "../api/useAdminProductListingOverview.ts";
 
 const PRICE_TONES: Record<AdminListingPriceKindKey, SplitSegment["tone"]> = {
@@ -95,6 +105,23 @@ function GroupContent({
                 </AdminStatPanel>
             </div>
             <AdminStatPanel
+                id="availability"
+                title={t("adminStatistics.productListings.byAvailability")}
+                meta={t("adminStatistics.productListings.coverageMeta")}
+                note={t("adminStatistics.productListings.byAvailabilityNote")}
+            >
+                <AdminShareList
+                    label={t("adminStatistics.productListings.byAvailability")}
+                    columns={2}
+                    rows={ADMIN_LISTING_AVAILABILITY_KEYS.map((key) => ({
+                        id: key,
+                        label: t(`adminOverview.productListings.availability.${key}`),
+                        value: format.percent(group.availability[key]),
+                        share: group.availability[key],
+                    }))}
+                />
+            </AdminStatPanel>
+            <AdminStatPanel
                 id="lengths"
                 title={t("adminStatistics.productListings.lengths")}
                 note={t("adminStatistics.productListings.lengthsNote")}
@@ -119,6 +146,110 @@ function GroupContent({
                 />
             </AdminStatPanel>
         </>
+    );
+}
+
+function CatalogueBlock({
+    counts,
+    estimated,
+    format,
+}: {
+    readonly counts: AdminProductListingCounts;
+    /**
+     * The counts turn into estimates at the same size (about 100,000 listings) at which the
+     * content statistics switch to a sample, so the measurement tells which they are.
+     */
+    readonly estimated: boolean;
+    readonly format: StatisticsFormat;
+}) {
+    const { t } = useTranslation();
+    const active = counts.byLifecycle.active;
+    const availabilityRow = (id: string, label: string, value: number, remainder = false) => ({
+        id,
+        label,
+        value: format.count(value),
+        percent: format.percent(shareOf(value, active)),
+        share: shareOf(value, active),
+        remainder,
+    });
+    return (
+        <AdminStatisticsBlock
+            id="catalogue"
+            title={t("adminStatistics.productListings.catalogue")}
+            tags={
+                <>
+                    <AdminLiveTag />
+                    {estimated ? (
+                        <AdminStatisticsTag
+                            tone="sample"
+                            title={t("adminStatistics.productListings.estimatedHint")}
+                        >
+                            {t("adminStatistics.productListings.estimated")}
+                        </AdminStatisticsTag>
+                    ) : (
+                        <AdminStatisticsTag
+                            tone="exact"
+                            title={t("adminStatistics.productListings.exactCountsHint")}
+                        >
+                            {t("adminStatistics.productListings.exactCounts")}
+                        </AdminStatisticsTag>
+                    )}
+                </>
+            }
+        >
+            {estimated && (
+                <p className="-mt-1 text-meta leading-normal text-ink-secondary">
+                    {t("adminStatistics.productListings.estimatedNote")}
+                </p>
+            )}
+            <AdminStatTiles
+                label={t("adminStatistics.productListings.catalogue")}
+                desktopColumns={3}
+                leadSpans
+                tiles={[
+                    {
+                        id: "total",
+                        label: t("adminStatistics.productListings.tiles.total"),
+                        value: format.count(counts.total),
+                        detail: t("adminStatistics.productListings.tiles.totalDetail"),
+                    },
+                    ...ADMIN_LISTING_LIFECYCLE_KEYS.map((key) => ({
+                        id: key,
+                        label: t(`adminOverview.productListings.lifecycle.${key}`),
+                        value: format.count(counts.byLifecycle[key]),
+                        detail: format.percent(shareOf(counts.byLifecycle[key], counts.total)),
+                    })),
+                ]}
+            />
+            <AdminStatPanel
+                id="active-availability"
+                title={t("adminStatistics.productListings.activeAvailability")}
+                meta={t("adminStatistics.productListings.activeCount", {
+                    count: active,
+                    value: format.count(active),
+                })}
+            >
+                <AdminShareList
+                    label={t("adminStatistics.productListings.activeAvailability")}
+                    columns={2}
+                    rows={ADMIN_LISTING_AVAILABILITY_KEYS.map((key) =>
+                        availabilityRow(
+                            key,
+                            t(`adminOverview.productListings.availability.${key}`),
+                            counts.activeAvailability[key],
+                        ),
+                    )}
+                    remainders={[
+                        availabilityRow(
+                            "activeWithoutAvailability",
+                            t("adminOverview.productListings.activeWithoutAvailability"),
+                            counts.activeWithoutAvailability,
+                            true,
+                        ),
+                    ]}
+                />
+            </AdminStatPanel>
+        </AdminStatisticsBlock>
     );
 }
 
@@ -202,7 +333,16 @@ export function AdminProductListingStatisticsPage({ language }: { readonly langu
     let content: ReactNode;
     const state = statisticsQueryState(query);
     if (state.data) {
-        content = <ContentBlock overview={state.data} format={format} />;
+        content = (
+            <div className="flex flex-col gap-14 md:gap-[72px]">
+                <CatalogueBlock
+                    counts={state.data.counts}
+                    estimated={state.data.measurement === "SAMPLE"}
+                    format={format}
+                />
+                <ContentBlock overview={state.data} format={format} />
+            </div>
+        );
     } else if (state.error) {
         content = <AdminStatisticsError error={state.error} onRetry={() => void query.refetch()} />;
     } else {

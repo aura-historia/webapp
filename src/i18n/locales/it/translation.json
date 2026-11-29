@@ -2793,16 +2793,7 @@
       "review": "Esamina"
     },
     "listingSources": {
-      "title": "Fonti di annunci",
-      "withoutIngestionMethod": "Senza metodo di importazione",
-      "methodAssignments": "Metodi di importazione assegnati",
-      "methods": {
-        "webCrawl": "Scansione web",
-        "shopify": "Shopify",
-        "woocommerce": "WooCommerce",
-        "partnerApi": "API partner"
-      },
-      "overlapNote": "I metodi si sovrappongono; non sommarli."
+      "title": "Fonti di annunci"
     },
     "parties": {
       "title": "Organizzazioni"
@@ -2840,8 +2831,6 @@
     "breakdown": "Ripartizione",
     "unavailable": "Conteggi non disponibili",
     "totals": {
-      "administrators_one": "{{value}} amministratore",
-      "administrators_other": "{{value}} amministratori",
       "awaitingReview_one": "{{value}} in attesa di revisione",
       "awaitingReview_other": "{{value}} in attesa di revisione",
       "withoutIngestionMethod_one": "{{value}} senza metodo di importazione",
@@ -2849,7 +2838,11 @@
       "active_one": "{{value}} attivo",
       "active_other": "{{value}} attivi",
       "noticesSubmitted_one": "{{value}} ricevuta",
-      "noticesSubmitted_other": "{{value}} ricevute"
+      "noticesSubmitted_other": "{{value}} ricevute",
+      "usersDetail_one": "{{signups}} registrazione in 7 giorni · {{consent}} con consenso alla newsletter",
+      "usersDetail_other": "{{signups}} registrazioni in 7 giorni · {{consent}} con consenso alla newsletter",
+      "activeSavedSearches": "attive",
+      "activeEntries": "voci attive"
     },
     "contentNotices": {
       "title": "Segnalazioni",
@@ -2860,6 +2853,12 @@
       "submitted_one": "<strong>{{value}}</strong> ricevuta",
       "submitted_other": "<strong>{{value}}</strong> ricevute",
       "review": "Esamina"
+    },
+    "savedSearches": {
+      "title": "Ricerche salvate"
+    },
+    "watchlist": {
+      "title": "Lista dei preferiti"
     }
   },
   "adminNavigation": {
@@ -2869,7 +2868,8 @@
       "partners": "Partner",
       "catalogue": "Catalogo",
       "integrations": "Integrazioni",
-      "moderation": "Moderazione"
+      "moderation": "Moderazione",
+      "activity": "Attività"
     },
     "items": {
       "overview": "Panoramica",
@@ -2881,7 +2881,9 @@
       "auctions": "Aste",
       "productListings": "Annunci di prodotti",
       "oauthClients": "Client OAuth",
-      "contentNotices": "Segnalazioni"
+      "contentNotices": "Segnalazioni",
+      "savedSearches": "Ricerche salvate",
+      "watchlist": "Lista dei preferiti"
     },
     "title": "Admin"
   },
@@ -7383,7 +7385,8 @@
     "legend": {
       "spread": "P10–P90",
       "median": "Mediana",
-      "mean": "Media"
+      "mean": "Media",
+      "upperSpread": "Mediana–P90"
     },
     "columns": {
       "listings": "Annunci",
@@ -7446,7 +7449,16 @@
         "auctionPlatform": "Nessuna piattaforma d’asta"
       },
       "emptyNote": "Non esistono fonti di annunci di questo tipo.",
-      "activityWindow": "7 giorni prima del calcolo"
+      "activityWindow": "7 giorni prima del calcolo",
+      "methods": {
+        "webCrawl": "Scansione web",
+        "shopify": "Shopify",
+        "woocommerce": "WooCommerce",
+        "partnerApi": "API partner"
+      },
+      "withoutMethod": "Senza metodo di importazione",
+      "byMethod": "Per metodo di importazione",
+      "methodNote": "Una fonte con più metodi conta per ciascuno, quindi le righe superano il numero delle fonti. Ogni riga apre la directory filtrata di conseguenza."
     },
     "productListings": {
       "loading": "Caricamento delle statistiche degli annunci di prodotti.",
@@ -7493,7 +7505,276 @@
         "marketplace": "Nessun annuncio attivo di marketplace",
         "auctionPlatform": "Nessun annuncio attivo di piattaforme d’asta"
       },
-      "emptyNote": "Non è stato misurato alcun annuncio attivo di questo tipo."
+      "emptyNote": "Non è stato misurato alcun annuncio attivo di questo tipo.",
+      "catalogue": "Catalogo",
+      "estimated": "Stimato",
+      "estimatedHint": "Esatto sotto circa 100.000 annunci; oltre, stimato dalle statistiche del database",
+      "estimatedNote": "Oltre circa 100.000 annunci questi numeri sono stime dalle statistiche del database: il totale si aggiorna entro un minuto, la ripartizione può restare indietro di qualche punto percentuale rispetto alle modifiche recenti.",
+      "tiles": {
+        "total": "Annunci",
+        "totalDetail": "in ogni ciclo di vita"
+      },
+      "activeAvailability": "Disponibilità degli annunci attivi",
+      "activeCount_one": "{{value}} attivo",
+      "activeCount_other": "{{value}} attivi",
+      "byAvailability": "Per disponibilità",
+      "byAvailabilityNote": "La disponibilità attuale indicata dalla fonte. Le righe sommate danno la quota Disponibilità in Copertura; il resto non ne indica nessuna.",
+      "exactCounts": "Esatto",
+      "exactCountsHint": "Sotto circa 100.000 annunci ogni numero è esatto"
+    },
+    "notCalculated": "Non ancora calcolato",
+    "notCalculatedNote": "Il primo calcolo dopo un rilascio viene salvato entro circa sei ore.",
+    "showFewer": "Mostra meno",
+    "windows": {
+      "last24Hours": "24 h",
+      "last7Days": "7 giorni",
+      "last30Days": "30 giorni"
+    },
+    "windowsIn": {
+      "last24Hours": "in 24 ore",
+      "last7Days": "in 7 giorni",
+      "last30Days": "in 30 giorni"
+    },
+    "windowsNote": "I periodi comprendono le 24, 168 e 720 ore precedenti questa visita.",
+    "activity": {
+      "everyState": "in qualsiasi stato",
+      "whateverState": "qualunque sia il loro stato attuale",
+      "ofActive": "{{percent}} delle attive",
+      "tiles": {
+        "active": "Attive",
+        "withNotifications": "Con notifiche",
+        "createdLast7Days": "Create in 7 giorni"
+      },
+      "byState": "Per stato",
+      "byStateNote": "Sospese dal piano: oltre il limite del piano attuale.",
+      "states": {
+        "active": "Attive",
+        "inactiveByUser": "Sospese dall’utente",
+        "inactiveByRestrictedPlan": "Sospese dal piano"
+      },
+      "created": "Create",
+      "createdMeta": "Qualunque sia il loro stato attuale",
+      "createdIn": {
+        "last24Hours": "create in 24 ore",
+        "last7Days": "create in 7 giorni",
+        "last30Days": "create in 30 giorni"
+      },
+      "perUser": "Per utente",
+      "perUserUnit": "per utente",
+      "usersWithOne": "Utenti con almeno una",
+      "atQuota": "Al limite del loro piano",
+      "atQuotaMeta": "Utenti",
+      "atCalculation": "Al momento del calcolo",
+      "beforeCalculation": "Prima del calcolo"
+    },
+    "users": {
+      "loading": "Caricamento delle statistiche degli utenti.",
+      "userCount_one": "{{value}} utente",
+      "userCount_other": "{{value}} utenti",
+      "accounts": "Account",
+      "tiles": {
+        "total": "Utenti",
+        "totalDetail": "nella directory",
+        "paying": "Paganti",
+        "payingDetail": "Pro e Ultimate · {{percent}}",
+        "suspended": "Sospesi",
+        "stripeCustomersOnFree": "Free con cliente Stripe",
+        "stripeCustomersOnFreeDetail": "disdetti o pagamento abbandonato",
+        "administrators": "Amministratori"
+      },
+      "byTier": "Per piano",
+      "signups": "Registrazioni",
+      "signupsMeta": "Account creati",
+      "consent": "Consenso alla newsletter",
+      "consentSplit": "Consenso",
+      "consentNote": "Il consenso salvato nell’account. Non garantisce la consegna da parte del provider e-mail.",
+      "withConsent": "Con consenso",
+      "withoutConsent": "Senza consenso",
+      "consentByTier": "Con consenso per piano",
+      "shareOfTier": "Quota del piano",
+      "consentChanges": "Modifiche",
+      "consentChangesMeta": "Ultima modifica nel periodo",
+      "consentChangesNote": "Un utente conta una volta, nei periodi della sua ultima modifica.",
+      "consentColumn": "Consenso",
+      "granted": "Concesso",
+      "withdrawn": "Revocato",
+      "engagement": "Utilizzo",
+      "features": "Ricerche salvate e lista dei preferiti",
+      "featuresNote": "Solo voci attive della lista dei preferiti e ricerche salvate attive.",
+      "featureParts": {
+        "both": "Entrambe",
+        "watchlistOnly": "Solo lista dei preferiti",
+        "searchFilterOnly": "Solo ricerche salvate",
+        "neither": "Nessuna"
+      },
+      "featureUsers": "Utenti per funzione",
+      "featureUsersMeta": "Ora",
+      "withActiveWatchlist": "con una voce attiva nella lista dei preferiti",
+      "withActiveSearchFilter": "con una ricerca salvata attiva",
+      "withPersonalAccessToken": "con un token di accesso personale",
+      "tokenNote": "Un token di accesso personale conta finché non scade.",
+      "apps": {
+        "heading": "App collegate",
+        "lead": "App di terze parti, come ChatGPT o Claude, che gli utenti hanno collegato al proprio account. I client OAuth registrati e i token di accesso personali non contano.",
+        "summary": "Utenti",
+        "withIntegration": "con un’app collegata",
+        "withIntegrationUsedLast7Days": "ne hanno usata una in 7 giorni",
+        "withMultipleIntegrations": "con più app",
+        "withoutIntegration": "senza app collegata",
+        "title": "Per app",
+        "top": "Prime 25 per utenti",
+        "app": "App · host verificato",
+        "users": "Utenti",
+        "usedLast7Days": "Usata in 7 giorni",
+        "signedUpThrough": "Registrati tramite l’app",
+        "selfChosenName": "«{{name}}»",
+        "note": "L’host è verificato: Aura vi recupera i metadati dell’app. Il nome tra virgolette è quello che l’app si attribuisce. Un utente con più app conta una volta per ciascuna.",
+        "showAll_one": "Mostra tutte le {{value}} app",
+        "showAll_other": "Mostra tutte le {{value}} app",
+        "unlisted_one": "{{value}} altra app ha utenti oltre le 25 elencate.",
+        "unlisted_other": "{{value}} altre app hanno utenti oltre le 25 elencate.",
+        "none": "Ancora nessuna app collegata",
+        "noneNote": "Le app compaiono qui appena un utente ne collega una, come ChatGPT o Claude."
+      },
+      "preferences": "Preferenze",
+      "language": "Lingua",
+      "currency": "Valuta",
+      "notSet": "Non impostato",
+      "showAllLanguages_one": "Mostra tutte le {{value}} lingue",
+      "showAllLanguages_other": "Mostra tutte le {{value}} lingue",
+      "showAllCurrencies_one": "Mostra tutte le {{value}} valute",
+      "showAllCurrencies_other": "Mostra tutte le {{value}} valute",
+      "measurementUnit": "Unità di misura",
+      "units": {
+        "metric": "Metrica",
+        "imperial": "Imperiale",
+        "notSet": "Non impostato"
+      },
+      "sensitiveContent_one": "<strong>{{value}}</strong> utente vede contenuti non valutati o sensibili",
+      "sensitiveContent_other": "<strong>{{value}}</strong> utenti vedono contenuti non valutati o sensibili",
+      "sensitiveContentNote": "Lo hanno scelto nelle loro preferenze.",
+      "destination": "Luogo di ricerca",
+      "destinationNote": "Da dove cercano gli utenti: uno dei loro indirizzi salvati o un paese.",
+      "savedAddress": "Un indirizzo salvato",
+      "noDestination": "Nessuno",
+      "showAllDestinations_one": "Mostra tutti i {{value}} luoghi",
+      "showAllDestinations_other": "Mostra tutti i {{value}} luoghi",
+      "deletions": "Eliminazioni",
+      "deletedAccounts": "Account eliminati",
+      "providerDeletionPending_one": "<strong>{{value}}</strong> eliminazione presso il provider di identità ancora in sospeso",
+      "providerDeletionPending_other": "<strong>{{value}}</strong> eliminazioni presso il provider di identità ancora in sospeso",
+      "providerDeletionNote": "L’account qui non esiste più; il suo record di accesso viene rimosso poco dopo."
+    },
+    "searchFilters": {
+      "loading": "Caricamento delle statistiche delle ricerche salvate.",
+      "heading": "Totali",
+      "activeCount_one": "{{value}} attiva",
+      "activeCount_other": "{{value}} attive",
+      "filterCount_one": "{{value}} ricerca salvata",
+      "filterCount_other": "{{value}} ricerche salvate",
+      "tiles": {
+        "total": "Ricerche salvate"
+      },
+      "policy": "Criterio di corrispondenza",
+      "policies": {
+        "textOnly": "Solo testo",
+        "textAndOneImage": "Testo e un’immagine",
+        "enhancedTextAndFourImages": "Testo arricchito e quattro immagini"
+      },
+      "byLanguage": "Per lingua",
+      "translation": "Traduzioni dell’intento",
+      "translationMeta": "Ricerche salvate attive",
+      "translationPending": "in attesa di un intento in inglese",
+      "translationFailed": "non riuscite dall’ultima modifica",
+      "translationNote": "Le ricerche con un testo o una descrizione arricchita hanno bisogno di un intento in inglese prima di trovare corrispondenze. Quelle non riuscite vengono ritentate quando l’utente modifica la ricerca.",
+      "perUser": "Ricerche salvate attive per utente",
+      "perUserRow": "Ricerche salvate",
+      "quotaNote": "Utenti le cui ricerche salvate attive raggiungono il limite del loro piano.",
+      "criteria": "Criteri",
+      "criteriaUsed": "Usati dalle ricerche salvate attive",
+      "criteriaNote": "Una ricerca salvata conta una volta per ogni criterio che usa. Un elenco vuoto o un intervallo senza limiti non conta come usato.",
+      "criteriaKeys": {
+        "text": "Testo di ricerca",
+        "enhancedDescription": "Descrizione arricchita",
+        "price": "Prezzo",
+        "availability": "Disponibilità",
+        "geography": "Luogo",
+        "shipping": "Spedizione",
+        "listingSources": "Fonti degli annunci",
+        "excludedListingSources": "Fonti degli annunci escluse",
+        "auctions": "Aste",
+        "listingDates": "Date degli annunci",
+        "lotDates": "Date dei lotti"
+      },
+      "runs": "Esecuzioni di corrispondenza",
+      "latestRun": "Ultima esecuzione",
+      "runStatus": "Stato",
+      "runStatuses": {
+        "RUNNING": "In corso",
+        "COMPLETED": "Completata",
+        "INTERRUPTED": "Interrotta"
+      },
+      "windowEnd": "Fine del periodo",
+      "runFilters": "Ricerche salvate elaborate",
+      "runFailed": "Con un tentativo non riuscito",
+      "runHistory": "Cronologia",
+      "lastCompleted": "Fine dell’ultimo periodo completato",
+      "noneCompleted": "Ancora nessuno",
+      "interrupted": "Esecuzioni interrotte in 30 giorni",
+      "runNote": "Un’esecuzione confronta gli annunci del suo periodo con ogni ricerca salvata attiva. Un’esecuzione interrotta non viene ripetuta.",
+      "noRun": "Ancora nessuna esecuzione di corrispondenza",
+      "noRunNote": "Le ricerche salvate vengono confrontate una volta al giorno. La prima esecuzione compare qui appena inizia.",
+      "matches": "Corrispondenze",
+      "matchesLead": "Conta le corrispondenze ancora esistenti al momento del calcolo. Quelle rimosse insieme alla loro ricerca salvata o al loro annuncio non contano, quindi un periodo può ridursi tra un calcolo e l’altro.",
+      "kept": "Corrispondenze conservate",
+      "keptTotal": "in totale",
+      "perFilter": "Corrispondenze per ricerca salvata attiva",
+      "perFilterMeta": "7 giorni prima del calcolo",
+      "perFilterRow": "Corrispondenze",
+      "perFilterUnit": "per ricerca salvata, comprese quelle senza",
+      "withoutMatches_one": "<strong>{{value}}</strong> ricerca salvata attiva senza corrispondenze nei 30 giorni prima del calcolo",
+      "withoutMatches_other": "<strong>{{value}}</strong> ricerche salvate attive senza corrispondenze nei 30 giorni prima del calcolo",
+      "feedback": "Feedback",
+      "feedbackMeta": "Corrispondenze dei 30 giorni prima del calcolo",
+      "feedbackKeys": {
+        "positive": "Positivo",
+        "negative": "Negativo",
+        "none": "Nessuno"
+      },
+      "feedbackByPolicy": "Feedback per criterio di corrispondenza",
+      "feedbackByPolicyNote": "In base al criterio di corrispondenza della ricerca al momento del calcolo."
+    },
+    "watchlist": {
+      "loading": "Caricamento delle statistiche della lista dei preferiti.",
+      "entries": "Voci",
+      "entryCount_one": "{{value}} voce",
+      "entryCount_other": "{{value}} voci",
+      "tiles": {
+        "total": "Voci"
+      },
+      "perUser": "Voci attive per utente",
+      "perUserRow": "Voci",
+      "quotaNote": "Utenti le cui voci attive raggiungono il limite del loro piano. Un piano senza limite non ne conta nessuno.",
+      "watched": "Annunci seguiti",
+      "watchedLead": "Annunci con almeno una voce attiva, ciascuno contato una volta.",
+      "listings": "Annunci",
+      "listingCount_one": "{{value}} annuncio",
+      "listingCount_other": "{{value}} annunci",
+      "watchedTotal": "annunci seguiti",
+      "withMultipleWatchers": "seguiti da più utenti",
+      "maxWatchers": "utenti che seguono l’annuncio più seguito",
+      "byLifecycle": "Per ciclo di vita",
+      "soldOrUnavailable_one": "<strong>{{value}}</strong> annuncio attivo è venduto o non disponibile",
+      "soldOrUnavailable_other": "<strong>{{value}}</strong> annunci attivi sono venduti o non disponibili",
+      "soldOrUnavailableNote": "Esauriti, non disponibili o fuori magazzino: chi li segue potrebbe aspettare invano.",
+      "bySourceType": "Per tipo di fonte",
+      "bySourceTypeNote": "Il tipo attuale della fonte dell’annuncio.",
+      "alerts": "Avvisi",
+      "notifications": "Notifiche della lista dei preferiti",
+      "notificationsNote": "Conta le notifiche ancora esistenti al momento del calcolo. Gli utenti possono eliminarle e gli account eliminati portano con sé le proprie, quindi un periodo può ridursi tra un calcolo e l’altro.",
+      "change": "Modifica",
+      "priceChanged": "Prezzo modificato",
+      "availabilityChanged": "Disponibilità modificata"
     }
   }
 }

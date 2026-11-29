@@ -4,10 +4,12 @@ import { useTranslation } from "react-i18next";
 import { FOCUS_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 
-export type AdminViewSection = "listing-sources" | "product-listings";
+export type AdminViewSection = "users" | "listing-sources" | "product-listings";
 export type AdminSectionView = "directory" | "statistics";
 
 type ViewRoute =
+    | "/$lng/admin/users"
+    | "/$lng/admin/users/statistics"
     | "/$lng/admin/listing-sources"
     | "/$lng/admin/listing-sources/statistics"
     | "/$lng/admin/product-listings"
@@ -17,6 +19,10 @@ const SECTIONS: Record<
     AdminViewSection,
     { readonly labelKey: string; readonly routes: Record<AdminSectionView, ViewRoute> }
 > = {
+    users: {
+        labelKey: "adminNavigation.items.users",
+        routes: { directory: "/$lng/admin/users", statistics: "/$lng/admin/users/statistics" },
+    },
     "listing-sources": {
         labelKey: "adminNavigation.items.listingSources",
         routes: {

@@ -3975,7 +3975,8 @@ export type AdminListingSourceOverviewData = {
 /**
  * **Live and exact.** Counts of the current ListingSources, read on every request.
  * `byType`, `byCountry` plus `withoutCountry`, and `byPlatformTechnology` plus
- * `withoutPlatformTechnology` each add up to `total`.
+ * `withoutPlatformTechnology` each add up to `total`. `withoutIngestionMethod` and
+ * `methodAssignments` are those of `getAdminOverview`, read by a separate statement.
  *
  */
 export type AdminListingSourceCountsData = {
@@ -4001,6 +4002,14 @@ export type AdminListingSourceCountsData = {
    * Sources without a recorded platform technology.
    */
   withoutPlatformTechnology: number;
+  /**
+   * Sources without any ingestion method.
+   */
+  withoutIngestionMethod: number;
+  /**
+   * Source-method assignments; a source with several methods counts for each, so they may sum to more than `total`.
+   */
+  methodAssignments: AdminOverviewListingSourceMethodAssignmentCountsData;
 };
 
 /**
@@ -4099,15 +4108,41 @@ export type AdminListingsPerSourceData = {
 };
 
 /**
- * Distribution of a listing count over the group's sources. `median` and `p90` interpolate
- * between sources, so they can be fractional. All zero for a group without such sources.
+ * Distribution of a listing count over the group's sources; all zero for a group without such sources.
+ */
+export type AdminListingCountDistributionData = AdminCountDistributionData;
+
+/**
+ * Distribution of a count over the members of a group, such as active saved searches per
+ * user. `median` and `p90` interpolate between members, so they can be fractional. All
+ * zero for a group without members.
  *
  */
-export type AdminListingCountDistributionData = {
+export type AdminCountDistributionData = {
   mean: number;
   median: number;
   p90: number;
   max: number;
+};
+
+/**
+ * Counts per window before the reference time: the read, or the `asOf` of a stored
+ * calculation. Windows count hours, and each contains the shorter ones.
+ *
+ */
+export type AdminWindowCountsData = {
+  /**
+   * The 24 hours before the reference time.
+   */
+  last24Hours: number;
+  /**
+   * The 168 hours before the reference time.
+   */
+  last7Days: number;
+  /**
+   * The 720 hours before the reference time.
+   */
+  last30Days: number;
 };
 
 /**
@@ -4132,8 +4167,10 @@ export type AdminListingSourceActivityData = {
 };
 
 /**
- * Versioned content statistics of the `ACTIVE` ProductListings. **Live**, and exact or
- * sampled as `measurement` says; see `getAdminProductListingOverview`.
+ * Versioned ProductListing counts and content statistics of the `ACTIVE` ProductListings.
+ * **Live**; `counts` is exact or estimated like `getAdminOverview`, and the content
+ * statistics are exact or sampled as `measurement` says; see
+ * `getAdminProductListingOverview`.
  *
  */
 export type AdminProductListingOverviewData = {
@@ -4141,6 +4178,10 @@ export type AdminProductListingOverviewData = {
    * Response contract version.
    */
   schemaVersion: 1;
+  /**
+   * The `productListings` part of `getAdminOverview`.
+   */
+  counts: AdminOverviewProductListingsData;
   /**
    * `EXACT` when every active listing was measured; `SAMPLE` when the figures come from
    * a random sample of the table and are approximate.
@@ -4216,11 +4257,29 @@ export type AdminProductListingCoverageData = {
    * Share with a current source availability assertion.
    */
   availability: number;
+  byAvailability: AdminAvailabilitySharesData;
   /**
    * Share with a search embedding; listings without one are missing from semantic search.
    */
   embedding: number;
   price: AdminPriceKindSharesData;
+};
+
+/**
+ * Shares of the measured listings per current source availability, each from 0 to 1; they add up to `availability`.
+ */
+export type AdminAvailabilitySharesData = {
+  available: number;
+  inStock: number;
+  limitedAvailability: number;
+  backOrder: number;
+  madeToOrder: number;
+  preOrder: number;
+  preSale: number;
+  unavailable: number;
+  reserved: number;
+  outOfStock: number;
+  soldOut: number;
 };
 
 /**
@@ -4237,6 +4296,506 @@ export type AdminPriceKindSharesData = {
 };
 
 /**
+ * Versioned **live, exact** counts of the current Users; see `getAdminUserOverview`.
+ */
+export type AdminUserOverviewData = {
+  /**
+   * Response contract version.
+   */
+  schemaVersion: 1;
+  accounts: AdminUserAccountsData;
+  marketingConsent: AdminUserMarketingConsentData;
+  engagement: AdminUserEngagementData;
+  integrations: AdminUserIntegrationsData;
+  preferences: AdminUserPreferencesData;
+  deletions: AdminUserDeletionsData;
+};
+
+/**
+ * `byTier` and `byRole` each add up to `total`.
+ */
+export type AdminUserAccountsData = {
+  total: number;
+  byTier: AdminOverviewUserTierCountsData;
+  byRole: AdminOverviewUserRoleCountsData;
+  suspended: number;
+  /**
+   * Users on a paid tier (`PRO` or `ULTIMATE`).
+   */
+  paying: number;
+  /**
+   * `FREE` users with a Stripe customer: churned subscriptions and abandoned checkouts.
+   */
+  stripeCustomersOnFree: number;
+  /**
+   * Users created in each window.
+   */
+  signups: AdminWindowCountsData;
+};
+
+/**
+ * The Users' current email-marketing consent; `withConsent` plus `withoutConsent` add up to
+ * the Users. A local consent is not proof of provider eligibility or delivery.
+ *
+ */
+export type AdminUserMarketingConsentData = {
+  withConsent: number;
+  withoutConsent: number;
+  withConsentByTier: AdminOverviewUserTierCountsData;
+  /**
+   * Users whose consent is granted and last changed in each window.
+   */
+  granted: AdminWindowCountsData;
+  /**
+   * Users whose consent is withdrawn and last changed in each window.
+   */
+  withdrawn: AdminWindowCountsData;
+};
+
+/**
+ * Users using each feature now; a user counts once per figure.
+ */
+export type AdminUserEngagementData = {
+  /**
+   * Users with at least one active watchlist entry.
+   */
+  withActiveWatchlist: number;
+  /**
+   * Users with at least one active saved search.
+   */
+  withActiveSearchFilter: number;
+  /**
+   * Users with both.
+   */
+  withBoth: number;
+  /**
+   * Users with neither.
+   */
+  withNeither: number;
+  /**
+   * Users with a personal access token that has not expired.
+   */
+  withPersonalAccessToken: number;
+};
+
+/**
+ * The third-party apps, such as ChatGPT or Claude, that Users connected through OAuth
+ * client metadata documents. An integration is the host of the app's `client_id`, which
+ * the app cannot fake; several clients on one host, such as Claude and Claude Code, are one
+ * integration. `withIntegration` plus `withoutIntegration` add up to the Users. A user with
+ * several integrations counts once in each entry of `byIntegration`, so its `users` may
+ * sum to more than `withIntegration`. Registered OAuth clients and personal access tokens
+ * are no integrations.
+ *
+ */
+export type AdminUserIntegrationsData = {
+  /**
+   * Users with at least one integration.
+   */
+  withIntegration: number;
+  /**
+   * Users with an integration used in the 168 hours before the read.
+   */
+  withIntegrationUsedLast7Days: number;
+  /**
+   * Users with more than one integration.
+   */
+  withMultipleIntegrations: number;
+  /**
+   * Users without any integration.
+   */
+  withoutIntegration: number;
+  /**
+   * The 25 integrations with the most users, most users first, then by host.
+   */
+  byIntegration: Array<AdminIntegrationUsersData>;
+  /**
+   * Integrations with users beyond those listed.
+   */
+  unlistedIntegrations: number;
+};
+
+export type AdminIntegrationUsersData = {
+  /**
+   * The host of the app's `client_id`; verified, since Aura fetches the client's metadata document from it.
+   */
+  host: string;
+  /**
+   * The client name the app asserted most recently in its metadata document; self-asserted, unlike `host`.
+   */
+  name: string;
+  users: number;
+  /**
+   * Users who used it in the 168 hours before the read.
+   */
+  usedLast7Days: number;
+  /**
+   * Users who connected it within an hour of creating their account, so most likely
+   * signed up through it. A user who disconnected it and connected it again later no
+   * longer counts.
+   *
+   */
+  signedUpThrough: number;
+};
+
+/**
+ * `byLanguage` plus `withoutLanguage`, `byCurrency` plus `withoutCurrency`, and
+ * `byMeasurementUnit` plus `withoutMeasurementUnit` each add up to the Users, and so do the
+ * parts of `browsingDestination`.
+ *
+ */
+export type AdminUserPreferencesData = {
+  /**
+   * Users per preferred language, most users first, then by code.
+   */
+  byLanguage: Array<AdminUserLanguageCountData>;
+  withoutLanguage: number;
+  /**
+   * Users per preferred currency, most users first, then by code.
+   */
+  byCurrency: Array<AdminUserCurrencyCountData>;
+  withoutCurrency: number;
+  byMeasurementUnit: {
+    metric: number;
+    imperial: number;
+  };
+  withoutMeasurementUnit: number;
+  browsingDestination: AdminUserBrowsingDestinationData;
+  /**
+   * Users who chose to see unassessed or sensitive content.
+   */
+  showingSensitiveContent: number;
+};
+
+export type AdminUserLanguageCountData = {
+  language: LanguageData;
+  users: number;
+};
+
+export type AdminUserCurrencyCountData = {
+  currency: CurrencyData;
+  users: number;
+};
+
+/**
+ * Where the Users browse from.
+ */
+export type AdminUserBrowsingDestinationData = {
+  /**
+   * Users browsing from one of their saved addresses.
+   */
+  address: number;
+  /**
+   * Users browsing from a country, most users first, then by country code.
+   */
+  byCountry: Array<{
+    /**
+     * ISO 3166-1 alpha-2 country code.
+     */
+    country: string;
+    users: number;
+  }>;
+  /**
+   * Users without a browsing destination.
+   */
+  none: number;
+};
+
+export type AdminUserDeletionsData = {
+  /**
+   * Accounts deleted in each window.
+   */
+  deleted: AdminWindowCountsData;
+  /**
+   * Deleted accounts whose identity-provider deletion has not completed yet.
+   */
+  providerDeletionPending: number;
+};
+
+/**
+ * Count per saved-search matching evidence policy.
+ */
+export type AdminMatchingEvidencePolicyCountsData = {
+  textOnly: number;
+  textAndOneImage: number;
+  enhancedTextAndFourImages: number;
+};
+
+/**
+ * Versioned saved-search metrics: live exact counts, and match statistics from a stored
+ * calculation; see `getAdminSearchFilterOverview`.
+ *
+ */
+export type AdminSearchFilterOverviewData = {
+  /**
+   * Response contract version.
+   */
+  schemaVersion: 1;
+  filters: AdminSearchFilterCountsData;
+  perUser: AdminSearchFiltersPerUserData;
+  composition: AdminSearchFilterCompositionData;
+  matching: AdminSearchFilterMatchingData;
+  /**
+   * **Stored calculation, exact as of `asOf`.** Recalculated about every six hours;
+   * omitted until the first calculation is stored.
+   *
+   */
+  matchStatistics?: AdminSearchFilterMatchStatisticsData;
+};
+
+/**
+ * **Live and exact.** `byState` adds up to `total`; the `active…` figures count active saved searches.
+ */
+export type AdminSearchFilterCountsData = {
+  total: number;
+  byState: AdminActivationStateCountsData;
+  activeWithNotifications: number;
+  activeByMatchingEvidencePolicy: AdminMatchingEvidencePolicyCountsData;
+  /**
+   * Active saved searches per language, most first, then by code.
+   */
+  activeByLanguage: Array<{
+    language: LanguageData;
+    filters: number;
+  }>;
+  /**
+   * Saved searches created in each window, whatever their state now.
+   */
+  created: AdminWindowCountsData;
+  /**
+   * Active saved searches with a non-blank text query or an enhanced description whose English intent translation is missing.
+   */
+  intentTranslation: {
+    pending: number;
+    /**
+     * The pending ones whose translation failed since the saved search was last updated.
+     */
+    failed: number;
+  };
+};
+
+/**
+ * Count per activation state.
+ */
+export type AdminActivationStateCountsData = {
+  active: number;
+  inactiveByUser: number;
+  inactiveByRestrictedPlan: number;
+};
+
+/**
+ * **Live and exact.**
+ */
+export type AdminSearchFiltersPerUserData = {
+  /**
+   * Active saved searches per user, over the users with at least one.
+   */
+  activeFiltersPerUser: AdminCountDistributionData;
+  /**
+   * Users whose active saved searches reach their tier's limit.
+   */
+  usersAtQuota: AdminOverviewUserTierCountsData;
+};
+
+/**
+ * **Live and exact.** Active saved searches using each criterion; a saved search counts for
+ * every criterion it uses. An empty list or a range without bounds is unused.
+ *
+ */
+export type AdminSearchFilterCompositionData = {
+  /**
+   * A non-blank text query.
+   */
+  text: number;
+  enhancedDescription: number;
+  price: number;
+  availability: number;
+  geography: number;
+  shipping: number;
+  /**
+   * Restricted to listing sources.
+   */
+  listingSources: number;
+  excludedListingSources: number;
+  auctions: number;
+  /**
+   * Listing creation or update dates.
+   */
+  listingDates: number;
+  /**
+   * Lot bidding-opening or scheduled-closing dates.
+   */
+  lotDates: number;
+};
+
+/**
+ * **Live and exact.** The daily matching runs.
+ */
+export type AdminSearchFilterMatchingData = {
+  /**
+   * The run with the latest window; omitted before the first run.
+   */
+  latestRun?: AdminSearchFilterMatchingRunData;
+  /**
+   * Window end of the latest completed run; omitted before the first one.
+   */
+  lastCompletedRunWindowEnd?: string;
+  /**
+   * Interrupted runs whose window ended in the 720 hours before the read.
+   */
+  interruptedRunsLast30Days: number;
+};
+
+export type AdminSearchFilterMatchingRunData = {
+  windowEnd: string;
+  status: 'RUNNING' | 'COMPLETED' | 'INTERRUPTED';
+  /**
+   * Saved searches the run matches.
+   */
+  filters: number;
+  /**
+   * The run's saved searches with at least one failed attempt.
+   */
+  failedFilters: number;
+};
+
+/**
+ * **Stored calculation, exact as of `asOf`.** Windows count hours before `asOf`.
+ */
+export type AdminSearchFilterMatchStatisticsData = {
+  /**
+   * When the stored calculation's snapshot was taken.
+   */
+  asOf: string;
+  /**
+   * Matches kept at `asOf`
+   */
+  total: number;
+  /**
+   * Matches kept at `asOf` by the window they were created in; matches removed with their saved search or listing are not counted.
+   */
+  created: AdminWindowCountsData;
+  /**
+   * Matches created in the last 7 days per saved search active at `asOf`, including those without matches.
+   */
+  perActiveFilterLast7Days: AdminCountDistributionData;
+  /**
+   * Saved searches active at `asOf` without a match created in the last 30 days.
+   */
+  activeFiltersWithoutMatchesLast30Days: number;
+  /**
+   * Feedback on the matches created in the last 30 days, overall and by the matching
+   * evidence policy of their saved search at `asOf`; `all` adds up to `created.last30Days`.
+   *
+   */
+  feedbackLast30Days: {
+    all: AdminMatchFeedbackData;
+    byMatchingEvidencePolicy: {
+      textOnly: AdminMatchFeedbackData;
+      textAndOneImage: AdminMatchFeedbackData;
+      enhancedTextAndFourImages: AdminMatchFeedbackData;
+    };
+  };
+};
+
+/**
+ * Matches by the user's feedback.
+ */
+export type AdminMatchFeedbackData = {
+  positive: number;
+  negative: number;
+  /**
+   * Matches without feedback.
+   */
+  none: number;
+};
+
+/**
+ * Versioned watchlist metrics: live exact counts, and alerts from a stored calculation;
+ * see `getAdminWatchlistOverview`.
+ *
+ */
+export type AdminWatchlistOverviewData = {
+  /**
+   * Response contract version.
+   */
+  schemaVersion: 1;
+  entries: AdminWatchlistEntryCountsData;
+  perUser: AdminWatchlistPerUserData;
+  watchedListings: AdminWatchedListingsData;
+  /**
+   * **Stored calculation, exact as of `asOf`.** Recalculated about every six hours;
+   * omitted until the first calculation is stored.
+   *
+   */
+  alerts?: AdminWatchlistAlertsData;
+};
+
+/**
+ * **Live and exact.** `byState` adds up to `total`.
+ */
+export type AdminWatchlistEntryCountsData = {
+  total: number;
+  byState: AdminActivationStateCountsData;
+  activeWithNotifications: number;
+  /**
+   * Entries created in each window, whatever their state now.
+   */
+  created: AdminWindowCountsData;
+};
+
+/**
+ * **Live and exact.**
+ */
+export type AdminWatchlistPerUserData = {
+  /**
+   * Active entries per user, over the users with at least one.
+   */
+  activeEntriesPerUser: AdminCountDistributionData;
+  /**
+   * Users whose active entries reach their tier's limit; `0` for a tier without a limit.
+   */
+  usersAtQuota: AdminOverviewUserTierCountsData;
+};
+
+/**
+ * **Live and exact.** The ProductListings with at least one active entry, each counted
+ * once with its current lifecycle, availability and source type. `byLifecycle` and
+ * `bySourceType` each add up to `total`.
+ *
+ */
+export type AdminWatchedListingsData = {
+  total: number;
+  byLifecycle: AdminOverviewProductListingLifecycleCountsData;
+  /**
+   * Active listings whose availability is `SOLD_OUT`, `UNAVAILABLE` or `OUT_OF_STOCK`.
+   */
+  activeSoldOrUnavailable: number;
+  bySourceType: AdminListingSourceTypeCountsData;
+  withMultipleWatchers: number;
+  /**
+   * The most active entries of one listing.
+   */
+  maxWatchers: number;
+};
+
+/**
+ * **Stored calculation, exact as of `asOf`.** Watchlist notifications kept at `asOf`, by
+ * the window before `asOf` they were created in. Notifications that users deleted, or that
+ * were removed with their account, are not counted, so a window can shrink between
+ * calculations.
+ *
+ */
+export type AdminWatchlistAlertsData = {
+  /**
+   * When the stored calculation's snapshot was taken.
+   */
+  asOf: string;
+  priceChanged: AdminWindowCountsData;
+  availabilityChanged: AdminWindowCountsData;
+};
+
+/**
  * Versioned bounded administrator operational summary sourced from PostgreSQL; `productListings` may be estimated.
  */
 export type AdminOverviewData = {
@@ -4245,6 +4804,8 @@ export type AdminOverviewData = {
    */
   schemaVersion: 1;
   users: AdminOverviewUsersData;
+  searchFilters: AdminOverviewSearchFiltersData;
+  watchlist: AdminOverviewWatchlistData;
   partnershipApplications: AdminOverviewPartnershipApplicationsData;
   contentNotices: AdminOverviewContentNoticesData;
   parties: AdminOverviewCountData;
@@ -4261,6 +4822,28 @@ export type AdminOverviewUsersData = {
   total: number;
   byTier: AdminOverviewUserTierCountsData;
   byRole: AdminOverviewUserRoleCountsData;
+  /**
+   * Users with email-marketing consent.
+   */
+  withMarketingConsent: number;
+  /**
+   * Users created in the 168 hours before the read.
+   */
+  signupsLast7Days: number;
+};
+
+export type AdminOverviewSearchFiltersData = {
+  /**
+   * Active saved searches.
+   */
+  active: number;
+};
+
+export type AdminOverviewWatchlistData = {
+  /**
+   * Active watchlist entries.
+   */
+  activeEntries: number;
 };
 
 export type AdminOverviewUserTierCountsData = {
@@ -4747,7 +5330,7 @@ export type PublicListingSourceOperatorData = {
 };
 
 /**
- * Allowlisted public ListingSource card used by public collection search, exact slug lookup and the `listingSources` of a saved search filter. It omits Party identifiers/contact, ingestion/provider/referral configuration, timestamps, versions, and search metadata. The only trace of the referral configuration is `viewLink`.
+ * Allowlisted public ListingSource card used by public collection search, the exact slug lookup's profile and the `listingSources` of a saved search filter. It omits Party identifiers/contact, ingestion/provider/referral configuration, timestamps, versions, and search metadata. The only trace of the referral configuration is `viewLink`.
  */
 export type PublicListingSourceData = {
   /**
@@ -4759,6 +5342,15 @@ export type PublicListingSourceData = {
    */
   listingSourceSlugId: string;
   name: string;
+  type: ListingSourceType;
+  /**
+   * Uppercase ISO 3166-1 alpha-2 country where the source is located, from its location default as the `country` filter derives it. Omitted when the source has no location default or its country is unknown.
+   */
+  country?: string;
+  /**
+   * ISO 3166-2 subdivision where the source is located, derived like `country`. Omitted when the source has no location default or its subdivision is unknown.
+   */
+  subdivision?: string;
   operator: PublicListingSourceOperatorData;
   /**
    * Optional http/https presentation URL, omitted when absent.
@@ -5884,7 +6476,7 @@ export type PublicPartyLocationData = {
    */
   partyPartner: boolean;
   locationId: string;
-  label: string;
+  roles: PublicPartyLocationRoles;
   basis: 'CALLER_ASSERTED' | 'ACCEPTED_DERIVED' | 'MIXED_ASSERTED_AND_DERIVED';
   country?: string;
   subdivision?: string;
@@ -5894,6 +6486,45 @@ export type PublicPartyLocationData = {
    * Rounded display distance following evidence precision.
    */
   distanceKm?: number;
+  attribution?: PublicLocationAttribution;
+};
+
+/**
+ * Business use of the site, possibly empty. No assertion about listing stock, dispatch or pickup. Free-text location labels are management context and never public.
+ */
+export type PublicPartyLocationRoles = Array<'BUSINESS_PREMISES' | 'WAREHOUSE' | 'REGISTERED_ADDRESS' | 'CORRESPONDENCE'>;
+
+/**
+ * Present whenever any returned geography (country, subdivision or point) is derived from geocoding provider evidence. Display it next to that geography, as for user addresses.
+ */
+export type PublicLocationAttribution = {
+  provider: string;
+  attributionUrl: string;
+};
+
+/**
+ * Public provider profile returned by the exact slug lookup: the public ListingSource card plus, when known, where the provider is located.
+ */
+export type PublicListingSourceProfileData = PublicListingSourceData & {
+  location?: PublicListingSourceLocationData;
+};
+
+/**
+ * Normalized geography of the active site the provider's location default selects, when the default asserts business association or advertised inventory there. Omitted when the source has no default, the default asserts neither, the site is retired or the site has no public geography. There is never address text, label or applicability evidence. `point` and `precision` appear only when the site's roles include `BUSINESS_PREMISES` and the point has `PREMISES` precision. `attribution` follows the returned values, so a withheld derived point needs none.
+ */
+export type PublicListingSourceLocationData = {
+  /**
+   * ISO 3166-1 alpha-2 code.
+   */
+  country?: string;
+  /**
+   * ISO 3166-2 code.
+   */
+  subdivision?: string;
+  roles: PublicPartyLocationRoles;
+  point?: GeographicOriginData;
+  precision?: 'PREMISES';
+  attribution?: PublicLocationAttribution;
 };
 
 export type AdminProductListingSummaryWritable = {
@@ -12009,12 +12640,24 @@ export type SearchPublicListingSourcesData = {
   path?: never;
   query?: {
     /**
-     * Optional contiguous literal text. Only `query`, `size`, and `searchAfter` are accepted once; unknown or repeated parameters return 400.
+     * Optional contiguous literal text. Only `type` may be repeated; `query`, `country`, `subdivision`, `size` and `searchAfter` are accepted once. Unknown or repeated parameters return 400.
      */
     query?: string;
+    /**
+     * Only sources of these types; repeat the parameter for several (`type=DEALER&type=AUCTION_HOUSE`). Omitted matches every type. Unknown values return `400 BAD_QUERY_PARAMETER_VALUE`.
+     */
+    type?: Array<ListingSourceType>;
+    /**
+     * Only sources located in this country, an uppercase ISO 3166-1 alpha-2 code. A source is located by its location default, derived like the administrator `country` filter (an active default location with business-association or advertised-inventory evidence, using its submitted country, otherwise its accepted geocoding). Sources without one never match. Lowercase, alpha-3 and unknown codes return `400 BAD_QUERY_PARAMETER_VALUE`.
+     */
+    country?: string;
+    /**
+     * Only sources located in this ISO 3166-2 subdivision, through the location default like `country`. With `country`, it must belong to that country. Unknown codes and a subdivision of another country return `400 BAD_QUERY_PARAMETER_VALUE`.
+     */
+    subdivision?: string;
     size?: number;
     /**
-     * Opaque URL-safe base64 continuation from this endpoint. Omit on the first page and restart after a query or size change.
+     * Opaque URL-safe base64 continuation from this endpoint. Omit on the first page and restart after a change of `query`, filters or `size`.
      */
     searchAfter?: string;
   };
@@ -12092,7 +12735,7 @@ export type GetPublicListingSourceBySlugResponses = {
   /**
    * Anonymous successful 200 responses without Authorization use `public, max-age=0, s-maxage=300, stale-if-error=0`; any request with Authorization and all errors use `private, no-store`.
    */
-  200: PublicListingSourceData;
+  200: PublicListingSourceProfileData;
 };
 
 export type GetPublicListingSourceBySlugResponse = GetPublicListingSourceBySlugResponses[keyof GetPublicListingSourceBySlugResponses];
@@ -12481,6 +13124,117 @@ export type GetAdminProductListingOverviewResponses = {
 };
 
 export type GetAdminProductListingOverviewResponse = GetAdminProductListingOverviewResponses[keyof GetAdminProductListingOverviewResponses];
+
+export type GetAdminUserOverviewData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/v1/admin/users/overview';
+};
+
+export type GetAdminUserOverviewErrors = {
+  /**
+   * Missing or invalid bearer credentials.
+   */
+  401: ApiError;
+  /**
+   * The credential lacks `admin-overview:read` or the caller does not have the persisted ADMIN role.
+   */
+  403: ApiError;
+  /**
+   * An invalid authoritative read model or internal overview failure occurred.
+   */
+  500: ApiError;
+  /**
+   * PostgreSQL or persisted administrator authorization is temporarily unavailable.
+   */
+  503: ApiError;
+};
+
+export type GetAdminUserOverviewError = GetAdminUserOverviewErrors[keyof GetAdminUserOverviewErrors];
+
+export type GetAdminUserOverviewResponses = {
+  /**
+   * User counts returned successfully.
+   */
+  200: AdminUserOverviewData;
+};
+
+export type GetAdminUserOverviewResponse = GetAdminUserOverviewResponses[keyof GetAdminUserOverviewResponses];
+
+export type GetAdminSearchFilterOverviewData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/v1/admin/search-filters/overview';
+};
+
+export type GetAdminSearchFilterOverviewErrors = {
+  /**
+   * Missing or invalid bearer credentials.
+   */
+  401: ApiError;
+  /**
+   * The credential lacks `admin-overview:read` or the caller does not have the persisted ADMIN role.
+   */
+  403: ApiError;
+  /**
+   * An invalid authoritative read model or internal overview failure occurred.
+   */
+  500: ApiError;
+  /**
+   * PostgreSQL or persisted administrator authorization is temporarily unavailable.
+   */
+  503: ApiError;
+};
+
+export type GetAdminSearchFilterOverviewError = GetAdminSearchFilterOverviewErrors[keyof GetAdminSearchFilterOverviewErrors];
+
+export type GetAdminSearchFilterOverviewResponses = {
+  /**
+   * Saved-search metrics returned successfully.
+   */
+  200: AdminSearchFilterOverviewData;
+};
+
+export type GetAdminSearchFilterOverviewResponse = GetAdminSearchFilterOverviewResponses[keyof GetAdminSearchFilterOverviewResponses];
+
+export type GetAdminWatchlistOverviewData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/v1/admin/watchlist/overview';
+};
+
+export type GetAdminWatchlistOverviewErrors = {
+  /**
+   * Missing or invalid bearer credentials.
+   */
+  401: ApiError;
+  /**
+   * The credential lacks `admin-overview:read` or the caller does not have the persisted ADMIN role.
+   */
+  403: ApiError;
+  /**
+   * An invalid authoritative read model or internal overview failure occurred.
+   */
+  500: ApiError;
+  /**
+   * PostgreSQL or persisted administrator authorization is temporarily unavailable.
+   */
+  503: ApiError;
+};
+
+export type GetAdminWatchlistOverviewError = GetAdminWatchlistOverviewErrors[keyof GetAdminWatchlistOverviewErrors];
+
+export type GetAdminWatchlistOverviewResponses = {
+  /**
+   * Watchlist metrics returned successfully.
+   */
+  200: AdminWatchlistOverviewData;
+};
+
+export type GetAdminWatchlistOverviewResponse = GetAdminWatchlistOverviewResponses[keyof GetAdminWatchlistOverviewResponses];
 
 export type AdminSearchPartnershipsData = {
   body?: never;

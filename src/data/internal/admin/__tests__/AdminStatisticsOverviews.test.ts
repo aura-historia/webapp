@@ -37,6 +37,14 @@ describe("mapToAdminListingSourceOverview", () => {
             sources: 312,
         });
         expect(sources.withoutPlatformTechnology).toBe(1347);
+        expect(sources.withoutIngestionMethod).toBe(64);
+        // Assignments overlap: a source with several methods counts for each.
+        expect(sources.methodAssignments).toEqual({
+            webCrawl: 1604,
+            shopify: 142,
+            woocommerce: 97,
+            partnerApi: 38,
+        });
     });
 
     it("maps the stored calculation per scope with its time", () => {
@@ -113,6 +121,17 @@ describe("mapToAdminProductListingOverview", () => {
             p90: 2140,
         });
         expect(overview.groups.auctionPlatform.listings).toBe(0);
+        expect(overview.groups.all.availability.available).toBe(0.539);
+        expect(overview.groups.all.availability.preSale).toBe(0);
+    });
+
+    it("maps the live listing counts", () => {
+        const { counts } = mapToAdminProductListingOverview(productListingOverviewFixture);
+
+        expect(counts.total).toBe(2184305);
+        expect(counts.byLifecycle).toEqual({ active: 2051770, withdrawn: 132535 });
+        expect(counts.activeAvailability.soldOut).toBe(231877);
+        expect(counts.activeWithoutAvailability).toBe(43085);
     });
 
     it("keeps a sample's size as the measured listings", () => {

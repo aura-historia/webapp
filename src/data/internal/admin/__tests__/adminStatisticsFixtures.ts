@@ -61,6 +61,8 @@ export const listingSourceOverviewFixture: AdminListingSourceOverviewData = {
             { platformTechnology: "WOOCOMMERCE", sources: 268 },
         ],
         withoutPlatformTechnology: 1347,
+        withoutIngestionMethod: 64,
+        methodAssignments: { webCrawl: 1604, shopify: 142, woocommerce: 97, partnerApi: 38 },
     },
     listingStatistics: {
         asOf: "2026-11-29T08:14:00Z",
@@ -90,12 +92,43 @@ export function contentFixture(
             availability: 0.789,
             embedding: 0.912,
             price: { monetary: 0.713, range: 0.021, onRequest: 0.184, none: 0.082 },
+            byAvailability: {
+                available: 0.539,
+                inStock: 0.111,
+                limitedAvailability: 0.005,
+                backOrder: 0.001,
+                madeToOrder: 0.002,
+                preOrder: 0,
+                preSale: 0,
+                unavailable: 0.007,
+                reserved: 0.004,
+                outOfStock: 0.016,
+                soldOut: 0.104,
+            },
         },
     };
 }
 
 export const productListingOverviewFixture: AdminProductListingOverviewData = {
     schemaVersion: 1,
+    counts: {
+        total: 2184305,
+        byLifecycle: { active: 2051770, withdrawn: 132535 },
+        activeAvailability: {
+            available: 1402118,
+            inStock: 288402,
+            limitedAvailability: 12044,
+            backOrder: 1210,
+            madeToOrder: 3388,
+            preOrder: 402,
+            preSale: 0,
+            unavailable: 18230,
+            reserved: 9804,
+            outOfStock: 41210,
+            soldOut: 231877,
+        },
+        activeWithoutAvailability: 43085,
+    },
     measurement: "EXACT",
     all: contentFixture(2051770),
     byType: {

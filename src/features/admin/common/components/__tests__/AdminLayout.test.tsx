@@ -31,16 +31,32 @@ describe("AdminLayout", () => {
         renderLayout("/de/admin/users");
         const { rail } = await findNavigations();
 
-        for (const group of ["Allgemein", "Partner", "Katalog", "Moderation", "Integrationen"]) {
+        for (const group of [
+            "Allgemein",
+            "Aktivität",
+            "Partner",
+            "Katalog",
+            "Moderation",
+            "Integrationen",
+        ]) {
             expect(within(rail).getByRole("list", { name: group })).toBeInTheDocument();
         }
-        expect(within(rail).getAllByRole("link")).toHaveLength(10);
+        expect(within(rail).getAllByRole("link")).toHaveLength(12);
         expect(within(rail).getByRole("link", { name: "Benutzer" })).toHaveAttribute(
             "aria-current",
             "page",
         );
         expect(within(rail).getByRole("link", { name: "Übersicht" })).not.toHaveAttribute(
             "aria-current",
+        );
+        // Statistics-only sections link to their bare path, which redirects to the statistics.
+        expect(within(rail).getByRole("link", { name: "Suchaufträge" })).toHaveAttribute(
+            "href",
+            "/de/admin/saved-searches",
+        );
+        expect(within(rail).getByRole("link", { name: "Merkliste" })).toHaveAttribute(
+            "href",
+            "/de/admin/watchlist",
         );
         expect(within(rail).getByRole("link", { name: "Meldungen" })).toHaveAttribute(
             "href",
@@ -63,7 +79,7 @@ describe("AdminLayout", () => {
 
         await user.click(trigger);
         const items = await screen.findAllByRole("menuitem");
-        expect(items).toHaveLength(10);
+        expect(items).toHaveLength(12);
         expect(screen.getByRole("menuitem", { name: "Benutzer" })).toHaveAttribute(
             "aria-current",
             "page",
