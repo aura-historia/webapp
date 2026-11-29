@@ -109,7 +109,7 @@ export function PartyLocationFields({
                             <li key={role}>
                                 <label
                                     className={cn(
-                                        "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-pill py-1 pr-3.5 pl-2.5 text-meta font-medium",
+                                        "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-pill py-2 pr-3.5 pl-2.5 text-meta leading-none font-medium",
                                         checked
                                             ? "bg-ink text-surface"
                                             : "text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-surface-sunken",
@@ -138,7 +138,10 @@ export function PartyLocationFields({
                                             <Check className="size-[11px]" strokeWidth={3} />
                                         )}
                                     </span>
-                                    {t(`partyLocations.roles.${role}`)}
+                                    {/* Trimmed to the cap height, so the label centres on the box in any font. */}
+                                    <span className="[text-box:trim-both_cap_alphabetic]">
+                                        {t(`partyLocations.roles.${role}`)}
+                                    </span>
                                 </label>
                             </li>
                         );
