@@ -1,8 +1,7 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
 import { ArrowRight, Bell, Bookmark, CheckCheck, Trash2, TriangleAlert } from "lucide-react";
-import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useNotifications } from "@/features/notification-center/api/useNotifications.ts";
@@ -18,6 +17,7 @@ import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3"] as const;
 
@@ -46,21 +46,28 @@ function GroupLabel({ label, count }: { readonly label: string; readonly count: 
 }
 
 export function NotificationCenterPage() {
-    const { ref: sentinelRef, inView } = useInView();
     const { t } = useTranslation();
     const { timeZone } = useRouteContext({ from: "__root__" });
-    const { data, isPending, error, fetchNextPage, hasNextPage, isFetchingNextPage, refetch } =
-        useNotifications();
+    const {
+        data,
+        isPending,
+        error,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        refetch,
+    } = useNotifications();
+    const sentinelRef = useInfiniteScroll({
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        fetchNextPage,
+    });
     const markAllSeen = useMarkAllNotificationsSeen();
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
     // Notifications load on the client only, so reading the clock here never reaches server markup.
     const [now] = useState(() => new Date());
-
-    useEffect(() => {
-        if (inView && hasNextPage && !isFetchingNextPage) {
-            fetchNextPage();
-        }
-    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
     const allNotifications = useMemo(() => data?.pages.flatMap((p) => p.items) ?? [], [data]);
     const groups = useMemo(

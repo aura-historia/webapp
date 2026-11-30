@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Bookmark, Search, TriangleAlert } from "lucide-react";
-import { type ReactNode, useEffect } from "react";
+import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
@@ -15,6 +14,7 @@ import { useWatchlist } from "@/features/watchlist/api/useWatchlist.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
+import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3", "skeleton-4"] as const;
 
@@ -23,16 +23,23 @@ const WATCHLIST_GRID_CLASS =
     "grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 min-[1180px]:grid-cols-4";
 
 export function WatchlistPage() {
-    const { ref: sentinelRef, inView } = useInView();
     const { t } = useTranslation();
-    const { data, isPending, error, fetchNextPage, hasNextPage, isFetchingNextPage, refetch } =
-        useWatchlist();
-
-    useEffect(() => {
-        if (inView && hasNextPage && !isFetchingNextPage) {
-            fetchNextPage();
-        }
-    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
+    const {
+        data,
+        isPending,
+        error,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        refetch,
+    } = useWatchlist();
+    const sentinelRef = useInfiniteScroll({
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        fetchNextPage,
+    });
 
     const allProducts: ProductListing[] = data?.pages.flatMap((page) => page.products) ?? [];
     const allLoaded = allProducts.length > 0 && !hasNextPage;

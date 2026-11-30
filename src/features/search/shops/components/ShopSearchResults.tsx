@@ -1,8 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { SearchX, TriangleAlert } from "lucide-react";
-import { useEffect } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { ShopSearchFilterArguments } from "@/data/internal/search/ShopSearchFilterArguments.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
@@ -14,6 +12,7 @@ import {
     ShopResultCardSkeleton,
 } from "@/features/search/shops/components/ShopResultCard.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
 
 const SKELETON_IDS = ["s1", "s2", "s3", "s4", "s5", "s6"] as const;
 
@@ -29,20 +28,27 @@ type ShopSearchResultsProps = {
  * provider search API returns no total, so the foot never shows a count.
  */
 export function ShopSearchResults({ searchFilters }: ShopSearchResultsProps) {
-    const { ref: sentinelRef, inView } = useInView();
     const { t } = useTranslation();
     const query = searchFilters.q.trim();
-    const { data, isPending, error, fetchNextPage, hasNextPage, isFetchingNextPage, refetch } =
-        useShopSearch(searchFilters);
+    const {
+        data,
+        isPending,
+        error,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        refetch,
+    } = useShopSearch(searchFilters);
+    const sentinelRef = useInfiniteScroll({
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        fetchNextPage,
+    });
 
     const allSources = data?.pages.flatMap((page) => page.sources) ?? [];
     const allLoaded = allSources.length > 0 && !hasNextPage;
-
-    useEffect(() => {
-        if (inView && hasNextPage && !isFetchingNextPage && !error) {
-            fetchNextPage();
-        }
-    }, [inView, hasNextPage, isFetchingNextPage, error, fetchNextPage]);
 
     if (isPending) {
         return (

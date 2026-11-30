@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ImageIcon, Search, TriangleAlert } from "lucide-react";
-import { type ReactNode, useEffect } from "react";
+import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { PublicListingSource } from "@/data/internal/shop/PublicListingSource.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
@@ -21,6 +20,7 @@ import { SHOP_GRID_CLASS, SHOP_TEXT_LINK_CLASS } from "@/features/shop/profile/l
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3", "skeleton-4"] as const;
 const HEADING_ID = "shop-listings-heading";
@@ -231,15 +231,22 @@ function ListingsEmpty({ providerName }: { readonly providerName: string }) {
  */
 export function ShopListings({ source, query, onQueryChange }: ShopListingsProps) {
     const { t } = useTranslation();
-    const { ref: sentinelRef, inView } = useInView();
-    const { data, isPending, error, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } =
-        useShopProducts(source.listingSourceId, query);
-
-    useEffect(() => {
-        if (inView && hasNextPage && !isFetchingNextPage) {
-            fetchNextPage();
-        }
-    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
+    const {
+        data,
+        isPending,
+        error,
+        refetch,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+    } = useShopProducts(source.listingSourceId, query);
+    const sentinelRef = useInfiniteScroll({
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        fetchNextPage,
+    });
 
     const products = data?.pages.flatMap((page) => page.products) ?? [];
     const searching = query.length > 0;

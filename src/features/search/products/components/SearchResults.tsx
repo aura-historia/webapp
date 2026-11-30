@@ -1,7 +1,6 @@
 import { SearchX, TriangleAlert } from "lucide-react";
 import { useEffect } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import type { SearchResultData } from "@/data/internal/search/SearchResultData.ts";
@@ -18,6 +17,7 @@ import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOri
 import { formatGeographicDistance } from "@/features/geography/lib/formatGeography.ts";
 import { parseSearchDistance, type SearchLocation } from "@/data/internal/search/SearchLocation.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
 
 type SearchResultsProps = {
     readonly searchFilters: SearchFilterArguments;
@@ -46,10 +46,23 @@ export function SearchResults({
     onResetFilters,
     onChangeFilters,
 }: SearchResultsProps) {
-    const { ref: sentinelRef, inView } = useInView();
     const { t, i18n } = useTranslation();
-    const { data, isPending, error, fetchNextPage, hasNextPage, isFetchingNextPage, refetch } =
-        useSearch(searchFilters, origin);
+    const {
+        data,
+        isPending,
+        error,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        refetch,
+    } = useSearch(searchFilters, origin);
+    const sentinelRef = useInfiniteScroll({
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        fetchNextPage,
+    });
     const distanceLocation =
         searchFilters.location?.kind === "DISTANCE" && origin.status === "ready"
             ? searchFilters.location
@@ -64,12 +77,6 @@ export function SearchResults({
     useEffect(() => {
         onTotalChange?.(totalProducts);
     }, [totalProducts, onTotalChange]);
-
-    useEffect(() => {
-        if (inView && hasNextPage && !isFetchingNextPage) {
-            fetchNextPage();
-        }
-    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
     if (isPending) {
         return (

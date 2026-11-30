@@ -1,7 +1,6 @@
 import { Pencil, Search, TriangleAlert } from "lucide-react";
-import { type ReactNode, useEffect } from "react";
+import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
@@ -15,6 +14,7 @@ import {
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
 
 type Props = {
     readonly filterId: string;
@@ -29,16 +29,23 @@ const MATCH_GRID_CLASS =
     "grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 min-[1180px]:grid-cols-4";
 
 export function SearchFilterMatches({ filterId, onEdit }: Props) {
-    const { ref, inView } = useInView();
     const { t } = useTranslation();
-    const { data, isPending, error, fetchNextPage, hasNextPage, isFetchingNextPage, refetch } =
-        useSearchFilterMatchedProducts(filterId);
-
-    useEffect(() => {
-        if (inView && hasNextPage && !isFetchingNextPage) {
-            fetchNextPage();
-        }
-    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
+    const {
+        data,
+        isPending,
+        error,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        refetch,
+    } = useSearchFilterMatchedProducts(filterId);
+    const ref = useInfiniteScroll({
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        fetchNextPage,
+    });
 
     const allProducts: ProductListing[] = data?.pages.flatMap((page) => [...page.items]) ?? [];
     const totalProducts = data?.pages[0]?.total ?? allProducts.length;
