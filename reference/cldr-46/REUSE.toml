@@ -1,0 +1,6 @@
+version = 1
+
+[[annotations]]
+path = "subdivisions/*.xml"
+SPDX-FileCopyrightText = "1991-2024 Unicode, Inc."
+SPDX-License-Identifier = "Unicode-3.0"

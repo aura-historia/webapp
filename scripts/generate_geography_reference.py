@@ -1,24 +1,46 @@
 #!/usr/bin/env python3
-"""Generate the TypeScript ISO code tables offline from the vendored iso-codes release.
+"""Generate the TypeScript geography reference tables offline from vendored releases.
 
-The tables mirror the backend's geographic reference (backend `src/geo/scripts/generate_reference.py`):
+The code tables mirror the backend's geographic reference (backend `src/geo/scripts/generate_reference.py`):
 current ISO 3166-1 alpha-2 countries and complete ISO 3166-2 subdivision codes of one immutable
-release. Names are not generated; display names come from the runtime locale data.
+iso-codes release. Country names are not generated; they come from the runtime locale data (`Intl`).
+
+Subdivision names, which `Intl` lacks, are generated per app language from the vendored CLDR
+subdivision names. A code CLDR does not name in that language falls back to the CLDR English name,
+then to the iso-codes official local name, so every table names every code of the release. A
+separate table keeps the official local names, which region search also matches.
 """
 import argparse
 import hashlib
 import json
 from pathlib import Path
 import re
+import xml.etree.ElementTree as ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASE = "iso-codes-4.20.1"
 SOURCE = ROOT / "reference" / RELEASE
-OUTPUT = ROOT / "src/data/internal/geography/reference/isoCodes.gen.ts"
+OUTPUT_DIR = ROOT / "src/data/internal/geography/reference"
+OUTPUT = OUTPUT_DIR / "isoCodes.gen.ts"
 HASHES = {
     "1": "f01b812b57fba9f31ff621bf33e7c7570a01964dbeb5be2167e94decf538c89f",
     "2": "78c90ef7fc25b5c2631aac5f089bc9ff6ec22c025c05b6ddbc087a1f1be2e46a",
 }
+
+CLDR_RELEASE = "cldr-46"
+CLDR_SOURCE = ROOT / "reference" / CLDR_RELEASE / "subdivisions"
+# The app languages (`src/i18n/languages.ts`); English is also the fallback of the others.
+LANGUAGES = ("de", "en", "es", "fr", "it")
+FALLBACK_LANGUAGE = "en"
+CLDR_HASHES = {
+    "de": "33ddcad3cd05288f746c98db9ab90f050fdf6cd8b1320ddd5ec091ebb0964803",
+    "en": "3435a9b0d49160ae532d5e391a7edf06c40e3360e6891aa6cab413dff1bf405d",
+    "es": "8fbae973d1288332d78d03a2648b9cdf71678c89b1a28fd0cf27bb68b66c00b2",
+    "fr": "deda06f1a7418d48bcef10782ad446a167fde162a83bca8e1fad37d90e5305c2",
+    "it": "22963434e71309bcfc351421bb2fe5941cdb3f7f4df877e552e229b8dbf642bf",
+}
+# CLDR marks names that repeat another name (`Savanes²`) or of defunct units (`Centar †`).
+CLDR_MARKERS = re.compile(r"[\s\"]*[¹²³⁰-⁹†\"]+[\s\"]*$")
 
 
 def load_records(source: Path = SOURCE) -> dict:
@@ -29,6 +51,32 @@ def load_records(source: Path = SOURCE) -> dict:
             raise ValueError(f"Reference part {part} changed; add a new release instead")
         records[part] = json.loads(raw)[f"3166-{part}"]
     return records
+
+
+def clean_cldr_name(name: str) -> str:
+    """Drops CLDR's markers and capitalizes names CLDR writes for mid-sentence use."""
+    name = CLDR_MARKERS.sub("", " ".join(name.split()))
+    return name[:1].upper() + name[1:] if name[:1].islower() else name
+
+
+def load_cldr_names(source: Path = CLDR_SOURCE) -> dict[str, dict[str, str]]:
+    """CLDR subdivision names per language, keyed by CLDR id (`deby`)."""
+    names = {}
+    for language, digest in CLDR_HASHES.items():
+        raw = (source / f"{language}.xml").read_bytes()
+        if hashlib.sha256(raw).hexdigest() != digest:
+            raise ValueError(f"CLDR subdivisions {language} changed; add a new release instead")
+        root = ElementTree.fromstring(raw)
+        names[language] = {
+            element.get("type"): clean_cldr_name(element.text or "")
+            for element in root.iter("subdivision")
+            if element.get("type") and element.get("alt") is None and (element.text or "").strip()
+        }
+    return names
+
+
+def cldr_id(code: str) -> str:
+    return code.replace("-", "").lower()
 
 
 def render(records: dict) -> str:
@@ -67,16 +115,83 @@ def render(records: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def local_subdivision_names(records: dict) -> dict[str, str]:
+    """Code → official local name of the iso-codes release (`Bayern`)."""
+    names = {row["code"]: " ".join(row["name"].split()) for row in records["2"]}
+    if not all(names.values()):
+        raise ValueError("Subdivision release contains a code without a name")
+    return dict(sorted(names.items()))
+
+
+def subdivision_names(records: dict, cldr: dict, language: str) -> dict[str, str]:
+    """Code → name in `language`, falling back to English, then to the official local name."""
+    local = local_subdivision_names(records)
+    chain = [cldr[language], cldr[FALLBACK_LANGUAGE]]
+    return {
+        code: next((names[cldr_id(code)] for names in chain if names.get(cldr_id(code))), name)
+        for code, name in local.items()
+    }
+
+
+def render_names(names: dict[str, str], header: list[str], doc: str) -> str:
+    lines = [
+        *header,
+        "",
+        f"/** {doc} */",
+        "const SUBDIVISION_NAMES: Readonly<Record<string, string>> = {",
+    ]
+    lines.extend(
+        f"    {json.dumps(code)}: {json.dumps(name, ensure_ascii=False)}," for code, name in names.items()
+    )
+    lines.append("};")
+    lines.append("")
+    lines.append("export default SUBDIVISION_NAMES;")
+    return "\n".join(lines) + "\n"
+
+
+def render_all(records: dict, cldr: dict) -> dict[Path, str]:
+    """Every generated file and its content."""
+    iso_header = [
+        f"// Generated by scripts/generate_geography_reference.py from reference/{RELEASE}; do not edit.",
+        "// SPDX-FileCopyrightText: 2016 Dr. Tobias Quathamer <toddy@debian.org>",
+        "// SPDX-License-Identifier: LGPL-2.1-or-later",
+    ]
+    files = {
+        OUTPUT: render(records),
+        OUTPUT_DIR / "subdivisionNames.local.gen.ts": render_names(
+            local_subdivision_names(records),
+            iso_header,
+            "ISO 3166-2 code → official local name of the release (`Bayern`).",
+        ),
+    }
+    for language in LANGUAGES:
+        files[OUTPUT_DIR / f"subdivisionNames.{language}.gen.ts"] = render_names(
+            subdivision_names(records, cldr, language),
+            [
+                f"// Generated by scripts/generate_geography_reference.py from reference/{CLDR_RELEASE}"
+                f" and reference/{RELEASE}; do not edit.",
+                "// SPDX-FileCopyrightText: 1991-2024 Unicode, Inc.",
+                "// SPDX-FileCopyrightText: 2016 Dr. Tobias Quathamer <toddy@debian.org>",
+                "// SPDX-License-Identifier: Unicode-3.0 AND LGPL-2.1-or-later",
+            ],
+            f"ISO 3166-2 code → CLDR name in `{language}`, else English, else the official local name.",
+        )
+    return files
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verify tables without writing files")
-    generated = render(load_records()).encode("utf-8")
-    if parser.parse_args().check:
-        if OUTPUT.read_bytes() != generated:
+    check = parser.parse_args().check
+    files = render_all(load_records(), load_cldr_names())
+    stale = [path for path, content in files.items() if not path.is_file() or path.read_text(encoding="utf-8") != content]
+    if check:
+        if stale:
             raise SystemExit("Geography reference tables are stale; run scripts/generate_geography_reference.py")
-    else:
-        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-        OUTPUT.write_bytes(generated)
+        return
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    for path in stale:
+        path.write_bytes(files[path].encode("utf-8"))
 
 
 if __name__ == "__main__":

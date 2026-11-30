@@ -1,33 +1,62 @@
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
 type SubdivisionNames = Readonly<Record<string, string>>;
 
-type SubdivisionRecord = { readonly code: string; readonly name: string };
+const LOADERS: Readonly<Record<string, () => Promise<{ default: SubdivisionNames }>>> = {
+    de: () => import("@/data/internal/geography/reference/subdivisionNames.de.gen.ts"),
+    en: () => import("@/data/internal/geography/reference/subdivisionNames.en.gen.ts"),
+    es: () => import("@/data/internal/geography/reference/subdivisionNames.es.gen.ts"),
+    fr: () => import("@/data/internal/geography/reference/subdivisionNames.fr.gen.ts"),
+    it: () => import("@/data/internal/geography/reference/subdivisionNames.it.gen.ts"),
+};
 
-/** Code → official local name, read from the vendored release (`Bayern`, `Île-de-France`). */
-async function loadSubdivisionNames(): Promise<SubdivisionNames> {
-    const release = (await import("../../../../reference/iso-codes-4.20.1/iso_3166-2.json"))
-        .default as { readonly "3166-2": readonly SubdivisionRecord[] };
-    return Object.fromEntries(release["3166-2"].map((record) => [record.code, record.name]));
+const FALLBACK_LANGUAGE = "en";
+
+function namesLanguage(language: string): string {
+    const base = language.split("-")[0];
+    return base in LOADERS ? base : FALLBACK_LANGUAGE;
 }
 
+async function loadSubdivisionNames(language: string): Promise<SubdivisionNames> {
+    return (await LOADERS[language]()).default;
+}
+
+async function loadLocalSubdivisionNames(): Promise<SubdivisionNames> {
+    return (await import("@/data/internal/geography/reference/subdivisionNames.local.gen.ts"))
+        .default;
+}
+
+const FOREVER = { staleTime: Number.POSITIVE_INFINITY, gcTime: Number.POSITIVE_INFINITY };
+
 /**
- * ISO 3166-2 region names, which `Intl` does not provide. Every language shows the official local
- * names of the iso-codes 4.20.1 release; the data is not translated. Until it has loaded,
- * `formatSubdivisionName` returns the code. Pass `enabled: false` while no region is shown, so the
- * release is not downloaded for nothing.
+ * ISO 3166-2 region names in the page language, which `Intl` does not provide. Names come from
+ * CLDR; a code it does not name in that language falls back to English, then to the official
+ * local name. Until they have loaded, `formatSubdivisionName` returns the code. Pass
+ * `enabled: false` while no region is shown, so the names are not downloaded for nothing.
+ *
+ * `withLocalNames` also loads the official local names (`Bayern`, `Île-de-France`) as
+ * `localNames`, so region search finds a place by its local name in every language.
  */
-export function useSubdivisionNames(enabled = true) {
+export function useSubdivisionNames(enabled = true, { withLocalNames = false } = {}) {
+    const { i18n } = useTranslation();
+    const language = namesLanguage(i18n.language);
     const query = useQuery({
-        queryKey: ["subdivisionNames"],
-        queryFn: loadSubdivisionNames,
+        queryKey: ["subdivisionNames", language],
+        queryFn: () => loadSubdivisionNames(language),
         enabled,
-        staleTime: Number.POSITIVE_INFINITY,
-        gcTime: Number.POSITIVE_INFINITY,
+        ...FOREVER,
+    });
+    const localQuery = useQuery({
+        queryKey: ["subdivisionNames", "local"],
+        queryFn: loadLocalSubdivisionNames,
+        enabled: enabled && withLocalNames,
+        ...FOREVER,
     });
     const names = query.data;
     return {
         names,
+        localNames: withLocalNames ? localQuery.data : undefined,
         formatSubdivisionName: (code: string): string => names?.[code] ?? code,
     };
 }

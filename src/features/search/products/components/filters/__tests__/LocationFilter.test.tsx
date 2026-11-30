@@ -147,6 +147,16 @@ describe("LocationFilter", () => {
             await waitFor(() => expect(router.state.location.search).not.toHaveProperty("regions"));
         });
 
+        it("finds a region by its local name and shows it in the page language", async () => {
+            const user = userEvent.setup();
+            await renderFilter("/de/search?q=commode");
+            await user.click(screen.getByRole("radio", { name: "Nach Region" }));
+            const input = screen.getByRole("combobox", { name: "Länder und Regionen" });
+
+            await user.type(input, "toscana");
+            expect(await screen.findByRole("option", { name: /^Toskana/ })).toBeVisible();
+        });
+
         it("says when no place matches and clears the search with Escape", async () => {
             const user = userEvent.setup();
             await renderFilter("/de/search?q=commode&countries=AT");

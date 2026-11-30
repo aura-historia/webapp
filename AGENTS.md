@@ -14,7 +14,7 @@ Refined global discovery for art, antiques, design objects, dealers, and auction
   issue's exact title) with the session-title tool as soon as you have read the issue, e.g.
   `#1334 Highlight browser focus on sign-in/sign-up flow and check correct tab element order`.
 - Never hand-edit generated code: `src/routeTree.gen.ts`, `src/client/**`,
-  `src/data/internal/geography/reference/isoCodes.gen.ts`, `mcp/mcp-tools.json`.
+  `src/data/internal/geography/reference/*.gen.ts`, `mcp/mcp-tools.json`.
 - Add every user-facing string to all locales: `de`, `en`, `es`, `fr`, `it`.
 - Update relevant docs when a change affects their guidance, contracts, or described behaviour.
 - Keep UI in sync with the design file and design system. For components you are asked to work on:

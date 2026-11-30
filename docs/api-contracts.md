@@ -985,14 +985,21 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
   `iso-codes-4.20.1` release (`reference/iso-codes-4.20.1`, the same snapshot and SHA-256 hashes as
   the backend, with its LGPL-2.1-or-later license and notices). `python3
   scripts/generate_geography_reference.py` regenerates
-  `src/data/internal/geography/reference/isoCodes.gen.ts` (do not edit it); `--check` and the
-  script tests fail when the table or sources drift. A new release needs a new snapshot, not a
-  replacement. Countries are exact uppercase alpha-2 codes and subdivisions complete ISO 3166-2
-  codes; no trimming, case folding, aliases or alpha-3. Country names come from `Intl.DisplayNames`
-  with the route language and fall back to the code. Subdivision names, which `Intl` lacks, are the
-  release's official local names (`Bayern`, `Île-de-France`) in every language, read from the
-  vendored `iso_3166-2.json` and loaded lazily through `useSubdivisionNames`; they are not
-  translated, and region search matches the local name.
+  `src/data/internal/geography/reference/isoCodes.gen.ts` and the `subdivisionNames.*.gen.ts`
+  tables (do not edit them); `--check` and the script tests fail when the tables or sources drift.
+  A new release needs a new snapshot, not a replacement. Countries are exact uppercase alpha-2 codes
+  and subdivisions complete ISO 3166-2 codes; no trimming, case folding, aliases or alpha-3. Country
+  names come from `Intl.DisplayNames` with the route language and fall back to the code.
+  Subdivision names, which `Intl` lacks, are shown in the route language (#1406): the CLDR 46
+  subdivision names vendored in `reference/cldr-46` (Unicode-3.0, hash-checked like iso-codes),
+  one generated table per app language (`subdivisionNames.de.gen.ts` …). A code CLDR does not name
+  in that language falls back to the English name, then to the release's official local name, so
+  every table names every code. The generator drops CLDR's disambiguation and defunct markers
+  (`Savanes²`, `Centar †`) and capitalizes names CLDR writes in lower case; it keeps CLDR's type
+  words (`Provinz Nordholland`). `useSubdivisionNames` lazily loads only the page language's
+  table and returns the code until it has loaded. Region search matches the shown name and also
+  the official local name (`subdivisionNames.local.gen.ts`, loaded only while searching), so
+  `Bayern` finds Bavaria in English; a name or a word in it that starts with the text ranks first.
 - **Assertions and derived data:** `GeographicAssertions` holds caller-asserted, verbatim text and
   codes; absent and null facts stay absent. A `UserAddress` keeps its asserted `geography`
   separate from `resolution` (status, provider-derived geography and position, attribution). Party
