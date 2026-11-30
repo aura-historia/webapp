@@ -62,9 +62,7 @@ export function ListLoaderRow({
                     <Spinner />
                     {t(loadingMoreKey)}
                     {progress && (
-                        <span className="font-mono text-tag tracking-[0.14em] uppercase">
-                            {progress}
-                        </span>
+                        <span className="font-mono text-legend uppercase">{progress}</span>
                     )}
                 </>
             ) : (

@@ -5,8 +5,6 @@ export const TEXT_LINK_CLASS = cn(
     "focus-ring",
 );
 
-export const MONO_LABEL_CLASS = "font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase";
-
 export const SECTION_HEADING_CLASS =
     "font-serif text-2xl leading-[1.12] font-normal sm:text-[30px] [&_em]:italic";
 

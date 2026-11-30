@@ -27,7 +27,7 @@ export function LoginPage({ step, onStepChange, onComplete, locale, redirect }: 
                     data-theme="dark"
                     className="flex flex-col gap-2.5 bg-surface px-(--page-gutter) py-6 text-ink lg:hidden"
                 >
-                    <p className="font-mono text-kicker tracking-[0.2em] text-brass-ink uppercase">
+                    <p className="font-mono text-kicker text-brass-ink uppercase">
                         {t("auth.page.eyebrow")}
                     </p>
                     <p className="font-serif text-[26px] leading-[1.15] tracking-[-0.01em] [&_em]:text-brass-light [&_em]:italic">

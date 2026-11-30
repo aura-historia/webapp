@@ -39,7 +39,7 @@ export function AccessTokenExpiry({
     return (
         <span
             className={cn(
-                "inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase",
+                "inline-flex items-center gap-2 font-mono text-legend uppercase",
                 style.label,
                 className,
             )}

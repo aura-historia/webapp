@@ -106,12 +106,12 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                         <div className="flex min-w-0 max-w-[820px] flex-col gap-4">
                             {backLink}
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span className="font-mono text-eyebrow tracking-[0.2em] text-brass-ink uppercase">
+                                <span className="font-mono text-eyebrow text-brass-ink uppercase">
                                     {t("searchFilters.detail.eyebrow")}
                                 </span>
                                 <span
                                     className={cn(
-                                        "inline-flex items-center gap-2 font-mono text-kicker tracking-[0.14em] uppercase",
+                                        "inline-flex items-center gap-2 font-mono text-label uppercase",
                                         isActive && "text-ink",
                                         isLocked && "text-oxblood",
                                         !isActive && !isLocked && "text-ink-muted",

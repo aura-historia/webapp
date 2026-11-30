@@ -442,7 +442,7 @@ function PreferenceList({
                         {option.detail && (
                             <span
                                 className={cn(
-                                    "inline-flex shrink-0 items-center gap-1.5 font-mono text-[10px] font-normal tracking-[0.08em] text-ink-muted uppercase",
+                                    "inline-flex shrink-0 items-center gap-1.5 font-mono text-tag font-normal text-ink-muted uppercase",
                                     option.description && "mt-0.5",
                                 )}
                             >

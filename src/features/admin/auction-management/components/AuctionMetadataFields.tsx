@@ -4,7 +4,6 @@ import { useController, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { ADMIN_LEGEND_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import {
     FormField,
     FormFieldError,
@@ -15,6 +14,7 @@ import { cn } from "@/lib/utils.ts";
 import type { AuctionMetadataValues } from "../api/useAdminAuctions.ts";
 import { AUCTION_NAME_LANGUAGES } from "../lib/auctionForm.ts";
 import { FIELD_LABEL_CLASS, Input, inputVariants } from "@/components/ui/field.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const FORMATS = ["", "LIVE", "TIMED"] as const;
 const REPORTED_STATUSES = ["SCHEDULED", "IN_PROGRESS", "ENDED", "POSTPONED", "CANCELLED"] as const;
@@ -39,7 +39,10 @@ export function AuctionSection({
     return (
         <fieldset className={cn("min-w-0", ruled && "border-t border-line pt-6")}>
             <legend
-                className={cn(ADMIN_LEGEND_CLASS, "float-left flex items-center justify-between")}
+                className={cn(
+                    monoLabelVariants({ size: "legend", className: "mb-4 w-full text-ink-muted" }),
+                    "float-left flex items-center justify-between",
+                )}
             >
                 {title}
                 {aside}

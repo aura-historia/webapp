@@ -19,12 +19,13 @@ import {
     UserAddressRequestError,
     useUserAddressList,
 } from "@/features/account-management/hooks/useUserAddresses.ts";
-import { CARD_CLASS, GROUP_LABEL_CLASS } from "@/features/account-management/lib/accountStyles.ts";
+import { CARD_CLASS } from "@/features/account-management/lib/accountStyles.ts";
 import { addressAlertClass } from "@/features/account-management/lib/addressStyles.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 type DialogState =
     | { readonly kind: "create" }
@@ -126,7 +127,10 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
     return (
         <div className={cn(CARD_CLASS, "flex flex-col gap-5")}>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <span id="saved-addresses-list-label" className={GROUP_LABEL_CLASS}>
+                <span
+                    id="saved-addresses-list-label"
+                    className={monoLabelVariants({ size: "kicker", className: "text-ink-muted" })}
+                >
                     {t("account.addresses.listLabel")}
                 </span>
                 {!accessLost && (
@@ -414,7 +418,9 @@ function CardSkeleton() {
     const { t } = useTranslation();
     return (
         <div className={cn(CARD_CLASS, "flex flex-col gap-5")}>
-            <span className={GROUP_LABEL_CLASS}>{t("account.addresses.listLabel")}</span>
+            <span className={monoLabelVariants({ size: "kicker", className: "text-ink-muted" })}>
+                {t("account.addresses.listLabel")}
+            </span>
             <RowsSkeleton />
         </div>
     );

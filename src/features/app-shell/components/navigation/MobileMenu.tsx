@@ -171,7 +171,7 @@ export function MobileMenu({
                                 >
                                     {t("header.alerts")}
                                     {unseenCount > 0 && (
-                                        <span className="rounded-pill bg-brass px-2 py-0.5 font-mono text-[11px] text-surface uppercase">
+                                        <span className="rounded-pill bg-brass px-2 py-0.5 font-mono text-label text-surface uppercase">
                                             {t("header.newCount", { count: unseenCount })}
                                         </span>
                                     )}

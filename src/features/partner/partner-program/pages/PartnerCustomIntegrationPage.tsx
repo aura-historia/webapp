@@ -178,7 +178,7 @@ export default function PartnerCustomIntegrationPage() {
                 <div className="mx-auto grid w-full max-w-content items-center gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-[clamp(48px,6vw,96px)]">
                     <div className="flex flex-col gap-5 sm:gap-7">
                         <nav aria-label={t("partnerProgram.customIntegrationPage.hero.breadcrumb")}>
-                            <ol className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] tracking-[0.18em] uppercase sm:text-eyebrow sm:tracking-[0.2em]">
+                            <ol className="flex flex-wrap items-center gap-2.5 font-mono text-kicker uppercase sm:text-eyebrow sm:tracking-[0.2em]">
                                 <li>
                                     <Link
                                         to="/$lng/partner-program"
@@ -497,7 +497,7 @@ function FlowForkRow({ number, cells }: { number: string; cells: readonly FlowFo
                         <span className="flex flex-wrap items-center gap-2">
                             <span
                                 className={cn(
-                                    "font-mono text-tag tracking-[0.14em] uppercase",
+                                    "font-mono text-legend uppercase",
                                     cell.mode === RECOMMENDED_MODE
                                         ? "text-brass-light"
                                         : "text-ink-muted",
@@ -735,7 +735,7 @@ function BatchModeCard({ mode }: { mode: BatchMode }) {
                     </span>
                     {isRecommended && <RecommendedBadge />}
                 </p>
-                <span className="inline-flex h-[26px] items-center gap-2 rounded-pill px-2.5 font-mono text-tag text-ink uppercase shadow-[inset_0_0_0_1px_var(--line-strong)] sm:h-7 sm:px-3 sm:text-[11px] sm:tracking-[0.08em]">
+                <span className="inline-flex h-[26px] items-center gap-2 rounded-pill px-2.5 font-mono text-tag text-ink uppercase shadow-[inset_0_0_0_1px_var(--line-strong)] sm:h-7 sm:px-3 sm:text-label sm:tracking-[0.08em]">
                     <StatusDot mode={mode} onParchment={!isRecommended} />
                     HTTP {BATCH_STATUS[mode]} ·{" "}
                     {t(`partnerProgram.customIntegrationPage.modes.${mode}.status`)}
@@ -1167,7 +1167,7 @@ function ProductRequestExample({
                         {"'"}
                     </code>
                 </pre>
-                <p className="flex items-start gap-2 border-t border-line px-3.5 py-2.5 font-mono text-tag leading-normal tracking-[0.12em] text-ink-muted uppercase sm:items-center sm:px-4 sm:text-[11px] sm:tracking-[0.14em]">
+                <p className="flex items-start gap-2 border-t border-line px-3.5 py-2.5 font-mono text-legend leading-normal text-ink-muted uppercase sm:items-center sm:px-4 sm:text-label sm:tracking-[0.14em]">
                     <span className="mt-[3px] flex sm:mt-0">
                         <StatusDot mode={mode} />
                     </span>
@@ -1208,7 +1208,7 @@ function BatchResult() {
                     data-theme="dark"
                     className="overflow-hidden rounded-lg bg-surface text-ink"
                 >
-                    <p className="border-b border-line px-3.5 py-2.5 font-mono text-tag tracking-[0.14em] text-ink-muted uppercase sm:px-4">
+                    <p className="border-b border-line px-3.5 py-2.5 font-mono text-legend text-ink-muted uppercase sm:px-4">
                         {t(
                             `partnerProgram.customIntegrationPage.guide.steps.verifyResults.outcomes.${mode}Caption`,
                         )}

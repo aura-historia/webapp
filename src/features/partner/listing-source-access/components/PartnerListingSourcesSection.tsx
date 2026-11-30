@@ -139,7 +139,7 @@ function DefaultLocationNote() {
         <div className="grid gap-x-7 gap-y-4 rounded-panel bg-surface-sunken p-[18px] sm:grid-cols-2 sm:px-[22px] sm:py-5">
             {(["default", "business"] as const).map((key) => (
                 <div key={key} className="flex flex-col gap-1.5">
-                    <span className="font-mono text-[10px] tracking-[0.16em] text-ink-secondary uppercase">
+                    <span className="font-mono text-legend text-ink-secondary uppercase">
                         {t(`partnerListingSources.defaultLocation.note.${key}Title`)}
                     </span>
                     <p className="text-meta leading-normal text-ink">
@@ -184,7 +184,7 @@ function ProviderCard({
                     <h3 className="truncate font-serif text-[21px] leading-[1.2] font-normal">
                         {source.name}
                     </h3>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-ink-secondary uppercase">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-legend text-ink-secondary uppercase">
                         <span aria-hidden="true" className="size-2 rounded-pill bg-ink" />
                         {t("partnerListingSources.access")}
                     </span>
@@ -192,7 +192,7 @@ function ProviderCard({
             </div>
             <div className="flex items-center justify-between gap-2 rounded-sm bg-surface-sunken py-2.5 pr-1.5 pl-3">
                 <span className="flex min-w-0 flex-col gap-0.5">
-                    <span className="font-mono text-[9px] tracking-[0.14em] text-ink-muted uppercase">
+                    <span className="font-mono text-legend text-ink-muted uppercase">
                         {t("partnerListingSources.providerId")}
                     </span>
                     <code className="truncate font-mono text-xs">{source.listingSourceId}</code>

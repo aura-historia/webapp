@@ -23,13 +23,13 @@ import {
     ADMIN_PAGE_TITLE_CLASS,
     ADMIN_PANEL_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
-    MONO_LABEL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminOverview } from "../api/useAdminOverview.ts";
 import { AdminServiceStatusPanel } from "../components/AdminServiceStatusPanel.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 type Format = (value: number) => string;
 
@@ -131,7 +131,12 @@ function TotalTile({
                     "focus-ring",
                 )}
             >
-                <span className={cn(MONO_LABEL_CLASS, "flex items-center justify-between gap-2")}>
+                <span
+                    className={cn(
+                        monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+                        "flex items-center justify-between gap-2",
+                    )}
+                >
                     {total.label}
                     <ArrowRight
                         aria-hidden="true"
@@ -172,7 +177,14 @@ function CountGroup({
 }) {
     return (
         <div className="flex min-w-0 flex-col gap-2">
-            <h4 className={cn(MONO_LABEL_CLASS, "font-normal")}>{title}</h4>
+            <h4
+                className={cn(
+                    monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+                    "font-normal",
+                )}
+            >
+                {title}
+            </h4>
             <dl
                 className={cn(
                     "grid grid-cols-1 gap-x-7 border-t border-line",

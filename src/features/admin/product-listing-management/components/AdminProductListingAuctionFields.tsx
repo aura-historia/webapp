@@ -206,7 +206,7 @@ function AssignedAuction({
 
     return (
         <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase">
+            <span className="font-mono text-legend text-ink-muted uppercase">
                 {t("adminProductListings.edit.auction")}
             </span>
             <Link
@@ -329,7 +329,7 @@ function AuctionPicker({
                                     </span>
                                     <span
                                         aria-hidden="true"
-                                        className="font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase"
+                                        className="font-mono text-legend text-ink-muted uppercase"
                                     >
                                         {t("adminProductListings.auctionSearch.select")}
                                     </span>

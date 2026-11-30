@@ -316,7 +316,7 @@ function NoticeRow({
             <span className="flex min-w-0 basis-full flex-col gap-1.5 lg:hidden">
                 <span className="flex items-center justify-between gap-3">
                     <span className={ADMIN_TAG_CLASS}>{reason}</span>
-                    <span className="font-mono text-[10px] tracking-[0.12em] whitespace-nowrap text-ink-muted uppercase">
+                    <span className="font-mono text-legend whitespace-nowrap text-ink-muted uppercase">
                         <time dateTime={notice.created.toISOString()}>{received}</time>
                     </span>
                 </span>

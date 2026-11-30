@@ -19,6 +19,12 @@ together with the design system.
 | `HATCHED_PLACEHOLDER_CLASS` | `src/lib/ui/layoutClasses.ts` | The hatched ground behind a missing or hidden object photo. |
 | `cn` | `src/lib/utils.ts` | Class composition; knows the design-system type styles, radii and shadows, so overrides win. |
 
+## Typography
+
+| Name | Where | Use |
+| --- | --- | --- |
+| `MonoLabel`, `monoLabelVariants` | `src/components/ui/mono-label.tsx` | Every uppercase mono label: `size` `eyebrow`, `kicker`, `label`, `legend` (default, 10px) or `tag`; `as` for the element; colour from the caller. Never a hand-tuned `font-mono text-[10px] tracking-[…] uppercase`. |
+
 ## Actions
 
 | Name | Where | Use |
@@ -95,7 +101,7 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet (#
 
 Issue #1424 tracks the components that are still rebuilt per feature. Until they land, reuse the
 nearest existing feature component, do not add another copy, and do not invent a shared version
-outside that issue's order of work: `MonoLabel`, `StatePanel` /
+outside that issue's order of work: `StatePanel` /
 `ErrorState`, `ConfirmDialog`, `InlineAlert`, `PageHeader` / `SectionNavLayout`,
 `useInfiniteScroll`, `ListingImage`, `useCopyToClipboard`, `StatusMark`, `ResponsivePopover`,
 the admin `EntityPicker` and `LoadMoreButton`, and `ApiRequestError`.

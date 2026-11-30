@@ -74,7 +74,7 @@ function FooterLinkGroup({
                 aria-controls={panelId}
                 onClick={onToggle}
                 className={cn(
-                    "flex min-h-14 w-full cursor-pointer items-center justify-between font-mono text-eyebrow tracking-[0.16em] text-ink uppercase md:hidden",
+                    "flex min-h-14 w-full cursor-pointer items-center justify-between font-mono text-eyebrow text-ink uppercase md:hidden",
                     "focus-ring",
                 )}
             >

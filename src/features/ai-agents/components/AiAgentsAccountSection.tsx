@@ -81,7 +81,7 @@ export function AiAgentsAccountSection() {
                     <dl className="flex gap-7 pt-1">
                         {(["unused", "max"] as const).map((limit) => (
                             <div key={limit} className="flex flex-col gap-1">
-                                <dt className="font-mono text-tag tracking-[0.14em] text-ink-muted uppercase">
+                                <dt className="font-mono text-legend text-ink-muted uppercase">
                                     {t(`aiAgentsPage.account.duration.${limit}Label`)}
                                 </dt>
                                 <dd className="font-serif text-[30px] leading-[1.1]">

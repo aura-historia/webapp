@@ -53,7 +53,7 @@ export function AiAgentsClosingSection() {
                     </Link>
                 </div>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-line pt-6">
-                    <span className="font-mono text-label tracking-[0.14em] text-ink-muted uppercase">
+                    <span className="font-mono text-label text-ink-muted uppercase">
                         {t("aiAgentsPage.closing.agentsLabel")}
                     </span>
                     {AGENT_DOCS.map((doc) => (

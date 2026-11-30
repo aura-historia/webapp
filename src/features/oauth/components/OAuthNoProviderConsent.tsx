@@ -15,7 +15,6 @@ import {
     CONSENT_ALERT_CLASS,
     CONSENT_CARD_CLASS,
     CONSENT_COPY_CLASS,
-    CONSENT_EYEBROW_CLASS,
     CONSENT_PANEL_CLASS,
     CONSENT_PRIMARY_BUTTON_CLASS,
 } from "@/features/oauth/lib/oauthConsentStyles.ts";
@@ -24,6 +23,7 @@ import { PartnerApplicationCreateDialog } from "@/features/partner/application-m
 import { PartnerApplicationDetailDialog } from "@/features/partner/application-management/components/PartnerApplicationDetailDialog.tsx";
 import { PartnerApplicationRow } from "@/features/partner/application-management/components/PartnerApplicationRow.tsx";
 import { cn } from "@/lib/utils.ts";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /** Where the panel stands, from the account's applications (board "Shop connection without a provider"). */
 export type NoProviderStage =
@@ -130,7 +130,12 @@ export function OAuthNoProviderConsent({
                     aria-labelledby={headingId}
                     className={cn(CONSENT_PANEL_CLASS, "gap-3.5 p-4 sm:px-[22px] sm:py-5")}
                 >
-                    <span className={CONSENT_EYEBROW_CLASS}>
+                    <span
+                        className={monoLabelVariants({
+                            size: "label",
+                            className: "leading-[1.4] text-brass-ink",
+                        })}
+                    >
                         {t(
                             waiting
                                 ? "oauth.authorize.noProvider.eyebrowApplication"

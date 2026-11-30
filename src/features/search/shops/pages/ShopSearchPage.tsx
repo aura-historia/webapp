@@ -60,7 +60,7 @@ export function ShopSearchPage({ searchArgs }: ShopSearchPageProps) {
                     <SearchTypeTabs active="providers" query={searchArgs.q} />
 
                     <header className="mb-7 flex min-w-0 flex-col gap-2.5 sm:mb-9 sm:gap-3">
-                        <p className="font-mono text-[11px] tracking-[0.2em] text-brass-ink uppercase sm:text-eyebrow">
+                        <p className="font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow">
                             {t("search.eyebrow")}
                         </p>
                         <h1 className="font-serif text-[32px] leading-[1.08] font-normal tracking-[-0.02em] wrap-break-word sm:text-[clamp(34px,3.4vw,48px)] sm:leading-[1.06] [&_em]:italic">

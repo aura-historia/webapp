@@ -35,11 +35,12 @@ import {
 } from "@/features/admin/common/components/AdminStatisticsFigures.tsx";
 import { currencyName, languageName } from "@/features/admin/common/lib/adminDisplayNames.ts";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { ADMIN_PANEL_CLASS, MONO_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_PANEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminUserOverview } from "../api/useAdminUserOverview.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const TIER_TONES: Record<AdminTierKey, SplitSegment["tone"]> = {
     free: "line",
@@ -340,7 +341,10 @@ function IntegrationTable({
     const [expanded, setExpanded] = useState(false);
     const collapsible = apps.length > COLLAPSED_APPS;
     const shown = collapsible && !expanded ? apps.slice(0, COLLAPSED_APPS) : apps;
-    const headClass = cn(MONO_LABEL_CLASS, "pb-2.5 font-normal");
+    const headClass = cn(
+        monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+        "pb-2.5 font-normal",
+    );
     const columns = [
         ["users", t("adminStatistics.users.apps.users"), "w-48"],
         ["used", t("adminStatistics.users.apps.usedLast7Days"), "w-36"],
@@ -438,7 +442,7 @@ function IntegrationTable({
                             <dl className="grid grid-cols-3 gap-2">
                                 {columns.map(([id, label]) => (
                                     <div key={id} className="flex flex-col-reverse gap-0.5">
-                                        <dt className="font-mono text-[9px] tracking-[0.12em] text-ink-muted uppercase">
+                                        <dt className="font-mono text-legend text-ink-muted uppercase">
                                             {label}
                                         </dt>
                                         <dd className="font-serif text-base tabular-nums lining-nums">

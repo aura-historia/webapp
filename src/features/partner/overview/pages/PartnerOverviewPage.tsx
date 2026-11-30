@@ -108,7 +108,7 @@ function GlanceSection({ data }: { readonly data: OverviewData }) {
         >
             <h2
                 id="partner-glance-title"
-                className="font-mono text-[11px] font-normal tracking-[0.16em] text-brass-light uppercase"
+                className="font-mono text-kicker font-normal text-brass-light uppercase"
             >
                 {t("partnerDashboard.overview.glance")}
             </h2>
@@ -380,7 +380,7 @@ function Step({
             {(status || action) && (
                 <div className="col-start-2 flex min-h-8 items-center sm:col-start-3 sm:justify-self-end">
                     {status ? (
-                        <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-secondary uppercase">
+                        <span className="inline-flex items-center gap-2 font-mono text-legend text-ink-secondary uppercase">
                             <span
                                 aria-hidden="true"
                                 className="inline-flex size-[18px] items-center justify-center rounded-pill bg-ink text-surface"

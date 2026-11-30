@@ -26,7 +26,7 @@ const PILL_BUTTON_CLASS = cn(
     "inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-pill text-button",
     "focus-ring",
 );
-const MONO_LABEL_CLASS = "font-mono text-label tracking-[0.14em] text-ink-muted uppercase";
+const MONO_LABEL_CLASS = "font-mono text-label text-ink-muted uppercase";
 
 export function ProductInfo({
     product,
@@ -73,12 +73,12 @@ export function ProductInfo({
                             lifecycle={product.lifecycle}
                         />
                         {product.auction?.name?.text && (
-                            <span className="font-mono text-tag tracking-[0.14em] text-ink-muted uppercase">
+                            <span className="font-mono text-legend text-ink-muted uppercase">
                                 {product.auction.name.text}
                             </span>
                         )}
                         {product.lot?.lotNumber && (
-                            <span className="font-mono text-tag tracking-[0.14em] text-ink uppercase">
+                            <span className="font-mono text-legend text-ink uppercase">
                                 {t("product.auction.lotNumber", {
                                     lotNumber: product.lot.lotNumber,
                                 })}
@@ -203,7 +203,7 @@ export function ProductInfo({
                                 {price.primary}
                             </span>
                             {product.priceValuation === "SALE_OBSERVATION" && (
-                                <span className="rounded-sm bg-surface-sunken px-2 py-1 font-mono text-tag tracking-[0.1em] text-ink-secondary uppercase">
+                                <span className="rounded-sm bg-surface-sunken px-2 py-1 font-mono text-legend text-ink-secondary uppercase">
                                     {t("product.saleObservationPrice")}
                                 </span>
                             )}

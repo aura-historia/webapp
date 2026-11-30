@@ -36,9 +36,7 @@ export function MatchFeedbackButtons({
             aria-label={t("searchFilters.feedback.groupLabel")}
             className="flex items-center justify-between gap-2 border-t border-line-subtle"
         >
-            <span className="font-mono text-tag tracking-[0.14em] text-ink-muted uppercase">
-                {label}
-            </span>
+            <span className="font-mono text-legend text-ink-muted uppercase">{label}</span>
             <span className="flex gap-1">
                 <button
                     type="button"

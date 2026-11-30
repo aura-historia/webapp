@@ -79,7 +79,7 @@ export function SearchFilterCard({
         >
             <div className="flex items-start justify-between gap-4">
                 <div className="flex min-w-0 flex-col gap-2">
-                    <span className="inline-flex items-center gap-2 font-mono text-kicker tracking-[0.14em] text-signal-live uppercase">
+                    <span className="inline-flex items-center gap-2 font-mono text-label text-signal-live uppercase">
                         <span
                             aria-hidden="true"
                             className="size-[7px] rounded-pill bg-signal-live"
@@ -122,7 +122,7 @@ export function SearchFilterCard({
                 </p>
             )}
 
-            <p className="font-mono text-[11px] leading-[1.8] tracking-[0.06em] text-ink-secondary uppercase">
+            <p className="font-mono text-label leading-[1.8] text-ink-secondary uppercase">
                 {criteria.map((criterion) => criterion.values.join(", ")).join(" · ")}
             </p>
 
@@ -215,7 +215,7 @@ export function SearchFilterRestingRow({
         >
             <span
                 className={cn(
-                    "inline-flex items-center gap-2 font-mono text-kicker tracking-[0.14em] uppercase",
+                    "inline-flex items-center gap-2 font-mono text-label uppercase",
                     locked ? "text-oxblood" : "text-ink-muted",
                 )}
             >

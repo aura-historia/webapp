@@ -254,7 +254,7 @@ function AdminProductListingRecordPanel({
             <div className={cn(ADMIN_PANEL_CLASS, "flex flex-col gap-3.5 p-[22px]")}>
                 <h2
                     id="admin-product-listing-record-title"
-                    className="font-mono text-[10px] font-normal tracking-[0.16em] text-brass-ink uppercase"
+                    className="font-mono text-legend font-normal text-brass-ink uppercase"
                 >
                     {t("adminProductListings.detail.record")}
                 </h2>

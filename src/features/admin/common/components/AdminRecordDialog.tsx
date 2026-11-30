@@ -1,11 +1,9 @@
 import type { ComponentProps, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog.tsx";
-import {
-    ADMIN_DIALOG_CONTENT_CLASS,
-    ADMIN_EYEBROW_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_DIALOG_CONTENT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 type DialogContentProps = ComponentProps<typeof DialogContent>;
 
@@ -63,7 +61,16 @@ export function AdminRecordDialog({
                     : {})}
             >
                 <div className="flex flex-col gap-2 px-5 pt-6 pr-16 sm:px-7 sm:pt-7">
-                    {eyebrow && <p className={ADMIN_EYEBROW_CLASS}>{eyebrow}</p>}
+                    {eyebrow && (
+                        <p
+                            className={monoLabelVariants({
+                                size: "legend",
+                                className: "text-brass-ink",
+                            })}
+                        >
+                            {eyebrow}
+                        </p>
+                    )}
                     <DialogTitle className="font-serif text-[28px] leading-[1.1] font-normal tracking-[-0.01em] break-words sm:text-[32px]">
                         {title}
                     </DialogTitle>

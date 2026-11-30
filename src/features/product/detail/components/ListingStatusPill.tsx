@@ -39,7 +39,7 @@ export function ListingStatusPill({
         <span
             data-tone={tone}
             className={cn(
-                "inline-flex h-7 items-center gap-2 rounded-pill px-3 font-mono text-tag leading-none tracking-[0.14em] uppercase",
+                "inline-flex h-7 items-center gap-2 rounded-pill px-3 font-mono text-legend leading-none uppercase",
                 muted
                     ? "text-ink-muted shadow-[inset_0_0_0_1px_var(--color-line)]"
                     : "text-ink shadow-[inset_0_0_0_1px_var(--color-line-strong)]",

@@ -483,7 +483,7 @@ export function RegionPlaces({
                                     )}
                                 >
                                     <span className="text-sm text-ink">{suggestion.name}</span>
-                                    <span className="font-mono text-[10px] tracking-[0.08em] text-ink-muted uppercase">
+                                    <span className="font-mono text-tag text-ink-muted uppercase">
                                         {suggestion.detail}
                                     </span>
                                 </div>
@@ -831,7 +831,7 @@ function NearField({
                                     {locating ? t("search.location.locating") : display.label}
                                 </span>
                                 {display.detail && !locating && (
-                                    <span className="truncate font-mono text-[10px] tracking-[0.08em] text-ink-muted uppercase">
+                                    <span className="truncate font-mono text-tag text-ink-muted uppercase">
                                         {display.detail}
                                     </span>
                                 )}

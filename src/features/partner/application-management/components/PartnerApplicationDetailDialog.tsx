@@ -14,7 +14,6 @@ import {
     DIALOG_CONTENT_CLASS,
     DIALOG_TITLE_CLASS,
     INLINE_ALERT_CLASS,
-    MONO_LABEL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
@@ -30,6 +29,7 @@ import {
     useApplicationLabels,
 } from "./PartnerApplicationRow.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 export function PartnerApplicationDetailDialog({
     applicationId: requestedApplicationId,
@@ -227,7 +227,7 @@ function ApplicationDetails({
                     className="size-16 text-[28px]"
                 />
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
-                    <span className="font-mono text-[10px] tracking-[0.12em] break-all text-ink-muted uppercase">
+                    <span className="font-mono text-legend break-all text-ink-muted uppercase">
                         {labels.meta}
                     </span>
                     <DialogTitle className={cn(DIALOG_TITLE_CLASS, "text-[28px] break-words")}>
@@ -245,7 +245,14 @@ function ApplicationDetails({
                         key={fact.key}
                         className="grid gap-1 border-b border-line-subtle py-3 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4"
                     >
-                        <dt className={cn(MONO_LABEL_CLASS, "pt-[3px]")}>{fact.label}</dt>
+                        <dt
+                            className={cn(
+                                monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+                                "pt-[3px]",
+                            )}
+                        >
+                            {fact.label}
+                        </dt>
                         <dd
                             className={cn(
                                 "text-body-sm break-words [overflow-wrap:anywhere]",

@@ -55,7 +55,7 @@ export function ComparisonHeroSection({
 
             <div className="relative mx-auto grid w-full max-w-content gap-9 px-(--page-gutter) pt-14 pb-10 sm:pt-[clamp(72px,9vw,128px)] sm:pb-[clamp(72px,8vw,112px)] min-[1080px]:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] min-[1080px]:items-center min-[1080px]:gap-[clamp(48px,6vw,96px)]">
                 <div className="flex flex-col gap-5 sm:gap-7">
-                    <p className="font-mono text-[11px] tracking-[0.18em] text-brass-light uppercase sm:text-eyebrow">
+                    <p className="font-mono text-kicker text-brass-light uppercase sm:text-eyebrow">
                         {t(`${ns}.hero.eyebrow`)}
                     </p>
                     <h1 className="font-serif text-[42px] leading-[1.02] font-normal tracking-[-0.025em] text-balance sm:text-[clamp(46px,6vw,88px)] sm:leading-none [&_em]:text-brass-light [&_em]:italic">

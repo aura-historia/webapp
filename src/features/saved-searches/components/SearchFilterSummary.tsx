@@ -99,7 +99,7 @@ export function SearchFilterSummary({
                         index < rows.length - 1 && "border-b border-line-subtle",
                     )}
                 >
-                    <dt className="font-mono text-tag leading-[1.8] tracking-[0.14em] text-ink-muted uppercase">
+                    <dt className="font-mono text-legend leading-[1.8] text-ink-muted uppercase">
                         {row.label}
                     </dt>
                     <dd className="flex justify-between gap-3 text-body-sm text-ink">

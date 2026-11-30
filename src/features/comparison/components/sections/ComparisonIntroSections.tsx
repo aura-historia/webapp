@@ -69,7 +69,7 @@ export function ComparisonRespectSection({
             </div>
             {definition.statusNote && (
                 <p className="flex flex-col gap-2 border-t border-line pt-5 text-body-sm text-ink-secondary sm:flex-row sm:gap-6 sm:pt-6">
-                    <span className="shrink-0 font-mono text-label tracking-[0.14em] text-brass-ink uppercase sm:pt-0.5">
+                    <span className="shrink-0 font-mono text-label text-brass-ink uppercase sm:pt-0.5">
                         {t("comparison.statusLabel")}
                     </span>
                     <span>{t(`${ns}.respect.status`)}</span>

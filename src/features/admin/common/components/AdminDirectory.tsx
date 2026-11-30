@@ -616,7 +616,7 @@ export function AdminActiveChips({
     if (chips.length === 0) return null;
     return (
         <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase">
+            <span className="mr-1 font-mono text-legend text-ink-muted uppercase">
                 {t("adminCommon.filters.active")}
             </span>
             {chips.map((chip) => (
@@ -655,7 +655,7 @@ export function AdminResultLine({
 }) {
     return (
         <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-            <output className="block font-mono text-[11px] tracking-[0.12em] text-ink-secondary uppercase">
+            <output className="block font-mono text-label text-ink-secondary uppercase">
                 {summary}
             </output>
             {sort}
@@ -733,10 +733,7 @@ export function AdminLedger({
                 className="hidden gap-5 border-b border-line px-3 pb-2.5 lg:grid lg:grid-cols-(--admin-cols)"
             >
                 {headings.map((heading) => (
-                    <span
-                        key={heading}
-                        className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase"
-                    >
+                    <span key={heading} className="font-mono text-legend text-ink-muted uppercase">
                         {heading}
                     </span>
                 ))}
@@ -847,7 +844,7 @@ export function AdminCell({
 }) {
     return (
         <span className={cn("flex min-w-0 items-center gap-2 text-sm", className)}>
-            <span className="font-mono text-[9px] tracking-[0.14em] text-ink-muted uppercase lg:sr-only">
+            <span className="font-mono text-legend text-ink-muted uppercase lg:sr-only">
                 {head}
             </span>
             {children}

@@ -10,7 +10,6 @@ import {
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_STRONG_TAG_CLASS,
     ADMIN_TAG_CLASS,
-    MONO_LABEL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
 import { cn } from "@/lib/utils.ts";
@@ -25,6 +24,7 @@ import { AdminUserRoleForm } from "./AdminUserRoleForm.tsx";
 import { AdminUserTierForm } from "./AdminUserTierForm.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /**
  * One account in a dialog (board "Admin · User account"): profile, role and tier, the security
@@ -325,7 +325,11 @@ function AccountMeta({ account }: { readonly account: AdminUserAccount }) {
     return (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="inline-flex min-w-0 items-center gap-2">
-                <span className={MONO_LABEL_CLASS}>{t("adminUsers.fields.userId")}</span>
+                <span
+                    className={monoLabelVariants({ size: "legend", className: "text-ink-muted" })}
+                >
+                    {t("adminUsers.fields.userId")}
+                </span>
                 <code className="font-mono text-xs break-all text-ink-secondary">
                     {account.userId}
                 </code>

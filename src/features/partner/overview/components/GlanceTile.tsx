@@ -42,9 +42,7 @@ export function GlanceTile({
             aria-busy={state === "pending"}
             className="flex flex-col gap-3 py-5 first:pt-0 last:pb-0 md:px-7 md:py-0 md:first:pl-0 md:last:pr-0"
         >
-            <span className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase">
-                {label}
-            </span>
+            <span className="font-mono text-legend text-ink-muted uppercase">{label}</span>
             {state === "pending" && (
                 <>
                     <Skeleton className="h-12 w-[40%] rounded-sm" />

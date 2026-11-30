@@ -87,7 +87,7 @@ export function SearchSortControls({
                             : "text-sm data-[size=default]:h-10",
                     )}
                 >
-                    <span className="shrink-0 pt-px font-mono text-tag leading-none font-normal tracking-[0.14em] whitespace-nowrap text-ink-muted uppercase">
+                    <span className="shrink-0 pt-px font-mono text-legend leading-none font-normal whitespace-nowrap text-ink-muted uppercase">
                         {t("search.sortMode.sortBy")}
                     </span>
                     <span className="min-w-0 flex-1 truncate text-left leading-none">

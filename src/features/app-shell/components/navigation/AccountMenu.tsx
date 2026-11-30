@@ -92,7 +92,7 @@ export function AccountMenu({ viewer, size }: AccountMenuProps) {
                 <MenuLink to="/$lng/me/notifications">
                     {t("header.alerts")}
                     {unseenCount > 0 && (
-                        <span className="rounded-pill bg-oxblood px-[7px] py-0.5 font-mono text-[10px] text-on-oxblood uppercase">
+                        <span className="rounded-pill bg-oxblood px-[7px] py-0.5 font-mono text-legend text-on-oxblood uppercase">
                             {t("header.newCount", { count: unseenCount })}
                         </span>
                     )}

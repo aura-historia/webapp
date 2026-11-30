@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils.ts";
 
 export {
     INLINE_ALERT_CLASS,
-    MONO_LABEL_CLASS,
     OPTION_CARD_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
@@ -23,14 +22,6 @@ export const ADMIN_SECTION_TITLE_CLASS = "font-serif text-2xl leading-[1.2] font
 /** Larger section heading on record pages. */
 export const ADMIN_PAGE_SECTION_TITLE_CLASS =
     "font-serif text-[26px] leading-[1.12] font-normal tracking-[-0.01em] sm:text-[30px]";
-
-/** Eyebrow above a title: mono, brass-ink. */
-export const ADMIN_EYEBROW_CLASS =
-    "font-mono text-[10px] tracking-[0.16em] text-brass-ink uppercase";
-
-/** Numbered form legend, e.g. "01 · SOURCE". */
-export const ADMIN_LEGEND_CLASS =
-    "mb-4 w-full font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase";
 
 /** A native select styled as a field; pair with a chevron icon positioned inside. */
 export const ADMIN_SELECT_CLASS = cn(

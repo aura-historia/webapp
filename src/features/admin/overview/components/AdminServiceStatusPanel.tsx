@@ -13,7 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const TITLE_ID = "admin-overview-service-status-title";
 
-const META_CLASS = "font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase";
+const META_CLASS = "font-mono text-legend text-ink-muted uppercase";
 
 /** The dot beside a state, always next to its label; signal-live is used only on this ink card. */
 const DOT_CLASS: Record<ServiceAvailability | ServiceProbeState, string> = {
@@ -60,9 +60,7 @@ function ProbeRow({
                 <span aria-hidden="true" className={cn("size-2 rounded-pill", DOT_CLASS[state])} />
                 {t(`adminOverview.serviceStatus.probeStates.${state}`)}
             </dd>
-            <dd className="font-mono text-[11px] tracking-[0.08em] text-ink-muted uppercase tabular-nums">
-                {meta}
-            </dd>
+            <dd className="font-mono text-label text-ink-muted uppercase tabular-nums">{meta}</dd>
         </div>
     );
 }
@@ -87,7 +85,7 @@ export function AdminServiceStatusPanel({ language }: { readonly language: strin
                 <div className="flex min-w-0 flex-col gap-3">
                     <h2
                         id={TITLE_ID}
-                        className="font-mono text-[11px] font-normal tracking-[0.16em] text-brass-light uppercase"
+                        className="font-mono text-kicker font-normal text-brass-light uppercase"
                     >
                         {t("adminOverview.serviceStatus.title")}
                     </h2>

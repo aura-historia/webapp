@@ -37,10 +37,8 @@ const GROUP_ROW_CLASS = "overflow-hidden rounded-panel shadow-ring sm:rounded-no
 function GroupLabel({ label, count }: { readonly label: string; readonly count: string }) {
     return (
         <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-mono text-kicker font-normal tracking-[0.16em] text-ink uppercase">
-                {label}
-            </h2>
-            <span className="font-mono text-tag tracking-[0.1em] text-ink-muted uppercase sm:text-kicker">
+            <h2 className="font-mono text-kicker font-normal text-ink uppercase">{label}</h2>
+            <span className="font-mono text-legend text-ink-muted uppercase sm:text-kicker">
                 {count}
             </span>
         </div>
@@ -216,7 +214,7 @@ export function NotificationCenterPage() {
                 </div>
                 {hasList && (
                     <>
-                        <p className="mt-1 flex items-center gap-3 font-mono text-kicker tracking-[0.14em] text-ink-muted uppercase lg:hidden">
+                        <p className="mt-1 flex items-center gap-3 font-mono text-label text-ink-muted uppercase lg:hidden">
                             <span>
                                 <Trans
                                     i18nKey="notifications.overview.unreadInline"
@@ -272,7 +270,7 @@ export function NotificationCenterPage() {
                     >
                         <dl className="grid grid-cols-2 border-t border-ink">
                             <div className="flex flex-col-reverse gap-1 pt-4 pr-4">
-                                <dt className="font-mono text-kicker tracking-[0.14em] text-ink-muted uppercase">
+                                <dt className="font-mono text-label text-ink-muted uppercase">
                                     {t("notifications.overview.unread")}
                                 </dt>
                                 <dd className="m-0 font-serif text-stat text-oxblood">
@@ -281,7 +279,7 @@ export function NotificationCenterPage() {
                             </div>
                             {allLoaded && (
                                 <div className="flex flex-col-reverse gap-1 border-l border-line-subtle pt-4 pl-4">
-                                    <dt className="font-mono text-kicker tracking-[0.14em] text-ink-muted uppercase">
+                                    <dt className="font-mono text-label text-ink-muted uppercase">
                                         {t("notifications.overview.total")}
                                     </dt>
                                     <dd className="m-0 font-serif text-stat">{total}</dd>
@@ -289,7 +287,7 @@ export function NotificationCenterPage() {
                             )}
                         </dl>
                         <div className="flex flex-col gap-3 rounded-panel bg-surface-raised p-5 shadow-ring">
-                            <span className="font-mono text-kicker tracking-[0.16em] text-brass-ink uppercase">
+                            <span className="font-mono text-kicker text-brass-ink uppercase">
                                 {t("notifications.overview.sourcesTitle")}
                             </span>
                             <p className="text-body-sm text-ink-secondary">

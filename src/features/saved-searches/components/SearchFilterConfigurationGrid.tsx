@@ -17,7 +17,7 @@ type Props = {
 };
 
 const ROW_CLASS = "flex flex-col gap-2 border-b border-line-subtle py-4";
-const TERM_CLASS = "font-mono text-tag tracking-[0.14em] text-ink-muted uppercase";
+const TERM_CLASS = "font-mono text-legend text-ink-muted uppercase";
 const CHIP_CLASS = "rounded-sm px-2 py-1 text-meta";
 
 /**

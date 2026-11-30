@@ -46,7 +46,7 @@ function DecisionPill({ approved, label }: { readonly approved: boolean; readonl
     return (
         <span
             className={cn(
-                "inline-flex h-[22px] items-center rounded-pill px-2 font-mono text-tag tracking-[0.1em] uppercase",
+                "inline-flex h-[22px] items-center rounded-pill px-2 font-mono text-legend uppercase",
                 approved
                     ? "bg-ink text-surface-raised"
                     : "text-ink-secondary shadow-[inset_0_0_0_1px_var(--line-strong)]",

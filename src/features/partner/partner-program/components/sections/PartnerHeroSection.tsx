@@ -102,7 +102,7 @@ export default function PartnerHeroSection() {
             <div className="relative mx-auto flex max-w-content flex-col gap-10 px-(--page-gutter) pt-12 pb-10 sm:gap-14 lg:gap-[clamp(56px,6vw,88px)] lg:pt-[clamp(64px,8vw,112px)] lg:pb-[clamp(48px,5vw,72px)]">
                 <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-[clamp(48px,6vw,96px)]">
                     <div className="flex flex-col gap-5 sm:gap-7">
-                        <p className="font-mono text-[11px] tracking-[0.2em] text-brass-light uppercase sm:text-eyebrow">
+                        <p className="font-mono text-kicker text-brass-light uppercase sm:text-eyebrow">
                             {t("partnerProgram.hero.eyebrow")}
                         </p>
                         <h1

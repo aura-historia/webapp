@@ -12,13 +12,13 @@ import {
     AddressSearchField,
 } from "@/features/account-management/components/addresses/AddressSearchField.tsx";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
-import { ADMIN_LEGEND_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn, withoutValue, withValue } from "@/lib/utils.ts";
 import {
     PARTY_LOCATION_LOCATE_BY,
     type PartyLocationFormValues,
 } from "../lib/partyLocationForm.ts";
 import { Field, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const HINT_CLASS = "text-xs leading-normal text-ink-muted";
 const FOCUS_WITHIN_CLASS =
@@ -151,7 +151,15 @@ export function PartyLocationFields({
                 disabled={disabled}
                 aria-describedby="party-location-where-hint"
             >
-                <legend className={cn(ADMIN_LEGEND_CLASS, "float-left mb-3")}>
+                <legend
+                    className={cn(
+                        monoLabelVariants({
+                            size: "legend",
+                            className: "mb-4 w-full text-ink-muted",
+                        }),
+                        "float-left mb-3",
+                    )}
+                >
                     01 · {t("partyLocations.sections.where")}
                 </legend>
                 <p
@@ -295,7 +303,15 @@ export function PartyLocationFields({
                 disabled={disabled}
                 aria-describedby="party-location-evidence-hint"
             >
-                <legend className={cn(ADMIN_LEGEND_CLASS, "float-left mb-3")}>
+                <legend
+                    className={cn(
+                        monoLabelVariants({
+                            size: "legend",
+                            className: "mb-4 w-full text-ink-muted",
+                        }),
+                        "float-left mb-3",
+                    )}
+                >
                     02 · {t("partyLocations.sections.evidence")}
                 </legend>
                 <p id="party-location-evidence-hint" className={cn(HINT_CLASS, "clear-left")}>

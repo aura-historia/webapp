@@ -55,7 +55,7 @@ export function ShopHeader({ shop }: ShopHeaderProps) {
             </div>
 
             <div className="col-start-2 row-start-1 flex flex-wrap items-center gap-x-3 gap-y-2 self-center md:self-end">
-                <span className="font-mono text-[11px] leading-[1.4] tracking-[0.2em] text-brass-ink uppercase md:text-xs">
+                <span className="font-mono text-kicker leading-[1.4] text-brass-ink uppercase md:text-xs">
                     {t("shop.header.eyebrow")}
                 </span>
                 {shop.partner && <PartnerBadge size="lg" />}

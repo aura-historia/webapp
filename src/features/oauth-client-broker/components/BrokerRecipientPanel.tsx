@@ -24,7 +24,7 @@ export function BrokerRecipientPanel({
         >
             <p
                 id="broker-recipient-label"
-                className="font-mono text-[11px] leading-[1.4] tracking-[0.14em] text-ink-muted uppercase"
+                className="font-mono text-label leading-[1.4] text-ink-muted uppercase"
             >
                 {t("oauth.authorize.broker.recipient.label")}
             </p>

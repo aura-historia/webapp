@@ -69,7 +69,7 @@ function itemClass(index: number, count: number): string {
 }
 
 const LABEL_CLASS =
-    "order-2 font-mono text-[10px] leading-[1.4] tracking-[0.12em] text-ink-muted uppercase text-balance sm:text-label";
+    "order-2 font-mono text-legend leading-[1.4] text-ink-muted uppercase text-balance sm:text-label";
 const FIGURE_CLASS = "order-1 font-serif text-[24px] leading-[1.1] sm:text-stat";
 
 function statValue(overview: PublicOverview, key: StatKey): number {

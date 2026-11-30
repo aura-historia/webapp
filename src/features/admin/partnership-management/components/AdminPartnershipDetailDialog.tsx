@@ -217,7 +217,7 @@ function InsetHeader({
             <h3 id={id} className={cn(ADMIN_SECTION_TITLE_CLASS, "text-[22px]")}>
                 {title}
             </h3>
-            <p className="font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase">
+            <p className="font-mono text-legend text-ink-muted uppercase">
                 {t("adminPartnerships.detail.shown", {
                     shown: number.format(shown),
                     count: number.format(count),

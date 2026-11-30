@@ -232,7 +232,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                     <h4 className={BLOCK_TITLE_CLASS}>
                         {t("adminUsers.security.suspension.heading")}
                     </h4>
-                    <output className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-ink-secondary uppercase">
+                    <output className="inline-flex items-center gap-2 font-mono text-legend text-ink-secondary uppercase">
                         <AdminMark tone={suspensionTone} />
                         {suspensionLabel}
                     </output>

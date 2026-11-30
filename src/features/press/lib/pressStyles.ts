@@ -8,9 +8,6 @@ export const PRESS_SPLIT_CLASS =
 export const PRESS_INTRO_CLASS =
     "max-w-[540px] text-base leading-relaxed text-pretty text-ink-secondary sm:text-body-lg";
 
-/** The mono label above a list, a figure or a value. */
-export const PRESS_LABEL_CLASS = "font-mono text-label text-ink-muted uppercase";
-
 /** A raised panel with the hairline ring. */
 export const PRESS_PANEL_CLASS = "rounded-card bg-surface-raised shadow-ring";
 

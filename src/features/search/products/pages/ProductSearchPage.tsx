@@ -103,7 +103,7 @@ export function ProductSearchPage({ searchArgs }: ProductSearchPageProps) {
                     <header className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 sm:mb-6">
                         <div className="flex min-w-0 flex-col gap-2.5 sm:gap-3">
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                                <p className="font-mono text-[11px] tracking-[0.2em] text-brass-ink uppercase sm:text-eyebrow">
+                                <p className="font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow">
                                     {t("search.eyebrow")}
                                 </p>
                                 <div className="hidden sm:flex">

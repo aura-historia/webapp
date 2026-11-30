@@ -3,8 +3,9 @@ import { useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { PressSectionOpener } from "@/features/press/components/PressSectionOpener.tsx";
 import { PRESS_SECTION_IDS, PRESS_USAGE } from "@/features/press/config/pressPage.data.ts";
-import { PRESS_LABEL_CLASS, PRESS_RULED_ROW_CLASS } from "@/features/press/lib/pressStyles.ts";
+import { PRESS_RULED_ROW_CLASS } from "@/features/press/lib/pressStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const GROUPS = [
     { id: "allowed", dot: "bg-ink" },
@@ -31,7 +32,12 @@ export function PressUsageSection() {
             <div className="grid gap-x-12 gap-y-9 min-[900px]:grid-cols-2">
                 {GROUPS.map((group) => (
                     <div key={group.id} className="flex flex-col gap-3">
-                        <h3 className={cn(PRESS_LABEL_CLASS, "font-normal")}>
+                        <h3
+                            className={cn(
+                                monoLabelVariants({ size: "label", className: "text-ink-muted" }),
+                                "font-normal",
+                            )}
+                        >
                             {t(`pressPage.usage.${group.id}.heading`)}
                         </h3>
                         <ul className="border-b border-line">

@@ -10,7 +10,7 @@ import type {
 import type { AdminUserCredentials } from "@/data/internal/admin/AdminAccessToken.ts";
 import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInlineConfirm.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { ADMIN_TAG_CLASS, MONO_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { getExpiryState } from "@/features/partner/access-token-management/lib/accessTokenExpiry.ts";
 import {
     type ConnectedAppKind,
@@ -18,6 +18,7 @@ import {
 } from "@/features/partner/access-token-management/lib/connectedApps.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const KNOWN_ORIGINS: ReadonlySet<string> = new Set<AccessTokenOrigin>([
     "User",
@@ -158,7 +159,7 @@ export function AdminUserCredentialList({
                                 scopes={app.scopes}
                                 aside={
                                     app.connection ? (
-                                        <span className="rounded-sm bg-surface-sunken px-2 py-[3px] font-mono text-[10px] tracking-[0.12em] text-ink-secondary uppercase">
+                                        <span className="rounded-sm bg-surface-sunken px-2 py-[3px] font-mono text-legend text-ink-secondary uppercase">
                                             {t("adminUsers.security.tokens.readOnly")}
                                         </span>
                                     ) : undefined
@@ -266,7 +267,12 @@ function CredentialGroup({
 }) {
     return (
         <div className="flex flex-col gap-2">
-            <h5 className={cn(MONO_LABEL_CLASS, "font-normal")}>
+            <h5
+                className={cn(
+                    monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+                    "font-normal",
+                )}
+            >
                 {title} · {count}
             </h5>
             <ul className="border-t border-line">{children}</ul>
@@ -303,7 +309,7 @@ function CredentialRow({
             </span>
             <div className="flex min-w-0 flex-col gap-1.5">
                 <p className="text-[15px] font-medium break-words">{title}</p>
-                <p className="font-mono text-[10px] tracking-[0.1em] [overflow-wrap:anywhere] text-ink-secondary uppercase">
+                <p className="font-mono text-legend [overflow-wrap:anywhere] text-ink-secondary uppercase">
                     {/* Strings need no key; the only element (the mono ID) carries its own. */}
                     {meta.flatMap((part, index) => (index === 0 ? [part] : [" · ", part]))}
                 </p>

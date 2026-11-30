@@ -42,7 +42,7 @@ export function SectionHeading({
         >
             <p
                 className={cn(
-                    "font-mono text-[11px] tracking-[0.2em] text-brass-ink uppercase sm:text-eyebrow",
+                    "font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow",
                     eyebrowClassName,
                 )}
             >

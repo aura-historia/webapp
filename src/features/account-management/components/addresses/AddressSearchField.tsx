@@ -273,7 +273,7 @@ function SuggestionOption({
                 {suggestion.label.slice(prefix.length)}
             </span>
             {suggestion.kind !== "ADDRESS" && (
-                <span className="inline-flex h-[22px] shrink-0 items-center rounded-sm bg-surface-sunken px-2 font-mono text-[10px] tracking-[0.1em] text-ink-secondary uppercase">
+                <span className="inline-flex h-[22px] shrink-0 items-center rounded-sm bg-surface-sunken px-2 font-mono text-legend text-ink-secondary uppercase">
                     {t(`account.addresses.search.kinds.${suggestion.kind}`)}
                 </span>
             )}

@@ -14,11 +14,11 @@ import {
 import {
     ADMIN_PAGE_SECTION_TITLE_CLASS,
     ADMIN_PANEL_CLASS,
-    MONO_LABEL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminStatisticsRequestError } from "@/features/admin/common/lib/adminStatisticsQuery.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /**
  * Building blocks of the section statistics views (boards "Admin · Listing sources — statistics",
@@ -132,7 +132,7 @@ export function AdminStatisticsTag({
         <span
             title={title}
             className={cn(
-                "inline-flex min-h-[26px] items-center gap-2 rounded-pill px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-ink-secondary uppercase",
+                "inline-flex min-h-[26px] items-center gap-2 rounded-pill px-2.5 py-1 font-mono text-legend text-ink-secondary uppercase",
                 TAG_FRAME[tone],
             )}
         >
@@ -257,7 +257,10 @@ export function AdminScopeSwitch({
                 })}
             </fieldset>
             <div className="flex flex-col gap-2 md:hidden">
-                <label htmlFor={selectId} className={MONO_LABEL_CLASS}>
+                <label
+                    htmlFor={selectId}
+                    className={monoLabelVariants({ size: "legend", className: "text-ink-muted" })}
+                >
                     {label}
                 </label>
                 <AdminSelect
@@ -307,7 +310,16 @@ export function AdminStatPanel({
                 <h3 id={titleId} className="font-serif text-[22px] leading-[1.2] font-normal">
                     {title}
                 </h3>
-                {meta && <span className={MONO_LABEL_CLASS}>{meta}</span>}
+                {meta && (
+                    <span
+                        className={monoLabelVariants({
+                            size: "legend",
+                            className: "text-ink-muted",
+                        })}
+                    >
+                        {meta}
+                    </span>
+                )}
             </div>
             {children}
             {note && <p className="text-xs leading-normal text-ink-muted">{note}</p>}
@@ -511,7 +523,10 @@ export function AdminDistributionLegend({
     return (
         <span
             aria-hidden="true"
-            className={cn(MONO_LABEL_CLASS, "inline-flex flex-wrap items-center gap-3.5")}
+            className={cn(
+                monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+                "inline-flex flex-wrap items-center gap-3.5",
+            )}
         >
             <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-[18px] rounded-pill bg-line-strong" />
@@ -552,7 +567,10 @@ export function AdminDistributionTable({
     readonly compact?: boolean;
 }) {
     const hasGlyph = rows.some((row) => row.glyph);
-    const headClass = cn(MONO_LABEL_CLASS, "pb-2.5 font-normal");
+    const headClass = cn(
+        monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+        "pb-2.5 font-normal",
+    );
     return (
         <>
             {!compact && (
@@ -638,7 +656,7 @@ export function AdminDistributionTable({
                         <dl className="grid grid-cols-4 gap-2">
                             {row.cells.map((cell, index) => (
                                 <div key={columns[index]} className="flex flex-col-reverse gap-0.5">
-                                    <dt className="font-mono text-[9px] tracking-[0.12em] text-ink-muted uppercase">
+                                    <dt className="font-mono text-legend text-ink-muted uppercase">
                                         {columns[index]}
                                     </dt>
                                     <dd className="font-serif text-base tabular-nums lining-nums">

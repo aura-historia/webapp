@@ -47,7 +47,7 @@ function NoteList({
 }) {
     return (
         <div className="flex flex-col gap-2.5">
-            <h3 className="inline-flex items-center gap-2 font-mono text-[10px] font-normal tracking-[0.16em] text-ink-secondary uppercase">
+            <h3 className="inline-flex items-center gap-2 font-mono text-legend font-normal text-ink-secondary uppercase">
                 <Icon aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
                 {title}
             </h3>

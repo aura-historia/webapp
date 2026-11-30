@@ -37,7 +37,7 @@ export function LegalMarkdownPage({ titleKey, localeMap }: MarkdownPageProps) {
     return (
         <div className="mx-auto w-full max-w-[calc(1280px+2*var(--page-gutter))] px-(--page-gutter) pt-8 pb-24 sm:pt-14 sm:pb-36">
             <header className="mb-6 flex flex-col gap-3 border-b border-line-subtle pb-6 sm:gap-4 sm:pb-9 lg:mb-14">
-                <p className="font-mono text-[11px] tracking-[0.2em] text-brass-ink uppercase sm:text-eyebrow">
+                <p className="font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow">
                     {t("legal.eyebrow")}
                 </p>
                 <h1 className="font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] text-ink sm:text-display-section">
