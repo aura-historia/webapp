@@ -36,7 +36,7 @@ Before planning or editing, read the root instructions and these docs:
 - Reuse existing UI primitives and domain components before adding new ones.
 - Use generated TanStack Query options/OpenAPI types through existing patterns; do not edit `src/client/**`.
 - Convert API DTOs into internal/feature types before deep UI usage when a mapper pattern exists.
-- Use `react-hook-form` + Zod for new/refactored forms unless an existing feature intentionally differs; load the `react-hook-form-writer` skill for non-trivial forms.
+- Use `react-hook-form` + Zod for new/refactored forms unless an existing feature intentionally differs.
 - Use effects only for external systems; load `react-useeffect` or `writing-react-effects` for non-trivial effect work.
 - Translate every user-facing string in `de`, `en`, `es`, `fr`, and `it`.
 - Preserve accessibility, SSR determinism, and privacy boundaries.

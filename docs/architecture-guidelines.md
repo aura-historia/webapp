@@ -51,7 +51,6 @@ src/features/<feature-name>/
 ## Forms
 
 - Prefer `react-hook-form` with Zod validation for new/refactored forms unless an existing feature deliberately uses another pattern.
-- Use the `react-hook-form-writer` project skill for non-trivial form work.
 
 ## Effects and state
 
