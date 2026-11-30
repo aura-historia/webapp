@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/field.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
 
 const isHttpsUrl = (value: string) => {
     try {
@@ -452,22 +453,9 @@ function ScopeCheckbox({
 function SecretField({ label, value }: { readonly label: string; readonly value: string }) {
     const { t } = useTranslation();
     const id = useId();
-    const [copied, setCopied] = useState(false);
-
-    useEffect(() => {
-        if (!copied) return;
-        const timer = window.setTimeout(() => setCopied(false), 2000);
-        return () => window.clearTimeout(timer);
-    }, [copied]);
-
-    const copy = async () => {
-        try {
-            await navigator.clipboard.writeText(value);
-            setCopied(true);
-        } catch {
-            toast.error(t("adminOAuthClients.secret.copyFailed"));
-        }
-    };
+    const { copied, copy: copyText } = useCopyToClipboard();
+    const copy = () =>
+        copyText(value, { failureMessage: t("adminOAuthClients.secret.copyFailed") });
 
     return (
         <div className="flex flex-col gap-2">

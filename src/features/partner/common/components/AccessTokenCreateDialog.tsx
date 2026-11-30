@@ -24,6 +24,7 @@ import { AccessTokenExpirationField } from "./AccessTokenExpirationField.tsx";
 import { AccessTokenScopesField } from "./AccessTokenScopesField.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
+import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
 
 interface AccessTokenCreateDialogProps {
     readonly open: boolean;
@@ -195,19 +196,14 @@ function CreatedAccessTokenCredential({
     readonly onClose: () => void;
 }) {
     const { t } = useTranslation();
-    const [copied, setCopied] = useState(false);
+    // The token stays visible after a refused copy, so "Copied" holds until the dialog closes.
+    const { copied, copy } = useCopyToClipboard({ resetAfterMs: Number.POSITIVE_INFINITY });
 
     const handleCopy = async () => {
-        try {
-            await navigator.clipboard.writeText(createdAccessToken.plaintextToken);
-        } catch {
-            // No clipboard API (insecure context) or the write was refused: say so, keep the token visible.
-            setCopied(false);
-            toast.error(t("partnerAccessTokens.create.copyError"));
-            return;
-        }
-        setCopied(true);
-        toast.success(t("partnerAccessTokens.create.copySuccess"));
+        const done = await copy(createdAccessToken.plaintextToken, {
+            failureMessage: t("partnerAccessTokens.create.copyError"),
+        });
+        if (done) toast.success(t("partnerAccessTokens.create.copySuccess"));
     };
 
     return (

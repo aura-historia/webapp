@@ -25,6 +25,7 @@ import { AdminUserTierForm } from "./AdminUserTierForm.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
 
 /**
  * One account in a dialog (board "Admin · User account"): profile, role and tier, the security
@@ -305,22 +306,8 @@ function AdminUserDetails({
 /** User ID with Copy, then the role and tier tags. */
 function AccountMeta({ account }: { readonly account: AdminUserAccount }) {
     const { t } = useTranslation();
-    const [copied, setCopied] = useState(false);
-
-    useEffect(() => {
-        if (!copied) return;
-        const timer = window.setTimeout(() => setCopied(false), 2000);
-        return () => window.clearTimeout(timer);
-    }, [copied]);
-
-    const copyId = async () => {
-        try {
-            await navigator.clipboard.writeText(account.userId);
-            setCopied(true);
-        } catch {
-            // No clipboard access (insecure context or refused); the ID stays selectable.
-        }
-    };
+    const { copied, copy } = useCopyToClipboard();
+    const copyId = () => copy(account.userId);
 
     return (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

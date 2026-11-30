@@ -13,18 +13,10 @@ import { cn } from "@/lib/utils.ts";
 import { PARTNER_CREATE_EXAMPLE } from "../config/partnerRequestExamples.ts";
 import { ClientOnly, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, Copy, KeyRound, RefreshCw } from "lucide-react";
-import {
-    type KeyboardEvent,
-    type ReactNode,
-    lazy,
-    Suspense,
-    useEffect,
-    useId,
-    useRef,
-    useState,
-} from "react";
+import { type KeyboardEvent, type ReactNode, lazy, Suspense, useId, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
 
 type GuideStepKey = "selectSource" | "requestKey" | "preparePayload" | "verifyResults";
 
@@ -1024,7 +1016,7 @@ function ProductRequestExample({
     readonly listingSourceId: string | undefined;
 }) {
     const { t } = useTranslation();
-    const [copied, setCopied] = useState(false);
+    const { copied, copy, reset: resetCopied } = useCopyToClipboard();
     // Asynchronous is the recommended default; a fixed default keeps server and client alike.
     const [mode, setMode] = useState<BatchMode>(RECOMMENDED_MODE);
     const tabRefs = useRef<Partial<Record<BatchMode, HTMLButtonElement | null>>>({});
@@ -1032,15 +1024,9 @@ function ProductRequestExample({
     const panelId = `${tabsId}-panel`;
     const markClass = "rounded-sm bg-oxblood px-1 py-px text-on-oxblood";
 
-    useEffect(() => {
-        if (!copied) return;
-        const timeout = setTimeout(() => setCopied(false), 2000);
-        return () => clearTimeout(timeout);
-    }, [copied]);
-
     const selectMode = (next: BatchMode, focus = false) => {
         setMode(next);
-        setCopied(false);
+        resetCopied();
         if (focus) tabRefs.current[next]?.focus();
     };
 
@@ -1061,16 +1047,8 @@ function ProductRequestExample({
         selectMode(BATCH_MODES[target], true);
     };
 
-    const copyCommand = async () => {
-        try {
-            await navigator.clipboard.writeText(
-                buildCurlCommand(listingSourceId ?? LISTING_SOURCE_PLACEHOLDER, mode),
-            );
-            setCopied(true);
-        } catch {
-            setCopied(false);
-        }
-    };
+    const copyCommand = () =>
+        copy(buildCurlCommand(listingSourceId ?? LISTING_SOURCE_PLACEHOLDER, mode));
 
     return (
         <figure

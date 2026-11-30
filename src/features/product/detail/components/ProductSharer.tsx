@@ -1,6 +1,6 @@
 import { useLocation } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Link2, Share2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
     FacebookShareButton,
@@ -12,6 +12,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
 import { env } from "@/env.ts";
 import { cn } from "@/lib/utils.ts";
+import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
 
 type ProductSharerProps = {
     readonly title: string;
@@ -34,20 +35,11 @@ const ROW_CLASS =
 export function ProductSharer({ title, variant = "ghost", className }: ProductSharerProps) {
     const { t } = useTranslation();
     const [open, setOpen] = useState(false);
-    const [copied, setCopied] = useState(false);
+    const { copied, copy } = useCopyToClipboard({ resetAfterMs: 2500 });
     const pathname = useLocation({ select: (location) => location.pathname });
     const url = new URL(pathname, env.VITE_APP_URL).toString();
 
-    useEffect(() => {
-        if (!copied) return;
-        const timer = setTimeout(() => setCopied(false), 2500);
-        return () => clearTimeout(timer);
-    }, [copied]);
-
-    const copyLink = async () => {
-        await navigator.clipboard.writeText(url);
-        setCopied(true);
-    };
+    const copyLink = () => copy(url);
 
     const shareText = t("share.foundOnAuraHistoria", { title });
 

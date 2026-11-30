@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils.ts";
 import { ProviderDefaultLocationField } from "./ProviderDefaultLocationField.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
 
 /** At most two columns: each card carries its default-location field. */
 const GRID_CLASS = "grid items-start gap-4 md:grid-cols-2";
@@ -160,15 +161,12 @@ function ProviderCard({
     readonly viewerCacheKey?: string;
 }) {
     const { t } = useTranslation();
+    const { copy } = useCopyToClipboard();
     const copyId = async () => {
-        try {
-            await navigator.clipboard.writeText(source.listingSourceId);
-        } catch {
-            // No clipboard API (insecure context) or the write was refused.
-            toast.error(t("partnerListingSources.idCopyError"));
-            return;
-        }
-        toast.success(t("partnerListingSources.idCopied"));
+        const done = await copy(source.listingSourceId, {
+            failureMessage: t("partnerListingSources.idCopyError"),
+        });
+        if (done) toast.success(t("partnerListingSources.idCopied"));
     };
 
     return (

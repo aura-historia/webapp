@@ -1,23 +1,10 @@
 import { Check, Copy } from "lucide-react";
-import { type RefObject, useEffect, useState } from "react";
+import type { RefObject } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 
+import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
-
-const COPIED_MS = 2000;
-
-/** Selects the element's text so the reader can copy it themselves when the clipboard is refused. */
-function selectText(element: HTMLElement | null) {
-    if (!element) return;
-    const selection = window.getSelection();
-    if (!selection) return;
-    const range = document.createRange();
-    range.selectNodeContents(element);
-    selection.removeAllRanges();
-    selection.addRange(range);
-}
 
 interface CopyTextButtonProps {
     readonly text: string;
@@ -45,26 +32,8 @@ export function CopyTextButton({
     className,
 }: CopyTextButtonProps) {
     const { t } = useTranslation();
-    const [copied, setCopied] = useState(false);
-
-    useEffect(() => {
-        if (!copied) return;
-        const timeout = setTimeout(() => setCopied(false), COPIED_MS);
-        return () => clearTimeout(timeout);
-    }, [copied]);
-
-    const copy = async () => {
-        try {
-            await navigator.clipboard.writeText(text);
-            setCopied(true);
-        } catch {
-            setCopied(false);
-            selectText(targetRef.current);
-            toast.error(t("common.clipboard.failedTitle"), {
-                description: t("common.clipboard.failedDescription"),
-            });
-        }
-    };
+    const { copied, copy: copyText } = useCopyToClipboard();
+    const copy = () => copyText(text, { selectOnFailure: targetRef.current });
 
     const Icon = copied ? Check : Copy;
 
