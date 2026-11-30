@@ -33,7 +33,7 @@ jobs:
 
             - name: Set up pnpm
               run: |
-                  npm install --global pnpm@11.17.0
+                  npm install --global pnpm@12.23.0
                   pnpm --version
 
             - name: Install dependencies
@@ -60,7 +60,7 @@ jobs:
 
             - name: Set up pnpm
               run: |
-                  npm install --global pnpm@11.17.0
+                  npm install --global pnpm@12.23.0
                   pnpm --version
 
             - name: Install dependencies
@@ -126,7 +126,7 @@ jobs:
 
             - name: Set up pnpm
               run: |
-                  npm install --global pnpm@11.17.0
+                  npm install --global pnpm@12.23.0
                   pnpm --version
 
             - name: Install dependencies
@@ -172,7 +172,7 @@ jobs:
 
             - name: Set up pnpm
               run: |
-                  npm install --global pnpm@11.17.0
+                  npm install --global pnpm@12.23.0
                   pnpm --version
 
             - name: Install dependencies
@@ -247,7 +247,7 @@ jobs:
 
             - name: Set up pnpm
               run: |
-                  npm install --global pnpm@11.17.0
+                  npm install --global pnpm@12.23.0
                   pnpm --version
 
             - name: Install dependencies

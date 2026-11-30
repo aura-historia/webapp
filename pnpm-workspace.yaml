@@ -15,3 +15,11 @@ minimumReleaseAge: 1440
 # Keep its parse5 dependency aligned with jsdom 31's parse5 8.1 version.
 overrides:
   'parse5-parser-stream@8.1.0>parse5': 8.1.0
+
+permissions:
+  '@tanstack/devtools-vite':
+    skills: true
+  '@tanstack/react-router':
+    skills: true
+  '@tanstack/react-start':
+    skills: true
