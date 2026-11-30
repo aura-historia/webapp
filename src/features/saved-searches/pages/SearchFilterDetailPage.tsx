@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { intlFormatDistance } from "date-fns";
-import { ArrowLeft, Lock, Pause, Pencil, Play, Trash2 } from "lucide-react";
+import { Lock, Pause, Pencil, Play, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ToggleBellIcon } from "@/components/common/ToggleBellIcon.tsx";
@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { ErrorState } from "@/components/common/StatePanel.tsx";
+import { BackLink } from "@/components/common/PageHeader.tsx";
 
 type Props = {
     readonly filterId: string;
@@ -34,18 +35,9 @@ export function SearchFilterDetailPage({ filterId }: Props) {
     useEffect(() => setNow(new Date()), []);
 
     const backLink = (
-        <Link
-            to="/$lng/me/search-filters"
-            params={true}
-            from="/$lng"
-            className={cn(
-                "mb-3 inline-flex min-h-11 items-center gap-2 rounded-xs text-sm text-ink-muted hover:text-brass-ink",
-                "focus-ring",
-            )}
-        >
-            <ArrowLeft aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
+        <BackLink to="/$lng/me/search-filters" params={true} from="/$lng" className="mb-3">
             {t("searchFilters.detail.back")}
-        </Link>
+        </BackLink>
     );
 
     if (error) {

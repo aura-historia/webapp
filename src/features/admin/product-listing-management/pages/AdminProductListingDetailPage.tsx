@@ -2,10 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Unlink } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { type AdminFact, AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
-import {
-    AdminBackLink,
-    AdminRecordHeader,
-} from "@/features/admin/common/components/AdminPageHeader.tsx";
+import { AdminRecordHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
+
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
 import { ADMIN_PANEL_CLASS, TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
@@ -22,6 +20,7 @@ import { lifecycleTone, UtcDateTime } from "../components/AdminProductListingPre
 import { toHttpUrl } from "../lib/adminProductListingForm.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { BackLink } from "@/components/common/PageHeader.tsx";
 
 /** Responses after which previously loaded data must no longer be shown. */
 const ACCESS_LOSS_REASONS = new Set<AdminProductListingErrorReason>([
@@ -96,9 +95,9 @@ export function AdminProductListingDetailPage({
         <>
             <AdminRecordHeader
                 back={
-                    <AdminBackLink to="/$lng/admin/product-listings" params={{ lng: language }}>
+                    <BackLink to="/$lng/admin/product-listings" params={{ lng: language }}>
                         {t("adminProductListings.actions.allListings")}
-                    </AdminBackLink>
+                    </BackLink>
                 }
                 eyebrow={
                     <>

@@ -20,7 +20,6 @@ import {
 } from "@/features/admin/common/components/AdminStatusMark.tsx";
 import {
     ADMIN_PAGE_SECTION_TITLE_CLASS,
-    ADMIN_PAGE_TITLE_CLASS,
     ADMIN_PANEL_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
@@ -30,6 +29,7 @@ import { AdminServiceStatusPanel } from "../components/AdminServiceStatusPanel.t
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { PAGE_TITLE_CLASS } from "@/components/common/PageHeader.tsx";
 
 type Format = (value: number) => string;
 
@@ -593,7 +593,7 @@ export function AdminOverviewPage({ language }: { readonly language: string }) {
     return (
         <div className="flex flex-col gap-12 md:gap-16">
             <div className="-mb-4 flex flex-col gap-8 md:-mb-6 md:gap-10">
-                <h1 className={ADMIN_PAGE_TITLE_CLASS}>{t("adminOverview.pageTitle")}</h1>
+                <h1 className={PAGE_TITLE_CLASS}>{t("adminOverview.pageTitle")}</h1>
                 {stale && (
                     <p
                         role="alert"

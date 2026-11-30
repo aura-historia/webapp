@@ -5,10 +5,8 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import type { Party } from "@/data/internal/party/Party.ts";
 import { AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
-import {
-    AdminBackLink,
-    AdminRecordHeader,
-} from "@/features/admin/common/components/AdminPageHeader.tsx";
+import { AdminRecordHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
+
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { PartyLocationWorkspace } from "@/features/party-locations/components/PartyLocationWorkspace.tsx";
@@ -23,6 +21,7 @@ import { AdminPartyLocationAccessSection } from "../components/AdminPartyLocatio
 import { formatAdminTimestamp } from "../lib/adminDates.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { BackLink } from "@/components/common/PageHeader.tsx";
 
 /**
  * One organization (board "Admin · Organization"): identity and contact facts with edit and
@@ -40,9 +39,9 @@ export function AdminPartyDetailPage({
     const partyQuery = useAdminParty(partyId);
     const party = partyQuery.data;
     const back = (
-        <AdminBackLink to="/$lng/admin/parties" params={{ lng: language }}>
+        <BackLink to="/$lng/admin/parties" params={{ lng: language }}>
             {t("adminParties.page.allOrganizations")}
-        </AdminBackLink>
+        </BackLink>
     );
 
     if (!party && partyQuery.error) {

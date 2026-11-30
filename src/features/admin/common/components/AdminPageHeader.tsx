@@ -1,12 +1,8 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
-import {
-    ADMIN_PAGE_TITLE_CLASS,
-    ADMIN_RECORD_TITLE_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_RECORD_TITLE_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { PageHeader } from "@/components/common/PageHeader.tsx";
 
 /**
  * A directory page's header: the section name and, where there is one, its create action. A
@@ -21,45 +17,8 @@ export function AdminPageHeader({
     readonly action?: ReactNode;
     readonly views?: ReactNode;
 }) {
-    return (
-        <header className="mb-8 flex flex-col gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-5">
-                <h1 className={ADMIN_PAGE_TITLE_CLASS}>{title}</h1>
-                {action && (
-                    <div className="flex w-full sm:w-auto [&>*]:w-full sm:[&>*]:w-auto">
-                        {action}
-                    </div>
-                )}
-            </div>
-            {views}
-        </header>
-    );
+    return <PageHeader title={title} action={action} views={views} className="mb-8" />;
 }
-
-/** A link back to the section's directory, above a record page's title. */
-export function AdminBackLink({
-    children,
-    ...link
-}: { readonly children: ReactNode } & BackTarget) {
-    return (
-        <Link
-            {...link}
-            className={cn(
-                "inline-flex min-h-8 items-center gap-2 self-start text-sm text-ink-secondary hover:text-ink",
-                "focus-ring",
-            )}
-        >
-            <ArrowLeft aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
-            {children}
-        </Link>
-    );
-}
-
-type BackTarget = {
-    readonly to: "/$lng/admin/parties" | "/$lng/admin/product-listings" | "/$lng/admin/auctions";
-    readonly params: { readonly lng: string };
-    readonly search?: Record<string, unknown>;
-};
 
 /** A record page's header: back link, eyebrow, title, actions; facts and notes go below as children. */
 export function AdminRecordHeader({

@@ -6,10 +6,8 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
-import {
-    AdminBackLink,
-    AdminRecordHeader,
-} from "@/features/admin/common/components/AdminPageHeader.tsx";
+import { AdminRecordHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
+
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import type { AdminAuction } from "@/data/internal/auction/AdminAuction.ts";
 import { cn, formatDateTime } from "@/lib/utils.ts";
@@ -26,6 +24,7 @@ import { auctionMetadataSchema } from "../lib/auctionForm.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { BackLink } from "@/components/common/PageHeader.tsx";
 
 export function AdminAuctionDetailPage({
     auctionId,
@@ -144,9 +143,9 @@ function AdminAuctionUpdateForm({
         <div className="flex max-w-[860px] flex-col">
             <AdminRecordHeader
                 back={
-                    <AdminBackLink to="/$lng/admin/auctions" params={{ lng: language }}>
+                    <BackLink to="/$lng/admin/auctions" params={{ lng: language }}>
                         {t("adminAuctions.actions.allAuctions")}
-                    </AdminBackLink>
+                    </BackLink>
                 }
                 eyebrow={t("adminAuctions.detail.eyebrow")}
                 title={

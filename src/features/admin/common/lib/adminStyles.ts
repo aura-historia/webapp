@@ -7,10 +7,6 @@ export {
 
 /** Class names shared by the admin pages (design page "Admin"). */
 
-/** Page title: the section name alone, no lead and no rule under it. */
-export const ADMIN_PAGE_TITLE_CLASS =
-    "font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] sm:text-[clamp(40px,4.6vw,68px)] sm:leading-[1.02]";
-
 /** A record page's title (an organization, a listing, an auction). */
 export const ADMIN_RECORD_TITLE_CLASS =
     "font-serif text-[34px] leading-[1.06] font-normal tracking-[-0.015em] break-words sm:text-[clamp(34px,3.6vw,52px)]";
