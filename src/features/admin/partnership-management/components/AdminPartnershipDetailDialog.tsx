@@ -16,9 +16,9 @@ import {
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useAdminListingSource } from "@/features/admin/listing-source-management/api/useAdminListingSources.ts";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
-import { formatAdminDay } from "@/features/admin/party-management/lib/adminDates.ts";
+import { formatAdminDay } from "@/features/admin/common/lib/adminDates.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
-import { cn } from "@/lib/utils.ts";
+import { cn, formatNumber } from "@/lib/utils.ts";
 import {
     AdminPartnershipRequestError,
     useAdminPartnership,
@@ -129,7 +129,6 @@ function PartnershipBody({
     readonly onDissolved: () => void;
 }) {
     const { t, i18n } = useTranslation();
-    const number = new Intl.NumberFormat(i18n.language);
     const facts = [
         {
             key: "partyId",
@@ -152,12 +151,12 @@ function PartnershipBody({
         {
             key: "members",
             label: t("adminPartnerships.fields.members"),
-            value: number.format(partnership.memberCount),
+            value: formatNumber(partnership.memberCount, i18n.language),
         },
         {
             key: "grants",
             label: t("adminPartnerships.fields.sourceGrants"),
-            value: number.format(partnership.listingSourceGrantCount),
+            value: formatNumber(partnership.listingSourceGrantCount, i18n.language),
         },
         {
             key: "dates",
@@ -211,7 +210,6 @@ function InsetHeader({
     readonly count: number;
 }) {
     const { t, i18n } = useTranslation();
-    const number = new Intl.NumberFormat(i18n.language);
     return (
         <div className="flex flex-col gap-1">
             <h3 id={id} className={cn(ADMIN_SECTION_TITLE_CLASS, "text-[22px]")}>
@@ -219,8 +217,8 @@ function InsetHeader({
             </h3>
             <p className="font-mono text-legend text-ink-muted uppercase">
                 {t("adminPartnerships.detail.shown", {
-                    shown: number.format(shown),
-                    count: number.format(count),
+                    shown: formatNumber(shown, i18n.language),
+                    count: formatNumber(count, i18n.language),
                 })}
             </p>
         </div>

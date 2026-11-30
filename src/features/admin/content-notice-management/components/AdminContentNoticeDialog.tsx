@@ -20,7 +20,7 @@ import {
     ADMIN_TAG_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
-import { formatAdminTimestamp } from "@/features/admin/party-management/lib/adminDates.ts";
+import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
 import { AdminErrorLine } from "@/features/admin/partnership-management/components/AdminConflictNotice.tsx";
 import { useLanguageNames } from "@/features/admin/product-listing-management/components/AdminProductListingPresentation.tsx";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
@@ -115,7 +115,7 @@ function HeaderSubtitle({ header }: { readonly header: DialogHeader }) {
             </span>
             <span>
                 {t("adminContentNotices.detail.received", {
-                    time: formatAdminTimestamp(header.created, i18n.language),
+                    time: formatAdminDateTime(header.created, i18n.language),
                 })}
             </span>
         </span>
@@ -526,12 +526,12 @@ function NoticeFacts({ notice }: { readonly notice: AdminContentNotice }) {
                 {
                     key: "received",
                     label: t("adminContentNotices.fields.received"),
-                    value: formatAdminTimestamp(notice.created, i18n.language),
+                    value: formatAdminDateTime(notice.created, i18n.language),
                 },
                 {
                     key: "updated",
                     label: t("adminContentNotices.fields.updated"),
-                    value: formatAdminTimestamp(notice.updated, i18n.language),
+                    value: formatAdminDateTime(notice.updated, i18n.language),
                 },
             ]}
         />
@@ -780,7 +780,7 @@ function receiptValue(notice: AdminContentNotice, t: Translate, language: string
     const presentation = CONTENT_NOTICE_RECEIPT[receipt.status];
     const note = t(presentation.noteKey, {
         count: receipt.attempts,
-        time: receipt.deliveredAt ? formatAdminTimestamp(receipt.deliveredAt, language) : "—",
+        time: receipt.deliveredAt ? formatAdminDateTime(receipt.deliveredAt, language) : "—",
     });
     return (
         <span className="flex flex-col gap-1">

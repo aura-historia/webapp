@@ -32,7 +32,7 @@ import {
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { StatusDot, StatusMark } from "@/components/ui/status-mark.tsx";
-import { formatAdminDay } from "@/features/admin/party-management/lib/adminDates.ts";
+import { formatAdminDay } from "@/features/admin/common/lib/adminDates.ts";
 import { useAdminPartnershipApplications } from "../api/useAdminPartnershipApplications.ts";
 import { AdminApplicationDetailDialog } from "../components/AdminApplicationDetailDialog.tsx";
 import {
@@ -45,6 +45,7 @@ import {
     adminApplicationFiltersOf,
 } from "../lib/adminApplicationSearch.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { formatNumber } from "@/lib/utils.ts";
 
 const COLUMNS =
     "minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 0.8fr) 16px";
@@ -114,14 +115,15 @@ export function AdminPartnershipApplicationsPage({
     const hasFilters = chips.length > 0;
     const sortValue =
         filters.sort && filters.order ? `${filters.sort}:${filters.order}` : DEFAULT_SORT;
-    const number = new Intl.NumberFormat(i18n.language);
     const summary =
         typeof total === "number"
             ? t("adminCommon.result.loadedOfTotal", {
-                  loaded: number.format(applications.length),
-                  total: number.format(total),
+                  loaded: formatNumber(applications.length, i18n.language),
+                  total: formatNumber(total, i18n.language),
               })
-            : t("adminCommon.result.loaded", { loaded: number.format(applications.length) });
+            : t("adminCommon.result.loaded", {
+                  loaded: formatNumber(applications.length, i18n.language),
+              });
 
     let content: ReactNode;
     if (error && applications.length === 0) {
@@ -175,9 +177,7 @@ export function AdminPartnershipApplicationsPage({
                                 {group.key === "open" && <StatusDot tone="brass" />}
                                 {t(`adminApplications.groups.${group.key}`)}
                                 <span className="font-mono text-[11px] tracking-[0.12em] text-ink-muted">
-                                    {new Intl.NumberFormat(i18n.language).format(
-                                        group.items.length,
-                                    )}
+                                    {formatNumber(group.items.length, i18n.language)}
                                 </span>
                             </h2>
                             <AdminLedger

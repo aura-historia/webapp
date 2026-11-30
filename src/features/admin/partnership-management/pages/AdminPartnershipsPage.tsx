@@ -21,7 +21,7 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { formatAdminDay } from "@/features/admin/party-management/lib/adminDates.ts";
+import { formatAdminDay } from "@/features/admin/common/lib/adminDates.ts";
 import { useAdminPartnerships } from "../api/useAdminPartnerships.ts";
 import { AdminPartnershipDetailDialog } from "../components/AdminPartnershipDetailDialog.tsx";
 import {
@@ -29,6 +29,7 @@ import {
     adminPartnershipFiltersOf,
 } from "../lib/adminPartnershipSearch.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { formatNumber } from "@/lib/utils.ts";
 
 const COLUMNS =
     "minmax(0, 2.4fr) minmax(0, 0.7fr) minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 0.8fr) 16px";
@@ -79,7 +80,6 @@ export function AdminPartnershipsPage({
             : [];
     });
     const hasFilters = chips.length > 0;
-    const number = new Intl.NumberFormat(i18n.language);
 
     let content: ReactNode;
     if (query.error && partnerships.length === 0) {
@@ -171,7 +171,7 @@ export function AdminPartnershipsPage({
             />
             <AdminResultLine
                 summary={t("adminCommon.result.loaded", {
-                    loaded: number.format(partnerships.length),
+                    loaded: formatNumber(partnerships.length, i18n.language),
                 })}
             />
             {content}
@@ -194,7 +194,6 @@ function PartnershipRow({
     readonly onOpen: () => void;
 }) {
     const { t, i18n } = useTranslation();
-    const number = new Intl.NumberFormat(i18n.language);
     return (
         <AdminLedgerRow
             selected={selected}
@@ -207,10 +206,10 @@ function PartnershipRow({
                 subMono
             />
             <AdminCell head={t("adminPartnerships.columns.members")}>
-                <Count value={number.format(partnership.memberCount)} />
+                <Count value={formatNumber(partnership.memberCount, i18n.language)} />
             </AdminCell>
             <AdminCell head={t("adminPartnerships.columns.sourceGrants")}>
-                <Count value={number.format(partnership.listingSourceGrantCount)} />
+                <Count value={formatNumber(partnership.listingSourceGrantCount, i18n.language)} />
             </AdminCell>
             <AdminCell head={t("adminPartnerships.columns.created")}>
                 <span className="tabular-nums">

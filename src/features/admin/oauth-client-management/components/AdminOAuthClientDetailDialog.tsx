@@ -14,7 +14,7 @@ import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecor
 import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
 import { useAdminOAuthClient, useDeleteAdminOAuthClient } from "../api/useAdminOAuthClients.ts";
-import { formatAdminDateTime } from "../lib/formatAdminOAuthClientDate.ts";
+import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";

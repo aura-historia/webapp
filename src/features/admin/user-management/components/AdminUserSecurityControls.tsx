@@ -13,7 +13,7 @@ import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInli
 import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import { clearViewerScopedQueries } from "@/features/authentication/lib/clearViewerScopedQueries.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
-import { cn } from "@/lib/utils.ts";
+import { cn, formatNumber } from "@/lib/utils.ts";
 import { adminUserDetailQueryKey } from "../api/useAdminUsers.ts";
 import {
     useAdminUserAccessTokens,
@@ -69,7 +69,6 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
     const rootRef = useRef<HTMLDivElement>(null);
     const [restoreFocusTo, setRestoreFocusTo] = useState<ConfirmationKey | null>(null);
     const reasonId = useId();
-    const number = new Intl.NumberFormat(i18n.language);
 
     useEffect(() => {
         if (!restoreFocusTo) return;
@@ -261,8 +260,8 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                         <span>{t("adminUsers.security.suspension.reasonHint")}</span>
                         <span className="shrink-0 tabular-nums">
                             {t("adminUsers.security.suspension.reasonBytes", {
-                                used: number.format(utf8ByteLength(reason)),
-                                max: number.format(ADMIN_SUSPENSION_REASON_MAX_BYTES),
+                                used: formatNumber(utf8ByteLength(reason), i18n.language),
+                                max: formatNumber(ADMIN_SUSPENSION_REASON_MAX_BYTES, i18n.language),
                             })}
                         </span>
                     </span>

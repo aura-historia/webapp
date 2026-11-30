@@ -29,8 +29,9 @@ import { useAdminOAuthClients } from "../api/useAdminOAuthClients.ts";
 import { AdminOAuthClientDetailDialog } from "../components/AdminOAuthClientDetailDialog.tsx";
 import { AdminOAuthClientFormDialog } from "../components/AdminOAuthClientFormDialog.tsx";
 import { hasAdminOAuthClientFilters } from "../lib/adminOAuthClientSearch.ts";
-import { formatAdminDay } from "../lib/formatAdminOAuthClientDate.ts";
+import { formatAdminDay } from "@/features/admin/common/lib/adminDates.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { formatNumber } from "@/lib/utils.ts";
 
 const LEDGER_COLUMNS = "minmax(0,1.8fr) minmax(0,2fr) minmax(0,0.8fr) 16px";
 const VISIBLE_SCOPES = 2;
@@ -50,7 +51,6 @@ export function AdminOAuthClientsPage({
     const query = useAdminOAuthClients(filters);
     const clients = query.data?.pages.flatMap((page) => page.items) ?? [];
     const total = query.data?.pages[0]?.total;
-    const numbers = new Intl.NumberFormat(i18n.language);
 
     const openCreate = () => {
         setEditingClient(undefined);
@@ -105,11 +105,11 @@ export function AdminOAuthClientsPage({
                     summary={
                         typeof total === "number"
                             ? t("adminCommon.result.loadedOfTotal", {
-                                  loaded: numbers.format(clients.length),
-                                  total: numbers.format(total),
+                                  loaded: formatNumber(clients.length, i18n.language),
+                                  total: formatNumber(total, i18n.language),
                               })
                             : t("adminCommon.result.loaded", {
-                                  loaded: numbers.format(clients.length),
+                                  loaded: formatNumber(clients.length, i18n.language),
                               })
                     }
                 />

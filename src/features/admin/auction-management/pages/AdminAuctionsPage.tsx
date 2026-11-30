@@ -25,7 +25,7 @@ import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHea
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { StatusMark } from "@/components/ui/status-mark.tsx";
 import type { AdminAuction } from "@/data/internal/auction/AdminAuction.ts";
-import { formatDate } from "@/lib/utils.ts";
+import { formatDate, formatNumber } from "@/lib/utils.ts";
 import { useAdminAuctions } from "../api/useAdminAuctions.ts";
 import { AUCTION_STATUS_TONES } from "../components/AuctionStatus.ts";
 import {
@@ -343,7 +343,7 @@ function AdminAuctionResults({
         <>
             <AdminResultLine
                 summary={t("adminCommon.result.loaded", {
-                    loaded: new Intl.NumberFormat(i18n.language).format(auctions.length),
+                    loaded: formatNumber(auctions.length, i18n.language),
                 })}
                 sort={
                     <AdminSortSelect

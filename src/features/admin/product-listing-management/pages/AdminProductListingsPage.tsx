@@ -24,7 +24,7 @@ import { AdminSectionViews } from "@/features/admin/common/components/AdminSecti
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import type { AdminProductListingSummary } from "@/data/internal/product/AdminProductListing.ts";
 import { LISTING_AVAILABILITY_TRANSLATION_KEYS } from "@/data/internal/product/ListingAvailability.ts";
-import { formatDateTime } from "@/lib/utils.ts";
+import { formatDateTime, formatNumber } from "@/lib/utils.ts";
 import { useAdminProductListings } from "../api/useAdminProductListings.ts";
 import {
     lifecycleTone,
@@ -380,7 +380,7 @@ function AdminProductListingResults({
         <>
             <AdminResultLine
                 summary={t("adminCommon.result.loaded", {
-                    loaded: new Intl.NumberFormat(i18n.language).format(listings.length),
+                    loaded: formatNumber(listings.length, i18n.language),
                 })}
                 sort={
                     <AdminSortSelect

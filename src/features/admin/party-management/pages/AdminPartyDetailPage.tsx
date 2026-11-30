@@ -18,7 +18,7 @@ import {
 import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 import { AdminPartyFormDialog } from "../components/AdminPartyFormDialog.tsx";
 import { AdminPartyLocationAccessSection } from "../components/AdminPartyLocationAccessSection.tsx";
-import { formatAdminTimestamp } from "../lib/adminDates.ts";
+import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { BackLink } from "@/components/common/PageHeader.tsx";
@@ -204,12 +204,12 @@ function PartyHeader({
                         {
                             key: "created",
                             label: t("adminParties.fields.created"),
-                            value: formatAdminTimestamp(party.created, i18n.language),
+                            value: formatAdminDateTime(party.created, i18n.language),
                         },
                         {
                             key: "updated",
                             label: t("adminParties.fields.updated"),
-                            value: formatAdminTimestamp(party.updated, i18n.language),
+                            value: formatAdminDateTime(party.updated, i18n.language),
                         },
                     ]}
                 />

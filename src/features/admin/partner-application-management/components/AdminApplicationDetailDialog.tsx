@@ -18,7 +18,7 @@ import {
     ADMIN_SECTION_TITLE_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
-import { formatAdminTimestamp } from "@/features/admin/party-management/lib/adminDates.ts";
+import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
 import {
     AdminConflictNotice,
     AdminErrorLine,
@@ -157,12 +157,12 @@ function ApplicationBody({
                   {
                       key: "created",
                       label: t("adminApplications.fields.created"),
-                      value: formatAdminTimestamp(timestamps.created, i18n.language),
+                      value: formatAdminDateTime(timestamps.created, i18n.language),
                   },
                   {
                       key: "updated",
                       label: t("adminApplications.fields.updated"),
-                      value: formatAdminTimestamp(timestamps.updated, i18n.language),
+                      value: formatAdminDateTime(timestamps.updated, i18n.language),
                   },
               ]
             : []),

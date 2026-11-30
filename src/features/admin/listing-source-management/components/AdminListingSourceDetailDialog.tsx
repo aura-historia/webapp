@@ -17,7 +17,7 @@ import {
     useAdminListingSource,
     useDeleteAdminListingSource,
 } from "../api/useAdminListingSources.ts";
-import { formatAdminDateTime } from "../lib/formatAdminListingSourceDate.ts";
+import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
 import { AdminSourceLocationDefaultSection } from "./AdminSourceLocationDefaultSection.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";

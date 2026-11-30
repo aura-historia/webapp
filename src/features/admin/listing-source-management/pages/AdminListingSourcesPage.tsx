@@ -34,8 +34,8 @@ import {
     DEFAULT_ADMIN_LISTING_SOURCE_FILTERS,
     hasAdminListingSourceFilters,
 } from "../lib/adminListingSourceSearch.ts";
-import { formatAdminDay } from "../lib/formatAdminListingSourceDate.ts";
-import { cn } from "@/lib/utils.ts";
+import { formatAdminDay } from "@/features/admin/common/lib/adminDates.ts";
+import { cn, formatNumber } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 
 const LEDGER_COLUMNS =
@@ -80,7 +80,6 @@ export function AdminListingSourcesPage({
     // Referral data is only exposed on search summaries; read it from the live list cache so it
     // refreshes after mutations instead of keeping a snapshot from when the dialog was opened.
     const selectedSummary = sources.find((source) => source.listingSourceId === selectedSourceId);
-    const numbers = new Intl.NumberFormat(i18n.language);
 
     const openCreate = () => setForm({ open: true });
     const createAction = (
@@ -133,11 +132,11 @@ export function AdminListingSourcesPage({
                     summary={
                         typeof total === "number"
                             ? t("adminCommon.result.loadedOfTotal", {
-                                  loaded: numbers.format(sources.length),
-                                  total: numbers.format(total),
+                                  loaded: formatNumber(sources.length, i18n.language),
+                                  total: formatNumber(total, i18n.language),
                               })
                             : t("adminCommon.result.loaded", {
-                                  loaded: numbers.format(sources.length),
+                                  loaded: formatNumber(sources.length, i18n.language),
                               })
                     }
                     sort={

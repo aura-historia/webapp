@@ -29,10 +29,10 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { cn } from "@/lib/utils.ts";
+import { cn, formatNumber } from "@/lib/utils.ts";
 import { useAdminParties } from "../api/useAdminParties.ts";
 import { AdminPartyFormDialog } from "../components/AdminPartyFormDialog.tsx";
-import { formatAdminDay } from "../lib/adminDates.ts";
+import { formatAdminDay } from "@/features/admin/common/lib/adminDates.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 
 const COLUMNS = "minmax(0, 2fr) minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 0.8fr) 16px";
@@ -124,14 +124,15 @@ export function AdminPartiesPage({
     ];
     const hasFilters = chips.length > 0;
     const panelCount = chips.filter((chip) => chip.key !== "query").length;
-    const number = new Intl.NumberFormat(i18n.language);
     const summary =
         typeof total === "number"
             ? t("adminCommon.result.loadedOfTotal", {
-                  loaded: number.format(parties.length),
-                  total: number.format(total),
+                  loaded: formatNumber(parties.length, i18n.language),
+                  total: formatNumber(total, i18n.language),
               })
-            : t("adminCommon.result.loaded", { loaded: number.format(parties.length) });
+            : t("adminCommon.result.loaded", {
+                  loaded: formatNumber(parties.length, i18n.language),
+              });
 
     let content: ReactNode;
     if (partiesQuery.error && parties.length === 0) {

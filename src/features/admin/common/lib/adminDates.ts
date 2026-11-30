@@ -1,4 +1,4 @@
-/** "14 Jan 2026" in UTC, for ledger cells. */
+/** "14 Jan 2026" in UTC, for ledger cells and directory columns. */
 export function formatAdminDay(date: Date, locale: string): string {
     return new Intl.DateTimeFormat(locale, {
         day: "numeric",
@@ -8,7 +8,7 @@ export function formatAdminDay(date: Date, locale: string): string {
     }).format(date);
 }
 
-/** "14 Jan 2026, 11:02 UTC", for record lines. */
+/** "14 Jan 2026, 11:02 UTC", for record lines and facts. */
 export function formatAdminDateTime(date: Date, locale: string): string {
     return new Intl.DateTimeFormat(locale, {
         day: "numeric",
