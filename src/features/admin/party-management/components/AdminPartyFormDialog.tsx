@@ -11,7 +11,7 @@ import {
     type PartyFormValues,
 } from "@/data/internal/party/Party.ts";
 import { useCreateAdminParty, useUpdateAdminParty } from "../api/useAdminParties.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Field, Input } from "@/components/ui/field.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
@@ -142,21 +142,13 @@ export function AdminPartyFormDialog({
                     <InlineAlert>{requestError.message}</InlineAlert>
                 )}
                 <div className="flex flex-col-reverse gap-2.5 border-t border-line-subtle pt-5 sm:flex-row sm:justify-end">
-                    <button
-                        type="button"
-                        onClick={() => handleOpenChange(false)}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={() => handleOpenChange(false)} variant="secondary">
                         {t("adminCommon.cancel")}
-                    </button>
-                    <button
-                        type="submit"
-                        disabled={pending}
-                        className={buttonVariants({ variant: "primary" })}
-                    >
+                    </Button>
+                    <Button type="submit" disabled={pending} variant="primary">
                         {pending && <Spinner className="size-[15px]" />}
                         {t(party ? "adminCommon.save" : "adminParties.actions.create")}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </AdminRecordDialog>

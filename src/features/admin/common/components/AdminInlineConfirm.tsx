@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 
 /**
@@ -54,15 +54,15 @@ export function AdminInlineConfirm({
                 </p>
             )}
             <div className="flex flex-wrap justify-end gap-2">
-                <button
+                <Button
                     ref={cancelRef}
-                    type="button"
                     onClick={onCancel}
                     disabled={pending}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
+                    variant="secondary"
+                    size="sm"
                 >
                     <span className="text-box-cap">{t("adminCommon.cancel")}</span>
-                </button>
+                </Button>
                 <button
                     type="button"
                     onClick={onConfirm}

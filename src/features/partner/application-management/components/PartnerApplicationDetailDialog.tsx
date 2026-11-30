@@ -27,7 +27,7 @@ import {
     ApplicationTile,
     useApplicationLabels,
 } from "./PartnerApplicationRow.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
@@ -74,13 +74,9 @@ export function PartnerApplicationDetailDialog({
                     className="flex flex-wrap items-center justify-between gap-3 rounded-md p-3.5 text-body-sm text-oxblood shadow-ring"
                 >
                     {error.message}
-                    <button
-                        type="button"
-                        className={buttonVariants({ variant: "secondary", size: "sm" })}
-                        onClick={() => refetch()}
-                    >
+                    <Button variant="secondary" size="sm" onClick={() => refetch()}>
                         <span className="text-box-cap">{t("partnerDashboard.tryAgain")}</span>
-                    </button>
+                    </Button>
                 </div>
             </div>
         );
@@ -276,36 +272,33 @@ function ApplicationDetails({
                             {t("partnerApplications.withdrawConfirm.description")}
                         </p>
                         <div className="flex flex-wrap justify-end gap-2.5">
-                            <button
-                                type="button"
-                                className={buttonVariants({ variant: "secondary" })}
+                            <Button
+                                variant="secondary"
                                 disabled={withdrawPending}
                                 onClick={() => onConfirmingChange(false)}
                             >
                                 {t("partnerApplications.withdrawConfirm.keep")}
-                            </button>
-                            <button
-                                type="button"
-                                className={buttonVariants({ variant: "danger" })}
+                            </Button>
+                            <Button
+                                variant="danger"
                                 disabled={withdrawPending}
                                 onClick={onWithdraw}
                             >
                                 {withdrawPending && <Spinner />}
                                 {t("partnerApplications.withdrawConfirm.confirm")}
-                            </button>
+                            </Button>
                         </div>
                     </fieldset>
                 ) : (
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         {canWithdraw && (
-                            <button
-                                type="button"
-                                className={buttonVariants({ variant: "dangerOutline" })}
+                            <Button
+                                variant="dangerOutline"
                                 aria-expanded={false}
                                 onClick={() => onConfirmingChange(true)}
                             >
                                 {t("partnerApplications.withdrawConfirm.open")}
-                            </button>
+                            </Button>
                         )}
                         {application.state === "APPROVED" && (
                             <Link
@@ -322,13 +315,9 @@ function ApplicationDetails({
                                 />
                             </Link>
                         )}
-                        <button
-                            type="button"
-                            className={cn(buttonVariants({ variant: "primary" }), "ml-auto")}
-                            onClick={onClose}
-                        >
+                        <Button variant="primary" className="ml-auto" onClick={onClose}>
                             {t("partnerDashboard.close")}
-                        </button>
+                        </Button>
                     </div>
                 )}
             </div>

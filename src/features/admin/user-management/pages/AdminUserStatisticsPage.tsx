@@ -38,7 +38,7 @@ import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_PANEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminUserOverview } from "../api/useAdminUserOverview.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
@@ -456,14 +456,12 @@ function IntegrationTable({
                 })}
             </ul>
             {collapsible && (
-                <button
-                    type="button"
+                <Button
                     aria-expanded={expanded}
                     onClick={() => setExpanded((value) => !value)}
-                    className={cn(
-                        buttonVariants({ variant: "secondary", size: "sm" }),
-                        "self-start",
-                    )}
+                    variant="secondary"
+                    size="sm"
+                    className="self-start"
                 >
                     <span className="text-box-cap">
                         {expanded
@@ -473,7 +471,7 @@ function IntegrationTable({
                                   value: format.count(apps.length),
                               })}
                     </span>
-                </button>
+                </Button>
             )}
         </>
     );

@@ -36,7 +36,7 @@ import {
     ADMIN_APPLICATION_STATE_TRANSLATION_KEY,
 } from "../lib/adminApplicationPresentation.ts";
 import { AdminApplicationProposal } from "./AdminApplicationProposal.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /**
@@ -72,13 +72,9 @@ export function AdminApplicationDetailDialog({
         content = (
             <div className="flex flex-wrap items-center justify-between gap-3.5">
                 <AdminErrorLine message={error.message} className="text-sm" />
-                <button
-                    type="button"
-                    onClick={() => refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={() => refetch()} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                </button>
+                </Button>
             </div>
         );
     } else if (isPending) {
@@ -261,14 +257,9 @@ function DecisionBlock({ application }: { readonly application: AdminPartnership
         >
             {canReview && (
                 <div className="flex justify-end">
-                    <button
-                        type="button"
-                        disabled={pending}
-                        onClick={startReview}
-                        className={buttonVariants({ variant: "primary" })}
-                    >
+                    <Button disabled={pending} onClick={startReview} variant="primary">
                         {t("adminApplications.actions.markInReview")}
-                    </button>
+                    </Button>
                 </div>
             )}
             {canDecide &&
@@ -290,24 +281,22 @@ function DecisionBlock({ application }: { readonly application: AdminPartnership
                     />
                 ) : (
                     <div className="flex flex-wrap justify-end gap-2.5">
-                        <button
+                        <Button
                             ref={rejectButton}
-                            type="button"
                             disabled={pending}
                             onClick={() => ask("REJECT")}
-                            className={buttonVariants({ variant: "dangerOutline" })}
+                            variant="dangerOutline"
                         >
                             {t("adminApplications.actions.REJECT")}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             ref={approveButton}
-                            type="button"
                             disabled={pending}
                             onClick={() => ask("APPROVE")}
-                            className={buttonVariants({ variant: "primary" })}
+                            variant="primary"
                         >
                             {t("adminApplications.actions.APPROVE")}
-                        </button>
+                        </Button>
                     </div>
                 ))}
             {hasLinks && (

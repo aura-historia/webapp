@@ -15,7 +15,7 @@ import {
     formatPartyLocationRegion,
 } from "../lib/partyLocationSummary.ts";
 import { PartyLocationConsequence } from "./PartyLocationConsequence.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 type CardRow = {
     readonly key: string;
@@ -212,50 +212,50 @@ export function PartyLocationCard({
                 <div className="mt-auto flex flex-wrap gap-2">
                     {location.lifecycle === "ACTIVE" ? (
                         <>
-                            <button
-                                type="button"
+                            <Button
                                 disabled={lifecycle.isPending}
                                 onClick={() => onCorrect(location)}
-                                className={buttonVariants({ variant: "secondary", size: "sm" })}
+                                variant="secondary"
+                                size="sm"
                             >
                                 <span className="text-box-cap">
                                     {t("partyLocations.actions.correct")}
                                 </span>
-                            </button>
-                            <button
-                                type="button"
+                            </Button>
+                            <Button
                                 disabled={lifecycle.isPending}
                                 onClick={() => onRelocate(location)}
-                                className={buttonVariants({ variant: "secondary", size: "sm" })}
+                                variant="secondary"
+                                size="sm"
                             >
                                 <span className="text-box-cap">
                                     {t("partyLocations.actions.relocate")}
                                 </span>
-                            </button>
-                            <button
+                            </Button>
+                            <Button
                                 ref={lifecycleButton}
-                                type="button"
                                 disabled={lifecycle.isPending}
                                 onClick={() => confirm("RETIRED")}
-                                className={buttonVariants({ variant: "dangerOutline", size: "sm" })}
+                                variant="dangerOutline"
+                                size="sm"
                             >
                                 <span className="text-box-cap">
                                     {t("partyLocations.actions.retire")}
                                 </span>
-                            </button>
+                            </Button>
                         </>
                     ) : (
-                        <button
+                        <Button
                             ref={lifecycleButton}
-                            type="button"
                             disabled={lifecycle.isPending}
                             onClick={() => confirm("ACTIVE")}
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
+                            variant="secondary"
+                            size="sm"
                         >
                             <span className="text-box-cap">
                                 {t("partyLocations.actions.restore")}
                             </span>
-                        </button>
+                        </Button>
                     )}
                 </div>
             )}

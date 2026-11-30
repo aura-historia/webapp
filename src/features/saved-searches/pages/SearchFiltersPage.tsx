@@ -23,7 +23,7 @@ import {
 } from "@/features/saved-searches/components/SearchFilterCardSkeleton.tsx";
 import { SECTION_HEADING_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
@@ -74,18 +74,15 @@ export function SearchFiltersPage() {
         <Tooltip>
             <TooltipTrigger asChild>
                 <span className="inline-flex w-full sm:w-auto">
-                    <button
-                        type="button"
+                    <Button
                         disabled={!canCreate}
                         onClick={() => openWizard("create")}
-                        className={cn(
-                            buttonVariants({ variant: "primary" }),
-                            "h-12 w-full pr-5 pl-4 sm:h-11 sm:w-auto",
-                        )}
+                        variant="primary"
+                        className="h-12 w-full pr-5 pl-4 sm:h-11 sm:w-auto"
                     >
                         <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                         {t("searchFilters.createCta")}
-                    </button>
+                    </Button>
                 </span>
             </TooltipTrigger>
             {!canCreate && !isAccountPending && !isPending && (
@@ -144,15 +141,15 @@ export function SearchFiltersPage() {
                     description={t("searchFilters.noResults.description")}
                 >
                     {(canCreate || isAccountPending) && (
-                        <button
-                            type="button"
+                        <Button
                             disabled={!canCreate}
                             onClick={() => openWizard("create")}
-                            className={cn(buttonVariants({ variant: "primary" }), "pr-5 pl-4")}
+                            variant="primary"
+                            className="pr-5 pl-4"
                         >
                             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                             {t("searchFilters.createCta")}
-                        </button>
+                        </Button>
                     )}
                     <Link
                         to="/$lng/search"
@@ -179,13 +176,9 @@ export function SearchFiltersPage() {
                     <p className="text-body-sm text-ink-secondary">
                         {t("searchFilters.noNameMatch.description", { count: items.length })}
                     </p>
-                    <button
-                        type="button"
-                        onClick={() => setQuery("")}
-                        className={cn(buttonVariants({ variant: "secondary" }), "mt-1 h-10")}
-                    >
+                    <Button onClick={() => setQuery("")} variant="secondary" className="mt-1 h-10">
                         {t("searchFilters.noNameMatch.clear")}
-                    </button>
+                    </Button>
                 </div>
             </div>
         );

@@ -14,7 +14,7 @@ import { CURRENCIES } from "@/data/internal/common/Currency.ts";
 import { LANGUAGES } from "@/data/internal/common/Language.ts";
 import { UNIT_SYSTEMS } from "@/data/internal/common/UnitSystem.ts";
 import { ADMIN_USER_PATCH_MUTATION_KEY, useUpdateAdminUserProfile } from "../api/useAdminUsers.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Field, Input } from "@/components/ui/field.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
@@ -113,15 +113,15 @@ export function AdminUserProfileForm({ account }: { readonly account: AdminUserA
             </label>
             {updateProfile.error && <InlineAlert>{updateProfile.error.message}</InlineAlert>}
             <div className="flex justify-end">
-                <button
+                <Button
                     type="submit"
                     disabled={patchPending || updateProfile.isPending || !form.formState.isDirty}
-                    className={buttonVariants({ variant: "primary" })}
+                    variant="primary"
                 >
                     {updateProfile.isPending
                         ? t("adminCommon.saving")
                         : t("adminUsers.actions.saveAccountProfile")}
-                </button>
+                </Button>
             </div>
         </form>
     );

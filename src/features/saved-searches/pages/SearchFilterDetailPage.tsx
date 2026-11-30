@@ -14,7 +14,7 @@ import { SearchFilterMatches } from "@/features/saved-searches/components/match/
 import { SearchFilterConfigurationGrid } from "@/features/saved-searches/components/SearchFilterConfigurationGrid.tsx";
 import { SECTION_HEADING_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { ErrorState } from "@/components/common/StatePanel.tsx";
 import { BackLink } from "@/components/common/PageHeader.tsx";
@@ -118,8 +118,7 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                             </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
-                            <button
-                                type="button"
+                            <Button
                                 aria-pressed={isActive && filter.notifications}
                                 disabled={!isActive || updateFilter.isPending}
                                 onClick={() =>
@@ -128,10 +127,8 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                         patch: { notifications: !filter.notifications },
                                     })
                                 }
-                                className={cn(
-                                    buttonVariants({ variant: "secondary" }),
-                                    "pr-4 pl-3.5",
-                                )}
+                                variant="secondary"
+                                className="pr-4 pl-3.5"
                             >
                                 <ToggleBellIcon
                                     on={isActive && filter.notifications}
@@ -141,7 +138,7 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                 {isActive && filter.notifications
                                     ? t("searchFilters.emailAlertsOn")
                                     : t("searchFilters.emailAlertsOff")}
-                            </button>
+                            </Button>
                             {isLocked ? (
                                 <Link
                                     to="/$lng"
@@ -156,8 +153,7 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                     {t("searchFilters.upgradeToResume")}
                                 </Link>
                             ) : (
-                                <button
-                                    type="button"
+                                <Button
                                     disabled={updateFilter.isPending}
                                     onClick={() =>
                                         updateFilter.mutate({
@@ -167,10 +163,8 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                             },
                                         })
                                     }
-                                    className={cn(
-                                        buttonVariants({ variant: "secondary" }),
-                                        "pr-4 pl-3.5",
-                                    )}
+                                    variant="secondary"
+                                    className="pr-4 pl-3.5"
                                 >
                                     {isActive ? (
                                         <Pause
@@ -188,31 +182,25 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                     {isActive
                                         ? t("searchFilters.deactivate")
                                         : t("searchFilters.resume")}
-                                </button>
+                                </Button>
                             )}
-                            <button
-                                type="button"
+                            <Button
                                 onClick={() => setEditOpen(true)}
-                                className={cn(
-                                    buttonVariants({ variant: "primary" }),
-                                    "pr-[18px] pl-3.5",
-                                )}
+                                variant="primary"
+                                className="pr-[18px] pl-3.5"
                             >
                                 <Pencil aria-hidden="true" className="size-4" strokeWidth={1.7} />
                                 {t("searchFilters.edit")}
-                            </button>
-                            <button
-                                type="button"
+                            </Button>
+                            <Button
                                 aria-label={t("searchFilters.delete")}
                                 title={t("searchFilters.delete")}
                                 onClick={() => setDeleteOpen(true)}
-                                className={cn(
-                                    buttonVariants({ variant: "icon" }),
-                                    "text-oxblood shadow-[inset_0_0_0_1px_var(--line-strong)]",
-                                )}
+                                variant="icon"
+                                className="text-oxblood shadow-[inset_0_0_0_1px_var(--line-strong)]"
                             >
                                 <Trash2 aria-hidden="true" className="size-4" strokeWidth={1.7} />
-                            </button>
+                            </Button>
                         </div>
                     </header>
 

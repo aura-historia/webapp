@@ -5,7 +5,7 @@ import type { AccessToken } from "@/data/internal/access-tokens/AccessToken.ts";
 import { ACCESS_TOKEN_SCOPE_METADATA } from "@/data/internal/access-tokens/AccessTokenScope.ts";
 import { cn, formatDateTime } from "@/lib/utils.ts";
 import type { AccessTokenExpiryState } from "../lib/accessTokenExpiry.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 
 const VISIBLE_SCOPES = 3;
@@ -140,9 +140,9 @@ export function AccessTokenRow({
                 className="hidden pt-[3px] whitespace-nowrap sm:inline-flex"
             />
             <div className="-mt-1 flex gap-1">
-                <button
-                    type="button"
-                    className={buttonVariants({ variant: "icon", size: "sm" })}
+                <Button
+                    variant="icon"
+                    size="sm"
                     disabled={actionsDisabled}
                     onClick={onEdit}
                     aria-label={t("partnerAccessTokens.edit.openAriaLabel", {
@@ -150,13 +150,11 @@ export function AccessTokenRow({
                     })}
                 >
                     <Pencil aria-hidden="true" className="size-4" strokeWidth={1.7} />
-                </button>
-                <button
-                    type="button"
-                    className={cn(
-                        buttonVariants({ variant: "icon", size: "sm" }),
-                        "hover:enabled:text-oxblood",
-                    )}
+                </Button>
+                <Button
+                    variant="icon"
+                    size="sm"
+                    className="hover:enabled:text-oxblood"
                     disabled={actionsDisabled}
                     onClick={onDelete}
                     aria-label={t("partnerAccessTokens.delete.openAriaLabel", {
@@ -164,7 +162,7 @@ export function AccessTokenRow({
                     })}
                 >
                     <Trash2 aria-hidden="true" className="size-4" strokeWidth={1.7} />
-                </button>
+                </Button>
             </div>
         </li>
     );

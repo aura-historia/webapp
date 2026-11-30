@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils.ts";
 import { type AdminProductListingFormValues, toHttpUrl } from "../lib/adminProductListingForm.ts";
 import { FormFieldError } from "./AdminProductListingPresentation.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { inputVariants } from "@/components/ui/field.tsx";
 
 const ROW_ICON_CLASS = cn(
@@ -179,15 +179,16 @@ export function AdminProductListingImagesField({
                 </ol>
             )}
             <div>
-                <button
-                    type="button"
+                <Button
                     disabled={disabled}
                     onClick={() => images.append({ url: "" })}
-                    className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "pl-3")}
+                    variant="secondary"
+                    size="sm"
+                    className="pl-3"
                 >
                     <Plus aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                     <span className="text-box-cap">{t("adminProductListings.edit.addImage")}</span>
-                </button>
+                </Button>
             </div>
         </>
     );

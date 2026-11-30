@@ -18,6 +18,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
 import { StatusDot } from "@/components/ui/status-mark.tsx";
+import { Radio } from "@/components/ui/radio.tsx";
 
 type GuideStepKey = "selectSource" | "requestKey" | "preparePayload" | "verifyResults";
 
@@ -972,14 +973,12 @@ function ListingSourceRequirement({
                                 : "shadow-[inset_0_0_0_1px_var(--line)] hover:shadow-[inset_0_0_0_1px_var(--line-strong)]",
                         )}
                     >
-                        <input
-                            type="radio"
+                        <Radio
                             name="custom_integration_listing_source"
                             value={source.listingSourceId}
                             checked={isSelected}
                             onChange={() => onSelectListingSource(source.listingSourceId)}
                             aria-labelledby={labelId}
-                            className="size-[18px] accent-oxblood"
                         />
                         <span className="flex min-w-0 flex-col gap-0.5">
                             <span id={labelId} className="text-[15px] font-medium">

@@ -22,7 +22,7 @@ import {
     useCreateAdminOAuthClient,
     useUpdateAdminOAuthClient,
 } from "../api/useAdminOAuthClients.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import {
     Field,
     FIELD_ERROR_CLASS,
@@ -279,13 +279,9 @@ export function AdminOAuthClientFormDialog({
                         />
                     </div>
                     <div className="flex justify-end">
-                        <button
-                            type="button"
-                            onClick={() => handleOpenChange(false)}
-                            className={buttonVariants({ variant: "primary" })}
-                        >
+                        <Button onClick={() => handleOpenChange(false)} variant="primary">
                             {t("adminOAuthClients.actions.done")}
-                        </button>
+                        </Button>
                     </div>
                 </>
             ) : (
@@ -373,21 +369,17 @@ export function AdminOAuthClientFormDialog({
                     </fieldset>
                     {requestError && <InlineAlert icon={TriangleAlert}>{requestError}</InlineAlert>}
                     <div className="flex flex-wrap justify-end gap-2.5">
-                        <button
-                            type="button"
-                            onClick={() => handleOpenChange(false)}
-                            className={buttonVariants({ variant: "secondary" })}
-                        >
+                        <Button onClick={() => handleOpenChange(false)} variant="secondary">
                             {t("adminCommon.cancel")}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="submit"
                             disabled={isSaving || (mode === "edit" && !isDirty)}
                             aria-busy={isSaving}
-                            className={buttonVariants({ variant: "primary" })}
+                            variant="primary"
                         >
                             {t(submitLabelKey(isSaving, mode))}
-                        </button>
+                        </Button>
                     </div>
                 </form>
             )}
@@ -462,15 +454,14 @@ function SecretField({ label, value }: { readonly label: string; readonly value:
                     onFocus={(event) => event.currentTarget.select()}
                     className="h-11 min-w-0 flex-1 rounded-sm border-0 bg-surface-raised px-3 font-mono text-[13px] text-ink outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-brass"
                 />
-                <button
-                    type="button"
+                <Button
                     onClick={() => void copy()}
                     aria-label={
                         copied
                             ? t("adminCommon.copied")
                             : t("adminOAuthClients.secret.copyNamed", { field: label })
                     }
-                    className={buttonVariants({ variant: "primary" })}
+                    variant="primary"
                 >
                     {copied ? (
                         <Check aria-hidden="true" className="size-[15px]" strokeWidth={1.9} />
@@ -478,7 +469,7 @@ function SecretField({ label, value }: { readonly label: string; readonly value:
                         <Copy aria-hidden="true" className="size-[15px]" strokeWidth={1.9} />
                     )}
                     {copied ? t("adminCommon.copied") : t("adminCommon.copy")}
-                </button>
+                </Button>
             </div>
         </div>
     );

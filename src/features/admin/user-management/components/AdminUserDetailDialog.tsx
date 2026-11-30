@@ -22,7 +22,7 @@ import { adminUserDisplayName } from "./AdminUserPicker.tsx";
 import { AdminUserProfileForm } from "./AdminUserProfileForm.tsx";
 import { AdminUserRoleForm } from "./AdminUserRoleForm.tsx";
 import { AdminUserTierForm } from "./AdminUserTierForm.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
@@ -99,13 +99,9 @@ export function AdminUserDetailDialog({
                         />
                         {user.error?.message}
                     </span>
-                    <button
-                        type="button"
-                        onClick={() => void user.refetch()}
-                        className={buttonVariants({ variant: "secondary", size: "sm" })}
-                    >
+                    <Button onClick={() => void user.refetch()} variant="secondary" size="sm">
                         <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                    </button>
+                    </Button>
                 </div>
             )}
             {!account && !user.isError && (
@@ -392,21 +388,19 @@ function DeleteBlock({
                     className="bg-transparent p-0 shadow-none"
                 />
             ) : (
-                <button
+                <Button
                     ref={triggerRef}
-                    type="button"
                     disabled={disabled}
                     onClick={() => {
                         onAsk();
                         setConfirming(true);
                     }}
-                    className={cn(
-                        buttonVariants({ variant: "dangerOutline", size: "sm" }),
-                        "self-start",
-                    )}
+                    variant="dangerOutline"
+                    size="sm"
+                    className="self-start"
                 >
                     <span className="text-box-cap">{t("adminUsers.actions.delete")}</span>
-                </button>
+                </Button>
             )}
         </div>
     );

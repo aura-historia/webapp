@@ -44,7 +44,7 @@ import {
     type AdminApplicationRouteSearch,
     adminApplicationFiltersOf,
 } from "../lib/adminApplicationSearch.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { formatNumber } from "@/lib/utils.ts";
 
 const COLUMNS =
@@ -129,13 +129,9 @@ export function AdminPartnershipApplicationsPage({
     if (error && applications.length === 0) {
         content = (
             <AdminStatePanel tone="error" title={t("adminApplications.loadFailed")}>
-                <button
-                    type="button"
-                    onClick={() => refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     } else if (isPending) {
@@ -149,13 +145,9 @@ export function AdminPartnershipApplicationsPage({
                 )}
             >
                 {hasFilters && (
-                    <button
-                        type="button"
-                        onClick={resetFilters}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={resetFilters} variant="secondary">
                         {t("adminCommon.filters.clearSearch")}
-                    </button>
+                    </Button>
                 )}
             </AdminStatePanel>
         );

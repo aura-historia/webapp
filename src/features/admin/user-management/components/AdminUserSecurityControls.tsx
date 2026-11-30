@@ -26,7 +26,7 @@ import {
 } from "../lib/adminUserSecurityValidation.ts";
 import { AdminUserCredentialList } from "./AdminUserCredentialList.tsx";
 import { useClientNow } from "@/hooks/common/useClientNow.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -281,23 +281,23 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                     />
                 ) : (
                     <div className="flex flex-wrap gap-2.5">
-                        <button
-                            type="button"
+                        <Button
                             disabled={busy}
                             data-confirmation-trigger="suspend"
                             onClick={() => void reasonForm.handleSubmit(askSuspension)()}
-                            className={buttonVariants({ variant: "dangerOutline", size: "sm" })}
+                            variant="dangerOutline"
+                            size="sm"
                         >
                             <span className="text-box-cap">
                                 {t("adminUsers.security.actions.suspend")}
                             </span>
-                        </button>
-                        <button
-                            type="button"
+                        </Button>
+                        <Button
                             disabled={busy}
                             aria-busy={pending === "unsuspend"}
                             onClick={() => void runUnsuspend()}
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
+                            variant="secondary"
+                            size="sm"
                         >
                             {pending === "unsuspend" && <Spinner />}
                             <span className="text-box-cap">
@@ -305,7 +305,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                                     ? t("adminUsers.security.actions.unsuspending")
                                     : t("adminUsers.security.actions.unsuspend")}
                             </span>
-                        </button>
+                        </Button>
                     </div>
                 )}
                 {blockError("suspension")}
@@ -315,17 +315,17 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
             <div className={BLOCK_CLASS}>
                 <BlockHeader title={t("adminUsers.security.sessions.heading")}>
                     {confirmation !== "sessions" && (
-                        <button
-                            type="button"
+                        <Button
                             disabled={busy}
                             data-confirmation-trigger="sessions"
                             onClick={() => ask("sessions")}
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
+                            variant="secondary"
+                            size="sm"
                         >
                             <span className="text-box-cap">
                                 {t("adminUsers.security.actions.confirmSessionRevocation")}
                             </span>
-                        </button>
+                        </Button>
                     )}
                 </BlockHeader>
                 {confirmation === "sessions" && (
@@ -344,17 +344,17 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
             <div className={cn(BLOCK_CLASS, "gap-4")}>
                 <BlockHeader title={t("adminUsers.security.tokens.heading")}>
                     {confirmation !== "revoke-all" && (
-                        <button
-                            type="button"
+                        <Button
                             disabled={busy}
                             data-confirmation-trigger="revoke-all"
                             onClick={() => ask("revoke-all")}
-                            className={buttonVariants({ variant: "dangerOutline", size: "sm" })}
+                            variant="dangerOutline"
+                            size="sm"
                         >
                             <span className="text-box-cap">
                                 {t("adminUsers.security.actions.revokeAllTokens")}
                             </span>
-                        </button>
+                        </Button>
                     )}
                 </BlockHeader>
                 {confirmation === "revoke-all" && (
@@ -390,13 +390,13 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             />
                             {tokenPages.error.message}
                         </span>
-                        <button
-                            type="button"
+                        <Button
                             onClick={() => void tokenPages.refetch()}
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
+                            variant="secondary"
+                            size="sm"
                         >
                             <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                        </button>
+                        </Button>
                     </div>
                 )}
                 {tokenPages.data && credentialCount === 0 && (

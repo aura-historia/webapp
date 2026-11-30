@@ -16,7 +16,7 @@ import {
 } from "@/features/partner/common/components/PartnerStatePanel.tsx";
 import { cn } from "@/lib/utils.ts";
 import { ProviderDefaultLocationField } from "./ProviderDefaultLocationField.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
 
@@ -39,13 +39,9 @@ export function PartnerListingSourcesSection() {
                 titleKey="partnerListingSources.loadErrorHeading"
                 description={t("partnerListingSources.loadError")}
             >
-                <button
-                    type="button"
-                    className={buttonVariants({ variant: "secondary" })}
-                    onClick={retry}
-                >
+                <Button variant="secondary" onClick={retry}>
                     {t("partnerDashboard.tryAgain")}
-                </button>
+                </Button>
             </PartnerStatePanel>
         );
     } else if (!isAuthenticated || (sources.length === 0 && !hasMore)) {
@@ -195,14 +191,14 @@ function ProviderCard({
                     </span>
                     <code className="truncate font-mono text-xs">{source.listingSourceId}</code>
                 </span>
-                <button
-                    type="button"
-                    className={buttonVariants({ variant: "icon", size: "sm" })}
+                <Button
+                    variant="icon"
+                    size="sm"
                     aria-label={t("partnerListingSources.copyId", { name: source.name })}
                     onClick={() => void copyId()}
                 >
                     <Copy aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
-                </button>
+                </Button>
             </div>
             {viewerCacheKey && (
                 <ProviderDefaultLocationField source={source} viewerCacheKey={viewerCacheKey} />

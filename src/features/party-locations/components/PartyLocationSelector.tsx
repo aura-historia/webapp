@@ -8,10 +8,11 @@ import {
     usePartyLocationList,
 } from "../api/usePartyLocations.ts";
 import { formatPartyLocationPlace } from "../lib/partyLocationSummary.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
+import { Radio } from "@/components/ui/radio.tsx";
 
 /**
  * Chooses one active location of a Party, for example as a listing-source default. Retired
@@ -47,13 +48,9 @@ export function PartyLocationSelector({
         content = (
             <div role="alert" className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-meta text-oxblood">{query.error.message}</p>
-                <button
-                    type="button"
-                    onClick={() => query.refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={() => query.refetch()} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("partyLocations.actions.retry")}</span>
-                </button>
+                </Button>
             </div>
         );
     } else if (query.isPending) {
@@ -80,16 +77,15 @@ export function PartyLocationSelector({
                             aria-label={location.label}
                             className={OPTION_CARD_CLASS}
                         >
-                            <input
+                            <Radio
                                 id={id}
                                 aria-describedby={`${id}-region`}
-                                type="radio"
                                 name={name}
                                 value={location.id}
                                 checked={value === location.id}
                                 disabled={disabled}
                                 onChange={() => onChange(location.id)}
-                                className="mt-1 size-[15px] shrink-0 accent-oxblood"
+                                className="mt-1"
                             />
                             <span className="flex min-w-0 flex-col gap-0.5">
                                 <span className="text-sm font-medium break-words">

@@ -10,7 +10,7 @@ import type { ManagedParty, ManagedPartyAccess } from "@/data/internal/party/Man
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { cn } from "@/lib/utils.ts";
 import type { ManagedParties } from "../api/useManagedParties.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 
@@ -97,15 +97,15 @@ export function PartnerOrganizationBar({
                 {canSwitch && (
                     <OrganizationPicker partyId={partyId} managed={managed} onSwitch={onSwitch} />
                 )}
-                <button
-                    type="button"
+                <Button
                     onClick={onAdd}
                     disabled={addDisabled}
-                    className={cn(buttonVariants({ variant: "primary" }), "pr-5 pl-4")}
+                    variant="primary"
+                    className="pr-5 pl-4"
                 >
                     <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                     {t("partyLocations.actions.create")}
-                </button>
+                </Button>
             </div>
         </div>
     );
@@ -131,11 +131,11 @@ function OrganizationPicker({
     };
 
     const trigger = (
-        <button
-            type="button"
+        <Button
             aria-expanded={open}
             aria-haspopup="dialog"
-            className={cn(buttonVariants({ variant: "secondary" }), "pr-4 pl-5")}
+            variant="secondary"
+            className="pr-4 pl-5"
         >
             {t("partnerLocations.switchOrganization")}
             <ChevronDown
@@ -143,7 +143,7 @@ function OrganizationPicker({
                 className={cn("size-[15px] transition-transform", open && "rotate-180")}
                 strokeWidth={1.8}
             />
-        </button>
+        </Button>
     );
 
     const list = (

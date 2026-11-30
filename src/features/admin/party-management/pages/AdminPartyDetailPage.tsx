@@ -19,7 +19,7 @@ import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 import { AdminPartyFormDialog } from "../components/AdminPartyFormDialog.tsx";
 import { AdminPartyLocationAccessSection } from "../components/AdminPartyLocationAccessSection.tsx";
 import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { BackLink } from "@/components/common/PageHeader.tsx";
 
@@ -68,13 +68,9 @@ export function AdminPartyDetailPage({
                         {t("adminParties.page.allOrganizations")}
                     </Link>
                     {!accessLost && (
-                        <button
-                            type="button"
-                            onClick={() => partyQuery.refetch()}
-                            className={buttonVariants({ variant: "secondary" })}
-                        >
+                        <Button onClick={() => partyQuery.refetch()} variant="secondary">
                             {t("adminCommon.retry")}
-                        </button>
+                        </Button>
                     )}
                 </AdminStatePanel>
             </div>
@@ -151,26 +147,24 @@ function PartyHeader({
                 title={party.name}
                 actions={
                     <>
-                        <button
-                            type="button"
+                        <Button
                             onClick={() => {
                                 deleteParty.reset();
                                 setConfirmingDelete(true);
                             }}
-                            className={buttonVariants({ variant: "dangerOutline" })}
+                            variant="dangerOutline"
                         >
                             {t("adminParties.actions.remove")}
-                        </button>
-                        <button
-                            type="button"
+                        </Button>
+                        <Button
                             onClick={() => {
                                 setEdited(party);
                                 setEditing(true);
                             }}
-                            className={buttonVariants({ variant: "primary" })}
+                            variant="primary"
                         >
                             {t("adminParties.actions.edit")}
-                        </button>
+                        </Button>
                     </>
                 }
             >

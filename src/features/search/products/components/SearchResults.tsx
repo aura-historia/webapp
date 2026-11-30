@@ -13,7 +13,7 @@ import { GeographySearchError } from "@/features/search/products/lib/searchError
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { formatGeographicDistance } from "@/features/geography/lib/formatGeography.ts";
 import { parseSearchDistance, type SearchLocation } from "@/data/internal/search/SearchLocation.ts";
-import { Button, buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
 import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 
@@ -145,23 +145,18 @@ export function SearchResults({
                 })}
             >
                 {wider && (
-                    <button
-                        type="button"
+                    <Button
                         onClick={() => changeLocation({ ...distanceLocation, radius: wider })}
-                        className={buttonVariants({ variant: "secondary" })}
+                        variant="secondary"
                     >
                         {t("search.location.noResults.widen", {
                             distance: formatGeographicDistance(wider, i18n.language, t),
                         })}
-                    </button>
+                    </Button>
                 )}
-                <button
-                    type="button"
-                    onClick={() => changeLocation(undefined)}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => changeLocation(undefined)} variant="secondary">
                     {t("search.location.noResults.removeDistance")}
-                </button>
+                </Button>
             </StatePanel>
         );
     }
@@ -178,13 +173,9 @@ export function SearchResults({
                 }
                 description={`${t("search.messages.noResults.description")} ${t("search.messages.noResults.saveHint")}`}
             >
-                <button
-                    type="button"
-                    onClick={onResetFilters}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={onResetFilters} variant="secondary">
                     {t("search.resetAllFilters")}
-                </button>
+                </Button>
                 <SaveSearchButton searchArgs={searchFilters} size="md" />
             </StatePanel>
         );

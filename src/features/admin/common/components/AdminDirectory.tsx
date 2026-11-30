@@ -21,7 +21,7 @@ import {
 import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import { TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
-import { Button, buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import {
     Field,
     FIELD_ERROR_CLASS,
@@ -314,19 +314,18 @@ export function AdminFilterPanel({
                 {children}
             </div>
             <div className="flex flex-wrap justify-end gap-2.5 border-t border-line-subtle pt-5">
-                <button
-                    type="button"
+                <Button
                     onClick={() => {
                         onReset();
                         closePanel?.();
                     }}
-                    className={buttonVariants({ variant: "secondary" })}
+                    variant="secondary"
                 >
                     {t("adminCommon.filters.reset")}
-                </button>
-                <button type="submit" className={buttonVariants({ variant: "primary" })}>
+                </Button>
+                <Button type="submit" variant="primary">
                     {t("adminCommon.filters.apply")}
-                </button>
+                </Button>
             </div>
         </form>
     );

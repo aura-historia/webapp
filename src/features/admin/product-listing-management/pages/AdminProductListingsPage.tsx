@@ -45,7 +45,7 @@ import {
     DEFAULT_ADMIN_PRODUCT_LISTING_SORT,
     isWithinFilterByteLimit,
 } from "../lib/adminProductListingSearch.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 const LEDGER_COLUMNS =
     "minmax(0,2.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,0.8fr) minmax(0,0.9fr) 16px";
@@ -350,26 +350,18 @@ function AdminProductListingResults({
     if (listingsQuery.error && listings.length === 0) {
         return (
             <AdminStatePanel tone="error" title={t("adminProductListings.list.loadFailed")}>
-                <button
-                    type="button"
-                    onClick={() => listingsQuery.refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => listingsQuery.refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     }
     if (listings.length === 0) {
         return hasFilters(filters) ? (
             <AdminStatePanel tone="empty" title={t("adminProductListings.list.noMatches")}>
-                <button
-                    type="button"
-                    onClick={onClearFilters}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={onClearFilters} variant="secondary">
                     {t("adminCommon.filters.clearSearch")}
-                </button>
+                </Button>
             </AdminStatePanel>
         ) : (
             <AdminStatePanel tone="empty" title={t("adminProductListings.list.none")} />

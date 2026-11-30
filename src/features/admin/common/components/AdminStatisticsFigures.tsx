@@ -18,7 +18,7 @@ import {
 } from "@/features/admin/common/components/AdminStatistics.tsx";
 import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /**
@@ -323,14 +323,12 @@ export function AdminShareList({
                 ))}
             </ul>
             {collapsible && showAllLabel && (
-                <button
-                    type="button"
+                <Button
                     aria-expanded={expanded}
                     onClick={() => setExpanded((value) => !value)}
-                    className={cn(
-                        buttonVariants({ variant: "secondary", size: "sm" }),
-                        "self-start",
-                    )}
+                    variant="secondary"
+                    size="sm"
+                    className="self-start"
                 >
                     <span className="text-box-cap">
                         {expanded ? t("adminStatistics.showFewer") : showAllLabel(rows.length)}
@@ -340,7 +338,7 @@ export function AdminShareList({
                         className={cn("size-[13px]", expanded && "rotate-180")}
                         strokeWidth={1.9}
                     />
-                </button>
+                </Button>
             )}
         </>
     );

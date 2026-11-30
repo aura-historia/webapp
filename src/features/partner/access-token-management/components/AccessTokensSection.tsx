@@ -28,7 +28,7 @@ import {
 import { AccessTokenRow } from "./AccessTokenRow.tsx";
 import { ConnectedAppRow } from "./ConnectedAppRow.tsx";
 import { useClientNow } from "@/hooks/common/useClientNow.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 
@@ -145,13 +145,9 @@ export function AccessTokensSection({
                 titleKey="partnerAccessTokens.loadErrorHeading"
                 description={t("partnerAccessTokens.loadErrorDescription")}
             >
-                <button
-                    type="button"
-                    className={buttonVariants({ variant: "secondary" })}
-                    onClick={() => refetch()}
-                >
+                <Button variant="secondary" onClick={() => refetch()}>
                     {t("partnerDashboard.tryAgain")}
-                </button>
+                </Button>
             </PartnerStatePanel>
         );
     } else {
@@ -206,17 +202,14 @@ export function AccessTokensSection({
                     titleKey="partnerAccessTokens.personal.heading"
                     lead={t("partnerAccessTokens.personal.lead")}
                     aside={
-                        <button
-                            type="button"
-                            className={cn(
-                                buttonVariants({ variant: "primary" }),
-                                "w-full sm:w-auto",
-                            )}
+                        <Button
+                            variant="primary"
+                            className="w-full sm:w-auto"
                             onClick={() => setCreateOpen(true)}
                         >
                             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                             {t("partnerAccessTokens.create.open")}
-                        </button>
+                        </Button>
                     }
                     ruled
                 >
@@ -261,12 +254,9 @@ export function AccessTokensSection({
                                         {t("partnerAccessTokens.deleteAll.lead")}
                                     </p>
                                 </div>
-                                <button
-                                    type="button"
-                                    className={cn(
-                                        buttonVariants({ variant: "dangerOutline" }),
-                                        "w-full sm:w-auto",
-                                    )}
+                                <Button
+                                    variant="dangerOutline"
+                                    className="w-full sm:w-auto"
                                     disabled={actionsDisabled}
                                     onClick={() => setDeleteAllOpen(true)}
                                 >
@@ -276,7 +266,7 @@ export function AccessTokensSection({
                                         strokeWidth={1.7}
                                     />
                                     {t("partnerAccessTokens.deleteAll.openEllipsis")}
-                                </button>
+                                </Button>
                             </section>
                         </>
                     )}

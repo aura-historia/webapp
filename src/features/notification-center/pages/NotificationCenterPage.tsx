@@ -13,7 +13,7 @@ import {
 } from "@/features/notification-center/components/NotificationRow.tsx";
 import { groupNotificationsByDay } from "@/features/notification-center/lib/notificationUtils.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
@@ -216,11 +216,10 @@ export function NotificationCenterPage() {
                         </p>
                         <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-0 sm:flex sm:flex-wrap sm:gap-2.5">
                             {unseenCount > 0 && (
-                                <button
-                                    type="button"
+                                <Button
                                     onClick={() => markAllSeen.mutate()}
                                     disabled={markAllSeen.isPending}
-                                    className={buttonVariants({ variant: "secondary" })}
+                                    variant="secondary"
                                 >
                                     <CheckCheck
                                         aria-hidden="true"
@@ -228,7 +227,7 @@ export function NotificationCenterPage() {
                                         strokeWidth={1.8}
                                     />
                                     {t("notifications.markAllRead")}
-                                </button>
+                                </Button>
                             )}
                             <button
                                 type="button"

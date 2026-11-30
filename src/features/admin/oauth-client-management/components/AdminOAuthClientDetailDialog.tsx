@@ -15,7 +15,7 @@ import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
 import { useAdminOAuthClient, useDeleteAdminOAuthClient } from "../api/useAdminOAuthClients.ts";
 import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
@@ -77,13 +77,9 @@ export function AdminOAuthClientDetailDialog({
                     />
                     {query.error.message}
                 </span>
-                <button
-                    type="button"
-                    onClick={() => void query.refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={() => void query.refetch()} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                </button>
+                </Button>
             </div>
         );
     } else if (!client) {
@@ -173,23 +169,18 @@ export function AdminOAuthClientDetailDialog({
                     </p>
                 )}
                 <div className="flex flex-wrap justify-between gap-2.5">
-                    <button
-                        type="button"
-                        onClick={() => setConfirmDelete(true)}
-                        className={buttonVariants({ variant: "dangerOutline" })}
-                    >
+                    <Button onClick={() => setConfirmDelete(true)} variant="dangerOutline">
                         {t("adminOAuthClients.actions.delete")}
-                    </button>
-                    <button
-                        type="button"
+                    </Button>
+                    <Button
                         onClick={() => {
                             deletion.reset();
                             onEdit(client);
                         }}
-                        className={buttonVariants({ variant: "primary" })}
+                        variant="primary"
                     >
                         {t("adminOAuthClients.actions.edit")}
-                    </button>
+                    </Button>
                 </div>
             </>
         );
@@ -242,24 +233,22 @@ export function AdminOAuthClientDetailDialog({
                         </AlertDialogDescription>
                     </div>
                     <div className="flex flex-wrap justify-end gap-2.5">
-                        <button
-                            type="button"
+                        <Button
                             disabled={deletion.isPending}
                             onClick={() => setConfirmDelete(false)}
-                            className={buttonVariants({ variant: "secondary" })}
+                            variant="secondary"
                         >
                             {t("adminCommon.cancel")}
-                        </button>
-                        <button
-                            type="button"
+                        </Button>
+                        <Button
                             disabled={deletion.isPending}
                             aria-busy={deletion.isPending}
                             onClick={confirmDeletion}
-                            className={buttonVariants({ variant: "danger" })}
+                            variant="danger"
                         >
                             {deletion.isPending && <Spinner className="size-[15px]" />}
                             {t("adminOAuthClients.actions.delete")}
-                        </button>
+                        </Button>
                     </div>
                 </AlertDialogContent>
             </AlertDialog>

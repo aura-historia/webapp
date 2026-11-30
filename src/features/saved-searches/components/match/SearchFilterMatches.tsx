@@ -9,7 +9,7 @@ import { SearchFilterMatchCard } from "@/features/saved-searches/components/matc
 import { SECTION_HEADING_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
 import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
@@ -88,14 +88,10 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                 description={t("searchFilters.noMatches.description")}
             >
                 {onEdit && (
-                    <button
-                        type="button"
-                        onClick={onEdit}
-                        className={cn(buttonVariants({ variant: "secondary" }), "pr-5")}
-                    >
+                    <Button onClick={onEdit} variant="secondary" className="pr-5">
                         <Pencil aria-hidden="true" className="size-4" strokeWidth={1.7} />
                         {t("searchFilters.noMatches.editCta")}
-                    </button>
+                    </Button>
                 )}
             </StatePanel>
         );

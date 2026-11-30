@@ -60,7 +60,7 @@ import {
     useSearchOrigin,
 } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 const createNameSchema = (t: (key: string) => string) =>
     z.object({
@@ -208,17 +208,14 @@ function StepHeader({ step, title, description, optional = false, onClose }: Ste
                     {description}
                 </DialogDescription>
             </div>
-            <button
-                type="button"
+            <Button
                 aria-label={t("searchFilter.saveDialog.close")}
                 onClick={onClose}
-                className={cn(
-                    buttonVariants({ variant: "icon" }),
-                    "-mt-1.5 -mr-2.5 hidden size-10 text-ink-muted lg:inline-flex",
-                )}
+                variant="icon"
+                className="-mt-1.5 -mr-2.5 hidden size-10 text-ink-muted lg:inline-flex"
             >
                 <X aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
-            </button>
+            </Button>
         </div>
     );
 }
@@ -830,21 +827,18 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                 >
                                     {wizardTitle}
                                 </span>
-                                <button
-                                    type="button"
+                                <Button
                                     aria-label={t("searchFilter.saveDialog.close")}
                                     onClick={close}
-                                    className={cn(
-                                        buttonVariants({ variant: "icon" }),
-                                        "-mr-2.5 text-ink-muted",
-                                    )}
+                                    variant="icon"
+                                    className="-mr-2.5 text-ink-muted"
                                 >
                                     <X
                                         aria-hidden="true"
                                         className="size-[18px]"
                                         strokeWidth={1.8}
                                     />
-                                </button>
+                                </Button>
                             </div>
                             <div
                                 role="progressbar"
@@ -910,15 +904,11 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                         </SearchFilterFormProvider>
 
                         <div className="flex shrink-0 items-center justify-between gap-2.5 bg-surface-raised px-5 pt-3 pb-5 shadow-[inset_0_1px_0_var(--line-subtle)] lg:px-9 lg:py-4">
-                            <button
-                                type="button"
+                            <Button
                                 disabled={isPending}
                                 onClick={() => (step === 1 ? close() : goTo(step - 1))}
-                                className={cn(
-                                    buttonVariants({ variant: "secondary" }),
-                                    "pr-[18px]",
-                                    step === 1 && "pl-[18px]",
-                                )}
+                                variant="secondary"
+                                className={cn("pr-[18px]", step === 1 && "pl-[18px]")}
                             >
                                 {step > 1 && (
                                     <ArrowLeft
@@ -930,26 +920,22 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                 {step === 1
                                     ? t("searchFilter.saveDialog.cancelButton")
                                     : t("searchFilter.wizard.back")}
-                            </button>
+                            </Button>
                             <div className="flex items-center gap-2">
                                 {step < TOTAL_STEPS ? (
                                     <>
-                                        <button
-                                            type="button"
+                                        <Button
                                             onClick={handleSaveDirect}
                                             disabled={isPending || preparingLocation}
-                                            className={buttonVariants({ variant: "ghost" })}
+                                            variant="ghost"
                                         >
                                             {isPending && <Spinner />}
                                             {t("searchFilter.wizard.saveDirectly")}
-                                        </button>
-                                        <button
-                                            type="button"
+                                        </Button>
+                                        <Button
                                             onClick={handleNext}
-                                            className={cn(
-                                                buttonVariants({ variant: "primary" }),
-                                                "pr-[18px]",
-                                            )}
+                                            variant="primary"
+                                            className="pr-[18px]"
                                         >
                                             {t("searchFilter.wizard.next")}
                                             <ArrowRight
@@ -957,21 +943,18 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                                 className="size-3.5"
                                                 strokeWidth={1.8}
                                             />
-                                        </button>
+                                        </Button>
                                     </>
                                 ) : (
-                                    <button
-                                        type="button"
+                                    <Button
                                         onClick={handleSave}
                                         disabled={isPending || preparingLocation}
-                                        className={cn(
-                                            buttonVariants({ variant: "primary" }),
-                                            "px-6",
-                                        )}
+                                        variant="primary"
+                                        className="px-6"
                                     >
                                         {(isPending || preparingLocation) && <Spinner />}
                                         {t("searchFilter.wizard.saveFinal")}
-                                    </button>
+                                    </Button>
                                 )}
                             </div>
                         </div>

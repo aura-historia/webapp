@@ -13,8 +13,7 @@ import {
 } from "@/features/search/products/components/filters/LocationFilter.tsx";
 import { LocationInfo } from "@/features/search/products/components/filters/LocationInfo.tsx";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
-import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 type Props = {
     readonly location: SavedSearchLocation | undefined;
@@ -48,13 +47,13 @@ export function SearchFilterLocationStep({ location, onChange, origin, savedPoin
                 <p className="text-body-sm text-ink-secondary">
                     {t("searchFilter.location.unsupportedEdit")}
                 </p>
-                <button
-                    type="button"
+                <Button
                     onClick={() => onChange(undefined)}
-                    className={cn(buttonVariants({ variant: "secondary" }), "px-[18px]")}
+                    variant="secondary"
+                    className="px-[18px]"
                 >
                     {t("searchFilter.location.remove")}
-                </button>
+                </Button>
             </div>
         );
     }

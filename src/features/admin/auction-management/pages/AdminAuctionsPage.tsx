@@ -39,7 +39,7 @@ import {
     type AdminAuctionSortOrder,
     DEFAULT_ADMIN_AUCTION_SORT,
 } from "../lib/adminAuctionSearch.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 
 const LEDGER_COLUMNS =
     "minmax(0,2.2fr) minmax(0,1.1fr) minmax(0,0.7fr) minmax(0,0.9fr) minmax(0,0.8fr) 16px";
@@ -311,26 +311,18 @@ function AdminAuctionResults({
     if (auctionsQuery.error && auctions.length === 0) {
         return (
             <AdminStatePanel tone="error" title={t("adminAuctions.list.loadFailed")}>
-                <button
-                    type="button"
-                    onClick={() => auctionsQuery.refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => auctionsQuery.refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     }
     if (auctions.length === 0) {
         return hasFilters(filters) ? (
             <AdminStatePanel tone="empty" title={t("adminAuctions.list.noMatches")}>
-                <button
-                    type="button"
-                    onClick={onClearFilters}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={onClearFilters} variant="secondary">
                     {t("adminCommon.filters.clearSearch")}
-                </button>
+                </Button>
             </AdminStatePanel>
         ) : (
             <AdminStatePanel tone="empty" title={t("adminAuctions.list.none")}>

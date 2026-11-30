@@ -33,7 +33,7 @@ import { AdminProductListingAuctionFields } from "./AdminProductListingAuctionFi
 import { AdminProductListingImagesField } from "./AdminProductListingImagesField.tsx";
 import { FormField, FormFieldError, useLanguageNames } from "./AdminProductListingPresentation.tsx";
 import { AdminSegmentedControl } from "./AdminSegmentedControl.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { FIELD_LABEL_CLASS, Input, inputVariants } from "@/components/ui/field.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
@@ -183,25 +183,17 @@ export function AdminProductListingEditForm({
                     </p>
                     <div className="flex flex-wrap gap-2">
                         {editable && (
-                            <button
-                                type="button"
-                                onClick={keepDraft}
-                                className={buttonVariants({ variant: "primary", size: "sm" })}
-                            >
+                            <Button onClick={keepDraft} variant="primary" size="sm">
                                 <span className="text-box-cap">
                                     {t("adminProductListings.actions.keepDraft")}
                                 </span>
-                            </button>
+                            </Button>
                         )}
-                        <button
-                            type="button"
-                            onClick={discardDraft}
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
-                        >
+                        <Button onClick={discardDraft} variant="secondary" size="sm">
                             <span className="text-box-cap">
                                 {t("adminProductListings.actions.discardDraft")}
                             </span>
-                        </button>
+                        </Button>
                     </div>
                 </div>
             )}
@@ -268,23 +260,22 @@ export function AdminProductListingEditForm({
                             : t("adminProductListings.edit.noUnsaved")}
                     </output>
                     <span className="flex flex-wrap gap-2">
-                        <button
-                            type="button"
+                        <Button
                             disabled={busy || !hasChanges || stale}
                             onClick={discardDraft}
-                            className={buttonVariants({ variant: "secondary" })}
+                            variant="secondary"
                         >
                             {t("adminProductListings.actions.resetDraft")}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="submit"
                             disabled={locked || stale || !hasChanges}
                             aria-busy={busy}
-                            className={buttonVariants({ variant: "primary" })}
+                            variant="primary"
                         >
                             {busy && <Spinner className="size-[15px]" />}
                             {busy ? t("adminCommon.saving") : t("adminCommon.save")}
-                        </button>
+                        </Button>
                     </span>
                 </div>
             </div>

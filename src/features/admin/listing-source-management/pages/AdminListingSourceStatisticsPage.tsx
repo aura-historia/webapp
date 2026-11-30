@@ -46,7 +46,7 @@ import { ADMIN_PANEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminListingSourceOverview } from "../api/useAdminListingSourceOverview.ts";
 import { DEFAULT_ADMIN_LISTING_SOURCE_FILTERS } from "../lib/adminListingSourceSearch.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
@@ -286,15 +286,13 @@ function Breakdown({
                 })}
             </ul>
             {rows.length > COLLAPSED_ROWS && showAllLabel && (
-                <button
-                    type="button"
+                <Button
                     aria-expanded={expanded}
                     aria-controls={listId}
                     onClick={() => setExpanded((open) => !open)}
-                    className={cn(
-                        buttonVariants({ variant: "secondary", size: "sm" }),
-                        "self-start",
-                    )}
+                    variant="secondary"
+                    size="sm"
+                    className="self-start"
                 >
                     <span className="text-box-cap">
                         {expanded ? t("adminStatistics.listingSources.showFewer") : showAllLabel}
@@ -304,7 +302,7 @@ function Breakdown({
                         className={cn("size-[13px]", expanded && "rotate-180")}
                         strokeWidth={1.9}
                     />
-                </button>
+                </Button>
             )}
         </AdminStatPanel>
     );

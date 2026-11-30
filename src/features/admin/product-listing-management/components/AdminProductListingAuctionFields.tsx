@@ -12,7 +12,7 @@ import {
 import { cn } from "@/lib/utils.ts";
 import type { AdminProductListingFormValues } from "../lib/adminProductListingForm.ts";
 import { FormField, UtcLabel } from "./AdminProductListingPresentation.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Input, inputVariants } from "@/components/ui/field.tsx";
 import {
     PickerResults,
@@ -158,26 +158,26 @@ function AuctionMembership({
                     </p>
                 )}
                 <span className="flex flex-wrap gap-2">
-                    <button
-                        type="button"
+                    <Button
                         aria-expanded={open}
                         onClick={() => setChoosing((value) => !value)}
-                        className={buttonVariants({ variant: "secondary", size: "xs" })}
+                        variant="secondary"
+                        size="xs"
                     >
                         <span className="text-box-cap">
                             {t(pickerToggleKey(open, Boolean(current)))}
                         </span>
-                    </button>
+                    </Button>
                     {current && (
-                        <button
-                            type="button"
+                        <Button
                             onClick={() => auctionId.onChange("")}
-                            className={buttonVariants({ variant: "secondary", size: "xs" })}
+                            variant="secondary"
+                            size="xs"
                         >
                             <span className="text-box-cap">
                                 {t("adminProductListings.actions.detach")}
                             </span>
-                        </button>
+                        </Button>
                     )}
                 </span>
             </div>

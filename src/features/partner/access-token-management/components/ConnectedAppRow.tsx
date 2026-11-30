@@ -8,7 +8,7 @@ import { ACCESS_TOKEN_SCOPE_METADATA } from "@/data/internal/access-tokens/Acces
 import { cn, formatDateTime } from "@/lib/utils.ts";
 import type { ConnectedAppExpiry, ConnectedAppKind } from "../lib/connectedApps.ts";
 import { AccessTokenExpiry } from "./AccessTokenRow.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const VISIBLE_SCOPES = 3;
@@ -242,23 +242,17 @@ export function ConnectedAppRow({
                         <span className="text-ink-secondary">{description}</span>
                     </p>
                     <div className="flex basis-full justify-end gap-2.5 sm:basis-auto">
-                        <button
-                            type="button"
-                            className={cn(
-                                buttonVariants({ variant: "secondary" }),
-                                "flex-1 sm:flex-none",
-                            )}
+                        <Button
+                            variant="secondary"
+                            className="flex-1 sm:flex-none"
                             disabled={pending}
                             onClick={onCancel}
                         >
                             {t("partnerAccessTokens.delete.cancel")}
-                        </button>
-                        <button
-                            type="button"
-                            className={cn(
-                                buttonVariants({ variant: "danger" }),
-                                "flex-1 sm:flex-none",
-                            )}
+                        </Button>
+                        <Button
+                            variant="danger"
+                            className="flex-1 sm:flex-none"
                             disabled={pending}
                             onClick={onConfirm}
                         >
@@ -266,7 +260,7 @@ export function ConnectedAppRow({
                             {pending
                                 ? t("partnerAccessTokens.connectedApps.disconnect.pending")
                                 : t("partnerAccessTokens.connectedApps.disconnect.confirm")}
-                        </button>
+                        </Button>
                     </div>
                 </fieldset>
             )}

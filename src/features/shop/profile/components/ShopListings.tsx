@@ -14,7 +14,7 @@ import { SearchResultCardSkeleton } from "@/features/search/products/components/
 import { ShopListingSearch } from "@/features/shop/profile/components/ShopListingSearch.tsx";
 import { useShopProducts } from "@/features/shop/profile/hooks/useShopProducts.ts";
 import { SHOP_GRID_CLASS, SHOP_TEXT_LINK_CLASS } from "@/features/shop/profile/lib/shopStyles.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
@@ -146,13 +146,9 @@ function ListingsNoMatches({
             >
                 {t("shop.search.noMatches.searchAll")}
             </Link>
-            <button
-                type="button"
-                onClick={onShowAll}
-                className={buttonVariants({ variant: "secondary" })}
-            >
+            <Button onClick={onShowAll} variant="secondary">
                 {t("shop.search.showAll")}
-            </button>
+            </Button>
         </StatePanel>
     );
 }

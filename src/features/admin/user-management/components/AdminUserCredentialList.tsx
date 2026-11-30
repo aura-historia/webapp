@@ -17,7 +17,7 @@ import {
     getConnectedAppKind,
 } from "@/features/partner/access-token-management/lib/connectedApps.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const KNOWN_ORIGINS: ReadonlySet<string> = new Set<AccessTokenOrigin>([
@@ -87,15 +87,15 @@ export function AdminUserCredentialList({
         // The inline confirmation replaces its trigger.
         if (confirmation === key) return null;
         return (
-            <button
-                type="button"
+            <Button
                 disabled={disabled}
                 data-confirmation-trigger={key}
                 onClick={() => onAsk(key)}
-                className={buttonVariants({ variant: "secondary", size: "xs" })}
+                variant="secondary"
+                size="xs"
             >
                 <span className="text-box-cap">{t("adminUsers.security.actions.revokeToken")}</span>
-            </button>
+            </Button>
         );
     };
 

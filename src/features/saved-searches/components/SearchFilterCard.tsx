@@ -12,7 +12,7 @@ import {
     useSearchFilterCriteria,
 } from "@/features/saved-searches/hooks/useSearchFilterCriteria.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 
 type Props = {
     readonly filter: UserSearchFilter;
@@ -96,21 +96,18 @@ export function SearchFilterCard({
                         </p>
                     )}
                 </div>
-                <button
-                    type="button"
+                <Button
                     aria-label={t("searchFilters.pauseFilter", { name: filter.name })}
                     disabled={updateFilter.isPending}
                     onClick={() =>
                         updateFilter.mutate({ id: filter.id, patch: { state: "INACTIVE_BY_USER" } })
                     }
-                    className={cn(
-                        buttonVariants({ variant: "secondary" }),
-                        "h-10 px-3 text-[13px] sm:pr-3.5 sm:pl-3",
-                    )}
+                    variant="secondary"
+                    className="h-10 px-3 text-[13px] sm:pr-3.5 sm:pl-3"
                 >
                     <Pause aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
                     <span className="hidden sm:inline">{t("searchFilters.deactivate")}</span>
-                </button>
+                </Button>
             </div>
 
             {filter.enhancedSearchDescription && (
@@ -127,8 +124,7 @@ export function SearchFilterCard({
             </p>
 
             <div className="mt-auto flex items-center justify-between gap-2 border-t border-line-subtle pt-1">
-                <button
-                    type="button"
+                <Button
                     aria-pressed={filter.notifications}
                     disabled={updateFilter.isPending}
                     onClick={() =>
@@ -137,8 +133,8 @@ export function SearchFilterCard({
                             patch: { notifications: !filter.notifications },
                         })
                     }
+                    variant="ghost"
                     className={cn(
-                        buttonVariants({ variant: "ghost" }),
                         "-ml-2.5 h-10 px-2.5 text-[13px] font-normal",
                         filter.notifications ? "text-ink" : "text-ink-muted",
                     )}
@@ -151,7 +147,7 @@ export function SearchFilterCard({
                     {filter.notifications
                         ? t("searchFilters.emailAlertsOn")
                         : t("searchFilters.emailAlertsOff")}
-                </button>
+                </Button>
                 <div className="flex items-center gap-1">
                     <Link
                         to="/$lng/me/search-filter/$filterId"
@@ -255,20 +251,17 @@ export function SearchFilterRestingRow({
                         {t("searchFilters.upgradeToResume")}
                     </Link>
                 ) : (
-                    <button
-                        type="button"
+                    <Button
                         disabled={updateFilter.isPending}
                         onClick={() =>
                             updateFilter.mutate({ id: filter.id, patch: { state: "ACTIVE" } })
                         }
-                        className={cn(
-                            buttonVariants({ variant: "primary" }),
-                            "h-10 pr-4 pl-3 text-[13px]",
-                        )}
+                        variant="primary"
+                        className="h-10 pr-4 pl-3 text-[13px]"
                     >
                         <Play aria-hidden="true" className="size-[13px]" strokeWidth={1.8} />
                         {t("searchFilters.resume")}
-                    </button>
+                    </Button>
                 )}
                 <SearchFilterActionsMenu
                     canDuplicate={canDuplicate}

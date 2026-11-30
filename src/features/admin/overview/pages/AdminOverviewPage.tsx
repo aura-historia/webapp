@@ -23,7 +23,7 @@ import {
 import { cn } from "@/lib/utils.ts";
 import { useAdminOverview } from "../api/useAdminOverview.ts";
 import { AdminServiceStatusPanel } from "../components/AdminServiceStatusPanel.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { PAGE_TITLE_CLASS } from "@/components/common/PageHeader.tsx";
@@ -574,13 +574,9 @@ export function AdminOverviewPage({ language }: { readonly language: string }) {
         // Counters stay unavailable on failure; never substitute zero for an unknown value.
         content = (
             <AdminStatePanel tone="error" title={t("adminOverview.unavailable")}>
-                <button
-                    type="button"
-                    onClick={() => void overviewQuery.refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => void overviewQuery.refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     } else {

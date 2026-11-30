@@ -23,7 +23,7 @@ import {
     type ProviderDefaultLocationDialogMode,
     ProviderDefaultLocationDialog,
 } from "./ProviderDefaultLocationDialog.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
@@ -92,13 +92,9 @@ function DefaultLocationField({
                 <p className="text-meta text-oxblood">
                     {t("partnerListingSources.defaultLocation.loadError")}
                 </p>
-                <button
-                    type="button"
-                    onClick={() => void query.refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={() => void query.refetch()} variant="secondary" size="sm">
                     {t("partnerDashboard.tryAgain")}
-                </button>
+                </Button>
             </div>
         );
     } else if (!accessLost) {
@@ -455,13 +451,9 @@ function LocationMenu({
                 <p className="text-sm text-oxblood">
                     {t("partnerListingSources.defaultLocation.locationsError")}
                 </p>
-                <button
-                    type="button"
-                    onClick={() => void query.refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={() => void query.refetch()} variant="secondary" size="sm">
                     {t("partnerDashboard.tryAgain")}
-                </button>
+                </Button>
             </div>
         );
     } else if (query.isPending) {

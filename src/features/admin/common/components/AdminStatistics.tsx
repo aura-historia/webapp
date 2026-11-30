@@ -14,7 +14,7 @@ import {
 } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminStatisticsRequestError } from "@/features/admin/common/lib/adminStatisticsQuery.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /**
@@ -742,13 +742,9 @@ export function AdminStatisticsError({
     return (
         <AdminStatePanel tone="error" title={error.message}>
             {!forbidden && (
-                <button
-                    type="button"
-                    onClick={onRetry}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={onRetry} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             )}
         </AdminStatePanel>
     );

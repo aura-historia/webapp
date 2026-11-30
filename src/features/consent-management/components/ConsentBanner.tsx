@@ -10,7 +10,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 /** How long the banner fades out after a decision before it unmounts. */
 const LEAVE_DURATION_MS = 150;
@@ -197,17 +197,13 @@ export function ConsentBanner() {
                 </div>
 
                 <div className="flex flex-col gap-2.5 md:-mt-2 md:flex-row md:items-center md:justify-between md:gap-4 md:border-t md:border-line-subtle md:pt-5">
-                    <button
-                        type="button"
+                    <Button
                         onClick={() => decide(analyticsSelected, externalMapsSelected)}
-                        className={cn(
-                            buttonVariants({ variant: "secondary" }),
-                            "w-full md:inline-flex md:w-auto",
-                            !purposesOpen && "hidden",
-                        )}
+                        variant="secondary"
+                        className={cn("w-full md:inline-flex md:w-auto", !purposesOpen && "hidden")}
                     >
                         {t("consent.saveSelection")}
-                    </button>
+                    </Button>
                     <div className="grid grid-cols-2 gap-2.5 md:flex md:gap-3">
                         <button
                             type="button"

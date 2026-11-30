@@ -21,7 +21,7 @@ import {
 import { AuctionMetadataFields } from "../components/AuctionMetadataFields.tsx";
 import { AuctionFormActions, AuctionRequestAlert } from "../components/AuctionRecordParts.tsx";
 import { auctionMetadataSchema } from "../lib/auctionForm.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { BackLink } from "@/components/common/PageHeader.tsx";
@@ -79,13 +79,9 @@ export function AdminAuctionDetailPage({
                     {t("adminAuctions.actions.allAuctions")}
                 </Link>
                 {!forbidden && (
-                    <button
-                        type="button"
-                        onClick={() => auctionQuery.refetch()}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={() => auctionQuery.refetch()} variant="secondary">
                         {t("adminCommon.retry")}
-                    </button>
+                    </Button>
                 )}
             </AdminStatePanel>
         );
@@ -169,18 +165,16 @@ function AdminAuctionUpdateForm({
                         <p className="text-sm leading-normal">
                             {t("adminAuctions.errors.changedElsewhere")}
                         </p>
-                        <button
-                            type="button"
+                        <Button
                             onClick={() => void reloadLatest()}
-                            className={cn(
-                                buttonVariants({ variant: "secondary", size: "sm" }),
-                                "self-start",
-                            )}
+                            variant="secondary"
+                            size="sm"
+                            className="self-start"
                         >
                             <span className="text-box-cap">
                                 {t("adminAuctions.actions.loadLatest")}
                             </span>
-                        </button>
+                        </Button>
                     </div>
                 ) : (
                     updateAuction.error && <AuctionRequestAlert error={updateAuction.error} />

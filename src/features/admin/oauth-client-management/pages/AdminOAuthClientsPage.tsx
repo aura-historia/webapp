@@ -30,7 +30,7 @@ import { AdminOAuthClientDetailDialog } from "../components/AdminOAuthClientDeta
 import { AdminOAuthClientFormDialog } from "../components/AdminOAuthClientFormDialog.tsx";
 import { hasAdminOAuthClientFilters } from "../lib/adminOAuthClientSearch.ts";
 import { formatAdminDay } from "@/features/admin/common/lib/adminDates.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { formatNumber } from "@/lib/utils.ts";
 
 const LEDGER_COLUMNS = "minmax(0,1.8fr) minmax(0,2fr) minmax(0,0.8fr) 16px";
@@ -57,27 +57,19 @@ export function AdminOAuthClientsPage({
         setFormOpen(true);
     };
     const createAction = (
-        <button
-            type="button"
-            onClick={openCreate}
-            className={buttonVariants({ variant: "primary" })}
-        >
+        <Button onClick={openCreate} variant="primary">
             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
             {t("adminOAuthClients.actions.create")}
-        </button>
+        </Button>
     );
 
     let content: ReactNode;
     if (query.error && clients.length === 0) {
         content = (
             <AdminStatePanel tone="error" title={t("adminOAuthClients.states.error")}>
-                <button
-                    type="button"
-                    onClick={() => void query.refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => void query.refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     } else if (query.isPending) {
@@ -85,13 +77,9 @@ export function AdminOAuthClientsPage({
     } else if (clients.length === 0) {
         content = hasAdminOAuthClientFilters(filters) ? (
             <AdminStatePanel tone="empty" title={t("adminOAuthClients.states.noMatches")}>
-                <button
-                    type="button"
-                    onClick={() => onFiltersChange({})}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => onFiltersChange({})} variant="secondary">
                     {t("adminCommon.filters.clearSearch")}
-                </button>
+                </Button>
             </AdminStatePanel>
         ) : (
             <AdminStatePanel tone="empty" title={t("adminOAuthClients.states.empty")}>

@@ -49,7 +49,7 @@ import {
     type AdminContentNoticeRouteSearch,
     adminContentNoticeFiltersOf,
 } from "../lib/adminContentNoticeSearch.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 const COLUMNS = "minmax(0, 2.4fr) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 0.9fr) 16px";
 
@@ -132,23 +132,15 @@ export function AdminContentNoticesPage({
     if (error && notices.length === 0) {
         content = filterRejected ? (
             <AdminStatePanel tone="error" title={t("adminContentNotices.errors.filterRejected")}>
-                <button
-                    type="button"
-                    onClick={resetFilters}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={resetFilters} variant="secondary">
                     {t("adminCommon.filters.clearSearch")}
-                </button>
+                </Button>
             </AdminStatePanel>
         ) : (
             <AdminStatePanel tone="error" title={t("adminContentNotices.loadFailed")}>
-                <button
-                    type="button"
-                    onClick={() => refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     } else if (isPending) {
@@ -163,13 +155,9 @@ export function AdminContentNoticesPage({
                 )}
             >
                 {hasFilters && (
-                    <button
-                        type="button"
-                        onClick={resetFilters}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={resetFilters} variant="secondary">
                         {t("adminCommon.filters.clearSearch")}
-                    </button>
+                    </Button>
                 )}
             </AdminStatePanel>
         );

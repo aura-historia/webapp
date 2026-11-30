@@ -36,7 +36,7 @@ import {
 } from "../lib/adminListingSourceSearch.ts";
 import { formatAdminDay } from "@/features/admin/common/lib/adminDates.ts";
 import { cn, formatNumber } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 const LEDGER_COLUMNS =
     "minmax(0,2fr) minmax(0,0.9fr) minmax(0,1.3fr) minmax(0,0.8fr) minmax(0,0.8fr) 16px";
@@ -83,14 +83,10 @@ export function AdminListingSourcesPage({
 
     const openCreate = () => setForm({ open: true });
     const createAction = (
-        <button
-            type="button"
-            onClick={openCreate}
-            className={buttonVariants({ variant: "primary" })}
-        >
+        <Button onClick={openCreate} variant="primary">
             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
             {t("adminListingSources.actions.create")}
-        </button>
+        </Button>
     );
     const resetFilters = () => onFiltersChange({ ...DEFAULT_ADMIN_LISTING_SOURCE_FILTERS });
 
@@ -98,13 +94,9 @@ export function AdminListingSourcesPage({
     if (query.error && sources.length === 0) {
         content = (
             <AdminStatePanel tone="error" title={t("adminListingSources.states.error")}>
-                <button
-                    type="button"
-                    onClick={() => void query.refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => void query.refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     } else if (query.isPending) {
@@ -112,13 +104,9 @@ export function AdminListingSourcesPage({
     } else if (sources.length === 0) {
         content = filtered ? (
             <AdminStatePanel tone="empty" title={t("adminListingSources.states.noMatches")}>
-                <button
-                    type="button"
-                    onClick={resetFilters}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={resetFilters} variant="secondary">
                     {t("adminCommon.filters.clearSearch")}
-                </button>
+                </Button>
             </AdminStatePanel>
         ) : (
             <AdminStatePanel tone="empty" title={t("adminListingSources.states.empty")}>

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 interface CopyTextButtonProps {
     readonly text: string;
@@ -39,11 +39,11 @@ export function CopyTextButton({
 
     return (
         <>
-            <button
-                type="button"
+            <Button
                 onClick={copy}
                 aria-label={copied ? copiedLabel : label}
-                className={cn(buttonVariants({ variant: "secondary" }), className)}
+                variant="secondary"
+                className={cn(className)}
             >
                 <Icon aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                 <span aria-hidden="true">
@@ -51,7 +51,7 @@ export function CopyTextButton({
                         ? t("common.clipboard.copied")
                         : (idleText ?? t("common.clipboard.copy"))}
                 </span>
-            </button>
+            </Button>
             {/* Announced once, outside the button whose name it would otherwise repeat. */}
             <span role="status" className="sr-only">
                 {copied ? copiedLabel : ""}

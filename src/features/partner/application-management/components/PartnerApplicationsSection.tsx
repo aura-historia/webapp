@@ -20,7 +20,7 @@ import { usePartnerApplications } from "../api/usePartnerApplications.ts";
 import { PartnerApplicationCreateDialog } from "./PartnerApplicationCreateDialog.tsx";
 import { PartnerApplicationDetailDialog } from "./PartnerApplicationDetailDialog.tsx";
 import { PartnerApplicationRow } from "./PartnerApplicationRow.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const SKELETON_IDS = ["first", "second", "third"] as const;
@@ -51,14 +51,10 @@ export function PartnerApplicationsSection({
     const providerNames = useProviderNames(sources);
 
     const newApplicationButton = (
-        <button
-            type="button"
-            className={buttonVariants({ variant: "primary" })}
-            onClick={() => setCreateOpen(true)}
-        >
+        <Button variant="primary" onClick={() => setCreateOpen(true)}>
             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
             {t("partnerApplications.create.open")}
-        </button>
+        </Button>
     );
 
     let content: ReactNode;
@@ -71,13 +67,9 @@ export function PartnerApplicationsSection({
                 titleKey="partnerApplications.loadErrorHeading"
                 description={t("partnerApplications.loadErrorDescription")}
             >
-                <button
-                    type="button"
-                    className={buttonVariants({ variant: "secondary" })}
-                    onClick={() => refetch()}
-                >
+                <Button variant="secondary" onClick={() => refetch()}>
                     {t("partnerDashboard.tryAgain")}
-                </button>
+                </Button>
             </PartnerStatePanel>
         );
     } else if (applications.length === 0) {

@@ -29,7 +29,7 @@ import {
     useRevokeAdminPartnershipMembership,
 } from "../api/useAdminPartnerships.ts";
 import { AdminConflictNotice, AdminErrorLine } from "./AdminConflictNotice.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
@@ -96,13 +96,9 @@ export function AdminPartnershipDetailDialog({
             {partnershipId && !detailQuery.data && detailQuery.error && (
                 <div className="flex flex-wrap items-center justify-between gap-3.5">
                     <AdminErrorLine message={detailQuery.error.message} className="text-sm" />
-                    <button
-                        type="button"
-                        onClick={() => detailQuery.refetch()}
-                        className={buttonVariants({ variant: "secondary", size: "sm" })}
-                    >
+                    <Button onClick={() => detailQuery.refetch()} variant="secondary" size="sm">
                         <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                    </button>
+                    </Button>
                 </div>
             )}
             {partnershipId && !detailQuery.data && !detailQuery.error && (
@@ -286,21 +282,21 @@ function ReferenceRows({
                             <code className="min-w-0 truncate font-mono text-xs text-ink-secondary">
                                 {id}
                             </code>
-                            <button
+                            <Button
                                 ref={(element) => {
                                     if (element) revokeButtons.current.set(id, element);
                                     else revokeButtons.current.delete(id);
                                 }}
-                                type="button"
                                 disabled={disabled}
                                 aria-label={revokeLabel(id)}
                                 onClick={() => setAsking(id)}
-                                className={buttonVariants({ variant: "secondary", size: "xs" })}
+                                variant="secondary"
+                                size="xs"
                             >
                                 <span className="text-box-cap">
                                     {t("adminPartnerships.actions.revoke")}
                                 </span>
-                            </button>
+                            </Button>
                         </>
                     )}
                 </li>
@@ -332,15 +328,16 @@ function RowConfirm({
         >
             <span className="text-meta text-oxblood">{text}</span>
             <span className="flex gap-1.5">
-                <button
+                <Button
                     ref={cancelButton}
-                    type="button"
                     disabled={pending}
                     onClick={onCancel}
-                    className={cn(buttonVariants({ variant: "secondary", size: "xs" }), "px-3")}
+                    variant="secondary"
+                    size="xs"
+                    className="px-3"
                 >
                     <span className="text-box-cap">{t("adminCommon.cancel")}</span>
-                </button>
+                </Button>
                 <button
                     type="button"
                     disabled={pending}
@@ -584,26 +581,26 @@ function SourcesInset({ partnership }: { readonly partnership: AdminPartnershipD
                     </span>
                 </output>
                 <div className="flex flex-wrap gap-2">
-                    <button
-                        type="button"
+                    <Button
                         disabled={pending}
                         onClick={() => void run("grant")}
-                        className={buttonVariants({ variant: "primary", size: "sm" })}
+                        variant="primary"
+                        size="sm"
                     >
                         <span className="text-box-cap">
                             {t("adminPartnerships.actions.grantSource")}
                         </span>
-                    </button>
-                    <button
-                        type="button"
+                    </Button>
+                    <Button
                         disabled={pending}
                         onClick={() => void run("revoke")}
-                        className={buttonVariants({ variant: "secondary", size: "sm" })}
+                        variant="secondary"
+                        size="sm"
                     >
                         <span className="text-box-cap">
                             {t("adminPartnerships.actions.revokeSource")}
                         </span>
-                    </button>
+                    </Button>
                 </div>
             </div>
         );
@@ -705,16 +702,15 @@ function DissolveBlock({
             <h3 className={cn(ADMIN_SECTION_TITLE_CLASS, "text-[22px] text-oxblood")}>
                 {t("adminPartnerships.dissolution.title")}
             </h3>
-            <button
-                type="button"
+            <Button
                 onClick={() => {
                     dissolve.reset();
                     setConfirming(true);
                 }}
-                className={buttonVariants({ variant: "dangerOutline" })}
+                variant="dangerOutline"
             >
                 {t("adminPartnerships.actions.dissolve")}
-            </button>
+            </Button>
             <ConfirmDialog
                 open={confirming}
                 onOpenChange={setConfirming}

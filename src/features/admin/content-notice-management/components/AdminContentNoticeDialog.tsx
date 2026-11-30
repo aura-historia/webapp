@@ -35,7 +35,7 @@ import {
     CONTENT_NOTICE_ROLE_KEY,
     CONTENT_NOTICE_STATE,
 } from "../lib/adminContentNoticePresentation.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
@@ -148,13 +148,9 @@ function DialogContent({
                 className="min-h-0 py-6"
                 title={t("adminContentNotices.errors.missing")}
             >
-                <button
-                    type="button"
-                    onClick={onClose}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={onClose} variant="secondary">
                     {t("adminContentNotices.detail.back")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     }
@@ -162,13 +158,9 @@ function DialogContent({
         return (
             <div className="flex flex-wrap items-center justify-between gap-3.5">
                 <AdminErrorLine message={error.message} className="text-sm" />
-                <button
-                    type="button"
-                    onClick={onRetry}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={onRetry} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                </button>
+                </Button>
             </div>
         );
     }

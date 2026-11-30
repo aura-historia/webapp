@@ -18,7 +18,7 @@ import { AdminProductListingEditForm } from "../components/AdminProductListingEd
 import { AdminProductListingLifecycleAction } from "../components/AdminProductListingLifecycleAction.tsx";
 import { lifecycleTone, UtcDateTime } from "../components/AdminProductListingPresentation.tsx";
 import { toHttpUrl } from "../lib/adminProductListingForm.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { BackLink } from "@/components/common/PageHeader.tsx";
 
@@ -78,13 +78,9 @@ export function AdminProductListingDetailPage({
                     {t("adminProductListings.actions.allListings")}
                 </Link>
                 {!accessLost && (
-                    <button
-                        type="button"
-                        onClick={() => listingQuery.refetch()}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={() => listingQuery.refetch()} variant="secondary">
                         {t("adminCommon.retry")}
-                    </button>
+                    </Button>
                 )}
             </AdminStatePanel>
         );

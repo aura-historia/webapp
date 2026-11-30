@@ -10,7 +10,7 @@ import { PartyLocationWorkspace } from "@/features/party-locations/components/Pa
 import { useManagedParties } from "../api/useManagedParties.ts";
 import { PartnerLocationsPublicNote } from "../components/PartnerLocationsPublicNote.tsx";
 import { PartnerOrganizationBar } from "../components/PartnerOrganizationBar.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /**
@@ -55,13 +55,9 @@ export function PartnerLocationsPage() {
                 titleKey="partnerLocations.loadErrorHeading"
                 description={t("partnerLocations.loadError")}
             >
-                <button
-                    type="button"
-                    className={buttonVariants({ variant: "secondary" })}
-                    onClick={managed.retry}
-                >
+                <Button variant="secondary" onClick={managed.retry}>
                     {t("partnerDashboard.tryAgain")}
-                </button>
+                </Button>
             </PartnerStatePanel>
         );
     } else if (!partyId) {
@@ -109,13 +105,9 @@ export function PartnerLocationsPage() {
                             titleKey="partnerLocations.accessEndedHeading"
                             description={t("partnerLocations.accessEndedDescription")}
                         >
-                            <button
-                                type="button"
-                                className={buttonVariants({ variant: "secondary" })}
-                                onClick={backToOrganizations}
-                            >
+                            <Button variant="secondary" onClick={backToOrganizations}>
                                 {t("partnerLocations.backToOrganizations")}
-                            </button>
+                            </Button>
                         </PartnerStatePanel>
                     }
                 />

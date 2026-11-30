@@ -21,7 +21,7 @@ import {
     useSetPartyLocationManagementGrant,
 } from "../api/usePartyLocationManagers.ts";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
 
@@ -188,13 +188,9 @@ function PartyLocationManagerList({
         content = (
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3.5">
                 <AdminErrorLine message={managersQuery.error.message} className="text-sm" />
-                <button
-                    type="button"
-                    onClick={() => managersQuery.refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={() => managersQuery.refetch()} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                </button>
+                </Button>
             </div>
         );
     } else if (managers.length === 0) {
@@ -268,17 +264,17 @@ function PartyLocationManagerItem({
                     </span>
                 )}
                 {manager.hasExplicitGrant && (
-                    <button
-                        type="button"
+                    <Button
                         disabled={disabled}
                         aria-label={t("adminParties.locationAccess.revokeFor", { user: name })}
                         onClick={onRevoke}
-                        className={buttonVariants({ variant: "secondary", size: "xs" })}
+                        variant="secondary"
+                        size="xs"
                     >
                         <span className="text-box-cap">
                             {t("adminParties.locationAccess.confirmRevokeButton")}
                         </span>
-                    </button>
+                    </Button>
                 )}
             </div>
         </li>
@@ -311,13 +307,9 @@ function SelectedUserAccess({
         return (
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <AdminErrorLine message={accessQuery.error.message} className="text-sm" />
-                <button
-                    type="button"
-                    onClick={() => accessQuery.refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={() => accessQuery.refetch()} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                </button>
+                </Button>
             </div>
         );
     }
@@ -336,23 +328,23 @@ function SelectedUserAccess({
                 {t(`adminParties.locationAccess.status.${statusKey}`)}
             </output>
             {hasExplicitGrant ? (
-                <button
-                    type="button"
+                <Button
                     disabled={disabled || accessQuery.isFetching}
                     onClick={() => onRequest(false)}
-                    className={cn(buttonVariants({ variant: "dangerOutline" }), "self-start")}
+                    variant="dangerOutline"
+                    className="self-start"
                 >
                     {t("adminParties.locationAccess.confirmRevokeButton")}
-                </button>
+                </Button>
             ) : (
-                <button
-                    type="button"
+                <Button
                     disabled={disabled || accessQuery.isFetching}
                     onClick={() => onRequest(true)}
-                    className={cn(buttonVariants({ variant: "primary" }), "self-start")}
+                    variant="primary"
+                    className="self-start"
                 >
                     {t("adminParties.locationAccess.confirmGrantButton")}
-                </button>
+                </Button>
             )}
         </>
     );

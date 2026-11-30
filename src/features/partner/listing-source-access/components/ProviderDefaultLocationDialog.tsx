@@ -36,7 +36,7 @@ import {
     useProviderLocationDefault,
 } from "../api/useProviderLocationDefault.ts";
 import { useOperatorLocations } from "../api/useOperatorLocations.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
@@ -246,13 +246,9 @@ function AccessEnded({ onDone }: { readonly onDone: () => void }) {
             <p className="text-body-sm text-ink-secondary">
                 {t(`partnerListingSources.defaultLocation.accessEndedDescription`)}
             </p>
-            <button
-                type="button"
-                onClick={onDone}
-                className={buttonVariants({ variant: "secondary" })}
-            >
+            <Button onClick={onDone} variant="secondary">
                 {t("partnerDashboard.close")}
-            </button>
+            </Button>
         </div>
     );
 }
@@ -281,24 +277,18 @@ function StaleBlock({
                 {message}
             </p>
             <div className="flex flex-wrap justify-end gap-2">
-                <button
-                    type="button"
-                    onClick={onDiscard}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={onDiscard} variant="secondary" size="sm">
                     {discardLabel}
-                </button>
+                </Button>
                 {onKeep && (
-                    <button
-                        type="button"
+                    <Button
                         onClick={onKeep}
-                        className={cn(
-                            buttonVariants({ variant: "secondary", size: "sm" }),
-                            "bg-ink text-surface shadow-none hover:enabled:bg-ink",
-                        )}
+                        variant="secondary"
+                        size="sm"
+                        className="bg-ink text-surface shadow-none hover:enabled:bg-ink"
                     >
                         {keepLabel}
-                    </button>
+                    </Button>
                 )}
             </div>
         </div>
@@ -330,14 +320,9 @@ function Footer({
                 {t(`partnerListingSources.defaultLocation.dialog.revision`, { revision })}
             </span>
             <div className="flex w-full flex-wrap gap-2 sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none">
-                <button
-                    type="button"
-                    onClick={onCancel}
-                    disabled={pending}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={onCancel} disabled={pending} variant="secondary">
                     {t(`partnerListingSources.defaultLocation.actions.cancel`)}
-                </button>
+                </Button>
                 <button
                     type={onConfirm ? "button" : "submit"}
                     onClick={onConfirm}

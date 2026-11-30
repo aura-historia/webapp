@@ -3,13 +3,11 @@ import { useId } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import type { ContentNoticeTarget } from "@/features/content-notice/lib/contentNoticeTarget.ts";
-import {
-    OPTION_CARD_CLASS,
-    RADIO_CLASS,
-} from "@/features/content-notice/lib/contentNoticeStyles.ts";
+import { OPTION_CARD_CLASS } from "@/features/content-notice/lib/contentNoticeStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { Radio } from "@/components/ui/radio.tsx";
 
 type ContentNoticeTargetCardProps = {
     readonly target: ContentNoticeTarget;
@@ -137,13 +135,7 @@ function ScopeOption({
     const descriptionId = useId();
     return (
         <label className={OPTION_CARD_CLASS}>
-            <input
-                type="radio"
-                value={value}
-                {...field}
-                aria-describedby={descriptionId}
-                className={RADIO_CLASS}
-            />
+            <Radio value={value} {...field} aria-describedby={descriptionId} className="mt-px" />
             <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="text-sm leading-[1.375] font-medium">{label}</span>
                 <span id={descriptionId} className="text-xs leading-normal text-ink-muted">

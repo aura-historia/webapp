@@ -20,7 +20,7 @@ import {
     useRestoreAdminProductListing,
     useWithdrawAdminProductListing,
 } from "../api/useAdminProductListings.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 
 type LifecycleAction = "withdraw" | "restore";
@@ -151,13 +151,12 @@ export function AdminProductListingLifecycleAction({
                                     {t("adminCommon.cancel")}
                                 </AlertDialogCancel>
                                 {/* A plain button keeps the dialog open until the request settles. */}
-                                <button
-                                    type="button"
+                                <Button
                                     disabled={pending}
                                     aria-busy={pending}
                                     onClick={() => void confirm()}
+                                    variant="primary"
                                     className={cn(
-                                        buttonVariants({ variant: "primary" }),
                                         confirmation.action === "withdraw" &&
                                             "bg-oxblood text-on-oxblood",
                                     )}
@@ -166,7 +165,7 @@ export function AdminProductListingLifecycleAction({
                                     {t(
                                         `adminProductListings.lifecycle.${confirmation.action}Confirm`,
                                     )}
-                                </button>
+                                </Button>
                             </AlertDialogFooter>
                         </>
                     )}
