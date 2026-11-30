@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Search, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useId, useState } from "react";
 import { useController, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -11,11 +11,13 @@ import {
 } from "@/features/admin/auction-management/api/useAdminAuctions.ts";
 import { cn } from "@/lib/utils.ts";
 import type { AdminProductListingFormValues } from "../lib/adminProductListingForm.ts";
-import { PickerState } from "./AdminPickerState.tsx";
 import { FormField, UtcLabel } from "./AdminProductListingPresentation.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Input, inputVariants } from "@/components/ui/field.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
+import {
+    PickerResults,
+    PickerSearchField,
+} from "@/features/admin/common/components/AdminEntityPicker.tsx";
 
 const SEARCH_DEBOUNCE_MS = 350;
 const AUCTION_PICKER_PAGE_SIZE = 10;
@@ -243,133 +245,56 @@ function AuctionPicker({
         size: AUCTION_PICKER_PAGE_SIZE,
     });
     const auctions = auctionsQuery.data?.pages.flatMap((page) => page.items) ?? [];
-    // Results for an older search term must never be offered for the current one.
-    const settling = auctionsQuery.isPending || debouncedSearch !== search.trim();
-    const pickerState = auctionPickerState(settling, Boolean(auctionsQuery.error), auctions.length);
 
     return (
         <div className={cn(ADMIN_PANEL_CLASS, "flex flex-col gap-4 p-5 sm:p-6")}>
-            <div className="relative">
-                <label htmlFor={searchId} className="sr-only">
-                    {t("adminProductListings.auctionSearch.label")}
-                </label>
-                <Search
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-[13px] left-3.5 size-[17px] text-ink-muted"
-                    strokeWidth={1.8}
-                />
-                <input
-                    id={searchId}
-                    type="search"
-                    autoComplete="off"
-                    spellCheck={false}
-                    placeholder={t("adminProductListings.auctionSearch.placeholder")}
-                    value={search}
-                    onChange={(event) => setSearch(event.currentTarget.value)}
-                    className={cn(inputVariants(), "pl-[42px]")}
-                />
-            </div>
-            {pickerState === "loading" && (
-                <PickerState>
-                    <Spinner className="size-[15px]" />
-                    {t("adminProductListings.auctionSearch.loading")}
-                </PickerState>
-            )}
-            {pickerState === "error" && (
-                <PickerState
-                    error
-                    action={
-                        <button
-                            type="button"
-                            onClick={() => auctionsQuery.refetch()}
-                            className={buttonVariants({ variant: "secondary", size: "xs" })}
-                        >
-                            <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                        </button>
-                    }
-                >
-                    {auctionsQuery.error?.message}
-                </PickerState>
-            )}
-            {pickerState === "empty" && (
-                <PickerState>{t("adminProductListings.auctionSearch.empty")}</PickerState>
-            )}
-            {pickerState === "results" && (
-                <>
-                    <ul
-                        aria-label={t("adminProductListings.auctionSearch.results")}
-                        className="border-t border-line"
-                    >
-                        {auctions.map((auction) => (
-                            <li key={auction.auctionId}>
-                                <button
-                                    type="button"
-                                    onClick={() => onSelect(auction.auctionId)}
-                                    className={cn(
-                                        "flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 border-b border-line-subtle px-2 py-2.5 text-left hover:bg-surface-sunken",
-                                        "focus-ring",
-                                    )}
-                                >
-                                    <span className="flex min-w-0 flex-col gap-0.5">
-                                        {auction.name ? (
-                                            <span
-                                                lang={auction.name.language}
-                                                className="text-sm font-medium break-words"
-                                            >
-                                                {auction.name.text}
-                                            </span>
-                                        ) : (
-                                            <span className="text-sm text-ink-muted italic">
-                                                {t("adminProductListings.auctionSearch.noName")}
-                                            </span>
-                                        )}
-                                        <span className="font-mono text-[11px] break-all text-ink-secondary">
-                                            {auction.sourceAuctionId} · {auction.auctionId}
-                                        </span>
-                                    </span>
-                                    <span
-                                        aria-hidden="true"
-                                        className="font-mono text-legend text-ink-muted uppercase"
-                                    >
-                                        {t("adminProductListings.auctionSearch.select")}
-                                    </span>
-                                </button>
-                            </li>
-                        ))}
-                    </ul>
-                    {auctionsQuery.hasNextPage && (
-                        <button
-                            type="button"
-                            disabled={auctionsQuery.isFetchingNextPage}
-                            onClick={() => auctionsQuery.fetchNextPage()}
-                            className={cn(
-                                buttonVariants({ variant: "secondary", size: "sm" }),
-                                "self-center",
-                            )}
-                        >
-                            <span className="text-box-cap">
-                                {auctionsQuery.isFetchingNextPage
-                                    ? t("adminCommon.loading")
-                                    : t("adminProductListings.auctionSearch.loadMore")}
+            <PickerSearchField
+                id={searchId}
+                aria-label={t("adminProductListings.auctionSearch.label")}
+                placeholder={t("adminProductListings.auctionSearch.placeholder")}
+                value={search}
+                onChange={(event) => setSearch(event.currentTarget.value)}
+            />
+            <PickerResults
+                search={{
+                    items: auctions,
+                    // Results for an older search term must never be offered for the current one.
+                    settling: auctionsQuery.isPending || debouncedSearch !== search.trim(),
+                    error: auctionsQuery.error?.message,
+                    onRetry: () => void auctionsQuery.refetch(),
+                    hasNextPage: auctionsQuery.hasNextPage,
+                    isFetchingNextPage: auctionsQuery.isFetchingNextPage,
+                    fetchNextPage: () => void auctionsQuery.fetchNextPage(),
+                }}
+                label={t("adminProductListings.auctionSearch.results")}
+                loadingText={t("adminProductListings.auctionSearch.loading")}
+                emptyText={t("adminProductListings.auctionSearch.empty")}
+                loadMoreLabel={t("adminProductListings.auctionSearch.loadMore")}
+                selectLabel={t("adminProductListings.auctionSearch.select")}
+                getKey={(auction) => auction.auctionId}
+                renderItem={(auction) => (
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                        {auction.name ? (
+                            <span
+                                lang={auction.name.language}
+                                className="text-sm font-medium break-words"
+                            >
+                                {auction.name.text}
                             </span>
-                        </button>
-                    )}
-                </>
-            )}
+                        ) : (
+                            <span className="text-sm text-ink-muted italic">
+                                {t("adminProductListings.auctionSearch.noName")}
+                            </span>
+                        )}
+                        <span className="font-mono text-[11px] break-all text-ink-secondary">
+                            {auction.sourceAuctionId} · {auction.auctionId}
+                        </span>
+                    </span>
+                )}
+                onPick={(auction) => onSelect(auction.auctionId)}
+            />
         </div>
     );
-}
-
-/** Which of the picker's mutually exclusive states to show. */
-function auctionPickerState(
-    settling: boolean,
-    failed: boolean,
-    count: number,
-): "loading" | "error" | "empty" | "results" {
-    if (settling) return "loading";
-    if (failed && count === 0) return "error";
-    if (count === 0) return "empty";
-    return "results";
 }
 
 function pickerToggleKey(open: boolean, assigned: boolean): string {

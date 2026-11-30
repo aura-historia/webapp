@@ -21,7 +21,7 @@ import {
 import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import { TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import {
     Field,
     FIELD_ERROR_CLASS,
@@ -29,9 +29,9 @@ import {
     Input,
     inputVariants,
 } from "@/components/ui/field.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
+import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
 
 /*
  * The shared directory used by every admin list page (board "Admin · Directory"): toolbar with
@@ -913,25 +913,18 @@ export function AdminLoadMore({
                     <p role="alert" className="text-meta text-oxblood">
                         {t("adminCommon.loadMoreFailed")}
                     </p>
-                    <button
-                        type="button"
-                        onClick={onLoadMore}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button variant="secondary" onClick={onLoadMore}>
                         {t("adminCommon.retry")}
-                    </button>
+                    </Button>
                 </div>
             )}
             {more && (
-                <button
-                    type="button"
-                    onClick={onLoadMore}
-                    disabled={isFetchingNextPage}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
-                    {isFetchingNextPage && <Spinner className="size-[15px]" />}
-                    {isFetchingNextPage ? t("adminCommon.loading") : label}
-                </button>
+                <LoadMoreButton
+                    hasNextPage={hasNextPage}
+                    isFetchingNextPage={isFetchingNextPage}
+                    onLoadMore={onLoadMore}
+                    label={label}
+                />
             )}
             {!failed && !more && (
                 <output className="flex items-center gap-2.5 text-sm text-ink-secondary">

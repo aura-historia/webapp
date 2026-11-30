@@ -11,6 +11,7 @@ import { formatPartyLocationPlace } from "../lib/partyLocationSummary.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
 
 /**
  * Chooses one active location of a Party, for example as a listing-source default. Retired
@@ -101,23 +102,15 @@ export function PartyLocationSelector({
                         </label>
                     );
                 })}
-                {query.hasNextPage && (
-                    <button
-                        type="button"
-                        disabled={query.isFetchingNextPage}
-                        onClick={() => query.fetchNextPage()}
-                        className={cn(
-                            buttonVariants({ variant: "secondary", size: "sm" }),
-                            "self-start",
-                        )}
-                    >
-                        <span className="text-box-cap">
-                            {query.isFetchingNextPage
-                                ? t("partyLocations.list.loadingMore")
-                                : t("partyLocations.list.loadMore")}
-                        </span>
-                    </button>
-                )}
+                <LoadMoreButton
+                    hasNextPage={query.hasNextPage}
+                    isFetchingNextPage={query.isFetchingNextPage}
+                    onLoadMore={() => void query.fetchNextPage()}
+                    label={t("partyLocations.list.loadMore")}
+                    pendingLabel={t("partyLocations.list.loadingMore")}
+                    size="sm"
+                    className="self-start"
+                />
             </div>
         );
     }

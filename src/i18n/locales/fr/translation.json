@@ -13,7 +13,8 @@
     },
     "optional": "(facultatif)",
     "tryAgain": "Réessayer",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "loading": "Chargement…"
   },
   "meta": {
     "siteName": "Aura Historia | Plateforme mondiale d’art et d’antiquités",

@@ -31,6 +31,7 @@ import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/component
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
 
 type ConfirmationKey = "suspend" | "sessions" | "revoke-all" | `revoke:${string}`;
 
@@ -423,20 +424,14 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                                 {t("adminCommon.loadMoreFailed")}
                             </p>
                         )}
-                        <button
-                            type="button"
-                            disabled={tokenPages.isFetchingNextPage || busy}
-                            aria-busy={tokenPages.isFetchingNextPage}
-                            onClick={() => void tokenPages.fetchNextPage()}
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
-                        >
-                            {tokenPages.isFetchingNextPage && <Spinner />}
-                            <span className="text-box-cap">
-                                {tokenPages.isFetchingNextPage
-                                    ? t("adminCommon.loading")
-                                    : t("adminUsers.security.tokens.loadMore")}
-                            </span>
-                        </button>
+                        <LoadMoreButton
+                            hasNextPage={tokenPages.hasNextPage}
+                            isFetchingNextPage={tokenPages.isFetchingNextPage}
+                            onLoadMore={() => void tokenPages.fetchNextPage()}
+                            label={t("adminUsers.security.tokens.loadMore")}
+                            size="sm"
+                            disabled={busy}
+                        />
                     </div>
                 )}
             </div>

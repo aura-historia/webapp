@@ -23,6 +23,7 @@ import {
 import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
 
 type GrantAction = {
     readonly user: AdminUserIdentity;
@@ -218,23 +219,13 @@ function PartyLocationManagerList({
                         />
                     ))}
                 </ul>
-                {managersQuery.hasNextPage && (
-                    <button
-                        type="button"
-                        disabled={managersQuery.isFetchingNextPage}
-                        onClick={() => managersQuery.fetchNextPage()}
-                        className={cn(
-                            buttonVariants({ variant: "secondary", size: "sm" }),
-                            "self-center",
-                        )}
-                    >
-                        <span className="text-box-cap">
-                            {managersQuery.isFetchingNextPage
-                                ? t("adminCommon.loading")
-                                : t("adminParties.list.loadMore")}
-                        </span>
-                    </button>
-                )}
+                <LoadMoreButton
+                    hasNextPage={managersQuery.hasNextPage}
+                    isFetchingNextPage={managersQuery.isFetchingNextPage}
+                    onLoadMore={() => void managersQuery.fetchNextPage()}
+                    label={t("adminParties.list.loadMore")}
+                    size="sm"
+                />
             </>
         );
     }

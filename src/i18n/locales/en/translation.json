@@ -13,7 +13,8 @@
     },
     "optional": "(optional)",
     "tryAgain": "Try again",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "loading": "Loading…"
   },
   "meta": {
     "siteName": "Aura Historia | Global Art and Antiques Platform",

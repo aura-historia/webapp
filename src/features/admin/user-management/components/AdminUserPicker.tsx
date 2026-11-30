@@ -1,14 +1,17 @@
-import { Search } from "lucide-react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "use-debounce";
 import type { AdminUserSummary } from "@/data/internal/admin/AdminUser.ts";
-import { cn } from "@/lib/utils.ts";
 import { useAdminUsers } from "../api/useAdminUsers.ts";
 import { DEFAULT_ADMIN_USER_FILTERS } from "../lib/adminUserSearch.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
-import { FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
+import {
+    EntityDescription,
+    PickedEntity,
+    PickerResults,
+    PickerSearchField,
+    PickerState,
+} from "@/features/admin/common/components/AdminEntityPicker.tsx";
+import { FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 
 const SEARCH_DEBOUNCE_MS = 350;
 
@@ -66,9 +69,15 @@ export function AdminUserPicker({
         return (
             <div className="flex flex-col gap-2">
                 <span className={FIELD_LABEL_CLASS}>{label}</span>
-                <section
+                <PickedEntity
                     aria-label={t("adminUsers.picker.selected")}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface px-3.5 py-3 shadow-[inset_0_0_0_1.5px_var(--ink)]"
+                    actionLabel={t("adminUsers.picker.change")}
+                    disabled={disabled}
+                    onChange={() => {
+                        setSelected(undefined);
+                        setFocusSearch(true);
+                        onSelect(undefined);
+                    }}
                 >
                     <span className="flex min-w-0 flex-col gap-0.5">
                         <span className="text-sm font-medium break-words">{name}</span>
@@ -81,111 +90,8 @@ export function AdminUserPicker({
                             {selected.userId}
                         </code>
                     </span>
-                    <button
-                        type="button"
-                        disabled={disabled}
-                        onClick={() => {
-                            setSelected(undefined);
-                            setFocusSearch(true);
-                            onSelect(undefined);
-                        }}
-                        className={cn(
-                            "inline-flex h-9 cursor-pointer items-center px-3 text-meta font-medium underline underline-offset-3 disabled:cursor-not-allowed disabled:opacity-45",
-                            "focus-ring",
-                        )}
-                    >
-                        {t("adminUsers.picker.change")}
-                    </button>
-                </section>
+                </PickedEntity>
             </div>
-        );
-    }
-
-    let results: ReactNode;
-    if (!trimmedQuery) {
-        results = <PickerState text={t("adminUsers.filters.query")} />;
-    } else if (usersQuery.isPending || debouncedQuery !== trimmedQuery) {
-        // Results for an older search term must never be offered for the current one.
-        results = <PickerState text={t("adminUsers.picker.loading")} spinner />;
-    } else if (usersQuery.error) {
-        results = (
-            <PickerState text={t("adminUsers.picker.failed")} alert>
-                <button
-                    type="button"
-                    onClick={() => void usersQuery.refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "xs" })}
-                >
-                    <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                </button>
-            </PickerState>
-        );
-    } else if (users.length === 0) {
-        results = <PickerState text={t("adminUsers.picker.none")} />;
-    } else {
-        results = (
-            <>
-                <ul aria-label={t("adminUsers.picker.results")} className="border-t border-line">
-                    {users.map((user) => {
-                        const name = adminUserDisplayName(user);
-                        return (
-                            <li key={user.userId}>
-                                <button
-                                    type="button"
-                                    disabled={disabled}
-                                    onClick={() => {
-                                        const identity: AdminUserIdentity = {
-                                            userId: user.userId,
-                                            email: user.email,
-                                            firstName: user.firstName,
-                                            lastName: user.lastName,
-                                        };
-                                        setSelected(identity);
-                                        onSelect(identity);
-                                    }}
-                                    className={cn(
-                                        "flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 border-b border-line-subtle px-2 py-2.5 text-left hover:enabled:bg-surface-sunken disabled:cursor-not-allowed disabled:opacity-45",
-                                        "focus-ring",
-                                    )}
-                                >
-                                    <span className="flex min-w-0 flex-col gap-0.5">
-                                        <span className="text-sm font-medium break-words">
-                                            {name}
-                                        </span>
-                                        <span className="text-xs break-all text-ink-secondary">
-                                            {[name !== user.email && user.email, user.userId]
-                                                .filter(Boolean)
-                                                .join(" · ")}
-                                        </span>
-                                    </span>
-                                    <span
-                                        aria-hidden="true"
-                                        className="shrink-0 font-mono text-legend text-ink-muted uppercase"
-                                    >
-                                        {t("adminUsers.picker.select")}
-                                    </span>
-                                </button>
-                            </li>
-                        );
-                    })}
-                </ul>
-                {usersQuery.hasNextPage && (
-                    <button
-                        type="button"
-                        disabled={usersQuery.isFetchingNextPage}
-                        onClick={() => void usersQuery.fetchNextPage()}
-                        className={cn(
-                            buttonVariants({ variant: "secondary", size: "sm" }),
-                            "self-center",
-                        )}
-                    >
-                        <span className="text-box-cap">
-                            {usersQuery.isFetchingNextPage
-                                ? t("adminCommon.loading")
-                                : t("adminUsers.list.loadMoreUsers")}
-                        </span>
-                    </button>
-                )}
-            </>
         );
     }
 
@@ -194,53 +100,57 @@ export function AdminUserPicker({
             <label htmlFor={id} className={FIELD_LABEL_CLASS}>
                 {label}
             </label>
-            <div className="relative">
-                <Search
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-[13px] left-3.5 size-[17px] text-ink-muted"
-                    strokeWidth={1.8}
-                />
-                <input
-                    ref={searchInput}
-                    id={id}
-                    type="search"
-                    autoComplete="off"
-                    spellCheck={false}
-                    value={query}
+            <PickerSearchField
+                inputRef={searchInput}
+                id={id}
+                value={query}
+                disabled={disabled}
+                onChange={(event) => setQuery(event.target.value)}
+            />
+            {trimmedQuery ? (
+                <PickerResults
+                    search={{
+                        items: users,
+                        // Results for an older search term must never be offered for the current one.
+                        settling: usersQuery.isPending || debouncedQuery !== trimmedQuery,
+                        error: usersQuery.error ? t("adminUsers.picker.failed") : undefined,
+                        onRetry: () => void usersQuery.refetch(),
+                        hasNextPage: usersQuery.hasNextPage,
+                        isFetchingNextPage: usersQuery.isFetchingNextPage,
+                        fetchNextPage: () => void usersQuery.fetchNextPage(),
+                    }}
+                    label={t("adminUsers.picker.results")}
+                    loadingText={t("adminUsers.picker.loading")}
+                    emptyText={t("adminUsers.picker.none")}
+                    loadMoreLabel={t("adminUsers.list.loadMoreUsers")}
+                    selectLabel={t("adminUsers.picker.select")}
                     disabled={disabled}
-                    onChange={(event) => setQuery(event.target.value)}
-                    className={cn(inputVariants(), "pl-[42px]")}
+                    getKey={(user) => user.userId}
+                    renderItem={(user) => {
+                        const name = adminUserDisplayName(user);
+                        return (
+                            <EntityDescription
+                                name={name}
+                                meta={[name !== user.email && user.email, user.userId]
+                                    .filter(Boolean)
+                                    .join(" · ")}
+                            />
+                        );
+                    }}
+                    onPick={(user) => {
+                        const identity: AdminUserIdentity = {
+                            userId: user.userId,
+                            email: user.email,
+                            firstName: user.firstName,
+                            lastName: user.lastName,
+                        };
+                        setSelected(identity);
+                        onSelect(identity);
+                    }}
                 />
-            </div>
-            {results}
-        </div>
-    );
-}
-
-function PickerState({
-    text,
-    spinner = false,
-    alert = false,
-    children,
-}: {
-    readonly text: string;
-    readonly spinner?: boolean;
-    readonly alert?: boolean;
-    readonly children?: ReactNode;
-}) {
-    return (
-        <div
-            role={alert ? "alert" : "status"}
-            className={cn(
-                "flex min-h-12 flex-wrap items-center justify-between gap-3 rounded-md bg-surface px-3.5 py-2.5 text-sm shadow-ring",
-                alert ? "text-oxblood" : "text-ink-secondary",
+            ) : (
+                <PickerState>{t("adminUsers.filters.query")}</PickerState>
             )}
-        >
-            <span className="inline-flex items-center gap-2">
-                {spinner && <Spinner className="size-[15px]" />}
-                {text}
-            </span>
-            {children}
         </div>
     );
 }

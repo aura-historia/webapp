@@ -13,7 +13,8 @@
     },
     "optional": "(facoltativo)",
     "tryAgain": "Riprova",
-    "cancel": "Annulla"
+    "cancel": "Annulla",
+    "loading": "Caricamento…"
   },
   "meta": {
     "siteName": "Aura Historia | Piattaforma globale per arte e antiquariato",

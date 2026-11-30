@@ -3,7 +3,6 @@ import { CircleAlert, Info, Lock, MapPin, Plus, TriangleAlert } from "lucide-rea
 import { type ReactNode, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Spinner } from "@/components/ui/spinner";
 import type { UserAddress } from "@/data/internal/geography/UserAddress.ts";
 import { AddressEditorDialog } from "@/features/account-management/components/addresses/AddressEditorDialog.tsx";
 import { DeleteAddressDialog } from "@/features/account-management/components/addresses/DeleteAddressDialog.tsx";
@@ -26,6 +25,7 @@ import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
 
 type DialogState =
     | { readonly kind: "create" }
@@ -105,18 +105,14 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
                 ) : (
                     list.hasNextPage && (
                         <div className="flex justify-center border-t border-line-subtle pt-5">
-                            <button
-                                type="button"
-                                disabled={list.isFetchingNextPage}
-                                onClick={() => void list.fetchNextPage()}
-                                className={cn(
-                                    buttonVariants({ variant: "secondary" }),
-                                    "w-full px-[22px] sm:w-auto",
-                                )}
-                            >
-                                {list.isFetchingNextPage && <Spinner className="size-[15px]" />}
-                                {t("account.addresses.showMore")}
-                            </button>
+                            <LoadMoreButton
+                                hasNextPage={list.hasNextPage}
+                                isFetchingNextPage={list.isFetchingNextPage}
+                                onLoadMore={() => void list.fetchNextPage()}
+                                label={t("account.addresses.showMore")}
+                                pendingLabel={t("account.addresses.showMore")}
+                                className="w-full px-[22px] sm:w-auto"
+                            />
                         </div>
                     )
                 )}

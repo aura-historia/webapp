@@ -16,6 +16,7 @@ import {
 } from "./PartyLocationEditorDialog.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
 
 /** What a page's own header needs from the workspace. */
 export type PartyLocationWorkspaceHeader = {
@@ -203,18 +204,14 @@ function WorkspaceContent({
                     {query.error.message}
                 </p>
             )}
-            {query.hasNextPage && (
-                <button
-                    type="button"
-                    disabled={query.isFetchingNextPage}
-                    onClick={() => query.fetchNextPage()}
-                    className={cn(buttonVariants({ variant: "secondary" }), "self-center")}
-                >
-                    {query.isFetchingNextPage
-                        ? t("partyLocations.list.loadingMore")
-                        : t("partyLocations.list.loadMore")}
-                </button>
-            )}
+            <LoadMoreButton
+                hasNextPage={query.hasNextPage}
+                isFetchingNextPage={query.isFetchingNextPage}
+                onLoadMore={() => void query.fetchNextPage()}
+                label={t("partyLocations.list.loadMore")}
+                pendingLabel={t("partyLocations.list.loadingMore")}
+                className="self-center"
+            />
         </>
     );
 }
