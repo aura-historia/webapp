@@ -297,7 +297,7 @@ describe("PartnerCustomIntegrationPage", () => {
         expect(
             screen
                 .getAllByRole("checkbox")
-                .filter((checkbox) => checkbox.getAttribute("data-state") === "checked"),
+                .filter((checkbox) => (checkbox as HTMLInputElement).checked),
         ).toHaveLength(1);
         expect(screen.queryByLabelText("Shops verwalten")).not.toBeInTheDocument();
     });

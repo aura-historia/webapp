@@ -31,6 +31,7 @@ import {
     Input,
     inputVariants,
 } from "@/components/ui/field.tsx";
+import { Checkbox } from "@/components/ui/checkbox.tsx";
 
 const isHttpsUrl = (value: string) => {
     try {
@@ -430,12 +431,7 @@ function ScopeCheckbox({
     const { t } = useTranslation();
     return (
         <label className="flex cursor-pointer items-start gap-2.5 border-b border-line-subtle py-2.5 last:border-b-0">
-            <input
-                type="checkbox"
-                value={scope}
-                {...registration}
-                className="mt-0.5 size-[17px] shrink-0 accent-oxblood"
-            />
+            <Checkbox value={scope} {...registration} className="mt-0.5" />
             <span className="text-sm font-medium">
                 {t(ACCESS_TOKEN_SCOPE_METADATA[scope].label)}
             </span>

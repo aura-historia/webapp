@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "@tanstack/react-router";
-import { AlertCircle, Check, Plus, X } from "lucide-react";
+import { AlertCircle, Plus, X } from "lucide-react";
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { type FieldErrors, type UseFormReturn, useFieldArray, useForm } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
@@ -58,6 +58,7 @@ import {
     Input,
     inputVariants,
 } from "@/components/ui/field.tsx";
+import { CheckboxCard } from "@/components/ui/checkbox.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 
 export type ContentNoticeSubmission = {
@@ -332,7 +333,6 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
     const nameError = formState.errors.name?.message;
     const emailError = formState.errors.email?.message;
     const goodFaithError = formState.errors.goodFaithConfirmed?.message;
-    const goodFaith = watch("goodFaithConfirmed");
 
     return (
         <form
@@ -646,43 +646,18 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
 
                 <div className="flex flex-col gap-5 border-t border-line-subtle pt-7">
                     <div className="flex flex-col gap-2">
-                        <label
-                            className={cn(
-                                "relative flex cursor-pointer items-start gap-3 rounded-lg bg-surface-raised p-4",
-                                goodFaithError
-                                    ? "shadow-[inset_0_0_0_1.5px_var(--oxblood)]"
-                                    : "shadow-field",
-                                "has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3 has-focus-visible:outline-brass",
-                            )}
-                        >
-                            <input
-                                id={FIELD_IDS.goodFaithConfirmed}
-                                type="checkbox"
-                                {...register("goodFaithConfirmed")}
-                                aria-required="true"
-                                aria-invalid={Boolean(goodFaithError)}
-                                aria-describedby={
-                                    goodFaithError
-                                        ? `${FIELD_IDS.goodFaithConfirmed}-error`
-                                        : undefined
-                                }
-                                className="peer sr-only"
-                            />
-                            <span
-                                aria-hidden="true"
-                                className={cn(
-                                    "mt-0.5 inline-flex size-[18px] shrink-0 items-center justify-center rounded-[4px] text-on-oxblood",
-                                    goodFaith
-                                        ? "bg-oxblood"
-                                        : "bg-surface-raised shadow-[inset_0_0_0_1.5px_var(--line-strong)]",
-                                )}
-                            >
-                                {goodFaith && <Check className="size-3" strokeWidth={3.2} />}
-                            </span>
-                            <span className="text-sm leading-normal">
-                                {t("contentNotice.goodFaith")}
-                            </span>
-                        </label>
+                        <CheckboxCard
+                            ground="raised"
+                            quiet
+                            id={FIELD_IDS.goodFaithConfirmed}
+                            {...register("goodFaithConfirmed")}
+                            aria-required="true"
+                            aria-invalid={Boolean(goodFaithError)}
+                            aria-describedby={
+                                goodFaithError ? `${FIELD_IDS.goodFaithConfirmed}-error` : undefined
+                            }
+                            label={t("contentNotice.goodFaith")}
+                        />
                         <FieldError id={`${FIELD_IDS.goodFaithConfirmed}-error`}>
                             {goodFaithError}
                         </FieldError>

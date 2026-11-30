@@ -39,6 +39,7 @@ import {
 import { useOperatorLocations } from "../api/useOperatorLocations.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
+import { Checkbox } from "@/components/ui/checkbox.tsx";
 
 export type ProviderDefaultLocationDialogMode =
     | { readonly kind: "assign"; readonly locationId: string }
@@ -740,15 +741,14 @@ function StatementFields({
                         )}
                     >
                         <div className="flex items-start gap-3">
-                            <input
+                            <Checkbox
                                 id={id}
-                                type="checkbox"
                                 checked={assertion.asserted}
                                 aria-describedby={`${id}-description`}
                                 onChange={(event) =>
                                     onChange(key, { ...assertion, asserted: event.target.checked })
                                 }
-                                className="mt-0.5 size-[17px] shrink-0 cursor-pointer accent-oxblood"
+                                className="mt-0.5"
                             />
                             <div className="flex flex-col gap-1">
                                 <label htmlFor={id} className="cursor-pointer text-sm font-medium">

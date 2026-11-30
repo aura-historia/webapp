@@ -24,7 +24,6 @@ import { Spinner } from "@/components/ui/spinner";
 import { FederatedAuthOptions } from "@/features/authentication/components/FederatedAuthOptions.tsx";
 import { AuthFormAlert } from "@/features/authentication/components/AuthFormAlert.tsx";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
-import { CheckboxPanel } from "@/features/authentication/components/CheckboxPanel.tsx";
 import { PasswordInput } from "@/features/authentication/components/PasswordInput.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
 import {
@@ -34,6 +33,7 @@ import {
 } from "@/features/authentication/lib/authStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
+import { CheckboxCard } from "@/components/ui/checkbox.tsx";
 
 const signUpSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
     z
@@ -194,33 +194,37 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
                         name="marketingConsent"
                         render={({ field }) => (
                             <FormItem className="gap-0">
-                                <CheckboxPanel
-                                    checked={field.value}
-                                    onCheckedChange={field.onChange}
-                                    onBlur={field.onBlur}
-                                    name={field.name}
-                                    inputRef={field.ref}
-                                    disabled={isSubmitting}
-                                    label={t("newsletter.purpose")}
-                                    description={
-                                        <Trans
-                                            i18nKey="newsletter.privacy"
-                                            components={{
-                                                privacyLink: (
-                                                    <Link
-                                                        to="/$lng/privacy"
-                                                        className={cn(
-                                                            AUTH_LINK_CLASS,
-                                                            "font-normal",
-                                                        )}
-                                                        params={true}
-                                                        from="/$lng"
-                                                    />
-                                                ),
-                                            }}
-                                        />
-                                    }
-                                />
+                                <FormControl>
+                                    <CheckboxCard
+                                        ground="raised"
+                                        quiet
+                                        checked={field.value}
+                                        onCheckedChange={field.onChange}
+                                        onBlur={field.onBlur}
+                                        name={field.name}
+                                        ref={field.ref}
+                                        disabled={isSubmitting}
+                                        label={t("newsletter.purpose")}
+                                        description={
+                                            <Trans
+                                                i18nKey="newsletter.privacy"
+                                                components={{
+                                                    privacyLink: (
+                                                        <Link
+                                                            to="/$lng/privacy"
+                                                            className={cn(
+                                                                AUTH_LINK_CLASS,
+                                                                "font-normal",
+                                                            )}
+                                                            params={true}
+                                                            from="/$lng"
+                                                        />
+                                                    ),
+                                                }}
+                                            />
+                                        }
+                                    />
+                                </FormControl>
                             </FormItem>
                         )}
                     />

@@ -34,6 +34,7 @@ import {
 } from "@/components/ui/field.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { Checkbox } from "@/components/ui/checkbox.tsx";
 
 /*
  * The shared directory used by every admin list page (board "Admin · Directory"): toolbar with
@@ -575,8 +576,8 @@ export function AdminCheckGroup({
                                     : "bg-surface shadow-[inset_0_0_0_1px_var(--line)]",
                             )}
                         >
-                            <input
-                                type="checkbox"
+                            <Checkbox
+                                size="sm"
                                 checked={checked}
                                 onChange={(event) =>
                                     onChange(
@@ -585,7 +586,6 @@ export function AdminCheckGroup({
                                             : values.filter((value) => value !== option.value),
                                     )
                                 }
-                                className="size-[15px] accent-oxblood"
                             />
                             <span className="text-box-cap">{option.label}</span>
                         </label>

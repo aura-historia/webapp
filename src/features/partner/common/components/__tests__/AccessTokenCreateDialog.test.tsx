@@ -163,7 +163,7 @@ describe("AccessTokenCreateDialog", () => {
         const visibleScopes = accessTokenScopeGroupsFor(false).flatMap((group) => group.scopes);
 
         await user.click(screen.getByLabelText("Merkliste lesen"));
-        expect(selectAll).toHaveAttribute("data-state", "indeterminate");
+        expect(selectAll).toBePartiallyChecked();
 
         await user.click(selectAll);
         expect(selectAll).toBeChecked();

@@ -1,7 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 import { replaceCurrencyCodeWithSymbol } from "@/data/internal/price/Price.ts";
-import type { CheckedState } from "@radix-ui/react-checkbox";
 
 /** Design-system type styles from `src/styles.css`, so `text-tag` is not mistaken for a colour. */
 const TYPE_STYLES = [
@@ -112,7 +111,7 @@ export function formatShortDate(date: Date, locale?: string, timeZone?: string):
 export function handleCheckedChange(
     field: { value: string[]; onChange: (value: string[]) => void },
     state: string,
-    isChecked: CheckedState,
+    isChecked: boolean,
 ): void {
     if (isChecked) {
         field.onChange([...field.value, state]);

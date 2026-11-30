@@ -33,6 +33,7 @@ import {
 } from "./PartnerApplicationCreateForm.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Field, Input } from "@/components/ui/field.tsx";
+import { Checkbox } from "@/components/ui/checkbox.tsx";
 
 type ApplicationForm = UseFormReturn<
     PartnerApplicationCreateFormValues,
@@ -182,8 +183,7 @@ function IngestionMethodsField({
                         key={method}
                         className={cn(OPTION_CARD_CLASS, "min-h-12 items-center py-0 text-sm")}
                     >
-                        <input
-                            type="checkbox"
+                        <Checkbox
                             disabled={disabled}
                             checked={selected.includes(method)}
                             onBlur={field.onBlur}
@@ -194,7 +194,6 @@ function IngestionMethodsField({
                                         : selected.filter((item) => item !== method),
                                 )
                             }
-                            className="size-4 shrink-0 accent-oxblood"
                         />
                         {t(`partnerApplications.create.connectionOptions.${method}`)}
                     </label>

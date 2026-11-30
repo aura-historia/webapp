@@ -40,6 +40,7 @@ form buttons in `authStyles.ts`, `accountStyles.ts`, `contentNoticeStyles.ts` an
 | `useFieldControl` | `src/components/ui/field.tsx` | Wires another control (a native select, a combobox) into the surrounding `Field`. |
 | `FieldError` | `src/components/ui/field.tsx` | An error message outside a `Field` (a radio group, a fieldset): oxblood text after an alert icon. |
 | `inputVariants`, `textareaVariants`, `FIELD_LABEL_CLASS`, `FIELD_ERROR_CLASS` | `src/components/ui/field.tsx` | The same looks for markup that cannot use the components yet, such as react-hook-form's `FormControl`, which passes its own id and ARIA. |
+| `Checkbox`, `CheckboxCard` | `src/components/ui/checkbox.tsx` | Every checkbox: a native input drawn with `appearance: none` (`.checkbox` in `src/styles.css`), `sm` 14px in filter lists, `md` 18px in forms; `checked="indeterminate"` draws the dash; `register(...)` works on it. `CheckboxCard` adds the label and a description in a field-ringed panel (`ground`, `quiet` for long consents) for settings and consents. Never `accent-oxblood` or a hidden input beside a drawn box. |
 
 Errors are not live regions: after a failed submit, focus moves to the first invalid field (react-hook-form's default), which reads its error. The `react-hook-form-writer` skill shows complete forms built this way.
 
@@ -69,7 +70,7 @@ bottom sheet below 768px), `popover`, `dropdown-menu`, `select`, `tooltip`, `col
 `docs/design-guidelines.md`.
 
 Still carrying pre-redesign styling, so a redesigned page cannot use them yet (#1424): `badge`,
-`checkbox`, `progress`, `src/components/typography/H1.tsx`.
+`progress`, `src/components/typography/H1.tsx`.
 
 ## Hooks (`src/hooks/common`)
 
@@ -94,7 +95,7 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet (#
 
 Issue #1424 tracks the components that are still rebuilt per feature. Until they land, reuse the
 nearest existing feature component, do not add another copy, and do not invent a shared version
-outside that issue's order of work: `Checkbox` / `CheckboxCard`, `MonoLabel`, `StatePanel` /
+outside that issue's order of work: `MonoLabel`, `StatePanel` /
 `ErrorState`, `ConfirmDialog`, `InlineAlert`, `PageHeader` / `SectionNavLayout`,
 `useInfiniteScroll`, `ListingImage`, `useCopyToClipboard`, `StatusMark`, `ResponsivePopover`,
 the admin `EntityPicker` and `LoadMoreButton`, and `ApiRequestError`.
