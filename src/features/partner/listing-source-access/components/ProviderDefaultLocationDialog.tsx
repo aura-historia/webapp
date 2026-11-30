@@ -40,6 +40,7 @@ import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 
 export type ProviderDefaultLocationDialogMode =
     | { readonly kind: "assign"; readonly locationId: string }
@@ -276,10 +277,7 @@ function StaleBlock({
             className="flex flex-col gap-3 rounded-md bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--brass)]"
         >
             <p className="flex gap-2.5 text-sm leading-normal">
-                <span
-                    aria-hidden="true"
-                    className="mt-1.5 size-[9px] shrink-0 rounded-pill shadow-[inset_0_0_0_1.5px_var(--brass)]"
-                />
+                <StatusDot tone="brass" className="mt-1.5" />
                 {message}
             </p>
             <div className="flex flex-wrap justify-end gap-2">

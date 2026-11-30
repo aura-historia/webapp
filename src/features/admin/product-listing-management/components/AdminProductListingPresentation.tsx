@@ -1,6 +1,6 @@
 import { type ReactNode, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import type { AdminMarkTone } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import type { StatusTone } from "@/components/ui/status-mark.tsx";
 import { formatPrice, formatPriceRange } from "@/data/internal/price/Price.ts";
 import { LISTING_AVAILABILITY_TRANSLATION_KEYS } from "@/data/internal/product/ListingAvailability.ts";
 import type {
@@ -12,7 +12,7 @@ import { formatDateTime } from "@/lib/utils.ts";
 import { Field, FieldError } from "@/components/ui/field.tsx";
 
 /** Active listings carry the ink mark, withdrawn ones the hollow mark. */
-export function lifecycleTone(lifecycle: ListingLifecycle): AdminMarkTone {
+export function lifecycleTone(lifecycle: ListingLifecycle): StatusTone {
     if (lifecycle === "ACTIVE") return "ink";
     if (lifecycle === "WITHDRAWN") return "hollow";
     return "dashed";

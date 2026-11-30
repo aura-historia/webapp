@@ -5,10 +5,7 @@ import type {
     PartyLocation,
     PartyLocationLifecycle,
 } from "@/data/internal/geography/PartyLocation.ts";
-import {
-    AdminMark,
-    type AdminMarkTone,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 import { cn, formatShortDate } from "@/lib/utils.ts";
@@ -28,7 +25,7 @@ type CardRow = {
     readonly muted?: boolean;
 };
 
-const LIFECYCLE_TONE: Record<PartyLocation["lifecycle"], AdminMarkTone> = {
+const LIFECYCLE_TONE: Record<PartyLocation["lifecycle"], StatusTone> = {
     ACTIVE: "ink",
     RETIRED: "hollow",
     UNKNOWN: "dashed",
@@ -156,7 +153,7 @@ export function PartyLocationCard({
         >
             <div className="flex flex-col gap-2">
                 <span className="inline-flex items-center gap-2 font-mono text-legend text-ink-secondary uppercase">
-                    <AdminMark tone={LIFECYCLE_TONE[location.lifecycle]} className="size-2" />
+                    <StatusDot tone={LIFECYCLE_TONE[location.lifecycle]} className="size-2" />
                     {t(`partyLocations.lifecycle.${location.lifecycle}`)}
                 </span>
                 <h3

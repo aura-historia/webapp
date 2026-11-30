@@ -23,7 +23,7 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { AdminStatusMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusMark } from "@/components/ui/status-mark.tsx";
 import type { AdminAuction } from "@/data/internal/auction/AdminAuction.ts";
 import { formatDate } from "@/lib/utils.ts";
 import { useAdminAuctions } from "../api/useAdminAuctions.ts";
@@ -435,7 +435,7 @@ function AdminAuctionRow({
                 </AdminCell>
                 <AdminCell head={t("adminAuctions.fields.status")}>
                     {auction.reportedStatus ? (
-                        <AdminStatusMark
+                        <StatusMark
                             tone={AUCTION_STATUS_TONES[auction.reportedStatus]}
                             label={t(`adminAuctions.reportedStatuses.${auction.reportedStatus}`)}
                         />

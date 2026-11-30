@@ -17,6 +17,7 @@ import { type KeyboardEvent, type ReactNode, lazy, Suspense, useId, useRef, useS
 import { Trans, useTranslation } from "react-i18next";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 
 type GuideStepKey = "selectSource" | "requestKey" | "preparePayload" | "verifyResults";
 
@@ -448,17 +449,11 @@ function RecommendedBadge() {
  * A hollow ring for admitted work, a filled dot for completed writes: the shape carries the
  * difference, the label beside it names it. signal-live stays on ink; parchment uses ink.
  */
-function StatusDot({ mode, onParchment = false }: { mode: BatchMode; onParchment?: boolean }) {
+function ModeDot({ mode, onParchment = false }: { mode: BatchMode; onParchment?: boolean }) {
+    const asyncTone = onParchment ? "hollowInk" : "brass";
+    const syncTone = onParchment ? "ink" : "live";
     return (
-        <span
-            aria-hidden="true"
-            className={cn(
-                "size-[7px] shrink-0 rounded-full sm:size-2",
-                mode === "async" && onParchment && "shadow-[inset_0_0_0_1.5px_var(--ink)]",
-                mode === "async" && !onParchment && "shadow-[inset_0_0_0_1.5px_var(--brass)]",
-                mode === "sync" && (onParchment ? "bg-ink" : "bg-signal-live"),
-            )}
-        />
+        <StatusDot tone={mode === "async" ? asyncTone : syncTone} size="sm" className="sm:size-2" />
     );
 }
 
@@ -517,7 +512,7 @@ function FlowPanel() {
     const { t } = useTranslation();
     const statusCode = (mode: BatchMode) => (
         <code className="inline-flex items-center gap-1.5 font-mono text-xs text-ink sm:gap-2">
-            <StatusDot mode={mode} />
+            <ModeDot mode={mode} />
             HTTP {BATCH_STATUS[mode]}
         </code>
     );
@@ -728,7 +723,7 @@ function BatchModeCard({ mode }: { mode: BatchMode }) {
                     {isRecommended && <RecommendedBadge />}
                 </p>
                 <span className="inline-flex h-[26px] items-center gap-2 rounded-pill px-2.5 font-mono text-tag text-ink uppercase shadow-[inset_0_0_0_1px_var(--line-strong)] sm:h-7 sm:px-3 sm:text-label sm:tracking-[0.08em]">
-                    <StatusDot mode={mode} onParchment={!isRecommended} />
+                    <ModeDot mode={mode} onParchment={!isRecommended} />
                     HTTP {BATCH_STATUS[mode]} ·{" "}
                     {t(`partnerProgram.customIntegrationPage.modes.${mode}.status`)}
                 </span>
@@ -1147,7 +1142,7 @@ function ProductRequestExample({
                 </pre>
                 <p className="flex items-start gap-2 border-t border-line px-3.5 py-2.5 font-mono text-legend leading-normal text-ink-muted uppercase sm:items-center sm:px-4 sm:text-label sm:tracking-[0.14em]">
                     <span className="mt-[3px] flex sm:mt-0">
-                        <StatusDot mode={mode} />
+                        <ModeDot mode={mode} />
                     </span>
                     {t(
                         `partnerProgram.customIntegrationPage.guide.steps.preparePayload.returns.${mode}`,
@@ -1203,7 +1198,7 @@ function BatchResult() {
                                     )}
                                 </dt>
                                 <dd className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-[13px]">
-                                    {outcome.marked && <StatusDot mode={mode} />}
+                                    {outcome.marked && <ModeDot mode={mode} />}
                                     {outcome.code}
                                     {outcome.suffix &&
                                         t(

@@ -31,7 +31,7 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { AdminMark, AdminStatusMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot, StatusMark } from "@/components/ui/status-mark.tsx";
 import { formatAdminDay } from "@/features/admin/party-management/lib/adminDates.ts";
 import { useAdminPartnershipApplications } from "../api/useAdminPartnershipApplications.ts";
 import { AdminApplicationDetailDialog } from "../components/AdminApplicationDetailDialog.tsx";
@@ -172,7 +172,7 @@ export function AdminPartnershipApplicationsPage({
                                 id={`admin-applications-${group.key}`}
                                 className="flex items-center gap-2.5 font-serif text-2xl leading-[1.2] font-normal"
                             >
-                                {group.key === "open" && <AdminMark tone="brass" />}
+                                {group.key === "open" && <StatusDot tone="brass" />}
                                 {t(`adminApplications.groups.${group.key}`)}
                                 <span className="font-mono text-[11px] tracking-[0.12em] text-ink-muted">
                                     {new Intl.NumberFormat(i18n.language).format(
@@ -325,7 +325,7 @@ function ApplicationRow({
                 subMono
             />
             <AdminCell head={t("adminApplications.columns.status")}>
-                <AdminStatusMark
+                <StatusMark
                     tone={ADMIN_APPLICATION_STATE_TONE[application.state]}
                     label={t(ADMIN_APPLICATION_STATE_TRANSLATION_KEY[application.state])}
                 />

@@ -18,10 +18,7 @@ import {
     DropdownMenuRadioItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu.tsx";
-import {
-    AdminMark,
-    type AdminMarkTone,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import { TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
@@ -798,7 +795,7 @@ export function AdminPrimaryCell({
 }: {
     readonly title: string;
     readonly sub?: string;
-    readonly mark?: AdminMarkTone;
+    readonly mark?: StatusTone;
     readonly titleMono?: boolean;
     readonly subMono?: boolean;
     /** A missing value, shown in italics ("No title recorded"). */
@@ -806,7 +803,7 @@ export function AdminPrimaryCell({
 }) {
     return (
         <span className="flex min-w-0 basis-full items-center gap-2 lg:basis-auto">
-            {mark && <AdminMark tone={mark} />}
+            {mark && <StatusDot tone={mark} />}
             <span className="flex min-w-0 flex-col gap-0.5">
                 <span
                     className={cn(

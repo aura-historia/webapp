@@ -13,11 +13,7 @@ import {
 import { AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import {
-    AdminMark,
-    type AdminMarkTone,
-    AdminStatusMark,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot, type StatusTone, StatusMark } from "@/components/ui/status-mark.tsx";
 import {
     ADMIN_INSET_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
@@ -113,7 +109,7 @@ function HeaderSubtitle({ header }: { readonly header: DialogHeader }) {
     const state = CONTENT_NOTICE_STATE[header.state];
     return (
         <span className="flex flex-wrap items-center gap-2">
-            <AdminStatusMark tone={state.tone} label={t(state.key)} className="text-ink" />
+            <StatusMark tone={state.tone} label={t(state.key)} className="text-ink" />
             <span aria-hidden="true" className="text-ink-muted">
                 ·
             </span>
@@ -326,7 +322,7 @@ type CompareRow = {
     readonly key: string;
     readonly label: string;
     readonly value: ReactNode;
-    readonly mark?: AdminMarkTone;
+    readonly mark?: StatusTone;
     readonly muted?: boolean;
 };
 
@@ -354,7 +350,7 @@ function CompareColumn({ title, rows }: { readonly title: string; readonly rows:
                                 row.muted && "text-ink-muted",
                             )}
                         >
-                            {row.mark && <AdminMark tone={row.mark} />}
+                            {row.mark && <StatusDot tone={row.mark} />}
                             {row.value}
                         </dd>
                     </div>
@@ -366,7 +362,7 @@ function CompareColumn({ title, rows }: { readonly title: string; readonly rows:
 
 type Translate = ReturnType<typeof useTranslation>["t"];
 
-const LIFECYCLE: Record<string, { readonly key: string; readonly tone: AdminMarkTone }> = {
+const LIFECYCLE: Record<string, { readonly key: string; readonly tone: StatusTone }> = {
     ACTIVE: { key: "adminContentNotices.content.active", tone: "ink" },
     WITHDRAWN: { key: "adminContentNotices.content.withdrawn", tone: "muted" },
 };
@@ -774,7 +770,7 @@ function receiptValue(notice: AdminContentNotice, t: Translate, language: string
     if (!receipt) {
         return (
             <span className="flex flex-col gap-1">
-                <AdminStatusMark tone="dashed" label={t("adminContentNotices.receipt.none")} />
+                <StatusMark tone="dashed" label={t("adminContentNotices.receipt.none")} />
                 <span className="text-meta text-ink-secondary">
                     {t("adminContentNotices.receipt.noneNote")}
                 </span>
@@ -788,7 +784,7 @@ function receiptValue(notice: AdminContentNotice, t: Translate, language: string
     });
     return (
         <span className="flex flex-col gap-1">
-            <AdminStatusMark tone={presentation.tone} label={t(presentation.key)} />
+            <StatusMark tone={presentation.tone} label={t(presentation.key)} />
             <span
                 className={cn(
                     "text-meta leading-normal",

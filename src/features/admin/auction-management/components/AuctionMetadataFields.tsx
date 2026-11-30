@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { useController, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import {
     FormField,
     FormFieldError,
@@ -195,7 +195,7 @@ function Schedule({ form }: { readonly form: AuctionForm }) {
                             key={name}
                             className="grid grid-cols-[20px_minmax(0,1fr)_44px] items-center gap-x-3 gap-y-2 border-b border-line-subtle py-2.5 sm:grid-cols-[24px_200px_minmax(0,1fr)_44px]"
                         >
-                            <AdminMark
+                            <StatusDot
                                 tone={values[index] ? "muted" : "hollow"}
                                 className="justify-self-center"
                             />

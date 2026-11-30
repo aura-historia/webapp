@@ -34,7 +34,7 @@ import {
     windowFigures,
 } from "@/features/admin/common/components/AdminStatisticsFigures.tsx";
 import { currencyName, languageName } from "@/features/admin/common/lib/adminDisplayNames.ts";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_PANEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminUserOverview } from "../api/useAdminUserOverview.ts";
@@ -542,7 +542,7 @@ function IntegrationsBlock({
                     />
                     {integrations.unlistedIntegrations > 0 && (
                         <p className="flex items-center gap-2.5 text-meta text-ink-secondary">
-                            <AdminMark tone="dashed" />
+                            <StatusDot tone="dashed" />
                             {t("adminStatistics.users.apps.unlisted", {
                                 count: integrations.unlistedIntegrations,
                                 value: format.count(integrations.unlistedIntegrations),

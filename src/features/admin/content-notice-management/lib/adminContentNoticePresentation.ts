@@ -5,7 +5,7 @@ import type {
     ContentNoticeState,
     ContentNoticeTargetType,
 } from "@/data/internal/content-notice/AdminContentNotice.ts";
-import type { AdminMarkTone } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import type { StatusTone } from "@/components/ui/status-mark.tsx";
 
 /** Admin short forms; the public form keeps its own, longer wording. */
 export const CONTENT_NOTICE_REASON_KEY: Record<ContentNoticeReason, string> = {
@@ -30,7 +30,7 @@ export const CONTENT_NOTICE_TARGET_KEY: Record<ContentNoticeTargetType, string> 
 
 export const CONTENT_NOTICE_STATE: Record<
     ContentNoticeState,
-    { readonly key: string; readonly tone: AdminMarkTone }
+    { readonly key: string; readonly tone: StatusTone }
 > = {
     SUBMITTED: { key: "adminContentNotices.states.submitted", tone: "hollow" },
     UNKNOWN: { key: "adminContentNotices.states.unknown", tone: "dashed" },
@@ -38,7 +38,7 @@ export const CONTENT_NOTICE_STATE: Record<
 
 export const CONTENT_NOTICE_RECEIPT: Record<
     ContentNoticeReceiptStatus,
-    { readonly key: string; readonly noteKey: string; readonly tone: AdminMarkTone }
+    { readonly key: string; readonly noteKey: string; readonly tone: StatusTone }
 > = {
     DELIVERED: {
         key: "adminContentNotices.receipt.delivered",

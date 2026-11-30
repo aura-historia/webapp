@@ -6,14 +6,15 @@ import { ACCESS_TOKEN_SCOPE_METADATA } from "@/data/internal/access-tokens/Acces
 import { cn, formatDateTime } from "@/lib/utils.ts";
 import type { AccessTokenExpiryState } from "../lib/accessTokenExpiry.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 
 const VISIBLE_SCOPES = 3;
 
-const EXPIRY_STYLE: Record<AccessTokenExpiryState, { label: string; mark: string }> = {
-    none: { label: "text-ink-secondary", mark: "bg-ink" },
-    later: { label: "text-ink-secondary", mark: "bg-ink" },
-    soon: { label: "text-brass-ink", mark: "shadow-[inset_0_0_0_2px_var(--brass)]" },
-    expired: { label: "text-ink-muted", mark: "shadow-[inset_0_0_0_1.5px_var(--ink-muted)]" },
+const EXPIRY_STYLE: Record<AccessTokenExpiryState, { label: string; mark: StatusTone }> = {
+    none: { label: "text-ink-secondary", mark: "ink" },
+    later: { label: "text-ink-secondary", mark: "ink" },
+    soon: { label: "text-brass-ink", mark: "brass" },
+    expired: { label: "text-ink-muted", mark: "hollow" },
 };
 
 /** The expiry as a mono label with its mark: filled valid, brass ring soon, hollow expired. */
@@ -44,10 +45,7 @@ export function AccessTokenExpiry({
                 className,
             )}
         >
-            <span
-                aria-hidden="true"
-                className={cn("size-[9px] shrink-0 rounded-pill", style.mark)}
-            />
+            <StatusDot tone={style.mark} />
             {label}
         </span>
     );

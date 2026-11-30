@@ -16,10 +16,7 @@ import {
     type StatisticsFormat,
     useCalculationAge,
 } from "@/features/admin/common/components/AdminStatistics.tsx";
-import {
-    AdminMark,
-    type AdminMarkTone,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
@@ -166,7 +163,7 @@ export function AdminFigureGrid({
                     )}
                 >
                     <dt className="flex items-center gap-2 text-meta leading-[1.45] text-ink-secondary">
-                        {figure.flag && <AdminMark tone="brass" className="size-2" />}
+                        {figure.flag && <StatusDot tone="brass" className="size-2" />}
                         {figure.label}
                     </dt>
                     <dd
@@ -355,7 +352,7 @@ export type StatFact = {
     readonly id: string;
     readonly label: string;
     readonly value: string;
-    readonly mark?: AdminMarkTone;
+    readonly mark?: StatusTone;
     /** A count, set in the serif figures; anything else (a status, a time) in the body face. */
     readonly figure?: boolean;
 };
@@ -376,7 +373,7 @@ export function AdminFactList({ facts }: { readonly facts: readonly StatFact[] }
                             fact.figure ? "font-serif text-lg tabular-nums lining-nums" : "text-sm",
                         )}
                     >
-                        {fact.mark && <AdminMark tone={fact.mark} />}
+                        {fact.mark && <StatusDot tone={fact.mark} />}
                         {fact.value}
                     </dd>
                 </div>
@@ -489,7 +486,7 @@ export function AdminStatCallout({
 }) {
     return (
         <div className="flex items-start gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
-            <AdminMark tone={attention ? "brass" : "hollow"} className="mt-1.5" />
+            <StatusDot tone={attention ? "brass" : "hollow"} className="mt-1.5" />
             <span className="flex flex-col gap-1">
                 <span className="text-sm">{children}</span>
                 {note && <span className="text-xs leading-normal text-ink-muted">{note}</span>}
@@ -571,7 +568,7 @@ function CalculatedContent({
             {lead && <p className="-mt-1 text-meta leading-normal text-ink-secondary">{lead}</p>}
             {age.stale && (
                 <output className="flex items-center gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-sm">
-                    <AdminMark tone="brass" />
+                    <StatusDot tone="brass" />
                     {t("adminStatistics.stale")}
                 </output>
             )}

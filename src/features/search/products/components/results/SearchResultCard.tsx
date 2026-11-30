@@ -22,6 +22,7 @@ import {
     formatCountryName,
     formatEvidenceDistance,
 } from "@/features/geography/lib/formatGeography.ts";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 
 const IMAGE_BUTTON_CLASS = cn(
     "inline-flex size-9 cursor-pointer items-center justify-center rounded-pill disabled:cursor-default",
@@ -272,14 +273,15 @@ function SearchResultCardComponent({
                             tone === "gone" ? "text-ink-muted" : "text-ink-secondary",
                         )}
                     >
-                        <span
-                            aria-hidden="true"
-                            className={cn(
-                                "size-[7px] shrink-0 rounded-pill border-[1.5px]",
-                                tone === "available" && "border-ink bg-ink",
-                                tone === "reserved" && "border-brass bg-brass",
-                                tone === "gone" && "border-ink-muted",
-                            )}
+                        <StatusDot
+                            tone={
+                                tone === "available"
+                                    ? "ink"
+                                    : tone === "reserved"
+                                      ? "brassFill"
+                                      : "hollow"
+                            }
+                            size="sm"
                         />
                         {t(getListingStatusLabelKey(product.availability, product.lifecycle))}
                     </span>

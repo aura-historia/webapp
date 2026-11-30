@@ -6,7 +6,7 @@ import { useController, useForm, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { CURRENCIES } from "@/data/internal/common/Currency.ts";
 import { isSourceTextLanguage, SOURCE_TEXT_LANGUAGES } from "@/data/internal/common/Language.ts";
 import type { AdminProductListingDetail } from "@/data/internal/product/AdminProductListing.ts";
@@ -262,7 +262,7 @@ export function AdminProductListingEditForm({
                 )}
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-[28px] bg-surface-raised py-3 pr-3 pl-5 shadow-menu">
                     <output className="inline-flex items-center gap-2 text-meta text-ink-secondary">
-                        {hasChanges && <AdminMark tone="brass" className="size-2 bg-brass" />}
+                        {hasChanges && <StatusDot tone="brass" className="size-2 bg-brass" />}
                         {hasChanges
                             ? t("adminProductListings.edit.unsaved", { count: changeCount })
                             : t("adminProductListings.edit.noUnsaved")}

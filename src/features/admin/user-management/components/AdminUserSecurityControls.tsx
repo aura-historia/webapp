@@ -10,10 +10,7 @@ import { z } from "zod";
 import { groupAdminCredentials } from "@/data/internal/admin/AdminAccessToken.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
 import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInlineConfirm.tsx";
-import {
-    AdminMark,
-    type AdminMarkTone,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import { clearViewerScopedQueries } from "@/features/authentication/lib/clearViewerScopedQueries.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { cn } from "@/lib/utils.ts";
@@ -211,7 +208,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
     const blockError = (block: Block) =>
         requestError?.block === block ? <InlineAlert>{requestError.message}</InlineAlert> : null;
 
-    let suspensionTone: AdminMarkTone = "dashed";
+    let suspensionTone: StatusTone = "dashed";
     let suspensionLabel = t("adminUsers.security.suspension.status.unknown");
     if (confirmedSuspension !== null) {
         suspensionTone = confirmedSuspension ? "oxblood" : "ink";
@@ -229,7 +226,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                         {t("adminUsers.security.suspension.heading")}
                     </h4>
                     <output className="inline-flex items-center gap-2 font-mono text-legend text-ink-secondary uppercase">
-                        <AdminMark tone={suspensionTone} />
+                        <StatusDot tone={suspensionTone} />
                         {suspensionLabel}
                     </output>
                 </div>

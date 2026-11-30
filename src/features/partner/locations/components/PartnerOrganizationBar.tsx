@@ -12,10 +12,11 @@ import { cn } from "@/lib/utils.ts";
 import type { ManagedParties } from "../api/useManagedParties.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 
-const ACCESS_MARK: Record<ManagedPartyAccess, string> = {
-    PARTNERSHIP_MEMBER: "bg-ink",
-    LOCATION_GRANT: "shadow-[inset_0_0_0_1.5px_var(--ink)]",
+const ACCESS_MARK: Record<ManagedPartyAccess, StatusTone> = {
+    PARTNERSHIP_MEMBER: "ink",
+    LOCATION_GRANT: "hollowInk",
 };
 
 /**
@@ -84,13 +85,7 @@ export function PartnerOrganizationBar({
                                     key={access}
                                     className="inline-flex items-center gap-1.5 rounded-sm bg-surface-sunken px-2.5 py-0.5 text-xs text-ink"
                                 >
-                                    <span
-                                        aria-hidden="true"
-                                        className={cn(
-                                            "size-[7px] rounded-pill",
-                                            ACCESS_MARK[access],
-                                        )}
-                                    />
+                                    <StatusDot tone={ACCESS_MARK[access]} size="sm" />
                                     {t(`partnerLocations.access.${access}`)}
                                 </li>
                             ))}

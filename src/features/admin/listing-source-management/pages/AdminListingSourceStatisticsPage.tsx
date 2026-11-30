@@ -41,7 +41,7 @@ import {
     useCalculationAge,
     useStatisticsFormat,
 } from "@/features/admin/common/components/AdminStatistics.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_PANEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminListingSourceOverview } from "../api/useAdminListingSourceOverview.ts";
@@ -481,7 +481,7 @@ function GroupStatistics({
                         </div>
                     </dl>
                     <div className="flex items-start gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
-                        <AdminMark
+                        <StatusDot
                             tone={activity.quietSources > 0 ? "brass" : "hollow"}
                             className="mt-1.5"
                         />
@@ -605,7 +605,7 @@ function CalculatedListings({
         >
             {age.stale && (
                 <output className="flex items-center gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-sm">
-                    <AdminMark tone="brass" />
+                    <StatusDot tone="brass" />
                     {t("adminStatistics.stale")}
                 </output>
             )}

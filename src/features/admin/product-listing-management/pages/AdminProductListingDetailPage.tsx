@@ -5,7 +5,7 @@ import { type AdminFact, AdminFacts } from "@/features/admin/common/components/A
 import { AdminRecordHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_PANEL_CLASS, TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminProductListingDetail } from "@/data/internal/product/AdminProductListing.ts";
 import { cn } from "@/lib/utils.ts";
@@ -101,7 +101,7 @@ export function AdminProductListingDetailPage({
                 }
                 eyebrow={
                     <>
-                        <AdminMark tone={lifecycleTone(listing.lifecycle)} />
+                        <StatusDot tone={lifecycleTone(listing.lifecycle)} />
                         {t("adminProductListings.detail.eyebrowLifecycle", {
                             lifecycle: t(`adminProductListings.lifecycles.${listing.lifecycle}`),
                         })}
@@ -146,7 +146,7 @@ export function AdminProductListingDetailPage({
                     <code className="font-mono text-xs break-all">{listing.sourceListingId}</code>
                 </p>
                 <p className="flex gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-meta leading-normal text-ink-secondary">
-                    <AdminMark tone="brass" className="mt-[5px] size-2" />
+                    <StatusDot tone="brass" className="mt-[5px] size-2" />
                     {t("adminProductListings.detail.correctionsNote")}
                 </p>
                 {listingQuery.error && (

@@ -18,6 +18,7 @@ import { buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { ErrorState } from "@/components/common/StatePanel.tsx";
 import { BackLink } from "@/components/common/PageHeader.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 
 type Props = {
     readonly filterId: string;
@@ -100,15 +101,7 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                             strokeWidth={2}
                                         />
                                     ) : (
-                                        <span
-                                            aria-hidden="true"
-                                            className={cn(
-                                                "size-[7px] rounded-pill border-[1.5px]",
-                                                isActive
-                                                    ? "border-ink bg-ink"
-                                                    : "border-ink-muted bg-transparent",
-                                            )}
-                                        />
+                                        <StatusDot tone={isActive ? "ink" : "hollow"} size="sm" />
                                     )}
                                     {stateLabel}
                                 </span>

@@ -11,15 +11,11 @@ import { ADDRESS_ICON_BUTTON_CLASS } from "@/features/account-management/lib/add
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 
 /** Dashed ring beside "Not located"; always paired with its label. */
 export function NotLocatedMark() {
-    return (
-        <span
-            aria-hidden="true"
-            className="size-[9px] shrink-0 rounded-pill border-[1.5px] border-dashed border-ink-muted"
-        />
-    );
+    return <StatusDot tone="dashed" />;
 }
 
 /** A row's search location switch: whether it is on, and whether it can change right now. */

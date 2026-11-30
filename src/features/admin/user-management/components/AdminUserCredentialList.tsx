@@ -9,7 +9,7 @@ import type {
 } from "@/data/internal/access-tokens/OwnCredentials.ts";
 import type { AdminUserCredentials } from "@/data/internal/admin/AdminAccessToken.ts";
 import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInlineConfirm.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { getExpiryState } from "@/features/partner/access-token-management/lib/accessTokenExpiry.ts";
 import {
@@ -185,7 +185,7 @@ export function AdminUserCredentialList({
                                                 <div className="flex items-center justify-between gap-3">
                                                     <span className="flex min-w-0 flex-col gap-0.5">
                                                         <span className="inline-flex items-center gap-2 text-meta">
-                                                            <AdminMark
+                                                            <StatusDot
                                                                 tone={
                                                                     getExpiryState(
                                                                         token.expiresAt,

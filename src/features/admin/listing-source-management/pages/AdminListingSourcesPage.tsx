@@ -16,7 +16,7 @@ import {
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminSectionViews } from "@/features/admin/common/components/AdminSectionViews.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_MONO_CLASS, ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import {
     ADMIN_LISTING_SOURCE_SORT_FIELDS,
@@ -263,7 +263,7 @@ function ListingSourceRow({
                     </span>
                 ) : (
                     <span className="inline-flex items-center gap-1.5 text-meta text-ink-muted">
-                        <AdminMark tone="brass" className="size-2" />
+                        <StatusDot tone="brass" className="size-2" />
                         {t("adminListingSources.list.none")}
                     </span>
                 )}

@@ -6,10 +6,7 @@ import { toast } from "sonner";
 import type { SourceLocationDefault } from "@/data/internal/geography/SourceLocationDefault.ts";
 import type { AdminListingSourceDetail } from "@/data/internal/listing-source/AdminListingSource.ts";
 import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInlineConfirm.tsx";
-import {
-    AdminMark,
-    type AdminMarkTone,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import {
     ADMIN_SECTION_TITLE_CLASS,
     TEXT_LINK_CLASS,
@@ -62,7 +59,7 @@ function geographyEffect(current: SourceLocationDefault): GeographyEffect {
 }
 
 function statusOf(current: SourceLocationDefault): {
-    readonly tone: AdminMarkTone;
+    readonly tone: StatusTone;
     readonly key: "none" | "ACTIVE" | "RETIRED" | "UNKNOWN";
 } {
     if (!current.assignment) return { tone: "dashed", key: "none" };
@@ -266,7 +263,7 @@ function CurrentDefault({
         <div className={PANEL_CLASS}>
             <div className="flex flex-col gap-1.5">
                 <span className="inline-flex items-center gap-2 font-mono text-legend text-ink-secondary uppercase">
-                    <AdminMark tone={status.tone} className="size-2" />
+                    <StatusDot tone={status.tone} className="size-2" />
                     {t(`adminListingSources.locationDefault.status.${status.key}`)} ·{" "}
                     {t("adminListingSources.locationDefault.status.revision", {
                         revision: current.revision,
@@ -424,7 +421,7 @@ function StaleBlock({
             className="flex flex-col gap-3 rounded-md bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--brass)]"
         >
             <p className="flex gap-2.5 text-sm leading-normal">
-                <AdminMark tone="brass" className="mt-1.5" />
+                <StatusDot tone="brass" className="mt-1.5" />
                 {message}
             </p>
             {error && <p className={FIELD_ERROR_CLASS}>{error}</p>}

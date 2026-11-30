@@ -23,7 +23,7 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useAdminOAuthClients } from "../api/useAdminOAuthClients.ts";
 import { AdminOAuthClientDetailDialog } from "../components/AdminOAuthClientDetailDialog.tsx";
@@ -280,7 +280,7 @@ function OAuthClientRow({
                     </span>
                 ) : (
                     <span className="inline-flex items-center gap-1.5 text-meta text-ink-muted">
-                        <AdminMark tone="brass" className="size-2" />
+                        <StatusDot tone="brass" className="size-2" />
                         {t("adminOAuthClients.list.noScopes")}
                     </span>
                 )}

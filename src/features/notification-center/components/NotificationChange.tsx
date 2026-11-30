@@ -5,6 +5,7 @@ import type { NotificationPayload } from "@/data/internal/notification/Notificat
 import type { ListingAvailability } from "@/data/internal/product/ProductListingDomain.ts";
 import {
     getListingStatusTone,
+    LISTING_STATUS_DOT,
     type ListingStatusTone,
 } from "@/features/product/detail/components/ListingStatusPill.tsx";
 import {
@@ -12,6 +13,7 @@ import {
     getNotificationPriceDelta,
 } from "@/features/notification-center/lib/notificationUtils.ts";
 import { cn } from "@/lib/utils.ts";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 
 type Size = "sm" | "lg";
 
@@ -27,19 +29,8 @@ function ChangeArrow({ size }: { readonly size: Size }) {
     );
 }
 
-function StatusDot({ tone }: { readonly tone: ListingStatusTone }) {
-    return (
-        <span
-            aria-hidden="true"
-            className={cn(
-                "size-[7px] shrink-0 rounded-pill border-[1.5px]",
-                tone === "offered" && "border-ink bg-ink",
-                tone === "reserved" && "border-brass bg-brass",
-                tone === "ended" && "border-ink-muted",
-                tone === "unknown" && "border-dashed border-ink-muted",
-            )}
-        />
-    );
+function ListingDot({ tone }: { readonly tone: ListingStatusTone }) {
+    return <StatusDot tone={LISTING_STATUS_DOT[tone]} size="sm" />;
 }
 
 function DecisionPill({ approved, label }: { readonly approved: boolean; readonly label: string }) {
@@ -176,12 +167,12 @@ export function NotificationChange({
         return (
             <div className="flex flex-wrap items-center gap-2 text-meta">
                 <span className="inline-flex items-center gap-1.5 text-ink-muted">
-                    <StatusDot tone={fromTone} />
+                    <ListingDot tone={fromTone} />
                     {parts.from}
                 </span>
                 <ChangeArrow size={size} />
                 <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-                    <StatusDot tone={toTone} />
+                    <ListingDot tone={toTone} />
                     {parts.to}
                 </span>
             </div>
@@ -191,12 +182,12 @@ export function NotificationChange({
     return (
         <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex h-[30px] items-center gap-2 rounded-pill px-3 text-meta text-ink-muted shadow-[inset_0_0_0_1px_var(--line)]">
-                <StatusDot tone={fromTone} />
+                <ListingDot tone={fromTone} />
                 <s className="text-box-cap">{parts.from}</s>
             </span>
             <ChangeArrow size={size} />
             <span className="inline-flex h-[30px] items-center gap-2 rounded-pill px-3 text-meta font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]">
-                <StatusDot tone={toTone} />
+                <ListingDot tone={toTone} />
                 <span className="text-box-cap">{parts.to}</span>
             </span>
         </div>

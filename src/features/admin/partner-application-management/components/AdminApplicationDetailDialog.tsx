@@ -13,7 +13,7 @@ import {
 import { AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
 import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInlineConfirm.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import { AdminStatusMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusMark } from "@/components/ui/status-mark.tsx";
 import {
     ADMIN_SECTION_TITLE_CLASS,
     TEXT_LINK_CLASS,
@@ -122,7 +122,7 @@ export function AdminApplicationDetailDialog({
             }
             subtitle={
                 shown ? (
-                    <AdminStatusMark
+                    <StatusMark
                         tone={ADMIN_APPLICATION_STATE_TONE[shown.state]}
                         label={t(ADMIN_APPLICATION_STATE_TRANSLATION_KEY[shown.state])}
                         className="text-ink"
