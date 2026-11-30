@@ -32,6 +32,17 @@ Do not alias `buttonVariants(...)` in a constant: call it where the class is use
 form buttons in `authStyles.ts`, `accountStyles.ts`, `contentNoticeStyles.ts` and
 `oauthConsentStyles.ts`, or the consent banner's minimum width; in new code use `Button`.
 
+## Forms
+
+| Name | Where | Use |
+| --- | --- | --- |
+| `Field`, `Input`, `Textarea` | `src/components/ui/field.tsx` | Every labelled text field. `Field` takes `label`, `hint`, `error` (translated), `optional` (adds "(optional)") and `required`; `Input` and `Textarea` take `size` (`md` 44px, `lg` 48px) and `ground` (`surface` on a raised card or dialog, `raised` on the parchment page). `Field` wires the id, `aria-describedby` (hint always, error only while shown) and `aria-invalid` into its control. With react-hook-form, spread `register(...)` onto `Input`. |
+| `useFieldControl` | `src/components/ui/field.tsx` | Wires another control (a native select, a combobox) into the surrounding `Field`. |
+| `FieldError` | `src/components/ui/field.tsx` | An error message outside a `Field` (a radio group, a fieldset): oxblood text after an alert icon. |
+| `inputVariants`, `textareaVariants`, `FIELD_LABEL_CLASS`, `FIELD_ERROR_CLASS` | `src/components/ui/field.tsx` | The same looks for markup that cannot use the components yet, such as react-hook-form's `FormControl`, which passes its own id and ARIA. |
+
+Errors are not live regions: after a failed submit, focus moves to the first invalid field (react-hook-form's default), which reads its error.
+
 ## Layout and editorial
 
 | Name | Where | Use |
@@ -76,8 +87,7 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet (#
 
 Issue #1424 tracks the components that are still rebuilt per feature. Until they land, reuse the
 nearest existing feature component, do not add another copy, and do not invent a shared version
-outside that issue's order of work: the form field kit (`Input`, `Textarea`, `Field`),
-`Checkbox` / `CheckboxCard`, `MonoLabel`, restyled `Skeleton` and `Spinner`, `StatePanel` /
+outside that issue's order of work: `Checkbox` / `CheckboxCard`, `MonoLabel`, restyled `Skeleton` and `Spinner`, `StatePanel` /
 `ErrorState`, `ConfirmDialog`, `InlineAlert`, `PageHeader` / `SectionNavLayout`,
 `useInfiniteScroll`, `ListingImage`, `useCopyToClipboard`, `StatusMark`, `ResponsivePopover`,
 the admin `EntityPicker` and `LoadMoreButton`, and `ApiRequestError`.

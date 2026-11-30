@@ -1,6 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useIsMutating } from "@tanstack/react-query";
-import type { ReactNode } from "react";
 import { type Control, type FieldValues, type Path, useController, useForm } from "react-hook-form";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { useTranslation } from "react-i18next";
@@ -14,14 +13,10 @@ import {
 import { CURRENCIES } from "@/data/internal/common/Currency.ts";
 import { LANGUAGES } from "@/data/internal/common/Language.ts";
 import { UNIT_SYSTEMS } from "@/data/internal/common/UnitSystem.ts";
-import {
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
-    INLINE_ALERT_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { ADMIN_USER_PATCH_MUTATION_KEY, useUpdateAdminUserProfile } from "../api/useAdminUsers.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Field, Input } from "@/components/ui/field.tsx";
 
 const profileSchema = z.object({
     firstName: z.string().trim().max(64, "adminUsers.validation.nameTooLong"),
@@ -66,32 +61,14 @@ export function AdminUserProfileForm({ account }: { readonly account: AdminUserA
                     label={t("adminUsers.fields.firstName")}
                     error={errors.firstName?.message && t(errors.firstName.message)}
                 >
-                    <input
-                        id="admin-user-first-name"
-                        autoComplete="off"
-                        aria-invalid={errors.firstName ? true : undefined}
-                        aria-describedby={
-                            errors.firstName ? "admin-user-first-name-error" : undefined
-                        }
-                        className={FIELD_CLASS}
-                        {...form.register("firstName")}
-                    />
+                    <Input autoComplete="off" {...form.register("firstName")} />
                 </Field>
                 <Field
                     id="admin-user-last-name"
                     label={t("adminUsers.fields.lastName")}
                     error={errors.lastName?.message && t(errors.lastName.message)}
                 >
-                    <input
-                        id="admin-user-last-name"
-                        autoComplete="off"
-                        aria-invalid={errors.lastName ? true : undefined}
-                        aria-describedby={
-                            errors.lastName ? "admin-user-last-name-error" : undefined
-                        }
-                        className={FIELD_CLASS}
-                        {...form.register("lastName")}
-                    />
+                    <Input autoComplete="off" {...form.register("lastName")} />
                 </Field>
                 <SelectField
                     id="admin-user-language"
@@ -151,36 +128,6 @@ export function AdminUserProfileForm({ account }: { readonly account: AdminUserA
                 </button>
             </div>
         </form>
-    );
-}
-
-function Field({
-    id,
-    label,
-    error,
-    children,
-}: {
-    readonly id: string;
-    readonly label: string;
-    readonly error?: string;
-    readonly children: ReactNode;
-}) {
-    return (
-        <div className="flex min-w-0 flex-col gap-2">
-            <label
-                htmlFor={id}
-                className={FIELD_LABEL_CLASS}
-                data-error={error ? "true" : undefined}
-            >
-                {label}
-            </label>
-            {children}
-            {error && (
-                <p id={`${id}-error`} role="alert" className={FIELD_ERROR_CLASS}>
-                    {error}
-                </p>
-            )}
-        </div>
     );
 }
 

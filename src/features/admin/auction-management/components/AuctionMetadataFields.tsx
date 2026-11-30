@@ -4,11 +4,7 @@ import { useController, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    ADMIN_LEGEND_CLASS,
-    ADMIN_RAISED_FIELD_CLASS,
-    FIELD_LABEL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_LEGEND_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import {
     FormField,
     FormFieldError,
@@ -18,6 +14,7 @@ import { AdminSegmentedControl } from "@/features/admin/product-listing-manageme
 import { cn } from "@/lib/utils.ts";
 import type { AuctionMetadataValues } from "../api/useAdminAuctions.ts";
 import { AUCTION_NAME_LANGUAGES } from "../lib/auctionForm.ts";
+import { FIELD_LABEL_CLASS, Input, inputVariants } from "@/components/ui/field.tsx";
 
 const FORMATS = ["", "LIVE", "TIMED"] as const;
 const REPORTED_STATUSES = ["SCHEDULED", "IN_PROGRESS", "ENDED", "POSTPONED", "CANCELLED"] as const;
@@ -74,12 +71,11 @@ function ReportedDetails({ form }: { readonly form: AuctionForm }) {
         <AuctionSection title={`02 · ${t("adminAuctions.sections.details")}`}>
             <div className="grid gap-3.5 sm:grid-cols-[minmax(0,1fr)_180px]">
                 <FormField id="auction-name" label={t("adminAuctions.fields.name")}>
-                    <input
-                        id="auction-name"
+                    <Input
                         autoComplete="off"
                         dir="auto"
                         lang={language.value}
-                        className={ADMIN_RAISED_FIELD_CLASS}
+                        ground="raised"
                         {...form.register("name")}
                     />
                 </FormField>
@@ -114,7 +110,7 @@ function ReportedDetails({ form }: { readonly form: AuctionForm }) {
                     aria-describedby={
                         errors.catalogueUrl ? "auction-catalogue-url-error" : undefined
                     }
-                    className={cn(ADMIN_RAISED_FIELD_CLASS, "text-sm")}
+                    className={cn(inputVariants({ ground: "raised" }), "text-sm")}
                     {...form.register("catalogueUrl")}
                 />
             </FormField>
@@ -170,7 +166,7 @@ function ReportedDetails({ form }: { readonly form: AuctionForm }) {
                         aria-describedby={
                             errors.reportedLotCount ? "auction-reported-lot-count-error" : undefined
                         }
-                        className={cn(ADMIN_RAISED_FIELD_CLASS, "tabular-nums")}
+                        className={cn(inputVariants({ ground: "raised" }), "tabular-nums")}
                         {...form.register("reportedLotCount")}
                     />
                 </FormField>
@@ -214,7 +210,7 @@ function Schedule({ form }: { readonly form: AuctionForm }) {
                                 aria-invalid={error ? true : undefined}
                                 aria-describedby={error ? `${id}-error` : undefined}
                                 className={cn(
-                                    ADMIN_RAISED_FIELD_CLASS,
+                                    inputVariants({ ground: "raised" }),
                                     "col-start-2 text-sm tabular-nums sm:col-start-auto",
                                 )}
                                 {...form.register(name)}

@@ -3,11 +3,11 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "use-debounce";
 import type { AdminUserSummary } from "@/data/internal/admin/AdminUser.ts";
-import { FIELD_CLASS, FIELD_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminUsers } from "../api/useAdminUsers.ts";
 import { DEFAULT_ADMIN_USER_FILTERS } from "../lib/adminUserSearch.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 
 const SEARCH_DEBOUNCE_MS = 350;
 
@@ -208,7 +208,7 @@ export function AdminUserPicker({
                     value={query}
                     disabled={disabled}
                     onChange={(event) => setQuery(event.target.value)}
-                    className={cn(FIELD_CLASS, "pl-[42px]")}
+                    className={cn(inputVariants(), "pl-[42px]")}
                 />
             </div>
             {results}

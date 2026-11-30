@@ -31,10 +31,7 @@ import {
 } from "@/features/content-notice/lib/contentNoticeForm.ts";
 import {
     ALERT_CLASS,
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
     HINT_CLASS,
-    LABEL_CLASS,
     OPTION_CARD_CLASS,
     PRIMARY_BUTTON_CLASS,
     RADIO_CLASS,
@@ -54,6 +51,13 @@ import {
 } from "@/features/provider-status/lib/providerStatusLinks.ts";
 import { cn } from "@/lib/utils.ts";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
+import {
+    Field,
+    FieldError,
+    FIELD_LABEL_CLASS,
+    Input,
+    inputVariants,
+} from "@/components/ui/field.tsx";
 
 export type ContentNoticeSubmission = {
     /** Absent for an anonymous report of illegal content: no receipt, no decision e-mail. */
@@ -221,16 +225,6 @@ function summaryItems(
         if (message) items.push({ id: FIELD_IDS[field], message });
     }
     return items;
-}
-
-function FieldError({ id, children }: { readonly id: string; readonly children?: ReactNode }) {
-    if (!children) return null;
-    return (
-        <p id={id} className={FIELD_ERROR_CLASS}>
-            <AlertCircle aria-hidden="true" className="mt-px size-3.5 shrink-0" strokeWidth={2} />
-            {children}
-        </p>
-    );
 }
 
 function Section({
@@ -404,7 +398,7 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
                     <ContentNoticeTargetCard target={target} scopeField={register("scope")} />
                     <div className="flex flex-col gap-2.5">
                         <div className="flex flex-col gap-1">
-                            <span id="content-notice-urls-label" className={LABEL_CLASS}>
+                            <span id="content-notice-urls-label" className={FIELD_LABEL_CLASS}>
                                 {t("contentNotice.urls.label")}{" "}
                                 <span className="font-normal text-ink-muted">
                                     {t("contentNotice.optional")}
@@ -433,7 +427,10 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
                                                 error && errorId,
                                             )}
                                             aria-invalid={Boolean(error)}
-                                            className={FIELD_CLASS}
+                                            className={inputVariants({
+                                                size: "lg",
+                                                ground: "raised",
+                                            })}
                                         />
                                         <button
                                             type="button"
@@ -522,7 +519,7 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
                         }
                         className="m-0 flex min-w-0 flex-col gap-2.5 border-0 p-0 outline-none"
                     >
-                        <legend className={cn(LABEL_CLASS, "mb-2.5 p-0")}>
+                        <legend className={cn(FIELD_LABEL_CLASS, "mb-2.5 p-0")}>
                             {t("contentNotice.reasons.legend")}
                         </legend>
                         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -546,7 +543,7 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
 
                     <div className="flex flex-col gap-2">
                         <div className="flex items-baseline justify-between gap-3">
-                            <label htmlFor={FIELD_IDS.explanation} className={LABEL_CLASS}>
+                            <label htmlFor={FIELD_IDS.explanation} className={FIELD_LABEL_CLASS}>
                                 {t("contentNotice.explanation.label")}
                                 {optOut && (
                                     <span className="font-normal text-ink-muted">
@@ -781,11 +778,6 @@ function OptionCard({
     );
 }
 
-function OptionalMark() {
-    const { t } = useTranslation();
-    return <span className="font-normal text-ink-muted"> {t("contentNotice.optional")}</span>;
-}
-
 function TextField({
     id,
     label,
@@ -807,23 +799,16 @@ function TextField({
     readonly field: ReturnType<ReturnType<typeof useForm<ContentNoticeFormValues>>["register"]>;
 }) {
     return (
-        <div className="flex min-w-0 flex-col gap-2">
-            <label htmlFor={id} className={LABEL_CLASS}>
-                {label}
-                {optional && <OptionalMark />}
-            </label>
-            <input
-                id={id}
+        <Field id={id} label={label} error={error} optional={optional} required={!optional}>
+            <Input
+                size="lg"
+                ground="raised"
                 type={type}
                 inputMode={type === "email" ? "email" : undefined}
                 autoComplete={autoComplete}
                 {...field}
-                aria-required={!optional}
-                aria-invalid={Boolean(error)}
-                aria-describedby={cn(error && `${id}-error`, describedBy) || undefined}
-                className={FIELD_CLASS}
+                aria-describedby={describedBy}
             />
-            <FieldError id={`${id}-error`}>{error}</FieldError>
-        </div>
+        </Field>
     );
 }

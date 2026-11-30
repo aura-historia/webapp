@@ -16,13 +16,7 @@ import type {
     AdminOAuthClientMetadataInput,
 } from "@/data/internal/admin/AdminOAuthClient.ts";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import {
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
-    INLINE_ALERT_CLASS,
-    MONO_LABEL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { INLINE_ALERT_CLASS, MONO_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import {
     AdminOAuthClientRequestError,
@@ -30,6 +24,13 @@ import {
     useUpdateAdminOAuthClient,
 } from "../api/useAdminOAuthClients.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import {
+    Field,
+    FIELD_ERROR_CLASS,
+    FIELD_LABEL_CLASS,
+    Input,
+    inputVariants,
+} from "@/components/ui/field.tsx";
 
 const isHttpsUrl = (value: string) => {
     try {
@@ -325,7 +326,7 @@ export function AdminOAuthClientFormDialog({
                             }
                             {...form.register("redirectUrisText")}
                             className={cn(
-                                FIELD_CLASS,
+                                inputVariants(),
                                 "h-auto min-h-24 resize-y py-2.5 font-mono text-[13px] leading-relaxed",
                             )}
                         />
@@ -401,39 +402,21 @@ function TextField({
 }: {
     readonly label: string;
     readonly registration: UseFormRegisterReturn;
-    /** A translation key. */
+    /** A translation key. Validation messages are translation keys, never raw Zod diagnostics. */
     readonly error?: string;
     readonly type?: "text" | "url";
     readonly autoComplete?: string;
 }) {
     const { t } = useTranslation();
-    const id = useId();
-    const errorId = `${id}-error`;
     return (
-        <div className="flex min-w-0 flex-col gap-2">
-            <label
-                htmlFor={id}
-                className={FIELD_LABEL_CLASS}
-                data-error={error ? "true" : undefined}
-            >
-                {label}
-            </label>
-            <input
-                id={id}
+        <Field label={label} error={error ? t(error) : undefined}>
+            <Input
                 type={type}
                 autoComplete={autoComplete}
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error ? errorId : undefined}
                 {...registration}
-                className={cn(FIELD_CLASS, type === "url" && "text-sm")}
+                className={cn(type === "url" && "text-sm")}
             />
-            {error && (
-                <p id={errorId} className={FIELD_ERROR_CLASS}>
-                    {/* Validation messages are translation keys, never raw Zod diagnostics. */}
-                    {t(error)}
-                </p>
-            )}
-        </div>
+        </Field>
     );
 }
 

@@ -11,9 +11,6 @@ import {
     DIALOG_CONTENT_CLASS,
     DIALOG_DESCRIPTION_CLASS,
     DIALOG_TITLE_CLASS,
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
     INLINE_ALERT_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { formatPartyLocationPlace } from "@/features/party-locations/lib/partyLocationSummary.ts";
@@ -41,6 +38,7 @@ import {
 } from "../api/useProviderLocationDefault.ts";
 import { useOperatorLocations } from "../api/useOperatorLocations.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 
 export type ProviderDefaultLocationDialogMode =
     | { readonly kind: "assign"; readonly locationId: string }
@@ -788,7 +786,7 @@ function StatementFields({
                                             reference: event.target.value,
                                         })
                                     }
-                                    className={FIELD_CLASS}
+                                    className={inputVariants()}
                                 />
                                 {error && (
                                     <p id={errorId} className={FIELD_ERROR_CLASS}>

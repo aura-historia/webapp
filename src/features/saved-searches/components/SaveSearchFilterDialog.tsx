@@ -52,6 +52,7 @@ import {
 } from "@/features/search/products/lib/activeFilters.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Input, textareaVariants } from "@/components/ui/field.tsx";
 
 const createSchema = (t: (key: string) => string) =>
     z.object({
@@ -68,9 +69,6 @@ type Props = {
     readonly searchArgs: SearchFilterArguments;
     readonly children: ReactNode;
 };
-
-const FIELD_CLASS =
-    "w-full rounded-md border-0 bg-surface px-3 text-[15px] text-ink shadow-field placeholder:text-ink-placeholder focus-ring";
 
 /** Which applied filters belong to a restricted filter group, by the group's label key. */
 const RESTRICTED_GROUP_FILTERS: Record<string, (filter: ActiveFilter) => boolean> = {
@@ -347,14 +345,13 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                                                 {t("searchFilter.saveDialog.nameLabel")}
                                             </FormLabel>
                                             <FormControl>
-                                                <input
+                                                <Input
                                                     {...field}
                                                     type="text"
                                                     maxLength={255}
                                                     placeholder={t(
                                                         "searchFilter.saveDialog.namePlaceholder",
                                                     )}
-                                                    className={cn(FIELD_CLASS, "h-11")}
                                                 />
                                             </FormControl>
                                             <FormMessage className="text-meta text-oxblood" />
@@ -401,8 +398,8 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                                                         "searchFilter.saveDialog.aiDescriptionPlaceholder",
                                                     )}
                                                     className={cn(
-                                                        FIELD_CLASS,
-                                                        "min-h-24 resize-none py-2.5 text-sm leading-normal disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:opacity-60",
+                                                        textareaVariants(),
+                                                        "min-h-24 resize-none py-2.5 text-sm leading-normal",
                                                     )}
                                                 />
                                             </FormControl>

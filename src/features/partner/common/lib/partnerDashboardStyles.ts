@@ -13,15 +13,6 @@ export const SECTION_HEADING_CLASS =
 export const PAGE_TITLE_CLASS =
     "font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] sm:text-[clamp(40px,4.6vw,68px)] sm:leading-[1.02] [&_em]:italic";
 
-export const FIELD_CLASS = cn(
-    "h-11 w-full min-w-0 rounded-md border-0 bg-surface px-3 text-[15px] text-ink shadow-field placeholder:text-ink-placeholder aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:opacity-60",
-    "focus-ring",
-);
-
-export const FIELD_LABEL_CLASS = "text-meta font-medium text-ink data-[error=true]:text-oxblood";
-
-export const FIELD_ERROR_CLASS = "text-meta text-oxblood";
-
 export const DIALOG_CONTENT_CLASS =
     "gap-0 rounded-panel border-0 bg-surface-raised p-0 text-ink shadow-menu";
 

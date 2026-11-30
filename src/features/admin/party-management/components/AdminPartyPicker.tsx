@@ -3,10 +3,10 @@ import { Loader2, Search } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { PartyIdentity } from "@/data/internal/party/Party.ts";
-import { FIELD_CLASS, FIELD_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminParties } from "../api/useAdminParties.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 
 type SelectedParty = PartyIdentity & { readonly name: string };
 
@@ -187,7 +187,7 @@ export function AdminPartyPicker({
                     autoComplete="off"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    className={cn(FIELD_CLASS, "pl-[42px]")}
+                    className={cn(inputVariants(), "pl-[42px]")}
                 />
             </div>
             {results}

@@ -4,12 +4,12 @@ import type { UseFormRegisterReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import type { ContentNoticeTarget } from "@/features/content-notice/lib/contentNoticeTarget.ts";
 import {
-    LABEL_CLASS,
     MONO_LABEL_CLASS,
     OPTION_CARD_CLASS,
     RADIO_CLASS,
 } from "@/features/content-notice/lib/contentNoticeStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 
 type ContentNoticeTargetCardProps = {
     readonly target: ContentNoticeTarget;
@@ -80,7 +80,7 @@ export function ContentNoticeTargetCard({
                     aria-labelledby={legendId}
                     className="m-0 flex min-w-0 flex-col gap-2.5 border-0 p-0"
                 >
-                    <legend id={legendId} className={cn(LABEL_CLASS, "mb-2.5 p-0")}>
+                    <legend id={legendId} className={cn(FIELD_LABEL_CLASS, "mb-2.5 p-0")}>
                         {t("contentNotice.target.scopeLegend")}
                     </legend>
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">

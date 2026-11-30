@@ -2,11 +2,11 @@ import { ArrowDown, ArrowUp, Eye, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useFieldArray, useWatch, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { ADMIN_RAISED_FIELD_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { type AdminProductListingFormValues, toHttpUrl } from "../lib/adminProductListingForm.ts";
 import { FormFieldError } from "./AdminProductListingPresentation.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { inputVariants } from "@/components/ui/field.tsx";
 
 const ROW_ICON_CLASS = cn(
     "inline-flex size-9 cursor-pointer items-center justify-center rounded-sm text-ink-secondary hover:enabled:bg-surface-sunken hover:enabled:text-ink disabled:cursor-not-allowed disabled:opacity-40",
@@ -115,7 +115,7 @@ export function AdminProductListingImagesField({
                                     aria-invalid={error ? true : undefined}
                                     aria-describedby={error ? errorId : undefined}
                                     className={cn(
-                                        ADMIN_RAISED_FIELD_CLASS,
+                                        inputVariants({ ground: "raised" }),
                                         "h-10 px-2.5 font-mono text-xs",
                                     )}
                                     {...form.register(`images.${index}.url`)}

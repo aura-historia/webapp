@@ -35,9 +35,6 @@ import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.t
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
 import {
     ADMIN_LEGEND_CLASS,
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
     INLINE_ALERT_CLASS,
     MONO_LABEL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
@@ -49,6 +46,7 @@ import {
     useUpdateAdminListingSource,
 } from "../api/useAdminListingSources.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Field, FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 
 const MAX_NAME_BYTES = 255;
 
@@ -766,40 +764,20 @@ function TextField({
     readonly className?: string;
 }) {
     const { t } = useTranslation();
-    const id = useId();
-    const errorId = `${id}-error`;
     return (
-        <div className={cn("flex min-w-0 flex-col gap-2", className)}>
-            <label
-                htmlFor={id}
-                className={FIELD_LABEL_CLASS}
-                data-error={error ? "true" : undefined}
-            >
-                {label}
-            </label>
-            <input
-                id={id}
+        <Field label={label} error={error ? t(error) : undefined} className={className}>
+            <Input
                 type={type}
+                ground={raised ? "raised" : "surface"}
                 placeholder={placeholder}
                 autoComplete={autoComplete ?? "off"}
                 list={list}
                 maxLength={maxLength}
                 spellCheck={mono ? false : undefined}
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error ? errorId : undefined}
                 {...registration}
-                className={cn(
-                    FIELD_CLASS,
-                    raised && "bg-surface-raised",
-                    mono && "font-mono text-sm",
-                )}
+                className={cn(mono && "font-mono text-sm")}
             />
-            {error && (
-                <p id={errorId} className={FIELD_ERROR_CLASS}>
-                    {t(error)}
-                </p>
-            )}
-        </div>
+        </Field>
     );
 }
 

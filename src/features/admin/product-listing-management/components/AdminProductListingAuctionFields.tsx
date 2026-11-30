@@ -4,12 +4,7 @@ import { useId, useState } from "react";
 import { useController, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "use-debounce";
-import {
-    ADMIN_PANEL_CLASS,
-    ADMIN_RAISED_FIELD_CLASS,
-    FIELD_CLASS,
-    TEXT_LINK_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_PANEL_CLASS, TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import {
     useAdminAuction,
     useAdminAuctions,
@@ -19,6 +14,7 @@ import type { AdminProductListingFormValues } from "../lib/adminProductListingFo
 import { PickerState } from "./AdminPickerState.tsx";
 import { FormField, UtcLabel } from "./AdminProductListingPresentation.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Input, inputVariants } from "@/components/ui/field.tsx";
 
 const SEARCH_DEBOUNCE_MS = 350;
 const AUCTION_PICKER_PAGE_SIZE = 10;
@@ -58,16 +54,7 @@ export function AdminProductListingAuctionFields({
                     label={t("adminProductListings.fields.lotNumber")}
                     error={errors.lotNumber?.message}
                 >
-                    <input
-                        id="admin-product-listing-lot-number"
-                        autoComplete="off"
-                        aria-invalid={errors.lotNumber ? true : undefined}
-                        aria-describedby={
-                            errors.lotNumber ? "admin-product-listing-lot-number-error" : undefined
-                        }
-                        className={ADMIN_RAISED_FIELD_CLASS}
-                        {...form.register("lotNumber")}
-                    />
+                    <Input autoComplete="off" ground="raised" {...form.register("lotNumber")} />
                 </FormField>
                 <FormField
                     id="admin-product-listing-catalogue-position"
@@ -84,7 +71,7 @@ export function AdminProductListingAuctionFields({
                                 ? "admin-product-listing-catalogue-position-error"
                                 : undefined
                         }
-                        className={cn(ADMIN_RAISED_FIELD_CLASS, "tabular-nums")}
+                        className={cn(inputVariants({ ground: "raised" }), "tabular-nums")}
                         {...form.register("cataloguePosition")}
                     />
                 </FormField>
@@ -108,7 +95,7 @@ export function AdminProductListingAuctionFields({
                                     aria-invalid={errors[name] ? true : undefined}
                                     aria-describedby={errors[name] ? `${id}-error` : undefined}
                                     className={cn(
-                                        ADMIN_RAISED_FIELD_CLASS,
+                                        inputVariants({ ground: "raised" }),
                                         "flex-1 px-2.5 text-sm tabular-nums",
                                     )}
                                     {...form.register(name)}
@@ -278,7 +265,7 @@ function AuctionPicker({
                     placeholder={t("adminProductListings.auctionSearch.placeholder")}
                     value={search}
                     onChange={(event) => setSearch(event.currentTarget.value)}
-                    className={cn(FIELD_CLASS, "pl-[42px]")}
+                    className={cn(inputVariants(), "pl-[42px]")}
                 />
             </div>
             {pickerState === "loading" && (

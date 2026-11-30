@@ -30,15 +30,16 @@ import {
     AdminMark,
     type AdminMarkTone,
 } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    ADMIN_SKELETON_CLASS,
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
-    TEXT_LINK_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_SKELETON_CLASS, TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import {
+    Field,
+    FIELD_ERROR_CLASS,
+    FIELD_LABEL_CLASS,
+    Input,
+    inputVariants,
+} from "@/components/ui/field.tsx";
 
 /*
  * The shared directory used by every admin list page (board "Admin · Directory"): toolbar with
@@ -366,39 +367,19 @@ export function AdminTextField({
     /** Use the raised field ground (on parchment pages); dialogs and panels use the default. */
     readonly raised?: boolean;
 }) {
-    const id = useId();
-    const errorId = `${id}-error`;
     return (
-        <div className={cn("flex min-w-0 flex-col gap-2", className)}>
-            <label
-                htmlFor={id}
-                className={FIELD_LABEL_CLASS}
-                data-error={error ? "true" : undefined}
-            >
-                {label}
-            </label>
-            <input
-                id={id}
+        <Field label={label} error={error} className={className}>
+            <Input
                 type={type}
+                ground={raised ? "raised" : "surface"}
                 value={value}
                 placeholder={placeholder}
                 inputMode={inputMode}
                 maxLength={maxLength}
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error ? errorId : undefined}
                 onChange={(event) => onChange(event.target.value)}
-                className={cn(
-                    FIELD_CLASS,
-                    raised && "bg-surface-raised",
-                    mono && "font-mono text-[13px]",
-                )}
+                className={cn(mono && "font-mono text-[13px]")}
             />
-            {error && (
-                <p id={errorId} className={FIELD_ERROR_CLASS}>
-                    {error}
-                </p>
-            )}
-        </div>
+        </Field>
     );
 }
 
@@ -425,14 +406,7 @@ export function AdminSelectField({
     const id = useId();
     const errorId = `${id}-error`;
     return (
-        <div className={cn("flex min-w-0 flex-col gap-2", className)}>
-            <label
-                htmlFor={id}
-                className={FIELD_LABEL_CLASS}
-                data-error={error ? "true" : undefined}
-            >
-                {label}
-            </label>
+        <Field id={id} label={label} error={error} className={className}>
             <AdminSelect
                 id={id}
                 value={value}
@@ -443,12 +417,7 @@ export function AdminSelectField({
                 raised={raised}
                 disabled={disabled}
             />
-            {error && (
-                <p id={errorId} className={FIELD_ERROR_CLASS}>
-                    {error}
-                </p>
-            )}
-        </div>
+        </Field>
     );
 }
 
@@ -561,7 +530,7 @@ export function AdminDateRangeField({
                     aria-invalid={error ? true : undefined}
                     aria-describedby={error ? errorId : undefined}
                     onChange={(event) => onFromChange(event.target.value)}
-                    className={cn(FIELD_CLASS, "px-2.5 text-sm tabular-nums")}
+                    className={cn(inputVariants(), "px-2.5 text-sm tabular-nums")}
                 />
                 <input
                     type="date"
@@ -570,7 +539,7 @@ export function AdminDateRangeField({
                     aria-invalid={error ? true : undefined}
                     aria-describedby={error ? errorId : undefined}
                     onChange={(event) => onUntilChange(event.target.value)}
-                    className={cn(FIELD_CLASS, "px-2.5 text-sm tabular-nums")}
+                    className={cn(inputVariants(), "px-2.5 text-sm tabular-nums")}
                 />
             </div>
             {error && (

@@ -14,9 +14,6 @@ import {
     DIALOG_CONTENT_CLASS,
     DIALOG_DESCRIPTION_CLASS,
     DIALOG_TITLE_CLASS,
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
     INLINE_ALERT_CLASS,
     MONO_LABEL_CLASS,
     OPTION_CARD_CLASS,
@@ -35,6 +32,7 @@ import {
     type PartnerApplicationCreateFormValues,
 } from "./PartnerApplicationCreateForm.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Field, Input } from "@/components/ui/field.tsx";
 
 type ApplicationForm = UseFormReturn<
     PartnerApplicationCreateFormValues,
@@ -84,41 +82,18 @@ function TextField({
     readonly type?: "text" | "url" | "email" | "tel";
     readonly hint?: string;
 }) {
-    const { t } = useTranslation();
     const error = form.getFieldState(name, form.formState).error?.message;
-    const id = `application-${name}`;
-    const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ");
     return (
-        <div className="flex min-w-0 flex-col gap-2">
-            <label htmlFor={id} data-error={Boolean(error)} className={FIELD_LABEL_CLASS}>
-                {label}
-                {optional && (
-                    <span className="font-normal text-ink-muted">
-                        {" "}
-                        {t("partnerApplications.create.optional")}
-                    </span>
-                )}
-            </label>
-            <input
-                id={id}
-                type={type}
-                {...form.register(name)}
-                aria-required={!optional}
-                aria-invalid={Boolean(error)}
-                aria-describedby={describedBy || undefined}
-                className={FIELD_CLASS}
-            />
-            {hint && (
-                <span id={`${id}-hint`} className="text-xs text-ink-muted">
-                    {hint}
-                </span>
-            )}
-            {error && (
-                <span id={`${id}-error`} className={FIELD_ERROR_CLASS}>
-                    {error}
-                </span>
-            )}
-        </div>
+        <Field
+            id={`application-${name}`}
+            label={label}
+            hint={hint}
+            error={error}
+            optional={optional}
+            required={!optional}
+        >
+            <Input type={type} {...form.register(name)} />
+        </Field>
     );
 }
 

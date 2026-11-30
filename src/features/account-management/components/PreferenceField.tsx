@@ -5,14 +5,11 @@ import { CURRENCIES, CURRENCY_SYMBOLS } from "@/data/internal/common/Currency.ts
 import { LANGUAGES } from "@/data/internal/common/Language.ts";
 import { UNIT_SYSTEMS, type UnitSystem } from "@/data/internal/common/UnitSystem.ts";
 import {
-    FIELD_MESSAGE_CLASS,
-    LABEL_CLASS,
-} from "@/features/account-management/lib/accountStyles.ts";
-import {
     type PreferenceOption,
     PreferencePicker,
 } from "@/features/app-shell/components/navigation/PreferencePicker.tsx";
 import { cn } from "@/lib/utils.ts";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 
 const UNIT_DETAILS: Record<UnitSystem, string> = {
     METRIC: "cm · kg",
@@ -108,7 +105,7 @@ export function PreferenceField({
 
     return (
         <div className={cn("flex min-w-0 flex-col gap-2", className)}>
-            <span aria-hidden="true" data-error={Boolean(error)} className={LABEL_CLASS}>
+            <span aria-hidden="true" data-error={Boolean(error)} className={FIELD_LABEL_CLASS}>
                 {label}
             </span>
             <PreferencePicker
@@ -162,7 +159,7 @@ export function PreferenceField({
                 }
             />
             {error ? (
-                <p id={messageId} role="alert" className={FIELD_MESSAGE_CLASS}>
+                <p id={messageId} role="alert" className={FIELD_ERROR_CLASS}>
                     {error}
                 </p>
             ) : (

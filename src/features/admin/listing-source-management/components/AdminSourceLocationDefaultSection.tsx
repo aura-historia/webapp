@@ -13,9 +13,6 @@ import {
 import {
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_SKELETON_CLASS,
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
@@ -48,6 +45,7 @@ import {
     validateApplicabilityDraft,
 } from "@/features/party-locations/lib/sourceLocationDefaultForm.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 
 type Mode =
     | { readonly kind: "view" }
@@ -898,7 +896,7 @@ function ApplicabilityFields({
                                             reference: event.target.value,
                                         })
                                     }
-                                    className={cn(FIELD_CLASS, "bg-surface-raised text-sm")}
+                                    className={cn(inputVariants(), "bg-surface-raised text-sm")}
                                 />
                                 {error && (
                                     <p id={`${id}-evidence-error`} className={FIELD_ERROR_CLASS}>

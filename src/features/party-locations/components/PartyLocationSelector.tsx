@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
     ADMIN_SKELETON_CLASS,
-    FIELD_LABEL_CLASS,
     OPTION_CARD_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
@@ -13,6 +12,7 @@ import {
 } from "../api/usePartyLocations.ts";
 import { formatPartyLocationPlace } from "../lib/partyLocationSummary.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 
 /**
  * Chooses one active location of a Party, for example as a listing-source default. Retired

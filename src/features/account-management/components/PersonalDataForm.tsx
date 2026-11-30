@@ -22,11 +22,8 @@ import { useUpdateUserAccount } from "@/features/account-management/hooks/usePat
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
 import {
     CARD_CLASS,
-    FIELD_CLASS,
-    FIELD_MESSAGE_CLASS,
     FORM_FOOTER_CLASS,
     GROUP_LABEL_CLASS,
-    LABEL_CLASS,
     PRIMARY_BUTTON_CLASS,
 } from "@/features/account-management/lib/accountStyles.ts";
 import {
@@ -34,6 +31,12 @@ import {
     getAccountEditSchema,
 } from "@/features/account-management/lib/validation.ts";
 import { cn } from "@/lib/utils.ts";
+import {
+    FIELD_ERROR_CLASS,
+    FIELD_LABEL_CLASS,
+    Input,
+    inputVariants,
+} from "@/components/ui/field.tsx";
 
 function FieldGroup({ label, children }: { readonly label: string; readonly children: ReactNode }) {
     const labelId = useId();
@@ -104,7 +107,7 @@ export function PersonalDataForm() {
                 >
                     <FieldGroup label={t("account.personalData.profileGroup")}>
                         <div className="flex flex-col gap-2">
-                            <label htmlFor={emailId} className={LABEL_CLASS}>
+                            <label htmlFor={emailId} className={FIELD_LABEL_CLASS}>
                                 {t("account.personalData.emailLabel")}
                             </label>
                             <div className="relative">
@@ -114,7 +117,7 @@ export function PersonalDataForm() {
                                     value={userAccount?.email ?? ""}
                                     readOnly
                                     className={cn(
-                                        FIELD_CLASS,
+                                        inputVariants({ size: "lg" }),
                                         "bg-surface-sunken pr-11 text-ink-muted",
                                     )}
                                 />
@@ -132,18 +135,18 @@ export function PersonalDataForm() {
                                 name="firstName"
                                 render={({ field }) => (
                                     <FormItem className="gap-2">
-                                        <FormLabel className={LABEL_CLASS}>
+                                        <FormLabel className={FIELD_LABEL_CLASS}>
                                             {t("account.personalData.firstNameLabel")}
                                         </FormLabel>
                                         <FormControl>
-                                            <input
+                                            <Input
                                                 {...field}
                                                 type="text"
                                                 autoComplete="given-name"
-                                                className={FIELD_CLASS}
+                                                size="lg"
                                             />
                                         </FormControl>
-                                        <FormMessage className={FIELD_MESSAGE_CLASS} />
+                                        <FormMessage className={FIELD_ERROR_CLASS} />
                                     </FormItem>
                                 )}
                             />
@@ -152,18 +155,18 @@ export function PersonalDataForm() {
                                 name="lastName"
                                 render={({ field }) => (
                                     <FormItem className="gap-2">
-                                        <FormLabel className={LABEL_CLASS}>
+                                        <FormLabel className={FIELD_LABEL_CLASS}>
                                             {t("account.personalData.lastNameLabel")}
                                         </FormLabel>
                                         <FormControl>
-                                            <input
+                                            <Input
                                                 {...field}
                                                 type="text"
                                                 autoComplete="family-name"
-                                                className={FIELD_CLASS}
+                                                size="lg"
                                             />
                                         </FormControl>
-                                        <FormMessage className={FIELD_MESSAGE_CLASS} />
+                                        <FormMessage className={FIELD_ERROR_CLASS} />
                                     </FormItem>
                                 )}
                             />

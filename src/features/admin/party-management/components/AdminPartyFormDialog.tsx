@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -7,12 +6,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import {
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
-    INLINE_ALERT_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import {
     buildUpdatePartyData,
     type Party,
@@ -20,6 +14,7 @@ import {
 } from "@/data/internal/party/Party.ts";
 import { useCreateAdminParty, useUpdateAdminParty } from "../api/useAdminParties.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Field, Input } from "@/components/ui/field.tsx";
 
 const partyFormSchema = z.object({
     name: z
@@ -122,56 +117,27 @@ export function AdminPartyFormDialog({
             title={t(party ? "adminParties.form.editTitle" : "adminParties.form.createTitle")}
         >
             <form noValidate onSubmit={form.handleSubmit(submit)} className="flex flex-col gap-5">
-                <FormField
+                <Field
                     id="admin-party-name"
                     label={t("adminParties.fields.name")}
                     error={fieldError("name")}
                 >
-                    <input
-                        id="admin-party-name"
-                        autoComplete="organization"
-                        aria-invalid={Boolean(form.formState.errors.name)}
-                        aria-describedby={
-                            form.formState.errors.name ? "admin-party-name-error" : undefined
-                        }
-                        className={FIELD_CLASS}
-                        {...form.register("name")}
-                    />
-                </FormField>
-                <FormField
+                    <Input autoComplete="organization" {...form.register("name")} />
+                </Field>
+                <Field
                     id="admin-party-phone"
                     label={t("adminParties.fields.phone")}
                     error={fieldError("phone")}
                 >
-                    <input
-                        id="admin-party-phone"
-                        type="tel"
-                        autoComplete="tel"
-                        aria-invalid={Boolean(form.formState.errors.phone)}
-                        aria-describedby={
-                            form.formState.errors.phone ? "admin-party-phone-error" : undefined
-                        }
-                        className={FIELD_CLASS}
-                        {...form.register("phone")}
-                    />
-                </FormField>
-                <FormField
+                    <Input type="tel" autoComplete="tel" {...form.register("phone")} />
+                </Field>
+                <Field
                     id="admin-party-email"
                     label={t("adminParties.fields.email")}
                     error={fieldError("email")}
                 >
-                    <input
-                        id="admin-party-email"
-                        type="email"
-                        autoComplete="email"
-                        aria-invalid={Boolean(form.formState.errors.email)}
-                        aria-describedby={
-                            form.formState.errors.email ? "admin-party-email-error" : undefined
-                        }
-                        className={FIELD_CLASS}
-                        {...form.register("email")}
-                    />
-                </FormField>
+                    <Input type="email" autoComplete="email" {...form.register("email")} />
+                </Field>
                 {requestError && showRequestError && open && (
                     <p role="alert" className={INLINE_ALERT_CLASS}>
                         {requestError.message}
@@ -201,35 +167,5 @@ export function AdminPartyFormDialog({
                 </div>
             </form>
         </AdminRecordDialog>
-    );
-}
-
-function FormField({
-    id,
-    label,
-    error,
-    children,
-}: {
-    readonly id: string;
-    readonly label: string;
-    readonly error?: string;
-    readonly children: ReactNode;
-}) {
-    return (
-        <div className="flex flex-col gap-2">
-            <label
-                htmlFor={id}
-                className={FIELD_LABEL_CLASS}
-                data-error={error ? "true" : undefined}
-            >
-                {label}
-            </label>
-            {children}
-            {error && (
-                <p id={`${id}-error`} role="alert" className={FIELD_ERROR_CLASS}>
-                    {error}
-                </p>
-            )}
-        </div>
     );
 }
