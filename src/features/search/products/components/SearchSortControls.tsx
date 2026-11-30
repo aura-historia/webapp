@@ -98,7 +98,7 @@ export function SearchSortControls({
                     data-theme="light"
                     align="end"
                     sideOffset={6}
-                    className="z-[70] min-w-48 rounded-panel border-0 bg-surface-raised p-1 text-ink shadow-menu"
+                    className="z-[70] min-w-48 p-1"
                 >
                     {SEARCH_RESULT_SORT_FIELDS.map((field) => (
                         <SelectItem

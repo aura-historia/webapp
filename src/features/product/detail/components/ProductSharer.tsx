@@ -60,10 +60,7 @@ export function ProductSharer({ title, variant = "ghost", className }: ProductSh
                     <Share2 aria-hidden="true" className="size-[18px]" strokeWidth={1.7} />
                 </button>
             </PopoverTrigger>
-            <PopoverContent
-                align="end"
-                className="z-40 flex w-62 flex-col rounded-panel border-0 bg-surface-raised p-2 text-ink shadow-menu"
-            >
+            <PopoverContent align="end" className="z-40 flex w-62 flex-col p-2">
                 <button
                     type="button"
                     onClick={copyLink}

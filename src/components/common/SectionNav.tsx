@@ -138,7 +138,7 @@ export function SectionNavMenu({
                     align="start"
                     sideOffset={0}
                     className={cn(
-                        "w-[calc(var(--radix-dropdown-menu-trigger-width)+8px)] -translate-x-1 rounded-lg border-0 bg-surface-raised p-1.5 text-ink shadow-menu",
+                        "w-[calc(var(--radix-dropdown-menu-trigger-width)+8px)] -translate-x-1 rounded-lg p-1.5",
                         contentClassName,
                     )}
                 >

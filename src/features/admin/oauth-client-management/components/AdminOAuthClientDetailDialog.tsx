@@ -230,7 +230,7 @@ export function AdminOAuthClientDetailDialog({
             </AdminRecordDialog>
 
             <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
-                <AlertDialogContent className="gap-5 rounded-panel border-0 bg-surface-raised p-7 text-ink shadow-menu data-[size=default]:sm:max-w-[520px]">
+                <AlertDialogContent className="gap-5 p-7 data-[size=default]:sm:max-w-[520px]">
                     <div className="flex flex-col gap-2">
                         <AlertDialogTitle className="font-serif text-[26px] leading-[1.15] font-normal">
                             {t("adminOAuthClients.delete.titleNamed", {

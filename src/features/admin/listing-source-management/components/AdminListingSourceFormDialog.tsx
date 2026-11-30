@@ -1142,10 +1142,7 @@ function AddMethodMenu({
                 <Plus aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                 <span className="text-box-cap">{t("adminListingSources.actions.addMethod")}</span>
             </DropdownMenuTrigger>
-            <DropdownMenuContent
-                align="start"
-                className="min-w-52 rounded-lg border-0 bg-surface-raised p-1.5 text-ink shadow-menu"
-            >
+            <DropdownMenuContent align="start" className="min-w-52 rounded-lg p-1.5">
                 {available.map((method) => (
                     <DropdownMenuItem
                         key={method}

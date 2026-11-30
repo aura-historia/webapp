@@ -43,4 +43,4 @@ export const ADMIN_MONO_CLASS = "font-mono text-xs break-all text-ink-secondary"
 
 /** Record dialog content (a raised card with a menu shadow). */
 export const ADMIN_DIALOG_CONTENT_CLASS =
-    "max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto rounded-card border-0 bg-surface-raised p-0 text-ink shadow-menu";
+    "max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto rounded-card p-0";

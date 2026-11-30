@@ -281,7 +281,7 @@ export function AdminQuickMulti({
     );
 }
 
-const MENU_CLASS = "min-w-52 rounded-lg border-0 bg-surface-raised p-1.5 text-ink shadow-menu";
+const MENU_CLASS = "min-w-52 rounded-lg p-1.5";
 const MENU_ITEM_CLASS =
     "min-h-10 cursor-pointer rounded-md text-sm focus:bg-surface-sunken data-highlighted:bg-surface-sunken [&_svg]:text-oxblood";
 
@@ -419,8 +419,7 @@ const toItemValue = (value: string) => (value === "" ? EMPTY_VALUE : value);
 const fromItemValue = (value: string) => (value === EMPTY_VALUE ? "" : value);
 
 /** Styled menu shared by every admin select (design-system popover: raised, menu shadow). */
-export const ADMIN_SELECT_CONTENT_CLASS =
-    "z-[70] max-h-80 min-w-48 rounded-panel border-0 bg-surface-raised p-1 text-ink shadow-menu";
+export const ADMIN_SELECT_CONTENT_CLASS = "z-[70] max-h-80 min-w-48 p-1";
 export const ADMIN_SELECT_ITEM_CLASS =
     "min-h-11 cursor-pointer rounded-md px-2.5 pr-9 text-sm text-ink focus:bg-surface-sunken focus:text-ink data-[state=checked]:font-medium [&_svg:not([class*='text-'])]:text-oxblood";
 

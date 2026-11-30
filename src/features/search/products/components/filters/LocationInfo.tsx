@@ -53,8 +53,7 @@ export function LocationInfo() {
                 sideOffset: 8,
                 role: "dialog",
                 "aria-labelledby": titleId,
-                className:
-                    "z-[70] flex w-[min(27.5rem,calc(100vw-2rem))] flex-col gap-3.5 rounded-panel border-0 bg-surface-raised p-6 text-ink shadow-menu",
+                className: "z-[70] flex w-[min(27.5rem,calc(100vw-2rem))] flex-col gap-3.5 p-6",
             }}
             sheetProps={{
                 "data-theme": "light",

@@ -8,8 +8,7 @@ export const TEXT_LINK_CLASS = cn(
 export const SECTION_HEADING_CLASS =
     "font-serif text-2xl leading-[1.12] font-normal sm:text-[30px] [&_em]:italic";
 
-export const DIALOG_CONTENT_CLASS =
-    "gap-0 rounded-panel border-0 bg-surface-raised p-0 text-ink shadow-menu";
+export const DIALOG_CONTENT_CLASS = "gap-0 p-0";
 
 export const DIALOG_TITLE_CLASS = "font-serif text-[26px] leading-[1.15] font-normal [&_em]:italic";
 
