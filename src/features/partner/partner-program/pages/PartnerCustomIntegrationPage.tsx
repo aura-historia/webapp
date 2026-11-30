@@ -450,7 +450,13 @@ function RecommendedBadge() {
  * A hollow ring for admitted work, a filled dot for completed writes: the shape carries the
  * difference, the label beside it names it. signal-live stays on ink; parchment uses ink.
  */
-function ModeDot({ mode, onParchment = false }: { mode: BatchMode; onParchment?: boolean }) {
+function ModeDot({
+    mode,
+    onParchment = false,
+}: {
+    readonly mode: BatchMode;
+    readonly onParchment?: boolean;
+}) {
     const asyncTone = onParchment ? "hollowInk" : "brass";
     const syncTone = onParchment ? "ink" : "live";
     return (

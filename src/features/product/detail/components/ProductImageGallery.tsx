@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ImageIcon, ImageOff, Maximize, ShieldAlert } from "lucide-react";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Lightbox } from "yet-another-react-lightbox";
 import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
@@ -160,6 +160,32 @@ const Thumbnail = memo(function Thumbnail({
     const { t } = useTranslation();
     const state = useListingImage(image, showSensitiveContent);
 
+    let thumbnail: ReactNode;
+    if (state.status === "restricted") {
+        thumbnail = (
+            <span className="flex size-full items-center justify-center bg-surface-sunken text-oxblood">
+                <ShieldAlert aria-hidden="true" className="size-4" strokeWidth={1.8} />
+            </span>
+        );
+    } else if (state.status === "ready") {
+        thumbnail = (
+            <img
+                src={state.src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                onError={state.onError}
+                className="size-full object-cover"
+            />
+        );
+    } else {
+        thumbnail = (
+            <span className="flex size-full items-center justify-center text-[#4F4441]">
+                <ImageOff aria-hidden="true" className="size-4" strokeWidth={1.6} />
+            </span>
+        );
+    }
+
     return (
         <button
             type="button"
@@ -173,24 +199,7 @@ const Thumbnail = memo(function Thumbnail({
                 className,
             )}
         >
-            {state.status === "restricted" ? (
-                <span className="flex size-full items-center justify-center bg-surface-sunken text-oxblood">
-                    <ShieldAlert aria-hidden="true" className="size-4" strokeWidth={1.8} />
-                </span>
-            ) : state.status !== "ready" ? (
-                <span className="flex size-full items-center justify-center text-[#4F4441]">
-                    <ImageOff aria-hidden="true" className="size-4" strokeWidth={1.6} />
-                </span>
-            ) : (
-                <img
-                    src={state.src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    onError={state.onError}
-                    className="size-full object-cover"
-                />
-            )}
+            {thumbnail}
         </button>
     );
 });
