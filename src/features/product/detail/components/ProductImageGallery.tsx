@@ -278,7 +278,7 @@ export function ProductImageGallery({
                 )}
             >
                 <ImageIcon aria-hidden="true" className="size-8" strokeWidth={1.4} />
-                <p className="font-mono text-tag tracking-[0.14em] text-[#4F4441] uppercase">
+                <p className="font-mono text-legend text-[#4F4441] uppercase">
                     {t("product.noImage")}
                 </p>
             </div>

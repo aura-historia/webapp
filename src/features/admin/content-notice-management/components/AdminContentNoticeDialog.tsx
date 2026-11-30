@@ -22,7 +22,6 @@ import {
     ADMIN_INSET_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_TAG_CLASS,
-    MONO_LABEL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { formatAdminTimestamp } from "@/features/admin/party-management/lib/adminDates.ts";
@@ -42,6 +41,7 @@ import {
 } from "../lib/adminContentNoticePresentation.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /** Only web addresses become links; anything else the notifier typed stays text. */
 export function safeExternalUrl(value: string): string | undefined {
@@ -333,7 +333,14 @@ type CompareRow = {
 function CompareColumn({ title, rows }: { readonly title: string; readonly rows: CompareRow[] }) {
     return (
         <div className={cn(ADMIN_INSET_CLASS, "flex min-w-0 flex-col gap-2 px-[18px] pt-4 pb-1.5")}>
-            <h4 className={cn(MONO_LABEL_CLASS, "font-normal")}>{title}</h4>
+            <h4
+                className={cn(
+                    monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+                    "font-normal",
+                )}
+            >
+                {title}
+            </h4>
             <dl>
                 {rows.map((row) => (
                     <div

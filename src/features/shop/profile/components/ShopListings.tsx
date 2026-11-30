@@ -17,13 +17,10 @@ import {
 } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { ShopListingSearch } from "@/features/shop/profile/components/ShopListingSearch.tsx";
 import { useShopProducts } from "@/features/shop/profile/hooks/useShopProducts.ts";
-import {
-    SHOP_GRID_CLASS,
-    SHOP_MONO_LABEL_CLASS,
-    SHOP_TEXT_LINK_CLASS,
-} from "@/features/shop/profile/lib/shopStyles.ts";
+import { SHOP_GRID_CLASS, SHOP_TEXT_LINK_CLASS } from "@/features/shop/profile/lib/shopStyles.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3", "skeleton-4"] as const;
 const HEADING_ID = "shop-listings-heading";
@@ -298,7 +295,12 @@ export function ShopListings({ source, query, onQueryChange }: ShopListingsProps
                     >
                         <Trans i18nKey="shop.listings.heading" components={HEADLINE_COMPONENTS} />
                     </h2>
-                    <span className={SHOP_MONO_LABEL_CLASS}>
+                    <span
+                        className={monoLabelVariants({
+                            size: "legend",
+                            className: "leading-[1.4] text-ink-muted sm:text-label",
+                        })}
+                    >
                         {searching
                             ? t("shop.listings.sortRelevance")
                             : t("shop.listings.sortRecent")}

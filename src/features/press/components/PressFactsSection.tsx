@@ -6,8 +6,8 @@ import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { PressCatalogueFigures } from "@/features/press/components/PressCatalogueFigures.tsx";
 import { PressSectionOpener } from "@/features/press/components/PressSectionOpener.tsx";
 import { PRESS_FACTS, PRESS_SECTION_IDS } from "@/features/press/config/pressPage.data.ts";
-import { PRESS_LABEL_CLASS } from "@/features/press/lib/pressStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /** I — Fact sheet: the live catalogue figures with their date, the facts, the social profiles. */
 export function PressFactsSection() {
@@ -33,7 +33,12 @@ export function PressFactsSection() {
                         key={fact}
                         className="grid gap-x-5 gap-y-1.5 border-t border-line py-4 sm:grid-cols-[168px_minmax(0,1fr)] sm:items-baseline"
                     >
-                        <dt className={PRESS_LABEL_CLASS}>
+                        <dt
+                            className={monoLabelVariants({
+                                size: "label",
+                                className: "text-ink-muted",
+                            })}
+                        >
                             {t(`pressPage.facts.items.${fact}.label`)}
                         </dt>
                         <dd className="text-body text-ink">
@@ -43,7 +48,9 @@ export function PressFactsSection() {
                 ))}
             </dl>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-0">
-                <span className={PRESS_LABEL_CLASS}>{t("pressPage.facts.socialLabel")}</span>
+                <span className={monoLabelVariants({ size: "label", className: "text-ink-muted" })}>
+                    {t("pressPage.facts.socialLabel")}
+                </span>
                 {SOCIAL_LINKS.map((social) => (
                     <a
                         key={social.name}

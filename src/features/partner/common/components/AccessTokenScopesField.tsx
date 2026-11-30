@@ -131,7 +131,7 @@ export function AccessTokenScopesField({
                         <div className="flex min-h-10 flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-line pt-2">
                             <span
                                 aria-hidden
-                                className="min-w-0 flex-1 font-mono text-tag uppercase tracking-[0.14em] text-ink-muted"
+                                className="min-w-0 flex-1 font-mono text-legend uppercase text-ink-muted"
                             >
                                 {groupLabel}
                             </span>

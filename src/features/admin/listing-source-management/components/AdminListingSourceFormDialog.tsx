@@ -33,11 +33,7 @@ import {
 import { LISTING_SOURCE_TYPES } from "@/data/internal/listing-source/ListingSourceType.ts";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import {
-    ADMIN_LEGEND_CLASS,
-    INLINE_ALERT_CLASS,
-    MONO_LABEL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { AdminPartyPicker } from "@/features/admin/party-management/components/AdminPartyPicker.tsx";
 import { cn } from "@/lib/utils.ts";
 import {
@@ -47,6 +43,7 @@ import {
 } from "../api/useAdminListingSources.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Field, FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const MAX_NAME_BYTES = 255;
 
@@ -631,7 +628,14 @@ function UpdateListingSourceForm({
             <FormGroup number={2} legend={t("adminListingSources.form.legends.operator")}>
                 <p className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-surface-sunken px-3.5 py-3 text-sm">
                     <span className="break-words">{source.operator.name}</span>
-                    <span className={MONO_LABEL_CLASS}>{t("adminListingSources.form.fixed")}</span>
+                    <span
+                        className={monoLabelVariants({
+                            size: "legend",
+                            className: "text-ink-muted",
+                        })}
+                    >
+                        {t("adminListingSources.form.fixed")}
+                    </span>
                 </p>
             </FormGroup>
 
@@ -729,7 +733,12 @@ function FormGroup({
 }) {
     return (
         <fieldset className={cn("min-w-0 py-6", !last && "border-b border-line-subtle")}>
-            <legend className={cn(ADMIN_LEGEND_CLASS, "float-left")}>
+            <legend
+                className={cn(
+                    monoLabelVariants({ size: "legend", className: "mb-4 w-full text-ink-muted" }),
+                    "float-left",
+                )}
+            >
                 {String(number).padStart(2, "0")} · {legend}
             </legend>
             <div className="clear-left flex flex-col gap-4">{children}</div>
@@ -1178,7 +1187,7 @@ function FormFooter({
                 </p>
             )}
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="font-mono text-[10px] tracking-[0.12em] break-all text-ink-muted uppercase">
+                <span className="font-mono text-legend break-all text-ink-muted uppercase">
                     {slug ? t("adminListingSources.form.slug", { slug }) : null}
                 </span>
                 <div className="flex flex-wrap gap-2.5">

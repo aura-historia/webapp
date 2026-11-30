@@ -166,14 +166,14 @@ export function AdminNavRail() {
 
     return (
         <nav aria-label={t("adminNavigation.label")} className="flex w-60 flex-col gap-6">
-            <p className="px-3 font-mono text-[10px] tracking-[0.16em] text-brass-ink uppercase">
+            <p className="px-3 font-mono text-legend text-brass-ink uppercase">
                 {t("adminNavigation.title")}
             </p>
             {ADMIN_NAV_GROUPS.map((group) => (
                 <div key={group.id} className="flex flex-col gap-1.5">
                     <p
                         id={`admin-nav-${group.id}`}
-                        className="px-3 font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase"
+                        className="px-3 font-mono text-legend text-ink-muted uppercase"
                     >
                         {t(group.labelKey)}
                     </p>
@@ -236,7 +236,7 @@ export function AdminNavMenu() {
                     )}
                 >
                     <span className="flex min-w-0 flex-1 flex-col gap-1">
-                        <span className="font-mono text-[10px] tracking-[0.16em] text-brass-ink uppercase">
+                        <span className="font-mono text-legend text-brass-ink uppercase">
                             {t("adminNavigation.title")} · {t(active.group.labelKey)}
                         </span>
                         <span className="flex min-w-0 items-center gap-2 text-[15px] font-medium text-ink">
@@ -261,7 +261,7 @@ export function AdminNavMenu() {
                 >
                     {ADMIN_NAV_GROUPS.map((group) => (
                         <DropdownMenuGroup key={group.id}>
-                            <DropdownMenuLabel className="px-3 pt-2 pb-1 font-mono text-[10px] font-normal tracking-[0.14em] text-ink-muted uppercase">
+                            <DropdownMenuLabel className="px-3 pt-2 pb-1 font-mono text-legend font-normal text-ink-muted uppercase">
                                 {t(group.labelKey)}
                             </DropdownMenuLabel>
                             {group.items.map((item) => {

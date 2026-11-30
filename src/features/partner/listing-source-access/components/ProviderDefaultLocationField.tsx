@@ -6,7 +6,6 @@ import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
 import type { SourceLocationDefault } from "@/data/internal/geography/SourceLocationDefault.ts";
 import type { OwnListingSource } from "@/data/internal/listing-source/OwnListingSource.ts";
-import { MONO_LABEL_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { formatPartyLocationPlace } from "@/features/party-locations/lib/partyLocationSummary.ts";
 import { SOURCE_LOCATION_APPLICABILITIES } from "@/features/party-locations/lib/sourceLocationDefaultForm.ts";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
@@ -23,6 +22,7 @@ import {
 } from "./ProviderDefaultLocationDialog.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /**
  * The provider card's default location (board "Partner dashboard · Provider card"): a dropdown of
@@ -368,7 +368,14 @@ function LocationPicker({
                     })}
                     className="flex max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) min-w-[300px] flex-col gap-1 overflow-y-auto p-2"
                 >
-                    <p className={cn(MONO_LABEL_CLASS, "px-2.5 pt-2 pb-1")}>{title}</p>
+                    <p
+                        className={cn(
+                            monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+                            "px-2.5 pt-2 pb-1",
+                        )}
+                    >
+                        {title}
+                    </p>
                     {menu}
                 </PopoverContent>
             </Popover>
@@ -382,7 +389,15 @@ function LocationPicker({
                 <DrawerContent className="rounded-t-[20px] border-0 bg-surface-raised shadow-menu">
                     <div className="flex flex-col gap-2 overflow-y-auto px-3 pt-2.5 pb-5">
                         <div className="flex items-center justify-between gap-3 pl-3">
-                            <DrawerTitle className={cn(MONO_LABEL_CLASS, "font-normal")}>
+                            <DrawerTitle
+                                className={cn(
+                                    monoLabelVariants({
+                                        size: "legend",
+                                        className: "text-ink-muted",
+                                    }),
+                                    "font-normal",
+                                )}
+                            >
                                 {t("partnerListingSources.defaultLocation.menuAria", {
                                     name: providerName,
                                 })}

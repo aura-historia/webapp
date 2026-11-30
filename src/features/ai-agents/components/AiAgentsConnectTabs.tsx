@@ -88,7 +88,7 @@ function ComingSoon({
                 {t(`aiAgentsPage.connect.assistants.${assistant.id}.soon`)}
             </p>
             <div className="flex flex-col gap-3 pt-2">
-                <p className="font-mono text-label tracking-[0.14em] text-ink-muted uppercase">
+                <p className="font-mono text-label text-ink-muted uppercase">
                     {t("aiAgentsPage.connect.soon.today")}
                 </p>
                 <div className="flex flex-wrap gap-2.5">
@@ -197,7 +197,7 @@ export function AiAgentsConnectTabs() {
                             {isSoon && (
                                 <span
                                     className={cn(
-                                        "font-mono text-tag font-normal tracking-[0.12em] uppercase",
+                                        "font-mono text-legend font-normal uppercase",
                                         isSelected ? "text-surface-sunken" : "text-ink-muted",
                                     )}
                                 >
@@ -226,7 +226,7 @@ export function AiAgentsConnectTabs() {
                         className="grid scroll-mt-24 items-start gap-7 rounded-card bg-surface-raised px-5 py-6 shadow-ring sm:p-[clamp(28px,3.2vw,44px)] min-[1080px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] min-[1080px]:gap-[clamp(32px,5vw,72px)]"
                     >
                         <div className="flex flex-col gap-3">
-                            <p className="font-mono text-label tracking-[0.14em] text-ink-muted uppercase">
+                            <p className="font-mono text-label text-ink-muted uppercase">
                                 {t(`aiAgentsPage.connect.assistants.${assistant.id}.kind`)}
                             </p>
                             <h3 className="font-serif text-[34px] leading-[1.08] font-normal tracking-[-0.01em]">

@@ -159,7 +159,7 @@ export function AdminUserPicker({
                                     </span>
                                     <span
                                         aria-hidden="true"
-                                        className="shrink-0 font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase"
+                                        className="shrink-0 font-mono text-legend text-ink-muted uppercase"
                                     >
                                         {t("adminUsers.picker.select")}
                                     </span>

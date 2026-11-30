@@ -107,9 +107,7 @@ export function AccessTokensSection({
                 <h3 id={id} className="text-[15px] font-medium">
                     {title}
                 </h3>
-                <span className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
-                    {count}
-                </span>
+                <span className="font-mono text-label text-ink-muted uppercase">{count}</span>
             </div>
             <ul className="border-t border-line">
                 {entries.map(({ accessToken, expiry }) => (
@@ -171,7 +169,7 @@ export function AccessTokensSection({
                     lead={t("partnerAccessTokens.connectedApps.lead")}
                     aside={
                         connectedApps.length > 0 && (
-                            <span className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+                            <span className="font-mono text-label text-ink-muted uppercase">
                                 {t("partnerAccessTokens.connectedApps.count", {
                                     count: connectedApps.length,
                                 })}

@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { ADMIN_LEGEND_CLASS, INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
+import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { CURRENCIES } from "@/data/internal/common/Currency.ts";
 import { isSourceTextLanguage, SOURCE_TEXT_LANGUAGES } from "@/data/internal/common/Language.ts";
 import type { AdminProductListingDetail } from "@/data/internal/product/AdminProductListing.ts";
@@ -38,6 +38,7 @@ import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_LABEL_CLASS, Input, inputVariants } from "@/components/ui/field.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /** The listing as the draft's changes are measured against, and the version a save submits. */
 type DraftBase = {
@@ -316,7 +317,12 @@ function FormSection({
                 faded && "opacity-55",
             )}
         >
-            <legend className={cn(ADMIN_LEGEND_CLASS, "float-left")}>
+            <legend
+                className={cn(
+                    monoLabelVariants({ size: "legend", className: "mb-4 w-full text-ink-muted" }),
+                    "float-left",
+                )}
+            >
                 {String(number).padStart(2, "0")} · {title}
             </legend>
             <div className="clear-both flex flex-col gap-4">{children}</div>

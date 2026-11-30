@@ -60,9 +60,7 @@ export function PartnerListHeading({
             <h2 id={id} className="font-serif text-2xl leading-[1.12] font-normal sm:text-[30px]">
                 {title}
             </h2>
-            <span className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
-                {count}
-            </span>
+            <span className="font-mono text-label text-ink-muted uppercase">{count}</span>
         </div>
     );
 }

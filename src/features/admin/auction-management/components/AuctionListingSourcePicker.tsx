@@ -172,7 +172,7 @@ function ListingSourceResults({
                             <ListingSourceDescription source={source} />
                             <span
                                 aria-hidden="true"
-                                className="font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase"
+                                className="font-mono text-legend text-ink-muted uppercase"
                             >
                                 {t("adminAuctions.sourceSearch.select")}
                             </span>

@@ -11,7 +11,6 @@ import {
     AdminRecordHeader,
 } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { ADMIN_LEGEND_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminAuction } from "@/data/internal/auction/AdminAuction.ts";
 import { cn, formatDateTime } from "@/lib/utils.ts";
 import {
@@ -26,6 +25,7 @@ import { AuctionFormActions, AuctionRequestAlert } from "../components/AuctionRe
 import { auctionMetadataSchema } from "../lib/auctionForm.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 export function AdminAuctionDetailPage({
     auctionId,
@@ -205,7 +205,10 @@ function AuctionIdentity({ auction }: { readonly auction: AdminAuction }) {
         <section aria-labelledby="auction-identity-title" className="flex flex-col gap-3.5">
             <h2
                 id="auction-identity-title"
-                className={cn(ADMIN_LEGEND_CLASS, "mb-0 flex items-center justify-between gap-3")}
+                className={cn(
+                    monoLabelVariants({ size: "legend", className: "mb-4 w-full text-ink-muted" }),
+                    "mb-0 flex items-center justify-between gap-3",
+                )}
             >
                 {`01 · ${t("adminAuctions.sections.identity")}`}
                 <span className="inline-flex items-center gap-1.5">

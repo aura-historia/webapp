@@ -7,13 +7,10 @@ import {
     type PressLogoGround,
     pressLogoUrl,
 } from "@/features/press/config/pressPage.data.ts";
-import {
-    PRESS_CARD_TITLE_CLASS,
-    PRESS_LABEL_CLASS,
-    PRESS_PANEL_CLASS,
-} from "@/features/press/lib/pressStyles.ts";
+import { PRESS_CARD_TITLE_CLASS, PRESS_PANEL_CLASS } from "@/features/press/lib/pressStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const GROUND_CLASS: Record<PressLogoGround, string> = {
     parchment: "bg-surface",
@@ -57,7 +54,9 @@ export function PressLogoCard({ logo }: { readonly logo: PressLogo }) {
             </div>
             <div className="flex flex-1 flex-col gap-2 px-6 pt-6 pb-5">
                 <h3 className={PRESS_CARD_TITLE_CLASS}>{title}</h3>
-                <p className={PRESS_LABEL_CLASS}>{t(`pressPage.logo.cards.${logo.id}.meta`)}</p>
+                <p className={monoLabelVariants({ size: "label", className: "text-ink-muted" })}>
+                    {t(`pressPage.logo.cards.${logo.id}.meta`)}
+                </p>
                 <div className="mt-auto flex flex-wrap gap-2 pt-4">
                     {LOGO_FORMATS.map((format) => (
                         <a

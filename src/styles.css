@@ -388,6 +388,12 @@ code {
     --text-label--letter-spacing: 0.14em;
     --text-label--font-weight: 400;
 
+    /* Ledger column heads, form legends, metadata labels and filter headings. */
+    --text-legend: 10px;
+    --text-legend--line-height: 1.4;
+    --text-legend--letter-spacing: 0.14em;
+    --text-legend--font-weight: 400;
+
     --text-tag: 10px;
     --text-tag--line-height: 1.2;
     --text-tag--letter-spacing: 0.08em;

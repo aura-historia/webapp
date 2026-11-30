@@ -213,7 +213,7 @@ function CreatedAccessTokenCredential({
     return (
         <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-2">
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-secondary uppercase">
+                <span className="inline-flex items-center gap-2 font-mono text-legend text-ink-secondary uppercase">
                     <span
                         aria-hidden="true"
                         className="inline-flex size-[18px] items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
@@ -240,7 +240,7 @@ function CreatedAccessTokenCredential({
             >
                 <label
                     htmlFor="created-access-token"
-                    className="font-mono text-[10px] tracking-[0.14em] text-brass-light uppercase"
+                    className="font-mono text-legend text-brass-light uppercase"
                 >
                     {t("partnerAccessTokens.create.fields.token")}
                 </label>

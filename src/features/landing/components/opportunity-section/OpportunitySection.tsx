@@ -29,7 +29,7 @@ function MarketFigure() {
         >
             <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
                 <div className="flex flex-col gap-3">
-                    <span className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase sm:text-label">
+                    <span className="font-mono text-legend text-ink-muted uppercase sm:text-label">
                         {t("landingPage.opportunity.market.label")}
                     </span>
                     <span className="font-serif text-[60px] leading-none sm:text-display-figure">
@@ -77,7 +77,7 @@ function MarketFigure() {
                         components={STRONG_COMPONENTS}
                     />
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.1em] text-balance text-ink-muted uppercase sm:text-[11px]">
+                <span className="font-mono text-legend text-balance text-ink-muted uppercase sm:text-label">
                     {t("landingPage.opportunity.market.source")}
                 </span>
             </figcaption>
@@ -94,13 +94,13 @@ function SellersFigure() {
                 <span className="font-serif text-[52px] leading-none sm:text-[clamp(48px,5vw,68px)]">
                     {t("landingPage.opportunity.sellers.value")}
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase sm:text-label">
+                <span className="font-mono text-legend text-ink-muted uppercase sm:text-label">
                     {t("landingPage.opportunity.sellers.label")}
                 </span>
             </div>
             <figcaption className="flex flex-col gap-2.5 text-sm leading-[1.55] text-ink-secondary">
                 <span>{t("landingPage.opportunity.sellers.caption")}</span>
-                <span className="font-mono text-[10px] tracking-[0.1em] text-balance text-ink-muted uppercase sm:text-[11px]">
+                <span className="font-mono text-legend text-balance text-ink-muted uppercase sm:text-label">
                     {t("landingPage.opportunity.sellers.source")}
                 </span>
             </figcaption>

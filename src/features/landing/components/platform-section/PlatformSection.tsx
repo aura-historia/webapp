@@ -36,7 +36,7 @@ function FeatureCard({ feature, demo, className }: FeatureCardProps) {
             )}
         >
             <div className="flex flex-col gap-2 sm:gap-2.5">
-                <span className="font-mono text-[10px] tracking-[0.16em] text-brass-ink uppercase sm:text-kicker">
+                <span className="font-mono text-legend text-brass-ink uppercase sm:text-kicker">
                     {t(`landingPage.platform.${feature}.kicker`)}
                 </span>
                 <h3 className="font-serif text-2xl leading-[1.15] font-normal sm:text-title-md">
@@ -95,7 +95,7 @@ export function PlatformSection() {
                     className="flex scroll-mt-(--anchor-offset) flex-col gap-[22px] rounded-card bg-surface-raised p-[22px] text-ink sm:gap-7 sm:p-[clamp(24px,3vw,40px)] min-[920px]:col-span-4 min-[920px]:min-h-[440px]"
                 >
                     <div className="flex max-w-[520px] flex-col gap-2.5 sm:gap-3">
-                        <span className="font-mono text-[10px] tracking-[0.16em] text-brass uppercase sm:text-kicker">
+                        <span className="font-mono text-legend text-brass uppercase sm:text-kicker">
                             {t("landingPage.platform.agent.kicker")}
                         </span>
                         <h3 className="font-serif text-[28px] leading-[1.12] font-normal sm:text-title-lg">
@@ -108,7 +108,7 @@ export function PlatformSection() {
                     <AgentDemo />
                 </article>
 
-                <p className="mt-2 font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase min-[920px]:hidden">
+                <p className="mt-2 font-mono text-legend text-ink-muted uppercase min-[920px]:hidden">
                     {t("landingPage.platform.moreTools", { count: 4 })}
                 </p>
                 {/* A scrollable, focusable region on phones; from 920px its cards join the bento grid. */}
@@ -127,7 +127,7 @@ export function PlatformSection() {
 
                 <article className="grid grid-cols-1 items-center gap-[22px] rounded-card bg-surface-raised p-[22px] shadow-ring sm:gap-10 sm:p-[clamp(24px,3vw,40px)] md:grid-cols-2 min-[920px]:col-span-6">
                     <div className="flex flex-col gap-2.5 sm:gap-3">
-                        <span className="font-mono text-[10px] tracking-[0.16em] text-brass-ink uppercase sm:text-kicker">
+                        <span className="font-mono text-legend text-brass-ink uppercase sm:text-kicker">
                             {t("landingPage.platform.marketWatch.kicker")}
                         </span>
                         <h3 className="font-serif text-[28px] leading-[1.12] font-normal sm:text-title-lg">

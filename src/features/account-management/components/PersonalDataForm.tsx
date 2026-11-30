@@ -23,7 +23,6 @@ import { useUserAccount } from "@/features/account-management/hooks/useUserAccou
 import {
     CARD_CLASS,
     FORM_FOOTER_CLASS,
-    GROUP_LABEL_CLASS,
     PRIMARY_BUTTON_CLASS,
 } from "@/features/account-management/lib/accountStyles.ts";
 import {
@@ -38,12 +37,16 @@ import {
     inputVariants,
 } from "@/components/ui/field.tsx";
 import { CheckboxCard } from "@/components/ui/checkbox.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 function FieldGroup({ label, children }: { readonly label: string; readonly children: ReactNode }) {
     const labelId = useId();
     return (
         <div role="group" aria-labelledby={labelId} className="flex flex-col gap-5">
-            <span id={labelId} className={GROUP_LABEL_CLASS}>
+            <span
+                id={labelId}
+                className={monoLabelVariants({ size: "kicker", className: "text-ink-muted" })}
+            >
                 {label}
             </span>
             {children}

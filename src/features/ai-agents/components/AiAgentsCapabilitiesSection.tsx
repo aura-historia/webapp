@@ -7,12 +7,12 @@ import {
 } from "@/features/ai-agents/config/aiAgentsPage.data.ts";
 import {
     AI_AGENTS_INTRO_CLASS,
-    AI_AGENTS_LABEL_CLASS,
     AI_AGENTS_SPLIT_CLASS,
 } from "@/features/ai-agents/lib/aiAgentsStyles.ts";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /** I — What it can do: the public tools, the ones that need sign-in, then example requests. */
 export function AiAgentsCapabilitiesSection() {
@@ -44,7 +44,12 @@ export function AiAgentsCapabilitiesSection() {
                 <div className="grid gap-9 min-[760px]:grid-cols-2 min-[760px]:gap-12">
                     {CAPABILITY_GROUPS.map((group) => (
                         <div key={group.id} className="flex flex-col gap-3">
-                            <h3 className={AI_AGENTS_LABEL_CLASS}>
+                            <h3
+                                className={monoLabelVariants({
+                                    size: "kicker",
+                                    className: "text-ink-muted",
+                                })}
+                            >
                                 {t(`aiAgentsPage.capabilities.groups.${group.id}.heading`)}
                             </h3>
                             <ul className="border-b border-line">
@@ -76,7 +81,7 @@ export function AiAgentsCapabilitiesSection() {
             </div>
 
             <div className="flex flex-col gap-4">
-                <h3 className={AI_AGENTS_LABEL_CLASS}>
+                <h3 className={monoLabelVariants({ size: "kicker", className: "text-ink-muted" })}>
                     {t("aiAgentsPage.capabilities.examples.label")}
                 </h3>
                 <ul className="grid grid-cols-1 gap-4 min-[760px]:grid-cols-2 min-[1180px]:grid-cols-4">
@@ -92,7 +97,7 @@ export function AiAgentsCapabilitiesSection() {
                                     ),
                                 })}
                             </p>
-                            <p className="font-mono text-tag tracking-[0.14em] text-ink-muted uppercase">
+                            <p className="font-mono text-legend text-ink-muted uppercase">
                                 {t(
                                     request.signedIn
                                         ? "aiAgentsPage.capabilities.examples.signedIn"

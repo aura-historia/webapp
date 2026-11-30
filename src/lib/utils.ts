@@ -26,6 +26,7 @@ const TYPE_STYLES = [
     "eyebrow",
     "kicker",
     "label",
+    "legend",
     "tag",
 ];
 

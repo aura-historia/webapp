@@ -5,11 +5,11 @@ import { SUBSCRIPTION_TYPE_TRANSLATION_KEYS } from "@/data/internal/account/Subs
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
 import {
     CARD_CLASS,
-    GROUP_LABEL_CLASS,
     SECONDARY_BUTTON_CLASS,
 } from "@/features/account-management/lib/accountStyles.ts";
 import { useStripeBilling } from "@/features/billing/hooks/useStripeBilling";
 import { cn } from "@/lib/utils.ts";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 export function SubscriptionPlanSection() {
     const { t } = useTranslation();
@@ -27,7 +27,9 @@ export function SubscriptionPlanSection() {
             )}
         >
             <div className="flex min-w-0 flex-col gap-1.5">
-                <span className={GROUP_LABEL_CLASS}>
+                <span
+                    className={monoLabelVariants({ size: "kicker", className: "text-ink-muted" })}
+                >
                     {t("account.subscription.currentPlanLabel")}
                 </span>
                 <span className="font-serif text-title-lg font-normal tracking-[-0.01em]">

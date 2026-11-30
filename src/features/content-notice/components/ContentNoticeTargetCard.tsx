@@ -4,12 +4,12 @@ import type { UseFormRegisterReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import type { ContentNoticeTarget } from "@/features/content-notice/lib/contentNoticeTarget.ts";
 import {
-    MONO_LABEL_CLASS,
     OPTION_CARD_CLASS,
     RADIO_CLASS,
 } from "@/features/content-notice/lib/contentNoticeStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 type ContentNoticeTargetCardProps = {
     readonly target: ContentNoticeTarget;
@@ -54,7 +54,12 @@ export function ContentNoticeTargetCard({
                     )}
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className={MONO_LABEL_CLASS}>
+                    <span
+                        className={monoLabelVariants({
+                            size: "label",
+                            className: "text-ink-muted",
+                        })}
+                    >
                         {t(
                             listing
                                 ? "contentNotice.target.listing"

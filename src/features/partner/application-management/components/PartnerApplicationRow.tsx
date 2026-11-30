@@ -26,7 +26,7 @@ export function ApplicationStatus({
     return (
         <span
             className={cn(
-                "inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] whitespace-nowrap uppercase",
+                "inline-flex items-center gap-2 font-mono text-legend whitespace-nowrap uppercase",
                 style.label,
                 className,
             )}
@@ -141,7 +141,7 @@ export function PartnerApplicationRow({
                 <span className="truncate font-serif text-[17px] leading-[1.25] sm:text-xl">
                     {labels.title}
                 </span>
-                <span className="truncate font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase">
+                <span className="truncate font-mono text-legend text-ink-muted uppercase">
                     {labels.meta}
                 </span>
                 {showNote && (
@@ -182,7 +182,7 @@ export function PartnerApplicationCompactRow({ application, providerNames }: Row
                 <span className="truncate font-serif text-[17px] leading-[1.25]">
                     {labels.title}
                 </span>
-                <span className="truncate font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase">
+                <span className="truncate font-mono text-legend text-ink-muted uppercase">
                     {labels.meta}
                 </span>
                 <ApplicationStatus state={application.state} className="mt-1 sm:hidden" />

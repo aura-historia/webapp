@@ -37,9 +37,7 @@ export function AdminFacts({
                     key={fact.key}
                     className="flex min-w-0 flex-col gap-1 border-b border-line-subtle py-3"
                 >
-                    <dt className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase">
-                        {fact.label}
-                    </dt>
+                    <dt className="font-mono text-legend text-ink-muted uppercase">{fact.label}</dt>
                     <dd
                         className={cn(
                             "break-words",

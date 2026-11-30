@@ -2,11 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import {
-    ADMIN_EYEBROW_CLASS,
     ADMIN_PAGE_TITLE_CLASS,
     ADMIN_RECORD_TITLE_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /**
  * A directory page's header: the section name and, where there is one, its create action. A
@@ -85,7 +85,7 @@ export function AdminRecordHeader({
                     {eyebrow && (
                         <p
                             className={cn(
-                                ADMIN_EYEBROW_CLASS,
+                                monoLabelVariants({ size: "legend", className: "text-brass-ink" }),
                                 "flex items-center gap-2 text-[11px]",
                             )}
                         >

@@ -14,8 +14,7 @@ const LINK_CLASS = cn(
     "text-ink underline decoration-line-strong underline-offset-3 transition-colors hover:text-oxblood hover:decoration-oxblood",
     "focus-ring",
 );
-const EYEBROW_CLASS =
-    "font-mono text-[11px] leading-[1.4] tracking-[0.14em] text-ink-muted uppercase";
+const EYEBROW_CLASS = "font-mono text-label leading-[1.4] text-ink-muted uppercase";
 
 type ProviderStatusInfoProps = {
     readonly scope: ProviderStatusScope;

@@ -7,12 +7,10 @@ import {
     formatGeographyFacts,
     locationDisplay,
 } from "@/features/account-management/lib/addressResolution.ts";
-import {
-    ADDRESS_ICON_BUTTON_CLASS,
-    ADDRESS_META_LABEL_CLASS,
-} from "@/features/account-management/lib/addressStyles.ts";
+import { ADDRESS_ICON_BUTTON_CLASS } from "@/features/account-management/lib/addressStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /** Dashed ring beside "Not located"; always paired with its label. */
 export function NotLocatedMark() {
@@ -76,7 +74,12 @@ export function SavedAddressRow({
                 <dl className="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-3.5 gap-y-1.5 text-[13px] leading-normal">
                     {asserted && (
                         <>
-                            <dt className={ADDRESS_META_LABEL_CLASS}>
+                            <dt
+                                className={monoLabelVariants({
+                                    size: "legend",
+                                    className: "text-ink-muted",
+                                })}
+                            >
                                 {t("account.addresses.yourDetails")}
                             </dt>
                             <dd className="text-ink wrap-anywhere">{asserted}</dd>
@@ -84,7 +87,12 @@ export function SavedAddressRow({
                     )}
                     {display !== "pending" && (
                         <>
-                            <dt className={ADDRESS_META_LABEL_CLASS}>
+                            <dt
+                                className={monoLabelVariants({
+                                    size: "legend",
+                                    className: "text-ink-muted",
+                                })}
+                            >
                                 {t("account.addresses.location")}
                             </dt>
                             <dd className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink wrap-anywhere">

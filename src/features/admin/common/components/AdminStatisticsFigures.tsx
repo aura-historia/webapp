@@ -20,9 +20,9 @@ import {
     AdminMark,
     type AdminMarkTone,
 } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { MONO_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /**
  * Figures, windows, facts and calculated blocks of the statistics views that count people and
@@ -102,7 +102,14 @@ export function AdminStatTiles({
                                 : "md:shadow-[inset_1px_0_0_var(--line)]",
                         )}
                     >
-                        <span className={MONO_LABEL_CLASS}>{tile.label}</span>
+                        <span
+                            className={monoLabelVariants({
+                                size: "legend",
+                                className: "text-ink-muted",
+                            })}
+                        >
+                            {tile.label}
+                        </span>
                         <span
                             className={cn(
                                 "font-serif leading-none tracking-[-0.02em] tabular-nums lining-nums",
@@ -198,7 +205,10 @@ export function AdminWindowTable({
     readonly format: StatisticsFormat;
 }) {
     const { t } = useTranslation();
-    const headClass = cn(MONO_LABEL_CLASS, "pb-2.5 font-normal");
+    const headClass = cn(
+        monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+        "pb-2.5 font-normal",
+    );
     return (
         <table aria-label={label} className="w-full border-collapse">
             <thead>
@@ -405,7 +415,10 @@ export function AdminStackRows({
         <>
             <p
                 aria-hidden="true"
-                className={cn(MONO_LABEL_CLASS, "flex flex-wrap items-center gap-3.5")}
+                className={cn(
+                    monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+                    "flex flex-wrap items-center gap-3.5",
+                )}
             >
                 {parts.map((part) => (
                     <span key={part.id} className="inline-flex items-center gap-1.5">

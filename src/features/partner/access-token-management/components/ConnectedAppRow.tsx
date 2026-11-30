@@ -5,11 +5,11 @@ import { useTranslation } from "react-i18next";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import type { ConnectedApp } from "@/data/internal/access-tokens/OwnCredentials.ts";
 import { ACCESS_TOKEN_SCOPE_METADATA } from "@/data/internal/access-tokens/AccessTokenScope.ts";
-import { MONO_LABEL_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn, formatDateTime } from "@/lib/utils.ts";
 import type { ConnectedAppExpiry, ConnectedAppKind } from "../lib/connectedApps.ts";
 import { AccessTokenExpiry } from "./AccessTokenRow.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const VISIBLE_SCOPES = 3;
 
@@ -19,7 +19,7 @@ const KIND_ICON: Record<ConnectedAppKind, LucideIcon> = {
     integration: Plug,
 };
 
-const META_VALUE_CLASS = "font-mono text-[11px] tracking-[0.1em] text-ink-secondary uppercase";
+const META_VALUE_CLASS = "font-mono text-label text-ink-secondary uppercase";
 
 /**
  * A ruled connected app row: kind tile, name, kind and verified host, permissions, dates or tokens,
@@ -95,7 +95,14 @@ export function ConnectedAppRow({
             <dl className={className}>
                 {meta.map((item) => (
                     <div key={item.key} className="flex flex-col gap-0.5">
-                        <dt className={MONO_LABEL_CLASS}>{item.label}</dt>
+                        <dt
+                            className={monoLabelVariants({
+                                size: "legend",
+                                className: "text-ink-muted",
+                            })}
+                        >
+                            {item.label}
+                        </dt>
                         <dd className={META_VALUE_CLASS}>{item.value}</dd>
                     </div>
                 ))}
@@ -144,7 +151,7 @@ export function ConnectedAppRow({
                         {displayName}
                     </h3>
                     <p className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-                        <span className="font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase">
+                        <span className="font-mono text-legend text-ink-muted uppercase">
                             {t(`partnerAccessTokens.connectedApps.kind.${kind}`)}
                         </span>
                         <span aria-hidden="true" className="text-line-strong">

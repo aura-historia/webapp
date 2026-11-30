@@ -281,7 +281,7 @@ export default function PricingSection() {
                                         <h3
                                             id={`pricing-${tier.id}`}
                                             className={cn(
-                                                "font-mono text-[10px] font-normal tracking-[0.16em] uppercase sm:text-kicker",
+                                                "font-mono text-legend font-normal uppercase sm:text-kicker",
                                                 isInk ? "text-brass" : "text-brass-ink",
                                             )}
                                         >
@@ -319,7 +319,7 @@ export default function PricingSection() {
                                             </s>
                                         )}
                                     </div>
-                                    <span className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase sm:text-label">
+                                    <span className="font-mono text-legend text-ink-muted uppercase sm:text-label">
                                         {noteFor(tier)}
                                     </span>
                                 </div>

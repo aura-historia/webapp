@@ -1,10 +1,8 @@
 import { Trans, useTranslation } from "react-i18next";
-import {
-    MONO_LABEL_CLASS,
-    TEXT_LINK_CLASS,
-} from "@/features/content-notice/lib/contentNoticeStyles.ts";
+import { TEXT_LINK_CLASS } from "@/features/content-notice/lib/contentNoticeStyles.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const STEPS = [
     { numeral: "I", key: "confirmation" },
@@ -23,7 +21,9 @@ export function ContentNoticeAside() {
             aria-labelledby="content-notice-how"
             className="flex flex-col gap-5 rounded-panel bg-surface-raised p-5 shadow-ring lg:sticky lg:top-24 lg:p-6"
         >
-            <span className={MONO_LABEL_CLASS}>{t("contentNotice.aside.eyebrow")}</span>
+            <span className={monoLabelVariants({ size: "label", className: "text-ink-muted" })}>
+                {t("contentNotice.aside.eyebrow")}
+            </span>
             <h2
                 id="content-notice-how"
                 className="font-serif text-2xl leading-[1.2] font-normal tracking-[-0.01em] [&_em]:italic"

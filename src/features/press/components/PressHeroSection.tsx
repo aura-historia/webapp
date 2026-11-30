@@ -17,7 +17,7 @@ export function PressHeroSection() {
             className="bg-surface px-(--page-gutter) pt-14 pb-8 text-ink sm:pt-[clamp(72px,9vw,128px)] sm:pb-[clamp(40px,4vw,56px)]"
         >
             <div className="mx-auto flex w-full max-w-content flex-col gap-5 sm:gap-7">
-                <p className="font-mono text-[11px] tracking-[0.2em] text-brass-light uppercase sm:text-eyebrow">
+                <p className="font-mono text-kicker text-brass-light uppercase sm:text-eyebrow">
                     {t("pressPage.hero.eyebrow")}
                 </p>
                 <h1

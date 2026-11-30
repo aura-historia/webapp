@@ -13,7 +13,7 @@ import type { SortMode } from "@/data/internal/search/SortMode.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
-const MONO_LABEL_CLASS = "font-mono text-tag leading-[1.4] tracking-[0.14em] uppercase";
+const MONO_LABEL_CLASS = "font-mono text-legend leading-[1.4] uppercase";
 
 type SearchRankingInfoProps = {
     /** The sort mode in use; its section carries the "Selected" tag. */

@@ -242,7 +242,7 @@ function SearchResultCardComponent({
                         from="/$lng"
                         title={provider}
                         className={cn(
-                            "inline-flex min-h-5 min-w-0 max-w-full font-mono text-tag tracking-[0.14em] text-ink-muted uppercase hover:text-brass-ink",
+                            "inline-flex min-h-5 min-w-0 max-w-full font-mono text-legend text-ink-muted uppercase hover:text-brass-ink",
                             "focus-ring",
                         )}
                     >

@@ -4,8 +4,9 @@ import { useTranslation } from "react-i18next";
 
 import type { PublicOverview } from "@/data/internal/overview/PublicOverview.ts";
 import { usePublicOverview } from "@/features/landing/hooks/usePublicOverview.ts";
-import { PRESS_LABEL_CLASS, PRESS_TEXT_LINK_CLASS } from "@/features/press/lib/pressStyles.ts";
+import { PRESS_TEXT_LINK_CLASS } from "@/features/press/lib/pressStyles.ts";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /** The four catalogue figures journalists quote, in order. */
 const FIGURES = [
@@ -61,14 +62,18 @@ function FigureList({ overview }: { readonly overview: PublicOverview }) {
             <dl className={LIST_CLASS}>
                 {figures.map(({ key, value }) => (
                     <div key={key} className={CELL_CLASS}>
-                        <dt className={`order-2 ${LABEL_HEIGHT_CLASS} ${PRESS_LABEL_CLASS}`}>
+                        <dt
+                            className={`order-2 ${LABEL_HEIGHT_CLASS} ${monoLabelVariants({ size: "label", className: "text-ink-muted" })}`}
+                        >
                             {t(`pressPage.facts.figures.${key}`, { count: value })}
                         </dt>
                         <dd className={`order-1 ${FIGURE_CLASS}`}>{number.format(value)}</dd>
                     </div>
                 ))}
             </dl>
-            <p className={`${DATE_HEIGHT_CLASS} ${PRESS_LABEL_CLASS}`}>
+            <p
+                className={`${DATE_HEIGHT_CLASS} ${monoLabelVariants({ size: "label", className: "text-ink-muted" })}`}
+            >
                 {t("pressPage.facts.figures.asOf", { date: date.format(overview.asOf) })}
             </p>
         </div>

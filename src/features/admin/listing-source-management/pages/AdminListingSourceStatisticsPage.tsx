@@ -42,12 +42,13 @@ import {
     useStatisticsFormat,
 } from "@/features/admin/common/components/AdminStatistics.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { ADMIN_PANEL_CLASS, MONO_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_PANEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminListingSourceOverview } from "../api/useAdminListingSourceOverview.ts";
 import { DEFAULT_ADMIN_LISTING_SOURCE_FILTERS } from "../lib/adminListingSourceSearch.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /** Rows a breakdown shows before "Show all". */
 const COLLAPSED_ROWS = 8;
@@ -154,7 +155,10 @@ function TypeTiles({
                         >
                             <span
                                 className={cn(
-                                    MONO_LABEL_CLASS,
+                                    monoLabelVariants({
+                                        size: "legend",
+                                        className: "text-ink-muted",
+                                    }),
                                     "flex items-center justify-between gap-2",
                                 )}
                             >

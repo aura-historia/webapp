@@ -8,9 +8,6 @@ export const AI_AGENTS_SPLIT_CLASS =
 export const AI_AGENTS_INTRO_CLASS =
     "max-w-[540px] text-base leading-relaxed text-pretty text-ink-secondary sm:text-[17px]";
 
-/** The mono label above a list or group. */
-export const AI_AGENTS_LABEL_CLASS = "font-mono text-kicker font-normal text-ink-muted uppercase";
-
 /** The quiet text link that closes a chapter, with an arrow. */
 export const AI_AGENTS_TEXT_LINK_CLASS = cn(
     "inline-flex min-h-11 items-center gap-2 self-start text-body-sm font-medium text-ink underline-offset-4 hover:underline",
@@ -19,4 +16,4 @@ export const AI_AGENTS_TEXT_LINK_CLASS = cn(
 
 /** The dashed "in development" tag with a hollow mark. */
 export const AI_AGENTS_DEV_TAG_CLASS =
-    "inline-flex items-center gap-2 self-start rounded-sm border border-dashed border-line-strong px-2 py-1 font-mono text-tag tracking-[0.12em] whitespace-nowrap text-ink-secondary uppercase";
+    "inline-flex items-center gap-2 self-start rounded-sm border border-dashed border-line-strong px-2 py-1 font-mono text-legend whitespace-nowrap text-ink-secondary uppercase";

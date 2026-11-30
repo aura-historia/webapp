@@ -21,14 +21,12 @@ import {
     SearchFilterCardSkeleton,
     SearchFilterRowSkeleton,
 } from "@/features/saved-searches/components/SearchFilterCardSkeleton.tsx";
-import {
-    MONO_LABEL_CLASS,
-    SECTION_HEADING_CLASS,
-} from "@/features/saved-searches/lib/searchFilterStyles.ts";
+import { SECTION_HEADING_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 type WizardState = {
     readonly open: boolean;
@@ -254,7 +252,12 @@ export function SearchFiltersPage() {
                                 {t("searchFilters.resting.heading")}
                             </h2>
                             {resting.length > 0 && (
-                                <span className={MONO_LABEL_CLASS}>
+                                <span
+                                    className={monoLabelVariants({
+                                        size: "label",
+                                        className: "text-ink-muted",
+                                    })}
+                                >
                                     {t("searchFilters.resting.meta", { count: resting.length })}
                                 </span>
                             )}
@@ -445,7 +448,12 @@ function WatchingBand({
                         </span>
                     </h2>
                     {count != null && (
-                        <span className={cn(MONO_LABEL_CLASS, "text-tag sm:text-kicker")}>
+                        <span
+                            className={cn(
+                                monoLabelVariants({ size: "label", className: "text-ink-muted" }),
+                                "text-tag sm:text-kicker",
+                            )}
+                        >
                             {t("searchFilters.watching.meta", { count })}
                         </span>
                     )}

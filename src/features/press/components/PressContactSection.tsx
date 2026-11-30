@@ -4,13 +4,10 @@ import { Trans, useTranslation } from "react-i18next";
 import { CopyTextButton } from "@/components/common/CopyTextButton.tsx";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { PRESS_SECTION_IDS } from "@/features/press/config/pressPage.data.ts";
-import {
-    PRESS_INTRO_CLASS,
-    PRESS_LABEL_CLASS,
-    PRESS_SPLIT_CLASS,
-} from "@/features/press/lib/pressStyles.ts";
+import { PRESS_INTRO_CLASS, PRESS_SPLIT_CLASS } from "@/features/press/lib/pressStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const CONTACT_ROWS = ["person", "basedIn"] as const;
 
@@ -33,7 +30,7 @@ export function PressContactSection() {
                 )}
             >
                 <div className="flex flex-col gap-4 sm:gap-5">
-                    <p className="font-mono text-[11px] tracking-[0.2em] text-brass-light uppercase sm:text-eyebrow">
+                    <p className="font-mono text-kicker text-brass-light uppercase sm:text-eyebrow">
                         {t("pressPage.contact.eyebrow")}
                     </p>
                     <h2
@@ -66,7 +63,15 @@ export function PressContactSection() {
                     <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 text-body-sm">
                         {CONTACT_ROWS.map((row) => (
                             <div key={row} className="contents">
-                                <dt className={cn(PRESS_LABEL_CLASS, "pt-0.5")}>
+                                <dt
+                                    className={cn(
+                                        monoLabelVariants({
+                                            size: "label",
+                                            className: "text-ink-muted",
+                                        }),
+                                        "pt-0.5",
+                                    )}
+                                >
                                     {t(`pressPage.contact.${row}.label`)}
                                 </dt>
                                 <dd>{t(`pressPage.contact.${row}.value`)}</dd>

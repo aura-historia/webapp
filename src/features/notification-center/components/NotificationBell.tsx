@@ -169,7 +169,7 @@ export function NotificationBell({
                             {t("notifications.title")}
                         </h2>
                         {hasUnseenNotifications && (
-                            <span className="relative -top-0.5 shrink-0 rounded-pill bg-oxblood px-[7px] py-[3px] font-mono text-tag leading-[1.2] tracking-[0.08em] whitespace-nowrap text-on-oxblood uppercase">
+                            <span className="relative -top-0.5 shrink-0 rounded-pill bg-oxblood px-[7px] py-[3px] font-mono text-tag leading-[1.2] whitespace-nowrap text-on-oxblood uppercase">
                                 {t("notifications.newCount", { count: unseenCount })}
                             </span>
                         )}
@@ -331,7 +331,7 @@ export function NotificationBell({
                         {t("notifications.showAll")}
                         <span className="inline-flex items-center gap-2">
                             {!hasNextPage && (
-                                <span className="font-mono text-tag tracking-[0.08em] text-ink-muted uppercase">
+                                <span className="font-mono text-tag text-ink-muted uppercase">
                                     {t("notifications.inTotal", {
                                         count: allNotifications.length,
                                     })}

@@ -11,13 +11,14 @@ import {
 import { ACCESS_TOKEN_SCOPE_METADATA } from "@/data/internal/access-tokens/AccessTokenScope.ts";
 import type { AdminOAuthClient } from "@/data/internal/admin/AdminOAuthClient.ts";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import { ADMIN_TAG_CLASS, MONO_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
 import { useAdminOAuthClient, useDeleteAdminOAuthClient } from "../api/useAdminOAuthClients.ts";
 import { formatAdminDateTime } from "../lib/formatAdminOAuthClientDate.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /**
  * An OAuth client's record dialog (board "Admin · OAuth client dialogs", details): metadata links,
@@ -127,7 +128,12 @@ export function AdminOAuthClientDetailDialog({
                     ))}
                 </dl>
                 <section className="flex flex-col gap-2">
-                    <h3 className={MONO_LABEL_CLASS}>
+                    <h3
+                        className={monoLabelVariants({
+                            size: "legend",
+                            className: "text-ink-muted",
+                        })}
+                    >
                         {t("adminOAuthClients.fields.scopes")} · {client.scopes.length}
                     </h3>
                     {client.scopes.length > 0 ? (
@@ -145,7 +151,12 @@ export function AdminOAuthClientDetailDialog({
                     )}
                 </section>
                 <section className="flex flex-col gap-2">
-                    <h3 className={MONO_LABEL_CLASS}>
+                    <h3
+                        className={monoLabelVariants({
+                            size: "legend",
+                            className: "text-ink-muted",
+                        })}
+                    >
                         {t("adminOAuthClients.fields.redirectUris")} · {client.redirectUris.length}
                     </h3>
                     <ul className="border-t border-line-subtle">

@@ -155,7 +155,7 @@ export function PartyLocationCard({
             )}
         >
             <div className="flex flex-col gap-2">
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-secondary uppercase">
+                <span className="inline-flex items-center gap-2 font-mono text-legend text-ink-secondary uppercase">
                     <AdminMark tone={LIFECYCLE_TONE[location.lifecycle]} className="size-2" />
                     {t(`partyLocations.lifecycle.${location.lifecycle}`)}
                 </span>

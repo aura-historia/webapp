@@ -1,10 +1,6 @@
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 
-/** Class names of the saved addresses section and its dialogs (boards "Account · Saved addresses …"). */
-export const ADDRESS_META_LABEL_CLASS =
-    "font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase";
-
 export const ADDRESS_ICON_BUTTON_CLASS = cn(
     buttonVariants({ variant: "dangerOutline" }),
     "w-11 px-0",

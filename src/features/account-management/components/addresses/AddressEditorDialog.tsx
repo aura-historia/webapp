@@ -17,15 +17,11 @@ import {
     UserAddressRequestError,
     useUpdateUserAddress,
 } from "@/features/account-management/hooks/useUserAddresses.ts";
-import { GROUP_LABEL_CLASS } from "@/features/account-management/lib/accountStyles.ts";
 import {
     formatGeographyFacts,
     locationDisplay,
 } from "@/features/account-management/lib/addressResolution.ts";
-import {
-    ADDRESS_META_LABEL_CLASS,
-    addressAlertClass,
-} from "@/features/account-management/lib/addressStyles.ts";
+import { addressAlertClass } from "@/features/account-management/lib/addressStyles.ts";
 import {
     buildUserAddressInput,
     firstInvalidField,
@@ -41,6 +37,7 @@ import { formatCountryName } from "@/features/geography/lib/formatGeography.ts";
 import { cn } from "@/lib/utils.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { Field, Input } from "@/components/ui/field.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const FIELD_IDS: Record<UserAddressFormField, string> = {
     label: "address-label",
@@ -171,7 +168,12 @@ export function AddressEditorDialog({
                 className="max-h-[calc(100dvh-2rem)] gap-6 overflow-y-auto p-8 sm:max-w-[600px] max-sm:top-auto max-sm:bottom-0 max-sm:max-h-[calc(100dvh-2.5rem)] max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none max-sm:px-5 max-sm:pt-6 max-sm:pb-[calc(1.75rem+env(safe-area-inset-bottom))]"
             >
                 <div className="flex flex-col gap-2 pr-8 text-left">
-                    <span className={GROUP_LABEL_CLASS}>
+                    <span
+                        className={monoLabelVariants({
+                            size: "kicker",
+                            className: "text-ink-muted",
+                        })}
+                    >
                         {t("account.addresses.editor.eyebrow")}
                     </span>
                     <DialogTitle className="text-[28px] leading-[1.12]">
@@ -389,7 +391,10 @@ function LocationPanel({ address }: { readonly address: UserAddress }) {
         >
             <h3
                 id="address-location-heading"
-                className={cn(ADDRESS_META_LABEL_CLASS, "text-[11px] font-normal")}
+                className={cn(
+                    monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+                    "text-[11px] font-normal",
+                )}
             >
                 {t("account.addresses.location")}
             </h3>
@@ -401,7 +406,10 @@ function LocationPanel({ address }: { readonly address: UserAddress }) {
                                 <div key={row.key} className="contents">
                                     <dt
                                         className={cn(
-                                            ADDRESS_META_LABEL_CLASS,
+                                            monoLabelVariants({
+                                                size: "legend",
+                                                className: "text-ink-muted",
+                                            }),
                                             "flex items-center border-t border-line-subtle py-2",
                                         )}
                                     >
@@ -477,7 +485,9 @@ function ConflictNotice({ current }: { readonly current: UserAddress }) {
             body={t("account.addresses.editor.conflict.body")}
         >
             <span className="mt-2 flex flex-col gap-1 rounded-md bg-surface-sunken px-3.5 py-3">
-                <span className={ADDRESS_META_LABEL_CLASS}>
+                <span
+                    className={monoLabelVariants({ size: "legend", className: "text-ink-muted" })}
+                >
                     {t("account.addresses.editor.conflict.saved")}
                 </span>
                 <span className="font-medium wrap-anywhere">{current.label}</span>

@@ -199,7 +199,7 @@ export function WatchlistDemo() {
                     <span className="min-w-0 flex-1">
                         {t(`landingPage.platform.watchlist.items.${item.key}`)}
                     </span>
-                    <span className={cn("font-mono text-[11px] uppercase", item.tone)}>
+                    <span className={cn("font-mono text-label uppercase", item.tone)}>
                         {t(`landingPage.platform.watchlist.status.${item.status}`)}
                     </span>
                 </div>
@@ -242,7 +242,7 @@ export function TimelineDemo() {
                         <span className={cn("flex-1", isLast && "font-semibold")}>
                             {t(`landingPage.platform.timeline.events.${event.key}.label`)}
                         </span>
-                        <span className="font-mono text-[11px] text-ink-muted uppercase">
+                        <span className="font-mono text-label text-ink-muted uppercase">
                             {t(`landingPage.platform.timeline.events.${event.key}.date`)}
                         </span>
                     </li>
@@ -264,7 +264,7 @@ export function MarketWatchDemo() {
             aria-label={t("landingPage.platform.marketWatch.demoLabel")}
             className="flex flex-col gap-2.5"
         >
-            <div className="flex justify-between gap-2 font-mono text-[10px] tracking-[0.1em] text-ink-muted uppercase sm:text-[11px]">
+            <div className="flex justify-between gap-2 font-mono text-legend text-ink-muted uppercase sm:text-label">
                 <span>{t("landingPage.platform.marketWatch.measure")}</span>
                 <span>{t("landingPage.platform.marketWatch.period")}</span>
             </div>

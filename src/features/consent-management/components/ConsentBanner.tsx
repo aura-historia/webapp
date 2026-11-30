@@ -129,7 +129,7 @@ export function ConsentBanner() {
             >
                 <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(360px,0.95fr)] md:items-start md:gap-12">
                     <div className="flex min-w-0 flex-col gap-2.5 md:gap-3">
-                        <p className="font-mono text-[11px] leading-[1.4] tracking-[0.2em] text-brass-ink uppercase">
+                        <p className="font-mono text-kicker leading-[1.4] text-brass-ink uppercase">
                             {t("consent.eyebrow")}
                         </p>
                         <h2

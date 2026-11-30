@@ -73,14 +73,14 @@ export function NotificationRow({
                     {!seen && (
                         <span
                             aria-hidden="true"
-                            className="rounded-pill bg-oxblood px-[7px] py-[3px] font-mono text-tag leading-[1.2] tracking-[0.1em] text-on-oxblood uppercase"
+                            className="rounded-pill bg-oxblood px-[7px] py-[3px] font-mono text-legend leading-[1.2] text-on-oxblood uppercase"
                         >
                             {t("notifications.new")}
                         </span>
                     )}
                     <span
                         className={cn(
-                            "font-mono text-kicker tracking-[0.14em] uppercase",
+                            "font-mono text-label uppercase",
                             seen ? "text-ink-muted" : "text-oxblood",
                         )}
                     >
@@ -105,7 +105,7 @@ export function NotificationRow({
                     )}
                 </h3>
                 {isProductNotification(payload) && (
-                    <span className="truncate font-mono text-tag leading-[1.2] tracking-[0.14em] text-ink-muted uppercase">
+                    <span className="truncate font-mono text-legend leading-[1.2] text-ink-muted uppercase">
                         {payload.listingSourceName}
                     </span>
                 )}
@@ -118,7 +118,7 @@ export function NotificationRow({
             <div className="-mt-1 flex items-center gap-1 border-t border-line-subtle pt-2 [grid-area:meta] sm:mt-0 sm:flex-col sm:items-end sm:gap-3 sm:border-t-0 sm:pt-0">
                 <time
                     dateTime={notification.created.toISOString()}
-                    className="flex-1 font-mono text-tag tracking-[0.1em] whitespace-nowrap text-ink-muted uppercase sm:flex-none sm:text-kicker"
+                    className="flex-1 font-mono text-legend whitespace-nowrap text-ink-muted uppercase sm:flex-none sm:text-kicker"
                 >
                     {new Intl.DateTimeFormat(i18n.language, {
                         dateStyle: "medium",

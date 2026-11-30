@@ -11,9 +11,6 @@ export const CONSENT_CARD_CLASS =
 /** An inset panel on the page ground inside the card: recipient, notices, the no-provider panel. */
 export const CONSENT_PANEL_CLASS = "flex flex-col rounded-lg bg-surface shadow-field";
 
-export const CONSENT_EYEBROW_CLASS =
-    "font-mono text-[11px] leading-[1.4] tracking-[0.14em] text-brass-ink uppercase";
-
 export const CONSENT_COPY_CLASS = "text-[15px] leading-[1.6] text-ink-secondary";
 
 export const CONSENT_HEADING_CLASS = "text-sm leading-normal font-medium text-ink";

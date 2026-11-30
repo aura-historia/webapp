@@ -472,7 +472,7 @@ export function ProductPriceChart({
                                         }
                                         onClick={() => setSelectedViewOverride(view.key)}
                                         className={cn(
-                                            "relative h-10 cursor-pointer font-mono text-label tracking-[0.14em] uppercase",
+                                            "relative h-10 cursor-pointer font-mono text-label uppercase",
                                             "focus-ring",
                                             selected ? "text-ink" : "text-ink-muted hover:text-ink",
                                         )}

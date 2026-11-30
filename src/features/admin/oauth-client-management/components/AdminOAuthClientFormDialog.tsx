@@ -16,7 +16,7 @@ import type {
     AdminOAuthClientMetadataInput,
 } from "@/data/internal/admin/AdminOAuthClient.ts";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import { INLINE_ALERT_CLASS, MONO_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
+import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import {
     AdminOAuthClientRequestError,
@@ -32,6 +32,7 @@ import {
     inputVariants,
 } from "@/components/ui/field.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const isHttpsUrl = (value: string) => {
     try {
@@ -346,7 +347,15 @@ export function AdminOAuthClientFormDialog({
                         </legend>
                         {ACCESS_TOKEN_SCOPE_GROUPS.map((group) => (
                             <fieldset key={group.label} className="flex min-w-0 flex-col gap-2">
-                                <legend className={cn(MONO_LABEL_CLASS, "mb-2")}>
+                                <legend
+                                    className={cn(
+                                        monoLabelVariants({
+                                            size: "legend",
+                                            className: "text-ink-muted",
+                                        }),
+                                        "mb-2",
+                                    )}
+                                >
                                     {t(group.label)}
                                 </legend>
                                 <div className="rounded-md bg-surface px-3.5 py-1 shadow-ring">
@@ -462,10 +471,7 @@ function SecretField({ label, value }: { readonly label: string; readonly value:
 
     return (
         <div className="flex flex-col gap-2">
-            <label
-                htmlFor={id}
-                className="font-mono text-[10px] tracking-[0.14em] text-brass-light uppercase"
-            >
+            <label htmlFor={id} className="font-mono text-legend text-brass-light uppercase">
                 {label}
             </label>
             <div className="flex items-center gap-2.5">

@@ -10,12 +10,9 @@ import {
     type BrandTypeface,
     PRESS_SECTION_IDS,
 } from "@/features/press/config/pressPage.data.ts";
-import {
-    PRESS_CARD_TITLE_CLASS,
-    PRESS_LABEL_CLASS,
-    PRESS_TEXT_LINK_CLASS,
-} from "@/features/press/lib/pressStyles.ts";
+import { PRESS_CARD_TITLE_CLASS, PRESS_TEXT_LINK_CLASS } from "@/features/press/lib/pressStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /** How each typeface sets its specimen and its sample line. */
 const SPECIMEN: Record<BrandTypeface["id"], { specimen: string; sample: string }> = {
@@ -72,7 +69,12 @@ export function PressTypographySection() {
                         key={typeface.id}
                         className="flex flex-col gap-4 border-t border-ink pt-6 pb-9"
                     >
-                        <p className={PRESS_LABEL_CLASS}>
+                        <p
+                            className={monoLabelVariants({
+                                size: "label",
+                                className: "text-ink-muted",
+                            })}
+                        >
                             {t(`pressPage.typography.fonts.${typeface.id}.role`)}
                         </p>
                         <p

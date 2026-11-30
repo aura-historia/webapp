@@ -24,7 +24,7 @@ function ImagePlaceholder({
             )}
         >
             <Icon aria-hidden="true" className="size-7" strokeWidth={1.4} />
-            <span className="font-mono text-[10px] tracking-[0.14em] uppercase">[{label}]</span>
+            <span className="font-mono text-legend uppercase">[{label}]</span>
         </div>
     );
 }

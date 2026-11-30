@@ -180,7 +180,7 @@ function storedOriginPoint(geography: GeographicSearch | UnsupportedGeography | 
 const HINT_CLASS = "text-xs leading-[1.5] text-ink-muted";
 const MESSAGE_CLASS = "text-xs text-oxblood";
 const OPTIONAL_TAG_CLASS =
-    "rounded-sm bg-surface-sunken px-1.5 py-0.5 font-mono text-tag tracking-[0.1em] text-ink-muted uppercase";
+    "rounded-sm bg-surface-sunken px-1.5 py-0.5 font-mono text-legend text-ink-muted uppercase";
 
 type StepHeaderProps = {
     readonly step: number;
@@ -195,7 +195,7 @@ function StepHeader({ step, title, description, optional = false, onClose }: Ste
     return (
         <div className="flex items-start justify-between gap-4 px-5 pt-[22px] pb-[18px] lg:px-9 lg:pt-8 lg:pb-6">
             <div className="flex max-w-[560px] flex-col gap-2.5">
-                <span className="inline-flex items-center gap-2.5 font-mono text-kicker tracking-[0.14em] text-ink-muted uppercase">
+                <span className="inline-flex items-center gap-2.5 font-mono text-label text-ink-muted uppercase">
                     {t("searchFilter.wizard.stepOf", { step, total: TOTAL_STEPS })}
                     {optional && (
                         <span className={OPTIONAL_TAG_CLASS}>{t("searchFilter.optional")}</span>
@@ -235,7 +235,7 @@ function LockedStepNotice() {
                 <Lock className="size-4" strokeWidth={1.8} />
             </span>
             <div className="flex min-w-0 flex-[1_1_220px] flex-col gap-1">
-                <span className="font-mono text-kicker tracking-[0.14em] text-brass-ink uppercase">
+                <span className="font-mono text-label text-brass-ink uppercase">
                     {t("searchFilter.upgradeRequired")}
                 </span>
                 <span className="text-body-sm text-ink-secondary">
@@ -724,7 +724,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                     {/* Stepper – desktop only */}
                     <aside className="hidden w-[272px] shrink-0 flex-col gap-9 bg-surface px-7 py-8 shadow-[inset_-1px_0_0_var(--line-subtle)] lg:flex">
                         <div className="flex flex-col gap-2.5">
-                            <span className="font-mono text-kicker tracking-[0.16em] text-brass-ink uppercase">
+                            <span className="font-mono text-kicker text-brass-ink uppercase">
                                 {eyebrow}
                             </span>
                             <span
@@ -798,7 +798,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                                     {label}
                                                 </span>
                                                 {(locked || optional) && (
-                                                    <span className="inline-flex items-center gap-1 font-mono text-tag tracking-[0.1em] text-ink-muted uppercase">
+                                                    <span className="inline-flex items-center gap-1 font-mono text-legend text-ink-muted uppercase">
                                                         {locked && (
                                                             <Lock
                                                                 aria-hidden="true"

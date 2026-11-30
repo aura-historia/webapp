@@ -17,7 +17,7 @@ function MediaPlaceholder({ restricted }: { readonly restricted?: boolean }) {
             )}
         >
             <Icon aria-hidden="true" className="size-7" strokeWidth={1.4} />
-            <span className="font-mono text-tag tracking-[0.14em] uppercase">
+            <span className="font-mono text-legend uppercase">
                 [{restricted ? t("product.prohibitedImage") : t("product.noImage")}]
             </span>
         </div>

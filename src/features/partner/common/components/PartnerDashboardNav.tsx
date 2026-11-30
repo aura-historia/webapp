@@ -92,7 +92,7 @@ export function PartnerDashboardRail() {
     return (
         <nav aria-label={t("partnerDashboard.navLabel")} className="flex w-60 flex-col gap-7">
             <div className="flex flex-col gap-3">
-                <p className="px-3 font-mono text-[10px] tracking-[0.16em] text-brass-ink uppercase">
+                <p className="px-3 font-mono text-legend text-brass-ink uppercase">
                     {t("partnerDashboard.navLabel")}
                 </p>
                 <ul className="flex flex-col gap-1">
@@ -132,7 +132,7 @@ export function PartnerDashboardRail() {
                 </ul>
             </div>
             <div className="flex flex-col gap-2 border-t border-line pt-5">
-                <p className="px-3 font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">
+                <p className="px-3 font-mono text-legend text-ink-muted uppercase">
                     {t("partnerDashboard.nav.guides")}
                 </p>
                 <ul className="flex flex-col">
@@ -181,7 +181,7 @@ export function PartnerDashboardMenu() {
                     )}
                 >
                     <span className="flex min-w-0 flex-1 flex-col gap-1">
-                        <span className="font-mono text-[10px] tracking-[0.16em] text-brass-ink uppercase">
+                        <span className="font-mono text-legend text-brass-ink uppercase">
                             {t("partnerDashboard.navLabel")}
                         </span>
                         <span className="flex min-w-0 items-center gap-2 text-[15px] font-medium text-ink">

@@ -4,11 +4,11 @@ import { useTranslation } from "react-i18next";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
 import type { ManagedParty, ManagedPartyAccess } from "@/data/internal/party/ManagedParty.ts";
-import { MONO_LABEL_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { cn } from "@/lib/utils.ts";
 import type { ManagedParties } from "../api/useManagedParties.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const ACCESS_MARK: Record<ManagedPartyAccess, string> = {
     PARTNERSHIP_MEMBER: "bg-ink",
@@ -54,7 +54,7 @@ export function PartnerOrganizationBar({
                     )}
                 </span>
                 <div className="flex min-w-0 flex-col gap-1.5">
-                    <span className="font-mono text-[10px] tracking-[0.16em] text-brass-ink uppercase">
+                    <span className="font-mono text-legend text-brass-ink uppercase">
                         {t("partnerLocations.organization")}
                     </span>
                     {party ? (
@@ -164,7 +164,12 @@ function OrganizationPicker({
                     aria-label={t("partnerLocations.organizationsTitle")}
                     className="flex max-h-(--radix-popover-content-available-height) w-[360px] flex-col gap-1 overflow-y-auto p-2"
                 >
-                    <p className={cn(MONO_LABEL_CLASS, "px-3 pt-2 pb-1.5 tracking-[0.16em]")}>
+                    <p
+                        className={cn(
+                            monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+                            "px-3 pt-2 pb-1.5 tracking-[0.16em]",
+                        )}
+                    >
                         {t("partnerLocations.organizationsTitle")}
                     </p>
                     {list}
@@ -181,7 +186,13 @@ function OrganizationPicker({
                     <div className="flex flex-col gap-2 overflow-y-auto px-3 pt-2.5 pb-5">
                         <div className="flex items-center justify-between gap-3 pl-3">
                             <DrawerTitle
-                                className={cn(MONO_LABEL_CLASS, "font-normal tracking-[0.16em]")}
+                                className={cn(
+                                    monoLabelVariants({
+                                        size: "legend",
+                                        className: "text-ink-muted",
+                                    }),
+                                    "font-normal tracking-[0.16em]",
+                                )}
                             >
                                 {t("partnerLocations.organizationsTitle")}
                             </DrawerTitle>

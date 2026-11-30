@@ -15,7 +15,6 @@ import {
     DIALOG_DESCRIPTION_CLASS,
     DIALOG_TITLE_CLASS,
     INLINE_ALERT_CLASS,
-    MONO_LABEL_CLASS,
     OPTION_CARD_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
@@ -34,6 +33,7 @@ import {
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Field, Input } from "@/components/ui/field.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 type ApplicationForm = UseFormReturn<
     PartnerApplicationCreateFormValues,
@@ -66,7 +66,10 @@ const KINDS = [
     },
 ] as const;
 
-const GROUP_LEGEND_CLASS = cn(MONO_LABEL_CLASS, "mb-3.5 w-full border-b border-line pb-2.5");
+const GROUP_LEGEND_CLASS = cn(
+    monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+    "mb-3.5 w-full border-b border-line pb-2.5",
+);
 
 function TextField({
     form,

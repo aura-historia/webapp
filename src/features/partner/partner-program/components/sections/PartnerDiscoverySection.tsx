@@ -58,7 +58,7 @@ const ASSISTANT_APPS = [
 ] as const;
 
 const SOURCE_LINK_CLASS = cn(
-    "inline-flex min-h-11 items-center gap-2 self-start font-mono text-label tracking-[0.12em] text-ink uppercase transition-colors hover:text-brass",
+    "inline-flex min-h-11 items-center gap-2 self-start font-mono text-label text-ink uppercase transition-colors hover:text-brass",
     "focus-ring",
 );
 
@@ -68,7 +68,7 @@ function AvailableTag({ className }: { readonly className?: string }) {
     return (
         <span
             className={cn(
-                "inline-flex items-center gap-2 self-start justify-self-start rounded-sm px-[9px] py-[5px] font-mono text-tag tracking-[0.12em] whitespace-nowrap text-ink uppercase shadow-[inset_0_0_0_1px_var(--line-strong)]",
+                "inline-flex items-center gap-2 self-start justify-self-start rounded-sm px-[9px] py-[5px] font-mono text-legend whitespace-nowrap text-ink uppercase shadow-[inset_0_0_0_1px_var(--line-strong)]",
                 className,
             )}
         >
@@ -82,7 +82,7 @@ function InDevelopmentTag() {
     const { t } = useTranslation();
 
     return (
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-dashed border-line-strong px-[7px] py-1 font-mono text-tag tracking-[0.1em] whitespace-nowrap text-ink-secondary uppercase sm:gap-2 sm:px-2 sm:tracking-[0.12em]">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-dashed border-line-strong px-[7px] py-1 font-mono text-legend whitespace-nowrap text-ink-secondary uppercase sm:gap-2 sm:px-2 sm:tracking-[0.12em]">
             <span
                 aria-hidden="true"
                 className="size-[7px] rounded-full shadow-[inset_0_0_0_1.5px_var(--ink-muted)]"

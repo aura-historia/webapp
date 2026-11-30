@@ -49,8 +49,6 @@ export const TEXT_LINK_CLASS = cn(
 /** Raised alert with an oxblood ring: the error summary and the server alerts. */
 export const ALERT_CLASS = "flex gap-3 rounded-lg bg-surface-raised px-[18px] py-4";
 
-export const MONO_LABEL_CLASS = "font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase";
-
 /** The quiet "Report this listing / provider" link on listing and provider pages. */
 export const REPORT_LINK_CLASS = cn(
     "inline-flex min-h-11 items-center gap-2 text-meta text-ink-secondary underline decoration-line-strong underline-offset-3 transition-colors hover:text-oxblood hover:decoration-oxblood",

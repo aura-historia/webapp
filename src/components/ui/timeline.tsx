@@ -72,7 +72,7 @@ TimelineTitle.displayName = "TimelineTitle";
 const TimelineTime = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => (
     <span
         className={cn(
-            "order-last flex shrink-0 gap-1 font-mono text-tag leading-[1.3] tracking-[0.1em] text-ink-muted uppercase sm:absolute sm:top-5 sm:left-0 sm:w-[84px] sm:flex-col sm:gap-[3px] [&>:first-child]:text-ink",
+            "order-last flex shrink-0 gap-1 font-mono text-legend leading-[1.3] text-ink-muted uppercase sm:absolute sm:top-5 sm:left-0 sm:w-[84px] sm:flex-col sm:gap-[3px] [&>:first-child]:text-ink",
             className,
         )}
         {...props}

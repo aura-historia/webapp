@@ -132,7 +132,7 @@ export function ProviderDefaultLocationDialog({
     }
 
     const eyebrow = (
-        <p className="font-mono text-[10px] tracking-[0.16em] break-words text-brass-ink uppercase">
+        <p className="font-mono text-legend break-words text-brass-ink uppercase">
             {t(`partnerListingSources.defaultLocation.dialog.eyebrow`, { name: providerName })}
         </p>
     );
@@ -200,7 +200,7 @@ function LocationSummary({
     const status = retired ? "retired" : "active";
     return (
         <div className="flex flex-col gap-1 rounded-md bg-surface-sunken px-4 py-3.5">
-            <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-secondary uppercase">
+            <span className="inline-flex items-center gap-2 font-mono text-legend text-ink-secondary uppercase">
                 <span
                     aria-hidden="true"
                     className={cn(
@@ -341,7 +341,7 @@ function Footer({
     const { t } = useTranslation();
     return (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
-            <span className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase">
+            <span className="font-mono text-legend text-ink-muted uppercase">
                 {t(`partnerListingSources.defaultLocation.dialog.revision`, { revision })}
             </span>
             <div className="flex w-full flex-wrap gap-2 sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none">
@@ -718,7 +718,7 @@ function StatementFields({
             className="flex min-w-0 flex-col gap-3 border-t border-line pt-5"
             disabled={disabled}
         >
-            <legend className="float-left mb-1 font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+            <legend className="float-left mb-1 font-mono text-label text-ink-muted uppercase">
                 {t(`partnerListingSources.defaultLocation.dialog.statementsLegend`)}
             </legend>
             <p className="clear-left text-meta text-ink-secondary">

@@ -34,7 +34,7 @@ export function ContentNoticePage({ data }: { readonly data: ContentNoticeLoader
                 <ContentNoticeBackLink target={data.target} variant="link" />
             )}
             <header className="mb-9 flex flex-col gap-4 border-b border-line-subtle pb-7 sm:mb-14 sm:pb-9">
-                <span className="font-mono text-xs tracking-[0.2em] text-brass-ink uppercase">
+                <span className="font-mono text-eyebrow text-brass-ink uppercase">
                     {t("contentNotice.eyebrow")}
                 </span>
                 <h1 className="font-serif text-[40px] leading-[1.02] font-normal tracking-[-0.02em] text-balance sm:text-[clamp(40px,4.6vw,68px)] [&_em]:italic">

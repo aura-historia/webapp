@@ -265,7 +265,7 @@ function CurrentDefault({
     return (
         <div className={PANEL_CLASS}>
             <div className="flex flex-col gap-1.5">
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-ink-secondary uppercase">
+                <span className="inline-flex items-center gap-2 font-mono text-legend text-ink-secondary uppercase">
                     <AdminMark tone={status.tone} className="size-2" />
                     {t(`adminListingSources.locationDefault.status.${status.key}`)} ·{" "}
                     {t("adminListingSources.locationDefault.status.revision", {

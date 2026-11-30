@@ -7,16 +7,14 @@ import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useSearchFilterMatchedProducts } from "@/features/saved-searches/api/useSearchFilterMatchedProducts.ts";
 import { SearchFilterMatchCard } from "@/features/saved-searches/components/match/SearchFilterMatchCard.tsx";
-import {
-    MONO_LABEL_CLASS,
-    SECTION_HEADING_CLASS,
-} from "@/features/saved-searches/lib/searchFilterStyles.ts";
+import { SECTION_HEADING_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import {
     ResultStatePanel,
     SearchResultCardSkeleton,
 } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 type Props = {
     readonly filterId: string;
@@ -170,7 +168,12 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                     </p>
                 </div>
                 {!isPending && !error && (
-                    <span className={cn(MONO_LABEL_CLASS, "text-ink")}>
+                    <span
+                        className={cn(
+                            monoLabelVariants({ size: "label", className: "text-ink-muted" }),
+                            "text-ink",
+                        )}
+                    >
                         {t("searchFilters.matchesCount", { count: totalProducts })}
                     </span>
                 )}

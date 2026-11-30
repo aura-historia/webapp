@@ -2,12 +2,9 @@ import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CopyTextButton } from "@/components/common/CopyTextButton.tsx";
-import {
-    PRESS_CARD_TITLE_CLASS,
-    PRESS_LABEL_CLASS,
-    PRESS_PANEL_CLASS,
-} from "@/features/press/lib/pressStyles.ts";
+import { PRESS_CARD_TITLE_CLASS, PRESS_PANEL_CLASS } from "@/features/press/lib/pressStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 interface PressBoilerplateCardProps {
     readonly length: "short" | "long";
@@ -31,7 +28,12 @@ export function PressBoilerplateCard({ length }: PressBoilerplateCardProps) {
                     <h3 id={headingId} className={PRESS_CARD_TITLE_CLASS}>
                         {t(`pressPage.descriptions.${length}.heading`)}
                     </h3>
-                    <p className={PRESS_LABEL_CLASS}>
+                    <p
+                        className={monoLabelVariants({
+                            size: "label",
+                            className: "text-ink-muted",
+                        })}
+                    >
                         {t("pressPage.descriptions.count", {
                             words,
                             characters: text.length,

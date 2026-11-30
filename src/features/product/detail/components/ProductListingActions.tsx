@@ -120,7 +120,7 @@ export function ProductActionBar({ product }: { readonly product: ProductListing
                 >
                     {price.primary}
                 </span>
-                <span className="truncate font-mono text-tag tracking-[0.14em] text-ink-muted uppercase">
+                <span className="truncate font-mono text-legend text-ink-muted uppercase">
                     {product.source.name}
                 </span>
             </div>

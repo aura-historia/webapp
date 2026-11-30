@@ -17,7 +17,7 @@ export function AboutHeroSection() {
             className="bg-surface px-(--page-gutter) pt-14 pb-10 text-ink sm:pt-[clamp(72px,9vw,128px)] sm:pb-[clamp(48px,5vw,72px)]"
         >
             <div className="mx-auto flex w-full max-w-content flex-col gap-5 sm:gap-7">
-                <p className="font-mono text-[11px] tracking-[0.2em] text-brass-light uppercase sm:text-eyebrow">
+                <p className="font-mono text-kicker text-brass-light uppercase sm:text-eyebrow">
                     {t("aboutPage.hero.eyebrow")}
                 </p>
                 <h1
