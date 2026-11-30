@@ -8,12 +8,8 @@ import {
     type AddressSuggestionsState,
     useAddressSuggestions,
 } from "@/features/account-management/hooks/useAddressSuggestions.ts";
-import {
-    FIELD_CLASS,
-    FIELD_MESSAGE_CLASS,
-    LABEL_CLASS,
-} from "@/features/account-management/lib/accountStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 
 /** The suggestion the user picked; it stays valid only while the text still equals its label. */
 export type AddressPick = Pick<AddressSuggestion, "placeId" | "kind" | "label">;
@@ -112,7 +108,7 @@ export function AddressSearchField({
 
     return (
         <div className="relative flex min-w-0 flex-col gap-2">
-            <label htmlFor={id} data-error={Boolean(error)} className={LABEL_CLASS}>
+            <label htmlFor={id} data-error={Boolean(error)} className={FIELD_LABEL_CLASS}>
                 {label}
             </label>
             <div className="relative">
@@ -144,7 +140,7 @@ export function AddressSearchField({
                     onFocus={() => setFocused(true)}
                     onBlur={() => setFocused(false)}
                     className={cn(
-                        FIELD_CLASS,
+                        inputVariants({ size: "lg" }),
                         "pr-11 pl-10",
                         open && "shadow-[inset_0_0_0_1.5px_var(--ink)]",
                     )}
@@ -341,11 +337,7 @@ function FieldMessage({
     const { t } = useTranslation();
     if (error) {
         return (
-            <p
-                id={id}
-                role="alert"
-                className={cn(FIELD_MESSAGE_CLASS, "flex items-center gap-1.5")}
-            >
+            <p id={id} role="alert" className={cn(FIELD_ERROR_CLASS, "flex items-center gap-1.5")}>
                 <CircleAlert aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={2} />
                 {error}
             </p>

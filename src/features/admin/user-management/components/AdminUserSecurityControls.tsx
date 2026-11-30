@@ -16,9 +16,6 @@ import {
 } from "@/features/admin/common/components/AdminStatusMark.tsx";
 import {
     ADMIN_SKELETON_CLASS,
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
     INLINE_ALERT_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { clearViewerScopedQueries } from "@/features/authentication/lib/clearViewerScopedQueries.ts";
@@ -37,6 +34,7 @@ import {
 import { AdminUserCredentialList } from "./AdminUserCredentialList.tsx";
 import { useClientNow } from "@/hooks/common/useClientNow.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 
 type ConfirmationKey = "suspend" | "sessions" | "revoke-all" | `revoke:${string}`;
 
@@ -258,7 +256,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                         readOnly={confirmation === "suspend"}
                         disabled={busy}
                         className={cn(
-                            FIELD_CLASS,
+                            inputVariants(),
                             "h-auto min-h-24 resize-y py-2.5 leading-normal",
                         )}
                         {...reasonForm.register("reason")}

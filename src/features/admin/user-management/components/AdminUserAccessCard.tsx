@@ -1,8 +1,8 @@
 import type { FormEventHandler, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 
 /** A small card holding one access setting (role or tier) and its own Save button. */
 export function AdminUserAccessCard({

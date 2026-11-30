@@ -2,17 +2,13 @@ import { Loader2, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "use-debounce";
-import {
-    ADMIN_PANEL_CLASS,
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_PANEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { PickerState } from "@/features/admin/product-listing-management/components/AdminPickerState.tsx";
 import type { AdminListingSourceSummary } from "@/data/internal/listing-source/AdminListingSource.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminAuctionListingSources } from "../api/useAdminAuctions.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 
 const SEARCH_DEBOUNCE_MS = 350;
 
@@ -92,7 +88,7 @@ export function AuctionListingSourcePicker({
                             placeholder={t("adminAuctions.sourceSearch.placeholder")}
                             value={search}
                             onChange={(event) => setSearch(event.currentTarget.value)}
-                            className={cn(FIELD_CLASS, "pl-[42px]")}
+                            className={cn(inputVariants(), "pl-[42px]")}
                         />
                     </div>
                     {search.trim() !== "" && (

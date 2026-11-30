@@ -11,11 +11,8 @@ import { AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
 import {
     ADMIN_INSET_CLASS,
-    ADMIN_RAISED_FIELD_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_SKELETON_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useAdminListingSource } from "@/features/admin/listing-source-management/api/useAdminListingSources.ts";
@@ -34,6 +31,7 @@ import {
 } from "../api/useAdminPartnerships.ts";
 import { AdminConflictNotice, AdminErrorLine } from "./AdminConflictNotice.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 
 const MAX_ID_LENGTH = 128;
 /** 44px pills with the 13px label the insets use. */
@@ -403,7 +401,7 @@ function IdField({
                     aria-describedby={error ? `${id}-error` : undefined}
                     onChange={(event) => onChange(event.target.value)}
                     className={cn(
-                        ADMIN_RAISED_FIELD_CLASS,
+                        inputVariants({ ground: "raised" }),
                         "w-auto min-w-[10rem] flex-1 font-mono text-[13px]",
                     )}
                 />

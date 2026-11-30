@@ -1,5 +1,3 @@
-import { cn } from "@/lib/utils.ts";
-
 export const MENU_CONTENT_CLASS =
     "w-60 rounded-panel border-0 bg-surface-raised p-1 text-ink shadow-menu";
 
@@ -10,8 +8,3 @@ export const MONO_LABEL_CLASS = "font-mono text-kicker tracking-[0.14em] text-in
 
 export const SECTION_HEADING_CLASS =
     "font-serif text-[30px] leading-[1.12] font-normal [&_em]:italic";
-
-export const FIELD_CLASS = cn(
-    "h-11 w-full min-w-0 rounded-md border-0 bg-surface px-3 text-[15px] text-ink shadow-field placeholder:text-ink-placeholder aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:opacity-60",
-    "focus-ring",
-);

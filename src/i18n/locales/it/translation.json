@@ -10,7 +10,8 @@
       "copied": "Copiato",
       "failedTitle": "Impossibile copiare",
       "failedDescription": "Il browser ha bloccato gli appunti. Selezionate il testo e copiatelo voi."
-    }
+    },
+    "optional": "(facoltativo)"
   },
   "meta": {
     "siteName": "Aura Historia | Piattaforma globale per arte e antiquariato",

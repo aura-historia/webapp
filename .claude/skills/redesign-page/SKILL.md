@@ -142,7 +142,7 @@ If the working tree has someone else's uncommitted work, stop and ask — don't 
   components ([#1424](https://github.com/aura-historia/webapp/issues/1424)): do not add to them and do
   not copy from them into another feature. Use the shared layer listed in
   `docs/shared-components.md` (`Button` with its variants, sizes and `pending` state, the
-  `focus-ring` utility, `PAGE_COLUMN_CLASS`, `SectionHeading`, the `src/components/ui` primitives)
+  `Field`, `Input` and `Textarea` field kit, the `focus-ring` utility, `PAGE_COLUMN_CLASS`, `SectionHeading`, the `src/components/ui` primitives)
   and the design tokens. If the
   board needs a button, field or other element the shared layer does not offer in that style, check
   the design system, then add or extend the shared component there (and list it in

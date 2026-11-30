@@ -17,12 +17,10 @@ import {
     DIALOG_CONTENT_CLASS,
     DIALOG_DESCRIPTION_CLASS,
     DIALOG_TITLE_CLASS,
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 
 interface AccessTokenEditDialogProps {
     readonly accessToken: AccessToken | null;
@@ -150,7 +148,7 @@ function AccessTokenEditDialogContent({
                         autoComplete="off"
                         maxLength={128}
                         aria-invalid={Boolean(form.formState.errors.name)}
-                        className={FIELD_CLASS}
+                        className={inputVariants()}
                         {...form.register("name")}
                     />
                     {form.formState.errors.name && (

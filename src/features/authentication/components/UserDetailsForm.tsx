@@ -23,10 +23,7 @@ import { AuthFormHeader } from "@/features/authentication/components/AuthFormHea
 import { CheckboxPanel } from "@/features/authentication/components/CheckboxPanel.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
 import {
-    AUTH_FIELD_CLASS,
-    AUTH_FIELD_MESSAGE_CLASS,
     AUTH_GHOST_BUTTON_CLASS,
-    AUTH_LABEL_CLASS,
     AUTH_LINK_CLASS,
     AUTH_PRIMARY_BUTTON_CLASS,
 } from "@/features/authentication/lib/authStyles.ts";
@@ -42,6 +39,7 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils.ts";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 
 type UserDetailsFormProps = {
     readonly onSuccess: () => void;
@@ -187,20 +185,21 @@ function UserDetailsFormContent({
                                 name="firstName"
                                 render={({ field }) => (
                                     <FormItem className="gap-2">
-                                        <FormLabel className={AUTH_LABEL_CLASS}>
+                                        <FormLabel className={FIELD_LABEL_CLASS}>
                                             {t("auth.signUp.firstName")}
                                         </FormLabel>
                                         <FormControl>
-                                            <input
+                                            <Input
                                                 {...field}
                                                 type="text"
                                                 autoComplete="given-name"
                                                 placeholder={t("auth.signUp.firstNamePlaceholder")}
                                                 disabled={isBusy}
-                                                className={AUTH_FIELD_CLASS}
+                                                size="lg"
+                                                ground="raised"
                                             />
                                         </FormControl>
-                                        <FormMessage className={AUTH_FIELD_MESSAGE_CLASS} />
+                                        <FormMessage className={FIELD_ERROR_CLASS} />
                                     </FormItem>
                                 )}
                             />
@@ -210,20 +209,21 @@ function UserDetailsFormContent({
                                 name="lastName"
                                 render={({ field }) => (
                                     <FormItem className="gap-2">
-                                        <FormLabel className={AUTH_LABEL_CLASS}>
+                                        <FormLabel className={FIELD_LABEL_CLASS}>
                                             {t("auth.signUp.lastName")}
                                         </FormLabel>
                                         <FormControl>
-                                            <input
+                                            <Input
                                                 {...field}
                                                 type="text"
                                                 autoComplete="family-name"
                                                 placeholder={t("auth.signUp.lastNamePlaceholder")}
                                                 disabled={isBusy}
-                                                className={AUTH_FIELD_CLASS}
+                                                size="lg"
+                                                ground="raised"
                                             />
                                         </FormControl>
-                                        <FormMessage className={AUTH_FIELD_MESSAGE_CLASS} />
+                                        <FormMessage className={FIELD_ERROR_CLASS} />
                                     </FormItem>
                                 )}
                             />

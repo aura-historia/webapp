@@ -18,13 +18,11 @@ import { PasswordPolicyChecklist } from "@/components/common/PasswordPolicyCheck
 import { useChangePassword } from "@/features/account-management/hooks/useChangePassword.ts";
 import {
     CARD_CLASS,
-    FIELD_CLASS,
-    FIELD_MESSAGE_CLASS,
     FORM_FOOTER_CLASS,
-    LABEL_CLASS,
     PRIMARY_BUTTON_CLASS,
 } from "@/features/account-management/lib/accountStyles.ts";
 import { getChangePasswordError } from "@/features/account-management/lib/changePasswordError.ts";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 
 function getChangePasswordSchema(t: (key: string) => string) {
     return z
@@ -120,18 +118,18 @@ export function ChangePasswordForm() {
                         name="currentPassword"
                         render={({ field }) => (
                             <FormItem className="gap-2">
-                                <FormLabel className={LABEL_CLASS}>
+                                <FormLabel className={FIELD_LABEL_CLASS}>
                                     {t("account.changePassword.currentPasswordLabel")}
                                 </FormLabel>
                                 <FormControl>
-                                    <input
+                                    <Input
                                         {...field}
                                         type="password"
                                         autoComplete="current-password"
-                                        className={FIELD_CLASS}
+                                        size="lg"
                                     />
                                 </FormControl>
-                                <FormMessage className={FIELD_MESSAGE_CLASS} />
+                                <FormMessage className={FIELD_ERROR_CLASS} />
                             </FormItem>
                         )}
                     />
@@ -142,18 +140,18 @@ export function ChangePasswordForm() {
                             name="newPassword"
                             render={({ field }) => (
                                 <FormItem className="gap-2">
-                                    <FormLabel className={LABEL_CLASS}>
+                                    <FormLabel className={FIELD_LABEL_CLASS}>
                                         {t("account.changePassword.newPasswordLabel")}
                                     </FormLabel>
                                     <NewPasswordControl rulesId={rulesId}>
-                                        <input
+                                        <Input
                                             {...field}
                                             type="password"
                                             autoComplete="new-password"
-                                            className={FIELD_CLASS}
+                                            size="lg"
                                         />
                                     </NewPasswordControl>
-                                    <FormMessage className={FIELD_MESSAGE_CLASS} />
+                                    <FormMessage className={FIELD_ERROR_CLASS} />
                                 </FormItem>
                             )}
                         />
@@ -162,18 +160,18 @@ export function ChangePasswordForm() {
                             name="confirmPassword"
                             render={({ field }) => (
                                 <FormItem className="gap-2">
-                                    <FormLabel className={LABEL_CLASS}>
+                                    <FormLabel className={FIELD_LABEL_CLASS}>
                                         {t("account.changePassword.confirmPasswordLabel")}
                                     </FormLabel>
                                     <FormControl>
-                                        <input
+                                        <Input
                                             {...field}
                                             type="password"
                                             autoComplete="new-password"
-                                            className={FIELD_CLASS}
+                                            size="lg"
                                         />
                                     </FormControl>
-                                    <FormMessage className={FIELD_MESSAGE_CLASS} />
+                                    <FormMessage className={FIELD_ERROR_CLASS} />
                                 </FormItem>
                             )}
                         />

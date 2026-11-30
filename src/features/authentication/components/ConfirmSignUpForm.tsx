@@ -21,12 +21,11 @@ import { AuthFormHeader } from "@/features/authentication/components/AuthFormHea
 import { CODE_LENGTH, CodeInput } from "@/features/authentication/components/CodeInput.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
 import {
-    AUTH_FIELD_MESSAGE_CLASS,
     AUTH_FOOTER_CLASS,
-    AUTH_LABEL_CLASS,
     AUTH_LINK_CLASS,
     AUTH_PRIMARY_BUTTON_CLASS,
 } from "@/features/authentication/lib/authStyles.ts";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 
 const confirmSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
     z.object({
@@ -139,7 +138,7 @@ export function ConfirmSignUpForm({
                         name="code"
                         render={({ field }) => (
                             <FormItem className="gap-2">
-                                <FormLabel className={AUTH_LABEL_CLASS}>
+                                <FormLabel className={FIELD_LABEL_CLASS}>
                                     {t("auth.confirm.codeLabel")}
                                 </FormLabel>
                                 <FormControl>
@@ -151,7 +150,7 @@ export function ConfirmSignUpForm({
                                         }}
                                     />
                                 </FormControl>
-                                <FormMessage className={AUTH_FIELD_MESSAGE_CLASS} />
+                                <FormMessage className={FIELD_ERROR_CLASS} />
                             </FormItem>
                         )}
                     />

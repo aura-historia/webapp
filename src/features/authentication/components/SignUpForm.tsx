@@ -28,14 +28,12 @@ import { CheckboxPanel } from "@/features/authentication/components/CheckboxPane
 import { PasswordInput } from "@/features/authentication/components/PasswordInput.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
 import {
-    AUTH_FIELD_CLASS,
-    AUTH_FIELD_MESSAGE_CLASS,
     AUTH_FOOTER_CLASS,
-    AUTH_LABEL_CLASS,
     AUTH_LINK_CLASS,
     AUTH_PRIMARY_BUTTON_CLASS,
 } from "@/features/authentication/lib/authStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 
 const signUpSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
     z
@@ -124,20 +122,21 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
                         name="email"
                         render={({ field }) => (
                             <FormItem className="gap-2">
-                                <FormLabel className={AUTH_LABEL_CLASS}>
+                                <FormLabel className={FIELD_LABEL_CLASS}>
                                     {t("auth.signUp.email")}
                                 </FormLabel>
                                 <FormControl>
-                                    <input
+                                    <Input
                                         {...field}
                                         type="email"
                                         autoComplete="email"
                                         placeholder={t("auth.signUp.emailPlaceholder")}
                                         disabled={isSubmitting}
-                                        className={AUTH_FIELD_CLASS}
+                                        size="lg"
+                                        ground="raised"
                                     />
                                 </FormControl>
-                                <FormMessage className={AUTH_FIELD_MESSAGE_CLASS} />
+                                <FormMessage className={FIELD_ERROR_CLASS} />
                             </FormItem>
                         )}
                     />
@@ -147,7 +146,7 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
                         name="password"
                         render={({ field }) => (
                             <FormItem className="gap-2">
-                                <FormLabel className={AUTH_LABEL_CLASS}>
+                                <FormLabel className={FIELD_LABEL_CLASS}>
                                     {t("auth.signUp.password")}
                                 </FormLabel>
                                 <PasswordPolicyFormControl checklistId={checklistId}>
@@ -158,7 +157,7 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
                                         disabled={isSubmitting}
                                     />
                                 </PasswordPolicyFormControl>
-                                <FormMessage className={AUTH_FIELD_MESSAGE_CLASS} />
+                                <FormMessage className={FIELD_ERROR_CLASS} />
                             </FormItem>
                         )}
                     />
@@ -174,7 +173,7 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
                         name="confirmPassword"
                         render={({ field }) => (
                             <FormItem className="gap-2">
-                                <FormLabel className={AUTH_LABEL_CLASS}>
+                                <FormLabel className={FIELD_LABEL_CLASS}>
                                     {t("auth.signUp.confirmPassword")}
                                 </FormLabel>
                                 <FormControl>
@@ -185,7 +184,7 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
                                         disabled={isSubmitting}
                                     />
                                 </FormControl>
-                                <FormMessage className={AUTH_FIELD_MESSAGE_CLASS} />
+                                <FormMessage className={FIELD_ERROR_CLASS} />
                             </FormItem>
                         )}
                     />

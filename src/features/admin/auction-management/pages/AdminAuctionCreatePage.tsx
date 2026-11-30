@@ -9,7 +9,6 @@ import {
     AdminBackLink,
     AdminRecordHeader,
 } from "@/features/admin/common/components/AdminPageHeader.tsx";
-import { ADMIN_RAISED_FIELD_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { FormField } from "@/features/admin/product-listing-management/components/AdminProductListingPresentation.tsx";
 import type { AdminListingSourceSummary } from "@/data/internal/listing-source/AdminListingSource.ts";
 import { cn } from "@/lib/utils.ts";
@@ -26,6 +25,7 @@ import {
     createDefaultAuctionMetadata,
     sourceAuctionIdSchema,
 } from "../lib/auctionForm.ts";
+import { inputVariants } from "@/components/ui/field.tsx";
 
 export function AdminAuctionCreatePage({ language }: { readonly language: string }) {
     const { t } = useTranslation();
@@ -113,7 +113,7 @@ export function AdminAuctionCreatePage({ language }: { readonly language: string
                                 setSourceAuctionId(event.currentTarget.value);
                                 setSourceAuctionIdError(undefined);
                             }}
-                            className={cn(ADMIN_RAISED_FIELD_CLASS, "font-mono text-sm")}
+                            className={cn(inputVariants({ ground: "raised" }), "font-mono text-sm")}
                         />
                     </FormField>
                     {conflictingKey && (

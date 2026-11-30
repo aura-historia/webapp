@@ -1,7 +1,6 @@
 import { type ReactNode, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import type { AdminMarkTone } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { formatPrice, formatPriceRange } from "@/data/internal/price/Price.ts";
 import { LISTING_AVAILABILITY_TRANSLATION_KEYS } from "@/data/internal/product/ListingAvailability.ts";
 import type {
@@ -9,7 +8,8 @@ import type {
     ListingLifecycle,
     ListingPrice,
 } from "@/data/internal/product/ProductListingDomain.ts";
-import { cn, formatDateTime } from "@/lib/utils.ts";
+import { formatDateTime } from "@/lib/utils.ts";
+import { Field, FieldError } from "@/components/ui/field.tsx";
 
 /** Active listings carry the ink mark, withdrawn ones the hollow mark. */
 export function lifecycleTone(lifecycle: ListingLifecycle): AdminMarkTone {
@@ -63,18 +63,11 @@ export function FormField({
     readonly className?: string;
     readonly children: ReactNode;
 }) {
+    const { t } = useTranslation();
     return (
-        <div className={cn("flex min-w-0 flex-col gap-2", className)}>
-            <label
-                htmlFor={id}
-                className={FIELD_LABEL_CLASS}
-                data-error={error ? "true" : undefined}
-            >
-                {label}
-            </label>
+        <Field id={id} label={label} error={error ? t(error) : undefined} className={className}>
             {children}
-            <FormFieldError id={`${id}-error`} message={error} />
-        </div>
+        </Field>
     );
 }
 
@@ -87,12 +80,7 @@ export function FormFieldError({
     readonly message?: string;
 }) {
     const { t } = useTranslation();
-    if (!message) return null;
-    return (
-        <p id={id} className={FIELD_ERROR_CLASS}>
-            {t(message)}
-        </p>
-    );
+    return <FieldError id={id}>{message ? t(message) : undefined}</FieldError>;
 }
 
 /** Names a UTC time field: the label, then a small mono "UTC". */

@@ -1,5 +1,4 @@
 import { Check, Crosshair, Search } from "lucide-react";
-import type { ReactNode } from "react";
 import { type UseFormReturn, useController, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import type { AddressSuggestion } from "@/data/internal/geography/AddressSuggestion.ts";
@@ -13,17 +12,13 @@ import {
     AddressSearchField,
 } from "@/features/account-management/components/addresses/AddressSearchField.tsx";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
-import {
-    ADMIN_LEGEND_CLASS,
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_LEGEND_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn, handleCheckedChange } from "@/lib/utils.ts";
 import {
     PARTY_LOCATION_LOCATE_BY,
     type PartyLocationFormValues,
 } from "../lib/partyLocationForm.ts";
+import { Field, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 
 const HINT_CLASS = "text-xs leading-normal text-ink-muted";
 const FOCUS_WITHIN_CLASS =
@@ -68,12 +63,6 @@ export function PartyLocationFields({
         const message = errors[name]?.message;
         return message ? t(message) : undefined;
     };
-    const fieldProps = (name: keyof PartyLocationFormValues, id: string) => ({
-        id,
-        disabled,
-        "aria-invalid": Boolean(errors[name]),
-        "aria-describedby": errors[name] ? `${id}-error` : undefined,
-    });
 
     const { field: roles } = useController({ control: form.control, name: "roles" });
     const { field: locateBy } = useController({ control: form.control, name: "locateBy" });
@@ -86,15 +75,17 @@ export function PartyLocationFields({
 
     return (
         <>
-            <FormField id="party-location-label" label={t("partyLocations.fields.label")}>
-                <input
-                    className={FIELD_CLASS}
-                    {...fieldProps("label", "party-location-label")}
+            <Field
+                error={errorText("label")}
+                id="party-location-label"
+                label={t("partyLocations.fields.label")}
+            >
+                <Input
+                    disabled={disabled}
                     placeholder={t("partyLocations.fields.labelPlaceholder")}
                     {...form.register("label")}
                 />
-                <FieldError id="party-location-label" text={errorText("label")} />
-            </FormField>
+            </Field>
 
             <fieldset
                 className="flex flex-col gap-2"
@@ -225,37 +216,32 @@ export function PartyLocationFields({
                 ) : (
                     <div className="flex flex-col gap-3.5">
                         <div className="grid gap-4 sm:grid-cols-2">
-                            <FormField
+                            <Field
+                                error={errorText("latitude")}
                                 id="party-location-latitude"
                                 label={t("partyLocations.fields.latitude")}
                             >
-                                <input
-                                    className={cn(FIELD_CLASS, "font-mono")}
-                                    {...fieldProps("latitude", "party-location-latitude")}
+                                <Input
+                                    className="font-mono"
+                                    disabled={disabled}
                                     inputMode="decimal"
                                     {...form.register("latitude")}
                                 />
-                                <FieldError
-                                    id="party-location-latitude"
-                                    text={errorText("latitude")}
-                                />
-                            </FormField>
-                            <FormField
+                            </Field>
+                            <Field
+                                error={errorText("longitude")}
                                 id="party-location-longitude"
                                 label={t("partyLocations.fields.longitude")}
                             >
-                                <input
-                                    className={cn(FIELD_CLASS, "font-mono")}
-                                    {...fieldProps("longitude", "party-location-longitude")}
+                                <Input
+                                    className="font-mono"
+                                    disabled={disabled}
                                     inputMode="decimal"
                                     {...form.register("longitude")}
                                 />
-                                <FieldError
-                                    id="party-location-longitude"
-                                    text={errorText("longitude")}
-                                />
-                            </FormField>
-                            <FormField
+                            </Field>
+                            <Field
+                                error={errorText("precision")}
                                 id="party-location-precision"
                                 label={t("partyLocations.fields.precision")}
                             >
@@ -281,26 +267,19 @@ export function PartyLocationFields({
                                         })),
                                     ]}
                                 />
-                                <FieldError
-                                    id="party-location-precision"
-                                    text={errorText("precision")}
-                                />
-                            </FormField>
-                            <FormField
+                            </Field>
+                            <Field
+                                error={errorText("accuracyMetres")}
                                 id="party-location-accuracy"
                                 label={t("partyLocations.fields.accuracyMetres")}
                             >
-                                <input
-                                    className={cn(FIELD_CLASS, "font-mono")}
-                                    {...fieldProps("accuracyMetres", "party-location-accuracy")}
+                                <Input
+                                    className="font-mono"
+                                    disabled={disabled}
                                     inputMode="decimal"
                                     {...form.register("accuracyMetres")}
                                 />
-                                <FieldError
-                                    id="party-location-accuracy"
-                                    text={errorText("accuracyMetres")}
-                                />
-                            </FormField>
+                            </Field>
                         </div>
                         <p className={HINT_CLASS}>{t("partyLocations.hints.position")}</p>
                     </div>
@@ -318,22 +297,15 @@ export function PartyLocationFields({
                 <p id="party-location-evidence-hint" className={cn(HINT_CLASS, "clear-left")}>
                     {t("partyLocations.hints.evidence")}
                 </p>
-                <FormField
+                <Field
+                    error={errorText("evidenceReference")}
                     id="party-location-evidence"
                     label={t("partyLocations.fields.evidenceReference")}
                 >
-                    <input
-                        className={FIELD_CLASS}
-                        {...fieldProps("evidenceReference", "party-location-evidence")}
-                        {...form.register("evidenceReference")}
-                    />
-                    <FieldError
-                        id="party-location-evidence"
-                        text={errorText("evidenceReference")}
-                    />
-                </FormField>
+                    <Input disabled={disabled} {...form.register("evidenceReference")} />
+                </Field>
                 <div className="grid gap-4 sm:grid-cols-2">
-                    <FormField
+                    <Field
                         id="party-location-evidence-scope"
                         label={t("partyLocations.fields.evidenceScope")}
                     >
@@ -353,52 +325,20 @@ export function PartyLocationFields({
                                 label: t(`partyLocations.evidenceScopes.${scope}`),
                             }))}
                         />
-                    </FormField>
-                    <FormField
+                    </Field>
+                    <Field
+                        error={errorText("evidenceObservedOn")}
                         id="party-location-observed"
                         label={t("partyLocations.fields.evidenceObservedOn")}
                     >
-                        <input
-                            className={FIELD_CLASS}
-                            {...fieldProps("evidenceObservedOn", "party-location-observed")}
+                        <Input
+                            disabled={disabled}
                             type="date"
                             {...form.register("evidenceObservedOn")}
                         />
-                        <FieldError
-                            id="party-location-observed"
-                            text={errorText("evidenceObservedOn")}
-                        />
-                    </FormField>
+                    </Field>
                 </div>
             </fieldset>
         </>
-    );
-}
-
-function FormField({
-    id,
-    label,
-    children,
-}: {
-    readonly id: string;
-    readonly label: string;
-    readonly children: ReactNode;
-}) {
-    return (
-        <div className="flex min-w-0 flex-col gap-2">
-            <label htmlFor={id} className={FIELD_LABEL_CLASS}>
-                {label}
-            </label>
-            {children}
-        </div>
-    );
-}
-
-function FieldError({ id, text }: { readonly id: string; readonly text?: string }) {
-    if (!text) return null;
-    return (
-        <p id={`${id}-error`} className={FIELD_ERROR_CLASS}>
-            {text}
-        </p>
     );
 }

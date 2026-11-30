@@ -1,9 +1,6 @@
 import { cn } from "@/lib/utils.ts";
 
 export {
-    FIELD_CLASS,
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
     INLINE_ALERT_CLASS,
     MONO_LABEL_CLASS,
     OPTION_CARD_CLASS,
@@ -34,12 +31,6 @@ export const ADMIN_EYEBROW_CLASS =
 /** Numbered form legend, e.g. "01 · SOURCE". */
 export const ADMIN_LEGEND_CLASS =
     "mb-4 w-full font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase";
-
-/** Field on a raised ground (dialogs on parchment use FIELD_CLASS instead). */
-export const ADMIN_RAISED_FIELD_CLASS = cn(
-    "h-11 w-full min-w-0 rounded-md border-0 bg-surface-raised px-3 text-[15px] text-ink shadow-field placeholder:text-ink-placeholder aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:opacity-60",
-    "focus-ring",
-);
 
 /** A native select styled as a field; pair with a chevron icon positioned inside. */
 export const ADMIN_SELECT_CLASS = cn(

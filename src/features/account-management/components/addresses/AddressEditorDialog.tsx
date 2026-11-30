@@ -17,12 +17,7 @@ import {
     UserAddressRequestError,
     useUpdateUserAddress,
 } from "@/features/account-management/hooks/useUserAddresses.ts";
-import {
-    FIELD_CLASS,
-    FIELD_MESSAGE_CLASS,
-    GROUP_LABEL_CLASS,
-    LABEL_CLASS,
-} from "@/features/account-management/lib/accountStyles.ts";
+import { GROUP_LABEL_CLASS } from "@/features/account-management/lib/accountStyles.ts";
 import {
     formatGeographyFacts,
     locationDisplay,
@@ -45,6 +40,7 @@ import { GeographyDisclosure } from "@/features/geography/components/GeographyDi
 import { formatCountryName } from "@/features/geography/lib/formatGeography.ts";
 import { cn } from "@/lib/utils.ts";
 import { Button } from "@/components/ui/button.tsx";
+import { Field, Input } from "@/components/ui/field.tsx";
 
 const FIELD_IDS: Record<UserAddressFormField, string> = {
     label: "address-label",
@@ -318,28 +314,24 @@ function AddressFields({
         const key = errors[field];
         return key ? t(key) : undefined;
     };
-    const describedBy = (field: UserAddressFormField) => `${FIELD_IDS[field]}-message`;
 
     return (
         <>
-            <TextField
+            <Field
                 id={FIELD_IDS.label}
                 label={t("account.addresses.editor.fields.label")}
                 error={errorText("label")}
             >
-                <input
-                    id={FIELD_IDS.label}
+                <Input
+                    size="lg"
                     type="text"
                     value={values.label}
                     disabled={disabled}
                     autoComplete="off"
                     placeholder={t("account.addresses.editor.fields.labelPlaceholder")}
-                    aria-invalid={Boolean(errors.label)}
-                    aria-describedby={errors.label ? describedBy("label") : undefined}
                     onChange={(event) => onChange("label", event.target.value)}
-                    className={FIELD_CLASS}
                 />
-            </TextField>
+            </Field>
 
             <AddressSearchField
                 id={FIELD_IDS.addressText}
@@ -365,45 +357,6 @@ function oneLine(text: string): string {
         .map((line) => line.trim())
         .filter(Boolean)
         .join(", ");
-}
-
-function TextField({
-    id,
-    label,
-    hint,
-    error,
-    children,
-}: {
-    readonly id: string;
-    readonly label: string;
-    readonly hint?: string;
-    readonly error?: string;
-    readonly children: ReactNode;
-}) {
-    return (
-        <div className="flex min-w-0 flex-col gap-2">
-            <label htmlFor={id} data-error={Boolean(error)} className={LABEL_CLASS}>
-                {label}
-            </label>
-            {children}
-            {error ? (
-                <p
-                    id={`${id}-message`}
-                    role="alert"
-                    className={cn(FIELD_MESSAGE_CLASS, "flex items-center gap-1.5")}
-                >
-                    <CircleAlert aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={2} />
-                    {error}
-                </p>
-            ) : (
-                hint && (
-                    <p id={`${id}-message`} className="text-meta text-ink-muted">
-                        {hint}
-                    </p>
-                )
-            )}
-        </div>
-    );
 }
 
 /**

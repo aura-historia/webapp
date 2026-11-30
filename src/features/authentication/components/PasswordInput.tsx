@@ -1,8 +1,8 @@
 import { Eye, EyeOff } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AUTH_FIELD_CLASS } from "@/features/authentication/lib/authStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { inputVariants } from "@/components/ui/field.tsx";
 
 type PasswordInputProps = Omit<ComponentProps<"input">, "type">;
 
@@ -21,7 +21,7 @@ export function PasswordInput({ className, id, ...props }: PasswordInputProps) {
                 {...props}
                 id={id}
                 type={isVisible ? "text" : "password"}
-                className={cn(AUTH_FIELD_CLASS, "pr-13", className)}
+                className={cn(inputVariants({ size: "lg", ground: "raised" }), "pr-13", className)}
             />
             <button
                 type="button"

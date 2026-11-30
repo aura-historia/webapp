@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { textareaVariants } from "@/components/ui/field.tsx";
 
 /** Class names of the content notice form (Redesign, Legal page, "Content notice" rows). */
 export const SECTION_NUMBER_CLASS = "font-mono text-xs tracking-[0.14em] text-brass-ink";
@@ -7,21 +8,13 @@ export const SECTION_NUMBER_CLASS = "font-mono text-xs tracking-[0.14em] text-br
 export const SECTION_TITLE_CLASS =
     "font-serif text-2xl leading-[1.15] font-normal tracking-[-0.01em] sm:text-[28px]";
 
-export const LABEL_CLASS = "text-meta font-medium text-ink";
-
 export const HINT_CLASS = "text-xs leading-normal text-ink-muted";
 
-export const FIELD_CLASS = cn(
-    "h-12 w-full min-w-0 rounded-md border-0 bg-surface-raised px-3.5 text-[15px] text-ink shadow-field placeholder:text-ink-muted aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:opacity-60",
-    "focus-ring",
-);
-
+/** The notice's description: a taller textarea than the default. */
 export const TEXTAREA_CLASS = cn(
-    "min-h-[168px] w-full resize-y rounded-md border-0 bg-surface-raised px-3.5 py-3 text-[15px] leading-[1.55] text-ink shadow-field placeholder:text-ink-muted aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:opacity-60",
-    "focus-ring",
+    textareaVariants({ size: "lg", ground: "raised" }),
+    "min-h-[168px]",
 );
-
-export const FIELD_ERROR_CLASS = "flex items-start gap-1.5 text-meta leading-[1.4] text-oxblood";
 
 /**
  * A radio option card: oxblood ring and filled radio when checked, an oxblood ring on every

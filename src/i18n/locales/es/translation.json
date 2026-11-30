@@ -10,7 +10,8 @@
       "copied": "Copiado",
       "failedTitle": "No se ha podido copiar",
       "failedDescription": "Su navegador ha bloqueado el portapapeles. Seleccione el texto y cópielo usted mismo."
-    }
+    },
+    "optional": "(opcional)"
   },
   "meta": {
     "siteName": "Aura Historia | Plataforma global de arte y antigüedades",

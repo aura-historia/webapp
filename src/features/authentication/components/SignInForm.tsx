@@ -19,14 +19,12 @@ import { AuthFormAlert } from "@/features/authentication/components/AuthFormAler
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { PasswordInput } from "@/features/authentication/components/PasswordInput.tsx";
 import {
-    AUTH_FIELD_CLASS,
-    AUTH_FIELD_MESSAGE_CLASS,
     AUTH_FOOTER_CLASS,
-    AUTH_LABEL_CLASS,
     AUTH_LINK_CLASS,
     AUTH_PRIMARY_BUTTON_CLASS,
 } from "@/features/authentication/lib/authStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 
 const signInSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
     z.object({
@@ -128,20 +126,21 @@ export function SignInForm({
                         name="email"
                         render={({ field }) => (
                             <FormItem className="gap-2">
-                                <FormLabel className={AUTH_LABEL_CLASS}>
+                                <FormLabel className={FIELD_LABEL_CLASS}>
                                     {t("auth.signIn.email")}
                                 </FormLabel>
                                 <FormControl>
-                                    <input
+                                    <Input
                                         {...field}
                                         type="email"
                                         autoComplete="email"
                                         placeholder={t("auth.signIn.emailPlaceholder")}
                                         disabled={form.formState.isSubmitting}
-                                        className={AUTH_FIELD_CLASS}
+                                        size="lg"
+                                        ground="raised"
                                     />
                                 </FormControl>
-                                <FormMessage className={AUTH_FIELD_MESSAGE_CLASS} />
+                                <FormMessage className={FIELD_ERROR_CLASS} />
                             </FormItem>
                         )}
                     />
@@ -154,7 +153,7 @@ export function SignInForm({
                             // email straight to the password; the grid still shows it beside the label.
                             <FormItem className="grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-2">
                                 <FormLabel
-                                    className={cn(AUTH_LABEL_CLASS, "col-start-1 row-start-1")}
+                                    className={cn(FIELD_LABEL_CLASS, "col-start-1 row-start-1")}
                                 >
                                     {t("auth.signIn.password")}
                                 </FormLabel>
@@ -169,10 +168,7 @@ export function SignInForm({
                                     </FormControl>
                                 </div>
                                 <FormMessage
-                                    className={cn(
-                                        AUTH_FIELD_MESSAGE_CLASS,
-                                        "col-span-2 row-start-3",
-                                    )}
+                                    className={cn(FIELD_ERROR_CLASS, "col-span-2 row-start-3")}
                                 />
                                 <button
                                     type="button"

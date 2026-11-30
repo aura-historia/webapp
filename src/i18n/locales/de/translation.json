@@ -10,7 +10,8 @@
       "copied": "Kopiert",
       "failedTitle": "Kopieren nicht möglich",
       "failedDescription": "Ihr Browser hat die Zwischenablage blockiert. Markieren Sie den Text und kopieren Sie ihn selbst."
-    }
+    },
+    "optional": "(optional)"
   },
   "meta": {
     "siteName": "Aura Historia | Globale Kunst- und Antiquitäten-Plattform",

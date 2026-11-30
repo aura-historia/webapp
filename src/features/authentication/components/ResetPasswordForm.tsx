@@ -25,13 +25,9 @@ import { AuthFormAlert } from "@/features/authentication/components/AuthFormAler
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { CODE_LENGTH, CodeInput } from "@/features/authentication/components/CodeInput.tsx";
 import { PasswordInput } from "@/features/authentication/components/PasswordInput.tsx";
-import {
-    AUTH_FIELD_CLASS,
-    AUTH_FIELD_MESSAGE_CLASS,
-    AUTH_LABEL_CLASS,
-    AUTH_PRIMARY_BUTTON_CLASS,
-} from "@/features/authentication/lib/authStyles.ts";
+import { AUTH_PRIMARY_BUTTON_CLASS } from "@/features/authentication/lib/authStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 
 const requestSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
     z.object({
@@ -149,13 +145,13 @@ function ResetPasswordConfirmStep({
                         name="code"
                         render={({ field }) => (
                             <FormItem className="gap-2">
-                                <FormLabel className={AUTH_LABEL_CLASS}>
+                                <FormLabel className={FIELD_LABEL_CLASS}>
                                     {t("auth.resetPassword.codeLabel")}
                                 </FormLabel>
                                 <FormControl>
                                     <CodeInput {...field} disabled={isSubmitting} />
                                 </FormControl>
-                                <FormMessage className={AUTH_FIELD_MESSAGE_CLASS} />
+                                <FormMessage className={FIELD_ERROR_CLASS} />
                             </FormItem>
                         )}
                     />
@@ -165,7 +161,7 @@ function ResetPasswordConfirmStep({
                         name="password"
                         render={({ field }) => (
                             <FormItem className="gap-2">
-                                <FormLabel className={AUTH_LABEL_CLASS}>
+                                <FormLabel className={FIELD_LABEL_CLASS}>
                                     {t("auth.resetPassword.newPasswordLabel")}
                                 </FormLabel>
                                 <PasswordPolicyFormControl checklistId={checklistId}>
@@ -176,7 +172,7 @@ function ResetPasswordConfirmStep({
                                         disabled={isSubmitting}
                                     />
                                 </PasswordPolicyFormControl>
-                                <FormMessage className={AUTH_FIELD_MESSAGE_CLASS} />
+                                <FormMessage className={FIELD_ERROR_CLASS} />
                             </FormItem>
                         )}
                     />
@@ -192,7 +188,7 @@ function ResetPasswordConfirmStep({
                         name="confirmPassword"
                         render={({ field }) => (
                             <FormItem className="gap-2">
-                                <FormLabel className={AUTH_LABEL_CLASS}>
+                                <FormLabel className={FIELD_LABEL_CLASS}>
                                     {t("auth.resetPassword.newPasswordConfirmLabel")}
                                 </FormLabel>
                                 <FormControl>
@@ -203,7 +199,7 @@ function ResetPasswordConfirmStep({
                                         disabled={isSubmitting}
                                     />
                                 </FormControl>
-                                <FormMessage className={AUTH_FIELD_MESSAGE_CLASS} />
+                                <FormMessage className={FIELD_ERROR_CLASS} />
                             </FormItem>
                         )}
                     />
@@ -282,20 +278,21 @@ export function ResetPasswordForm({ onSwitchToSignIn, onSuccess }: ResetPassword
                         name="email"
                         render={({ field }) => (
                             <FormItem className="gap-2">
-                                <FormLabel className={AUTH_LABEL_CLASS}>
+                                <FormLabel className={FIELD_LABEL_CLASS}>
                                     {t("auth.resetPassword.emailLabel")}
                                 </FormLabel>
                                 <FormControl>
-                                    <input
+                                    <Input
                                         {...field}
                                         type="email"
                                         autoComplete="email"
                                         placeholder={t("auth.resetPassword.emailPlaceholder")}
                                         disabled={isSubmitting}
-                                        className={AUTH_FIELD_CLASS}
+                                        size="lg"
+                                        ground="raised"
                                     />
                                 </FormControl>
-                                <FormMessage className={AUTH_FIELD_MESSAGE_CLASS} />
+                                <FormMessage className={FIELD_ERROR_CLASS} />
                             </FormItem>
                         )}
                     />

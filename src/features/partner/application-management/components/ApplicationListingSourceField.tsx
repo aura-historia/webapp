@@ -5,14 +5,11 @@ import { useDebounce } from "use-debounce";
 import { useTranslation } from "react-i18next";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import type { ApplicationListingSource } from "@/data/internal/partner-application/OwnPartnershipApplication.ts";
-import {
-    FIELD_ERROR_CLASS,
-    FIELD_LABEL_CLASS,
-} from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useApplicationListingSourceSearch } from "../api/useApplicationListingSourceSearch.ts";
 import { ApplicationTile } from "./PartnerApplicationRow.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 
 const STATE_ROW_CLASS =
     "flex min-h-13 items-center justify-between gap-3 rounded-md bg-surface px-3.5 py-3 text-body-sm shadow-ring";

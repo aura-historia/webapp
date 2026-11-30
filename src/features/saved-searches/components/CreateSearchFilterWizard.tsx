@@ -39,7 +39,6 @@ import type { UserSearchFilter } from "@/data/internal/search-filter/UserSearchF
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { SearchFilterWizardConfirmStep } from "@/features/saved-searches/components/SearchFilterWizardConfirmStep.tsx";
-import { FIELD_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import type { Variants } from "motion";
 import type { Currency } from "@/data/internal/common/Currency.ts";
 import {
@@ -60,6 +59,7 @@ import {
     type SearchOrigin,
     useSearchOrigin,
 } from "@/features/search/products/hooks/useSearchOrigin.ts";
+import { FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 
 const createNameSchema = (t: (key: string) => string) =>
@@ -177,7 +177,6 @@ function storedOriginPoint(geography: GeographicSearch | UnsupportedGeography | 
         : undefined;
 }
 
-const LABEL_CLASS = "text-meta font-medium text-ink data-[error=true]:text-oxblood";
 const HINT_CLASS = "text-xs leading-[1.5] text-ink-muted";
 const MESSAGE_CLASS = "text-xs text-oxblood";
 const OPTIONAL_TAG_CLASS =
@@ -507,7 +506,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                             name="name"
                             render={({ field }) => (
                                 <FormItem className="gap-2">
-                                    <FormLabel className={LABEL_CLASS}>
+                                    <FormLabel className={FIELD_LABEL_CLASS}>
                                         {t("searchFilter.saveDialog.nameLabel")}
                                     </FormLabel>
                                     <FormControl>
@@ -518,7 +517,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                                 "searchFilter.saveDialog.namePlaceholder",
                                             )}
                                             className={cn(
-                                                FIELD_CLASS,
+                                                inputVariants(),
                                                 "h-12 text-base lg:h-11 lg:text-[15px]",
                                             )}
                                         />
@@ -535,7 +534,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                             name="queryTerms"
                             render={({ field }) => (
                                 <FormItem className="gap-2">
-                                    <FormLabel className={LABEL_CLASS}>
+                                    <FormLabel className={FIELD_LABEL_CLASS}>
                                         {t("searchFilter.saveDialog.queryLabel", {
                                             count: field.value.length,
                                         })}
@@ -573,7 +572,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                     <div className="flex items-center justify-between gap-2">
                                         <FormLabel
                                             className={cn(
-                                                LABEL_CLASS,
+                                                FIELD_LABEL_CLASS,
                                                 !isUltimate && "text-ink-muted",
                                             )}
                                         >
@@ -603,7 +602,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                             disabled={!isUltimate}
                                             maxLength={1000}
                                             className={cn(
-                                                FIELD_CLASS,
+                                                inputVariants(),
                                                 "h-auto min-h-28 resize-none py-2.5 text-base leading-[1.5] lg:text-sm",
                                             )}
                                         />

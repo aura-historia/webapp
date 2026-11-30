@@ -10,7 +10,8 @@
       "copied": "Copied",
       "failedTitle": "Couldn’t copy",
       "failedDescription": "Your browser blocked the clipboard. Select the text and copy it yourself."
-    }
+    },
+    "optional": "(optional)"
   },
   "meta": {
     "siteName": "Aura Historia | Global Art and Antiques Platform",

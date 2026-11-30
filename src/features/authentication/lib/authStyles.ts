@@ -6,15 +6,6 @@ import { buttonVariants } from "@/components/ui/button.tsx";
  * The forms sit on the parchment ground, so fields and inset panels use `surface-raised`.
  */
 
-export const AUTH_LABEL_CLASS = "text-meta font-medium text-ink";
-
-export const AUTH_FIELD_CLASS = cn(
-    "h-12 w-full min-w-0 rounded-md border-0 bg-surface-raised px-3.5 text-[15px] text-ink shadow-field placeholder:text-ink-placeholder disabled:opacity-60 aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)]",
-    "focus-ring",
-);
-
-export const AUTH_FIELD_MESSAGE_CLASS = "text-meta text-oxblood";
-
 export const AUTH_PRIMARY_BUTTON_CLASS = cn(
     buttonVariants({ variant: "primary", size: "lg" }),
     "w-full",

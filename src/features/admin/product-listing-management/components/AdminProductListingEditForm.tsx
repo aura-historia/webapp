@@ -7,12 +7,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    ADMIN_LEGEND_CLASS,
-    ADMIN_RAISED_FIELD_CLASS,
-    FIELD_LABEL_CLASS,
-    INLINE_ALERT_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_LEGEND_CLASS, INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { CURRENCIES } from "@/data/internal/common/Currency.ts";
 import { isSourceTextLanguage, SOURCE_TEXT_LANGUAGES } from "@/data/internal/common/Language.ts";
 import type { AdminProductListingDetail } from "@/data/internal/product/AdminProductListing.ts";
@@ -40,6 +35,7 @@ import { AdminProductListingImagesField } from "./AdminProductListingImagesField
 import { FormField, FormFieldError, useLanguageNames } from "./AdminProductListingPresentation.tsx";
 import { AdminSegmentedControl } from "./AdminSegmentedControl.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { FIELD_LABEL_CLASS, Input, inputVariants } from "@/components/ui/field.tsx";
 
 /** The listing as the draft's changes are measured against, and the version a save submits. */
 type DraftBase = {
@@ -356,15 +352,11 @@ function TextFields({
                     id="admin-product-listing-title"
                     label={t("adminProductListings.fields.originalTitle")}
                 >
-                    <input
-                        id="admin-product-listing-title"
+                    <Input
                         autoComplete="off"
                         dir="auto"
                         lang={textLanguage(titleLanguage)}
-                        aria-describedby={
-                            titleTooLong ? "admin-product-listing-title-note" : undefined
-                        }
-                        className={ADMIN_RAISED_FIELD_CLASS}
+                        ground="raised"
                         {...form.register("title")}
                     />
                     {titleTooLong && (
@@ -398,7 +390,7 @@ function TextFields({
                         disabled={disabled || clearDescription}
                         aria-describedby="admin-product-listing-description-note"
                         className={cn(
-                            ADMIN_RAISED_FIELD_CLASS,
+                            inputVariants({ ground: "raised" }),
                             "h-auto resize-y py-2.5 leading-[1.55]",
                         )}
                         {...form.register("description")}
@@ -705,7 +697,7 @@ function AvailabilityFields({
                     spellCheck={false}
                     aria-invalid={errors.url ? true : undefined}
                     aria-describedby={errors.url ? "admin-product-listing-url-error" : undefined}
-                    className={cn(ADMIN_RAISED_FIELD_CLASS, "text-sm")}
+                    className={cn(inputVariants({ ground: "raised" }), "text-sm")}
                     {...form.register("url")}
                 />
             </FormField>
