@@ -21,6 +21,9 @@ Refined global discovery for art, antiques, design objects, dealers, and auction
   implement them from the design; if the design is missing or a change is requested, update the design
   file first, built from the design system. Leave other components alone. See `docs/design-guidelines.md`.
 - Keep routes thin. Put durable workflows in `src/features/`; reuse existing UI and hooks first.
+- Before writing or changing markup, CSS, forms, overlays, images or client-side JavaScript, look up
+  the practice with `pnpm web-guidance search "<capability>"` and follow the browser-support policy.
+  See `docs/web-platform-guidelines.md`.
 - Map generated API DTOs before deep UI use.
 - Use route loaders for first-paint or SEO data. Do not prerender dynamic, personalised, or authenticated routes.
 - Keep server-rendered markup deterministic: no browser APIs, client auth, current dates, random values, or client locale/currency during render.
@@ -30,6 +33,7 @@ Refined global discovery for art, antiques, design objects, dealers, and auction
 ## Read When Needed
 
 - UI: `docs/design-guidelines.md`
+- HTML, CSS, accessibility, browser support or the `modern-web-guidance` skill: `docs/web-platform-guidelines.md`
 - Product copy: `docs/product-context.md`
 - User data: `docs/privacy-policy-alignment.md`
 - Feature, route, or data design: `docs/architecture-guidelines.md`

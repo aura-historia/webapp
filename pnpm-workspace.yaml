@@ -23,3 +23,5 @@ permissions:
     skills: true
   '@tanstack/react-start':
     skills: true
+  modern-web-guidance:
+    skills: true

@@ -1,7 +1,9 @@
 # pnpm
+/chrome-extensions
 /devtools-vite-plugin
 /migrate-from-nextjs
 /migrate-from-react-router
+/modern-web-guidance
 /react-router
 /react-start
 /router-query

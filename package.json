@@ -19,7 +19,8 @@
         "preview": "vite preview",
         "deploy": "wrangler deploy",
         "deploy:staging": "wrangler deploy --name aura-historia-staging",
-        "cf-typegen": "wrangler types"
+        "cf-typegen": "wrangler types",
+        "web-guidance": "DISABLE_TELEMETRY=1 modern-web-guidance"
     },
     "lint-staged": {
         "*.{js,ts,jsx,tsx}": [
@@ -105,6 +106,7 @@
         "jsdom": "^31.0.1",
         "jsonc-parser": "^3.3.1",
         "lint-staged": "^17.6.2",
+        "modern-web-guidance": "^1.0.2",
         "typescript": "^7.0.2",
         "vite": "^8.4.0",
         "vitest": "^5.1.2",

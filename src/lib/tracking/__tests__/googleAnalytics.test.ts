@@ -210,6 +210,7 @@ describe("GoogleAnalytics.sendPageView", () => {
             hitType: "pageview",
             page: "/reset-password",
             language: "en",
+            location: `${globalThis.location.origin}/reset-password`,
         });
     });
 
@@ -243,6 +244,7 @@ describe("GoogleAnalytics.sendPageView", () => {
             hitType: "pageview",
             page: "/de/admin/users",
             language: "de",
+            location: `${globalThis.location.origin}/de/admin/users`,
         });
     });
 
@@ -261,6 +263,52 @@ describe("GoogleAnalytics.sendPageView", () => {
             hitType: "pageview",
             page: "/en",
             language: "en",
+            location: `${globalThis.location.origin}/en`,
+        });
+    });
+
+    it("strips OAuth authorization request parameters and the sign-in return target", async () => {
+        import.meta.env.SSR = false;
+        const ga = await freshGA();
+
+        ga.sendPageView("/en/oauth/authorize", "en", {
+            client_id: "client-1",
+            redirect_uri: "https://client.example/callback",
+            response_type: "code",
+            scope: "openid",
+            resource: "https://api.example",
+            nonce: "opaque-nonce",
+            code_challenge: "challenge",
+            code_challenge_method: "S256",
+            state: "opaque-state",
+        });
+        ga.sendPageView("/en/login", "en", { redirect: "/en/oauth/authorize?client_id=client-1" });
+
+        expect(ReactGA.send).toHaveBeenNthCalledWith(1, {
+            hitType: "pageview",
+            page: "/en/oauth/authorize",
+            language: "en",
+            location: `${globalThis.location.origin}/en/oauth/authorize`,
+        });
+        expect(ReactGA.send).toHaveBeenNthCalledWith(2, {
+            hitType: "pageview",
+            page: "/en/login",
+            language: "en",
+            location: `${globalThis.location.origin}/en/login`,
+        });
+    });
+
+    it("leaves the page location to gtag when no parameter was dropped", async () => {
+        import.meta.env.SSR = false;
+        const ga = await freshGA();
+
+        ga.sendPageView("/en/search", "en", { q: "table" });
+
+        expect(ReactGA.send).toHaveBeenCalledWith({
+            hitType: "pageview",
+            page: "/en/search",
+            language: "en",
+            q: "table",
         });
     });
 
@@ -280,6 +328,7 @@ describe("GoogleAnalytics.sendPageView", () => {
             hitType: "pageview",
             page: "/checkout",
             language: "fr",
+            location: `${globalThis.location.origin}/checkout`,
             sortField: "RELEVANCE",
             sortOrder: "DESC",
         });
@@ -305,6 +354,7 @@ describe("GoogleAnalytics.sendPageView", () => {
             hitType: "pageview",
             page: "/de/search",
             language: "de",
+            location: `${globalThis.location.origin}/de/search`,
             q: "chair",
             radiusKm: 25,
         });

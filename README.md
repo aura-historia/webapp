@@ -115,6 +115,7 @@ Continuous integration checks formatting, linting, type safety, unit tests, buil
 | `pnpm format:fix` | Format supported files with Biome. |
 | `pnpm exec tsc --noEmit` | Type-check without emitting files. |
 | `pnpm openapi-ts` | Regenerate the OpenAPI client and partner-products spec. |
+| `pnpm web-guidance search "<query>"` | Look up web platform guidance; see [`docs/web-platform-guidelines.md`](docs/web-platform-guidelines.md). |
 
 Install Playwright browsers before running end-to-end tests locally:
 

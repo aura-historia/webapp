@@ -135,14 +135,27 @@ If the working tree has someone else's uncommitted work, stop and ask — don't 
 ### 6. Build from the boards
 
 - Rewrite the page and its components in its feature folder to match the boards exactly (spacing,
-  type sizes, tokens). Put shared class strings in `src/features/<feature>/lib/<feature>Styles.ts`,
-  like `accountStyles.ts` and `searchFilterStyles.ts`.
+  type sizes, tokens).
+- Do not create a per-feature styles file (`src/features/<feature>/lib/<feature>Styles.ts`) or new
+  `*_CLASS` constants for buttons, fields, focus rings, labels, alerts or page columns. The existing
+  ones (`accountStyles.ts`, `searchFilterStyles.ts`, …) are legacy and are being replaced by shared
+  components ([#1424](https://github.com/aura-historia/webapp/issues/1424)): do not add to them and do
+  not copy from them into another feature. Use the shared layer (`src/components/ui`,
+  `src/components/common`, `src/components/typography`, `src/lib/ui`) and the design tokens. If the
+  board needs a button, field or other element the shared layer does not offer in that style, check
+  the design system, then add or extend the shared component there, not inside the feature. Class
+  strings that only this page uses stay next to the component that uses them.
 - Reuse what earlier redesigns built before writing anything new: `ResultStatePanel`,
   `RESULT_SECONDARY_BUTTON_CLASS`, `SearchResultCard(Skeleton)` and `SearchHiddenMatchCard`
   (`search/products/components/results/`), `ListLoaderRow`, `ToggleBellIcon`, `HEADLINE_COMPONENTS`
   for `<em>` headings, `useDescribeActiveFilter` / `useFilterFormatters` for filter values,
-  `data-theme="dark"` sections for ink bands, the page column
-  `max-w-[calc(var(--container-content)+2*var(--page-gutter))] px-(--page-gutter)`.
+  `data-theme="dark"` sections for ink bands. Import these; when something you need lives inside
+  another feature, move it to the shared layer in the same change instead of copying it.
+- Before building an interactive or structural part (dialog, popover, form, tabs, carousel, table,
+  sticky bar, scroller), look up how to build it: `pnpm web-guidance search "<capability>"`, then
+  retrieve the guide with the `modern-web-guidance` skill. The boards decide how it looks, the guide
+  how it is built (semantics, focus, keyboard, reduced motion, fallbacks). See
+  `docs/web-platform-guidelines.md`.
 - Keep behaviour and API calls unless the design changes them; a design that adds a control (e.g. a
   pause toggle on a detail page) needs the matching mutation wired up.
 - Server-rendered markup must be deterministic: no `new Date()`, browser APIs or client locale during
