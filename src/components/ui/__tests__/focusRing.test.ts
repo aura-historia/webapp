@@ -4,16 +4,21 @@ import { resolve } from "node:path";
 describe("focus-ring utility", () => {
     const styles = readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8");
     const utility = styles.match(/@utility focus-ring \{[\s\S]*?\n\}/)?.[0] ?? "";
+    const classes = utility.match(/@apply ([^;]+);/)?.[1].split(/\s+/) ?? [];
 
     it("draws a solid 2px brass ring 3px off the element on keyboard focus", () => {
-        expect(utility).toContain("&:focus-visible");
-        expect(utility).toContain("outline: 2px solid var(--brass);");
-        expect(utility).toContain("outline-offset: 3px;");
+        expect(classes).toEqual(
+            expect.arrayContaining([
+                "focus-visible:outline-2",
+                "focus-visible:outline-offset-3",
+                "focus-visible:outline-brass",
+            ]),
+        );
     });
 
-    it("hides the browser outline otherwise", () => {
-        // Tailwind v4's outline-none sets the style variable outline-2 reads; the utility names
-        // the outline style itself so the ring is drawn.
-        expect(utility).toMatch(/^\s*outline-style: none;/m);
+    it("names the outline style, which outline-none would otherwise leave at none", () => {
+        // Tailwind v4's outline-none sets the style variable outline-2 reads.
+        expect(classes).toContain("outline-none");
+        expect(classes).toContain("focus-visible:outline-solid");
     });
 });
