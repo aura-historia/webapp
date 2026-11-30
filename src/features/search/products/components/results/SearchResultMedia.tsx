@@ -1,10 +1,10 @@
 import { ImageIcon, ShieldAlert } from "lucide-react";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { isRestrictedImage, type ProductImage } from "@/data/internal/product/ProductImageData.ts";
+import type { ProductImage } from "@/data/internal/product/ProductImageData.ts";
 import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { ProductListingLink } from "@/features/product/catalog/components/ProductListingLink.tsx";
 import { cn } from "@/lib/utils.ts";
+import { ListingImage } from "@/features/product/catalog/components/ListingImage.tsx";
 
 function MediaPlaceholder({ restricted }: { readonly restricted?: boolean }) {
     const { t } = useTranslation();
@@ -21,28 +21,6 @@ function MediaPlaceholder({ restricted }: { readonly restricted?: boolean }) {
                 [{restricted ? t("product.prohibitedImage") : t("product.noImage")}]
             </span>
         </div>
-    );
-}
-
-function MediaImage({
-    image,
-    showSensitiveContent,
-}: {
-    readonly image: ProductImage;
-    readonly showSensitiveContent: boolean;
-}) {
-    const [failed, setFailed] = useState(false);
-    if (isRestrictedImage(image, showSensitiveContent)) return <MediaPlaceholder restricted />;
-    if (failed || !image.url?.href) return <MediaPlaceholder />;
-    return (
-        <img
-            src={image.url.href}
-            alt=""
-            loading="eager"
-            decoding="async"
-            onError={() => setFailed(true)}
-            className="size-full object-cover"
-        />
     );
 }
 
@@ -68,11 +46,15 @@ export function SearchResultMedia({
                 onClick={onProductClick}
                 className="block size-full"
             >
-                {image ? (
-                    <MediaImage image={image} showSensitiveContent={showSensitiveContent} />
-                ) : (
-                    <MediaPlaceholder />
-                )}
+                <ListingImage
+                    image={image}
+                    showSensitiveContent={showSensitiveContent}
+                    alt=""
+                    loading="eager"
+                    renderFallback={(reason) => (
+                        <MediaPlaceholder restricted={reason === "restricted"} />
+                    )}
+                />
             </ProductListingLink>
         </div>
     );

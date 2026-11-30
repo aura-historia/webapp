@@ -15,6 +15,7 @@ import {
 import { isRestrictedImage, type ProductImage } from "@/data/internal/product/ProductImageData.ts";
 import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
+import { useListingImage } from "@/features/product/catalog/components/ListingImage.tsx";
 
 /** Thumbnails shown in the grid; with more images the last tile opens the lightbox. */
 const MAX_THUMBNAILS = 6;
@@ -116,11 +117,10 @@ function MainSlide({
     readonly onOpen: () => void;
 }) {
     const { t } = useTranslation();
-    const [failed, setFailed] = useState(false);
+    const state = useListingImage(image, showSensitiveContent);
 
-    if (isRestrictedImage(image, showSensitiveContent))
-        return <MainPlaceholder kind="restricted" />;
-    if (failed || !image.url?.href) return <MainPlaceholder kind="failed" />;
+    if (state.status === "restricted") return <MainPlaceholder kind="restricted" />;
+    if (state.status !== "ready") return <MainPlaceholder kind="failed" />;
 
     return (
         <button
@@ -130,11 +130,11 @@ function MainSlide({
             className={cn("block size-full cursor-zoom-in overflow-hidden", "focus-ring")}
         >
             <img
-                src={image.url.href}
+                src={state.src}
                 alt={t("product.gallery.imageAlt", { title, index: index + 1 })}
                 loading={index === 0 ? "eager" : "lazy"}
                 decoding="async"
-                onError={() => setFailed(true)}
+                onError={state.onError}
                 // The whole object stays visible; the image ground pads the frame around it.
                 className="size-full object-contain"
             />
@@ -158,8 +158,7 @@ const Thumbnail = memo(function Thumbnail({
     readonly className?: string;
 }) {
     const { t } = useTranslation();
-    const [failed, setFailed] = useState(false);
-    const restricted = isRestrictedImage(image, showSensitiveContent);
+    const state = useListingImage(image, showSensitiveContent);
 
     return (
         <button
@@ -174,21 +173,21 @@ const Thumbnail = memo(function Thumbnail({
                 className,
             )}
         >
-            {restricted ? (
+            {state.status === "restricted" ? (
                 <span className="flex size-full items-center justify-center bg-surface-sunken text-oxblood">
                     <ShieldAlert aria-hidden="true" className="size-4" strokeWidth={1.8} />
                 </span>
-            ) : failed || !image.url?.href ? (
+            ) : state.status !== "ready" ? (
                 <span className="flex size-full items-center justify-center text-[#4F4441]">
                     <ImageOff aria-hidden="true" className="size-4" strokeWidth={1.6} />
                 </span>
             ) : (
                 <img
-                    src={image.url.href}
+                    src={state.src}
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    onError={() => setFailed(true)}
+                    onError={state.onError}
                     className="size-full object-cover"
                 />
             )}

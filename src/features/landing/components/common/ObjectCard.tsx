@@ -1,12 +1,11 @@
 import { ImageIcon, ShieldAlert } from "lucide-react";
-import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
-import { isRestrictedImage } from "@/data/internal/product/ProductImageData.ts";
 import { ProductListingLink } from "@/features/product/catalog/components/ProductListingLink.tsx";
 import { PartnerBadge } from "@/features/provider-status/components/PartnerBadge.tsx";
 import { cn } from "@/lib/utils.ts";
 import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
+import { ListingImage } from "@/features/product/catalog/components/ListingImage.tsx";
 
 function ImagePlaceholder({
     label,
@@ -41,11 +40,8 @@ interface ObjectCardProps {
  */
 export function ObjectCard({ product, className }: ObjectCardProps) {
     const { t } = useTranslation();
-    const [imageFailed, setImageFailed] = useState(false);
-    const image = product.image;
     const showSensitiveContent =
         product.userState?.contentVisibility?.showUnassessedOrSensitiveContent ?? false;
-    const isRestricted = image !== undefined && isRestrictedImage(image, showSensitiveContent);
     const title = product.title ?? t("product.untitled");
     const price =
         product.formattedPrice ??
@@ -54,23 +50,20 @@ export function ObjectCard({ product, className }: ObjectCardProps) {
             : t("product.unknownPrice"));
     const seller = [product.source.name, product.geography?.country].filter(Boolean).join(" · ");
 
-    let media: ReactNode;
-    if (!image || imageFailed) {
-        media = <ImagePlaceholder label={t("product.noImage")} />;
-    } else if (isRestricted) {
-        media = <ImagePlaceholder label={t("product.prohibitedImage")} restricted />;
-    } else {
-        media = (
-            <img
-                src={image.url?.href}
-                alt={title}
-                loading="lazy"
-                decoding="async"
-                onError={() => setImageFailed(true)}
-                className="size-full object-cover"
-            />
-        );
-    }
+    const media = (
+        <ListingImage
+            image={product.image}
+            showSensitiveContent={showSensitiveContent}
+            alt={title}
+            renderFallback={(reason) =>
+                reason === "restricted" ? (
+                    <ImagePlaceholder label={t("product.prohibitedImage")} restricted />
+                ) : (
+                    <ImagePlaceholder label={t("product.noImage")} />
+                )
+            }
+        />
+    );
 
     return (
         <article className={cn("min-w-0", className)}>
