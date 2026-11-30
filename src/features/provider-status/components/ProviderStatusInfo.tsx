@@ -2,11 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer.tsx";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
+import { DrawerDescription, DrawerTitle } from "@/components/ui/drawer.tsx";
+import { ResponsivePopover } from "@/components/common/ResponsivePopover.tsx";
 import type { ContentNoticeSearch } from "@/features/content-notice/lib/contentNoticeSearch.ts";
 import type { ProviderStatusScope } from "@/features/provider-status/lib/providerStatusLinks.ts";
-import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 
@@ -101,7 +100,6 @@ function ProviderStatusFacts({ scope, providerName, sourceUrl, sourceHost, mobil
 export function ProviderStatusInfo(props: ProviderStatusInfoProps) {
     const { t } = useTranslation();
     const [open, setOpen] = useState(false);
-    const desktop = useMediaQuery("(min-width: 768px)");
     const heading =
         props.scope === "provider"
             ? t("providerStatus.info.headingProvider")
@@ -117,7 +115,6 @@ export function ProviderStatusInfo(props: ProviderStatusInfoProps) {
             aria-label={heading}
             aria-expanded={open}
             data-testid="provider-status-info-trigger"
-            onClick={desktop ? undefined : () => setOpen(true)}
             className={cn(
                 "group -m-[11px] inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill",
                 "focus-ring",
@@ -149,73 +146,71 @@ export function ProviderStatusInfo(props: ProviderStatusInfoProps) {
         </button>
     );
 
-    if (desktop) {
-        return (
-            <Popover open={open} onOpenChange={setOpen}>
-                <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-                <PopoverContent
-                    align="start"
-                    sideOffset={10}
-                    collisionPadding={16}
-                    aria-labelledby="provider-status-info-title"
-                    className="flex max-h-(--radix-popover-content-available-height) w-[392px] flex-col gap-4 overflow-y-auto p-5 pb-[18px]"
-                >
-                    <div className="flex items-start justify-between gap-3">
-                        <div className="flex flex-col gap-1.5">
-                            <span className={EYEBROW_CLASS}>
-                                {t("providerStatus.info.eyebrow")}
-                            </span>
-                            <h2
-                                id="provider-status-info-title"
-                                className="font-serif text-[22px] leading-[1.2] font-normal tracking-[-0.01em]"
-                            >
-                                {heading}
-                            </h2>
-                        </div>
-                        <button
-                            type="button"
-                            aria-label={t("providerStatus.info.close")}
-                            onClick={() => setOpen(false)}
-                            className={cn(
-                                "-mt-1.5 -mr-2 inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface-sunken",
-                                "focus-ring",
-                            )}
-                        >
-                            <X aria-hidden="true" className="size-4" strokeWidth={1.8} />
-                        </button>
-                    </div>
-                    <ProviderStatusFacts {...props} mobile={false} />
-                    <p className="text-meta leading-[1.6] text-ink-muted">
-                        {t("providerStatus.info.providerQuestion")}{" "}
-                        <Link
-                            to="/$lng/content-notice"
-                            params={true}
-                            from="/$lng"
-                            search={props.removalSearch}
-                            className={LINK_CLASS}
-                        >
-                            {removalLabel}
-                        </Link>{" "}
-                        ·{" "}
-                        <Link
-                            to="/$lng/partner-program"
-                            params={true}
-                            from="/$lng"
-                            className={LINK_CLASS}
-                        >
-                            {t("providerStatus.info.becomePartner")}
-                        </Link>
-                    </p>
-                </PopoverContent>
-            </Popover>
-        );
-    }
-
     return (
-        <>
-            {trigger}
-            <Drawer open={open} onOpenChange={setOpen}>
-                <DrawerContent className="rounded-t-[20px] border-0 bg-surface-raised shadow-menu">
+        <ResponsivePopover
+            open={open}
+            onOpenChange={setOpen}
+            trigger={trigger}
+            popoverProps={{
+                align: "start",
+                sideOffset: 10,
+                "aria-labelledby": "provider-status-info-title",
+                className:
+                    "flex max-h-(--radix-popover-content-available-height) w-[392px] flex-col gap-4 overflow-y-auto p-5 pb-[18px]",
+            }}
+            sheetProps={{ className: "rounded-t-[20px] border-0 bg-surface-raised shadow-menu" }}
+        >
+            {(mode) =>
+                mode === "popover" ? (
+                    <>
+                        <div className="flex items-start justify-between gap-3">
+                            <div className="flex flex-col gap-1.5">
+                                <span className={EYEBROW_CLASS}>
+                                    {t("providerStatus.info.eyebrow")}
+                                </span>
+                                <h2
+                                    id="provider-status-info-title"
+                                    className="font-serif text-[22px] leading-[1.2] font-normal tracking-[-0.01em]"
+                                >
+                                    {heading}
+                                </h2>
+                            </div>
+                            <button
+                                type="button"
+                                aria-label={t("providerStatus.info.close")}
+                                onClick={() => setOpen(false)}
+                                className={cn(
+                                    "-mt-1.5 -mr-2 inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface-sunken",
+                                    "focus-ring",
+                                )}
+                            >
+                                <X aria-hidden="true" className="size-4" strokeWidth={1.8} />
+                            </button>
+                        </div>
+                        <ProviderStatusFacts {...props} mobile={false} />
+                        <p className="text-meta leading-[1.6] text-ink-muted">
+                            {t("providerStatus.info.providerQuestion")}{" "}
+                            <Link
+                                to="/$lng/content-notice"
+                                params={true}
+                                from="/$lng"
+                                search={props.removalSearch}
+                                className={LINK_CLASS}
+                            >
+                                {removalLabel}
+                            </Link>{" "}
+                            ·{" "}
+                            <Link
+                                to="/$lng/partner-program"
+                                params={true}
+                                from="/$lng"
+                                className={LINK_CLASS}
+                            >
+                                {t("providerStatus.info.becomePartner")}
+                            </Link>
+                        </p>
+                    </>
+                ) : (
                     <div className="flex flex-col gap-4 overflow-y-auto px-5 pt-2.5 pb-7">
                         <div className="flex items-start justify-between gap-3">
                             <div className="flex flex-col gap-1.5 pt-1.5">
@@ -270,8 +265,8 @@ export function ProviderStatusInfo(props: ProviderStatusInfoProps) {
                             </Link>
                         </div>
                     </div>
-                </DrawerContent>
-            </Drawer>
-        </>
+                )
+            }
+        </ResponsivePopover>
     );
 }

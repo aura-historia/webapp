@@ -1,17 +1,11 @@
 import { Info, ShieldCheck, X } from "lucide-react";
 import { useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import {
-    Drawer,
-    DrawerContent,
-    DrawerDescription,
-    DrawerTitle,
-    DrawerTrigger,
-} from "@/components/ui/drawer.tsx";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
+import { DrawerDescription, DrawerTitle } from "@/components/ui/drawer.tsx";
 import type { SortMode } from "@/data/internal/search/SortMode.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
+import { ResponsivePopover } from "@/components/common/ResponsivePopover.tsx";
 
 const MONO_LABEL_CLASS = "font-mono text-legend leading-[1.4] uppercase";
 
@@ -266,57 +260,58 @@ export function SearchRankingInfo({
         </button>
     );
 
-    if (!mobile) {
-        return (
-            <Popover open={open} onOpenChange={setOpen}>
-                <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-                <PopoverContent
-                    align="start"
-                    sideOffset={6}
-                    collisionPadding={16}
-                    aria-labelledby={titleId}
-                    data-theme="light"
-                    className="z-[70] flex max-h-(--radix-popover-content-available-height) w-[460px] max-w-[calc(100vw-32px)] flex-col gap-5 overflow-y-auto p-6"
-                >
-                    <div className="flex items-start justify-between gap-4">
-                        <PanelHeading titleId={titleId} mobile={false} />
-                        {closeButton}
-                    </div>
-                    <SearchRankingSections
-                        sortField={sortField}
-                        hasQuery={hasQuery}
-                        mobile={false}
-                        distanceSearch={distanceSearch}
-                    />
-                </PopoverContent>
-            </Popover>
-        );
-    }
-
     return (
-        // The Radix trigger lets the sheet return focus to the link when it closes.
-        <Drawer open={open} onOpenChange={setOpen}>
-            <DrawerTrigger asChild>{trigger}</DrawerTrigger>
-            <DrawerContent
-                data-theme="light"
-                className="rounded-t-[20px] border-0 bg-surface-raised shadow-menu"
-            >
-                <div className="flex flex-col gap-5 overflow-y-auto px-5 pt-2.5 pb-7">
-                    <div className="flex items-start justify-between gap-3 pt-1.5">
-                        <PanelHeading titleId={titleId} mobile />
-                        {closeButton}
+        // The Radix triggers let the popover and the sheet return focus to the link when they close.
+        <ResponsivePopover
+            open={open}
+            onOpenChange={setOpen}
+            trigger={trigger}
+            mode={mobile ? "sheet" : "popover"}
+            popoverProps={{
+                align: "start",
+                sideOffset: 6,
+                "aria-labelledby": titleId,
+                "data-theme": "light",
+                className:
+                    "z-[70] flex max-h-(--radix-popover-content-available-height) w-[460px] max-w-[calc(100vw-32px)] flex-col gap-5 overflow-y-auto p-6",
+            }}
+            sheetProps={{
+                "data-theme": "light",
+                className: "rounded-t-[20px] border-0 bg-surface-raised shadow-menu",
+            }}
+        >
+            {(mode) =>
+                mode === "popover" ? (
+                    <>
+                        <div className="flex items-start justify-between gap-4">
+                            <PanelHeading titleId={titleId} mobile={false} />
+                            {closeButton}
+                        </div>
+                        <SearchRankingSections
+                            sortField={sortField}
+                            hasQuery={hasQuery}
+                            mobile={false}
+                            distanceSearch={distanceSearch}
+                        />
+                    </>
+                ) : (
+                    <div className="flex flex-col gap-5 overflow-y-auto px-5 pt-2.5 pb-7">
+                        <div className="flex items-start justify-between gap-3 pt-1.5">
+                            <PanelHeading titleId={titleId} mobile />
+                            {closeButton}
+                        </div>
+                        <DrawerDescription className="sr-only">
+                            {t("search.ranking.noPayment")}
+                        </DrawerDescription>
+                        <SearchRankingSections
+                            sortField={sortField}
+                            hasQuery={hasQuery}
+                            mobile
+                            distanceSearch={distanceSearch}
+                        />
                     </div>
-                    <DrawerDescription className="sr-only">
-                        {t("search.ranking.noPayment")}
-                    </DrawerDescription>
-                    <SearchRankingSections
-                        sortField={sortField}
-                        hasQuery={hasQuery}
-                        mobile
-                        distanceSearch={distanceSearch}
-                    />
-                </div>
-            </DrawerContent>
-        </Drawer>
+                )
+            }
+        </ResponsivePopover>
     );
 }

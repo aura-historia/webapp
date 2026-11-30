@@ -1,8 +1,11 @@
 import { Building2, Check, ChevronDown, Plus, X } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
+import { DrawerTitle } from "@/components/ui/drawer.tsx";
+import {
+    POPOVER_MIN_WIDTH_QUERY,
+    ResponsivePopover,
+} from "@/components/common/ResponsivePopover.tsx";
 import type { ManagedParty, ManagedPartyAccess } from "@/data/internal/party/ManagedParty.ts";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { cn } from "@/lib/utils.ts";
@@ -124,7 +127,7 @@ function OrganizationPicker({
     readonly onSwitch: (partyId: string) => void;
 }) {
     const { t } = useTranslation();
-    const desktop = useMediaQuery("(min-width: 768px)");
+    const desktop = useMediaQuery(POPOVER_MIN_WIDTH_QUERY);
     const [open, setOpen] = useState(false);
 
     const pick = (next: string) => {
@@ -137,7 +140,6 @@ function OrganizationPicker({
             type="button"
             aria-expanded={open}
             aria-haspopup="dialog"
-            onClick={desktop ? undefined : () => setOpen(true)}
             className={cn(buttonVariants({ variant: "secondary" }), "pr-4 pl-5")}
         >
             {t("partnerLocations.switchOrganization")}
@@ -153,36 +155,35 @@ function OrganizationPicker({
         <OrganizationList partyId={partyId} managed={managed} onPick={pick} touch={!desktop} />
     );
 
-    if (desktop) {
-        return (
-            <Popover open={open} onOpenChange={setOpen}>
-                <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-                <PopoverContent
-                    align="end"
-                    sideOffset={8}
-                    collisionPadding={16}
-                    aria-label={t("partnerLocations.organizationsTitle")}
-                    className="flex max-h-(--radix-popover-content-available-height) w-[360px] flex-col gap-1 overflow-y-auto p-2"
-                >
-                    <p
-                        className={cn(
-                            monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
-                            "px-3 pt-2 pb-1.5 tracking-[0.16em]",
-                        )}
-                    >
-                        {t("partnerLocations.organizationsTitle")}
-                    </p>
-                    {list}
-                </PopoverContent>
-            </Popover>
-        );
-    }
-
     return (
-        <>
-            {trigger}
-            <Drawer open={open} onOpenChange={setOpen}>
-                <DrawerContent className="rounded-t-[20px] border-0 bg-surface-raised shadow-menu">
+        <ResponsivePopover
+            open={open}
+            onOpenChange={setOpen}
+            mode={desktop ? "popover" : "sheet"}
+            trigger={trigger}
+            popoverProps={{
+                align: "end",
+                sideOffset: 8,
+                "aria-label": t("partnerLocations.organizationsTitle"),
+                className:
+                    "flex max-h-(--radix-popover-content-available-height) w-[360px] flex-col gap-1 overflow-y-auto p-2",
+            }}
+            sheetProps={{ className: "rounded-t-[20px] border-0 bg-surface-raised shadow-menu" }}
+        >
+            {(mode) =>
+                mode === "popover" ? (
+                    <>
+                        <p
+                            className={cn(
+                                monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+                                "px-3 pt-2 pb-1.5 tracking-[0.16em]",
+                            )}
+                        >
+                            {t("partnerLocations.organizationsTitle")}
+                        </p>
+                        {list}
+                    </>
+                ) : (
                     <div className="flex flex-col gap-2 overflow-y-auto px-3 pt-2.5 pb-5">
                         <div className="flex items-center justify-between gap-3 pl-3">
                             <DrawerTitle
@@ -210,9 +211,9 @@ function OrganizationPicker({
                         </div>
                         {list}
                     </div>
-                </DrawerContent>
-            </Drawer>
-        </>
+                )
+            }
+        </ResponsivePopover>
     );
 }
 
