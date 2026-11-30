@@ -15,15 +15,12 @@ import {
     PartnerListHeading,
     PartnerStatePanel,
 } from "@/features/partner/common/components/PartnerStatePanel.tsx";
-import {
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { useApplicationListingSourceBySlug } from "../api/useApplicationListingSourceBySlug.ts";
 import { usePartnerApplications } from "../api/usePartnerApplications.ts";
 import { PartnerApplicationCreateDialog } from "./PartnerApplicationCreateDialog.tsx";
 import { PartnerApplicationDetailDialog } from "./PartnerApplicationDetailDialog.tsx";
 import { PartnerApplicationRow } from "./PartnerApplicationRow.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const SKELETON_IDS = ["first", "second", "third"] as const;
 
@@ -53,7 +50,11 @@ export function PartnerApplicationsSection({
     const providerNames = useProviderNames(sources);
 
     const newApplicationButton = (
-        <button type="button" className={PRIMARY_PILL_CLASS} onClick={() => setCreateOpen(true)}>
+        <button
+            type="button"
+            className={buttonVariants({ variant: "primary" })}
+            onClick={() => setCreateOpen(true)}
+        >
             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
             {t("partnerApplications.create.open")}
         </button>
@@ -69,7 +70,11 @@ export function PartnerApplicationsSection({
                 titleKey="partnerApplications.loadErrorHeading"
                 description={t("partnerApplications.loadErrorDescription")}
             >
-                <button type="button" className={SECONDARY_PILL_CLASS} onClick={() => refetch()}>
+                <button
+                    type="button"
+                    className={buttonVariants({ variant: "secondary" })}
+                    onClick={() => refetch()}
+                >
                     {t("partnerDashboard.tryAgain")}
                 </button>
             </PartnerStatePanel>
@@ -87,7 +92,7 @@ export function PartnerApplicationsSection({
                     to="/$lng/partner-program"
                     params={true}
                     from="/$lng"
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("partnerApplications.howItWorks")}
                 </Link>

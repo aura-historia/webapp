@@ -10,11 +10,8 @@ import {
     AI_AGENTS_LABEL_CLASS,
     AI_AGENTS_SPLIT_CLASS,
 } from "@/features/ai-agents/lib/aiAgentsStyles.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 /** I — What it can do: the public tools, the ones that need sign-in, then example requests. */

@@ -22,8 +22,6 @@ import {
     FIELD_LABEL_CLASS,
     INLINE_ALERT_CLASS,
     MONO_LABEL_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import {
@@ -31,6 +29,7 @@ import {
     useCreateAdminOAuthClient,
     useUpdateAdminOAuthClient,
 } from "../api/useAdminOAuthClients.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const isHttpsUrl = (value: string) => {
     try {
@@ -279,7 +278,7 @@ export function AdminOAuthClientFormDialog({
                         <button
                             type="button"
                             onClick={() => handleOpenChange(false)}
-                            className={PRIMARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "primary" })}
                         >
                             {t("adminOAuthClients.actions.done")}
                         </button>
@@ -374,7 +373,7 @@ export function AdminOAuthClientFormDialog({
                         <button
                             type="button"
                             onClick={() => handleOpenChange(false)}
-                            className={SECONDARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "secondary" })}
                         >
                             {t("adminCommon.cancel")}
                         </button>
@@ -382,7 +381,7 @@ export function AdminOAuthClientFormDialog({
                             type="submit"
                             disabled={isSaving || (mode === "edit" && !isDirty)}
                             aria-busy={isSaving}
-                            className={PRIMARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "primary" })}
                         >
                             {t(submitLabelKey(isSaving, mode))}
                         </button>
@@ -507,7 +506,7 @@ function SecretField({ label, value }: { readonly label: string; readonly value:
                             ? t("adminCommon.copied")
                             : t("adminOAuthClients.secret.copyNamed", { field: label })
                     }
-                    className={PRIMARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "primary" })}
                 >
                     {copied ? (
                         <Check aria-hidden="true" className="size-[15px]" strokeWidth={1.9} />

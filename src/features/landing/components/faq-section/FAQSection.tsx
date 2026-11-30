@@ -1,17 +1,11 @@
 import { useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import {
-    CONTACT_EMAIL,
-    NAV_FOCUS_CLASS,
-} from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { FAQ_DATA } from "@/features/landing/components/faq-section/FAQSection.data.ts";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { cn } from "@/lib/utils.ts";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 export function FaqItem({
     question,
@@ -41,7 +35,7 @@ export function FaqItem({
                     onClick={onToggle}
                     className={cn(
                         "flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 text-left font-serif text-[19px] leading-[1.3] text-ink sm:min-h-11 sm:text-question",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {question}

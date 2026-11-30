@@ -3,13 +3,11 @@ import { ShieldAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import {
-    ADMIN_SKELETON_CLASS,
-    PAGE_COLUMN_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_SKELETON_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { AdminStatePanel } from "./AdminStatePanel.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 /**
  * Client-side admin role guard. Renders children only when the signed-in account's role is ADMIN.
@@ -60,7 +58,12 @@ export function AdminGuard({ children }: { readonly children: ReactNode }) {
                     icon={ShieldAlert}
                     title={t("adminDashboard.accessDenied")}
                 >
-                    <Link to="/$lng" params={true} from="/$lng" className={SECONDARY_PILL_CLASS}>
+                    <Link
+                        to="/$lng"
+                        params={true}
+                        from="/$lng"
+                        className={buttonVariants({ variant: "secondary" })}
+                    >
                         {t("adminDashboard.goHome")}
                     </Link>
                 </AdminStatePanel>

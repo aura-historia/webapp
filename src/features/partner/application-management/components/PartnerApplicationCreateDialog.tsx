@@ -20,8 +20,6 @@ import {
     INLINE_ALERT_CLASS,
     MONO_LABEL_CLASS,
     OPTION_CARD_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useCreatePartnerApplication } from "../api/usePartnerApplications.ts";
@@ -36,6 +34,7 @@ import {
     type PartnerApplicationCreateFormData,
     type PartnerApplicationCreateFormValues,
 } from "./PartnerApplicationCreateForm.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type ApplicationForm = UseFormReturn<
     PartnerApplicationCreateFormValues,
@@ -423,7 +422,7 @@ export function PartnerApplicationCreateDialog({
                     <div className="flex flex-wrap justify-end gap-2.5 border-t border-line-subtle px-7 pt-[18px] pb-6">
                         <button
                             type="button"
-                            className={SECONDARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "secondary" })}
                             disabled={mutation.isPending}
                             onClick={() => close(false)}
                         >
@@ -431,7 +430,7 @@ export function PartnerApplicationCreateDialog({
                         </button>
                         <button
                             type="submit"
-                            className={PRIMARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "primary" })}
                             disabled={
                                 mutation.isPending ||
                                 (type === "EXISTING_LISTING_SOURCE" && !selected)

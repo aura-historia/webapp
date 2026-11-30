@@ -66,7 +66,7 @@ export function AccessTokenExpirationField({
                                 id={id}
                                 ref={field.ref}
                                 type="button"
-                                variant="outline"
+                                variant="secondary"
                                 disabled={disabled}
                                 aria-invalid={Boolean(fieldState.error)}
                                 aria-describedby={describedBy}
@@ -158,8 +158,8 @@ export function AccessTokenExpirationField({
                 {field.value && (
                     <Button
                         type="button"
-                        variant="ghost"
-                        size="icon"
+                        variant="icon"
+                        size="sm"
                         disabled={disabled}
                         aria-label={t("partnerAccessTokens.create.fields.clearExpiration")}
                         onClick={() => {

@@ -12,7 +12,7 @@ import {
     type ComparisonDefinition,
     getComparisonFaq,
 } from "@/features/comparison/config/comparisonDefinition.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 function toNumber(index: number) {

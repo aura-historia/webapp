@@ -33,6 +33,7 @@ Refined global discovery for art, antiques, design objects, dealers, and auction
 ## Read When Needed
 
 - UI: `docs/design-guidelines.md`
+- Shared components, hooks and class strings to reuse before writing your own: `docs/shared-components.md`
 - HTML, CSS, accessibility, browser support or the `modern-web-guidance` skill: `docs/web-platform-guidelines.md`
 - Product copy: `docs/product-context.md`
 - User data: `docs/privacy-policy-alignment.md`

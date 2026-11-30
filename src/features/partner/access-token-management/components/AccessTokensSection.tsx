@@ -15,26 +15,18 @@ import {
     useOwnCredentials,
 } from "@/features/partner/access-token-management/api/useAccessTokens.ts";
 import { AccessTokenEditDialog } from "@/features/partner/access-token-management/components/AccessTokenEditDialog.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { AccessTokenCreateDialog } from "@/features/partner/common/components/AccessTokenCreateDialog.tsx";
 import { PartnerPageHeader } from "@/features/partner/common/components/PartnerPageHeader.tsx";
 import { PartnerStatePanel } from "@/features/partner/common/components/PartnerStatePanel.tsx";
 import {
-    DANGER_OUTLINE_PILL_CLASS,
-    DANGER_PILL_CLASS,
     DIALOG_CONTENT_CLASS,
     DIALOG_DESCRIPTION_CLASS,
     DIALOG_TITLE_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
     SECTION_HEADING_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
-import {
-    sortAccessTokens,
-    type AccessTokenWithExpiry,
-    useClientNow,
-} from "../lib/accessTokenExpiry.ts";
+import { sortAccessTokens, type AccessTokenWithExpiry } from "../lib/accessTokenExpiry.ts";
 import {
     getConnectedAppExpiry,
     getConnectedAppKind,
@@ -42,6 +34,8 @@ import {
 } from "../lib/connectedApps.ts";
 import { AccessTokenRow } from "./AccessTokenRow.tsx";
 import { ConnectedAppRow } from "./ConnectedAppRow.tsx";
+import { useClientNow } from "@/hooks/common/useClientNow.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const CONNECTED_APPS_HEADING_ID = "partner-connected-apps";
 const PERSONAL_TOKENS_HEADING_ID = "partner-personal-access-tokens";
@@ -158,7 +152,11 @@ export function AccessTokensSection({
                 titleKey="partnerAccessTokens.loadErrorHeading"
                 description={t("partnerAccessTokens.loadErrorDescription")}
             >
-                <button type="button" className={SECONDARY_PILL_CLASS} onClick={() => refetch()}>
+                <button
+                    type="button"
+                    className={buttonVariants({ variant: "secondary" })}
+                    onClick={() => refetch()}
+                >
                     {t("partnerDashboard.tryAgain")}
                 </button>
             </PartnerStatePanel>
@@ -217,7 +215,10 @@ export function AccessTokensSection({
                     aside={
                         <button
                             type="button"
-                            className={cn(PRIMARY_PILL_CLASS, "w-full sm:w-auto")}
+                            className={cn(
+                                buttonVariants({ variant: "primary" }),
+                                "w-full sm:w-auto",
+                            )}
                             onClick={() => setCreateOpen(true)}
                         >
                             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
@@ -269,7 +270,10 @@ export function AccessTokensSection({
                                 </div>
                                 <button
                                     type="button"
-                                    className={cn(DANGER_OUTLINE_PILL_CLASS, "w-full sm:w-auto")}
+                                    className={cn(
+                                        buttonVariants({ variant: "dangerOutline" }),
+                                        "w-full sm:w-auto",
+                                    )}
                                     disabled={actionsDisabled}
                                     onClick={() => setDeleteAllOpen(true)}
                                 >
@@ -392,7 +396,7 @@ function DeleteConfirmationDialog({
                 <div className="flex flex-wrap justify-end gap-2.5">
                     <button
                         type="button"
-                        className={SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                         disabled={isPending}
                         onClick={() => onOpenChange(false)}
                     >
@@ -400,7 +404,7 @@ function DeleteConfirmationDialog({
                     </button>
                     <button
                         type="button"
-                        className={DANGER_PILL_CLASS}
+                        className={buttonVariants({ variant: "danger" })}
                         disabled={isPending}
                         onClick={onConfirm}
                     >

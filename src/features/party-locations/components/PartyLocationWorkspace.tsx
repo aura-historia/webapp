@@ -4,8 +4,6 @@ import { Plus } from "lucide-react";
 import {
     ADMIN_PAGE_SECTION_TITLE_CLASS,
     ADMIN_SKELETON_CLASS,
-    SECONDARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import type { PartyLocation } from "@/data/internal/geography/PartyLocation.ts";
@@ -19,6 +17,7 @@ import {
     PartyLocationEditorDialog,
     type PartyLocationEditorIntent,
 } from "./PartyLocationEditorDialog.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** What a page's own header needs from the workspace. */
 export type PartyLocationWorkspaceHeader = {
@@ -99,7 +98,7 @@ export function PartyLocationWorkspace({
                         type="button"
                         disabled={accessLost}
                         onClick={openCreate}
-                        className={cn(SECONDARY_PILL_CLASS, "pr-[18px] pl-3.5")}
+                        className={cn(buttonVariants({ variant: "secondary" }), "pr-[18px] pl-3.5")}
                     >
                         <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                         {t("partyLocations.actions.create")}
@@ -160,7 +159,7 @@ function WorkspaceContent({
                 <button
                     type="button"
                     onClick={() => query.refetch()}
-                    className={SMALL_SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                 >
                     <span className="text-box-cap">{t("partyLocations.actions.retry")}</span>
                 </button>
@@ -211,7 +210,7 @@ function WorkspaceContent({
                     type="button"
                     disabled={query.isFetchingNextPage}
                     onClick={() => query.fetchNextPage()}
-                    className={cn(SECONDARY_PILL_CLASS, "self-center")}
+                    className={cn(buttonVariants({ variant: "secondary" }), "self-center")}
                 >
                     {query.isFetchingNextPage
                         ? t("partyLocations.list.loadingMore")

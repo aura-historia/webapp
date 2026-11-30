@@ -1,7 +1,6 @@
 import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSearchFilterMatchFeedback } from "@/features/saved-searches/api/useSearchFilterMatchFeedback.ts";
-import { FOCUS_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import { cn } from "@/lib/utils.ts";
 
 type MatchFeedbackButtonsProps = {
@@ -12,7 +11,7 @@ type MatchFeedbackButtonsProps = {
 
 const BUTTON_CLASS = cn(
     "inline-flex size-10 cursor-pointer items-center justify-center rounded-pill transition-colors disabled:cursor-not-allowed",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 /**

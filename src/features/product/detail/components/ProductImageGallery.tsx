@@ -13,17 +13,15 @@ import {
     CarouselItem,
 } from "@/components/ui/carousel.tsx";
 import { isRestrictedImage, type ProductImage } from "@/data/internal/product/ProductImageData.ts";
-import { HATCHED_PLACEHOLDER_CLASS } from "@/features/landing/components/common/ObjectCard.tsx";
+import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
 
 /** Thumbnails shown in the grid; with more images the last tile opens the lightbox. */
 const MAX_THUMBNAILS = 6;
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
 const CHIP_BUTTON_CLASS = cn(
     "inline-flex cursor-pointer items-center justify-center rounded-pill bg-chip-on-image text-[#170D0E]",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 function pad(value: number): string {
@@ -129,7 +127,7 @@ function MainSlide({
             type="button"
             onClick={onOpen}
             aria-label={t("product.gallery.openImage", { index: index + 1, count })}
-            className={cn("block size-full cursor-zoom-in overflow-hidden", FOCUS_CLASS)}
+            className={cn("block size-full cursor-zoom-in overflow-hidden", "focus-ring")}
         >
             <img
                 src={image.url.href}
@@ -172,7 +170,7 @@ const Thumbnail = memo(function Thumbnail({
             className={cn(
                 "aspect-square cursor-pointer overflow-hidden bg-image-ground transition-opacity",
                 isSelected ? "opacity-100 shadow-selected" : "opacity-70 hover:opacity-100",
-                FOCUS_CLASS,
+                "focus-ring",
                 className,
             )}
         >
@@ -458,7 +456,7 @@ export function ProductImageGallery({
                                         onClick={() => openLightboxAt(overflowTarget)}
                                         className={cn(
                                             "relative aspect-square cursor-pointer overflow-hidden rounded-md bg-image-ground",
-                                            FOCUS_CLASS,
+                                            "focus-ring",
                                         )}
                                     >
                                         {img.url?.href &&

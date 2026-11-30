@@ -10,7 +10,6 @@ import { ProductImageGallery } from "@/features/product/detail/components/Produc
 import { ProductSharer } from "@/features/product/detail/components/ProductSharer.tsx";
 import { ProductTitle } from "@/features/product/detail/components/ProductTitle.tsx";
 import {
-    FOCUS_CLASS,
     ProviderLink,
     usePriceDisplay,
     useWatchToggle,
@@ -25,7 +24,7 @@ import { ToggleBellIcon } from "@/components/common/ToggleBellIcon.tsx";
 
 const PILL_BUTTON_CLASS = cn(
     "inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-pill text-button",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 const MONO_LABEL_CLASS = "font-mono text-label tracking-[0.14em] text-ink-muted uppercase";
 
@@ -99,7 +98,7 @@ export function ProductInfo({
                                     notifications
                                         ? "bg-oxblood text-on-oxblood"
                                         : "text-ink hover:bg-surface-sunken max-sm:shadow-[inset_0_0_0_1px_var(--color-line-strong)]",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 <ToggleBellIcon
@@ -126,7 +125,7 @@ export function ProductInfo({
                             from="/$lng"
                             className={cn(
                                 "inline-flex min-h-6 font-mono text-kicker text-ink-muted uppercase hover:text-brass-ink",
-                                FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {product.source.name}
@@ -162,7 +161,7 @@ export function ProductInfo({
                         from="/$lng"
                         className={cn(
                             "group flex items-center gap-3 rounded-lg bg-surface-sunken px-3.5 py-3 text-body-sm leading-[1.45] text-ink-secondary",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <span

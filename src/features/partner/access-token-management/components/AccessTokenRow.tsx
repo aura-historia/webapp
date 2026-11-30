@@ -3,12 +3,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { AccessToken } from "@/data/internal/access-tokens/AccessToken.ts";
 import { ACCESS_TOKEN_SCOPE_METADATA } from "@/data/internal/access-tokens/AccessTokenScope.ts";
-import {
-    FOCUS_CLASS,
-    ICON_BUTTON_CLASS,
-} from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn, formatDateTime } from "@/lib/utils.ts";
 import type { AccessTokenExpiryState } from "../lib/accessTokenExpiry.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const VISIBLE_SCOPES = 3;
 
@@ -128,7 +125,7 @@ export function AccessTokenRow({
                                 onClick={() => setShowAll((value) => !value)}
                                 className={cn(
                                     "cursor-pointer rounded-sm px-2 py-[3px] text-xs leading-[1.5] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {showAll
@@ -147,7 +144,7 @@ export function AccessTokenRow({
             <div className="-mt-1 flex gap-1">
                 <button
                     type="button"
-                    className={ICON_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "icon", size: "sm" })}
                     disabled={actionsDisabled}
                     onClick={onEdit}
                     aria-label={t("partnerAccessTokens.edit.openAriaLabel", {
@@ -158,7 +155,10 @@ export function AccessTokenRow({
                 </button>
                 <button
                     type="button"
-                    className={cn(ICON_BUTTON_CLASS, "hover:enabled:text-oxblood")}
+                    className={cn(
+                        buttonVariants({ variant: "icon", size: "sm" }),
+                        "hover:enabled:text-oxblood",
+                    )}
                     disabled={actionsDisabled}
                     onClick={onDelete}
                     aria-label={t("partnerAccessTokens.delete.openAriaLabel", {

@@ -4,12 +4,8 @@ import { Trans, useTranslation } from "react-i18next";
 
 import { ABOUT_SECTION_IDS } from "@/features/about/config/aboutPage.data";
 import { ABOUT_SPLIT_CLASS, ABOUT_TEXT_LINK_CLASS } from "@/features/about/lib/aboutStyles.ts";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const SERVICES = [
@@ -70,7 +66,7 @@ export function AboutServicesSection() {
                             className={cn(
                                 ABOUT_TEXT_LINK_CLASS,
                                 "mt-auto pt-2 text-body-sm",
-                                NAV_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {t(`aboutPage.services.items.${service.id}.cta`)}

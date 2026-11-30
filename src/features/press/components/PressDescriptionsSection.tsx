@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { PressBoilerplateCard } from "@/features/press/components/PressBoilerplateCard.tsx";
 import { PressSectionOpener } from "@/features/press/components/PressSectionOpener.tsx";
 import { PRESS_SECTION_IDS } from "@/features/press/config/pressPage.data.ts";

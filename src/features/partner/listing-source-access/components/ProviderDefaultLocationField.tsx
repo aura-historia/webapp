@@ -6,11 +6,7 @@ import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
 import type { SourceLocationDefault } from "@/data/internal/geography/SourceLocationDefault.ts";
 import type { OwnListingSource } from "@/data/internal/listing-source/OwnListingSource.ts";
-import {
-    FOCUS_CLASS,
-    MONO_LABEL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
-} from "@/features/partner/common/lib/partnerDashboardStyles.ts";
+import { MONO_LABEL_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { formatPartyLocationPlace } from "@/features/party-locations/lib/partyLocationSummary.ts";
 import { SOURCE_LOCATION_APPLICABILITIES } from "@/features/party-locations/lib/sourceLocationDefaultForm.ts";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
@@ -25,6 +21,7 @@ import {
     type ProviderDefaultLocationDialogMode,
     ProviderDefaultLocationDialog,
 } from "./ProviderDefaultLocationDialog.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const SKELETON_CLASS = "animate-pulse rounded-md bg-surface-sunken motion-reduce:animate-none";
 
@@ -96,7 +93,7 @@ function DefaultLocationField({
                 <button
                     type="button"
                     onClick={() => void query.refetch()}
-                    className={SMALL_SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                 >
                     {t("partnerDashboard.tryAgain")}
                 </button>
@@ -212,7 +209,7 @@ function CurrentDefault({
                             })}
                             className={cn(
                                 "min-h-8 cursor-pointer px-1.5 text-xs font-medium text-ink-secondary underline decoration-line-strong underline-offset-3 hover:text-ink",
-                                FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {t("partnerListingSources.defaultLocation.edit")}
@@ -320,7 +317,7 @@ function LocationPicker({
             className={cn(
                 "flex min-h-14 w-full cursor-pointer items-center gap-2.5 rounded-md bg-surface py-2 pr-3 pl-3.5 text-left",
                 open ? "shadow-[inset_0_0_0_1.5px_var(--ink)]" : "shadow-field",
-                FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             <span
@@ -397,7 +394,7 @@ function LocationPicker({
                                 onClick={() => setOpen(false)}
                                 className={cn(
                                     "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface-sunken",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 <X aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
@@ -433,7 +430,7 @@ function LocationMenu({
     const optionClass = cn(
         "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left hover:bg-surface-sunken",
         touch ? "min-h-14" : "min-h-13",
-        FOCUS_CLASS,
+        "focus-ring",
     );
 
     let options: ReactNode;
@@ -446,7 +443,7 @@ function LocationMenu({
                 <button
                     type="button"
                     onClick={() => void query.refetch()}
-                    className={SMALL_SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                 >
                     {t("partnerDashboard.tryAgain")}
                 </button>
@@ -511,7 +508,7 @@ function LocationMenu({
                             onClick={() => void query.fetchNextPage()}
                             className={cn(
                                 "min-h-11 cursor-pointer text-left text-sm font-medium underline underline-offset-3 disabled:cursor-wait disabled:opacity-60",
-                                FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {query.isFetchingNextPage
@@ -533,7 +530,7 @@ function LocationMenu({
                     onClick={onClear}
                     className={cn(
                         "mt-1 flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-md border-t border-line-subtle px-2.5 text-left text-sm text-ink-secondary hover:bg-surface-sunken",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <X aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
@@ -547,7 +544,7 @@ function LocationMenu({
                 search={{ organization: operatorPartyId }}
                 className={cn(
                     "mt-1 flex min-h-11 items-center justify-between gap-2 border-t border-line-subtle px-2.5 text-meta text-ink-secondary hover:text-ink",
-                    FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 {t(

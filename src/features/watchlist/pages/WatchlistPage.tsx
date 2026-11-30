@@ -5,23 +5,22 @@ import { Trans, useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
 import {
-    RESULT_SECONDARY_BUTTON_CLASS,
     ResultStatePanel,
     SearchResultCardSkeleton,
 } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { useWatchlist } from "@/features/watchlist/api/useWatchlist.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
+import { cn } from "@/lib/utils.ts";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3", "skeleton-4"] as const;
 
 /** Two columns on phones, three from tablets, four once the page is wide enough. */
 const WATCHLIST_GRID_CLASS =
     "grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 min-[1180px]:grid-cols-4";
-
-const PRIMARY_BUTTON_CLASS =
-    "inline-flex h-11 items-center justify-center gap-2 rounded-pill bg-ink px-5 text-sm font-medium text-surface outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
 
 export function WatchlistPage() {
     const { ref: sentinelRef, inView } = useInView();
@@ -72,7 +71,7 @@ export function WatchlistPage() {
                 <button
                     type="button"
                     onClick={() => refetch()}
-                    className={RESULT_SECONDARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("watchlist.loadingError.retry")}
                 </button>
@@ -97,7 +96,12 @@ export function WatchlistPage() {
                 }
                 description={t("watchlist.noResults.description")}
             >
-                <Link to="/$lng/search" params={true} from="/$lng" className={PRIMARY_BUTTON_CLASS}>
+                <Link
+                    to="/$lng/search"
+                    params={true}
+                    from="/$lng"
+                    className={buttonVariants({ variant: "primary" })}
+                >
                     <Search aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                     {t("watchlist.noResults.cta")}
                 </Link>
@@ -127,7 +131,7 @@ export function WatchlistPage() {
     }
 
     return (
-        <div className="mx-auto w-full max-w-[calc(var(--container-content)+2*var(--page-gutter))] px-(--page-gutter) pt-8 pb-24 sm:pt-14 sm:pb-36">
+        <div className={cn(PAGE_COLUMN_CLASS, "pt-8 pb-24 sm:pt-14 sm:pb-36")}>
             <header className="mb-6 flex flex-col gap-3 border-b border-line-subtle pb-6 sm:mb-9 sm:gap-4 sm:pb-9">
                 <h1 className="font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] sm:text-[clamp(40px,4.6vw,68px)] sm:leading-[1.02] [&_em]:italic">
                     <Trans i18nKey="watchlist.heading" components={HEADLINE_COMPONENTS} />

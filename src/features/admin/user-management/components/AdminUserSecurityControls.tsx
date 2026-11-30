@@ -16,16 +16,13 @@ import {
 } from "@/features/admin/common/components/AdminStatusMark.tsx";
 import {
     ADMIN_SKELETON_CLASS,
-    ADMIN_SMALL_DANGER_OUTLINE_CLASS,
     FIELD_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
     INLINE_ALERT_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { clearViewerScopedQueries } from "@/features/authentication/lib/clearViewerScopedQueries.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
-import { useClientNow } from "@/features/partner/access-token-management/lib/accessTokenExpiry.ts";
 import { cn } from "@/lib/utils.ts";
 import { adminUserDetailQueryKey } from "../api/useAdminUsers.ts";
 import {
@@ -38,6 +35,8 @@ import {
     utf8ByteLength,
 } from "../lib/adminUserSecurityValidation.ts";
 import { AdminUserCredentialList } from "./AdminUserCredentialList.tsx";
+import { useClientNow } from "@/hooks/common/useClientNow.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type ConfirmationKey = "suspend" | "sessions" | "revoke-all" | `revoke:${string}`;
 
@@ -297,7 +296,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             disabled={busy}
                             data-confirmation-trigger="suspend"
                             onClick={() => void reasonForm.handleSubmit(askSuspension)()}
-                            className={ADMIN_SMALL_DANGER_OUTLINE_CLASS}
+                            className={buttonVariants({ variant: "dangerOutline", size: "sm" })}
                         >
                             <span className="text-box-cap">
                                 {t("adminUsers.security.actions.suspend")}
@@ -308,7 +307,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             disabled={busy}
                             aria-busy={pending === "unsuspend"}
                             onClick={() => void runUnsuspend()}
-                            className={SMALL_SECONDARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "secondary", size: "sm" })}
                         >
                             {pending === "unsuspend" && <Spinner />}
                             <span className="text-box-cap">
@@ -331,7 +330,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             disabled={busy}
                             data-confirmation-trigger="sessions"
                             onClick={() => ask("sessions")}
-                            className={SMALL_SECONDARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "secondary", size: "sm" })}
                         >
                             <span className="text-box-cap">
                                 {t("adminUsers.security.actions.confirmSessionRevocation")}
@@ -360,7 +359,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             disabled={busy}
                             data-confirmation-trigger="revoke-all"
                             onClick={() => ask("revoke-all")}
-                            className={ADMIN_SMALL_DANGER_OUTLINE_CLASS}
+                            className={buttonVariants({ variant: "dangerOutline", size: "sm" })}
                         >
                             <span className="text-box-cap">
                                 {t("adminUsers.security.actions.revokeAllTokens")}
@@ -404,7 +403,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                         <button
                             type="button"
                             onClick={() => void tokenPages.refetch()}
-                            className={SMALL_SECONDARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "secondary", size: "sm" })}
                         >
                             <span className="text-box-cap">{t("adminCommon.retry")}</span>
                         </button>
@@ -439,7 +438,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             disabled={tokenPages.isFetchingNextPage || busy}
                             aria-busy={tokenPages.isFetchingNextPage}
                             onClick={() => void tokenPages.fetchNextPage()}
-                            className={SMALL_SECONDARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "secondary", size: "sm" })}
                         >
                             {tokenPages.isFetchingNextPage && <Spinner />}
                             <span className="text-box-cap">

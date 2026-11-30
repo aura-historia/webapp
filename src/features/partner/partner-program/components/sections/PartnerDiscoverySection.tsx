@@ -1,12 +1,8 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -63,7 +59,7 @@ const ASSISTANT_APPS = [
 
 const SOURCE_LINK_CLASS = cn(
     "inline-flex min-h-11 items-center gap-2 self-start font-mono text-label tracking-[0.12em] text-ink uppercase transition-colors hover:text-brass",
-    NAV_FOCUS_CLASS,
+    "focus-ring",
 );
 
 function AvailableTag({ className }: { readonly className?: string }) {
@@ -215,7 +211,7 @@ function DiscoveryRoutes() {
                                     onClick={() => setDetailOpen((open) => !open)}
                                     className={cn(
                                         "inline-flex min-h-11 items-center gap-2 self-start text-sm font-medium text-ink transition-colors hover:text-brass",
-                                        NAV_FOCUS_CLASS,
+                                        "focus-ring",
                                     )}
                                 >
                                     {t("partnerProgram.discovery.routes.detailToggle")}
@@ -344,7 +340,7 @@ export default function PartnerDiscoverySection() {
                         data-theme="light"
                         className={cn(
                             "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-[15px] font-medium text-ink transition-opacity hover:opacity-90",
-                            NAV_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("partnerProgram.discovery.closing.apply")}
@@ -354,7 +350,7 @@ export default function PartnerDiscoverySection() {
                         href={`#${PARTNER_PROGRAM_FRAGMENTS.integrations}`}
                         className={cn(
                             "inline-flex h-[50px] items-center justify-center rounded-pill px-6 text-[15px] text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
-                            NAV_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("partnerProgram.discovery.closing.connect")}

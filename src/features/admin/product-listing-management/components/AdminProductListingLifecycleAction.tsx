@@ -12,11 +12,8 @@ import {
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog.tsx";
 import {
-    ADMIN_DANGER_OUTLINE_CLASS,
     ADMIN_DIALOG_CONTENT_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminProductListingDetail } from "@/data/internal/product/AdminProductListing.ts";
 import { cn } from "@/lib/utils.ts";
@@ -24,6 +21,7 @@ import {
     useRestoreAdminProductListing,
     useWithdrawAdminProductListing,
 } from "../api/useAdminProductListings.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type LifecycleAction = "withdraw" | "restore";
 
@@ -99,7 +97,11 @@ export function AdminProductListingLifecycleAction({
                 type="button"
                 disabled={pending}
                 onClick={open}
-                className={action === "withdraw" ? ADMIN_DANGER_OUTLINE_CLASS : PRIMARY_PILL_CLASS}
+                className={
+                    action === "withdraw"
+                        ? buttonVariants({ variant: "dangerOutline" })
+                        : buttonVariants({ variant: "primary" })
+                }
             >
                 {t(`adminProductListings.lifecycle.${action}Action`)}
             </button>
@@ -144,7 +146,7 @@ export function AdminProductListingLifecycleAction({
                             <AlertDialogFooter className="gap-2.5">
                                 <AlertDialogCancel
                                     disabled={pending}
-                                    className={SECONDARY_PILL_CLASS}
+                                    className={buttonVariants({ variant: "secondary" })}
                                 >
                                     {t("adminCommon.cancel")}
                                 </AlertDialogCancel>
@@ -155,7 +157,7 @@ export function AdminProductListingLifecycleAction({
                                     aria-busy={pending}
                                     onClick={() => void confirm()}
                                     className={cn(
-                                        PRIMARY_PILL_CLASS,
+                                        buttonVariants({ variant: "primary" }),
                                         confirmation.action === "withdraw" &&
                                             "bg-oxblood text-on-oxblood",
                                     )}

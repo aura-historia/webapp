@@ -8,11 +8,11 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu.tsx";
 import {
-    ICON_BUTTON_CLASS,
     MENU_CONTENT_CLASS,
     MENU_ITEM_CLASS,
 } from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type Props = {
     readonly canDuplicate: boolean;
@@ -39,7 +39,7 @@ export function SearchFilterActionsMenu({
         <DropdownMenu modal={false}>
             <DropdownMenuTrigger
                 aria-label={t("searchFilters.moreActions")}
-                className={cn(ICON_BUTTON_CLASS, className)}
+                className={cn(buttonVariants({ variant: "icon" }), className)}
             >
                 <MoreVertical aria-hidden="true" className="size-4" />
             </DropdownMenuTrigger>

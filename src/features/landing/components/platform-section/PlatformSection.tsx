@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import {
     AgentDemo,
     AlertsDemo,
@@ -120,7 +116,7 @@ export function PlatformSection() {
                     {...rowProps}
                     className={cn(
                         "-mx-(--page-gutter) flex snap-x snap-mandatory scroll-px-(--page-gutter) gap-3 overflow-x-auto px-(--page-gutter) pb-1 [scrollbar-width:none] min-[920px]:contents [&::-webkit-scrollbar]:hidden [&>article]:w-[290px] [&>article]:shrink-0 [&>article]:snap-start min-[920px]:[&>article]:col-span-2 min-[920px]:[&>article]:w-auto",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <FeatureCard feature="languages" demo={<LanguagesDemo />} />

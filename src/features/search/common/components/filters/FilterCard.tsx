@@ -7,10 +7,6 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils.ts";
 
-/** Brass focus ring shared by the filter controls. */
-export const FILTER_FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
-
 type FilterCardProps = {
     readonly title: string;
     readonly resetTooltip?: string;
@@ -53,7 +49,7 @@ export function FilterCard({
                             id={headingId}
                             className={cn(
                                 "group flex min-h-13 flex-1 cursor-pointer items-center gap-2.5 text-left",
-                                FILTER_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             <span className="font-mono text-label text-ink-muted uppercase group-hover:text-ink">
@@ -108,7 +104,7 @@ export function FilterCard({
                                     aria-label={resetTooltip}
                                     className={cn(
                                         "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:text-ink",
-                                        FILTER_FOCUS_CLASS,
+                                        "focus-ring",
                                     )}
                                 >
                                     <RotateCcw

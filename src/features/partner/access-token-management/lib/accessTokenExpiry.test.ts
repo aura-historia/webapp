@@ -1,11 +1,9 @@
-import { act, renderHook } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { AccessToken } from "@/data/internal/access-tokens/AccessToken.ts";
 import {
     EXPIRING_SOON_DAYS,
     getAccessTokenExpiryState,
     sortAccessTokens,
-    useClientNow,
 } from "./accessTokenExpiry.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -84,27 +82,5 @@ describe("sortAccessTokens", () => {
         const tokens = [token("b", null), token("a", null)];
         sortAccessTokens(tokens, NOW, "en");
         expect(tokens.map((entry) => entry.name)).toEqual(["b", "a"]);
-    });
-});
-
-describe("useClientNow", () => {
-    afterEach(() => {
-        vi.useRealTimers();
-    });
-
-    it("reads the clock after data arrives and again on each refresh", () => {
-        vi.useFakeTimers({ toFake: ["Date"] });
-        vi.setSystemTime(NOW);
-        const { result, rerender } = renderHook(({ key }) => useClientNow(key), {
-            initialProps: { key: 0 },
-        });
-        expect(result.current).toBeNull();
-
-        rerender({ key: 1 });
-        expect(result.current).toBe(NOW);
-
-        act(() => vi.setSystemTime(NOW + DAY));
-        rerender({ key: 2 });
-        expect(result.current).toBe(NOW + DAY);
     });
 });

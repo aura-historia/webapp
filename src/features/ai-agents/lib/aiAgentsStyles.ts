@@ -1,4 +1,3 @@
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import { cn } from "@/lib/utils.ts";
 
 /** A chapter opener split in two from 1080px: the heading on the left, its companion on the right. */
@@ -12,13 +11,10 @@ export const AI_AGENTS_INTRO_CLASS =
 /** The mono label above a list or group. */
 export const AI_AGENTS_LABEL_CLASS = "font-mono text-kicker font-normal text-ink-muted uppercase";
 
-/** A secondary pill: hairline ring, ink ring on hover. */
-export { OUTLINE_PILL_BUTTON_CLASS as AI_AGENTS_OUTLINE_BUTTON_CLASS } from "@/components/common/outlinePillButtonClass.ts";
-
 /** The quiet text link that closes a chapter, with an arrow. */
 export const AI_AGENTS_TEXT_LINK_CLASS = cn(
     "inline-flex min-h-11 items-center gap-2 self-start text-body-sm font-medium text-ink underline-offset-4 hover:underline",
-    NAV_FOCUS_CLASS,
+    "focus-ring",
 );
 
 /** The dashed "in development" tag with a hollow mark. */

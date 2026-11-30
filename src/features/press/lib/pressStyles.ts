@@ -1,4 +1,3 @@
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import { cn } from "@/lib/utils.ts";
 
 /** A chapter opener split in two from 1080px: the heading on the left, its companion on the right. */
@@ -22,7 +21,7 @@ export const PRESS_CARD_TITLE_CLASS =
 /** A quiet text link with an arrow or an outbound mark. */
 export const PRESS_TEXT_LINK_CLASS = cn(
     "inline-flex min-h-11 items-center gap-2 self-start text-body-sm font-medium text-ink underline-offset-4 hover:underline",
-    NAV_FOCUS_CLASS,
+    "focus-ring",
 );
 
 /** A ruled list row with a dot: filled ink for what is allowed, a hollow ring for what is not. */

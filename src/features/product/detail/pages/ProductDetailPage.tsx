@@ -8,6 +8,8 @@ import { ProductActionBar } from "@/features/product/detail/components/ProductLi
 import { ProductSimilar } from "@/features/product/detail/components/similar/ProductSimilar.tsx";
 import { ProductDealerItems } from "@/features/product/detail/components/dealer/ProductDealerItems.tsx";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
+import { cn } from "@/lib/utils.ts";
 
 export function ProductDetailPage({
     product,
@@ -27,7 +29,7 @@ export function ProductDetailPage({
 
     return (
         <div className="text-ink">
-            <div className="mx-auto w-full max-w-[calc(var(--container-content)+2*var(--page-gutter))] px-(--page-gutter) pt-0 pb-16 sm:pt-10 sm:pb-28">
+            <div className={cn(PAGE_COLUMN_CLASS, "pt-0 pb-16 sm:pt-10 sm:pb-28")}>
                 <ProductInfo product={product} loadedAt={loadedAt} />
 
                 <div className="mt-14 sm:mt-24">

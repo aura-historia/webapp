@@ -3,12 +3,8 @@ import { ArrowUpRight, Braces, ChartLine } from "lucide-react";
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ShopifyBagIcon, WordPressIcon } from "@/components/icons/PlatformIcons.tsx";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import {
     SHOPIFY_APP_STORE_URL,
@@ -18,7 +14,7 @@ import { cn } from "@/lib/utils.ts";
 
 const ROW_CLASS = cn(
     "flex items-center gap-4 border-b border-line py-5 transition-colors hover:text-brass sm:gap-6 sm:py-[26px]",
-    NAV_FOCUS_CLASS,
+    "focus-ring",
 );
 
 /**
@@ -114,7 +110,7 @@ export function DealersSection() {
                         data-theme="light"
                         className={cn(
                             "inline-flex h-13 items-center justify-center rounded-pill bg-surface px-6 text-base font-medium text-ink transition-opacity hover:opacity-90 sm:h-[50px] sm:text-[15px]",
-                            NAV_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("landingPage.dealers.apply")}
@@ -125,7 +121,7 @@ export function DealersSection() {
                         from="/$lng"
                         className={cn(
                             "inline-flex h-13 items-center justify-center rounded-pill px-6 text-base text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-colors hover:text-brass sm:h-[50px] sm:text-[15px]",
-                            NAV_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("landingPage.dealers.overview")}

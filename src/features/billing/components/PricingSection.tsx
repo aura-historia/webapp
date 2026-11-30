@@ -6,7 +6,6 @@ import type { BillingCycle } from "@/data/internal/billing/BillingCycle.ts";
 import type { SubscriptionType } from "@/data/internal/account/SubscriptionType.ts";
 import type { BillingPlan } from "@/data/internal/billing/BillingPlan.ts";
 import { CURRENCY_MINOR_UNIT_EXPONENTS, parseCurrency } from "@/data/internal/common/Currency.ts";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import {
@@ -16,18 +15,15 @@ import {
 } from "@/features/billing/components/PricingSection.data.ts";
 import { useStripeBilling } from "@/features/billing/hooks/useStripeBilling.ts";
 import { type PricingCta, pricingCtaFor } from "@/features/billing/lib/pricingCta.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const CTA_BASE = cn(
     "mt-auto flex h-13 w-full cursor-pointer items-center justify-center rounded-pill text-base transition-opacity disabled:cursor-default disabled:opacity-35 sm:h-12 sm:text-[15px]",
-    NAV_FOCUS_CLASS,
+    "focus-ring",
 );
 const CTA_PRIMARY = "bg-surface font-medium text-ink hover:opacity-90";
 const CTA_SECONDARY = "text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:text-brass-ink";
@@ -140,7 +136,7 @@ function IntervalToggle({ value, onChange }: IntervalToggleProps) {
     const { t } = useTranslation();
     const optionClass = cn(
         "inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-pill px-[18px] text-sm transition-colors sm:flex-none",
-        NAV_FOCUS_CLASS,
+        "focus-ring",
     );
 
     return (

@@ -27,9 +27,6 @@ export type MultiSelectProps = {
     tone?: "include" | "exclude";
 };
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
-
 /**
  * A searchable multi-select: a search field over a listbox with ticks on the chosen options,
  * and the chosen options as removable pills below it.
@@ -195,7 +192,7 @@ export function MultiSelect({
                                 onClick={() => handleUnselect(option)}
                                 className={cn(
                                     "inline-flex size-[26px] shrink-0 cursor-pointer items-center justify-center rounded-pill",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 <X aria-hidden="true" className="size-3" strokeWidth={2.2} />

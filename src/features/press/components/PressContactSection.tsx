@@ -2,11 +2,7 @@ import { useRef } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { CopyTextButton } from "@/components/common/CopyTextButton.tsx";
-import {
-    CONTACT_EMAIL,
-    NAV_FOCUS_CLASS,
-} from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { PRESS_SECTION_IDS } from "@/features/press/config/pressPage.data.ts";
 import {
     PRESS_INTRO_CLASS,
@@ -14,6 +10,7 @@ import {
     PRESS_SPLIT_CLASS,
 } from "@/features/press/lib/pressStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 const CONTACT_ROWS = ["person", "basedIn"] as const;
 
@@ -54,7 +51,7 @@ export function PressContactSection() {
                             href={`mailto:${CONTACT_EMAIL}`}
                             className={cn(
                                 "inline-flex min-h-11 min-w-0 flex-1 items-center font-serif text-xl [overflow-wrap:anywhere] underline-offset-4 hover:underline sm:text-[26px]",
-                                NAV_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {CONTACT_EMAIL}

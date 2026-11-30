@@ -14,9 +14,6 @@ import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePa
 import {
     ADMIN_LEGEND_CLASS,
     ADMIN_SKELETON_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminAuction } from "@/data/internal/auction/AdminAuction.ts";
 import { cn, formatDateTime } from "@/lib/utils.ts";
@@ -30,6 +27,7 @@ import {
 import { AuctionMetadataFields } from "../components/AuctionMetadataFields.tsx";
 import { AuctionFormActions, AuctionRequestAlert } from "../components/AuctionRecordParts.tsx";
 import { auctionMetadataSchema } from "../lib/auctionForm.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 export function AdminAuctionDetailPage({
     auctionId,
@@ -79,7 +77,7 @@ export function AdminAuctionDetailPage({
                 <Link
                     to="/$lng/admin/auctions"
                     params={{ lng: language }}
-                    className={PRIMARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "primary" })}
                 >
                     {t("adminAuctions.actions.allAuctions")}
                 </Link>
@@ -87,7 +85,7 @@ export function AdminAuctionDetailPage({
                     <button
                         type="button"
                         onClick={() => auctionQuery.refetch()}
-                        className={SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("adminCommon.retry")}
                     </button>
@@ -177,7 +175,10 @@ function AdminAuctionUpdateForm({
                         <button
                             type="button"
                             onClick={() => void reloadLatest()}
-                            className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
+                            className={cn(
+                                buttonVariants({ variant: "secondary", size: "sm" }),
+                                "self-start",
+                            )}
                         >
                             <span className="text-box-cap">
                                 {t("adminAuctions.actions.loadLatest")}

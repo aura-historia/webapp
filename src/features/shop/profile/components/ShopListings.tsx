@@ -5,14 +5,13 @@ import { Trans, useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { PublicListingSource } from "@/data/internal/shop/PublicListingSource.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import {
     serializeSearchParams,
     validateSearchParams,
 } from "@/features/search/products/lib/searchValidation.ts";
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
 import {
-    RESULT_SECONDARY_BUTTON_CLASS,
     ResultStatePanel,
     SearchResultCardSkeleton,
 } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
@@ -21,9 +20,9 @@ import { useShopProducts } from "@/features/shop/profile/hooks/useShopProducts.t
 import {
     SHOP_GRID_CLASS,
     SHOP_MONO_LABEL_CLASS,
-    SHOP_PRIMARY_BUTTON_CLASS,
     SHOP_TEXT_LINK_CLASS,
 } from "@/features/shop/profile/lib/shopStyles.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3", "skeleton-4"] as const;
 const HEADING_ID = "shop-listings-heading";
@@ -149,7 +148,11 @@ function ListingsError({ onRetry }: { readonly onRetry: () => void }) {
             }
             description={t("shop.listings.error.description")}
         >
-            <button type="button" onClick={onRetry} className={RESULT_SECONDARY_BUTTON_CLASS}>
+            <button
+                type="button"
+                onClick={onRetry}
+                className={buttonVariants({ variant: "secondary" })}
+            >
                 {t("shop.listings.error.retry")}
             </button>
         </ResultStatePanel>
@@ -184,11 +187,15 @@ function ListingsNoMatches({
                 params={true}
                 from="/$lng"
                 search={serializeSearchParams(validateSearchParams({ q: query }))}
-                className={SHOP_PRIMARY_BUTTON_CLASS}
+                className={buttonVariants({ variant: "primary" })}
             >
                 {t("shop.search.noMatches.searchAll")}
             </Link>
-            <button type="button" onClick={onShowAll} className={RESULT_SECONDARY_BUTTON_CLASS}>
+            <button
+                type="button"
+                onClick={onShowAll}
+                className={buttonVariants({ variant: "secondary" })}
+            >
                 {t("shop.search.showAll")}
             </button>
         </ResultStatePanel>
@@ -214,7 +221,7 @@ function ListingsEmpty({ providerName }: { readonly providerName: string }) {
                 to="/$lng/search"
                 params={true}
                 from="/$lng"
-                className={RESULT_SECONDARY_BUTTON_CLASS}
+                className={buttonVariants({ variant: "secondary" })}
             >
                 <Search aria-hidden="true" className="mr-2 size-[15px]" strokeWidth={1.8} />
                 {t("shop.listings.empty.cta")}

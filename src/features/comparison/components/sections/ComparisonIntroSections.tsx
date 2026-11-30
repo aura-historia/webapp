@@ -6,7 +6,7 @@ import {
     ComparisonSection,
 } from "@/features/comparison/components/ComparisonLayout.tsx";
 import type { ComparisonDefinition } from "@/features/comparison/config/comparisonDefinition.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 /** I — Summary on parchment: the heading beside the serif answer and its supporting line. */

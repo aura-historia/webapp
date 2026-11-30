@@ -15,9 +15,6 @@ import { cn } from "@/lib/utils.ts";
 
 type Size = "sm" | "lg";
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
-
 function ChangeArrow({ size }: { readonly size: Size }) {
     const { t } = useTranslation();
     return (
@@ -99,7 +96,7 @@ export function NotificationChange({
                         onClick={onNavigate}
                         className={cn(
                             "inline-flex min-h-8 items-center gap-1.5 text-meta font-medium text-ink hover:text-brass-ink",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("notifications.allMatches")}

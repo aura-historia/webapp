@@ -7,12 +7,9 @@ import { PartnerBadge } from "@/features/provider-status/components/PartnerBadge
 import { outboundLinkRel } from "@/lib/ui/outboundLinkRel.ts";
 import { cn } from "@/lib/utils.ts";
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
-
 const ACTION_CLASS = cn(
     "inline-flex min-h-11 items-center gap-1.5 text-meta font-medium hover:text-brass-ink",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 /**
@@ -55,7 +52,7 @@ function ShopResultCardComponent({ shop }: { readonly shop: PublicListingSource 
             </Link>
 
             <div className="flex min-w-0 flex-col gap-1.5">
-                <Link {...linkProps} className={cn("group", FOCUS_CLASS)}>
+                <Link {...linkProps} className={cn("group", "focus-ring")}>
                     <h3 className="line-clamp-2 font-serif text-[16px] leading-[1.22] font-normal wrap-anywhere group-hover:underline group-hover:underline-offset-3 sm:text-[19px]">
                         {shop.name}
                     </h3>
@@ -94,7 +91,7 @@ function ShopResultCardComponent({ shop }: { readonly shop: PublicListingSource 
                             aria-label={t("search.providers.websiteOf", { shop: shop.name })}
                             className={cn(
                                 "-mr-3 inline-flex size-11 items-center justify-center text-ink-secondary hover:text-brass-ink sm:hidden",
-                                FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             <ArrowUpRight

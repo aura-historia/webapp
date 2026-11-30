@@ -1,11 +1,7 @@
 import { PendingPartnershipApplications } from "@/features/partner/application-management/components/PendingPartnershipApplications.tsx";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import {
     type OwnListingSource,
     type OwnListingSources,
@@ -95,11 +91,11 @@ const CODE_COMPONENTS = { code: <code className="font-mono text-[13px] text-ink"
 const MONO_LABEL_CLASS = "font-mono text-label text-ink-muted uppercase";
 const INK_BUTTON_CLASS = cn(
     "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-pill bg-ink px-[22px] py-2.5 text-center text-[15px] font-medium text-surface transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-muted disabled:opacity-100",
-    NAV_FOCUS_CLASS,
+    "focus-ring",
 );
 const OUTLINE_BUTTON_CLASS = cn(
     "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-pill px-5 text-sm text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
-    NAV_FOCUS_CLASS,
+    "focus-ring",
 );
 const FIELD_PANEL_CLASS = "rounded-lg bg-surface-raised p-4 shadow-field sm:p-5";
 
@@ -189,7 +185,7 @@ export default function PartnerCustomIntegrationPage() {
                                         from="/$lng"
                                         className={cn(
                                             "text-ink-muted underline decoration-line-strong underline-offset-4 hover:text-ink",
-                                            NAV_FOCUS_CLASS,
+                                            "focus-ring",
                                         )}
                                     >
                                         {t("partnerProgram.customIntegrationPage.hero.breadcrumb")}
@@ -223,7 +219,7 @@ export default function PartnerCustomIntegrationPage() {
                                 data-theme="light"
                                 className={cn(
                                     "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-[15px] font-medium text-ink transition-opacity hover:opacity-90",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {t("partnerProgram.customIntegrationPage.hero.primaryCta")}
@@ -239,7 +235,7 @@ export default function PartnerCustomIntegrationPage() {
                                 rel="noopener noreferrer"
                                 className={cn(
                                     "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill px-6 text-[15px] text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {t("partnerProgram.customIntegrationPage.hero.secondaryCta")}
@@ -407,7 +403,7 @@ export default function PartnerCustomIntegrationPage() {
                             rel="noopener noreferrer"
                             className={cn(
                                 "inline-flex items-center gap-1 font-mono text-label text-ink uppercase underline underline-offset-3",
-                                NAV_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {t("partnerProgram.customIntegrationPage.endpoints.fullDocs")}
@@ -620,7 +616,7 @@ function BatchModeChoice() {
                                 href={`#batch-mode-${mode}`}
                                 className={cn(
                                     "font-serif text-[21px] leading-[1.2] font-medium hover:underline hover:underline-offset-4 sm:text-[22px]",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {t(`partnerProgram.customIntegrationPage.modes.${mode}.label`)}
@@ -1126,7 +1122,7 @@ function ProductRequestExample({
                             onKeyDown={onTabKeyDown}
                             className={cn(
                                 "inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 text-sm font-medium transition-colors sm:min-h-10 sm:gap-2 sm:px-3",
-                                NAV_FOCUS_CLASS,
+                                "focus-ring",
                                 isSelected
                                     ? "bg-surface-raised text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]"
                                     : "text-ink-muted hover:text-ink",

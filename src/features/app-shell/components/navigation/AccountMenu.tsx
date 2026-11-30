@@ -12,7 +12,6 @@ import {
 import { useUnseenNotificationCount } from "@/features/notification-center/hooks/useUnseenNotificationCount.ts";
 import { cn } from "@/lib/utils.ts";
 import { MemberAvatar } from "./MemberAvatar.tsx";
-import { NAV_FOCUS_CLASS } from "./navigationConfig.ts";
 import type { NavigationViewer } from "./useNavigationViewer.ts";
 
 const ITEM_CLASS =
@@ -60,7 +59,7 @@ export function AccountMenu({ viewer, size }: AccountMenuProps) {
                 className={cn(
                     "inline-flex shrink-0 cursor-pointer items-center rounded-pill bg-surface-sunken text-ink transition-colors hover:bg-line-subtle data-[state=open]:bg-line-subtle",
                     size === "lg" ? "h-11 gap-2 pr-2.5 pl-1" : "h-10 gap-1.5 pr-2 pl-1",
-                    NAV_FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 <MemberAvatar

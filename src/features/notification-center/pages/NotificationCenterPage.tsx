@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useNotifications } from "@/features/notification-center/api/useNotifications.ts";
 import { useMarkAllNotificationsSeen } from "@/features/notification-center/api/useMarkAllNotificationsSeen.ts";
 import { DeleteAllNotificationsDialog } from "@/features/notification-center/components/DeleteAllNotificationsDialog.tsx";
@@ -13,23 +13,15 @@ import {
     NotificationRowSkeleton,
 } from "@/features/notification-center/components/NotificationRow.tsx";
 import { groupNotificationsByDay } from "@/features/notification-center/lib/notificationUtils.ts";
-import {
-    PAGE_COLUMN_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/saved-searches/lib/searchFilterStyles.ts";
-import {
-    RESULT_SECONDARY_BUTTON_CLASS,
-    ResultStatePanel,
-} from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
+import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3"] as const;
 
-const PRIMARY_BUTTON_CLASS =
-    "inline-flex h-11 items-center justify-center gap-2 rounded-pill bg-ink px-5 text-sm font-medium text-surface outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
-
 const DELETE_BUTTON_CLASS = cn(
-    SECONDARY_PILL_CLASS,
+    buttonVariants({ variant: "secondary" }),
     "text-oxblood shadow-[inset_0_0_0_1px_var(--oxblood)]",
 );
 
@@ -123,7 +115,7 @@ export function NotificationCenterPage() {
                 <button
                     type="button"
                     onClick={() => refetch()}
-                    className={RESULT_SECONDARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("notifications.loadingError.retry")}
                 </button>
@@ -152,7 +144,7 @@ export function NotificationCenterPage() {
                     to="/$lng/me/watchlist"
                     params={true}
                     from="/$lng"
-                    className={PRIMARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "primary" })}
                 >
                     <Bookmark aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                     {t("notifications.overview.watchlistLink")}
@@ -161,7 +153,7 @@ export function NotificationCenterPage() {
                     to="/$lng/me/search-filters"
                     params={true}
                     from="/$lng"
-                    className={RESULT_SECONDARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("notifications.overview.searchFiltersLink")}
                 </Link>
@@ -245,7 +237,7 @@ export function NotificationCenterPage() {
                                     type="button"
                                     onClick={() => markAllSeen.mutate()}
                                     disabled={markAllSeen.isPending}
-                                    className={SECONDARY_PILL_CLASS}
+                                    className={buttonVariants({ variant: "secondary" })}
                                 >
                                     <CheckCheck
                                         aria-hidden="true"

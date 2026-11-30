@@ -1,5 +1,5 @@
-import { FOCUS_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** Class names shared by the consent pages (design board "Partner · WooCommerce connection consent"). */
 export const CONSENT_TITLE_CLASS =
@@ -23,19 +23,20 @@ export const CONSENT_NOTE_CLASS = "text-meta leading-[1.6] text-ink-secondary";
 export const CONSENT_ACTIONS_CLASS =
     "flex flex-col gap-3 border-t border-line-subtle pt-6 sm:flex-row-reverse sm:justify-start";
 
-const CONSENT_BUTTON_CLASS = cn(
-    "inline-flex h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-pill px-6 text-[15px] leading-none font-medium disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto",
-    FOCUS_CLASS,
+/** Authorize: the one oxblood action on the page. */
+export const CONSENT_BRAND_BUTTON_CLASS = cn(
+    buttonVariants({ variant: "primary", size: "lg" }),
+    "w-full bg-oxblood text-on-oxblood sm:w-auto",
 );
 
-/** Authorize: the one oxblood action on the page. */
-export const CONSENT_BRAND_BUTTON_CLASS = cn(CONSENT_BUTTON_CLASS, "bg-oxblood text-on-oxblood");
-
-export const CONSENT_PRIMARY_BUTTON_CLASS = cn(CONSENT_BUTTON_CLASS, "bg-ink text-surface");
+export const CONSENT_PRIMARY_BUTTON_CLASS = cn(
+    buttonVariants({ variant: "primary", size: "lg" }),
+    "w-full sm:w-auto",
+);
 
 export const CONSENT_OUTLINE_BUTTON_CLASS = cn(
-    CONSENT_BUTTON_CLASS,
-    "bg-transparent text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:enabled:shadow-[inset_0_0_0_1px_var(--ink)]",
+    buttonVariants({ variant: "secondary", size: "lg" }),
+    "w-full sm:w-auto",
 );
 
 /** An alert inside the card: oxblood ring on a faint oxblood wash. */

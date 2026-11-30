@@ -10,7 +10,7 @@ import {
 import type { UserSearchFilter } from "@/data/internal/search-filter/UserSearchFilter.ts";
 import { countActiveSearchFilters } from "@/data/internal/search-filter/UserSearchFilterCollection.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useUserSearchFilters } from "@/features/saved-searches/api/useUserSearchFilters.ts";
 import { CreateSearchFilterWizard } from "@/features/saved-searches/components/CreateSearchFilterWizard.tsx";
 import {
@@ -22,17 +22,13 @@ import {
     SearchFilterRowSkeleton,
 } from "@/features/saved-searches/components/SearchFilterCardSkeleton.tsx";
 import {
-    FOCUS_CLASS,
     MONO_LABEL_CLASS,
-    PAGE_COLUMN_CLASS,
-    PRIMARY_PILL_CLASS,
     SECTION_HEADING_CLASS,
 } from "@/features/saved-searches/lib/searchFilterStyles.ts";
-import {
-    RESULT_SECONDARY_BUTTON_CLASS,
-    ResultStatePanel,
-} from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
+import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 type WizardState = {
     readonly open: boolean;
@@ -85,7 +81,7 @@ export function SearchFiltersPage() {
                         disabled={!canCreate}
                         onClick={() => openWizard("create")}
                         className={cn(
-                            PRIMARY_PILL_CLASS,
+                            buttonVariants({ variant: "primary" }),
                             "h-12 w-full pr-5 pl-4 sm:h-11 sm:w-auto",
                         )}
                     >
@@ -145,7 +141,7 @@ export function SearchFiltersPage() {
                     <button
                         type="button"
                         onClick={() => refetch()}
-                        className={RESULT_SECONDARY_BUTTON_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("searchFilters.loadingError.retry")}
                     </button>
@@ -177,7 +173,7 @@ export function SearchFiltersPage() {
                             type="button"
                             disabled={!canCreate}
                             onClick={() => openWizard("create")}
-                            className={cn(PRIMARY_PILL_CLASS, "pr-5 pl-4")}
+                            className={cn(buttonVariants({ variant: "primary" }), "pr-5 pl-4")}
                         >
                             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                             {t("searchFilters.createCta")}
@@ -187,7 +183,7 @@ export function SearchFiltersPage() {
                         to="/$lng/search"
                         params={true}
                         from="/$lng"
-                        className={RESULT_SECONDARY_BUTTON_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("searchFilters.noResults.searchCta")}
                     </Link>
@@ -211,7 +207,7 @@ export function SearchFiltersPage() {
                     <button
                         type="button"
                         onClick={() => setQuery("")}
-                        className={cn(RESULT_SECONDARY_BUTTON_CLASS, "mt-1 h-10")}
+                        className={cn(buttonVariants({ variant: "secondary" }), "mt-1 h-10")}
                     >
                         {t("searchFilters.noNameMatch.clear")}
                     </button>
@@ -343,7 +339,7 @@ export function SearchFiltersPage() {
                                             onClick={() => setQuery("")}
                                             className={cn(
                                                 "-mr-1.5 inline-flex size-8 cursor-pointer items-center justify-center rounded-pill text-ink-muted",
-                                                FOCUS_CLASS,
+                                                "focus-ring",
                                             )}
                                         >
                                             <X

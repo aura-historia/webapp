@@ -39,10 +39,7 @@ import {
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { formatCountryName } from "@/features/geography/lib/formatGeography.ts";
 import { useSubdivisionNames } from "@/features/geography/hooks/useSubdivisionNames.ts";
-import {
-    FILTER_FOCUS_CLASS,
-    FilterCard,
-} from "@/features/search/common/components/filters/FilterCard.tsx";
+import { FilterCard } from "@/features/search/common/components/filters/FilterCard.tsx";
 import { LocationInfo } from "@/features/search/products/components/filters/LocationInfo.tsx";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import {
@@ -65,7 +62,7 @@ const LABEL_CLASS = "text-meta text-ink-secondary";
 const MESSAGE_CLASS = "flex items-start gap-2 text-meta leading-normal";
 const OUTLINE_BUTTON_CLASS = cn(
     "inline-flex min-h-9 cursor-pointer items-center rounded-pill px-3.5 text-meta font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
-    FILTER_FOCUS_CLASS,
+    "focus-ring",
 );
 
 type Variant = "sidebar" | "sheet";
@@ -265,7 +262,7 @@ export function ModeSwitch({
                             checked
                                 ? "bg-surface-raised font-medium text-ink shadow-ring"
                                 : "text-ink-secondary hover:text-ink",
-                            FILTER_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {option.label}
@@ -520,7 +517,7 @@ export function RegionPlaces({
                                 onClick={() => onChange(removeRegionPlace(location, chip.code))}
                                 className={cn(
                                     "inline-flex size-[26px] cursor-pointer items-center justify-center rounded-pill",
-                                    FILTER_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 <X aria-hidden="true" className="size-3" strokeWidth={2.2} />
@@ -738,7 +735,7 @@ function NearField({
                     disabled={addresses.isFetchingNextPage}
                     className={cn(
                         "mx-2.5 min-h-8 cursor-pointer self-start text-meta font-medium text-ink underline decoration-line-strong underline-offset-3",
-                        FILTER_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {t("search.location.showMoreAddresses")}
@@ -756,7 +753,7 @@ function NearField({
                         from="/$lng"
                         className={cn(
                             "self-start text-meta font-medium text-ink underline decoration-line-strong underline-offset-3",
-                            FILTER_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("search.location.signIn")}
@@ -775,7 +772,7 @@ function NearField({
                         className={cn(
                             "flex shrink-0 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-left text-ink hover:bg-surface-sunken",
                             sheet ? "min-h-12 text-[15px]" : "min-h-11 text-sm",
-                            FILTER_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <Crosshair aria-hidden="true" className="size-4" strokeWidth={1.8} />
@@ -815,7 +812,7 @@ function NearField({
                     className="w-[min(22.5rem,calc(100vw-2rem))]"
                     triggerClassName={cn(
                         "flex h-full min-w-0 flex-1 items-center gap-2 rounded-md pr-2 pl-3 text-left hover:shadow-[inset_0_0_0_1px_var(--line-strong)]",
-                        FILTER_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                     triggerContent={
                         <>
@@ -854,7 +851,7 @@ function NearField({
                         onClick={() => onChange(undefined)}
                         className={cn(
                             "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:text-ink",
-                            FILTER_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <X aria-hidden="true" className="size-3" strokeWidth={2.2} />
@@ -954,7 +951,7 @@ function OriginProblem({
                 onClick={onUseCurrentLocation}
                 className={cn(
                     "inline-flex min-h-9 cursor-pointer items-center rounded-pill bg-ink px-3.5 text-meta font-medium text-surface",
-                    FILTER_FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 <span className="text-box-cap">{t("search.location.useLocationAgain")}</span>

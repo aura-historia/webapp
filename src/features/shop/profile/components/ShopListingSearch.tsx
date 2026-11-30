@@ -1,7 +1,6 @@
 import { ArrowRight, Search, X } from "lucide-react";
 import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { SHOP_FOCUS_CLASS } from "@/features/shop/profile/lib/shopStyles.ts";
 import { cn } from "@/lib/utils.ts";
 
 /** Pause after the last keystroke before a typed query runs. */
@@ -112,7 +111,7 @@ export function ShopListingSearch({
                         aria-label={t("shop.search.clear")}
                         className={cn(
                             "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface-sunken hover:text-ink md:size-8",
-                            SHOP_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <X aria-hidden="true" className="size-3.5" strokeWidth={2} />
@@ -123,7 +122,7 @@ export function ShopListingSearch({
                     aria-label={t("shop.search.submit")}
                     className={cn(
                         "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-ink text-sm font-medium text-surface md:w-auto md:px-4",
-                        SHOP_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <ArrowRight aria-hidden="true" className="size-4 md:hidden" strokeWidth={1.8} />

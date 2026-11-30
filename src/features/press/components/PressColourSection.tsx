@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CopyTextButton } from "@/components/common/CopyTextButton.tsx";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { PressSectionOpener } from "@/features/press/components/PressSectionOpener.tsx";
 import {
     BRAND_COLOURS,

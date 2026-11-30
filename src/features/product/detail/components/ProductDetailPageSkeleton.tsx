@@ -1,6 +1,7 @@
 import { useLayoutEffect } from "react";
 import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 const BLOCK = "bg-surface-sunken";
 const THUMBNAIL_IDS = ["t1", "t2", "t3", "t4", "t5", "t6"];
@@ -15,7 +16,7 @@ export function ProductDetailPageSkeleton() {
         <div
             aria-busy="true"
             data-testid="product-detail-skeleton"
-            className="mx-auto w-full max-w-[calc(var(--container-content)+2*var(--page-gutter))] px-(--page-gutter) pt-0 pb-16 sm:pt-10 sm:pb-28"
+            className={cn(PAGE_COLUMN_CLASS, "pt-0 pb-16 sm:pt-10 sm:pb-28")}
         >
             <div aria-hidden="true" className="animate-pulse motion-reduce:animate-none">
                 <section className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">

@@ -3,22 +3,16 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import {
-    HATCHED_PLACEHOLDER_CLASS,
-    ObjectCard,
-} from "@/features/landing/components/common/ObjectCard.tsx";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { ObjectCard } from "@/features/landing/components/common/ObjectCard.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import {
     RECENTLY_ADDED_COUNT,
     useRecentlyAddedProducts,
 } from "@/features/landing/hooks/useRecentlyAddedProducts.ts";
 import { cn } from "@/lib/utils.ts";
+import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 const CARD_CLASS =
     "shrink-0 snap-start basis-[72%] max-w-[280px] md:max-w-none md:basis-[calc((100%-40px)/3)] xl:basis-[calc((100%-60px)/4)]";
@@ -95,7 +89,7 @@ function RailHeader({
                     from="/$lng"
                     className={cn(
                         "mr-2.5 inline-flex min-h-11 items-center px-1.5 text-[15px] underline underline-offset-4 transition-colors hover:text-brass-ink",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {t("landingPage.latest.viewAll")}
@@ -108,7 +102,7 @@ function RailHeader({
                     onClick={() => onPage?.(-1)}
                     className={cn(
                         "inline-flex size-12 cursor-pointer items-center justify-center rounded-full text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-opacity disabled:cursor-default disabled:opacity-35",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <ArrowLeft aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
@@ -122,7 +116,7 @@ function RailHeader({
                     onClick={() => onPage?.(1)}
                     className={cn(
                         "inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-surface text-ink transition-opacity disabled:cursor-default disabled:opacity-35",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <ArrowRight aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
@@ -143,7 +137,7 @@ function ViewAllButton() {
             from="/$lng"
             className={cn(
                 "flex h-13 items-center justify-center gap-2.5 rounded-pill text-base text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] md:hidden",
-                NAV_FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             {t("landingPage.latest.viewAll")}
@@ -238,7 +232,7 @@ function LatestAcquisitionsRail({ products }: { readonly products: readonly Prod
                 // keeps their focus outlines (2px at a 3px offset) visible.
                 className={cn(
                     "-mx-(--page-gutter) flex snap-x snap-mandatory scroll-px-(--page-gutter) gap-3 overflow-x-auto px-(--page-gutter) -mt-1 pt-1.5 pb-1.5 [scrollbar-width:none] md:-mx-1.5 md:scroll-px-1.5 md:gap-5 md:px-1.5 [&::-webkit-scrollbar]:hidden",
-                    NAV_FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 {products.map((product) => (

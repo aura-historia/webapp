@@ -20,11 +20,9 @@ import {
     AdminMark,
     type AdminMarkTone,
 } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    MONO_LABEL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { MONO_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /**
  * Figures, windows, facts and calculated blocks of the statistics views that count people and
@@ -322,7 +320,10 @@ export function AdminShareList({
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => setExpanded((value) => !value)}
-                    className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
+                    className={cn(
+                        buttonVariants({ variant: "secondary", size: "sm" }),
+                        "self-start",
+                    )}
                 >
                     <span className="text-box-cap">
                         {expanded ? t("adminStatistics.showFewer") : showAllLabel(rows.length)}

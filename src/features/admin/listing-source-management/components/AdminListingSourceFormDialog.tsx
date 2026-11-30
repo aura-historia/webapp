@@ -38,12 +38,8 @@ import {
     FIELD_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    FOCUS_CLASS,
     INLINE_ALERT_CLASS,
     MONO_LABEL_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { AdminPartyPicker } from "@/features/admin/party-management/components/AdminPartyPicker.tsx";
 import { cn } from "@/lib/utils.ts";
@@ -52,6 +48,7 @@ import {
     useCreateAdminListingSource,
     useUpdateAdminListingSource,
 } from "../api/useAdminListingSources.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const MAX_NAME_BYTES = 255;
 
@@ -970,7 +967,7 @@ function ReplaceSwitch({
                 }}
                 className={cn(
                     "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill",
-                    FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 <span
@@ -1027,7 +1024,7 @@ function MethodCard({
                         aria-label={t("adminListingSources.form.removeMethod", { method: name })}
                         className={cn(
                             "min-h-9 cursor-pointer px-2.5 text-meta font-medium underline underline-offset-3",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("adminListingSources.actions.removeMethod")}
@@ -1150,7 +1147,10 @@ function AddMethodMenu({
         <DropdownMenu modal={false}>
             <DropdownMenuTrigger
                 disabled={available.length === 0}
-                className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start pl-3")}
+                className={cn(
+                    buttonVariants({ variant: "secondary", size: "sm" }),
+                    "self-start pl-3",
+                )}
             >
                 <Plus aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                 <span className="text-box-cap">{t("adminListingSources.actions.addMethod")}</span>
@@ -1204,14 +1204,18 @@ function FormFooter({
                     {slug ? t("adminListingSources.form.slug", { slug }) : null}
                 </span>
                 <div className="flex flex-wrap gap-2.5">
-                    <button type="button" onClick={onCancel} className={SECONDARY_PILL_CLASS}>
+                    <button
+                        type="button"
+                        onClick={onCancel}
+                        className={buttonVariants({ variant: "secondary" })}
+                    >
                         {t("adminCommon.cancel")}
                     </button>
                     <button
                         type="submit"
                         disabled={pending}
                         aria-busy={pending}
-                        className={PRIMARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "primary" })}
                     >
                         {pending ? t("adminCommon.saving") : submitLabel}
                     </button>

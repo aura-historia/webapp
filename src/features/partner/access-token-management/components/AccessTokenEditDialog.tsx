@@ -20,10 +20,9 @@ import {
     FIELD_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 interface AccessTokenEditDialogProps {
     readonly accessToken: AccessToken | null;
@@ -174,7 +173,7 @@ function AccessTokenEditDialogContent({
                 <div className="flex flex-wrap justify-end gap-2.5 pt-1">
                     <button
                         type="button"
-                        className={SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                         disabled={updateAccessToken.isPending}
                         onClick={onClose}
                     >
@@ -182,7 +181,7 @@ function AccessTokenEditDialogContent({
                     </button>
                     <button
                         type="submit"
-                        className={PRIMARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "primary" })}
                         disabled={updateAccessToken.isPending}
                     >
                         {updateAccessToken.isPending && <Spinner aria-hidden="true" />}

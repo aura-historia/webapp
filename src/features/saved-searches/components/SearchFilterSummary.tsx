@@ -7,7 +7,6 @@ import {
     type SearchFilterLocationInput,
     useSearchFilterCriteria,
 } from "@/features/saved-searches/hooks/useSearchFilterCriteria.ts";
-import { FOCUS_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import { cn } from "@/lib/utils.ts";
 
 type Props = {
@@ -116,7 +115,7 @@ export function SearchFilterSummary({
                                 onClick={() => onChangeStep(row.step)}
                                 className={cn(
                                     "shrink-0 cursor-pointer self-start rounded-xs text-meta font-medium underline decoration-line-strong underline-offset-3",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {t("searchFilter.wizard.change")}

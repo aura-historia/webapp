@@ -10,17 +10,14 @@ import type {
 import type { AdminUserCredentials } from "@/data/internal/admin/AdminAccessToken.ts";
 import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInlineConfirm.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    ADMIN_ROW_ACTION_CLASS,
-    ADMIN_TAG_CLASS,
-    MONO_LABEL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_TAG_CLASS, MONO_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { getExpiryState } from "@/features/partner/access-token-management/lib/accessTokenExpiry.ts";
 import {
     type ConnectedAppKind,
     getConnectedAppKind,
 } from "@/features/partner/access-token-management/lib/connectedApps.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const KNOWN_ORIGINS: ReadonlySet<string> = new Set<AccessTokenOrigin>([
     "User",
@@ -94,7 +91,7 @@ export function AdminUserCredentialList({
                 disabled={disabled}
                 data-confirmation-trigger={key}
                 onClick={() => onAsk(key)}
-                className={ADMIN_ROW_ACTION_CLASS}
+                className={buttonVariants({ variant: "secondary", size: "xs" })}
             >
                 <span className="text-box-cap">{t("adminUsers.security.actions.revokeToken")}</span>
             </button>

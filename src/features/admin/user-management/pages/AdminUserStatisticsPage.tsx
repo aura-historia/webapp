@@ -39,10 +39,10 @@ import {
     ADMIN_PANEL_CLASS,
     ADMIN_SKELETON_CLASS,
     MONO_LABEL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminUserOverview } from "../api/useAdminUserOverview.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const TIER_TONES: Record<AdminTierKey, SplitSegment["tone"]> = {
     free: "line",
@@ -459,7 +459,10 @@ function IntegrationTable({
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => setExpanded((value) => !value)}
-                    className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
+                    className={cn(
+                        buttonVariants({ variant: "secondary", size: "sm" }),
+                        "self-start",
+                    )}
                 >
                     <span className="text-box-cap">
                         {expanded

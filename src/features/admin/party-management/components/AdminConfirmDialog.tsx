@@ -7,12 +7,8 @@ import {
     AlertDialogDescription,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog.tsx";
-import {
-    DANGER_PILL_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type ContentProps = ComponentProps<typeof AlertDialogContent>;
 
@@ -80,7 +76,7 @@ export function AdminConfirmDialog({
                         type="button"
                         disabled={pending}
                         onClick={() => onOpenChange(false)}
-                        className={SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("adminCommon.cancel")}
                     </button>
@@ -89,7 +85,11 @@ export function AdminConfirmDialog({
                         disabled={pending}
                         aria-busy={pending}
                         onClick={onConfirm}
-                        className={cn(tone === "danger" ? DANGER_PILL_CLASS : PRIMARY_PILL_CLASS)}
+                        className={cn(
+                            tone === "danger"
+                                ? buttonVariants({ variant: "danger" })
+                                : buttonVariants({ variant: "primary" }),
+                        )}
                     >
                         {pending && (
                             <Loader2

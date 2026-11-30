@@ -2,7 +2,7 @@ import { Trans, useTranslation } from "react-i18next";
 
 import { OnThisPageNav } from "@/components/common/OnThisPageNav.tsx";
 import { ABOUT_SECTION_IDS, type AboutSectionId } from "@/features/about/config/aboutPage.data";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 
 const JUMP_LINKS: readonly AboutSectionId[] = Object.values(ABOUT_SECTION_IDS);
 

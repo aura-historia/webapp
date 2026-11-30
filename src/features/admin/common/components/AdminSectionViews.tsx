@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChartColumn, List, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { FOCUS_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 
 export type AdminViewSection = "users" | "listing-sources" | "product-listings";
@@ -76,7 +75,7 @@ export function AdminSectionViews({
                                     active
                                         ? "bg-surface-raised font-medium text-ink shadow-ring"
                                         : "text-ink-secondary hover:text-ink",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 <Icon

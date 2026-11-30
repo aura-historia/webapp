@@ -7,7 +7,7 @@ import {
 } from "@/data/internal/notification/Notification.ts";
 import { isRestrictedImage } from "@/data/internal/product/ProductImageData.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import { HATCHED_PLACEHOLDER_CLASS } from "@/features/landing/components/common/ObjectCard.tsx";
+import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
 
 function initials(name: string): string {

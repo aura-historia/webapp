@@ -4,7 +4,6 @@ import {
     type ComparisonDefinition,
     getComparisonNav,
 } from "@/features/comparison/config/comparisonDefinition.ts";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import { cn } from "@/lib/utils.ts";
 
 /**
@@ -38,7 +37,7 @@ export function ComparisonJumpNav({ definition }: { readonly definition: Compari
                                 href={`#${item.id}`}
                                 className={cn(
                                     "flex min-h-11 items-center justify-between gap-4 text-[15px] transition-colors hover:text-ink sm:min-h-[52px] sm:text-body-sm sm:text-ink-secondary sm:hover:shadow-[inset_0_-1px_0_var(--ink)]",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {t(item.labelKey)}

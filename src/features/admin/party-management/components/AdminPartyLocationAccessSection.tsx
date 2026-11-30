@@ -3,15 +3,11 @@ import { useTranslation } from "react-i18next";
 import type { PartyLocationManager } from "@/data/internal/geography/PartyLocationManager.ts";
 import type { Party } from "@/data/internal/party/Party.ts";
 import {
-    ADMIN_DANGER_OUTLINE_CLASS,
     ADMIN_PAGE_SECTION_TITLE_CLASS,
     ADMIN_PANEL_CLASS,
-    ADMIN_ROW_ACTION_CLASS,
     ADMIN_SKELETON_CLASS,
     ADMIN_STRONG_TAG_CLASS,
     ADMIN_TAG_CLASS,
-    PRIMARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { AdminErrorLine } from "@/features/admin/partnership-management/components/AdminConflictNotice.tsx";
 import {
@@ -26,6 +22,7 @@ import {
     useSetPartyLocationManagementGrant,
 } from "../api/usePartyLocationManagers.ts";
 import { AdminConfirmDialog } from "./AdminConfirmDialog.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type GrantAction = {
     readonly user: AdminUserIdentity;
@@ -193,7 +190,7 @@ function PartyLocationManagerList({
                 <button
                     type="button"
                     onClick={() => managersQuery.refetch()}
-                    className={SMALL_SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                 >
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
@@ -226,7 +223,10 @@ function PartyLocationManagerList({
                         type="button"
                         disabled={managersQuery.isFetchingNextPage}
                         onClick={() => managersQuery.fetchNextPage()}
-                        className={cn(SMALL_SECONDARY_PILL_CLASS, "self-center")}
+                        className={cn(
+                            buttonVariants({ variant: "secondary", size: "sm" }),
+                            "self-center",
+                        )}
                     >
                         <span className="text-box-cap">
                             {managersQuery.isFetchingNextPage
@@ -282,7 +282,7 @@ function PartyLocationManagerItem({
                         disabled={disabled}
                         aria-label={t("adminParties.locationAccess.revokeFor", { user: name })}
                         onClick={onRevoke}
-                        className={ADMIN_ROW_ACTION_CLASS}
+                        className={buttonVariants({ variant: "secondary", size: "xs" })}
                     >
                         <span className="text-box-cap">
                             {t("adminParties.locationAccess.confirmRevokeButton")}
@@ -323,7 +323,7 @@ function SelectedUserAccess({
                 <button
                     type="button"
                     onClick={() => accessQuery.refetch()}
-                    className={SMALL_SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                 >
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
@@ -349,7 +349,7 @@ function SelectedUserAccess({
                     type="button"
                     disabled={disabled || accessQuery.isFetching}
                     onClick={() => onRequest(false)}
-                    className={cn(ADMIN_DANGER_OUTLINE_CLASS, "self-start")}
+                    className={cn(buttonVariants({ variant: "dangerOutline" }), "self-start")}
                 >
                     {t("adminParties.locationAccess.confirmRevokeButton")}
                 </button>
@@ -358,7 +358,7 @@ function SelectedUserAccess({
                     type="button"
                     disabled={disabled || accessQuery.isFetching}
                     onClick={() => onRequest(true)}
-                    className={cn(PRIMARY_PILL_CLASS, "self-start")}
+                    className={cn(buttonVariants({ variant: "primary" }), "self-start")}
                 >
                     {t("adminParties.locationAccess.confirmGrantButton")}
                 </button>

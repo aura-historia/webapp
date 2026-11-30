@@ -3,14 +3,11 @@ import { Trans, useTranslation } from "react-i18next";
 
 import { ABOUT_FAQ_ITEMS, ABOUT_SECTION_IDS } from "@/features/about/config/aboutPage.data";
 import { ABOUT_SPLIT_CLASS } from "@/features/about/lib/aboutStyles.ts";
-import { CONTACT_EMAIL } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { FaqItem } from "@/features/landing/components/faq-section/FAQSection.tsx";
 import { cn } from "@/lib/utils.ts";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 /** V — Questions: the shared accordion; closed answers stay in the markup for crawlers. */
 export function AboutFaqSection() {

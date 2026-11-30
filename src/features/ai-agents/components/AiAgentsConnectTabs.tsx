@@ -11,13 +11,10 @@ import {
     assistantPanelAnchor,
     DEFAULT_ASSISTANT,
 } from "@/features/ai-agents/config/aiAgentsPage.data.ts";
-import {
-    AI_AGENTS_DEV_TAG_CLASS,
-    AI_AGENTS_OUTLINE_BUTTON_CLASS,
-} from "@/features/ai-agents/lib/aiAgentsStyles.ts";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { AI_AGENTS_DEV_TAG_CLASS } from "@/features/ai-agents/lib/aiAgentsStyles.ts";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI"] as const;
 
@@ -100,7 +97,7 @@ function ComingSoon({
                             key={other.id}
                             type="button"
                             onClick={() => onSelect(other.id)}
-                            className={AI_AGENTS_OUTLINE_BUTTON_CLASS}
+                            className={buttonVariants({ variant: "secondary" })}
                         >
                             {other.name}
                             <ArrowRight
@@ -190,7 +187,7 @@ export function AiAgentsConnectTabs() {
                             onKeyDown={onKeyDown}
                             className={cn(
                                 "relative inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-pill px-[18px] text-sm font-medium whitespace-nowrap transition-shadow",
-                                NAV_FOCUS_CLASS,
+                                "focus-ring",
                                 isSelected
                                     ? "bg-ink text-surface"
                                     : "text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:shadow-[inset_0_0_0_1px_var(--ink)]",

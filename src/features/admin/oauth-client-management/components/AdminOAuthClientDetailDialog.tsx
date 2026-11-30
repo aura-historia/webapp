@@ -12,19 +12,15 @@ import { ACCESS_TOKEN_SCOPE_METADATA } from "@/data/internal/access-tokens/Acces
 import type { AdminOAuthClient } from "@/data/internal/admin/AdminOAuthClient.ts";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
 import {
-    ADMIN_DANGER_OUTLINE_CLASS,
     ADMIN_SKELETON_CLASS,
     ADMIN_TAG_CLASS,
-    DANGER_PILL_CLASS,
     MONO_LABEL_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminOAuthClient, useDeleteAdminOAuthClient } from "../api/useAdminOAuthClients.ts";
 import { formatAdminDateTime } from "../lib/formatAdminOAuthClientDate.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /**
  * An OAuth client's record dialog (board "Admin · OAuth client dialogs", details): metadata links,
@@ -86,7 +82,7 @@ export function AdminOAuthClientDetailDialog({
                 <button
                     type="button"
                     onClick={() => void query.refetch()}
-                    className={SMALL_SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                 >
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
@@ -172,7 +168,7 @@ export function AdminOAuthClientDetailDialog({
                     <button
                         type="button"
                         onClick={() => setConfirmDelete(true)}
-                        className={ADMIN_DANGER_OUTLINE_CLASS}
+                        className={buttonVariants({ variant: "dangerOutline" })}
                     >
                         {t("adminOAuthClients.actions.delete")}
                     </button>
@@ -182,7 +178,7 @@ export function AdminOAuthClientDetailDialog({
                             deletion.reset();
                             onEdit(client);
                         }}
-                        className={PRIMARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "primary" })}
                     >
                         {t("adminOAuthClients.actions.edit")}
                     </button>
@@ -245,7 +241,7 @@ export function AdminOAuthClientDetailDialog({
                             type="button"
                             disabled={deletion.isPending}
                             onClick={() => setConfirmDelete(false)}
-                            className={SECONDARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "secondary" })}
                         >
                             {t("adminCommon.cancel")}
                         </button>
@@ -254,7 +250,7 @@ export function AdminOAuthClientDetailDialog({
                             disabled={deletion.isPending}
                             aria-busy={deletion.isPending}
                             onClick={confirmDeletion}
-                            className={DANGER_PILL_CLASS}
+                            className={buttonVariants({ variant: "danger" })}
                         >
                             {deletion.isPending && (
                                 <Loader2

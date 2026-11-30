@@ -10,13 +10,8 @@ import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.ts
 import {
     ADMIN_LEGEND_CLASS,
     ADMIN_RAISED_FIELD_CLASS,
-    ADMIN_SMALL_PRIMARY_CLASS,
     FIELD_LABEL_CLASS,
-    FOCUS_CLASS,
     INLINE_ALERT_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { CURRENCIES } from "@/data/internal/common/Currency.ts";
 import { isSourceTextLanguage, SOURCE_TEXT_LANGUAGES } from "@/data/internal/common/Language.ts";
@@ -44,6 +39,7 @@ import { AdminProductListingAuctionFields } from "./AdminProductListingAuctionFi
 import { AdminProductListingImagesField } from "./AdminProductListingImagesField.tsx";
 import { FormField, FormFieldError, useLanguageNames } from "./AdminProductListingPresentation.tsx";
 import { AdminSegmentedControl } from "./AdminSegmentedControl.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** The listing as the draft's changes are measured against, and the version a save submits. */
 type DraftBase = {
@@ -191,7 +187,7 @@ export function AdminProductListingEditForm({
                             <button
                                 type="button"
                                 onClick={keepDraft}
-                                className={ADMIN_SMALL_PRIMARY_CLASS}
+                                className={buttonVariants({ variant: "primary", size: "sm" })}
                             >
                                 <span className="text-box-cap">
                                     {t("adminProductListings.actions.keepDraft")}
@@ -201,7 +197,7 @@ export function AdminProductListingEditForm({
                         <button
                             type="button"
                             onClick={discardDraft}
-                            className={SMALL_SECONDARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "secondary", size: "sm" })}
                         >
                             <span className="text-box-cap">
                                 {t("adminProductListings.actions.discardDraft")}
@@ -279,7 +275,7 @@ export function AdminProductListingEditForm({
                             type="button"
                             disabled={busy || !hasChanges || stale}
                             onClick={discardDraft}
-                            className={SECONDARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "secondary" })}
                         >
                             {t("adminProductListings.actions.resetDraft")}
                         </button>
@@ -287,7 +283,7 @@ export function AdminProductListingEditForm({
                             type="submit"
                             disabled={locked || stale || !hasChanges}
                             aria-busy={busy}
-                            className={PRIMARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "primary" })}
                         >
                             {busy && (
                                 <Loader2
@@ -623,7 +619,7 @@ function MoneyField({
                     aria-describedby={amountError ? `${amountId}-error` : undefined}
                     className={cn(
                         "h-11 min-w-0 rounded-l-md border-0 bg-transparent px-3 text-[15px] text-ink tabular-nums placeholder:text-ink-placeholder disabled:cursor-not-allowed",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                     // The upper bound is checked against the lower one, so a new lower bound
                     // revalidates it.

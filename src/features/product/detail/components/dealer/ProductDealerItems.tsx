@@ -14,6 +14,7 @@ import { ProductSectionHeading } from "@/features/product/detail/components/Prod
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
 import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 const HEADING_ID = "product-dealer-title";
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3", "skeleton-4"];
@@ -30,9 +31,7 @@ function DealerBand({ children }: { readonly children: ReactNode }) {
             aria-labelledby={HEADING_ID}
             className="bg-surface-raised py-12 shadow-[inset_0_1px_0_var(--color-line-subtle)] sm:pt-22 sm:pb-30"
         >
-            <div className="mx-auto w-full max-w-[calc(var(--container-content)+2*var(--page-gutter))] px-(--page-gutter)">
-                {children}
-            </div>
+            <div className={PAGE_COLUMN_CLASS}>{children}</div>
         </section>
     );
 }
@@ -55,7 +54,7 @@ export function ProductDealerItems({ source, excludeProductListingId }: ProductD
             to="/$lng/shops/$shopSlugId"
             params={(current) => ({ ...current, shopSlugId: source.slugId })}
             from="/$lng"
-            className="inline-flex min-h-11 items-center gap-1.5 self-start text-body-sm font-medium underline decoration-line-strong underline-offset-3 outline-none hover:text-brass-ink focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass"
+            className="inline-flex min-h-11 items-center gap-1.5 self-start text-body-sm font-medium underline decoration-line-strong underline-offset-3 hover:text-brass-ink focus-ring"
         >
             {t("shop.card.viewSource")}
             <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />

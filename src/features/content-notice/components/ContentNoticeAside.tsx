@@ -1,10 +1,10 @@
 import { Trans, useTranslation } from "react-i18next";
-import { CONTACT_EMAIL } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import {
     MONO_LABEL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/content-notice/lib/contentNoticeStyles.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 const STEPS = [
     { numeral: "I", key: "confirmation" },

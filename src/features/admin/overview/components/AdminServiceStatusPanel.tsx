@@ -1,6 +1,6 @@
 import { RefreshCw } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { ADMIN_SKELETON_CLASS, FOCUS_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_SKELETON_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useServiceStatus } from "@/features/service-status/hooks/useServiceStatus.ts";
 import {
     livenessState,
@@ -138,7 +138,7 @@ export function AdminServiceStatusPanel({ language }: { readonly language: strin
                         disabled={isChecking}
                         className={cn(
                             "inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-pill px-[18px] text-sm font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:enabled:bg-surface-sunken disabled:cursor-not-allowed disabled:opacity-60",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <RefreshCw

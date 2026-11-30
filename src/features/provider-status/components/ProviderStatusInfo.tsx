@@ -8,12 +8,11 @@ import type { ContentNoticeSearch } from "@/features/content-notice/lib/contentN
 import type { ProviderStatusScope } from "@/features/provider-status/lib/providerStatusLinks.ts";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
 const LINK_CLASS = cn(
     "text-ink underline decoration-line-strong underline-offset-3 transition-colors hover:text-oxblood hover:decoration-oxblood",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 const EYEBROW_CLASS =
     "font-mono text-[11px] leading-[1.4] tracking-[0.14em] text-ink-muted uppercase";
@@ -122,7 +121,7 @@ export function ProviderStatusInfo(props: ProviderStatusInfoProps) {
             onClick={desktop ? undefined : () => setOpen(true)}
             className={cn(
                 "group -m-[11px] inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill",
-                FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             <span
@@ -180,7 +179,7 @@ export function ProviderStatusInfo(props: ProviderStatusInfoProps) {
                             onClick={() => setOpen(false)}
                             className={cn(
                                 "-mt-1.5 -mr-2 inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface-sunken",
-                                FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             <X aria-hidden="true" className="size-4" strokeWidth={1.8} />
@@ -239,7 +238,7 @@ export function ProviderStatusInfo(props: ProviderStatusInfoProps) {
                                 onClick={() => setOpen(false)}
                                 className={cn(
                                     "-mr-2.5 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface-sunken",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 <X aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
@@ -257,7 +256,7 @@ export function ProviderStatusInfo(props: ProviderStatusInfoProps) {
                                 search={props.removalSearch}
                                 className={cn(
                                     "inline-flex min-h-12 items-center justify-center rounded-pill px-4 text-center text-button text-ink shadow-[inset_0_0_0_1px_var(--color-line-strong)]",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {removalLabel}
@@ -266,10 +265,7 @@ export function ProviderStatusInfo(props: ProviderStatusInfoProps) {
                                 to="/$lng/partner-program"
                                 params={true}
                                 from="/$lng"
-                                className={cn(
-                                    "inline-flex h-12 items-center justify-center rounded-pill bg-ink text-button text-surface",
-                                    FOCUS_CLASS,
-                                )}
+                                className={buttonVariants({ variant: "primary", size: "lg" })}
                             >
                                 {t("providerStatus.info.becomePartner")}
                             </Link>

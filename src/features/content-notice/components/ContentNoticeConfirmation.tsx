@@ -2,17 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { CONTACT_EMAIL } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import type { ContentNoticeSubmission } from "@/features/content-notice/components/ContentNoticeForm.tsx";
 import { ContentNoticeBackLink } from "@/features/content-notice/components/ContentNoticeBackLink.tsx";
-import {
-    FOCUS_CLASS,
-    MONO_LABEL_CLASS,
-    SECONDARY_BUTTON_CLASS,
-} from "@/features/content-notice/lib/contentNoticeStyles.ts";
+import { MONO_LABEL_CLASS } from "@/features/content-notice/lib/contentNoticeStyles.ts";
 import type { ContentNoticeTarget } from "@/features/content-notice/lib/contentNoticeTarget.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const REASON_KEYS = {
     PROVIDER_OPT_OUT: "providerOptOut",
@@ -70,7 +67,7 @@ export function ContentNoticeConfirmation({
                     tabIndex={-1}
                     className={cn(
                         "font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] text-balance sm:text-[clamp(44px,4.6vw,64px)] [&_em]:italic",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <Trans
@@ -132,7 +129,7 @@ export function ContentNoticeConfirmation({
                     to="/$lng/search"
                     params={true}
                     from="/$lng"
-                    className={SECONDARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "lg" })}
                 >
                     {t("contentNotice.confirmation.continue")}
                 </Link>

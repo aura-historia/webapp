@@ -11,13 +11,7 @@ import type {
 import { type AdminFact, AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
 import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInlineConfirm.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import {
-    ADMIN_DANGER_OUTLINE_CLASS,
-    ADMIN_SKELETON_CLASS,
-    FOCUS_CLASS,
-    PRIMARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_SKELETON_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
 import { cn } from "@/lib/utils.ts";
 import {
@@ -26,10 +20,11 @@ import {
 } from "../api/useAdminListingSources.ts";
 import { formatAdminDateTime } from "../lib/formatAdminListingSourceDate.ts";
 import { AdminSourceLocationDefaultSection } from "./AdminSourceLocationDefaultSection.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const LINK_CLASS = cn(
     "font-medium text-ink underline decoration-line-strong underline-offset-3 hover:decoration-current",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 /**
@@ -95,7 +90,7 @@ export function AdminListingSourceDetailDialog({
                 <button
                     type="button"
                     onClick={() => void detailQuery.refetch()}
-                    className={SMALL_SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                 >
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
@@ -149,14 +144,14 @@ export function AdminListingSourceDetailDialog({
                                 deleteSource.reset();
                                 setConfirmDelete(true);
                             }}
-                            className={ADMIN_DANGER_OUTLINE_CLASS}
+                            className={buttonVariants({ variant: "dangerOutline" })}
                         >
                             {t("adminListingSources.actions.delete")}
                         </button>
                         <button
                             type="button"
                             onClick={() => onEdit(source, referralConfiguration)}
-                            className={PRIMARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "primary" })}
                         >
                             {t("adminListingSources.actions.edit")}
                         </button>

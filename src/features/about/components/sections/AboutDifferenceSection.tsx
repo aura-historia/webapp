@@ -4,12 +4,8 @@ import { Trans, useTranslation } from "react-i18next";
 
 import { ABOUT_SECTION_IDS } from "@/features/about/config/aboutPage.data";
 import { ABOUT_SPLIT_CLASS, ABOUT_TEXT_LINK_CLASS } from "@/features/about/lib/aboutStyles.ts";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V"] as const;
@@ -92,7 +88,7 @@ export function AboutDifferenceSection() {
                 to="/$lng/compare/barnebys"
                 params={true}
                 from="/$lng"
-                className={cn(ABOUT_TEXT_LINK_CLASS, "gap-2.5 text-[15px]", NAV_FOCUS_CLASS)}
+                className={cn(ABOUT_TEXT_LINK_CLASS, "gap-2.5 text-[15px]", "focus-ring")}
             >
                 {t("aboutPage.difference.comparisonLink")}
                 <ArrowRight className="size-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />

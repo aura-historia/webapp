@@ -11,13 +11,8 @@ import {
     getQueryTerms,
     useSearchFilterCriteria,
 } from "@/features/saved-searches/hooks/useSearchFilterCriteria.ts";
-import {
-    FOCUS_CLASS,
-    GHOST_PILL_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type Props = {
     readonly filter: UserSearchFilter;
@@ -43,7 +38,7 @@ function FilterNameLink({
             to="/$lng/me/search-filter/$filterId"
             params={(current) => ({ ...current, filterId: filter.id })}
             from="/$lng"
-            className={cn("group min-w-0 self-start rounded-xs", FOCUS_CLASS)}
+            className={cn("group min-w-0 self-start rounded-xs", "focus-ring")}
         >
             <h3
                 id={`search-filter-${filter.id}`}
@@ -108,7 +103,10 @@ export function SearchFilterCard({
                     onClick={() =>
                         updateFilter.mutate({ id: filter.id, patch: { state: "INACTIVE_BY_USER" } })
                     }
-                    className={cn(SECONDARY_PILL_CLASS, "h-10 px-3 text-[13px] sm:pr-3.5 sm:pl-3")}
+                    className={cn(
+                        buttonVariants({ variant: "secondary" }),
+                        "h-10 px-3 text-[13px] sm:pr-3.5 sm:pl-3",
+                    )}
                 >
                     <Pause aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
                     <span className="hidden sm:inline">{t("searchFilters.deactivate")}</span>
@@ -140,7 +138,7 @@ export function SearchFilterCard({
                         })
                     }
                     className={cn(
-                        GHOST_PILL_CLASS,
+                        buttonVariants({ variant: "ghost" }),
                         "-ml-2.5 h-10 px-2.5 text-[13px] font-normal",
                         filter.notifications ? "text-ink" : "text-ink-muted",
                     )}
@@ -161,7 +159,7 @@ export function SearchFilterCard({
                         from="/$lng"
                         className={cn(
                             "inline-flex min-h-11 items-center gap-1.5 rounded-xs px-2 text-sm font-medium hover:text-brass-light",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <span className="sm:hidden">
@@ -250,7 +248,7 @@ export function SearchFilterRestingRow({
                         params={true}
                         from="/$lng"
                         className={cn(
-                            PRIMARY_PILL_CLASS,
+                            buttonVariants({ variant: "primary" }),
                             "h-10 bg-oxblood px-4 text-[13px] text-on-oxblood",
                         )}
                     >
@@ -263,7 +261,10 @@ export function SearchFilterRestingRow({
                         onClick={() =>
                             updateFilter.mutate({ id: filter.id, patch: { state: "ACTIVE" } })
                         }
-                        className={cn(PRIMARY_PILL_CLASS, "h-10 pr-4 pl-3 text-[13px]")}
+                        className={cn(
+                            buttonVariants({ variant: "primary" }),
+                            "h-10 pr-4 pl-3 text-[13px]",
+                        )}
                     >
                         <Play aria-hidden="true" className="size-[13px]" strokeWidth={1.8} />
                         {t("searchFilters.resume")}

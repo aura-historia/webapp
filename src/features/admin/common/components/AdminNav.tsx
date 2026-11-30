@@ -25,7 +25,6 @@ import {
     DropdownMenuLabel,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu.tsx";
-import { FOCUS_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 
 export type AdminSectionRoute =
@@ -192,7 +191,7 @@ export function AdminNavRail() {
                                         activeProps={{}}
                                         className={cn(
                                             "flex min-h-11 items-center gap-3 rounded-md px-3 text-sm",
-                                            FOCUS_CLASS,
+                                            "focus-ring",
                                             isActive
                                                 ? "bg-surface-raised font-medium text-ink shadow-ring"
                                                 : "text-ink-secondary hover:bg-surface-sunken hover:text-ink",
@@ -233,7 +232,7 @@ export function AdminNavMenu() {
                 <DropdownMenuTrigger
                     className={cn(
                         "group flex h-16 w-full cursor-pointer items-center gap-3 text-left",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <span className="flex min-w-0 flex-1 flex-col gap-1">

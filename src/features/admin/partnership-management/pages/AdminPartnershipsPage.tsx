@@ -21,7 +21,6 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { SECONDARY_PILL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { formatAdminDay } from "@/features/admin/party-management/lib/adminDates.ts";
 import { useAdminPartnerships } from "../api/useAdminPartnerships.ts";
 import { AdminPartnershipDetailDialog } from "../components/AdminPartnershipDetailDialog.tsx";
@@ -29,6 +28,7 @@ import {
     type AdminPartnershipRouteSearch,
     adminPartnershipFiltersOf,
 } from "../lib/adminPartnershipSearch.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const COLUMNS =
     "minmax(0, 2.4fr) minmax(0, 0.7fr) minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 0.8fr) 16px";
@@ -88,7 +88,7 @@ export function AdminPartnershipsPage({
                 <button
                     type="button"
                     onClick={() => query.refetch()}
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("adminCommon.retry")}
                 </button>
@@ -108,7 +108,7 @@ export function AdminPartnershipsPage({
                     <button
                         type="button"
                         onClick={() => setFilters({})}
-                        className={SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("adminCommon.filters.clearSearch")}
                     </button>

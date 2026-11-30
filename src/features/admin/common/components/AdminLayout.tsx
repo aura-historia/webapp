@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { AdminNavMenu, AdminNavRail } from "@/features/admin/common/components/AdminNav.tsx";
-import { PAGE_COLUMN_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 /** The admin frame: a grouped section rail beside the page from 1024px, a section menu above it below. */
 export function AdminLayout({ children }: { readonly children: ReactNode }) {

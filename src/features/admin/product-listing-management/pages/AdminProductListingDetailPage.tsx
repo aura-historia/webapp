@@ -11,8 +11,6 @@ import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.ts
 import {
     ADMIN_PANEL_CLASS,
     ADMIN_SKELETON_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminProductListingDetail } from "@/data/internal/product/AdminProductListing.ts";
@@ -26,6 +24,7 @@ import { AdminProductListingEditForm } from "../components/AdminProductListingEd
 import { AdminProductListingLifecycleAction } from "../components/AdminProductListingLifecycleAction.tsx";
 import { lifecycleTone, UtcDateTime } from "../components/AdminProductListingPresentation.tsx";
 import { toHttpUrl } from "../lib/adminProductListingForm.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** Responses after which previously loaded data must no longer be shown. */
 const ACCESS_LOSS_REASONS = new Set<AdminProductListingErrorReason>([
@@ -78,7 +77,7 @@ export function AdminProductListingDetailPage({
                 <Link
                     to="/$lng/admin/product-listings"
                     params={{ lng: language }}
-                    className={PRIMARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "primary" })}
                 >
                     {t("adminProductListings.actions.allListings")}
                 </Link>
@@ -86,7 +85,7 @@ export function AdminProductListingDetailPage({
                     <button
                         type="button"
                         onClick={() => listingQuery.refetch()}
-                        className={SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("adminCommon.retry")}
                     </button>
@@ -132,7 +131,7 @@ export function AdminProductListingDetailPage({
                                 }}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={SECONDARY_PILL_CLASS}
+                                className={buttonVariants({ variant: "secondary" })}
                             >
                                 {t("adminProductListings.actions.publicPage")}
                                 <ArrowUpRight

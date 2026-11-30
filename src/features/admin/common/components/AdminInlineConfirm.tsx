@@ -1,12 +1,8 @@
 import { Loader2 } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import {
-    ADMIN_SMALL_DANGER_CLASS,
-    ADMIN_SMALL_PRIMARY_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /**
  * An inline confirmation that replaces its trigger (board "Admin · States"): a one-line question on
@@ -63,7 +59,7 @@ export function AdminInlineConfirm({
                     type="button"
                     onClick={onCancel}
                     disabled={pending}
-                    className={SMALL_SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                 >
                     <span className="text-box-cap">{t("adminCommon.cancel")}</span>
                 </button>
@@ -73,7 +69,9 @@ export function AdminInlineConfirm({
                     disabled={pending}
                     aria-busy={pending}
                     className={
-                        tone === "danger" ? ADMIN_SMALL_DANGER_CLASS : ADMIN_SMALL_PRIMARY_CLASS
+                        tone === "danger"
+                            ? buttonVariants({ variant: "danger", size: "sm" })
+                            : buttonVariants({ variant: "primary", size: "sm" })
                     }
                 >
                     {pending && (

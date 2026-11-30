@@ -7,20 +7,16 @@ import { useUnseenNotificationCount } from "@/features/notification-center/hooks
 import { cn } from "@/lib/utils.ts";
 import { LocaleSwitch } from "./LocaleSwitch.tsx";
 import { MemberAvatar } from "./MemberAvatar.tsx";
-import {
-    CONTACT_EMAIL,
-    NAV_FOCUS_CLASS,
-    SITE_SECTION_LINKS,
-    type SiteSectionId,
-} from "./navigationConfig.ts";
+import { SITE_SECTION_LINKS, type SiteSectionId } from "./navigationConfig.ts";
 import { NavSearchField } from "./NavSearchField.tsx";
 import { SiteSectionLink } from "./SiteSectionLink.tsx";
 import type { NavigationViewer } from "./useNavigationViewer.ts";
 import { Wordmark } from "./Wordmark.tsx";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 const SHORTCUT_CLASS = cn(
     "flex min-h-11 items-center justify-between text-base text-ink transition-colors hover:text-brass",
-    NAV_FOCUS_CLASS,
+    "focus-ring",
 );
 
 interface MobileMenuProps {
@@ -96,7 +92,7 @@ export function MobileMenu({
                             onClick={close}
                             className={cn(
                                 "mr-auto inline-flex min-h-11 items-center rounded-xs",
-                                NAV_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             <Wordmark label={t("header.wordmark")} className="h-[33px]" />
@@ -105,7 +101,7 @@ export function MobileMenu({
                             aria-label={t("header.closeMenu")}
                             className={cn(
                                 "inline-flex size-11 cursor-pointer items-center justify-center rounded-pill text-ink",
-                                NAV_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             <X aria-hidden="true" className="size-[22px]" strokeWidth={1.7} />
@@ -132,7 +128,7 @@ export function MobileMenu({
                                                 className={cn(
                                                     "flex min-h-15 items-center gap-4 border-b border-line transition-colors hover:text-ink",
                                                     isActive ? "text-ink" : "text-ink-secondary",
-                                                    NAV_FOCUS_CLASS,
+                                                    "focus-ring",
                                                 )}
                                             >
                                                 <span className="flex-1 font-serif text-[28px] leading-[1.1]">
@@ -230,7 +226,7 @@ export function MobileMenu({
                                     }}
                                     className={cn(
                                         "flex min-h-11 cursor-pointer items-center text-[15px] text-ink-muted transition-colors hover:text-ink",
-                                        NAV_FOCUS_CLASS,
+                                        "focus-ring",
                                     )}
                                 >
                                     {t("header.signOut")}
@@ -249,7 +245,7 @@ export function MobileMenu({
                                     data-theme="light"
                                     className={cn(
                                         "flex h-13 items-center justify-center rounded-pill bg-surface text-base font-medium text-ink",
-                                        NAV_FOCUS_CLASS,
+                                        "focus-ring",
                                     )}
                                 >
                                     {t("header.createAccount")}
@@ -262,7 +258,7 @@ export function MobileMenu({
                                     onClick={close}
                                     className={cn(
                                         "flex h-13 items-center justify-center rounded-pill text-base text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
-                                        NAV_FOCUS_CLASS,
+                                        "focus-ring",
                                     )}
                                 >
                                     {t("header.signIn")}
@@ -276,7 +272,7 @@ export function MobileMenu({
                                 href={`mailto:${CONTACT_EMAIL}`}
                                 className={cn(
                                     "self-start text-body-sm text-ink-secondary transition-colors hover:text-brass",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {CONTACT_EMAIL}

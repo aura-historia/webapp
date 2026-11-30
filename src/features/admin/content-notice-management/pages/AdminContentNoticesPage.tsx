@@ -31,7 +31,7 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { ADMIN_TAG_CLASS, SECONDARY_PILL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { formatAdminTimestamp } from "@/features/admin/party-management/lib/adminDates.ts";
 import { cn, formatShortDate, formatTime } from "@/lib/utils.ts";
 import { Flag } from "lucide-react";
@@ -49,6 +49,7 @@ import {
     type AdminContentNoticeRouteSearch,
     adminContentNoticeFiltersOf,
 } from "../lib/adminContentNoticeSearch.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const COLUMNS = "minmax(0, 2.4fr) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 0.9fr) 16px";
 
@@ -131,13 +132,21 @@ export function AdminContentNoticesPage({
     if (error && notices.length === 0) {
         content = filterRejected ? (
             <AdminStatePanel tone="error" title={t("adminContentNotices.errors.filterRejected")}>
-                <button type="button" onClick={resetFilters} className={SECONDARY_PILL_CLASS}>
+                <button
+                    type="button"
+                    onClick={resetFilters}
+                    className={buttonVariants({ variant: "secondary" })}
+                >
                     {t("adminCommon.filters.clearSearch")}
                 </button>
             </AdminStatePanel>
         ) : (
             <AdminStatePanel tone="error" title={t("adminContentNotices.loadFailed")}>
-                <button type="button" onClick={() => refetch()} className={SECONDARY_PILL_CLASS}>
+                <button
+                    type="button"
+                    onClick={() => refetch()}
+                    className={buttonVariants({ variant: "secondary" })}
+                >
                     {t("adminCommon.retry")}
                 </button>
             </AdminStatePanel>
@@ -154,7 +163,11 @@ export function AdminContentNoticesPage({
                 )}
             >
                 {hasFilters && (
-                    <button type="button" onClick={resetFilters} className={SECONDARY_PILL_CLASS}>
+                    <button
+                        type="button"
+                        onClick={resetFilters}
+                        className={buttonVariants({ variant: "secondary" })}
+                    >
                         {t("adminCommon.filters.clearSearch")}
                     </button>
                 )}

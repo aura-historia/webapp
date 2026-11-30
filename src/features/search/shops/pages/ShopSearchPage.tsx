@@ -2,13 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { Trans, useTranslation } from "react-i18next";
 import type { ShopSearchFilterArguments } from "@/data/internal/search/ShopSearchFilterArguments.ts";
 import { MobileAppBar } from "@/features/app-shell/components/navigation/MobileAppBar.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { ScrollToTopButton } from "@/features/search/common/components/ScrollToTopButton.tsx";
 import { SearchTypeTabs } from "@/features/search/common/components/SearchTypeTabs.tsx";
 import { ShopSearchResults } from "@/features/search/shops/components/ShopSearchResults.tsx";
 
 const TEXT_LINK_CLASS =
-    "inline-flex min-h-11 items-center self-start text-sm font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
+    "inline-flex min-h-11 items-center self-start text-sm font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink focus-ring";
 
 type ShopSearchPageProps = {
     readonly searchArgs: ShopSearchFilterArguments;

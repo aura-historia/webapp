@@ -6,7 +6,6 @@ import { LANGUAGES } from "@/data/internal/common/Language.ts";
 import { UNIT_SYSTEMS, type UnitSystem } from "@/data/internal/common/UnitSystem.ts";
 import {
     FIELD_MESSAGE_CLASS,
-    FOCUS_CLASS,
     LABEL_CLASS,
 } from "@/features/account-management/lib/accountStyles.ts";
 import {
@@ -22,7 +21,7 @@ const UNIT_DETAILS: Record<UnitSystem, string> = {
 
 const PICKER_TRIGGER_CLASS = cn(
     "flex min-h-12 w-full min-w-0 items-center gap-2 rounded-md py-2 pr-3 pl-3.5 text-left text-[15px] text-ink shadow-field data-[state=open]:shadow-[inset_0_0_0_1.5px_var(--ink)]",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 /** Language, currency and unit options for the preference fields, in the current language. */

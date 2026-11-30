@@ -1,0 +1,83 @@
+# Shared Components
+
+The shared layer every feature builds from. Before you write a button, a field, a panel, a hook
+or a class string, look here; if it is listed, use it. If a second feature needs something that
+lives in a feature, move it here (see `docs/architecture-guidelines.md`) instead of importing it
+across features or copying it. Keep this list current: add an entry in the change that adds or
+promotes a shared module, and remove it in the change that deletes one.
+
+The look of each component is set by the Aura Historia Design System (see
+`docs/design-guidelines.md`). Do not restyle a shared component from a feature; change it here,
+together with the design system.
+
+## Styling primitives
+
+| Name | Where | Use |
+| --- | --- | --- |
+| `focus-ring` | Tailwind utility, `src/styles.css` | The brass keyboard focus ring (2px solid `brass`, 3px offset, on `:focus-visible`). Put it on every interactive element. Do not restate the outline utilities or define a `FOCUS_CLASS` constant. |
+| `PAGE_COLUMN_CLASS` | `src/lib/ui/layoutClasses.ts` | The page column: content width plus the page gutter. Add the page's own padding with `cn(PAGE_COLUMN_CLASS, "pt-8 pb-24")`. |
+| `HATCHED_PLACEHOLDER_CLASS` | `src/lib/ui/layoutClasses.ts` | The hatched ground behind a missing or hidden object photo. |
+| `cn` | `src/lib/utils.ts` | Class composition; knows the design-system type styles, radii and shadows, so overrides win. |
+
+## Actions
+
+| Name | Where | Use |
+| --- | --- | --- |
+| `Button`, `buttonVariants` | `src/components/ui/button.tsx` | Every pill and icon button. Variants `primary` (ink, one per view), `secondary` (hairline), `danger` (oxblood, confirms a destructive action), `dangerOutline` (opens a destructive confirmation), `ghost`, `link`, `icon` (round, needs an `aria-label`); sizes `xs` 36px, `sm` 40px, `md` 44px (default), `lg` 48px, `xl` 50px. `pending` and `pendingLabel` for work the reader waits for (see "Pending actions" in `docs/design-guidelines.md`). `asChild` gives a router `Link` the look; `buttonVariants({ variant, size })` returns the classes for an element that cannot render `Button`. |
+| `CopyTextButton` | `src/components/common/CopyTextButton.tsx` | Copy a text to the clipboard: "Copied" for two seconds, the text selected and an error toast when the clipboard is refused. |
+| `ToggleBellIcon` | `src/components/common/ToggleBellIcon.tsx` | The bell of every notification-alert toggle. |
+
+Do not alias `buttonVariants(...)` in a constant: call it where the class is used, or render
+`Button`. A constant is kept only where it adds a rule the slice shares, such as the full-width
+form buttons in `authStyles.ts`, `accountStyles.ts`, `contentNoticeStyles.ts` and
+`oauthConsentStyles.ts`, or the consent banner's minimum width; in new code use `Button`.
+
+## Layout and editorial
+
+| Name | Where | Use |
+| --- | --- | --- |
+| `SectionHeading`, `HEADLINE_COMPONENTS` | `src/components/common/SectionHeading.tsx` | The editorial opener: mono eyebrow, serif headline with its closing phrase in `<em>` (pass `HEADLINE_COMPONENTS` to `<Trans>`), optional intro. |
+| `LandingSection` | `src/components/common/LandingSection.tsx` | A full-bleed chapter: ground, gutter, section padding and content column, for landing, marketing and comparison pages. |
+| `OnThisPageNav` | `src/components/common/OnThisPageNav.tsx` | The "On this page" row that closes an ink hero. |
+| `ListLoaderRow` | `src/components/common/ListLoaderRow.tsx` | The row under every infinite list: spinner while loading, then the oxblood check. |
+| `PasswordPolicyChecklist` | `src/components/common/PasswordPolicyChecklist.tsx` | The live password policy under a new-password field. |
+
+## Primitives (`src/components/ui`)
+
+Radix-based primitives restyled to the design system: `dialog`, `alert-dialog`, `drawer` (the
+bottom sheet below 768px), `popover`, `dropdown-menu`, `select`, `tooltip`, `collapsible`,
+`multi-select`, `tag-input`, `input-otp`, `label`, `form` (react-hook-form bindings), `calendar`,
+`carousel`, `timeline`. Floating surfaces share one frame; see "Floating surfaces" in
+`docs/design-guidelines.md`.
+
+Still carrying pre-redesign styling, so a redesigned page cannot use them yet (#1424): `badge`,
+`skeleton`, `spinner`, `checkbox`, `progress`, `src/components/typography/H1.tsx`.
+
+## Hooks (`src/hooks/common`)
+
+| Name | Use |
+| --- | --- |
+| `useClientNow(refreshKey)` | The clock, read after mount and on each refresh key; `null` during server render so markup stays deterministic. |
+| `useMediaQuery(query)` | Whether a media query matches; `false` until mounted. Behaviour only; use CSS for layout. |
+| `useRetainedDialogValue` | Keeps what a dialog shows while it animates closed, then releases it. |
+| `useApiError` | Maps an API error to a translated message. |
+| `useTypewriter` | Types and deletes example queries in turn. |
+
+## Helpers (`src/lib`)
+
+| Name | Where | Use |
+| --- | --- | --- |
+| `CONTACT_EMAIL` | `src/lib/contact.ts` | The public contact address. |
+| `outboundLinkRel(affiliate)` | `src/lib/ui/outboundLinkRel.ts` | The `rel` of a link to a provider's site. |
+| `keepTouchKeyboardClosed`, `hasFinePointer` | `src/lib/ui/touchKeyboard.ts` | `onOpenAutoFocus` for dialogs whose first field is a text input. |
+| `SONNER_TOASTER_PROPS` | `src/lib/ui/sonnerToasterConfig.ts` | The toaster's configuration. |
+
+## Not shared yet
+
+Issue #1424 tracks the components that are still rebuilt per feature. Until they land, reuse the
+nearest existing feature component, do not add another copy, and do not invent a shared version
+outside that issue's order of work: the form field kit (`Input`, `Textarea`, `Field`),
+`Checkbox` / `CheckboxCard`, `MonoLabel`, restyled `Skeleton` and `Spinner`, `StatePanel` /
+`ErrorState`, `ConfirmDialog`, `InlineAlert`, `PageHeader` / `SectionNavLayout`,
+`useInfiniteScroll`, `ListingImage`, `useCopyToClipboard`, `StatusMark`, `ResponsivePopover`,
+the admin `EntityPicker` and `LoadMoreButton`, and `ApiRequestError`.

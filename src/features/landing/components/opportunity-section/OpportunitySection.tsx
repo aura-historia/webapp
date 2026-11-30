@@ -1,12 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { HERO_SEARCH_ID } from "@/features/landing/components/hero-section/HeroSearch.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { cn } from "@/lib/utils.ts";
@@ -144,7 +140,7 @@ export function OpportunitySection() {
                     data-theme="light"
                     className={cn(
                         "inline-flex h-13 items-center justify-center gap-2.5 rounded-pill bg-surface px-[22px] text-base font-medium text-ink transition-opacity hover:opacity-90 sm:h-12 sm:self-start sm:text-[15px]",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {t("landingPage.opportunity.cta")}

@@ -24,16 +24,13 @@ import {
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    ADMIN_TAG_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useAdminOAuthClients } from "../api/useAdminOAuthClients.ts";
 import { AdminOAuthClientDetailDialog } from "../components/AdminOAuthClientDetailDialog.tsx";
 import { AdminOAuthClientFormDialog } from "../components/AdminOAuthClientFormDialog.tsx";
 import { hasAdminOAuthClientFilters } from "../lib/adminOAuthClientSearch.ts";
 import { formatAdminDay } from "../lib/formatAdminOAuthClientDate.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const LEDGER_COLUMNS = "minmax(0,1.8fr) minmax(0,2fr) minmax(0,0.8fr) 16px";
 const VISIBLE_SCOPES = 2;
@@ -60,7 +57,11 @@ export function AdminOAuthClientsPage({
         setFormOpen(true);
     };
     const createAction = (
-        <button type="button" onClick={openCreate} className={PRIMARY_PILL_CLASS}>
+        <button
+            type="button"
+            onClick={openCreate}
+            className={buttonVariants({ variant: "primary" })}
+        >
             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
             {t("adminOAuthClients.actions.create")}
         </button>
@@ -73,7 +74,7 @@ export function AdminOAuthClientsPage({
                 <button
                     type="button"
                     onClick={() => void query.refetch()}
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("adminCommon.retry")}
                 </button>
@@ -87,7 +88,7 @@ export function AdminOAuthClientsPage({
                 <button
                     type="button"
                     onClick={() => onFiltersChange({})}
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("adminCommon.filters.clearSearch")}
                 </button>

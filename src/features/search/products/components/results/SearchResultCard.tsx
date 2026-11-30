@@ -23,11 +23,9 @@ import {
     formatEvidenceDistance,
 } from "@/features/geography/lib/formatGeography.ts";
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
 const IMAGE_BUTTON_CLASS = cn(
     "inline-flex size-9 cursor-pointer items-center justify-center rounded-pill disabled:cursor-default",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 /**
  * The photo link fills a clipping box, so its own outline would be hidden; the box draws the ring
@@ -182,7 +180,7 @@ function SearchResultCardComponent({
                                 to="/$lng/me/search-filter/$filterId"
                                 params={(current) => ({ ...current, filterId: matchedFilterId })}
                                 from="/$lng"
-                                className={cn(BADGE_CLASS, FOCUS_CLASS)}
+                                className={cn(BADGE_CLASS, "focus-ring")}
                             >
                                 {t("product.searchFilter.matchedBadge")}
                             </Link>
@@ -245,7 +243,7 @@ function SearchResultCardComponent({
                         title={provider}
                         className={cn(
                             "inline-flex min-h-5 min-w-0 max-w-full font-mono text-tag tracking-[0.14em] text-ink-muted uppercase hover:text-brass-ink",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <span className="truncate">{provider}</span>
@@ -255,7 +253,7 @@ function SearchResultCardComponent({
                 <ProductListingLink
                     productListingTitleSlugId={product.productListingTitleSlugId}
                     onClick={handleProductClick}
-                    className={cn("group rounded-xs", FOCUS_CLASS)}
+                    className={cn("group rounded-xs", "focus-ring")}
                 >
                     <h3 className="line-clamp-2 font-serif text-[15px] leading-[1.25] font-normal group-hover:underline group-hover:underline-offset-3 sm:text-[17px]">
                         {title}
@@ -312,7 +310,7 @@ function SearchResultCardComponent({
                     onClick={handleProductClick}
                     className={cn(
                         "hidden min-h-11 flex-1 items-center text-meta font-medium hover:text-brass-ink sm:inline-flex",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {t("product.details")}
@@ -324,7 +322,7 @@ function SearchResultCardComponent({
                         rel={outboundLinkRel(product.viewLink?.affiliate ?? false)}
                         className={cn(
                             "inline-flex min-h-11 flex-1 items-center gap-1.5 text-meta font-medium hover:text-brass-ink sm:flex-none sm:justify-end",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("product.toMerchant")}

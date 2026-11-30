@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils.ts";
-import { PAGE_COLUMN_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 const ROW_IDS = ["row-1", "row-2", "row-3", "row-4"] as const;
 const BAR = "rounded-xs bg-surface-sunken";

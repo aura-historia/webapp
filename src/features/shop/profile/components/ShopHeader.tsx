@@ -6,9 +6,9 @@ import { NonPartnerNotice } from "@/features/provider-status/components/NonPartn
 import { PartnerBadge } from "@/features/provider-status/components/PartnerBadge.tsx";
 import { ContentNoticeReportLink } from "@/features/content-notice/components/ContentNoticeReportLink.tsx";
 import { contentNoticeSearchForProvider } from "@/features/content-notice/lib/contentNoticeSearch.ts";
-import { SHOP_FOCUS_CLASS } from "@/features/shop/profile/lib/shopStyles.ts";
 import { outboundLinkRel } from "@/lib/ui/outboundLinkRel.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type ShopHeaderProps = {
     readonly shop: PublicListingSource;
@@ -96,9 +96,8 @@ export function ShopHeader({ shop }: ShopHeaderProps) {
                         target="_blank"
                         rel={outboundLinkRel(shop.viewLink?.affiliate ?? false)}
                         className={cn(
-                            "inline-flex h-12 items-center justify-center gap-2.5 rounded-pill bg-ink px-6 text-button text-surface transition-colors hover:bg-oxblood hover:text-on-oxblood",
-                            "md:h-13 md:whitespace-nowrap",
-                            SHOP_FOCUS_CLASS,
+                            buttonVariants({ variant: "primary", size: "lg" }),
+                            "md:h-13",
                         )}
                     >
                         {t("shop.header.visitWebsite")}
@@ -127,7 +126,7 @@ export function ShopHeader({ shop }: ShopHeaderProps) {
                             search={{ create: true, provider: shop.slugId }}
                             className={cn(
                                 "inline-flex min-h-6 items-center gap-1 text-ink underline decoration-line-strong underline-offset-3 transition-colors hover:text-oxblood hover:decoration-oxblood",
-                                SHOP_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {t("shop.header.partner.apply")}

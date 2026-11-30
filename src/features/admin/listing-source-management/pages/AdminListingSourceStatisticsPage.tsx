@@ -45,13 +45,12 @@ import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.ts
 import {
     ADMIN_PANEL_CLASS,
     ADMIN_SKELETON_CLASS,
-    FOCUS_CLASS,
     MONO_LABEL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminListingSourceOverview } from "../api/useAdminListingSourceOverview.ts";
 import { DEFAULT_ADMIN_LISTING_SOURCE_FILTERS } from "../lib/adminListingSourceSearch.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** Rows a breakdown shows before "Show all". */
 const COLLAPSED_ROWS = 8;
@@ -96,7 +95,7 @@ function DirectoryLink({
             to="/$lng/admin/listing-sources"
             params={{ lng: language }}
             search={{ ...DEFAULT_ADMIN_LISTING_SOURCE_FILTERS, ...filter }}
-            className={cn(className, FOCUS_CLASS)}
+            className={cn(className, "focus-ring")}
         >
             {children}
         </Link>
@@ -291,7 +290,10 @@ function Breakdown({
                     aria-expanded={expanded}
                     aria-controls={listId}
                     onClick={() => setExpanded((open) => !open)}
-                    className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
+                    className={cn(
+                        buttonVariants({ variant: "secondary", size: "sm" }),
+                        "self-start",
+                    )}
                 >
                     <span className="text-box-cap">
                         {expanded ? t("adminStatistics.listingSources.showFewer") : showAllLabel}

@@ -9,14 +9,11 @@ import {
     SOCIAL_LINKS,
 } from "@/features/app-shell/components/footer/Footer.data.ts";
 import { LocaleSwitch } from "@/features/app-shell/components/navigation/LocaleSwitch.tsx";
-import {
-    CONTACT_EMAIL,
-    NAV_FOCUS_CLASS,
-} from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import { Wordmark } from "@/features/app-shell/components/navigation/Wordmark.tsx";
 import { cn } from "@/lib/utils.ts";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
-const LINK_CLASS = cn("rounded-xs transition-colors hover:text-brass", NAV_FOCUS_CLASS);
+const LINK_CLASS = cn("rounded-xs transition-colors hover:text-brass", "focus-ring");
 
 function FooterLink({ link }: { readonly link: FooterLinkConfig }) {
     const { t } = useTranslation();
@@ -78,7 +75,7 @@ function FooterLinkGroup({
                 onClick={onToggle}
                 className={cn(
                     "flex min-h-14 w-full cursor-pointer items-center justify-between font-mono text-eyebrow tracking-[0.16em] text-ink uppercase md:hidden",
-                    NAV_FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 {title}

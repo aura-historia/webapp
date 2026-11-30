@@ -1,10 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import {
-    FOCUS_CLASS,
-    PRIMARY_BUTTON_CLASS,
-} from "@/features/content-notice/lib/contentNoticeStyles.ts";
+import { PRIMARY_BUTTON_CLASS } from "@/features/content-notice/lib/contentNoticeStyles.ts";
 import type { ContentNoticeTarget } from "@/features/content-notice/lib/contentNoticeTarget.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -22,7 +19,7 @@ export function ContentNoticeBackLink({
             ? PRIMARY_BUTTON_CLASS
             : cn(
                   "-mt-3 mb-2 inline-flex min-h-11 items-center gap-1.5 self-start text-sm text-ink-secondary hover:text-ink",
-                  FOCUS_CLASS,
+                  "focus-ring",
               );
     const content = (
         <>

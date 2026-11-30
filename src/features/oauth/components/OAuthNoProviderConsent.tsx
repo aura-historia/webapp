@@ -4,7 +4,7 @@ import { Trans, useTranslation } from "react-i18next";
 import type { OAuthConsentClient } from "@/data/internal/oauth/OAuthClient.ts";
 import type { PartnerApplication } from "@/data/internal/partner-application/OwnPartnershipApplication.ts";
 import { Spinner } from "@/components/ui/spinner.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { OAuthAuthorizeClientSummary } from "@/features/oauth/components/OAuthAuthorizeClientSummary.tsx";
 import {
     OAuthAuthorizePageContainer,

@@ -9,12 +9,9 @@ import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecor
 import {
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_SKELETON_CLASS,
-    ADMIN_SMALL_DANGER_OUTLINE_CLASS,
     ADMIN_STRONG_TAG_CLASS,
     ADMIN_TAG_CLASS,
-    FOCUS_CLASS,
     MONO_LABEL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
 import { cn } from "@/lib/utils.ts";
@@ -27,6 +24,7 @@ import { adminUserDisplayName } from "./AdminUserPicker.tsx";
 import { AdminUserProfileForm } from "./AdminUserProfileForm.tsx";
 import { AdminUserRoleForm } from "./AdminUserRoleForm.tsx";
 import { AdminUserTierForm } from "./AdminUserTierForm.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /**
  * One account in a dialog (board "Admin · User account"): profile, role and tier, the security
@@ -103,7 +101,7 @@ export function AdminUserDetailDialog({
                     <button
                         type="button"
                         onClick={() => void user.refetch()}
-                        className={SMALL_SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary", size: "sm" })}
                     >
                         <span className="text-box-cap">{t("adminCommon.retry")}</span>
                     </button>
@@ -225,7 +223,7 @@ function AdminUserDetails({
                                 current
                                     ? "font-medium text-ink shadow-[inset_0_-2px_0_var(--oxblood)]"
                                     : "text-ink-secondary",
-                                FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {t(TAB_LABEL_KEYS[key])}
@@ -337,7 +335,7 @@ function AccountMeta({ account }: { readonly account: AdminUserAccount }) {
                     aria-label={copied ? t("adminCommon.copied") : t("adminUsers.detail.copyId")}
                     className={cn(
                         "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-sm text-ink-muted hover:bg-surface-sunken hover:text-ink",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {copied ? (
@@ -411,7 +409,10 @@ function DeleteBlock({
                         onAsk();
                         setConfirming(true);
                     }}
-                    className={cn(ADMIN_SMALL_DANGER_OUTLINE_CLASS, "self-start")}
+                    className={cn(
+                        buttonVariants({ variant: "dangerOutline", size: "sm" }),
+                        "self-start",
+                    )}
                 >
                     <span className="text-box-cap">{t("adminUsers.actions.delete")}</span>
                 </button>

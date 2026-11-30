@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { Trans } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 
 /** An empty or error state in a hairline panel (board "Partner dashboard · States"). */

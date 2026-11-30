@@ -13,13 +13,13 @@ import {
 } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
 import { useDeleteUserAccount } from "@/features/account-management/hooks/useDeleteUserAccount.ts";
-import { CARD_CLASS, FOCUS_CLASS } from "@/features/account-management/lib/accountStyles.ts";
+import { CARD_CLASS } from "@/features/account-management/lib/accountStyles.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { cn } from "@/lib/utils.ts";
 
 const DIALOG_BUTTON_CLASS = cn(
     "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-pill text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 export function DeleteAccountForm() {
@@ -67,7 +67,7 @@ export function DeleteAccountForm() {
                 onClick={() => setOpen(true)}
                 className={cn(
                     "inline-flex h-12 w-full shrink-0 cursor-pointer items-center justify-center rounded-pill px-[22px] text-button text-oxblood shadow-[inset_0_0_0_1.5px_var(--oxblood)] sm:w-auto",
-                    FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 {t("account.deleteAccount.deleteButton")}

@@ -10,19 +10,12 @@ import type {
 import { AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
 import {
-    ADMIN_DANGER_OUTLINE_CLASS,
     ADMIN_INSET_CLASS,
     ADMIN_RAISED_FIELD_CLASS,
-    ADMIN_ROW_ACTION_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_SKELETON_CLASS,
-    ADMIN_SMALL_PRIMARY_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    FOCUS_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useAdminListingSource } from "@/features/admin/listing-source-management/api/useAdminListingSources.ts";
@@ -40,11 +33,12 @@ import {
     useRevokeAdminPartnershipMembership,
 } from "../api/useAdminPartnerships.ts";
 import { AdminConflictNotice, AdminErrorLine } from "./AdminConflictNotice.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const MAX_ID_LENGTH = 128;
 /** 44px pills with the 13px label the insets use. */
-const INSET_PRIMARY_CLASS = cn(PRIMARY_PILL_CLASS, "px-4 text-meta");
-const INSET_SECONDARY_CLASS = cn(SECONDARY_PILL_CLASS, "px-4 text-meta");
+const INSET_PRIMARY_CLASS = cn(buttonVariants({ variant: "primary" }), "px-4 text-meta");
+const INSET_SECONDARY_CLASS = cn(buttonVariants({ variant: "secondary" }), "px-4 text-meta");
 
 /**
  * Members, source grants and dissolution of one partnership (board "Admin · Partnership").
@@ -107,7 +101,7 @@ export function AdminPartnershipDetailDialog({
                     <button
                         type="button"
                         onClick={() => detailQuery.refetch()}
-                        className={SMALL_SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary", size: "sm" })}
                     >
                         <span className="text-box-cap">{t("adminCommon.retry")}</span>
                     </button>
@@ -308,7 +302,7 @@ function ReferenceRows({
                                 disabled={disabled}
                                 aria-label={revokeLabel(id)}
                                 onClick={() => setAsking(id)}
-                                className={ADMIN_ROW_ACTION_CLASS}
+                                className={buttonVariants({ variant: "secondary", size: "xs" })}
                             >
                                 <span className="text-box-cap">
                                     {t("adminPartnerships.actions.revoke")}
@@ -350,7 +344,7 @@ function RowConfirm({
                     type="button"
                     disabled={pending}
                     onClick={onCancel}
-                    className={cn(ADMIN_ROW_ACTION_CLASS, "px-3")}
+                    className={cn(buttonVariants({ variant: "secondary", size: "xs" }), "px-3")}
                 >
                     <span className="text-box-cap">{t("adminCommon.cancel")}</span>
                 </button>
@@ -361,7 +355,7 @@ function RowConfirm({
                     onClick={onConfirm}
                     className={cn(
                         "inline-flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-oxblood px-3 text-meta font-medium text-on-oxblood disabled:cursor-not-allowed disabled:opacity-45",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <span className="text-box-cap">{t("adminPartnerships.actions.revoke")}</span>
@@ -601,7 +595,7 @@ function SourcesInset({ partnership }: { readonly partnership: AdminPartnershipD
                         type="button"
                         disabled={pending}
                         onClick={() => void run("grant")}
-                        className={ADMIN_SMALL_PRIMARY_CLASS}
+                        className={buttonVariants({ variant: "primary", size: "sm" })}
                     >
                         <span className="text-box-cap">
                             {t("adminPartnerships.actions.grantSource")}
@@ -611,7 +605,7 @@ function SourcesInset({ partnership }: { readonly partnership: AdminPartnershipD
                         type="button"
                         disabled={pending}
                         onClick={() => void run("revoke")}
-                        className={SMALL_SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary", size: "sm" })}
                     >
                         <span className="text-box-cap">
                             {t("adminPartnerships.actions.revokeSource")}
@@ -724,7 +718,7 @@ function DissolveBlock({
                     dissolve.reset();
                     setConfirming(true);
                 }}
-                className={ADMIN_DANGER_OUTLINE_CLASS}
+                className={buttonVariants({ variant: "dangerOutline" })}
             >
                 {t("adminPartnerships.actions.dissolve")}
             </button>

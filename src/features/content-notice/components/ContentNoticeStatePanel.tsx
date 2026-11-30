@@ -1,14 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { Link2, Trash2 } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
-import { CONTACT_EMAIL } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import {
-    PRIMARY_BUTTON_CLASS,
-    SECONDARY_BUTTON_CLASS,
-} from "@/features/content-notice/lib/contentNoticeStyles.ts";
+import { PRIMARY_BUTTON_CLASS } from "@/features/content-notice/lib/contentNoticeStyles.ts";
 import type { ContentNoticeTargetKind } from "@/features/content-notice/lib/contentNoticeTarget.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const PANEL_CLASS =
     "flex flex-col items-center gap-4 rounded-card px-6 py-12 text-center shadow-[inset_0_0_0_1px_var(--line)] sm:px-10";
@@ -37,7 +35,10 @@ export function ContentNoticeTargetGone({ kind }: { readonly kind: ContentNotice
                 to="/$lng/search"
                 params={true}
                 from="/$lng"
-                className={cn(SECONDARY_BUTTON_CLASS, "h-11 px-[22px] text-sm")}
+                className={cn(
+                    buttonVariants({ variant: "secondary", size: "lg" }),
+                    "h-11 px-[22px] text-sm",
+                )}
             >
                 {t("contentNotice.notFound.search")}
             </Link>
@@ -73,7 +74,10 @@ export function ContentNoticeMissingTarget() {
                     search={{ q: "" }}
                     params={true}
                     from="/$lng"
-                    className={cn(SECONDARY_BUTTON_CLASS, "h-11 px-[22px] text-sm")}
+                    className={cn(
+                        buttonVariants({ variant: "secondary", size: "lg" }),
+                        "h-11 px-[22px] text-sm",
+                    )}
                 >
                     {t("contentNotice.missing.searchProviders")}
                 </Link>

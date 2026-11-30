@@ -24,14 +24,12 @@ import {
     ADMIN_PANEL_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_SKELETON_CLASS,
-    ADMIN_SMALL_PRIMARY_CLASS,
-    FOCUS_CLASS,
     MONO_LABEL_CLASS,
-    SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminOverview } from "../api/useAdminOverview.ts";
 import { AdminServiceStatusPanel } from "../components/AdminServiceStatusPanel.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type Format = (value: number) => string;
 
@@ -130,7 +128,7 @@ function TotalTile({
                 className={cn(
                     // Every tile keeps padding on both sides, so its content never meets the edge.
                     "group flex h-full flex-col gap-2.5 px-4 py-[18px] hover:bg-surface-raised md:px-7 md:py-6",
-                    FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 <span className={cn(MONO_LABEL_CLASS, "flex items-center justify-between gap-2")}>
@@ -410,7 +408,10 @@ function OverviewContent({
                                     <Link
                                         to="/$lng/admin/content-notices"
                                         params={{ lng: language }}
-                                        className={cn(ADMIN_SMALL_PRIMARY_CLASS, "h-9 px-3.5")}
+                                        className={cn(
+                                            buttonVariants({ variant: "primary", size: "sm" }),
+                                            "h-9 px-3.5",
+                                        )}
                                     >
                                         <span className="text-box-cap">
                                             {t("adminOverview.contentNotices.review")}
@@ -455,7 +456,10 @@ function OverviewContent({
                                     <Link
                                         to="/$lng/admin/partnership-applications"
                                         params={{ lng: language }}
-                                        className={cn(ADMIN_SMALL_PRIMARY_CLASS, "h-9 px-3.5")}
+                                        className={cn(
+                                            buttonVariants({ variant: "primary", size: "sm" }),
+                                            "h-9 px-3.5",
+                                        )}
                                     >
                                         <span className="text-box-cap">
                                             {t("adminOverview.applications.review")}
@@ -566,7 +570,7 @@ export function AdminOverviewPage({ language }: { readonly language: string }) {
                 <button
                     type="button"
                     onClick={() => void overviewQuery.refetch()}
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("adminCommon.retry")}
                 </button>

@@ -5,11 +5,10 @@ import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import type { SearchResultData } from "@/data/internal/search/SearchResultData.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { SaveSearchButton } from "@/features/saved-searches/components/SaveSearchButton.tsx";
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
 import {
-    RESULT_SECONDARY_BUTTON_CLASS,
     ResultStatePanel,
     SearchResultCardSkeleton,
 } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
@@ -18,6 +17,7 @@ import { GeographySearchError } from "@/features/search/products/lib/searchError
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { formatGeographicDistance } from "@/features/geography/lib/formatGeography.ts";
 import { parseSearchDistance, type SearchLocation } from "@/data/internal/search/SearchLocation.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type SearchResultsProps = {
     readonly searchFilters: SearchFilterArguments;
@@ -102,7 +102,7 @@ export function SearchResults({
                 <button
                     type="button"
                     onClick={() => changeLocation(undefined)}
-                    className={RESULT_SECONDARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("search.location.reset")}
                 </button>
@@ -134,7 +134,7 @@ export function SearchResults({
                 <button
                     type="button"
                     onClick={() => refetch()}
-                    className={RESULT_SECONDARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("search.messages.error.retry")}
                 </button>
@@ -175,7 +175,7 @@ export function SearchResults({
                     <button
                         type="button"
                         onClick={() => changeLocation({ ...distanceLocation, radius: wider })}
-                        className={RESULT_SECONDARY_BUTTON_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("search.location.noResults.widen", {
                             distance: formatGeographicDistance(wider, i18n.language, t),
@@ -185,7 +185,7 @@ export function SearchResults({
                 <button
                     type="button"
                     onClick={() => changeLocation(undefined)}
-                    className={RESULT_SECONDARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("search.location.noResults.removeDistance")}
                 </button>
@@ -215,7 +215,7 @@ export function SearchResults({
                 <button
                     type="button"
                     onClick={onResetFilters}
-                    className={RESULT_SECONDARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("search.resetAllFilters")}
                 </button>

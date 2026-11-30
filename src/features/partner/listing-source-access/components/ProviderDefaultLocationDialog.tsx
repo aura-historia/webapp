@@ -8,7 +8,6 @@ import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@/compone
 import type { PartyLocation } from "@/data/internal/geography/PartyLocation.ts";
 import type { SourceLocationDefault } from "@/data/internal/geography/SourceLocationDefault.ts";
 import {
-    DANGER_PILL_CLASS,
     DIALOG_CONTENT_CLASS,
     DIALOG_DESCRIPTION_CLASS,
     DIALOG_TITLE_CLASS,
@@ -16,9 +15,6 @@ import {
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
     INLINE_ALERT_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { formatPartyLocationPlace } from "@/features/party-locations/lib/partyLocationSummary.ts";
 import {
@@ -44,6 +40,7 @@ import {
     useProviderLocationDefault,
 } from "../api/useProviderLocationDefault.ts";
 import { useOperatorLocations } from "../api/useOperatorLocations.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 export type ProviderDefaultLocationDialogMode =
     | { readonly kind: "assign"; readonly locationId: string }
@@ -249,7 +246,11 @@ function AccessEnded({ onDone }: { readonly onDone: () => void }) {
             <p className="text-body-sm text-ink-secondary">
                 {t(`partnerListingSources.defaultLocation.accessEndedDescription`)}
             </p>
-            <button type="button" onClick={onDone} className={SECONDARY_PILL_CLASS}>
+            <button
+                type="button"
+                onClick={onDone}
+                className={buttonVariants({ variant: "secondary" })}
+            >
                 {t("partnerDashboard.close")}
             </button>
         </div>
@@ -296,7 +297,11 @@ function StaleBlock({
                 {message}
             </p>
             <div className="flex flex-wrap justify-end gap-2">
-                <button type="button" onClick={onDiscard} className={SMALL_SECONDARY_PILL_CLASS}>
+                <button
+                    type="button"
+                    onClick={onDiscard}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
+                >
                     {discardLabel}
                 </button>
                 {onKeep && (
@@ -304,7 +309,7 @@ function StaleBlock({
                         type="button"
                         onClick={onKeep}
                         className={cn(
-                            SMALL_SECONDARY_PILL_CLASS,
+                            buttonVariants({ variant: "secondary", size: "sm" }),
                             "bg-ink text-surface shadow-none hover:enabled:bg-ink",
                         )}
                     >
@@ -345,7 +350,7 @@ function Footer({
                     type="button"
                     onClick={onCancel}
                     disabled={pending}
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t(`partnerListingSources.defaultLocation.actions.cancel`)}
                 </button>
@@ -354,7 +359,11 @@ function Footer({
                     onClick={onConfirm}
                     disabled={disabled}
                     aria-busy={pending}
-                    className={danger ? DANGER_PILL_CLASS : PRIMARY_PILL_CLASS}
+                    className={
+                        danger
+                            ? buttonVariants({ variant: "danger" })
+                            : buttonVariants({ variant: "primary" })
+                    }
                 >
                     {pending
                         ? t(`partnerListingSources.defaultLocation.actions.saving`)

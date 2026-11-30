@@ -8,12 +8,11 @@ import type { ApplicationListingSource } from "@/data/internal/partner-applicati
 import {
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    FOCUS_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useApplicationListingSourceSearch } from "../api/useApplicationListingSourceSearch.ts";
 import { ApplicationTile } from "./PartnerApplicationRow.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const STATE_ROW_CLASS =
     "flex min-h-13 items-center justify-between gap-3 rounded-md bg-surface px-3.5 py-3 text-body-sm shadow-ring";
@@ -46,7 +45,7 @@ export function ApplicationListingSourceField({
                     {t("partnerApplications.search.error")}
                     <button
                         type="button"
-                        className={SMALL_SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary", size: "sm" })}
                         onClick={() => refetch()}
                     >
                         <span className="text-box-cap">{t("partnerDashboard.tryAgain")}</span>
@@ -78,7 +77,7 @@ export function ApplicationListingSourceField({
                                 type="button"
                                 className={cn(
                                     "flex min-h-13 w-full cursor-pointer flex-col justify-center gap-0.5 border-b border-line-subtle px-3.5 py-2 text-left hover:bg-surface-sunken",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                                 onClick={() => {
                                     onChange(source);
@@ -124,7 +123,7 @@ export function ApplicationListingSourceField({
                     </span>
                     <button
                         type="button"
-                        className={cn(SMALL_SECONDARY_PILL_CLASS, "h-9")}
+                        className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "h-9")}
                         onClick={() => onChange(null)}
                     >
                         <span className="text-box-cap">

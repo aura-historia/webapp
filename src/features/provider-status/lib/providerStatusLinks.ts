@@ -1,9 +1,9 @@
 import type { TFunction } from "i18next";
 import { env } from "@/env.ts";
-import { CONTACT_EMAIL } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import { getProductListingPath } from "@/features/product/catalog/lib/productListingUrl.ts";
 import { getShopProfilePath } from "@/features/shop/profile/lib/shopProfileUrl.ts";
 import { localizeUrl } from "@/i18n/routing.ts";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 export type ProviderStatusScope = "listing" | "provider";
 
