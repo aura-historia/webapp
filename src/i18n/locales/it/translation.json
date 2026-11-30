@@ -5691,7 +5691,7 @@
     "loading": "Caricamento dei fornitori accessibili.",
     "loadError": "Non è stato possibile verificare l’accesso ai fornitori. I permessi potrebbero essere cambiati. Riprovi.",
     "heading": "I tuoi <em>fornitori.</em>",
-    "lead": "I fornitori per cui il tuo account può inviare annunci. Usa l’ID di un fornitore nell’API o quando colleghi il tuo negozio.",
+    "lead": "I fornitori per cui il tuo account può inviare annunci. Usa l’ID di un fornitore nell’API o quando colleghi il tuo negozio, e scegli la sede a cui appartengono i suoi annunci.",
     "applyForAnother": "Richiedi un altro fornitore",
     "withAccess": "Con accesso",
     "count_one": "{{count}} fornitore",
@@ -5704,11 +5704,122 @@
     "idCopied": "ID del fornitore copiato.",
     "idCopyError": "Non è stato possibile copiare l'ID del fornitore. Selezionalo e copialo manualmente.",
     "publicPage": "Pagina pubblica",
-    "accessNote": "L’accesso non è proprietà: comparire qui non ti rende proprietario né partner del fornitore, e non ti consente di modificarne i dati.",
+    "accessNote": "L’accesso non è proprietà: comparire qui non ti rende proprietario né partner del fornitore, e non ti consente di modificarne i dati. Per impostare una sede predefinita serve anche l’appartenenza alla partnership dell’organizzazione che lo gestisce.",
     "loadErrorHeading": "Accesso <em>non verificato.</em>",
     "emptyHeading": "Ancora nessun <em>fornitore.</em>",
     "emptyDescription": "Non hai ancora accesso ad alcun fornitore. Un accesso precedente potrebbe essere stato revocato.",
-    "viewApplications": "Vedi richieste"
+    "viewApplications": "Vedi richieste",
+    "defaultLocation": {
+      "label": "Sede predefinita",
+      "loading": "Caricamento della sede predefinita.",
+      "loadError": "Impossibile caricare la sede predefinita.",
+      "choose": "Scegli una sede",
+      "retiredLabel": "{{label}} · Dismessa",
+      "locationUnavailable": "Dettagli della sede non caricati",
+      "menuTitle": "Sedi attive",
+      "menuAria": "Sede predefinita di {{name}}",
+      "noDefault": "Nessuna sede predefinita",
+      "locationsError": "Impossibile caricare le sedi.",
+      "manageLocations": "Aggiungi o modifica sedi",
+      "addLocation": "Aggiungi una sede",
+      "statements": "Cosa vale",
+      "stated": "vale",
+      "notStated": "non vale",
+      "edit": "Modifica",
+      "editAria": "Modifica cosa vale per {{name}}",
+      "statement": {
+        "advertisedInventory": "Oggetti offerti qui",
+        "businessAssociation": "Sede dell’azienda"
+      },
+      "effect": {
+        "none": "Nessuna predefinita: gli annunci non ricevono geografia da questo fornitore.",
+        "inherits": "Gli annunci di questo fornitore compaiono in questa sede quando si cerca per luogo.",
+        "noInventory": "Gli annunci non compaiono qui: è selezionato solo «L’azienda ha sede qui».",
+        "retired": "Questa sede è dismessa e non fornisce geografia. Non è stato scelto nulla al suo posto: scegli un’altra sede o rimuovi la predefinita.",
+        "unknown": "Lo stato della sede non è riconosciuto, quindi il suo effetto sulla geografia degli annunci non può essere mostrato."
+      },
+      "note": {
+        "defaultTitle": "Sede predefinita",
+        "default": "Una delle sedi attive dell’organizzazione che lo gestisce. Gli annunci vi compaiono solo se è selezionato «Gli oggetti sono offerti da qui».",
+        "businessTitle": "Un indirizzo commerciale non dice dove sono gli oggetti",
+        "business": "«L’azienda ha sede qui» registra solo l’indirizzo dell’azienda. Non viene scelto nulla al posto tuo; una sede dismessa resta finché non la cambi."
+      },
+      "dialog": {
+        "eyebrow": "{{name}} · Sede predefinita",
+        "assignTitle": "Imposta la sede predefinita",
+        "replaceTitle": "Cambia la sede predefinita",
+        "applicabilityTitle": "Modifica cosa vale",
+        "clearTitle": "Rimuovere la sede predefinita?",
+        "clearRetiredTitle": "Rimuovere il riferimento dismesso?",
+        "assignLead": "Seleziona cosa vale per questa sede per {{name}}.",
+        "replaceLead": "Per la nuova sede non è ancora selezionato nulla: seleziona ciò che vale. I risultati di ricerca si aggiornano poco dopo il salvataggio.",
+        "applicabilityLead": "Modifica cosa vale per la sede attuale. La sede resta la stessa.",
+        "clearLead": "{{name}} non avrà più una sede predefinita.",
+        "clearRetiredLead": "{{name}} rimanda ancora a una sede dismessa.",
+        "clearBody": "Gli annunci di questo fornitore perdono la geografia data da questa sede. Non viene scelta un’altra sede; puoi impostarne di nuovo una predefinita in qualsiasi momento.",
+        "clearRetiredBody": "La sede dismessa non fornisce già alcuna geografia. La rimozione elimina il riferimento; non viene scelta un’altra sede.",
+        "chosen": "Sede scelta",
+        "current": "Sede attuale",
+        "status": {
+          "active": "Attiva",
+          "retired": "Dismessa"
+        },
+        "statementsLegend": "Cosa vale per questa sede",
+        "statementsHelp": "Seleziona tutto ciò che vale. Possono valere entrambe.",
+        "advertisedInventoryDescription": "Gli annunci di questo fornitore compaiono in questa sede quando si cerca per luogo.",
+        "businessAssociationDescription": "Registra l’indirizzo dell’azienda. Da solo, non mostra annunci qui.",
+        "evidenceLabel": "Dove è indicato?",
+        "advertisedInventoryHelp": "Ad esempio, una pagina del tuo sito che mostra il tuo inventario.",
+        "businessAssociationHelp": "Ad esempio, le tue note legali.",
+        "businessOnly": "Se è selezionato solo «L’azienda ha sede qui», gli annunci non compaiono in questa sede.",
+        "neither": "Se non selezioni nulla, la sede viene salvata, ma gli annunci non vi compaiono.",
+        "revision": "Revisione {{revision}}",
+        "advertisedInventoryLabel": "Gli oggetti sono offerti da qui",
+        "businessAssociationLabel": "L’azienda ha sede qui"
+      },
+      "actions": {
+        "cancel": "Annulla",
+        "saving": "Salvataggio…",
+        "assign": "Imposta sede predefinita",
+        "replace": "Sostituisci sede",
+        "saveApplicability": "Salva",
+        "clear": "Rimuovi predefinita",
+        "keepDraft": "Mantieni la mia bozza",
+        "discardDraft": "Scarta la mia bozza",
+        "reviewLatest": "Usa la versione più recente"
+      },
+      "stale": {
+        "changed": "Questa predefinita è stata modificata altrove ed è ora alla revisione {{revision}}. Non è stato salvato nulla. Mantieni la bozza per salvarla sulla nuova versione, oppure scartala.",
+        "clearChanged": "Questa predefinita è stata modificata altrove ed è ora alla revisione {{revision}}. Non è stato rimosso nulla. Usa la versione più recente per confermare di nuovo, oppure annulla.",
+        "applicabilityUnavailable": "La predefinita non rimanda più alla stessa sede attiva, quindi qui non si può modificare cosa vale. Scarta la bozza e controlla la versione più recente sulla scheda.",
+        "alreadyCleared": "La predefinita è già stata rimossa. Non c’è più nulla da rimuovere."
+      },
+      "assignUnsupported": "La predefinita attuale contiene dati salvati che questa app non può mostrare. Cambiare sede li rimuove.",
+      "applicabilityUnsupported": "Alcuni dati salvati non possono essere mostrati. Le voci che lasci invariate li mantengono; modificare una voce li sostituisce.",
+      "noChanges": "Non ci sono modifiche da salvare.",
+      "validation": {
+        "evidenceRequired": "Indica dove è dichiarato.",
+        "evidenceInvalid": "Usa una sola riga di massimo 2048 byte.",
+        "locationInactive": "La sede scelta non è più attiva. Chiudi questa finestra e scegli un’altra sede."
+      },
+      "errors": {
+        "forbidden": "Non puoi impostare la sede predefinita di questo fornitore. Servono l’appartenenza alla partnership dell’organizzazione che lo gestisce e l’accesso al fornitore.",
+        "missing": "Questo fornitore non è più disponibile per il tuo account.",
+        "locationUnavailable": "La sede scelta non è più attiva o non appartiene all’organizzazione che gestisce questo fornitore. Le sedi attuali sono state caricate; scegli di nuovo.",
+        "conflict": "La predefinita è cambiata o la sede scelta non è più attiva. La versione più recente è stata caricata; controllala prima di riprovare.",
+        "invalid": "Controlla i campi «Dove è indicato?» e riprova.",
+        "unavailable": "Le sedi predefinite non sono temporaneamente disponibili. Riprova tra poco.",
+        "requestFailed": "Impossibile completare la richiesta. Riprova."
+      },
+      "accessEndedHeading": "Non puoi più <em>impostare questa predefinita.</em>",
+      "accessEndedDescription": "Il tuo accesso a questo fornitore o alla partnership dell’organizzazione è terminato. La predefinita mostrata prima è stata rimossa da questa pagina.",
+      "success": {
+        "assigned": "Sede predefinita impostata. I risultati di ricerca si aggiorneranno a breve.",
+        "replaced": "Sede predefinita sostituita. I risultati di ricerca si aggiorneranno a breve.",
+        "applicability": "Salvato. I risultati di ricerca si aggiorneranno a breve.",
+        "cleared": "Sede predefinita rimossa. I risultati di ricerca si aggiorneranno a breve."
+      }
+    }
   },
   "ownListingSources": {
     "moreAvailable": "Sono disponibili altri fornitori. Questo elenco non è ancora completo.",

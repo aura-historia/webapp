@@ -5691,7 +5691,7 @@
     "loading": "Cargando proveedores accesibles.",
     "loadError": "No se pudo verificar el acceso a los proveedores. Es posible que los permisos hayan cambiado. Inténtelo de nuevo.",
     "heading": "Sus <em>proveedores.</em>",
-    "lead": "Los proveedores para los que su cuenta puede enviar anuncios. Use el ID de un proveedor en la API o al conectar su tienda.",
+    "lead": "Los proveedores para los que su cuenta puede enviar anuncios. Use el ID de un proveedor en la API o al conectar su tienda, y elija la ubicación a la que pertenecen sus anuncios.",
     "applyForAnother": "Solicitar otro proveedor",
     "withAccess": "Con acceso",
     "count_one": "{{count}} proveedor",
@@ -5704,11 +5704,122 @@
     "idCopied": "ID del proveedor copiado.",
     "idCopyError": "No se pudo copiar el ID del proveedor. Selecciónelo y cópielo manualmente.",
     "publicPage": "Página pública",
-    "accessNote": "Acceso no es propiedad: aparecer aquí no le convierte en propietario ni socio del proveedor, ni le permite editar sus datos.",
+    "accessNote": "Acceso no es propiedad: aparecer aquí no le convierte en propietario ni socio del proveedor, ni le permite editar sus datos. Para fijar una ubicación predeterminada también necesita ser miembro de la asociación de la organización que lo opera.",
     "loadErrorHeading": "No se pudo <em>verificar el acceso.</em>",
     "emptyHeading": "Aún no hay <em>proveedores.</em>",
     "emptyDescription": "Aún no tiene acceso a ningún proveedor. Es posible que se haya revocado un acceso anterior.",
-    "viewApplications": "Ver solicitudes"
+    "viewApplications": "Ver solicitudes",
+    "defaultLocation": {
+      "label": "Ubicación predeterminada",
+      "loading": "Cargando la ubicación predeterminada.",
+      "loadError": "No se pudo cargar la ubicación predeterminada.",
+      "choose": "Elegir una ubicación",
+      "retiredLabel": "{{label}} · Retirada",
+      "locationUnavailable": "Detalles de la ubicación no cargados",
+      "menuTitle": "Ubicaciones activas",
+      "menuAria": "Ubicación predeterminada de {{name}}",
+      "noDefault": "Sin ubicación predeterminada",
+      "locationsError": "No se pudieron cargar las ubicaciones.",
+      "manageLocations": "Añadir o cambiar ubicaciones",
+      "addLocation": "Añadir una ubicación",
+      "statements": "Lo que se aplica",
+      "stated": "se aplica",
+      "notStated": "no se aplica",
+      "edit": "Editar",
+      "editAria": "Editar lo que se aplica a {{name}}",
+      "statement": {
+        "advertisedInventory": "Objetos ofrecidos aquí",
+        "businessAssociation": "Sede de la empresa"
+      },
+      "effect": {
+        "none": "Sin predeterminada: los anuncios no reciben geografía de este proveedor.",
+        "inherits": "Los anuncios de este proveedor se muestran en esta ubicación cuando se busca por lugar.",
+        "noInventory": "Los anuncios no se muestran aquí: solo está marcada «La empresa tiene su sede aquí».",
+        "retired": "Esta ubicación está retirada y no aporta geografía. No se eligió nada en su lugar: elija otra ubicación o quite la predeterminada.",
+        "unknown": "El estado de la ubicación no se reconoce, por lo que no se puede mostrar su efecto en la geografía de los anuncios."
+      },
+      "note": {
+        "defaultTitle": "Ubicación predeterminada",
+        "default": "Una de las ubicaciones activas de la organización que lo opera. Los anuncios solo se muestran allí si está marcada «Los objetos se ofrecen desde aquí».",
+        "businessTitle": "Una dirección comercial no indica dónde están los objetos",
+        "business": "«La empresa tiene su sede aquí» solo registra la dirección de la empresa. No se elige nada por usted; una ubicación retirada se mantiene hasta que la cambie."
+      },
+      "dialog": {
+        "eyebrow": "{{name}} · Ubicación predeterminada",
+        "assignTitle": "Fijar la ubicación predeterminada",
+        "replaceTitle": "Cambiar la ubicación predeterminada",
+        "applicabilityTitle": "Editar lo que se aplica",
+        "clearTitle": "¿Quitar la ubicación predeterminada?",
+        "clearRetiredTitle": "¿Quitar la referencia retirada?",
+        "assignLead": "Marque lo que se aplica a esta ubicación para {{name}}.",
+        "replaceLead": "La nueva ubicación aún no tiene nada marcado: marque lo que corresponda. Los resultados de búsqueda se actualizan poco después de guardar.",
+        "applicabilityLead": "Cambie lo que se aplica a la ubicación actual. La ubicación sigue siendo la misma.",
+        "clearLead": "{{name}} no tendrá ubicación predeterminada.",
+        "clearRetiredLead": "{{name}} todavía apunta a una ubicación retirada.",
+        "clearBody": "Los anuncios de este proveedor pierden la geografía que les daba esta ubicación. No se elige otra ubicación; puede fijar una predeterminada de nuevo en cualquier momento.",
+        "clearRetiredBody": "La ubicación retirada ya no aporta geografía. Quitarla elimina la referencia; no se elige otra ubicación.",
+        "chosen": "Ubicación elegida",
+        "current": "Ubicación actual",
+        "status": {
+          "active": "Activa",
+          "retired": "Retirada"
+        },
+        "statementsLegend": "¿Qué se aplica a esta ubicación?",
+        "statementsHelp": "Marque todo lo que corresponda. Pueden aplicarse ambas.",
+        "advertisedInventoryDescription": "Los anuncios de este proveedor se muestran en esta ubicación cuando se busca por lugar.",
+        "businessAssociationDescription": "Registra la dirección de la empresa. Por sí solo, no muestra anuncios aquí.",
+        "evidenceLabel": "¿Dónde se indica?",
+        "advertisedInventoryHelp": "Por ejemplo, una página de su sitio web que muestre su inventario.",
+        "businessAssociationHelp": "Por ejemplo, su aviso legal.",
+        "businessOnly": "Si solo está marcada «La empresa tiene su sede aquí», los anuncios no se muestran en esta ubicación.",
+        "neither": "Si no marca nada, la ubicación se guarda, pero los anuncios no se muestran allí.",
+        "revision": "Revisión {{revision}}",
+        "advertisedInventoryLabel": "Los objetos se ofrecen desde aquí",
+        "businessAssociationLabel": "La empresa tiene su sede aquí"
+      },
+      "actions": {
+        "cancel": "Cancelar",
+        "saving": "Guardando…",
+        "assign": "Fijar ubicación predeterminada",
+        "replace": "Sustituir ubicación",
+        "saveApplicability": "Guardar",
+        "clear": "Quitar predeterminada",
+        "keepDraft": "Mantener mi borrador",
+        "discardDraft": "Descartar mi borrador",
+        "reviewLatest": "Usar la versión más reciente"
+      },
+      "stale": {
+        "changed": "Esta predeterminada se cambió en otro lugar y ahora es la revisión {{revision}}. No se guardó nada. Mantenga su borrador para guardarlo sobre la nueva versión, o descártelo.",
+        "clearChanged": "Esta predeterminada se cambió en otro lugar y ahora es la revisión {{revision}}. No se quitó nada. Use la versión más reciente para confirmar de nuevo, o cancele.",
+        "applicabilityUnavailable": "La predeterminada ya no apunta a la misma ubicación activa, por lo que aquí no se puede cambiar lo que se aplica. Descarte su borrador y revise la versión más reciente en la tarjeta.",
+        "alreadyCleared": "La predeterminada ya se quitó. No queda nada por quitar."
+      },
+      "assignUnsupported": "La predeterminada actual tiene datos guardados que esta aplicación no puede mostrar. Cambiar la ubicación los elimina.",
+      "applicabilityUnsupported": "Algunos datos guardados no se pueden mostrar. Los puntos que no cambie los conservan; cambiar un punto los sustituye.",
+      "noChanges": "No hay cambios que guardar.",
+      "validation": {
+        "evidenceRequired": "Indique dónde se declara.",
+        "evidenceInvalid": "Use una sola línea de 2048 bytes como máximo.",
+        "locationInactive": "La ubicación elegida ya no está activa. Cierre este diálogo y elija otra ubicación."
+      },
+      "errors": {
+        "forbidden": "No puede fijar la ubicación predeterminada de este proveedor. Para ello necesita ser miembro de la asociación de la organización que lo opera y tener acceso al proveedor.",
+        "missing": "Este proveedor ya no está disponible para su cuenta.",
+        "locationUnavailable": "La ubicación elegida ya no está activa o no pertenece a la organización que opera este proveedor. Se han cargado las ubicaciones actuales; elija de nuevo.",
+        "conflict": "La predeterminada cambió o la ubicación elegida ya no está activa. Se ha cargado la versión más reciente; revísela antes de volver a intentarlo.",
+        "invalid": "Revise los campos «¿Dónde se indica?» e inténtelo de nuevo.",
+        "unavailable": "Las ubicaciones predeterminadas no están disponibles temporalmente. Inténtelo de nuevo en breve.",
+        "requestFailed": "No se pudo completar la solicitud. Inténtelo de nuevo."
+      },
+      "accessEndedHeading": "Ya no puede <em>fijar esta predeterminada.</em>",
+      "accessEndedDescription": "Su acceso a este proveedor o a la asociación de la organización ha terminado. La predeterminada mostrada antes se ha quitado de esta página.",
+      "success": {
+        "assigned": "Ubicación predeterminada fijada. Los resultados de búsqueda se actualizarán en breve.",
+        "replaced": "Ubicación predeterminada sustituida. Los resultados de búsqueda se actualizarán en breve.",
+        "applicability": "Guardado. Los resultados de búsqueda se actualizarán en breve.",
+        "cleared": "Ubicación predeterminada quitada. Los resultados de búsqueda se actualizarán en breve."
+      }
+    }
   },
   "ownListingSources": {
     "moreAvailable": "Hay más proveedores disponibles. Esta lista aún no está completa.",

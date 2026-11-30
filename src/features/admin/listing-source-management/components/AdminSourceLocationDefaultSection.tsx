@@ -48,7 +48,7 @@ import {
     toApplicabilityDraft,
     toAssignedApplicability,
     validateApplicabilityDraft,
-} from "../lib/sourceLocationDefaultForm.ts";
+} from "@/features/party-locations/lib/sourceLocationDefaultForm.ts";
 
 type Mode =
     | { readonly kind: "view" }

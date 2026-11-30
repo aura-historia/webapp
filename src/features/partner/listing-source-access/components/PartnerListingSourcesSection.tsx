@@ -20,12 +20,14 @@ import {
     SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { ProviderDefaultLocationField } from "./ProviderDefaultLocationField.tsx";
 
-const GRID_CLASS = "grid gap-4 sm:grid-cols-[repeat(auto-fill,minmax(280px,1fr))]";
+/** At most two columns: each card carries its default-location field. */
+const GRID_CLASS = "grid items-start gap-4 md:grid-cols-2";
 
 export function PartnerListingSourcesSection() {
     const { t } = useTranslation();
-    const { isAuthenticated, isResolved } = useResolvedAuth();
+    const { isAuthenticated, isResolved, user } = useResolvedAuth();
     const listingSources = useOwnListingSources(isAuthenticated);
     const { sources, isPending, isError, hasMore, retry } = listingSources;
 
@@ -77,9 +79,14 @@ export function PartnerListingSourcesSection() {
                                 : t("partnerListingSources.count", { count: sources.length })
                         }
                     />
+                    <DefaultLocationNote />
                     <ul className={GRID_CLASS}>
                         {sources.map((source) => (
-                            <ProviderCard key={source.listingSourceId} source={source} />
+                            <ProviderCard
+                                key={source.listingSourceId}
+                                source={source}
+                                viewerCacheKey={user?.userId}
+                            />
                         ))}
                     </ul>
                     <OwnListingSourcesMore
@@ -124,7 +131,33 @@ export function PartnerListingSourcesSection() {
     );
 }
 
-function ProviderCard({ source }: { readonly source: OwnListingSource }) {
+/** How a default location works (board "Partner dashboard · Providers"). */
+function DefaultLocationNote() {
+    const { t } = useTranslation();
+    return (
+        <div className="grid gap-x-7 gap-y-4 rounded-panel bg-surface-sunken p-[18px] sm:grid-cols-2 sm:px-[22px] sm:py-5">
+            {(["default", "business"] as const).map((key) => (
+                <div key={key} className="flex flex-col gap-1.5">
+                    <span className="font-mono text-[10px] tracking-[0.16em] text-ink-secondary uppercase">
+                        {t(`partnerListingSources.defaultLocation.note.${key}Title`)}
+                    </span>
+                    <p className="text-meta leading-normal text-ink">
+                        {t(`partnerListingSources.defaultLocation.note.${key}`)}
+                    </p>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+function ProviderCard({
+    source,
+    viewerCacheKey,
+}: {
+    readonly source: OwnListingSource;
+    /** Absent until the signed-in viewer is known; the default-location field waits for it. */
+    readonly viewerCacheKey?: string;
+}) {
     const { t } = useTranslation();
     const copyId = async () => {
         try {
@@ -172,6 +205,9 @@ function ProviderCard({ source }: { readonly source: OwnListingSource }) {
                     <Copy aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                 </button>
             </div>
+            {viewerCacheKey && (
+                <ProviderDefaultLocationField source={source} viewerCacheKey={viewerCacheKey} />
+            )}
             <Link
                 to="/$lng/shops/$shopSlugId"
                 params={(previous) => ({ ...previous, shopSlugId: source.listingSourceSlugId })}

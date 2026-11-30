@@ -108,8 +108,10 @@ admin workflows in [admin workflows](admin-workflows.md).
     Administrator authority is not enumerated, so administrators reach other Parties through the
     admin organization page.
   - **Operator Party on administered ListingSources** (backend#3175): every
-    `getMyListingSources` item carries a required `operatorPartyId`. Decision: the source picker
-    does not need it, so `mapToOwnListingSource` leaves it out.
+    `getMyListingSources` item carries a required `operatorPartyId`. Decision:
+    `mapToOwnListingSource` keeps it when it is a valid Party TypeID (context only, never proof of
+    authority); the partner Providers page uses it to offer the operator's active locations as a
+    provider's default location ([#1087](https://github.com/aura-historia/webapp/issues/1087)).
   - **Saved-search matches are never hidden** (backend#3176): `userState.searchFilter.hidden` is
     always `false` and `deprecated`; the plan wording and limits were already aligned in #1404.
     Search, availability and similar-listing descriptions changed with the backend behaviour of
@@ -791,10 +793,11 @@ To sync a backend revision:
   `ADDRESS`; `COUNTRY_POSTAL` is read but never offered. Every other geography
   operation is generated-only until its feature slice consumes it (`suggestAddresses` is
   consumed by the address and location editors, and `getMyManagedParties` by the partner
-  Locations page, [#1084](https://github.com/aura-historia/webapp/issues/1084)): public discovery (`discoverPartyLocations`) and the non-admin source
-  defaults (`getSourceLocationDefault`, `assignSourceLocationDefault`,
-  `changeSourceLocationDefaultApplicability`, `clearSourceLocationDefault`) and the admin
-  geocoding review (`listPartyLocationResolutionReviews`, `getPartyLocationResolution`,
+  Locations page, [#1084](https://github.com/aura-historia/webapp/issues/1084), and the
+  non-admin source defaults (`getSourceLocationDefault`, `assignSourceLocationDefault`,
+  `changeSourceLocationDefaultApplicability`, `clearSourceLocationDefault`) by the partner
+  Providers page, [#1087](https://github.com/aura-historia/webapp/issues/1087)): public discovery
+  (`discoverPartyLocations`) and the admin geocoding review (`listPartyLocationResolutionReviews`, `getPartyLocationResolution`,
   `requestPartyLocationResolution`, `acceptPartyLocationResolutionCandidate`,
   `retryPartyLocationResolution`). Listing search sends `geography` from the search page's
   Location filter ([#1080](https://github.com/aura-historia/webapp/issues/1080)); saved searches
