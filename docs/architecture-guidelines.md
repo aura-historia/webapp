@@ -6,14 +6,15 @@
 - File-based routes in `src/routes`.
 - Generated OpenAPI client and React Query helpers in `src/client`; do not hand-edit generated files.
 - Internal domain mapping in `src/data/internal` to avoid leaking API DTOs into UI components.
-- Reusable app libraries in `src/lib`, shared hooks in `src/hooks`, generic UI in `src/components/ui`.
+- Reusable app libraries in `src/lib`, shared hooks in `src/hooks`, shared UI in `src/components`: primitives in `ui`, cross-feature components in `common`, plus `typography` and `icons`.
 
 ## Feature slicing
 
 Prefer feature/domain boundaries over broad flat additions.
 
-- New cohesive product areas belong in `src/features/<feature-name>` when they have their own pages, components, hooks, API helpers, types, or workflows.
-- Existing domain component areas under `src/components/<domain>` may be extended when the pattern already exists there (`account`, `search`, `product`, `shop`, `watchlist`, etc.).
+- New cohesive product areas belong in `src/features/<feature-name>` when they have their own pages, components, hooks, API helpers, or workflows.
+- `src/components` holds only shared UI; there are no per-domain folders there. Domain UI lives in its feature slice. Large areas group their slices under one folder with a `common` sub-folder (`admin`, `partner`, `search`).
+- A component, hook or helper that a second feature needs moves to the shared layer (`src/components/common`, `src/hooks/common`, `src/lib`); do not import it from another feature or copy it.
 - Keep route files thin: route setup, loaders/head metadata, params/search parsing, and composition. Put substantial UI/workflow logic in components/features/hooks.
 - Put API-to-domain conversion in `src/data/internal/**`, not inline in rendering components.
 - Place tests close to implementation in `__tests__` directories following current patterns.
@@ -27,7 +28,8 @@ src/features/<feature-name>/
   hooks/
   lib/
   pages/
-  types/
+  config/
+  server/
 ```
 
 ## Data fetching and SSR

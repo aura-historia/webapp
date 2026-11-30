@@ -1,57 +1,137 @@
 ---
 name: add-feature
-description: Add or extend Aura Historia features using the project's feature-sliced React/TanStack architecture, i18n, design, privacy, testing, and hydration checks.
+description: Workflow for adding or extending a feature in the Aura Historia webapp. Use it whenever the task is to build a new page, route, flow, dashboard section, dialog or form, to add a capability to an existing area (search, watchlist, account, partner, admin, notifications, shop, product detail, …), or to implement a GitHub issue that asks for new behaviour — even if the request only says "add X" or "show Y on the Z page". Not for pure bug fixes, copy changes, dependency updates, or redesigning an existing page (use `redesign-page` for that).
 ---
 
 # Add Feature
 
-Use this skill when creating a new feature, adding a route-backed flow, or extending a durable product area in Aura Historia.
+`AGENTS.md` holds the project rules and is already loaded; this skill does not repeat them. It gives
+the order of work and the decisions that are specific to adding a feature. Most problems in past
+features came from skipping steps 2 and 3: UI rebuilt per feature instead of reused, and UI built
+before it was designed.
 
-## Required Reading
+## 1. Understand the request
 
-Before planning or editing, read the root instructions and these docs:
+- Read the issue and its comments. Note what is asked, what is explicitly out of scope, and any
+  linked backend issue or contract change.
+- Read the docs the feature touches. Always `docs/architecture-guidelines.md`; then by topic:
 
-- `AGENTS.md`
-- `docs/architecture-guidelines.md`
-- `docs/design-guidelines.md` for UI work
-- `docs/product-context.md` for user-facing text
-- `docs/privacy-policy-alignment.md` for user-data/auth/tracking/account/payment/partner/admin/OAuth changes
-- `docs/hydration-guidelines.md` for route/SSR/browser API changes
-- `docs/web-platform-guidelines.md` for markup, CSS, forms, overlays, images, or client-side JavaScript
+  | The feature touches | Read |
+  |---|---|
+  | Any UI | `docs/design-guidelines.md`, `docs/web-platform-guidelines.md` |
+  | User-facing text | `docs/product-context.md` |
+  | Routes, SSR, browser APIs, dates, preferences | `docs/hydration-guidelines.md` |
+  | Backend calls, new endpoints, DTOs | `docs/api-contracts.md` |
+  | User data, auth, consent, tracking, storage, payments | `docs/privacy-policy-alignment.md` |
+  | Admin pages | `docs/admin-authorization-guidelines.md`, `docs/admin-workflows.md` |
+  | Landing or other prerendered pages | `docs/landing-page-prerendering-guidelines.md` |
+  | OAuth, partner integration, legal text, agent discovery | the matching doc listed in `AGENTS.md` |
 
+## 2. Find what already exists
 
-## Planning Steps
+Do this before designing or planning. The goal is to know what to reuse, so the plan names existing
+pieces instead of inventing new ones.
 
-1. Identify whether the work belongs in an existing domain component folder, existing feature slice, or a new `src/features/<feature-name>` slice.
-2. Keep route files thin: loader/head/params/search/composition only.
-3. Put substantial workflow UI in feature `pages`/`components`, business helpers in `lib`, hooks in `hooks`, API/server handlers in `api`, types in `types`.
-4. Before planning new UI, search the shared layer for what already exists: `src/components/ui`, `src/components/common`, `src/hooks/common`, `src/lib/ui`, and the `common` folder of the nearest feature. Extend or reuse it; if a second feature needs something that lives inside another feature, move it to the shared layer instead of copying it.
-5. For each UI capability the feature needs (dialog, form, table, carousel, sticky bar, …), run `pnpm web-guidance search "<capability>"` and retrieve the matching guide with the `modern-web-guidance` skill.
-6. Identify all user-facing strings and translation keys before implementation.
-7. Identify any user data touched and perform the privacy alignment check.
-8. Identify hydration-sensitive values: browser globals, language, currency, timezone, auth, consent, dates, random IDs.
+- **Shared layer:** `src/components/ui`, `src/components/common`, `src/components/typography`,
+  `src/hooks/common`, `src/lib`, `src/lib/ui`.
+- **The feature's neighbours:** the slice you extend, its `common` folder if the area has one (for
+  example `src/features/admin/common`, `src/features/search/common`), and one or two features with a
+  similar shape (a list with filters, a settings form, a detail page).
+- **Data:** existing query hooks in the feature's `api` folder and mappers in
+  `src/data/internal/<domain>`.
 
-## Implementation Rules
+Rules that follow from it:
 
-- Reuse existing UI primitives and domain components before adding new ones.
-- Use generated TanStack Query options/OpenAPI types through existing patterns; do not edit `src/client/**`.
-- Convert API DTOs into internal/feature types before deep UI usage when a mapper pattern exists.
-- Use `react-hook-form` + Zod for new/refactored forms unless an existing feature intentionally differs.
-- Use effects only for external systems; load `react-useeffect` or `writing-react-effects` for non-trivial effect work.
-- Translate every user-facing string in `de`, `en`, `es`, `fr`, and `it`.
-- Preserve accessibility, SSR determinism, and privacy boundaries.
-- Follow the retrieved web-platform guides and the browser-support policy in `docs/web-platform-guidelines.md`; the design system still decides how things look.
+- Reuse or extend what exists. If something you need lives inside another feature, move it to the
+  shared layer in the same change instead of importing across features or copying it.
+- Do not create a per-feature styles file or new `*_CLASS` constants for buttons, fields, focus
+  rings, labels, alerts or page columns. The existing `*Styles.ts` files are legacy
+  ([#1424](https://github.com/aura-historia/webapp/issues/1424)); do not add to them or copy from
+  them. If the shared layer lacks an element in the style you need, add or extend the shared
+  component after checking the design system.
 
-## Verification
+## 3. Design before code
 
-Start narrow, then broaden if needed:
+New or changed UI goes into the design file first, built from the design system, and the code is
+then implemented from that design (see "Design sync" in `docs/design-guidelines.md`). If the request
+already comes with a design, implement that. Do not build UI straight from a text description.
 
-- Focused Vitest tests for changed feature/component/data mapping behavior.
-- `pnpm lint` or `pnpm check` for significant code changes.
-- `pnpm build` for route, SSR, i18n, generated-client integration, or hydration-sensitive changes.
-- Do not run E2E tests unless the user explicitly asks.
+For each interactive or structural part (dialog, form, table, tabs, carousel, sticky bar, scroller),
+look up how to build it with `pnpm web-guidance search "<capability>"` and the `modern-web-guidance`
+skill. The design decides how it looks; the guide decides semantics, focus, keyboard, reduced motion
+and fallbacks.
 
-## Closeout
+## 4. Decide the route behaviour
 
-- Update relevant docs when the change affects their guidance, contracts, or described behaviour.
-- Report changed files and validation run.
+Answer these for every new or changed route, and state the answers in the plan:
+
+- **Where does first-paint data come from?** A route loader when the data is needed for the first
+  render or for SEO; a client query otherwise. Loader and component must use the same query key,
+  including language and currency.
+- **Is it public or signed-in?** Signed-in routes live under `$lng._auth…`. Personalised or private
+  data is never prerendered and never cached as public data.
+- **Is it prerendered and indexed?** Only static public pages. Add or remove them in
+  `src/lib/seo/staticPages.ts`; signed-in and personalised routes set `noIndex: true`.
+- **What is in the URL?** `validateSearch` returns URL-safe values only (strings, numbers, booleans,
+  arrays). A parameter that can carry personal data or a secret must be added to `FORBIDDEN_PARAMS`
+  in `src/lib/tracking/googleAnalytics.ts`. Never put addresses or coordinates in URLs.
+- **What differs between server and browser?** List the hydration-sensitive values (language,
+  currency, time zone, dates, auth, consent, browser APIs, random IDs) and how each is made
+  deterministic.
+
+## 5. Place the code
+
+```text
+src/routes/…                      route setup only: loader, head, params/search parsing, composition
+src/features/<feature>/
+  pages/                          page components the route renders
+  components/                     feature UI
+  api/                            query and mutation hooks around the generated client
+  lib/                            pure helpers, validation, formatting
+  hooks/                          feature hooks that are not data fetching
+  config/, server/                only where needed (static config, server handlers)
+  **/__tests__/                   tests next to the code they cover
+src/data/internal/<domain>/       API DTO → internal type mappers
+```
+
+- Extend an existing slice when the work belongs to it. Create a new slice only for a product area
+  with its own pages or workflow. Large areas group slices under one folder with a `common`
+  sub-folder (`admin`, `partner`, `search`).
+- Add only the folders you need.
+- Never hand-edit generated code. A wrong or missing type means updating the pinned contract and
+  running `pnpm openapi-ts` (see `docs/api-contracts.md`).
+
+## 6. Build
+
+- **Data:** map DTOs to internal types in `src/data/internal` before they reach components. Use the
+  generated query options through the feature's `api` hooks. For mutations, follow an existing hook
+  in a neighbouring feature for invalidation and error handling.
+- **Forms:** `react-hook-form` with Zod and the shared `Form` parts in `src/components/ui/form.tsx`.
+- **Effects:** only for external systems. Load `react-useeffect` or `writing-react-effects` before
+  writing a non-trivial one.
+- **States:** every data-driven view needs loading, empty, error and (for mutations) pending states,
+  built from the shared state components.
+- **Copy:** write user-facing text with the `product-copywriter` skill and add every string to `de`,
+  `en`, `es`, `fr` and `it`. Delete keys you stop using.
+- **Sensitive areas:** when the feature touches user data, auth, consent, tracking, storage or
+  payments, run the `privacy-alignment-check` skill. A change to search ranking or sort modes must
+  keep the ranking disclosure (`search.ranking.*`, `SearchRankingInfo`) accurate.
+
+## 7. Verify
+
+Run the narrowest check first, then widen:
+
+1. The tests for what you changed, plus `pnpm vitest run src/i18n` whenever translations changed (it
+   fails on orphan keys and on a value changed in only some locales).
+2. `pnpm check` and `pnpm exec tsc --noEmit`.
+3. `pnpm build` when routes, SSR, i18n, prerendering or hydration-sensitive code changed.
+4. No E2E tests unless asked.
+
+For UI, also look at the result in the running app at phone and desktop width, with the keyboard
+only, and in a second language.
+
+## 8. Close out
+
+- Update the docs whose guidance, contracts or described behaviour changed. A new shared component
+  or a changed design pattern belongs in `docs/design-guidelines.md`.
+- Report what was built, which checks ran and their result, and anything left open or not verified.
