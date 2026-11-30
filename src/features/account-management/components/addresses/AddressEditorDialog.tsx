@@ -1,5 +1,5 @@
-import { CircleAlert, Navigation, Trash2 } from "lucide-react";
-import { type FormEvent, type ReactNode, useState } from "react";
+import { Navigation, Trash2 } from "lucide-react";
+import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -21,7 +21,6 @@ import {
     formatGeographyFacts,
     locationDisplay,
 } from "@/features/account-management/lib/addressResolution.ts";
-import { addressAlertClass } from "@/features/account-management/lib/addressStyles.ts";
 import {
     buildUserAddressInput,
     firstInvalidField,
@@ -38,6 +37,7 @@ import { cn } from "@/lib/utils.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { Field, Input } from "@/components/ui/field.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 const FIELD_IDS: Record<UserAddressFormField, string> = {
     label: "address-label",
@@ -222,7 +222,7 @@ export function AddressEditorDialog({
                             <InlineAlert
                                 tone="neutral"
                                 title={t("account.addresses.editor.unsupported.title")}
-                                body={t("account.addresses.editor.unsupported.body")}
+                                description={t("account.addresses.editor.unsupported.body")}
                             />
                         )}
                         {update.conflict && <ConflictNotice current={update.conflict.current} />}
@@ -236,7 +236,7 @@ export function AddressEditorDialog({
                             <InlineAlert
                                 tone="danger"
                                 title={t("account.addresses.editor.saveError.title")}
-                                body={t("account.addresses.editor.saveError.body")}
+                                description={t("account.addresses.editor.saveError.body")}
                             />
                         )}
 
@@ -444,37 +444,6 @@ function LocationPanel({ address }: { readonly address: UserAddress }) {
     );
 }
 
-function InlineAlert({
-    tone,
-    title,
-    body,
-    children,
-}: {
-    readonly tone: "danger" | "neutral";
-    readonly title: string;
-    readonly body: string;
-    readonly children?: ReactNode;
-}) {
-    const Root = tone === "danger" ? "div" : "output";
-    return (
-        <Root role={tone === "danger" ? "alert" : undefined} className={addressAlertClass(tone)}>
-            <CircleAlert
-                aria-hidden="true"
-                className={cn(
-                    "mt-0.5 size-[18px] shrink-0",
-                    tone === "danger" ? "text-oxblood" : "text-ink-muted",
-                )}
-                strokeWidth={1.8}
-            />
-            <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="font-medium">{title}</span>
-                <span className="leading-[1.55] text-ink-secondary">{body}</span>
-                {children}
-            </span>
-        </Root>
-    );
-}
-
 function ConflictNotice({ current }: { readonly current: UserAddress }) {
     const { t, i18n } = useTranslation();
     const facts = formatGeographyFacts(current.geography, i18n.language);
@@ -482,7 +451,7 @@ function ConflictNotice({ current }: { readonly current: UserAddress }) {
         <InlineAlert
             tone="danger"
             title={t("account.addresses.editor.conflict.title")}
-            body={t("account.addresses.editor.conflict.body")}
+            description={t("account.addresses.editor.conflict.body")}
         >
             <span className="mt-2 flex flex-col gap-1 rounded-md bg-surface-sunken px-3.5 py-3">
                 <span
@@ -512,17 +481,12 @@ function UncertainCreateNotice({
     const { t } = useTranslation();
     if (status === "refreshing") {
         return (
-            <output className={addressAlertClass("neutral")}>
-                <Spinner className="mt-0.5 size-[18px] shrink-0 text-ink-muted" />
-                <span className="flex flex-col gap-1">
-                    <span className="font-medium">
-                        {t("account.addresses.editor.uncertain.checkingTitle")}
-                    </span>
-                    <span className="leading-[1.55] text-ink-secondary">
-                        {t("account.addresses.editor.uncertain.checkingBody")}
-                    </span>
-                </span>
-            </output>
+            <InlineAlert
+                tone="neutral"
+                leading={<Spinner className="mt-0.5 text-ink-muted" />}
+                title={t("account.addresses.editor.uncertain.checkingTitle")}
+                description={t("account.addresses.editor.uncertain.checkingBody")}
+            />
         );
     }
     if (status === "refreshed") {
@@ -530,7 +494,7 @@ function UncertainCreateNotice({
             <InlineAlert
                 tone="neutral"
                 title={t("account.addresses.editor.uncertain.checkedTitle")}
-                body={t("account.addresses.editor.uncertain.checkedBody")}
+                description={t("account.addresses.editor.uncertain.checkedBody")}
             />
         );
     }
@@ -538,7 +502,7 @@ function UncertainCreateNotice({
         <InlineAlert
             tone="danger"
             title={t("account.addresses.editor.uncertain.failedTitle")}
-            body={t("account.addresses.editor.uncertain.failedBody")}
+            description={t("account.addresses.editor.uncertain.failedBody")}
         >
             <Button
                 variant="secondary"
@@ -559,7 +523,7 @@ function MissingAddressNotice({ onClose }: { readonly onClose: () => void }) {
             <InlineAlert
                 tone="danger"
                 title={t("account.addresses.editor.missing.title")}
-                body={t("account.addresses.editor.missing.body")}
+                description={t("account.addresses.editor.missing.body")}
             />
             <div className="flex justify-end">
                 <Button onClick={onClose}>{t("account.addresses.editor.close")}</Button>

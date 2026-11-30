@@ -14,7 +14,6 @@ import {
     AdminMark,
     type AdminMarkTone,
 } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { clearViewerScopedQueries } from "@/features/authentication/lib/clearViewerScopedQueries.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { cn } from "@/lib/utils.ts";
@@ -34,6 +33,7 @@ import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 type ConfirmationKey = "suspend" | "sessions" | "revoke-all" | `revoke:${string}`;
 
@@ -209,11 +209,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
 
     const busy = pending !== null;
     const blockError = (block: Block) =>
-        requestError?.block === block ? (
-            <p role="alert" className={INLINE_ALERT_CLASS}>
-                {requestError.message}
-            </p>
-        ) : null;
+        requestError?.block === block ? <InlineAlert>{requestError.message}</InlineAlert> : null;
 
     let suspensionTone: AdminMarkTone = "dashed";
     let suspensionLabel = t("adminUsers.security.suspension.status.unknown");

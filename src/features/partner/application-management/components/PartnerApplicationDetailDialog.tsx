@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CircleAlert } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -13,7 +13,6 @@ import {
 import {
     DIALOG_CONTENT_CLASS,
     DIALOG_TITLE_CLASS,
-    INLINE_ALERT_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
@@ -30,6 +29,7 @@ import {
 } from "./PartnerApplicationRow.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 export function PartnerApplicationDetailDialog({
     applicationId: requestedApplicationId,
@@ -266,16 +266,7 @@ function ApplicationDetails({
                 ))}
             </dl>
             <div className="flex flex-col gap-3.5 px-7 pt-5 pb-6">
-                {withdrawError && (
-                    <p role="alert" className={INLINE_ALERT_CLASS}>
-                        <CircleAlert
-                            aria-hidden="true"
-                            className="mt-0.5 size-4 shrink-0 text-oxblood"
-                            strokeWidth={2}
-                        />
-                        {withdrawError}
-                    </p>
-                )}
+                {withdrawError && <InlineAlert>{withdrawError}</InlineAlert>}
                 {confirming ? (
                     <fieldset className="m-0 min-w-0 rounded-md border-0 bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--oxblood)]">
                         <legend className="float-left w-full p-0 text-[15px] font-medium">

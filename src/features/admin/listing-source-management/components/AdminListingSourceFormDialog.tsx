@@ -33,7 +33,6 @@ import {
 import { LISTING_SOURCE_TYPES } from "@/data/internal/listing-source/ListingSourceType.ts";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { AdminPartyPicker } from "@/features/admin/party-management/components/AdminPartyPicker.tsx";
 import { cn } from "@/lib/utils.ts";
 import {
@@ -44,6 +43,7 @@ import {
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Field, FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 const MAX_NAME_BYTES = 255;
 
@@ -1176,16 +1176,7 @@ function FormFooter({
     const { t } = useTranslation();
     return (
         <div className="sticky bottom-0 -mx-5 -mb-7 flex flex-col gap-3 border-t border-line bg-surface-raised px-5 py-[18px] sm:-mx-7 sm:px-7">
-            {requestError && (
-                <p role="alert" className={INLINE_ALERT_CLASS}>
-                    <TriangleAlert
-                        aria-hidden="true"
-                        className="mt-0.5 size-4 shrink-0 text-oxblood"
-                        strokeWidth={2}
-                    />
-                    {requestError}
-                </p>
-            )}
+            {requestError && <InlineAlert icon={TriangleAlert}>{requestError}</InlineAlert>}
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="font-mono text-legend break-all text-ink-muted uppercase">
                     {slug ? t("adminListingSources.form.slug", { slug }) : null}

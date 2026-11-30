@@ -5,7 +5,6 @@ import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import {
     buildUpdatePartyData,
     type Party,
@@ -15,6 +14,7 @@ import { useCreateAdminParty, useUpdateAdminParty } from "../api/useAdminParties
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Field, Input } from "@/components/ui/field.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 const partyFormSchema = z.object({
     name: z
@@ -139,9 +139,7 @@ export function AdminPartyFormDialog({
                     <Input type="email" autoComplete="email" {...form.register("email")} />
                 </Field>
                 {requestError && showRequestError && open && (
-                    <p role="alert" className={INLINE_ALERT_CLASS}>
-                        {requestError.message}
-                    </p>
+                    <InlineAlert>{requestError.message}</InlineAlert>
                 )}
                 <div className="flex flex-col-reverse gap-2.5 border-t border-line-subtle pt-5 sm:flex-row sm:justify-end">
                     <button

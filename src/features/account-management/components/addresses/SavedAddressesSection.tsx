@@ -20,12 +20,12 @@ import {
     useUserAddressList,
 } from "@/features/account-management/hooks/useUserAddresses.ts";
 import { CARD_CLASS } from "@/features/account-management/lib/accountStyles.ts";
-import { addressAlertClass } from "@/features/account-management/lib/addressStyles.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 type DialogState =
     | { readonly kind: "create" }
@@ -164,21 +164,10 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
                 </div>
             )}
             {searchLocation.conflict && (
-                <div role="alert" className={addressAlertClass("danger")}>
-                    <CircleAlert
-                        aria-hidden="true"
-                        className="mt-0.5 size-[18px] shrink-0 text-oxblood"
-                        strokeWidth={1.8}
-                    />
-                    <div className="flex flex-col gap-1">
-                        <p className="font-medium">
-                            {t("account.addresses.searchLocationConflict.title")}
-                        </p>
-                        <p className="leading-[1.55] text-ink-secondary">
-                            {t("account.addresses.searchLocationConflict.body")}
-                        </p>
-                    </div>
-                </div>
+                <InlineAlert
+                    title={t("account.addresses.searchLocationConflict.title")}
+                    description={t("account.addresses.searchLocationConflict.body")}
+                />
             )}
             {body}
             {showNote && (

@@ -22,7 +22,6 @@ import { getAuthErrorMessage } from "@/features/authentication/lib/getAuthErrorM
 import { normalizeEmail } from "@/features/authentication/lib/normalizeEmail.ts";
 import { Spinner } from "@/components/ui/spinner";
 import { FederatedAuthOptions } from "@/features/authentication/components/FederatedAuthOptions.tsx";
-import { AuthFormAlert } from "@/features/authentication/components/AuthFormAlert.tsx";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { PasswordInput } from "@/features/authentication/components/PasswordInput.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
@@ -34,6 +33,7 @@ import {
 import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 import { CheckboxCard } from "@/components/ui/checkbox.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 const signUpSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
     z
@@ -230,7 +230,9 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
                     />
 
                     {form.formState.errors.root && (
-                        <AuthFormAlert>{form.formState.errors.root.message}</AuthFormAlert>
+                        <InlineAlert ground="raised">
+                            {form.formState.errors.root.message}
+                        </InlineAlert>
                     )}
 
                     <button

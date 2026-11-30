@@ -16,7 +16,6 @@ import type {
     AdminOAuthClientMetadataInput,
 } from "@/data/internal/admin/AdminOAuthClient.ts";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import {
     AdminOAuthClientRequestError,
@@ -34,6 +33,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 const isHttpsUrl = (value: string) => {
     try {
@@ -371,16 +371,7 @@ export function AdminOAuthClientFormDialog({
                             </fieldset>
                         ))}
                     </fieldset>
-                    {requestError && (
-                        <p role="alert" className={INLINE_ALERT_CLASS}>
-                            <TriangleAlert
-                                aria-hidden="true"
-                                className="mt-0.5 size-4 shrink-0 text-oxblood"
-                                strokeWidth={2}
-                            />
-                            {requestError}
-                        </p>
-                    )}
+                    {requestError && <InlineAlert icon={TriangleAlert}>{requestError}</InlineAlert>}
                     <div className="flex flex-wrap justify-end gap-2.5">
                         <button
                             type="button"

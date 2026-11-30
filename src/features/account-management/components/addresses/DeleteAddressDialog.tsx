@@ -1,4 +1,3 @@
-import { CircleAlert } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -15,8 +14,8 @@ import {
     UserAddressRequestError,
     useDeleteUserAddress,
 } from "@/features/account-management/hooks/useUserAddresses.ts";
-import { addressAlertClass } from "@/features/account-management/lib/addressStyles.ts";
 import { Button } from "@/components/ui/button.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 interface DeleteAddressDialogProps {
     readonly viewerCacheKey: string;
@@ -81,18 +80,7 @@ export function DeleteAddressDialog({
                         </div>
                     </DialogDescription>
                 </DialogHeader>
-                {conflicted && (
-                    <div role="alert" className={addressAlertClass("danger")}>
-                        <CircleAlert
-                            aria-hidden="true"
-                            className="mt-0.5 size-[17px] shrink-0 text-oxblood"
-                            strokeWidth={1.8}
-                        />
-                        <span className="leading-[1.55]">
-                            {t("account.addresses.delete.conflict")}
-                        </span>
-                    </div>
-                )}
+                {conflicted && <InlineAlert>{t("account.addresses.delete.conflict")}</InlineAlert>}
                 <DialogFooter className="gap-2.5">
                     <Button variant="secondary" disabled={isPending} onClick={onClose}>
                         {t("account.addresses.delete.cancel")}

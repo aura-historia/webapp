@@ -1,7 +1,6 @@
 import { cn } from "@/lib/utils.ts";
 
 export {
-    INLINE_ALERT_CLASS,
     OPTION_CARD_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";

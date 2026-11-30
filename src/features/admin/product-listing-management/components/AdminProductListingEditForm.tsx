@@ -7,7 +7,6 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { CURRENCIES } from "@/data/internal/common/Currency.ts";
 import { isSourceTextLanguage, SOURCE_TEXT_LANGUAGES } from "@/data/internal/common/Language.ts";
 import type { AdminProductListingDetail } from "@/data/internal/product/AdminProductListing.ts";
@@ -39,6 +38,7 @@ import { FIELD_LABEL_CLASS, Input, inputVariants } from "@/components/ui/field.t
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 /** The listing as the draft's changes are measured against, and the version a save submits. */
 type DraftBase = {
@@ -258,9 +258,7 @@ export function AdminProductListingEditForm({
 
             <div className="sticky bottom-4 z-10 mt-6 flex flex-col gap-2.5">
                 {update.error && (
-                    <p role="alert" className={cn(INLINE_ALERT_CLASS, "shadow-menu")}>
-                        {update.error.message}
-                    </p>
+                    <InlineAlert className="shadow-menu">{update.error.message}</InlineAlert>
                 )}
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-[28px] bg-surface-raised py-3 pr-3 pl-5 shadow-menu">
                     <output className="inline-flex items-center gap-2 text-meta text-ink-secondary">
