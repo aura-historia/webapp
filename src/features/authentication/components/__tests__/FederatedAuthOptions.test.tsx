@@ -106,7 +106,8 @@ describe("FederatedAuthOptions", () => {
 
         expect(button).toBeDisabled();
         expect(facebookButton).toBeDisabled();
-        expect(screen.getByRole("status")).toBeInTheDocument();
+        // The spinner is decorative; the busy button carries the state.
+        expect(button).toHaveAttribute("aria-busy", "true");
         await user.click(facebookButton);
         expect(mockSignInWithRedirect).toHaveBeenCalledTimes(1);
 

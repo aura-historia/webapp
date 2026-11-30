@@ -1,8 +1,8 @@
-import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import { cn } from "@/lib/utils.ts";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 /** Wait before the check animates, so readers who just reached the end actually see it. */
 const COMPLETION_ANIMATION_DELAY_MS = 500;
@@ -59,10 +59,7 @@ export function ListLoaderRow({
         >
             {isFetchingNextPage ? (
                 <>
-                    <Loader2
-                        aria-hidden="true"
-                        className="size-4 animate-spin motion-reduce:animate-none"
-                    />
+                    <Spinner />
                     {t(loadingMoreKey)}
                     {progress && (
                         <span className="font-mono text-tag tracking-[0.14em] uppercase">

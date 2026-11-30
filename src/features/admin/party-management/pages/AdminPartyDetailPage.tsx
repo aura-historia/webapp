@@ -10,10 +10,8 @@ import {
     AdminRecordHeader,
 } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { ADMIN_SKELETON_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { PartyLocationWorkspace } from "@/features/party-locations/components/PartyLocationWorkspace.tsx";
-import { cn } from "@/lib/utils.ts";
 import {
     AdminPartyRequestError,
     useAdminParty,
@@ -24,6 +22,7 @@ import { AdminPartyFormDialog } from "../components/AdminPartyFormDialog.tsx";
 import { AdminPartyLocationAccessSection } from "../components/AdminPartyLocationAccessSection.tsx";
 import { formatAdminTimestamp } from "../lib/adminDates.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /**
  * One organization (board "Admin · Organization"): identity and contact facts with edit and
@@ -90,14 +89,11 @@ export function AdminPartyDetailPage({
             ) : (
                 <div aria-busy="true" className="mb-10 flex flex-col gap-3.5 sm:mb-14">
                     {back}
-                    <span className={cn(ADMIN_SKELETON_CLASS, "mt-3 h-3 w-1/4")} />
-                    <span className={cn(ADMIN_SKELETON_CLASS, "h-11 w-2/3 rounded-sm")} />
+                    <Skeleton className="mt-3 h-3 w-1/4" />
+                    <Skeleton className="h-11 w-2/3 rounded-sm" />
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                         {[0, 1, 2, 3, 4, 5].map((index) => (
-                            <span
-                                key={index}
-                                className={cn(ADMIN_SKELETON_CLASS, "h-10 rounded-sm")}
-                            />
+                            <Skeleton key={index} className="h-10 rounded-sm" />
                         ))}
                     </div>
                     <output className="block text-meta text-ink-secondary">
@@ -113,7 +109,7 @@ export function AdminPartyDetailPage({
                         showLocationIds
                     />
                 ) : (
-                    <span className={cn(ADMIN_SKELETON_CLASS, "h-48 w-full rounded-panel")} />
+                    <Skeleton className="h-48 w-full rounded-panel" />
                 )}
                 {party && <AdminPartyLocationAccessSection party={party} />}
             </div>

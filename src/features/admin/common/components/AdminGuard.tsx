@@ -3,11 +3,11 @@ import { ShieldAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import { ADMIN_SKELETON_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { AdminStatePanel } from "./AdminStatePanel.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /**
  * Client-side admin role guard. Renders children only when the signed-in account's role is ADMIN.
@@ -33,18 +33,18 @@ export function AdminGuard({ children }: { readonly children: ReactNode }) {
                     {t("adminDashboard.loading")}
                 </output>
                 <div className="hidden flex-col gap-2.5 lg:flex">
-                    <span className={cn(ADMIN_SKELETON_CLASS, "h-2.5 w-1/2")} />
+                    <Skeleton className="h-2.5 w-1/2" />
                     {Array.from({ length: 9 }, (_, index) => (
                         <span
                             // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton rows
                             key={index}
-                            className={cn(ADMIN_SKELETON_CLASS, "h-9 rounded-md")}
+                            className={cn("h-9 rounded-md")}
                         />
                     ))}
                 </div>
                 <div className="flex flex-col gap-4">
-                    <span className={cn(ADMIN_SKELETON_CLASS, "h-12 w-1/2 rounded-sm")} />
-                    <span className={cn(ADMIN_SKELETON_CLASS, "h-64 rounded-card")} />
+                    <Skeleton className="h-12 w-1/2 rounded-sm" />
+                    <Skeleton className="h-64 rounded-card" />
                 </div>
             </div>
         );

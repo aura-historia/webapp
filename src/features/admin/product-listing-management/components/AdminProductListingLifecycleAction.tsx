@@ -1,4 +1,3 @@
-import { Loader2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -22,6 +21,7 @@ import {
     useWithdrawAdminProductListing,
 } from "../api/useAdminProductListings.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 type LifecycleAction = "withdraw" | "restore";
 
@@ -162,12 +162,7 @@ export function AdminProductListingLifecycleAction({
                                             "bg-oxblood text-on-oxblood",
                                     )}
                                 >
-                                    {pending && (
-                                        <Loader2
-                                            aria-hidden="true"
-                                            className="size-[15px] animate-spin motion-reduce:animate-none"
-                                        />
-                                    )}
+                                    {pending && <Spinner className="size-[15px]" />}
                                     {t(
                                         `adminProductListings.lifecycle.${confirmation.action}Confirm`,
                                     )}

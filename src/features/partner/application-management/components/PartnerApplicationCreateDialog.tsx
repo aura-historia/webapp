@@ -411,7 +411,7 @@ export function PartnerApplicationCreateDialog({
                                 (type === "EXISTING_LISTING_SOURCE" && !selected)
                             }
                         >
-                            {mutation.isPending && <Spinner aria-hidden="true" />}
+                            {mutation.isPending && <Spinner />}
                             {t(
                                 mutation.isPending
                                     ? "partnerApplications.create.sending"

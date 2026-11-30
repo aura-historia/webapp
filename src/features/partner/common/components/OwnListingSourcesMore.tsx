@@ -1,8 +1,9 @@
-import { Loader2, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import type { OwnListingSourcesPaging } from "@/features/partner/common/api/useOwnListingSources.ts";
 import { cn } from "@/lib/utils.ts";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 interface OwnListingSourcesMoreProps {
     readonly listingSources: OwnListingSourcesPaging;
@@ -29,7 +30,7 @@ export function OwnListingSourcesMore({
     let icon = null;
     if (isLoadingMore) {
         label = t("ownListingSources.loadingMore");
-        icon = <Loader2 aria-hidden="true" className="size-4 animate-spin" />;
+        icon = <Spinner />;
     } else if (isLoadMoreError) {
         label = t("ownListingSources.retry");
         icon = <RefreshCw aria-hidden="true" className="size-4" />;

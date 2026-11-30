@@ -182,7 +182,7 @@ function AccessTokenEditDialogContent({
                         className={buttonVariants({ variant: "primary" })}
                         disabled={updateAccessToken.isPending}
                     >
-                        {updateAccessToken.isPending && <Spinner aria-hidden="true" />}
+                        {updateAccessToken.isPending && <Spinner />}
                         {updateAccessToken.isPending
                             ? t("partnerAccessTokens.edit.submitting")
                             : t("partnerAccessTokens.edit.submit")}

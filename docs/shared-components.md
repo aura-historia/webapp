@@ -41,7 +41,14 @@ form buttons in `authStyles.ts`, `accountStyles.ts`, `contentNoticeStyles.ts` an
 | `FieldError` | `src/components/ui/field.tsx` | An error message outside a `Field` (a radio group, a fieldset): oxblood text after an alert icon. |
 | `inputVariants`, `textareaVariants`, `FIELD_LABEL_CLASS`, `FIELD_ERROR_CLASS` | `src/components/ui/field.tsx` | The same looks for markup that cannot use the components yet, such as react-hook-form's `FormControl`, which passes its own id and ARIA. |
 
-Errors are not live regions: after a failed submit, focus moves to the first invalid field (react-hook-form's default), which reads its error.
+Errors are not live regions: after a failed submit, focus moves to the first invalid field (react-hook-form's default), which reads its error. The `react-hook-form-writer` skill shows complete forms built this way.
+
+## Loading
+
+| Name | Where | Use |
+| --- | --- | --- |
+| `Spinner` | `src/components/ui/spinner.tsx` | A 16px turning circle in the text colour. Decorative by default, beside words that say what is happening (a pending `Button` adds it itself); `label` makes it a polite status when nothing visible does. Still under reduced motion. |
+| `Skeleton` | `src/components/ui/skeleton.tsx` | A pulsing placeholder block shaped like the content it stands in for: `tone="sunken"` (default, text, figures, panels) or `tone="image"` (a photo's place); size and radius through `className` (`bg-line-subtle` on the ink ground). Hidden from screen readers: mark the region `aria-busy` once. A whole placeholder card may instead pulse as one around static blocks. |
 
 ## Layout and editorial
 
@@ -62,7 +69,7 @@ bottom sheet below 768px), `popover`, `dropdown-menu`, `select`, `tooltip`, `col
 `docs/design-guidelines.md`.
 
 Still carrying pre-redesign styling, so a redesigned page cannot use them yet (#1424): `badge`,
-`skeleton`, `spinner`, `checkbox`, `progress`, `src/components/typography/H1.tsx`.
+`checkbox`, `progress`, `src/components/typography/H1.tsx`.
 
 ## Hooks (`src/hooks/common`)
 
@@ -87,7 +94,7 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet (#
 
 Issue #1424 tracks the components that are still rebuilt per feature. Until they land, reuse the
 nearest existing feature component, do not add another copy, and do not invent a shared version
-outside that issue's order of work: `Checkbox` / `CheckboxCard`, `MonoLabel`, restyled `Skeleton` and `Spinner`, `StatePanel` /
+outside that issue's order of work: `Checkbox` / `CheckboxCard`, `MonoLabel`, `StatePanel` /
 `ErrorState`, `ConfirmDialog`, `InlineAlert`, `PageHeader` / `SectionNavLayout`,
 `useInfiniteScroll`, `ListingImage`, `useCopyToClipboard`, `StatusMark`, `ResponsivePopover`,
 the admin `EntityPicker` and `LoadMoreButton`, and `ApiRequestError`.

@@ -42,15 +42,12 @@ import {
     useStatisticsFormat,
 } from "@/features/admin/common/components/AdminStatistics.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    ADMIN_PANEL_CLASS,
-    ADMIN_SKELETON_CLASS,
-    MONO_LABEL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_PANEL_CLASS, MONO_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminListingSourceOverview } from "../api/useAdminListingSourceOverview.ts";
 import { DEFAULT_ADMIN_LISTING_SOURCE_FILTERS } from "../lib/adminListingSourceSearch.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /** Rows a breakdown shows before "Show all". */
 const COLLAPSED_ROWS = 8;
@@ -627,9 +624,7 @@ function CalculatedListings({
 
 function StatisticsSkeleton() {
     const { t } = useTranslation();
-    const bar = (className: string) => (
-        <span aria-hidden="true" className={cn(ADMIN_SKELETON_CLASS, "block", className)} />
-    );
+    const bar = (className: string) => <Skeleton className={className} />;
     return (
         <div aria-busy="true" className="flex flex-col gap-14 md:gap-[72px]">
             <output className="sr-only">{t("adminStatistics.listingSources.loading")}</output>

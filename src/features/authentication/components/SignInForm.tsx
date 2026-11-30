@@ -193,7 +193,7 @@ export function SignInForm({
                         disabled={form.formState.isSubmitting}
                         className={cn(AUTH_PRIMARY_BUTTON_CLASS, "mt-1")}
                     >
-                        {form.formState.isSubmitting && <Spinner aria-hidden="true" />}
+                        {form.formState.isSubmitting && <Spinner />}
                         {t("auth.signIn.submit")}
                     </button>
                 </form>

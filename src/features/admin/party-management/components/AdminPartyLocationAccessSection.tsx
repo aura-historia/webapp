@@ -5,7 +5,6 @@ import type { Party } from "@/data/internal/party/Party.ts";
 import {
     ADMIN_PAGE_SECTION_TITLE_CLASS,
     ADMIN_PANEL_CLASS,
-    ADMIN_SKELETON_CLASS,
     ADMIN_STRONG_TAG_CLASS,
     ADMIN_TAG_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
@@ -23,6 +22,7 @@ import {
 } from "../api/usePartyLocationManagers.ts";
 import { AdminConfirmDialog } from "./AdminConfirmDialog.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 type GrantAction = {
     readonly user: AdminUserIdentity;
@@ -179,8 +179,8 @@ function PartyLocationManagerList({
     if (managersQuery.isPending) {
         content = (
             <div aria-busy="true" className="flex flex-col gap-2 border-t border-line pt-3.5">
-                <span className={cn(ADMIN_SKELETON_CLASS, "h-4 w-1/3")} />
-                <span className={cn(ADMIN_SKELETON_CLASS, "h-3 w-1/2")} />
+                <Skeleton className="h-4 w-1/3" />
+                <Skeleton className="h-3 w-1/2" />
             </div>
         );
     } else if (managersQuery.error) {

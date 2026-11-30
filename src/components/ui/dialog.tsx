@@ -1,8 +1,9 @@
 import type * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { Loader2Icon, XIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
     return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -117,7 +118,7 @@ function DialogLoadingState({ className, children, ...props }: React.ComponentPr
             )}
             {...props}
         >
-            <Loader2Icon className="size-5 animate-spin" aria-hidden="true" />
+            <Spinner className="size-5" />
             {children}
         </output>
     );

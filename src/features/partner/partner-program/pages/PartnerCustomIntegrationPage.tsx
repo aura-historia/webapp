@@ -24,6 +24,7 @@ import {
     useState,
 } from "react";
 import { Trans, useTranslation } from "react-i18next";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 type GuideStepKey = "selectSource" | "requestKey" | "preparePayload" | "verifyResults";
 
@@ -903,9 +904,9 @@ function ListingSourceRequirement({
     if (!isResolved || (isAuthenticated && isPending)) {
         return (
             <div aria-busy="true" className={cn(FIELD_PANEL_CLASS, "flex flex-col gap-2.5")}>
-                <div className="h-3 w-48 animate-pulse rounded-xs bg-surface-sunken" />
-                <div className="h-14 animate-pulse rounded-md bg-surface-sunken" />
-                <div className="h-14 animate-pulse rounded-md bg-surface-sunken opacity-60" />
+                <Skeleton className="h-3 w-48" />
+                <Skeleton className="h-14 rounded-md" />
+                <Skeleton className="h-14 rounded-md opacity-60" />
             </div>
         );
     }
@@ -1245,14 +1246,14 @@ function ApiReferenceSkeleton() {
     return (
         <div aria-hidden="true" className="grid min-h-[560px] md:grid-cols-[240px_minmax(0,1fr)]">
             <div className="hidden flex-col gap-2.5 border-r border-line px-3 py-4 md:flex">
-                <div className="h-8 animate-pulse rounded-md bg-surface-sunken" />
-                <div className="h-8 animate-pulse rounded-md bg-surface-sunken opacity-60" />
-                <div className="h-8 animate-pulse rounded-md bg-surface-sunken opacity-60" />
+                <Skeleton className="h-8 rounded-md" />
+                <Skeleton className="h-8 rounded-md opacity-60" />
+                <Skeleton className="h-8 rounded-md opacity-60" />
             </div>
             <div className="flex flex-col gap-3 p-5 sm:p-8">
-                <div className="h-3.5 w-[70%] animate-pulse rounded-xs bg-surface-sunken" />
-                <div className="h-6 w-[40%] animate-pulse rounded-xs bg-surface-sunken" />
-                <div className="h-[72px] animate-pulse rounded-lg bg-surface-sunken" />
+                <Skeleton className="h-3.5 w-[70%]" />
+                <Skeleton className="h-6 w-[40%]" />
+                <Skeleton className="h-[72px] rounded-lg" />
             </div>
         </div>
     );

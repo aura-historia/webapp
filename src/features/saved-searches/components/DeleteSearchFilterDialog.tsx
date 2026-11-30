@@ -71,7 +71,7 @@ export function DeleteSearchFilterDialog({
                         disabled={isPending}
                         className={buttonVariants({ variant: "danger" })}
                     >
-                        {isPending && <Spinner aria-hidden="true" />}
+                        {isPending && <Spinner />}
                         {t("searchFilters.deleteConfirm.confirm")}
                     </button>
                 </DialogFooter>

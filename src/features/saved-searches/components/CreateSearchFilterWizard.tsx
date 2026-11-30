@@ -940,7 +940,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                             disabled={isPending || preparingLocation}
                                             className={buttonVariants({ variant: "ghost" })}
                                         >
-                                            {isPending && <Spinner aria-hidden="true" />}
+                                            {isPending && <Spinner />}
                                             {t("searchFilter.wizard.saveDirectly")}
                                         </button>
                                         <button
@@ -969,9 +969,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                             "px-6",
                                         )}
                                     >
-                                        {(isPending || preparingLocation) && (
-                                            <Spinner aria-hidden="true" />
-                                        )}
+                                        {(isPending || preparingLocation) && <Spinner />}
                                         {t("searchFilter.wizard.saveFinal")}
                                     </button>
                                 )}

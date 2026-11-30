@@ -11,8 +11,7 @@ import { useManagedParties } from "../api/useManagedParties.ts";
 import { PartnerLocationsPublicNote } from "../components/PartnerLocationsPublicNote.tsx";
 import { PartnerOrganizationBar } from "../components/PartnerOrganizationBar.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
-
-const SKELETON_CLASS = "animate-pulse bg-surface-sunken motion-reduce:animate-none";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /**
  * The partner dashboard's Locations section (`/partners/locations`, boards "Partner dashboard ·
@@ -166,16 +165,16 @@ function LocationsSkeleton() {
         <div aria-busy="true" className="flex flex-col gap-6">
             <output className="sr-only">{t("partnerLocations.loading")}</output>
             <div className="flex items-center gap-4 rounded-panel bg-surface-raised p-5 shadow-ring sm:px-6 sm:py-[22px]">
-                <span className="size-13 shrink-0 animate-pulse rounded-thumb bg-image-ground motion-reduce:animate-none" />
+                <Skeleton tone="image" className="size-13 shrink-0" />
                 <span className="flex flex-1 flex-col gap-2">
-                    <span className={`${SKELETON_CLASS} h-2.5 w-24 rounded-xs`} />
-                    <span className={`${SKELETON_CLASS} h-[22px] w-3/5 rounded-xs`} />
+                    <Skeleton className="h-2.5 w-24" />
+                    <Skeleton className="h-[22px] w-3/5" />
                 </span>
             </div>
             <PartnerLocationsPublicNote />
             <div className="grid gap-4 md:grid-cols-2">
-                <span className={`${SKELETON_CLASS} h-72 rounded-panel`} />
-                <span className={`${SKELETON_CLASS} h-72 rounded-panel`} />
+                <Skeleton className="h-72 rounded-panel" />
+                <Skeleton className="h-72 rounded-panel" />
             </div>
         </div>
     );

@@ -21,6 +21,7 @@ import { PartnerApplicationCreateDialog } from "./PartnerApplicationCreateDialog
 import { PartnerApplicationDetailDialog } from "./PartnerApplicationDetailDialog.tsx";
 import { PartnerApplicationRow } from "./PartnerApplicationRow.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const SKELETON_IDS = ["first", "second", "third"] as const;
 
@@ -207,12 +208,12 @@ export function ApplicationRowsSkeleton({ count = 3 }: { readonly count?: number
                         key={id}
                         className="grid grid-cols-[44px_minmax(0,1fr)] items-center gap-3.5 border-b border-line-subtle py-4 sm:grid-cols-[52px_minmax(0,1fr)_120px] sm:gap-5 sm:px-2 sm:py-[18px]"
                     >
-                        <span className="size-11 animate-pulse rounded-thumb bg-image-ground motion-reduce:animate-none sm:size-[52px]" />
+                        <Skeleton tone="image" className="size-11 sm:size-[52px]" />
                         <span className="flex flex-col gap-2">
-                            <span className="h-4 w-[45%] animate-pulse rounded-xs bg-surface-sunken motion-reduce:animate-none" />
-                            <span className="h-2.5 w-[30%] animate-pulse rounded-xs bg-surface-sunken motion-reduce:animate-none" />
+                            <Skeleton className="h-4 w-[45%]" />
+                            <Skeleton className="h-2.5 w-[30%]" />
                         </span>
-                        <span className="hidden h-2.5 animate-pulse rounded-xs bg-surface-sunken motion-reduce:animate-none sm:block" />
+                        <Skeleton className="hidden h-2.5 sm:block" />
                     </li>
                 ))}
             </ul>

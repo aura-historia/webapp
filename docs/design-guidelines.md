@@ -275,7 +275,7 @@ Comparison pages (`features/comparison`, `/{lng}/compare/<slug>`) follow the Red
 - Avoid layout shifts from late-loading client-only values. Prefer SSR-safe loader/context data when possible.
 - Ensure focus states, keyboard paths, aria labels, and semantic elements are preserved.
 - Prefer clear empty/loading/error states over blank areas.
-- Use component-matching skeletons for loading states
+- Use component-matching skeletons for loading states, built from `Skeleton` (`src/components/ui/skeleton.tsx`); a spinner is the shared `Spinner`, decorative beside words that say what is loading, never alone. Design system: "Skeleton", "Spinner".
 
 ## Pending actions
 

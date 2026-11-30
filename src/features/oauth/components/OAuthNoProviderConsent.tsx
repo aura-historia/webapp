@@ -255,7 +255,7 @@ export function OAuthNoProviderConsent({
                             aria-busy={isChecking}
                             onClick={checkAgain}
                         >
-                            {isChecking && <Spinner aria-hidden="true" className="size-4" />}
+                            {isChecking && <Spinner />}
                             {t(
                                 isChecking
                                     ? "oauth.authorize.noProvider.checking"

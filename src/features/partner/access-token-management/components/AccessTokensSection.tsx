@@ -36,6 +36,7 @@ import { AccessTokenRow } from "./AccessTokenRow.tsx";
 import { ConnectedAppRow } from "./ConnectedAppRow.tsx";
 import { useClientNow } from "@/hooks/common/useClientNow.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const CONNECTED_APPS_HEADING_ID = "partner-connected-apps";
 const PERSONAL_TOKENS_HEADING_ID = "partner-personal-access-tokens";
@@ -408,7 +409,7 @@ function DeleteConfirmationDialog({
                         disabled={isPending}
                         onClick={onConfirm}
                     >
-                        {isPending && <Spinner aria-hidden="true" />}
+                        {isPending && <Spinner />}
                         {isPending ? pendingLabel : confirmLabel}
                     </button>
                 </div>
@@ -488,18 +489,18 @@ function CredentialRowsSkeleton() {
                     key={id}
                     className="grid grid-cols-[40px_minmax(0,1fr)] items-start gap-5 border-b border-line-subtle py-[18px] sm:grid-cols-[40px_minmax(0,1fr)_190px] sm:px-2"
                 >
-                    <span className="size-10 animate-pulse rounded-md bg-surface-sunken motion-reduce:animate-none" />
+                    <Skeleton className="size-10 rounded-md" />
                     <span className="flex flex-col gap-2.5">
-                        <span className="h-4 w-[40%] animate-pulse rounded-xs bg-surface-sunken motion-reduce:animate-none" />
-                        <span className="h-2.5 w-[28%] animate-pulse rounded-xs bg-surface-sunken motion-reduce:animate-none" />
+                        <Skeleton className="h-4 w-[40%]" />
+                        <Skeleton className="h-2.5 w-[28%]" />
                         <span className="flex gap-1.5">
-                            <span className="h-6 w-28 animate-pulse rounded-sm bg-surface-sunken motion-reduce:animate-none" />
-                            <span className="h-6 w-32 animate-pulse rounded-sm bg-surface-sunken motion-reduce:animate-none" />
+                            <Skeleton className="h-6 w-28 rounded-sm" />
+                            <Skeleton className="h-6 w-32 rounded-sm" />
                         </span>
                     </span>
                     <span className="hidden flex-col gap-2.5 pt-1 sm:flex">
-                        <span className="h-2.5 animate-pulse rounded-xs bg-surface-sunken motion-reduce:animate-none" />
-                        <span className="h-2.5 w-[70%] animate-pulse rounded-xs bg-surface-sunken motion-reduce:animate-none" />
+                        <Skeleton className="h-2.5" />
+                        <Skeleton className="h-2.5 w-[70%]" />
                     </span>
                 </li>
             ))}

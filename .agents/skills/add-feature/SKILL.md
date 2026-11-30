@@ -109,7 +109,8 @@ src/data/internal/<domain>/       API DTO → internal type mappers
 - **Data:** map DTOs to internal types in `src/data/internal` before they reach components. Use the
   generated query options through the feature's `api` hooks. For mutations, follow an existing hook
   in a neighbouring feature for invalidation and error handling.
-- **Forms:** `react-hook-form` with Zod and the shared `Form` parts in `src/components/ui/form.tsx`.
+- **Forms:** `react-hook-form` with Zod, built from the field kit (`Field`, `Input`, `Textarea` in
+  `src/components/ui/field.tsx`) and `Button` with `pending`; follow the `react-hook-form-writer` skill.
 - **Effects:** only for external systems. Load `react-useeffect` or `writing-react-effects` before
   writing a non-trivial one.
 - **States:** every data-driven view needs loading, empty, error and (for mutations) pending states,

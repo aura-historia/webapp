@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Check, Loader2, Sparkles } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import type { BillingCycle } from "@/data/internal/billing/BillingCycle.ts";
@@ -20,6 +20,7 @@ import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/Section
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { cn } from "@/lib/utils.ts";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 const CTA_BASE = cn(
     "mt-auto flex h-13 w-full cursor-pointer items-center justify-center rounded-pill text-base transition-opacity disabled:cursor-default disabled:opacity-35 sm:h-12 sm:text-[15px]",
@@ -122,7 +123,7 @@ function PricingCtaControl({
             onClick={onSelect}
             className={cn(CTA_BASE, isPrimary ? CTA_PRIMARY : CTA_SECONDARY)}
         >
-            {isBusy ? <Loader2 aria-hidden="true" className="size-4 animate-spin" /> : label}
+            {isBusy ? <Spinner /> : label}
         </button>
     );
 }

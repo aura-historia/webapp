@@ -109,7 +109,7 @@ export function DeleteAccountForm() {
                                 "bg-oxblood px-[22px] text-on-oxblood",
                             )}
                         >
-                            {isPending && <Spinner aria-hidden="true" />}
+                            {isPending && <Spinner />}
                             {t("account.deleteAccount.confirmButton")}
                         </button>
                     </DialogFooter>

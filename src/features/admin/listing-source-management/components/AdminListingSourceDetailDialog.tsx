@@ -11,7 +11,6 @@ import type {
 import { type AdminFact, AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
 import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInlineConfirm.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import { ADMIN_SKELETON_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
 import { cn } from "@/lib/utils.ts";
 import {
@@ -21,6 +20,7 @@ import {
 import { formatAdminDateTime } from "../lib/formatAdminListingSourceDate.ts";
 import { AdminSourceLocationDefaultSection } from "./AdminSourceLocationDefaultSection.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const LINK_CLASS = cn(
     "font-medium text-ink underline decoration-line-strong underline-offset-3 hover:decoration-current",
@@ -101,7 +101,7 @@ export function AdminListingSourceDetailDialog({
             <div aria-busy="true" className="flex flex-col gap-3.5">
                 <div className="grid grid-cols-2 gap-2.5">
                     {[0, 1, 2, 3].map((index) => (
-                        <span key={index} className={cn(ADMIN_SKELETON_CLASS, "h-10 rounded-sm")} />
+                        <Skeleton key={index} className="h-10 rounded-sm" />
                     ))}
                 </div>
                 <output className="block text-meta text-ink-secondary">
@@ -180,10 +180,7 @@ export function AdminListingSourceDetailDialog({
                 ) : (
                     <>
                         <span className="sr-only">{t("adminListingSources.loadingDetail")}</span>
-                        <span
-                            aria-hidden="true"
-                            className={cn(ADMIN_SKELETON_CLASS, "block h-8 w-3/5 rounded-sm")}
-                        />
+                        <Skeleton className="h-8 w-3/5 rounded-sm" />
                     </>
                 )
             }

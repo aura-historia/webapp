@@ -1,13 +1,5 @@
 import { Slot } from "@radix-ui/react-slot";
-import {
-    Check,
-    ChevronDown,
-    ChevronRight,
-    Loader2,
-    Search,
-    SlidersHorizontal,
-    X,
-} from "lucide-react";
+import { Check, ChevronDown, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
 import type { ButtonHTMLAttributes, CSSProperties, FormEvent, ReactNode } from "react";
 import { createContext, useCallback, useContext, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -30,7 +22,7 @@ import {
     AdminMark,
     type AdminMarkTone,
 } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { ADMIN_SKELETON_CLASS, TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
+import { TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import {
@@ -40,6 +32,8 @@ import {
     Input,
     inputVariants,
 } from "@/components/ui/field.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /*
  * The shared directory used by every admin list page (board "Admin · Directory"): toolbar with
@@ -882,11 +876,11 @@ export function AdminLedgerSkeleton({
                         className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-5 border-b border-line-subtle px-3 py-4"
                     >
                         <span className="flex flex-col gap-2">
-                            <span className={cn(ADMIN_SKELETON_CLASS, "h-3.5 w-3/5")} />
-                            <span className={cn(ADMIN_SKELETON_CLASS, "h-2.5 w-2/5")} />
+                            <Skeleton className="h-3.5 w-3/5" />
+                            <Skeleton className="h-2.5 w-2/5" />
                         </span>
-                        <span className={cn(ADMIN_SKELETON_CLASS, "h-5 w-2/3 rounded-sm")} />
-                        <span className={cn(ADMIN_SKELETON_CLASS, "h-3 w-1/2")} />
+                        <Skeleton className="h-5 w-2/3 rounded-sm" />
+                        <Skeleton className="h-3 w-1/2" />
                     </li>
                 ))}
             </ul>
@@ -941,12 +935,7 @@ export function AdminLoadMore({
                     disabled={isFetchingNextPage}
                     className={buttonVariants({ variant: "secondary" })}
                 >
-                    {isFetchingNextPage && (
-                        <Loader2
-                            aria-hidden="true"
-                            className="size-[15px] animate-spin motion-reduce:animate-none"
-                        />
-                    )}
+                    {isFetchingNextPage && <Spinner className="size-[15px]" />}
                     {isFetchingNextPage ? t("adminCommon.loading") : label}
                 </button>
             )}

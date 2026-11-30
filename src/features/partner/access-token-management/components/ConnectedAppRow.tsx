@@ -255,7 +255,7 @@ export function ConnectedAppRow({
                             disabled={pending}
                             onClick={onConfirm}
                         >
-                            {pending && <Spinner aria-hidden="true" />}
+                            {pending && <Spinner />}
                             {pending
                                 ? t("partnerAccessTokens.connectedApps.disconnect.pending")
                                 : t("partnerAccessTokens.connectedApps.disconnect.confirm")}

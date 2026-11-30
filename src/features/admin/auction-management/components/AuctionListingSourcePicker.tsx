@@ -1,4 +1,4 @@
-import { Loader2, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "use-debounce";
@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils.ts";
 import { useAdminAuctionListingSources } from "../api/useAdminAuctions.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 const SEARCH_DEBOUNCE_MS = 350;
 
@@ -126,10 +127,7 @@ function ListingSourceResults({
     if (sourceSearch.isPending || debouncedSearch !== search) {
         return (
             <PickerState>
-                <Loader2
-                    aria-hidden="true"
-                    className="size-[15px] animate-spin motion-reduce:animate-none"
-                />
+                <Spinner className="size-[15px]" />
                 {t("adminAuctions.sourceSearch.searching")}
             </PickerState>
         );

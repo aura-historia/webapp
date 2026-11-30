@@ -1,4 +1,4 @@
-import { Loader2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { type FormEvent, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAnimatedPlaceholder } from "@/features/search/common/hooks/useAnimatedPlaceholder.ts";
@@ -6,6 +6,7 @@ import { useGlobalSearchSubmit } from "@/features/search/common/hooks/useGlobalS
 import { useSearchQueryContext } from "@/features/search/common/hooks/useSearchQueryContext.tsx";
 import { useHeroSearchFocus } from "@/features/landing/hooks/useHeroSearchFocus.ts";
 import { cn } from "@/lib/utils.ts";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 export const HERO_SEARCH_ID = "hero-search";
 
@@ -74,7 +75,7 @@ export function HeroSearch({ className }: { readonly className?: string }) {
                     )}
                 >
                     {isPending ? (
-                        <Loader2 aria-hidden="true" className="size-[18px] animate-spin" />
+                        <Spinner className="size-[18px]" />
                     ) : (
                         <Search
                             aria-hidden="true"

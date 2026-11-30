@@ -1,8 +1,9 @@
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { Command as CommandPrimitive } from "cmdk";
-import { Check, Loader2, Search, X } from "lucide-react";
+import { Check, Search, X } from "lucide-react";
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 export type MultiSelectOption = {
     value: string;
@@ -121,7 +122,7 @@ export function MultiSelect({
                         <CommandPrimitive.List className="min-h-0 overflow-y-auto overscroll-contain">
                             {isLoading && options.length === 0 ? (
                                 <div className="flex justify-center py-4 text-ink-muted">
-                                    <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+                                    <Spinner />
                                 </div>
                             ) : (
                                 <>

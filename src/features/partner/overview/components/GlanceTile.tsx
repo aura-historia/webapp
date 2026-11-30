@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { TEXT_LINK_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 export type GlanceTileState = "pending" | "error" | "ready";
 
@@ -46,8 +47,8 @@ export function GlanceTile({
             </span>
             {state === "pending" && (
                 <>
-                    <span className="h-12 w-[40%] animate-pulse rounded-sm bg-surface-sunken motion-reduce:animate-none" />
-                    <span className="h-3 w-[85%] animate-pulse rounded-xs bg-surface-sunken motion-reduce:animate-none" />
+                    <Skeleton className="h-12 w-[40%] rounded-sm" />
+                    <Skeleton className="h-3 w-[85%]" />
                     <span className="h-8" />
                 </>
             )}

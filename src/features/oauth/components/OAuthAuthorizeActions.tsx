@@ -80,7 +80,7 @@ export function OAuthAuthorizeActions({
                     aria-busy={isApproving}
                     aria-label={isApproving ? t("oauth.authorize.approving") : approveAriaLabel}
                 >
-                    {isApproving && <Spinner aria-hidden="true" className="size-4" />}
+                    {isApproving && <Spinner />}
                     {t(isApproving ? "oauth.authorize.approving" : "oauth.authorize.approve")}
                 </button>
             </form>
@@ -92,7 +92,7 @@ export function OAuthAuthorizeActions({
                 aria-busy={isDenying}
                 aria-label={isDenying ? t("oauth.authorize.denying") : denyAriaLabel}
             >
-                {isDenying && <Spinner aria-hidden="true" className="size-4" />}
+                {isDenying && <Spinner />}
                 {t(isDenying ? "oauth.authorize.denying" : "oauth.authorize.deny")}
             </button>
         </>

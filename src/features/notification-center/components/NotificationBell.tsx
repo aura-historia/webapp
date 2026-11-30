@@ -234,7 +234,7 @@ export function NotificationBell({
                                 disabled={deleteAllNotifications.isPending}
                                 className={cn(SMALL_PILL_CLASS, "bg-oxblood text-on-oxblood")}
                             >
-                                {deleteAllNotifications.isPending && <Spinner aria-hidden="true" />}
+                                {deleteAllNotifications.isPending && <Spinner />}
                                 {t("notifications.deleteAll")}
                             </button>
                         </div>

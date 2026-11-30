@@ -164,7 +164,7 @@ export function ConfirmSignUpForm({
                         disabled={isSubmitting}
                         className={AUTH_PRIMARY_BUTTON_CLASS}
                     >
-                        {isSubmitting && <Spinner aria-hidden="true" />}
+                        {isSubmitting && <Spinner />}
                         {t("auth.confirm.submit")}
                     </button>
                 </form>

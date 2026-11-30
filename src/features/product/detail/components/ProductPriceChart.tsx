@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import { ClientOnly, useRouteContext } from "@tanstack/react-router";
 import type { TFunction } from "i18next";
 import Chart from "react-apexcharts";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const HEADING_ID = "product-price-history-title";
 const AXIS_FONT = {
@@ -537,11 +538,7 @@ export function ProductPriceChart({
                         <span className="text-box-cap">{t("product.priceChart.resetZoom")}</span>
                     </button>
                 )}
-                <ClientOnly
-                    fallback={
-                        <div className="size-full animate-pulse rounded-md bg-surface-sunken" />
-                    }
-                >
+                <ClientOnly fallback={<Skeleton className="size-full rounded-md" />}>
                     <Chart
                         chartRef={chartRef}
                         options={options}

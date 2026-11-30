@@ -279,7 +279,7 @@ export function PersonalDataForm() {
 
                     <div className={FORM_FOOTER_CLASS}>
                         <button type="submit" disabled={isPending} className={PRIMARY_BUTTON_CLASS}>
-                            {isPending && <Spinner aria-hidden="true" />}
+                            {isPending && <Spinner />}
                             {t("account.personalData.saveButton")}
                         </button>
                     </div>
