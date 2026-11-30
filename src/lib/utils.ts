@@ -108,14 +108,12 @@ export function formatShortDate(date: Date, locale?: string, timeZone?: string):
     }).format(date);
 }
 
-export function handleCheckedChange(
-    field: { value: string[]; onChange: (value: string[]) => void },
-    state: string,
-    isChecked: boolean,
-): void {
-    if (isChecked) {
-        field.onChange([...field.value, state]);
-    } else {
-        field.onChange(field.value?.filter((value) => value !== state));
-    }
+/** The list with `value` added at the end, as when its checkbox is ticked. */
+export function withValue(values: readonly string[] | undefined, value: string): string[] {
+    return [...(values ?? []), value];
+}
+
+/** The list without `value`, as when its checkbox is cleared. */
+export function withoutValue(values: readonly string[] | undefined, value: string): string[] {
+    return (values ?? []).filter((item) => item !== value);
 }

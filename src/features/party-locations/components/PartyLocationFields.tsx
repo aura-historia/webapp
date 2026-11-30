@@ -13,7 +13,7 @@ import {
 } from "@/features/account-management/components/addresses/AddressSearchField.tsx";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { ADMIN_LEGEND_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
-import { cn, handleCheckedChange } from "@/lib/utils.ts";
+import { cn, withoutValue, withValue } from "@/lib/utils.ts";
 import {
     PARTY_LOCATION_LOCATE_BY,
     type PartyLocationFormValues,
@@ -113,7 +113,11 @@ export function PartyLocationFields({
                                         className="sr-only"
                                         checked={checked}
                                         onChange={(event) =>
-                                            handleCheckedChange(roles, role, event.target.checked)
+                                            roles.onChange(
+                                                event.target.checked
+                                                    ? withValue(roles.value, role)
+                                                    : withoutValue(roles.value, role),
+                                            )
                                         }
                                     />
                                     <span

@@ -9,7 +9,7 @@ import {
 import { FilterCard } from "@/features/search/common/components/filters/FilterCard.tsx";
 import type { FilterSchema } from "@/features/search/common/lib/filterForm.ts";
 import { useFilterNavigation } from "@/features/search/products/hooks/useFilterNavigation.ts";
-import { cn, handleCheckedChange } from "@/lib/utils.ts";
+import { cn, withoutValue, withValue } from "@/lib/utils.ts";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 
 /**
@@ -73,10 +73,10 @@ export function ProductStateFilter() {
                                         aria-disabled={isLastSelected || undefined}
                                         onChange={(event) => {
                                             if (isLastSelected) return;
-                                            handleCheckedChange(
-                                                field,
-                                                availability,
-                                                event.target.checked,
+                                            field.onChange(
+                                                event.target.checked
+                                                    ? withValue(field.value, availability)
+                                                    : withoutValue(field.value, availability),
                                             );
                                         }}
                                     />

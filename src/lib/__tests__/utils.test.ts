@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cn } from "../utils.ts";
+import { cn, withoutValue, withValue } from "../utils.ts";
 
 describe("utils", () => {
     describe("cn", () => {
@@ -30,5 +30,20 @@ describe("utils", () => {
         it("should handle undefined and null values", () => {
             expect(cn("foo", undefined, null, "bar")).toBe("foo bar");
         });
+    });
+});
+
+describe("withValue and withoutValue", () => {
+    it("add a ticked value at the end and remove a cleared one", () => {
+        expect(withValue(["AVAILABLE"], "SOLD")).toEqual(["AVAILABLE", "SOLD"]);
+        expect(withoutValue(["AVAILABLE", "SOLD"], "AVAILABLE")).toEqual(["SOLD"]);
+    });
+
+    it("treat a missing list as empty and leave the input untouched", () => {
+        const values = ["AVAILABLE"];
+        expect(withValue(undefined, "SOLD")).toEqual(["SOLD"]);
+        expect(withoutValue(undefined, "SOLD")).toEqual([]);
+        withValue(values, "SOLD");
+        expect(values).toEqual(["AVAILABLE"]);
     });
 });
