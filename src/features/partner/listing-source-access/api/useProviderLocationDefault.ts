@@ -113,7 +113,7 @@ function requireDefault(
     requestError: ErrorFactory,
     operation: Operation,
 ): SourceLocationDefault {
-    if (!data || data.listingSourceId !== listingSourceId) throw requestError(500, operation);
+    if (data?.listingSourceId !== listingSourceId) throw requestError(500, operation);
     return mapToSourceLocationDefault(data);
 }
 

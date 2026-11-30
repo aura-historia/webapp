@@ -1,4 +1,5 @@
 import { Info, TriangleAlert } from "lucide-react";
+import type { TFunction } from "i18next";
 import { type FormEvent, type ReactNode, useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -49,6 +50,33 @@ export type ProviderDefaultLocationDialogMode =
     | { readonly kind: "applicability" }
     | { readonly kind: "clear" };
 
+/** The dialog's title key and lead for its mode and the default it opened with. */
+function dialogCopy(
+    mode: ProviderDefaultLocationDialogMode,
+    opened: SourceLocationDefault,
+    providerName: string,
+    t: TFunction,
+): { readonly titleKey: string; readonly lead: string } {
+    const prefix = "partnerListingSources.defaultLocation.dialog";
+    if (mode.kind === "assign") {
+        const replacing = Boolean(opened.assignment);
+        return {
+            titleKey: replacing ? "replaceTitle" : "assignTitle",
+            lead: t(`${prefix}.${replacing ? "replaceLead" : "assignLead"}`, {
+                name: providerName,
+            }),
+        };
+    }
+    if (mode.kind === "applicability") {
+        return { titleKey: "applicabilityTitle", lead: t(`${prefix}.applicabilityLead`) };
+    }
+    const retired = opened.eligibility === "RETIRED";
+    return {
+        titleKey: retired ? "clearRetiredTitle" : "clearTitle",
+        lead: t(`${prefix}.${retired ? "clearRetiredLead" : "clearLead"}`, { name: providerName }),
+    };
+}
+
 /**
  * The statements, applicability and clear dialog for one provider's default location (board
  * "Partner dashboard · Provider default location"); a bottom sheet below 768px. Every command
@@ -74,30 +102,7 @@ export function ProviderDefaultLocationDialog({
     const latest = query.data ?? opened;
     if (!opened || !latest) return null;
 
-    const replacing = Boolean(opened.assignment);
-    let titleKey: string;
-    let lead: string;
-    if (mode.kind === "assign") {
-        titleKey = replacing ? "replaceTitle" : "assignTitle";
-        lead = t(
-            `partnerListingSources.defaultLocation.dialog.${replacing ? "replaceLead" : "assignLead"}`,
-            {
-                name: providerName,
-            },
-        );
-    } else if (mode.kind === "applicability") {
-        titleKey = "applicabilityTitle";
-        lead = t(`partnerListingSources.defaultLocation.dialog.applicabilityLead`);
-    } else {
-        const retired = opened.eligibility === "RETIRED";
-        titleKey = retired ? "clearRetiredTitle" : "clearTitle";
-        lead = t(
-            `partnerListingSources.defaultLocation.dialog.${retired ? "clearRetiredLead" : "clearLead"}`,
-            {
-                name: providerName,
-            },
-        );
-    }
+    const { titleKey, lead } = dialogCopy(mode, opened, providerName, t);
 
     let body: ReactNode;
     if (mode.kind === "assign") {
@@ -715,6 +720,8 @@ function StatementFields({
                 const id = `${idPrefix}-${key}`;
                 const assertion = draft[key];
                 const error = errors[key];
+                const helpId = `${id}-evidence-help`;
+                const errorId = `${id}-evidence-error`;
                 return (
                     <div
                         key={key}
@@ -725,7 +732,7 @@ function StatementFields({
                                 : "bg-surface-raised shadow-[inset_0_0_0_1px_var(--line)]",
                         )}
                     >
-                        <label htmlFor={id} className="flex cursor-pointer items-start gap-3">
+                        <div className="flex items-start gap-3">
                             <input
                                 id={id}
                                 type="checkbox"
@@ -734,12 +741,12 @@ function StatementFields({
                                 onChange={(event) =>
                                     onChange(key, { ...assertion, asserted: event.target.checked })
                                 }
-                                className="mt-0.5 size-[17px] shrink-0 accent-oxblood"
+                                className="mt-0.5 size-[17px] shrink-0 cursor-pointer accent-oxblood"
                             />
-                            <span className="flex flex-col gap-1">
-                                <span className="text-sm font-medium">
+                            <div className="flex flex-col gap-1">
+                                <label htmlFor={id} className="cursor-pointer text-sm font-medium">
                                     {t(`partnerListingSources.defaultLocation.statement.${key}`)}
-                                </span>
+                                </label>
                                 <span
                                     id={`${id}-description`}
                                     className="text-meta text-ink-secondary"
@@ -748,8 +755,8 @@ function StatementFields({
                                         `partnerListingSources.defaultLocation.dialog.${key}Description`,
                                     )}
                                 </span>
-                            </span>
-                        </label>
+                            </div>
+                        </div>
                         {assertion.asserted && (
                             <div className="flex flex-col gap-1.5 sm:ml-[29px]">
                                 <label
@@ -765,7 +772,7 @@ function StatementFields({
                                     id={`${id}-evidence`}
                                     value={assertion.reference}
                                     aria-invalid={error ? true : undefined}
-                                    aria-describedby={`${id}-evidence-help${error ? ` ${id}-evidence-error` : ""}`}
+                                    aria-describedby={error ? `${helpId} ${errorId}` : helpId}
                                     onChange={(event) =>
                                         onChange(key, {
                                             ...assertion,
@@ -775,13 +782,13 @@ function StatementFields({
                                     className={FIELD_CLASS}
                                 />
                                 {error && (
-                                    <p id={`${id}-evidence-error`} className={FIELD_ERROR_CLASS}>
+                                    <p id={errorId} className={FIELD_ERROR_CLASS}>
                                         {t(
                                             `partnerListingSources.defaultLocation.validation.${error}`,
                                         )}
                                     </p>
                                 )}
-                                <p id={`${id}-evidence-help`} className="text-xs text-ink-muted">
+                                <p id={helpId} className="text-xs text-ink-muted">
                                     {t(`partnerListingSources.defaultLocation.dialog.${key}Help`)}
                                 </p>
                             </div>
@@ -790,25 +797,19 @@ function StatementFields({
                 );
             })}
             {business && !inventory && (
-                <p
-                    role="status"
-                    className="flex gap-2.5 rounded-md px-3.5 py-3 text-meta leading-normal shadow-[inset_0_0_0_1px_var(--line-strong)]"
-                >
+                <output className="flex gap-2.5 rounded-md px-3.5 py-3 text-meta leading-normal shadow-[inset_0_0_0_1px_var(--line-strong)]">
                     <Info
                         aria-hidden="true"
                         className="mt-0.5 size-[15px] shrink-0 text-brass-ink"
                         strokeWidth={1.8}
                     />
                     {t(`partnerListingSources.defaultLocation.dialog.businessOnly`)}
-                </p>
+                </output>
             )}
             {!business && !inventory && (
-                <p
-                    role="status"
-                    className="rounded-md bg-surface-sunken px-3.5 py-3 text-meta leading-normal text-ink-secondary"
-                >
+                <output className="rounded-md bg-surface-sunken px-3.5 py-3 text-meta leading-normal text-ink-secondary block">
                     {t(`partnerListingSources.defaultLocation.dialog.neither`)}
-                </p>
+                </output>
             )}
         </fieldset>
     );
