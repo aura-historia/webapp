@@ -23,3 +23,6 @@ coverage
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+# Python bytecode caches
+__pycache__/
+*.py[cod]
