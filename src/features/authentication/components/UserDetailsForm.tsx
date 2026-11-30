@@ -20,7 +20,6 @@ import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth
 import type { FederatedIdentity } from "@/features/authentication/lib/federatedIdentity.ts";
 import { AuthFormAlert } from "@/features/authentication/components/AuthFormAlert.tsx";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
-import { CheckboxPanel } from "@/features/authentication/components/CheckboxPanel.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
 import {
     AUTH_GHOST_BUTTON_CLASS,
@@ -40,6 +39,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
+import { CheckboxCard } from "@/components/ui/checkbox.tsx";
 
 type UserDetailsFormProps = {
     readonly onSuccess: () => void;
@@ -291,19 +291,23 @@ function UserDetailsFormContent({
                         name="showUnassessedOrSensitiveContent"
                         render={({ field }) => (
                             <FormItem className="gap-0">
-                                <CheckboxPanel
-                                    checked={field.value}
-                                    onCheckedChange={field.onChange}
-                                    onBlur={field.onBlur}
-                                    name={field.name}
-                                    inputRef={field.ref}
-                                    disabled={isBusy}
-                                    emphasizeLabel
-                                    label={t("auth.signUp.showUnassessedOrSensitiveContentLabel")}
-                                    description={t(
-                                        "auth.signUp.showUnassessedOrSensitiveContentTooltip",
-                                    )}
-                                />
+                                <FormControl>
+                                    <CheckboxCard
+                                        ground="raised"
+                                        checked={field.value}
+                                        onCheckedChange={field.onChange}
+                                        onBlur={field.onBlur}
+                                        name={field.name}
+                                        ref={field.ref}
+                                        disabled={isBusy}
+                                        label={t(
+                                            "auth.signUp.showUnassessedOrSensitiveContentLabel",
+                                        )}
+                                        description={t(
+                                            "auth.signUp.showUnassessedOrSensitiveContentTooltip",
+                                        )}
+                                    />
+                                </FormControl>
                             </FormItem>
                         )}
                     />
@@ -314,34 +318,38 @@ function UserDetailsFormContent({
                             name="newsletterRequest"
                             render={({ field }) => (
                                 <FormItem className="gap-0">
-                                    <CheckboxPanel
-                                        checked={field.value}
-                                        onCheckedChange={field.onChange}
-                                        onBlur={field.onBlur}
-                                        name={field.name}
-                                        inputRef={field.ref}
-                                        disabled={isBusy}
-                                        label={t("newsletter.purpose")}
-                                        description={
-                                            <Trans
-                                                i18nKey="auth.userDetails.newsletter.doubleOptIn"
-                                                values={{ email: newsletterEmail }}
-                                                components={{
-                                                    privacyLink: (
-                                                        <Link
-                                                            to="/$lng/privacy"
-                                                            className={cn(
-                                                                AUTH_LINK_CLASS,
-                                                                "font-normal",
-                                                            )}
-                                                            params={true}
-                                                            from="/$lng"
-                                                        />
-                                                    ),
-                                                }}
-                                            />
-                                        }
-                                    />
+                                    <FormControl>
+                                        <CheckboxCard
+                                            ground="raised"
+                                            quiet
+                                            checked={field.value}
+                                            onCheckedChange={field.onChange}
+                                            onBlur={field.onBlur}
+                                            name={field.name}
+                                            ref={field.ref}
+                                            disabled={isBusy}
+                                            label={t("newsletter.purpose")}
+                                            description={
+                                                <Trans
+                                                    i18nKey="auth.userDetails.newsletter.doubleOptIn"
+                                                    values={{ email: newsletterEmail }}
+                                                    components={{
+                                                        privacyLink: (
+                                                            <Link
+                                                                to="/$lng/privacy"
+                                                                className={cn(
+                                                                    AUTH_LINK_CLASS,
+                                                                    "font-normal",
+                                                                )}
+                                                                params={true}
+                                                                from="/$lng"
+                                                            />
+                                                        ),
+                                                    }}
+                                                />
+                                            }
+                                        />
+                                    </FormControl>
                                 </FormItem>
                             )}
                         />

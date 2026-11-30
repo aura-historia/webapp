@@ -1,4 +1,3 @@
-import { Check } from "lucide-react";
 import { useId, useState } from "react";
 import { Controller, useFormContext, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -10,7 +9,8 @@ import {
 import { FilterCard } from "@/features/search/common/components/filters/FilterCard.tsx";
 import type { FilterSchema } from "@/features/search/common/lib/filterForm.ts";
 import { useFilterNavigation } from "@/features/search/products/hooks/useFilterNavigation.ts";
-import { cn, handleCheckedChange } from "@/lib/utils.ts";
+import { cn, withoutValue, withValue } from "@/lib/utils.ts";
+import { Checkbox } from "@/components/ui/checkbox.tsx";
 
 /**
  * Only states search can still return are offered: out-of-stock, unavailable and sold-out listings
@@ -67,33 +67,19 @@ export function ProductStateFilter() {
                                         isChecked ? "text-ink" : "text-ink-muted",
                                     )}
                                 >
-                                    <input
-                                        type="checkbox"
-                                        className="peer sr-only"
+                                    <Checkbox
+                                        size="sm"
                                         checked={isChecked}
                                         aria-disabled={isLastSelected || undefined}
                                         onChange={(event) => {
                                             if (isLastSelected) return;
-                                            handleCheckedChange(
-                                                field,
-                                                availability,
-                                                event.target.checked,
+                                            field.onChange(
+                                                event.target.checked
+                                                    ? withValue(field.value, availability)
+                                                    : withoutValue(field.value, availability),
                                             );
                                         }}
                                     />
-                                    <span
-                                        aria-hidden="true"
-                                        className={cn(
-                                            "inline-flex size-3.5 shrink-0 items-center justify-center rounded-[3px] text-on-oxblood peer-focus-visible:outline-2 peer-focus-visible:outline-solid peer-focus-visible:outline-offset-3 peer-focus-visible:outline-brass",
-                                            isChecked
-                                                ? "bg-oxblood"
-                                                : "shadow-[inset_0_0_0_1px_var(--line-strong)]",
-                                        )}
-                                    >
-                                        {isChecked && (
-                                            <Check className="size-2.5" strokeWidth={3.2} />
-                                        )}
-                                    </span>
                                     {t(LISTING_AVAILABILITY_TRANSLATION_KEYS[availability])}
                                 </label>
                             );

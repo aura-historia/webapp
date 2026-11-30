@@ -618,6 +618,66 @@ code {
     @apply outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass;
 }
 
+/*
+ * The design system's Checkbox (src/components/ui/checkbox.tsx): a native checkbox drawn with
+ * `appearance: none`, so keyboard, form and validation behaviour stay native. A hairline square at
+ * rest; oxblood with a parchment tick (or dash, when indeterminate) once checked.
+ */
+@layer components {
+    .checkbox {
+        --checkbox-icon: none;
+        appearance: none;
+        display: inline-grid;
+        place-content: center;
+        flex-shrink: 0;
+        aspect-ratio: 1;
+        margin: 0;
+        border-radius: 4px;
+        background-color: var(--surface-raised);
+        box-shadow: inset 0 0 0 1.5px var(--line-strong);
+        color: var(--on-oxblood);
+        cursor: pointer;
+    }
+    .checkbox::before {
+        content: "";
+        inline-size: 0.7em;
+        aspect-ratio: 1;
+        background-color: currentColor;
+        mask: var(--checkbox-icon) no-repeat center / contain;
+        scale: 0;
+    }
+    .checkbox:checked {
+        --checkbox-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>");
+    }
+    .checkbox:indeterminate {
+        --checkbox-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.8' stroke-linecap='round'><line x1='5' y1='12' x2='19' y2='12'/></svg>");
+    }
+    .checkbox:is(:checked, :indeterminate) {
+        background-color: var(--oxblood);
+        box-shadow: none;
+    }
+    .checkbox:is(:checked, :indeterminate)::before {
+        scale: 1;
+    }
+    .checkbox[aria-invalid="true"]:not(:checked) {
+        box-shadow: inset 0 0 0 1.5px var(--oxblood);
+    }
+    .checkbox:disabled {
+        cursor: not-allowed;
+        opacity: 0.35;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .checkbox::before {
+            transition: scale 120ms ease-out;
+        }
+    }
+    @media (forced-colors: active) {
+        .checkbox::before {
+            background-color: CanvasText;
+        }
+    }
+}
+
 @layer base {
     * {
         @apply border-border outline-ring/50;

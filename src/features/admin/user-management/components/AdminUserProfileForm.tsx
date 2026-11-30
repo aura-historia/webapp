@@ -17,6 +17,7 @@ import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { ADMIN_USER_PATCH_MUTATION_KEY, useUpdateAdminUserProfile } from "../api/useAdminUsers.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Field, Input } from "@/components/ui/field.tsx";
+import { Checkbox } from "@/components/ui/checkbox.tsx";
 
 const profileSchema = z.object({
     firstName: z.string().trim().max(64, "adminUsers.validation.nameTooLong"),
@@ -102,9 +103,8 @@ export function AdminUserProfileForm({ account }: { readonly account: AdminUserA
                 />
             </div>
             <label className="flex cursor-pointer items-start gap-3 rounded-md bg-surface px-4 py-3.5 shadow-ring has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3 has-focus-visible:outline-brass">
-                <input
-                    type="checkbox"
-                    className="mt-0.5 size-[18px] shrink-0 accent-oxblood"
+                <Checkbox
+                    className="mt-0.5"
                     {...form.register("showUnassessedOrSensitiveContent")}
                 />
                 <span className="text-sm font-medium">

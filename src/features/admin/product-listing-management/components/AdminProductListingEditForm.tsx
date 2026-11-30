@@ -37,6 +37,7 @@ import { AdminSegmentedControl } from "./AdminSegmentedControl.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_LABEL_CLASS, Input, inputVariants } from "@/components/ui/field.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
+import { Checkbox } from "@/components/ui/checkbox.tsx";
 
 /** The listing as the draft's changes are measured against, and the version a save submits. */
 type DraftBase = {
@@ -407,10 +408,9 @@ function TextFields({
                 />
             </div>
             <label className="flex cursor-pointer items-start gap-3 rounded-md bg-surface px-4 py-3.5 shadow-ring has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3 has-focus-visible:outline-brass has-disabled:cursor-default has-disabled:opacity-55">
-                <input
-                    type="checkbox"
+                <Checkbox
                     disabled={disabled}
-                    className="mt-0.5 size-[18px] shrink-0 accent-oxblood"
+                    className="mt-0.5"
                     {...form.register("clearDescription")}
                 />
                 <span className="text-sm font-medium">

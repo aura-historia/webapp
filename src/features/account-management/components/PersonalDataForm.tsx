@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { type ReactNode, useId, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -37,6 +37,7 @@ import {
     Input,
     inputVariants,
 } from "@/components/ui/field.tsx";
+import { CheckboxCard } from "@/components/ui/checkbox.tsx";
 
 function FieldGroup({ label, children }: { readonly label: string; readonly children: ReactNode }) {
     const labelId = useId();
@@ -55,8 +56,6 @@ export function PersonalDataForm() {
     const { data: userAccount, isLoading } = useUserAccount();
     const { mutate: updateAccount, isPending } = useUpdateUserAccount();
     const emailId = useId();
-    const sensitiveLabelId = useId();
-    const sensitiveDescriptionId = useId();
 
     const accountEditSchema = useMemo(() => getAccountEditSchema(t), [t]);
 
@@ -231,47 +230,21 @@ export function PersonalDataForm() {
                             name="showUnassessedOrSensitiveContent"
                             render={({ field }) => (
                                 <FormItem className="gap-0">
-                                    <label className="flex cursor-pointer items-start gap-3 rounded-lg bg-surface p-4 shadow-field has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3 has-focus-visible:outline-brass">
-                                        <FormControl>
-                                            <input
-                                                type="checkbox"
-                                                checked={field.value}
-                                                onChange={(event) =>
-                                                    field.onChange(event.target.checked)
-                                                }
-                                                onBlur={field.onBlur}
-                                                name={field.name}
-                                                ref={field.ref}
-                                                aria-labelledby={sensitiveLabelId}
-                                                aria-describedby={sensitiveDescriptionId}
-                                                className="peer sr-only"
-                                            />
-                                        </FormControl>
-                                        <span
-                                            aria-hidden="true"
-                                            className="mt-0.5 inline-flex size-[18px] shrink-0 items-center justify-center rounded-[4px] bg-surface-raised text-on-oxblood shadow-[inset_0_0_0_1.5px_var(--line-strong)] peer-checked:bg-oxblood peer-checked:shadow-none [&>svg]:invisible peer-checked:[&>svg]:visible"
-                                        >
-                                            <Check className="size-3" strokeWidth={3.2} />
-                                        </span>
-                                        <span className="flex min-w-0 flex-col gap-1.5">
-                                            <span
-                                                id={sensitiveLabelId}
-                                                className="text-body-sm leading-[1.4] font-medium text-ink"
-                                            >
-                                                {t(
-                                                    "account.personalData.showUnassessedOrSensitiveContentLabel",
-                                                )}
-                                            </span>
-                                            <span
-                                                id={sensitiveDescriptionId}
-                                                className="text-meta leading-[1.55] text-ink-secondary"
-                                            >
-                                                {t(
-                                                    "account.personalData.showUnassessedOrSensitiveContentTooltip",
-                                                )}
-                                            </span>
-                                        </span>
-                                    </label>
+                                    <FormControl>
+                                        <CheckboxCard
+                                            checked={field.value}
+                                            onCheckedChange={field.onChange}
+                                            onBlur={field.onBlur}
+                                            name={field.name}
+                                            ref={field.ref}
+                                            label={t(
+                                                "account.personalData.showUnassessedOrSensitiveContentLabel",
+                                            )}
+                                            description={t(
+                                                "account.personalData.showUnassessedOrSensitiveContentTooltip",
+                                            )}
+                                        />
+                                    </FormControl>
                                 </FormItem>
                             )}
                         />

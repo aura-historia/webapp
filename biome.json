@@ -46,7 +46,13 @@
     "rules": {
       "preset": "recommended",
       "a11y": {
-        "useSemanticElements": "off"
+        "useSemanticElements": "off",
+        "noLabelWithoutControl": {
+          "level": "error",
+          "options": {
+            "inputComponents": ["Checkbox", "Input", "Textarea"]
+          }
+        }
       },
       "suspicious": {
         "noUnknownAtRules": "off"

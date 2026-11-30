@@ -112,7 +112,7 @@ it("keeps administrator grants it does not show to other accounts", async () => 
     );
     expect(screen.queryByLabelText("Auktionen lesen")).not.toBeInTheDocument();
     const selectAll = screen.getByRole("checkbox", { name: "Alle Berechtigungen auswählen" });
-    expect(selectAll).toHaveAttribute("data-state", "indeterminate");
+    expect(selectAll).toBePartiallyChecked();
 
     await user.click(selectAll);
     await user.click(selectAll);

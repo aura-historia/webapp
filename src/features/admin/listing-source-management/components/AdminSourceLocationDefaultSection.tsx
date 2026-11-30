@@ -46,6 +46,7 @@ import {
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { Checkbox } from "@/components/ui/checkbox.tsx";
 
 type Mode =
     | { readonly kind: "view" }
@@ -861,14 +862,13 @@ function ApplicabilityFields({
                             htmlFor={id}
                             className="flex cursor-pointer items-start gap-2.5 text-sm"
                         >
-                            <input
+                            <Checkbox
                                 id={id}
-                                type="checkbox"
                                 checked={assertion.asserted}
                                 onChange={(event) =>
                                     onChange(key, { ...assertion, asserted: event.target.checked })
                                 }
-                                className="mt-0.5 size-[17px] shrink-0 accent-oxblood"
+                                className="mt-0.5"
                             />
                             <span className="font-medium">
                                 {t(
