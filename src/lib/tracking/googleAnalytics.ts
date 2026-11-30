@@ -15,6 +15,16 @@ const FORBIDDEN_PARAMS = new Set([
     "state",
     "error",
     "error_description",
+    // OAuth authorization request parameters (`/oauth/authorize`) and the sign-in return target
+    "client_id",
+    "redirect_uri",
+    "response_type",
+    "scope",
+    "resource",
+    "nonce",
+    "code_challenge",
+    "code_challenge_method",
+    "redirect",
 ]);
 
 // Addresses and coordinates must never reach analytics. Keys are compared case-insensitively
@@ -123,7 +133,8 @@ class GoogleAnalytics {
      * data, and GA4 Consent Mode handles compliance internally based on the
      * consent state set via init() / setConsent().
      * Sensitive and geographic search parameters are stripped before sending, and untracked
-     * pages are skipped.
+     * pages are skipped. gtag fills in the document URL as the page location by default, so when
+     * a parameter was dropped the page location is sent explicitly without the query string.
      * @param path The current page path.
      * @param language The active UI language.
      * @param searchParams The current URL search parameters.
@@ -133,9 +144,10 @@ class GoogleAnalytics {
         if (isUntrackedPath(path)) return;
 
         const isAdminPage = /(?:^|\/)admin(?:\/|$)/.test(path);
+        const paramKeys = Object.keys(searchParams);
         const safeParams = isAdminPage
             ? {}
-            : Object.keys(searchParams).reduce(
+            : paramKeys.reduce(
                   (acc, key) => {
                       if (
                           !FORBIDDEN_PARAMS.has(key.toLowerCase()) &&
@@ -147,11 +159,13 @@ class GoogleAnalytics {
                   },
                   {} as Record<string, unknown>,
               );
+        const droppedParams = Object.keys(safeParams).length < paramKeys.length;
 
         ReactGA.send({
             hitType: "pageview",
             page: path,
             language: language,
+            ...(droppedParams && { location: `${globalThis.location.origin}${path}` }),
             ...safeParams,
         });
     }

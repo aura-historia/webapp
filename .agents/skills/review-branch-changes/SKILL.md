@@ -24,7 +24,7 @@ Spawn available sub-agents in parallel. Give each an exclusive slice, the refere
 Always assign:
 
 - **Architecture and runtime:** routes, feature boundaries, API/DTO mapping, SSR, hydration, cache, and performance. Use `hydratinon-guidelines` for SSR-sensitive changes.
-- **UI and product quality:** components, accessibility, design consistency, i18n completeness, and user-facing copy. Use `product-copywriter` when copy changes.
+- **UI and product quality:** components, accessibility, design consistency, i18n completeness, and user-facing copy. Use `product-copywriter` when copy changes. For changed markup, CSS, forms, overlays, images or client-side JavaScript, check the change against the matching `modern-web-guidance` guides (`pnpm web-guidance search "<capability>"`, see `docs/web-platform-guidelines.md`). Report a new local copy of something the shared layer already provides (`src/components/ui`, `src/components/common`, `src/hooks/common`, `src/lib/ui`).
 - **Privacy and security:** auth, user data, storage, consent, analytics, payments, partner/admin data, OAuth, tokens, public caching, and logs. Use `privacy-alignment-check` when this slice is present.
 - **Correctness and tests:** state/error handling, edge cases, validation, test coverage, and likely regressions.
 

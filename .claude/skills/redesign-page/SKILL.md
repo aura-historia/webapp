@@ -143,6 +143,11 @@ If the working tree has someone else's uncommitted work, stop and ask — don't 
   for `<em>` headings, `useDescribeActiveFilter` / `useFilterFormatters` for filter values,
   `data-theme="dark"` sections for ink bands, the page column
   `max-w-[calc(var(--container-content)+2*var(--page-gutter))] px-(--page-gutter)`.
+- Before building an interactive or structural part (dialog, popover, form, tabs, carousel, table,
+  sticky bar, scroller), look up how to build it: `pnpm web-guidance search "<capability>"`, then
+  retrieve the guide with the `modern-web-guidance` skill. The boards decide how it looks, the guide
+  how it is built (semantics, focus, keyboard, reduced motion, fallbacks). See
+  `docs/web-platform-guidelines.md`.
 - Keep behaviour and API calls unless the design changes them; a design that adds a control (e.g. a
   pause toggle on a detail page) needs the matching mutation wired up.
 - Server-rendered markup must be deterministic: no `new Date()`, browser APIs or client locale during
