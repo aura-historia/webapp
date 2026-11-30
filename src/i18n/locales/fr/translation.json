@@ -11,7 +11,8 @@
       "failedTitle": "Copie impossible",
       "failedDescription": "Votre navigateur a bloqué le presse-papiers. Sélectionnez le texte et copiez-le vous-même."
     },
-    "optional": "(facultatif)"
+    "optional": "(facultatif)",
+    "tryAgain": "Réessayer"
   },
   "meta": {
     "siteName": "Aura Historia | Plateforme mondiale d’art et d’antiquités",
@@ -2003,8 +2004,7 @@
     "loginRequired": "Veuillez vous connecter pour utiliser la liste de favoris.",
     "loadingError": {
       "headline": "Liste <em>inaccessible.</em>",
-      "description": "La liste de favoris est actuellement inaccessible. Veuillez réessayer plus tard.",
-      "retry": "Réessayer"
+      "description": "La liste de favoris est actuellement inaccessible. Veuillez réessayer plus tard."
     },
     "loadingMore": "Chargement des résultats…",
     "allLoaded_one": "Vous avez consulté {{count}} article de votre liste de favoris.",
@@ -2281,8 +2281,7 @@
       },
       "error": {
         "headline": "Annonces <em>indisponibles.</em>",
-        "description": "Les annonces de ce fournisseur n’ont pas pu être chargées. Veuillez réessayer plus tard.",
-        "retry": "Réessayer"
+        "description": "Les annonces de ce fournisseur n’ont pas pu être chargées. Veuillez réessayer plus tard."
       }
     },
     "search": {
@@ -3015,8 +3014,7 @@
     "moreActions": "Plus d'actions",
     "loadingError": {
       "description": "Les filtres de recherche n'ont pas pu être chargés. Veuillez réessayer plus tard.",
-      "headline": "Filtres de recherche <em>indisponibles.</em>",
-      "retry": "Réessayer"
+      "headline": "Filtres de recherche <em>indisponibles.</em>"
     },
     "noResults": {
       "description": "Vous n’avez encore enregistré aucun filtre de recherche. Enregistrez une recherche et nous vous écrirons dès que de nouveaux objets correspondent.",

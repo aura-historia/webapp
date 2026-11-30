@@ -1,20 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { Bookmark, Search, TriangleAlert } from "lucide-react";
+import { Bookmark, Search } from "lucide-react";
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
-import {
-    ResultStatePanel,
-    SearchResultCardSkeleton,
-} from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
+import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { useWatchlist } from "@/features/watchlist/api/useWatchlist.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
+import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3", "skeleton-4"] as const;
 
@@ -57,16 +55,7 @@ export function WatchlistPage() {
     } else if (error) {
         console.error(error);
         content = (
-            <ResultStatePanel
-                alert
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className="inline-flex size-14 items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
-                    >
-                        <TriangleAlert className="size-[22px]" strokeWidth={1.8} />
-                    </span>
-                }
+            <ErrorState
                 title={
                     <Trans
                         i18nKey="watchlist.loadingError.headline"
@@ -74,27 +63,13 @@ export function WatchlistPage() {
                     />
                 }
                 description={t("watchlist.loadingError.description")}
-            >
-                <button
-                    type="button"
-                    onClick={() => refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
-                    {t("watchlist.loadingError.retry")}
-                </button>
-            </ResultStatePanel>
+                onRetry={() => refetch()}
+            />
         );
     } else if (allProducts.length === 0) {
         content = (
-            <ResultStatePanel
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className="inline-flex size-14 items-center justify-center rounded-pill bg-surface-raised text-ink-muted shadow-ring"
-                    >
-                        <Bookmark className="size-[22px]" strokeWidth={1.7} />
-                    </span>
-                }
+            <StatePanel
+                icon={Bookmark}
                 title={
                     <Trans
                         i18nKey="watchlist.noResults.headline"
@@ -112,7 +87,7 @@ export function WatchlistPage() {
                     <Search aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                     {t("watchlist.noResults.cta")}
                 </Link>
-            </ResultStatePanel>
+            </StatePanel>
         );
     } else {
         content = (

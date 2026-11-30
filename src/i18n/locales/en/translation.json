@@ -11,7 +11,8 @@
       "failedTitle": "Couldn’t copy",
       "failedDescription": "Your browser blocked the clipboard. Select the text and copy it yourself."
     },
-    "optional": "(optional)"
+    "optional": "(optional)",
+    "tryAgain": "Try again"
   },
   "meta": {
     "siteName": "Aura Historia | Global Art and Antiques Platform",
@@ -2003,8 +2004,7 @@
     "loginRequired": "Please log in to use the watchlist.",
     "loadingError": {
       "headline": "Watchlist <em>unavailable.</em>",
-      "description": "The watchlist cannot be reached at this time. Please try again later.",
-      "retry": "Try again"
+      "description": "The watchlist cannot be reached at this time. Please try again later."
     },
     "loadingMore": "Loading more results…",
     "allLoaded_one": "You have seen {{count}} item from your watchlist.",
@@ -2355,8 +2355,7 @@
       },
       "error": {
         "headline": "Listings <em>unavailable.</em>",
-        "description": "The listings from this provider could not be loaded. Please try again later.",
-        "retry": "Try again"
+        "description": "The listings from this provider could not be loaded. Please try again later."
       }
     },
     "search": {
@@ -2506,8 +2505,7 @@
     "moreActions": "More actions",
     "loadingError": {
       "description": "Search filters could not be loaded. Please try again later.",
-      "headline": "Search filters <em>unavailable.</em>",
-      "retry": "Try again"
+      "headline": "Search filters <em>unavailable.</em>"
     },
     "noResults": {
       "description": "You have not saved any search filters yet. Save a search and we email you when new objects match.",

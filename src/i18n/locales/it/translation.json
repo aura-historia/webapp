@@ -11,7 +11,8 @@
       "failedTitle": "Impossibile copiare",
       "failedDescription": "Il browser ha bloccato gli appunti. Selezionate il testo e copiatelo voi."
     },
-    "optional": "(facoltativo)"
+    "optional": "(facoltativo)",
+    "tryAgain": "Riprova"
   },
   "meta": {
     "siteName": "Aura Historia | Piattaforma globale per arte e antiquariato",
@@ -2003,8 +2004,7 @@
     "loginRequired": "Effettua l'accesso per utilizzare la lista dei preferiti.",
     "loadingError": {
       "headline": "Lista <em>non raggiungibile.</em>",
-      "description": "La lista dei preferiti non è raggiungibile al momento. Riprova più tardi.",
-      "retry": "Riprova"
+      "description": "La lista dei preferiti non è raggiungibile al momento. Riprova più tardi."
     },
     "loadingMore": "Caricamento di altri risultati…",
     "allLoaded_one": "Hai visualizzato {{count}} articolo dalla tua lista dei preferiti.",
@@ -2281,8 +2281,7 @@
       },
       "error": {
         "headline": "Annunci <em>non disponibili.</em>",
-        "description": "Non è stato possibile caricare gli annunci di questo fornitore. Riprova più tardi.",
-        "retry": "Riprova"
+        "description": "Non è stato possibile caricare gli annunci di questo fornitore. Riprova più tardi."
       }
     },
     "search": {
@@ -3015,8 +3014,7 @@
     "moreActions": "Altre azioni",
     "loadingError": {
       "description": "I filtri di ricerca non possono essere caricati. Riprova più tardi.",
-      "headline": "Filtri di ricerca <em>non disponibili.</em>",
-      "retry": "Riprova"
+      "headline": "Filtri di ricerca <em>non disponibili.</em>"
     },
     "noResults": {
       "description": "Non hai ancora salvato alcun filtro di ricerca. Salva una ricerca e ti scriveremo quando compaiono nuovi oggetti corrispondenti.",

@@ -1,5 +1,5 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
-import { ArrowRight, Bell, Bookmark, CheckCheck, Trash2, TriangleAlert } from "lucide-react";
+import { ArrowRight, Bell, Bookmark, CheckCheck, Trash2 } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
@@ -12,12 +12,12 @@ import {
     NotificationRowSkeleton,
 } from "@/features/notification-center/components/NotificationRow.tsx";
 import { groupNotificationsByDay } from "@/features/notification-center/lib/notificationUtils.ts";
-import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
+import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3"] as const;
 
@@ -100,16 +100,7 @@ export function NotificationCenterPage() {
         );
     } else if (error) {
         content = (
-            <ResultStatePanel
-                alert
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className="inline-flex size-14 items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
-                    >
-                        <TriangleAlert className="size-[22px]" strokeWidth={1.8} />
-                    </span>
-                }
+            <ErrorState
                 title={
                     <Trans
                         i18nKey="notifications.loadingError.headline"
@@ -117,27 +108,13 @@ export function NotificationCenterPage() {
                     />
                 }
                 description={t("notifications.loadingError.description")}
-            >
-                <button
-                    type="button"
-                    onClick={() => refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
-                    {t("notifications.loadingError.retry")}
-                </button>
-            </ResultStatePanel>
+                onRetry={() => refetch()}
+            />
         );
     } else if (total === 0) {
         content = (
-            <ResultStatePanel
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className="inline-flex size-14 items-center justify-center rounded-pill bg-surface-raised text-ink-muted shadow-ring"
-                    >
-                        <Bell className="size-[22px]" strokeWidth={1.7} />
-                    </span>
-                }
+            <StatePanel
+                icon={Bell}
                 title={
                     <Trans
                         i18nKey="notifications.noResults.headline"
@@ -163,7 +140,7 @@ export function NotificationCenterPage() {
                 >
                     {t("notifications.overview.searchFiltersLink")}
                 </Link>
-            </ResultStatePanel>
+            </StatePanel>
         );
     } else {
         content = (

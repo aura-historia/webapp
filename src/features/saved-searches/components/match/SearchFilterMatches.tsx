@@ -1,4 +1,4 @@
-import { Pencil, Search, TriangleAlert } from "lucide-react";
+import { Pencil, Search } from "lucide-react";
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
@@ -7,14 +7,12 @@ import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useSearchFilterMatchedProducts } from "@/features/saved-searches/api/useSearchFilterMatchedProducts.ts";
 import { SearchFilterMatchCard } from "@/features/saved-searches/components/match/SearchFilterMatchCard.tsx";
 import { SECTION_HEADING_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
-import {
-    ResultStatePanel,
-    SearchResultCardSkeleton,
-} from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
+import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
+import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 
 type Props = {
     readonly filterId: string;
@@ -64,16 +62,7 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
         );
     } else if (error) {
         content = (
-            <ResultStatePanel
-                alert
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className="inline-flex size-14 items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
-                    >
-                        <TriangleAlert className="size-[22px]" strokeWidth={1.8} />
-                    </span>
-                }
+            <ErrorState
                 title={
                     <Trans
                         i18nKey="searchFilters.matchesError.headline"
@@ -81,29 +70,15 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                     />
                 }
                 description={t("searchFilters.matchesError.description")}
-            >
-                <button
-                    type="button"
-                    onClick={() => refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
-                    {t("searchFilters.loadingError.retry")}
-                </button>
-            </ResultStatePanel>
+                onRetry={() => refetch()}
+            />
         );
     } else if (allProducts.length === 0 && hasNextPage) {
         content = <div ref={ref} aria-hidden className="h-px w-full" />;
     } else if (allProducts.length === 0) {
         content = (
-            <ResultStatePanel
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className="inline-flex size-14 items-center justify-center rounded-pill bg-surface-raised text-ink-muted shadow-ring"
-                    >
-                        <Search className="size-[22px]" strokeWidth={1.7} />
-                    </span>
-                }
+            <StatePanel
+                icon={Search}
                 title={
                     <Trans
                         i18nKey="searchFilters.noMatches.headline"
@@ -122,7 +97,7 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                         {t("searchFilters.noMatches.editCta")}
                     </button>
                 )}
-            </ResultStatePanel>
+            </StatePanel>
         );
     } else {
         content = (

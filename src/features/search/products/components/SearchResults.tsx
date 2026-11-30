@@ -1,4 +1,4 @@
-import { SearchX, TriangleAlert } from "lucide-react";
+import { SearchX } from "lucide-react";
 import { useEffect } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
@@ -7,17 +7,15 @@ import type { SearchResultData } from "@/data/internal/search/SearchResultData.t
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { SaveSearchButton } from "@/features/saved-searches/components/SaveSearchButton.tsx";
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
-import {
-    ResultStatePanel,
-    SearchResultCardSkeleton,
-} from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
+import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { useSearch } from "@/features/search/products/hooks/useSearch.ts";
 import { GeographySearchError } from "@/features/search/products/lib/searchErrors.ts";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { formatGeographicDistance } from "@/features/geography/lib/formatGeography.ts";
 import { parseSearchDistance, type SearchLocation } from "@/data/internal/search/SearchLocation.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
+import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 
 type SearchResultsProps = {
     readonly searchFilters: SearchFilterArguments;
@@ -30,9 +28,6 @@ type SearchResultsProps = {
 };
 
 const NO_ORIGIN: SearchOrigin = { status: "none" };
-const PANEL_ICON_CLASS =
-    "inline-flex size-14 items-center justify-center rounded-pill bg-surface-raised text-ink-muted shadow-ring";
-
 const SKELETON_IDS = ["s1", "s2", "s3", "s4", "s5", "s6"] as const;
 
 /** Two columns on phones and tablets, three once the results column is wide enough. */
@@ -91,13 +86,8 @@ export function SearchResults({
 
     if (error instanceof GeographySearchError) {
         return (
-            <ResultStatePanel
-                alert
-                icon={
-                    <span aria-hidden="true" className={PANEL_ICON_CLASS}>
-                        <TriangleAlert className="size-[22px]" strokeWidth={1.8} />
-                    </span>
-                }
+            <StatePanel
+                tone="error"
                 title={
                     <Trans
                         i18nKey="search.location.rejected.headline"
@@ -106,30 +96,17 @@ export function SearchResults({
                 }
                 description={t("search.location.rejected.description")}
             >
-                <button
-                    type="button"
-                    onClick={() => changeLocation(undefined)}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button variant="secondary" onClick={() => changeLocation(undefined)}>
                     {t("search.location.reset")}
-                </button>
-            </ResultStatePanel>
+                </Button>
+            </StatePanel>
         );
     }
 
     if (error) {
         console.error(error);
         return (
-            <ResultStatePanel
-                alert
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className="inline-flex size-14 items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
-                    >
-                        <TriangleAlert className="size-[22px]" strokeWidth={1.8} />
-                    </span>
-                }
+            <ErrorState
                 title={
                     <Trans
                         i18nKey="search.messages.error.headline"
@@ -137,15 +114,8 @@ export function SearchResults({
                     />
                 }
                 description={t("search.messages.error.description")}
-            >
-                <button
-                    type="button"
-                    onClick={() => refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
-                    {t("search.messages.error.retry")}
-                </button>
-            </ResultStatePanel>
+                onRetry={() => refetch()}
+            />
         );
     }
 
@@ -160,12 +130,8 @@ export function SearchResults({
             distanceLocation.radius.unit,
         );
         return (
-            <ResultStatePanel
-                icon={
-                    <span aria-hidden="true" className={PANEL_ICON_CLASS}>
-                        <SearchX className="size-[22px]" strokeWidth={1.7} />
-                    </span>
-                }
+            <StatePanel
+                icon={SearchX}
                 title={
                     <Trans
                         i18nKey="search.location.noResults.headline"
@@ -196,21 +162,14 @@ export function SearchResults({
                 >
                     {t("search.location.noResults.removeDistance")}
                 </button>
-            </ResultStatePanel>
+            </StatePanel>
         );
     }
 
     if (allProducts.length === 0) {
         return (
-            <ResultStatePanel
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className="inline-flex size-14 items-center justify-center rounded-pill bg-surface-raised text-ink-muted shadow-ring"
-                    >
-                        <SearchX className="size-[22px]" strokeWidth={1.7} />
-                    </span>
-                }
+            <StatePanel
+                icon={SearchX}
                 title={
                     <Trans
                         i18nKey="search.messages.noResults.headline"
@@ -227,7 +186,7 @@ export function SearchResults({
                     {t("search.resetAllFilters")}
                 </button>
                 <SaveSearchButton searchArgs={searchFilters} size="md" />
-            </ResultStatePanel>
+            </StatePanel>
         );
     }
 

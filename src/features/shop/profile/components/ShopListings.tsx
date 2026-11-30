@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ImageIcon, Search, TriangleAlert } from "lucide-react";
+import { ImageIcon, Search } from "lucide-react";
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
@@ -10,10 +10,7 @@ import {
     validateSearchParams,
 } from "@/features/search/products/lib/searchValidation.ts";
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
-import {
-    ResultStatePanel,
-    SearchResultCardSkeleton,
-} from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
+import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { ShopListingSearch } from "@/features/shop/profile/components/ShopListingSearch.tsx";
 import { useShopProducts } from "@/features/shop/profile/hooks/useShopProducts.ts";
 import { SHOP_GRID_CLASS, SHOP_TEXT_LINK_CLASS } from "@/features/shop/profile/lib/shopStyles.ts";
@@ -21,6 +18,7 @@ import { buttonVariants } from "@/components/ui/button.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
+import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3", "skeleton-4"] as const;
 const HEADING_ID = "shop-listings-heading";
@@ -32,27 +30,6 @@ type ShopListingsProps = {
     readonly query: string;
     readonly onQueryChange: (query: string) => void;
 };
-
-function StateIcon({
-    alert = false,
-    children,
-}: {
-    readonly alert?: boolean;
-    readonly children: ReactNode;
-}) {
-    return (
-        <span
-            aria-hidden="true"
-            className={
-                alert
-                    ? "inline-flex size-14 items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
-                    : "inline-flex size-14 items-center justify-center rounded-pill bg-surface-raised text-ink-muted shadow-ring"
-            }
-        >
-            {children}
-        </span>
-    );
-}
 
 type SearchStatusLineProps = {
     readonly query: string;
@@ -131,26 +108,13 @@ function ListingsError({ onRetry }: { readonly onRetry: () => void }) {
     const { t } = useTranslation();
 
     return (
-        <ResultStatePanel
-            alert
-            icon={
-                <StateIcon alert>
-                    <TriangleAlert className="size-[22px]" strokeWidth={1.8} />
-                </StateIcon>
-            }
+        <ErrorState
             title={
                 <Trans i18nKey="shop.listings.error.headline" components={HEADLINE_COMPONENTS} />
             }
             description={t("shop.listings.error.description")}
-        >
-            <button
-                type="button"
-                onClick={onRetry}
-                className={buttonVariants({ variant: "secondary" })}
-            >
-                {t("shop.listings.error.retry")}
-            </button>
-        </ResultStatePanel>
+            onRetry={onRetry}
+        />
     );
 }
 
@@ -166,12 +130,8 @@ function ListingsNoMatches({
     const { t } = useTranslation();
 
     return (
-        <ResultStatePanel
-            icon={
-                <StateIcon>
-                    <Search className="size-[22px]" strokeWidth={1.7} />
-                </StateIcon>
-            }
+        <StatePanel
+            icon={Search}
             title={
                 <Trans i18nKey="shop.search.noMatches.headline" components={HEADLINE_COMPONENTS} />
             }
@@ -193,7 +153,7 @@ function ListingsNoMatches({
             >
                 {t("shop.search.showAll")}
             </button>
-        </ResultStatePanel>
+        </StatePanel>
     );
 }
 
@@ -201,12 +161,8 @@ function ListingsEmpty({ providerName }: { readonly providerName: string }) {
     const { t } = useTranslation();
 
     return (
-        <ResultStatePanel
-            icon={
-                <StateIcon>
-                    <ImageIcon className="size-[22px]" strokeWidth={1.7} />
-                </StateIcon>
-            }
+        <StatePanel
+            icon={ImageIcon}
             title={
                 <Trans i18nKey="shop.listings.empty.headline" components={HEADLINE_COMPONENTS} />
             }
@@ -221,7 +177,7 @@ function ListingsEmpty({ providerName }: { readonly providerName: string }) {
                 <Search aria-hidden="true" className="mr-2 size-[15px]" strokeWidth={1.8} />
                 {t("shop.listings.empty.cta")}
             </Link>
-        </ResultStatePanel>
+        </StatePanel>
     );
 }
 

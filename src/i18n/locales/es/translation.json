@@ -11,7 +11,8 @@
       "failedTitle": "No se ha podido copiar",
       "failedDescription": "Su navegador ha bloqueado el portapapeles. Seleccione el texto y cópielo usted mismo."
     },
-    "optional": "(opcional)"
+    "optional": "(opcional)",
+    "tryAgain": "Reintentar"
   },
   "meta": {
     "siteName": "Aura Historia | Plataforma global de arte y antigüedades",
@@ -2003,8 +2004,7 @@
     "loginRequired": "Por favor, inicie sesión para usar la lista de seguimiento.",
     "loadingError": {
       "headline": "Lista <em>no disponible.</em>",
-      "description": "La lista de seguimiento no está disponible en este momento. Por favor, inténtelo de nuevo más tarde.",
-      "retry": "Intentar de nuevo"
+      "description": "La lista de seguimiento no está disponible en este momento. Por favor, inténtelo de nuevo más tarde."
     },
     "loadingMore": "Cargando más resultados…",
     "allLoaded_one": "Ha visto {{count}} artículo de su lista de seguimiento.",
@@ -2281,8 +2281,7 @@
       },
       "error": {
         "headline": "Anuncios <em>no disponibles.</em>",
-        "description": "No se pudieron cargar los anuncios de este proveedor. Por favor, inténtelo de nuevo más tarde.",
-        "retry": "Intentar de nuevo"
+        "description": "No se pudieron cargar los anuncios de este proveedor. Por favor, inténtelo de nuevo más tarde."
       }
     },
     "search": {
@@ -3015,8 +3014,7 @@
     "moreActions": "Más acciones",
     "loadingError": {
       "description": "No se pudieron cargar los filtros de búsqueda. Por favor, inténtelo de nuevo más tarde.",
-      "headline": "Filtros de búsqueda <em>no disponibles.</em>",
-      "retry": "Intentar de nuevo"
+      "headline": "Filtros de búsqueda <em>no disponibles.</em>"
     },
     "noResults": {
       "description": "Todavía no has guardado ningún filtro de búsqueda. Guarda una búsqueda y te avisaremos por correo cuando aparezcan objetos nuevos que coincidan.",

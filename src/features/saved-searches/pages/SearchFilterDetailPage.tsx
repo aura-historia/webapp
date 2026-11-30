@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { intlFormatDistance } from "date-fns";
-import { ArrowLeft, Lock, Pause, Pencil, Play, Trash2, TriangleAlert } from "lucide-react";
+import { ArrowLeft, Lock, Pause, Pencil, Play, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ToggleBellIcon } from "@/components/common/ToggleBellIcon.tsx";
@@ -13,10 +13,10 @@ import { SearchFilterDetailHeaderSkeleton } from "@/features/saved-searches/comp
 import { SearchFilterMatches } from "@/features/saved-searches/components/match/SearchFilterMatches.tsx";
 import { SearchFilterConfigurationGrid } from "@/features/saved-searches/components/SearchFilterConfigurationGrid.tsx";
 import { SECTION_HEADING_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
-import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
+import { ErrorState } from "@/components/common/StatePanel.tsx";
 
 type Props = {
     readonly filterId: string;
@@ -52,16 +52,7 @@ export function SearchFilterDetailPage({ filterId }: Props) {
         return (
             <div className={cn(PAGE_COLUMN_CLASS, "pt-5 pb-24 sm:pt-8")}>
                 {backLink}
-                <ResultStatePanel
-                    alert
-                    icon={
-                        <span
-                            aria-hidden="true"
-                            className="inline-flex size-14 items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
-                        >
-                            <TriangleAlert className="size-[22px]" strokeWidth={1.8} />
-                        </span>
-                    }
+                <ErrorState
                     title={
                         <Trans
                             i18nKey="searchFilters.loadingError.headline"
@@ -69,15 +60,8 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                         />
                     }
                     description={t("searchFilters.loadingError.description")}
-                >
-                    <button
-                        type="button"
-                        onClick={() => refetch()}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
-                        {t("searchFilters.loadingError.retry")}
-                    </button>
-                </ResultStatePanel>
+                    onRetry={() => refetch()}
+                />
             </div>
         );
     }
