@@ -10,10 +10,7 @@ import {
 } from "@/components/ui/dialog.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { useDeleteUserSearchFilter } from "@/features/saved-searches/api/useDeleteUserSearchFilter.ts";
-import {
-    DANGER_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/saved-searches/lib/searchFilterStyles.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type Props = {
     readonly filterId: string;
@@ -64,7 +61,7 @@ export function DeleteSearchFilterDialog({
                         type="button"
                         onClick={() => onOpenChange(false)}
                         disabled={isPending}
-                        className={SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("searchFilters.deleteConfirm.cancel")}
                     </button>
@@ -72,7 +69,7 @@ export function DeleteSearchFilterDialog({
                         type="button"
                         onClick={handleDelete}
                         disabled={isPending}
-                        className={DANGER_PILL_CLASS}
+                        className={buttonVariants({ variant: "danger" })}
                     >
                         {isPending && <Spinner aria-hidden="true" />}
                         {t("searchFilters.deleteConfirm.confirm")}

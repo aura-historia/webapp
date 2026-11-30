@@ -5,14 +5,10 @@ import { buttonVariants } from "@/components/ui/button.tsx";
 export const ADDRESS_META_LABEL_CLASS =
     "font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase";
 
-export const ADDRESS_ROW_BUTTON_CLASS = buttonVariants({ variant: "secondary" });
-
 export const ADDRESS_ICON_BUTTON_CLASS = cn(
     buttonVariants({ variant: "dangerOutline" }),
     "w-11 px-0",
 );
-
-export const ADDRESS_PRIMARY_BUTTON_CLASS = buttonVariants({ variant: "primary" });
 
 /** Inline alert inside a dialog; `danger` rings it in oxblood. */
 export function addressAlertClass(tone: "danger" | "neutral") {

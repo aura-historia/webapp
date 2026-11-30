@@ -18,7 +18,6 @@ import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePa
 import {
     ADMIN_STRONG_TAG_CLASS,
     ADMIN_TAG_CLASS,
-    SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useAdminUsers } from "../api/useAdminUsers.ts";
 import { AdminUserDetailDialog } from "../components/AdminUserDetailDialog.tsx";
@@ -32,6 +31,7 @@ import {
     findAdminUserSortOption,
     hasActiveAdminUserFilters,
 } from "../lib/adminUserSearch.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const LEDGER_COLUMNS = "minmax(0,2.4fr) minmax(0,1fr) minmax(0,1fr) 16px";
 
@@ -130,7 +130,7 @@ export function AdminUsersPage({
                 <button
                     type="button"
                     onClick={() => void users.refetch()}
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("adminCommon.retry")}
                 </button>
@@ -139,7 +139,11 @@ export function AdminUsersPage({
     } else if (users.data) {
         content = filtered ? (
             <AdminStatePanel tone="empty" title={t("adminUsers.noMatches")}>
-                <button type="button" onClick={resetFilters} className={SECONDARY_PILL_CLASS}>
+                <button
+                    type="button"
+                    onClick={resetFilters}
+                    className={buttonVariants({ variant: "secondary" })}
+                >
                     {t("adminCommon.filters.clearSearch")}
                 </button>
             </AdminStatePanel>

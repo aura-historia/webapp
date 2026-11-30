@@ -8,7 +8,6 @@ import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
 import {
-    RESULT_SECONDARY_BUTTON_CLASS,
     ResultStatePanel,
     SearchResultCardSkeleton,
 } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
@@ -22,8 +21,6 @@ const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3", "skeleton-4"] as
 /** Two columns on phones, three from tablets, four once the page is wide enough. */
 const WATCHLIST_GRID_CLASS =
     "grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 min-[1180px]:grid-cols-4";
-
-const PRIMARY_BUTTON_CLASS = buttonVariants({ variant: "primary" });
 
 export function WatchlistPage() {
     const { ref: sentinelRef, inView } = useInView();
@@ -74,7 +71,7 @@ export function WatchlistPage() {
                 <button
                     type="button"
                     onClick={() => refetch()}
-                    className={RESULT_SECONDARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("watchlist.loadingError.retry")}
                 </button>
@@ -99,7 +96,12 @@ export function WatchlistPage() {
                 }
                 description={t("watchlist.noResults.description")}
             >
-                <Link to="/$lng/search" params={true} from="/$lng" className={PRIMARY_BUTTON_CLASS}>
+                <Link
+                    to="/$lng/search"
+                    params={true}
+                    from="/$lng"
+                    className={buttonVariants({ variant: "primary" })}
+                >
                     <Search aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                     {t("watchlist.noResults.cta")}
                 </Link>

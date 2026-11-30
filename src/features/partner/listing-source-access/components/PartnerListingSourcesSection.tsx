@@ -14,13 +14,9 @@ import {
     PartnerListHeading,
     PartnerStatePanel,
 } from "@/features/partner/common/components/PartnerStatePanel.tsx";
-import {
-    ICON_BUTTON_CLASS,
-    SECONDARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
-} from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { ProviderDefaultLocationField } from "./ProviderDefaultLocationField.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** At most two columns: each card carries its default-location field. */
 const GRID_CLASS = "grid items-start gap-4 md:grid-cols-2";
@@ -41,7 +37,11 @@ export function PartnerListingSourcesSection() {
                 titleKey="partnerListingSources.loadErrorHeading"
                 description={t("partnerListingSources.loadError")}
             >
-                <button type="button" className={SECONDARY_PILL_CLASS} onClick={retry}>
+                <button
+                    type="button"
+                    className={buttonVariants({ variant: "secondary" })}
+                    onClick={retry}
+                >
                     {t("partnerDashboard.tryAgain")}
                 </button>
             </PartnerStatePanel>
@@ -58,7 +58,7 @@ export function PartnerListingSourcesSection() {
                     to="/$lng/partners/applications"
                     params={true}
                     from="/$lng"
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("partnerListingSources.viewApplications")}
                 </Link>
@@ -93,7 +93,7 @@ export function PartnerListingSourcesSection() {
                         listingSources={listingSources}
                         className="gap-3 border-t border-line pt-5"
                         textClassName="text-body-sm text-ink-secondary"
-                        buttonClassName={SECONDARY_PILL_CLASS}
+                        buttonClassName={buttonVariants({ variant: "secondary" })}
                     />
                 </section>
                 <p className="flex max-w-[680px] items-start gap-3 text-meta text-ink-muted">
@@ -119,7 +119,7 @@ export function PartnerListingSourcesSection() {
                         params={true}
                         from="/$lng"
                         search={{ create: true }}
-                        className={SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                         {t("partnerListingSources.applyForAnother")}
@@ -198,7 +198,7 @@ function ProviderCard({
                 </span>
                 <button
                     type="button"
-                    className={ICON_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "icon", size: "sm" })}
                     aria-label={t("partnerListingSources.copyId", { name: source.name })}
                     onClick={() => void copyId()}
                 >
@@ -212,7 +212,7 @@ function ProviderCard({
                 to="/$lng/shops/$shopSlugId"
                 params={(previous) => ({ ...previous, shopSlugId: source.listingSourceSlugId })}
                 from="/$lng"
-                className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
+                className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "self-start")}
             >
                 <span className="text-box-cap">{t("partnerListingSources.publicPage")}</span>
                 <ArrowRight aria-hidden="true" className="size-[13px]" strokeWidth={1.8} />

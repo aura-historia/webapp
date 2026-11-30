@@ -15,11 +15,8 @@ import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInli
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
 import { AdminStatusMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
 import {
-    ADMIN_DANGER_OUTLINE_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_SKELETON_CLASS,
-    PRIMARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { formatAdminTimestamp } from "@/features/admin/party-management/lib/adminDates.ts";
@@ -40,6 +37,7 @@ import {
     ADMIN_APPLICATION_STATE_TRANSLATION_KEY,
 } from "../lib/adminApplicationPresentation.ts";
 import { AdminApplicationProposal } from "./AdminApplicationProposal.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /**
  * The review dialog (board "Admin · Application"). Timestamps come only from the list row that
@@ -77,7 +75,7 @@ export function AdminApplicationDetailDialog({
                 <button
                     type="button"
                     onClick={() => refetch()}
-                    className={SMALL_SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                 >
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
@@ -267,7 +265,7 @@ function DecisionBlock({ application }: { readonly application: AdminPartnership
                         type="button"
                         disabled={pending}
                         onClick={startReview}
-                        className={PRIMARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "primary" })}
                     >
                         {t("adminApplications.actions.markInReview")}
                     </button>
@@ -297,7 +295,7 @@ function DecisionBlock({ application }: { readonly application: AdminPartnership
                             type="button"
                             disabled={pending}
                             onClick={() => ask("REJECT")}
-                            className={ADMIN_DANGER_OUTLINE_CLASS}
+                            className={buttonVariants({ variant: "dangerOutline" })}
                         >
                             {t("adminApplications.actions.REJECT")}
                         </button>
@@ -306,7 +304,7 @@ function DecisionBlock({ application }: { readonly application: AdminPartnership
                             type="button"
                             disabled={pending}
                             onClick={() => ask("APPROVE")}
-                            className={PRIMARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "primary" })}
                         >
                             {t("adminApplications.actions.APPROVE")}
                         </button>

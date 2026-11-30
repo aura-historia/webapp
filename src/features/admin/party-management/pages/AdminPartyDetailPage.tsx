@@ -10,12 +10,7 @@ import {
     AdminRecordHeader,
 } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import {
-    ADMIN_DANGER_OUTLINE_CLASS,
-    ADMIN_SKELETON_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_SKELETON_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { PartyLocationWorkspace } from "@/features/party-locations/components/PartyLocationWorkspace.tsx";
 import { cn } from "@/lib/utils.ts";
@@ -28,6 +23,7 @@ import { AdminConfirmDialog } from "../components/AdminConfirmDialog.tsx";
 import { AdminPartyFormDialog } from "../components/AdminPartyFormDialog.tsx";
 import { AdminPartyLocationAccessSection } from "../components/AdminPartyLocationAccessSection.tsx";
 import { formatAdminTimestamp } from "../lib/adminDates.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /**
  * One organization (board "Admin · Organization"): identity and contact facts with edit and
@@ -69,7 +65,7 @@ export function AdminPartyDetailPage({
                     <Link
                         to="/$lng/admin/parties"
                         params={{ lng: language }}
-                        className={PRIMARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "primary" })}
                     >
                         {t("adminParties.page.allOrganizations")}
                     </Link>
@@ -77,7 +73,7 @@ export function AdminPartyDetailPage({
                         <button
                             type="button"
                             onClick={() => partyQuery.refetch()}
-                            className={SECONDARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "secondary" })}
                         >
                             {t("adminCommon.retry")}
                         </button>
@@ -166,7 +162,7 @@ function PartyHeader({
                                 deleteParty.reset();
                                 setConfirmingDelete(true);
                             }}
-                            className={ADMIN_DANGER_OUTLINE_CLASS}
+                            className={buttonVariants({ variant: "dangerOutline" })}
                         >
                             {t("adminParties.actions.remove")}
                         </button>
@@ -176,7 +172,7 @@ function PartyHeader({
                                 setEdited(party);
                                 setEditing(true);
                             }}
-                            className={PRIMARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "primary" })}
                         >
                             {t("adminParties.actions.edit")}
                         </button>

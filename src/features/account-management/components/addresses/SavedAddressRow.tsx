@@ -10,9 +10,9 @@ import {
 import {
     ADDRESS_ICON_BUTTON_CLASS,
     ADDRESS_META_LABEL_CLASS,
-    ADDRESS_ROW_BUTTON_CLASS,
 } from "@/features/account-management/lib/addressStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** Dashed ring beside "Not located"; always paired with its label. */
 export function NotLocatedMark() {
@@ -119,7 +119,7 @@ export function SavedAddressRow({
                     aria-haspopup="dialog"
                     aria-label={t("account.addresses.editNamed", { label: address.label })}
                     onClick={onEdit}
-                    className={cn(ADDRESS_ROW_BUTTON_CLASS, "flex-1 sm:flex-none")}
+                    className={cn(buttonVariants({ variant: "secondary" }), "flex-1 sm:flex-none")}
                 >
                     <Pencil aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
                     {t("account.addresses.edit")}

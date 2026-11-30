@@ -1,19 +1,12 @@
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
 
 export {
-    DANGER_PILL_CLASS,
     FIELD_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    ICON_BUTTON_CLASS,
     INLINE_ALERT_CLASS,
     MONO_LABEL_CLASS,
     OPTION_CARD_CLASS,
-    PAGE_COLUMN_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 
@@ -53,22 +46,6 @@ export const ADMIN_SELECT_CLASS = cn(
     "h-11 w-full min-w-0 cursor-pointer appearance-none rounded-md border-0 bg-surface py-0 pr-9 pl-3 text-[15px] text-ink shadow-field aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:opacity-60",
     "focus-ring",
 );
-
-/** A danger outline pill: oxblood ring and label (opens an inline confirmation). */
-export const ADMIN_DANGER_OUTLINE_CLASS = buttonVariants({ variant: "dangerOutline" });
-
-/** Smaller (40px) variants for actions inside sections and confirmations. */
-export const ADMIN_SMALL_PRIMARY_CLASS = buttonVariants({ variant: "primary", size: "sm" });
-
-export const ADMIN_SMALL_DANGER_CLASS = buttonVariants({ variant: "danger", size: "sm" });
-
-export const ADMIN_SMALL_DANGER_OUTLINE_CLASS = buttonVariants({
-    variant: "dangerOutline",
-    size: "sm",
-});
-
-/** 36px pill for row actions (Revoke on a ledger row). */
-export const ADMIN_ROW_ACTION_CLASS = buttonVariants({ variant: "secondary", size: "xs" });
 
 /** A raised panel (cards, the filter panel, location cards). */
 export const ADMIN_PANEL_CLASS = "rounded-panel bg-surface-raised shadow-ring";

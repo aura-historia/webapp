@@ -19,9 +19,9 @@ import {
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
     INLINE_ALERT_CLASS,
-    PRIMARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { ADMIN_USER_PATCH_MUTATION_KEY, useUpdateAdminUserProfile } from "../api/useAdminUsers.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const profileSchema = z.object({
     firstName: z.string().trim().max(64, "adminUsers.validation.nameTooLong"),
@@ -143,7 +143,7 @@ export function AdminUserProfileForm({ account }: { readonly account: AdminUserA
                 <button
                     type="submit"
                     disabled={patchPending || updateProfile.isPending || !form.formState.isDirty}
-                    className={PRIMARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "primary" })}
                 >
                     {updateProfile.isPending
                         ? t("adminCommon.saving")

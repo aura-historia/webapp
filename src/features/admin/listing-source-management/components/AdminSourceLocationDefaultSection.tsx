@@ -13,11 +13,9 @@ import {
 import {
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_SKELETON_CLASS,
-    ADMIN_SMALL_PRIMARY_CLASS,
     FIELD_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
@@ -49,6 +47,7 @@ import {
     toAssignedApplicability,
     validateApplicabilityDraft,
 } from "@/features/party-locations/lib/sourceLocationDefaultForm.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type Mode =
     | { readonly kind: "view" }
@@ -152,7 +151,11 @@ function ErrorRow({
                 {message}
             </span>
             {onRetry && (
-                <button type="button" onClick={onRetry} className={SMALL_SECONDARY_PILL_CLASS}>
+                <button
+                    type="button"
+                    onClick={onRetry}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
+                >
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
             )}
@@ -321,7 +324,11 @@ function CurrentDefault({
                 </p>
             )}
             <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={onAssign} className={ADMIN_SMALL_PRIMARY_CLASS}>
+                <button
+                    type="button"
+                    onClick={onAssign}
+                    className={buttonVariants({ variant: "primary", size: "sm" })}
+                >
                     <span className="text-box-cap">
                         {t(
                             assignment
@@ -334,7 +341,7 @@ function CurrentDefault({
                     <button
                         type="button"
                         onClick={onEditApplicability}
-                        className={SMALL_SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary", size: "sm" })}
                     >
                         <span className="text-box-cap">
                             {t("adminListingSources.locationDefault.actions.editApplicability")}
@@ -342,7 +349,11 @@ function CurrentDefault({
                     </button>
                 )}
                 {assignment && (
-                    <button type="button" onClick={onClear} className={SMALL_SECONDARY_PILL_CLASS}>
+                    <button
+                        type="button"
+                        onClick={onClear}
+                        className={buttonVariants({ variant: "secondary", size: "sm" })}
+                    >
                         <span className="text-box-cap">
                             {t("adminListingSources.locationDefault.actions.clear")}
                         </span>
@@ -419,14 +430,18 @@ function StaleBlock({
             </p>
             {error && <p className={FIELD_ERROR_CLASS}>{error}</p>}
             <div className="flex flex-wrap justify-end gap-2">
-                <button type="button" onClick={onDiscard} className={SMALL_SECONDARY_PILL_CLASS}>
+                <button
+                    type="button"
+                    onClick={onDiscard}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
+                >
                     <span className="text-box-cap">{discardLabel}</span>
                 </button>
                 {onUseLatest && (
                     <button
                         type="button"
                         onClick={onUseLatest}
-                        className={SMALL_SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary", size: "sm" })}
                     >
                         <span className="text-box-cap">
                             {t("adminListingSources.locationDefault.actions.reviewLatest")}
@@ -434,7 +449,11 @@ function StaleBlock({
                     </button>
                 )}
                 {onKeep && (
-                    <button type="button" onClick={onKeep} className={ADMIN_SMALL_PRIMARY_CLASS}>
+                    <button
+                        type="button"
+                        onClick={onKeep}
+                        className={buttonVariants({ variant: "primary", size: "sm" })}
+                    >
                         <span className="text-box-cap">
                             {t("adminListingSources.locationDefault.actions.keepDraft")}
                         </span>
@@ -463,7 +482,7 @@ function FormFooter({
                 type="button"
                 disabled={pending}
                 onClick={onCancel}
-                className={SMALL_SECONDARY_PILL_CLASS}
+                className={buttonVariants({ variant: "secondary", size: "sm" })}
             >
                 <span className="text-box-cap">{t("adminCommon.cancel")}</span>
             </button>
@@ -471,7 +490,7 @@ function FormFooter({
                 type="submit"
                 disabled={disabled}
                 aria-busy={pending}
-                className={ADMIN_SMALL_PRIMARY_CLASS}
+                className={buttonVariants({ variant: "primary", size: "sm" })}
             >
                 <span className="text-box-cap">
                     {pending ? t("adminCommon.saving") : submitLabel}

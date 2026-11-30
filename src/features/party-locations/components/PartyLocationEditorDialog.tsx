@@ -9,12 +9,6 @@ import type {
 } from "@/data/internal/geography/PartyLocation.ts";
 import type { AddressPick } from "@/features/account-management/components/addresses/AddressSearchField.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import {
-    ADMIN_SMALL_DANGER_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
 import { GeographyDisclosure } from "@/features/geography/components/GeographyDisclosure.tsx";
 import { cn } from "@/lib/utils.ts";
 import {
@@ -35,6 +29,7 @@ import {
 import { formatPartyLocationPlace } from "../lib/partyLocationSummary.ts";
 import { PartyLocationConsequence } from "./PartyLocationConsequence.tsx";
 import { PartyLocationFields } from "./PartyLocationFields.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 export type PartyLocationEditorIntent =
     | { readonly kind: "create" }
@@ -250,7 +245,7 @@ export function PartyLocationEditorDialog({
                                 <button
                                     type="button"
                                     onClick={keepDraft}
-                                    className={SMALL_SECONDARY_PILL_CLASS}
+                                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                                 >
                                     <span className="text-box-cap">
                                         {t("partyLocations.editor.keepDraft")}
@@ -259,7 +254,7 @@ export function PartyLocationEditorDialog({
                                 <button
                                     type="button"
                                     onClick={discardDraft}
-                                    className={SMALL_SECONDARY_PILL_CLASS}
+                                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                                 >
                                     <span className="text-box-cap">
                                         {t("partyLocations.editor.discardDraft")}
@@ -289,7 +284,7 @@ export function PartyLocationEditorDialog({
                                 type="button"
                                 disabled={pending}
                                 onClick={() => setPendingRelocation(undefined)}
-                                className={SMALL_SECONDARY_PILL_CLASS}
+                                className={buttonVariants({ variant: "secondary", size: "sm" })}
                             >
                                 <span className="text-box-cap">
                                     {t("partyLocations.actions.back")}
@@ -299,7 +294,7 @@ export function PartyLocationEditorDialog({
                                 type="button"
                                 disabled={pending || stale || inactive || unreconciled}
                                 onClick={() => saveCreated(pendingRelocation)}
-                                className={ADMIN_SMALL_DANGER_CLASS}
+                                className={buttonVariants({ variant: "danger", size: "sm" })}
                             >
                                 <span className="text-box-cap">
                                     {pending
@@ -311,13 +306,17 @@ export function PartyLocationEditorDialog({
                     </div>
                 ) : (
                     <div className="flex flex-col-reverse gap-2.5 border-t border-line-subtle pt-5 sm:flex-row sm:justify-end">
-                        <button type="button" onClick={close} className={SECONDARY_PILL_CLASS}>
+                        <button
+                            type="button"
+                            onClick={close}
+                            className={buttonVariants({ variant: "secondary" })}
+                        >
                             {t("partyLocations.actions.cancel")}
                         </button>
                         <button
                             type="submit"
                             disabled={pending || stale || inactive || unreconciled}
-                            className={PRIMARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "primary" })}
                         >
                             {pending
                                 ? t("partyLocations.actions.saving")
@@ -386,7 +385,10 @@ function ReconciliationStatus({
                 <button
                     type="button"
                     onClick={onRefresh}
-                    className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
+                    className={cn(
+                        buttonVariants({ variant: "secondary", size: "sm" }),
+                        "self-start",
+                    )}
                 >
                     <span className="text-box-cap">{t("partyLocations.actions.refresh")}</span>
                 </button>

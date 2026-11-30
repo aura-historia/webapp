@@ -69,8 +69,6 @@ type Props = {
     readonly children: ReactNode;
 };
 
-const SECONDARY_BUTTON_CLASS = buttonVariants({ variant: "secondary" });
-const PRIMARY_BUTTON_CLASS = buttonVariants({ variant: "primary" });
 const FIELD_CLASS =
     "w-full rounded-md border-0 bg-surface px-3 text-[15px] text-ink shadow-field placeholder:text-ink-placeholder focus-ring";
 
@@ -276,7 +274,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                                 type="button"
                                 onClick={() => setShowResetConfirm(false)}
                                 disabled={isPending}
-                                className={SECONDARY_BUTTON_CLASS}
+                                className={buttonVariants({ variant: "secondary" })}
                             >
                                 {t("searchFilter.saveDialog.cancelButton")}
                             </button>
@@ -284,7 +282,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                                 type="button"
                                 onClick={handleConfirmReset}
                                 disabled={isPending}
-                                className={PRIMARY_BUTTON_CLASS}
+                                className={buttonVariants({ variant: "primary" })}
                             >
                                 {isPending && <Spinner />}
                                 {t("searchFilter.saveDialog.resetAndSaveButton")}
@@ -428,14 +426,14 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                                         type="button"
                                         onClick={() => setOpen(false)}
                                         disabled={isPending}
-                                        className={SECONDARY_BUTTON_CLASS}
+                                        className={buttonVariants({ variant: "secondary" })}
                                     >
                                         {t("searchFilter.saveDialog.cancelButton")}
                                     </button>
                                     <button
                                         type="submit"
                                         disabled={isPending || preparingLocation}
-                                        className={PRIMARY_BUTTON_CLASS}
+                                        className={buttonVariants({ variant: "primary" })}
                                     >
                                         {(isPending || preparingLocation) && <Spinner />}
                                         {preparingLocation
@@ -523,7 +521,7 @@ function NoStartingPointView({
                         type="button"
                         onClick={requestLocationAgain}
                         disabled={busy}
-                        className={SECONDARY_BUTTON_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {locating && <Spinner />}
                         {t("search.location.useLocationAgain")}
@@ -533,7 +531,7 @@ function NoStartingPointView({
                         type="button"
                         onClick={onChooseAnother}
                         disabled={isPending}
-                        className={SECONDARY_BUTTON_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("searchFilter.saveDialog.location.chooseAnother")}
                     </button>
@@ -542,7 +540,7 @@ function NoStartingPointView({
                     type="button"
                     onClick={onSaveWithout}
                     disabled={busy}
-                    className={PRIMARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "primary" })}
                 >
                     {isPending && <Spinner />}
                     {t("searchFilter.saveDialog.location.saveWithout")}

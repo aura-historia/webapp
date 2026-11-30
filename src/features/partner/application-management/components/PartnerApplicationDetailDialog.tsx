@@ -11,15 +11,10 @@ import {
     type PartnerApplication,
 } from "@/data/internal/partner-application/OwnPartnershipApplication.ts";
 import {
-    DANGER_OUTLINE_PILL_CLASS,
-    DANGER_PILL_CLASS,
     DIALOG_CONTENT_CLASS,
     DIALOG_TITLE_CLASS,
     INLINE_ALERT_CLASS,
     MONO_LABEL_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
@@ -34,6 +29,7 @@ import {
     ApplicationTile,
     useApplicationLabels,
 } from "./PartnerApplicationRow.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 export function PartnerApplicationDetailDialog({
     applicationId: requestedApplicationId,
@@ -80,7 +76,7 @@ export function PartnerApplicationDetailDialog({
                     {error.message}
                     <button
                         type="button"
-                        className={SMALL_SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary", size: "sm" })}
                         onClick={() => refetch()}
                     >
                         <span className="text-box-cap">{t("partnerDashboard.tryAgain")}</span>
@@ -284,7 +280,7 @@ function ApplicationDetails({
                         <div className="flex flex-wrap justify-end gap-2.5">
                             <button
                                 type="button"
-                                className={SECONDARY_PILL_CLASS}
+                                className={buttonVariants({ variant: "secondary" })}
                                 disabled={withdrawPending}
                                 onClick={() => onConfirmingChange(false)}
                             >
@@ -292,7 +288,7 @@ function ApplicationDetails({
                             </button>
                             <button
                                 type="button"
-                                className={DANGER_PILL_CLASS}
+                                className={buttonVariants({ variant: "danger" })}
                                 disabled={withdrawPending}
                                 onClick={onWithdraw}
                             >
@@ -306,7 +302,7 @@ function ApplicationDetails({
                         {canWithdraw && (
                             <button
                                 type="button"
-                                className={DANGER_OUTLINE_PILL_CLASS}
+                                className={buttonVariants({ variant: "dangerOutline" })}
                                 aria-expanded={false}
                                 onClick={() => onConfirmingChange(true)}
                             >
@@ -330,7 +326,7 @@ function ApplicationDetails({
                         )}
                         <button
                             type="button"
-                            className={cn(PRIMARY_PILL_CLASS, "ml-auto")}
+                            className={cn(buttonVariants({ variant: "primary" }), "ml-auto")}
                             onClick={onClose}
                         >
                             {t("partnerDashboard.close")}

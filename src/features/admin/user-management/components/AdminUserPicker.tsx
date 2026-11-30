@@ -3,15 +3,11 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "use-debounce";
 import type { AdminUserSummary } from "@/data/internal/admin/AdminUser.ts";
-import {
-    ADMIN_ROW_ACTION_CLASS,
-    FIELD_CLASS,
-    FIELD_LABEL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { FIELD_CLASS, FIELD_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminUsers } from "../api/useAdminUsers.ts";
 import { DEFAULT_ADMIN_USER_FILTERS } from "../lib/adminUserSearch.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const SEARCH_DEBOUNCE_MS = 350;
 
@@ -116,7 +112,7 @@ export function AdminUserPicker({
                 <button
                     type="button"
                     onClick={() => void usersQuery.refetch()}
-                    className={ADMIN_ROW_ACTION_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "xs" })}
                 >
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
@@ -176,7 +172,10 @@ export function AdminUserPicker({
                         type="button"
                         disabled={usersQuery.isFetchingNextPage}
                         onClick={() => void usersQuery.fetchNextPage()}
-                        className={cn(SMALL_SECONDARY_PILL_CLASS, "self-center")}
+                        className={cn(
+                            buttonVariants({ variant: "secondary", size: "sm" }),
+                            "self-center",
+                        )}
                     >
                         <span className="text-box-cap">
                             {usersQuery.isFetchingNextPage

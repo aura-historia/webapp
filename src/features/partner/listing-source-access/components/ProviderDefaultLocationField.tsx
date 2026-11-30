@@ -6,10 +6,7 @@ import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
 import type { SourceLocationDefault } from "@/data/internal/geography/SourceLocationDefault.ts";
 import type { OwnListingSource } from "@/data/internal/listing-source/OwnListingSource.ts";
-import {
-    MONO_LABEL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
-} from "@/features/partner/common/lib/partnerDashboardStyles.ts";
+import { MONO_LABEL_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { formatPartyLocationPlace } from "@/features/party-locations/lib/partyLocationSummary.ts";
 import { SOURCE_LOCATION_APPLICABILITIES } from "@/features/party-locations/lib/sourceLocationDefaultForm.ts";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
@@ -24,6 +21,7 @@ import {
     type ProviderDefaultLocationDialogMode,
     ProviderDefaultLocationDialog,
 } from "./ProviderDefaultLocationDialog.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const SKELETON_CLASS = "animate-pulse rounded-md bg-surface-sunken motion-reduce:animate-none";
 
@@ -95,7 +93,7 @@ function DefaultLocationField({
                 <button
                     type="button"
                     onClick={() => void query.refetch()}
-                    className={SMALL_SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                 >
                     {t("partnerDashboard.tryAgain")}
                 </button>
@@ -445,7 +443,7 @@ function LocationMenu({
                 <button
                     type="button"
                     onClick={() => void query.refetch()}
-                    className={SMALL_SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                 >
                     {t("partnerDashboard.tryAgain")}
                 </button>

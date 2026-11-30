@@ -15,10 +15,10 @@ import {
     ADMIN_PAGE_SECTION_TITLE_CLASS,
     ADMIN_PANEL_CLASS,
     MONO_LABEL_CLASS,
-    SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminStatisticsRequestError } from "@/features/admin/common/lib/adminStatisticsQuery.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /**
  * Building blocks of the section statistics views (boards "Admin · Listing sources — statistics",
@@ -719,7 +719,11 @@ export function AdminStatisticsError({
     return (
         <AdminStatePanel tone="error" title={error.message}>
             {!forbidden && (
-                <button type="button" onClick={onRetry} className={SECONDARY_PILL_CLASS}>
+                <button
+                    type="button"
+                    onClick={onRetry}
+                    className={buttonVariants({ variant: "secondary" })}
+                >
                     {t("adminCommon.retry")}
                 </button>
             )}

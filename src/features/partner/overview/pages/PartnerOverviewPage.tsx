@@ -15,7 +15,6 @@ import { useProviderNames } from "@/features/partner/common/api/useProviderNames
 import {
     PAGE_TITLE_CLASS,
     SECTION_HEADING_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import {
@@ -255,7 +254,7 @@ function StepsSection({ data }: { readonly data: OverviewData }) {
                             to="/$lng/partner-program/custom-integration"
                             params={true}
                             from="/$lng"
-                            className={SMALL_SECONDARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "secondary", size: "sm" })}
                         >
                             <span className="text-box-cap">
                                 {t("partnerProgram.integrations.customApi.title")}
@@ -426,7 +425,7 @@ function ExternalChip({ href, children }: { readonly href: string; readonly chil
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={SMALL_SECONDARY_PILL_CLASS}
+            className={buttonVariants({ variant: "secondary", size: "sm" })}
         >
             <span className="text-box-cap">{children}</span>
             <ArrowUpRight aria-hidden="true" className="size-3" strokeWidth={1.8} />

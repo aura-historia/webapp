@@ -3,10 +3,8 @@ import { Store } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
-import {
-    SHOP_PAGE_CLASS,
-    SHOP_PRIMARY_BUTTON_CLASS,
-} from "@/features/shop/profile/lib/shopStyles.ts";
+import { SHOP_PAGE_CLASS } from "@/features/shop/profile/lib/shopStyles.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** Shown for a provider slug that does not resolve: unknown, or no longer listed. */
 export function ShopNotFound() {
@@ -31,7 +29,7 @@ export function ShopNotFound() {
                     params={true}
                     from="/$lng"
                     search={{ q: "" }}
-                    className={SHOP_PRIMARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "primary" })}
                 >
                     {t("shop.notFound.cta")}
                 </Link>

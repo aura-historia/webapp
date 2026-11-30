@@ -24,8 +24,6 @@ import {
     ADMIN_SKELETON_CLASS,
     ADMIN_TAG_CLASS,
     MONO_LABEL_CLASS,
-    SECONDARY_PILL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { formatAdminTimestamp } from "@/features/admin/party-management/lib/adminDates.ts";
@@ -43,6 +41,7 @@ import {
     CONTENT_NOTICE_ROLE_KEY,
     CONTENT_NOTICE_STATE,
 } from "../lib/adminContentNoticePresentation.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** Only web addresses become links; anything else the notifier typed stays text. */
 export function safeExternalUrl(value: string): string | undefined {
@@ -153,7 +152,11 @@ function DialogContent({
                 className="min-h-0 py-6"
                 title={t("adminContentNotices.errors.missing")}
             >
-                <button type="button" onClick={onClose} className={SECONDARY_PILL_CLASS}>
+                <button
+                    type="button"
+                    onClick={onClose}
+                    className={buttonVariants({ variant: "secondary" })}
+                >
                     {t("adminContentNotices.detail.back")}
                 </button>
             </AdminStatePanel>
@@ -163,7 +166,11 @@ function DialogContent({
         return (
             <div className="flex flex-wrap items-center justify-between gap-3.5">
                 <AdminErrorLine message={error.message} className="text-sm" />
-                <button type="button" onClick={onRetry} className={SMALL_SECONDARY_PILL_CLASS}>
+                <button
+                    type="button"
+                    onClick={onRetry}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
+                >
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
             </div>
@@ -626,7 +633,10 @@ function ReportedContentSection({
                         <Link
                             to="/$lng/admin/product-listings/$productListingId"
                             params={{ lng: language, productListingId: listingId }}
-                            className={cn(SECONDARY_PILL_CLASS, "basis-full sm:basis-auto")}
+                            className={cn(
+                                buttonVariants({ variant: "secondary" }),
+                                "basis-full sm:basis-auto",
+                            )}
                         >
                             <Package aria-hidden="true" className="size-4" strokeWidth={1.7} />
                             {t("adminContentNotices.content.openListing")}
@@ -637,7 +647,10 @@ function ReportedContentSection({
                             to="/$lng/admin/listing-sources"
                             params={{ lng: language }}
                             search={{ source: notice.target.listingSourceId }}
-                            className={cn(SECONDARY_PILL_CLASS, "basis-full sm:basis-auto")}
+                            className={cn(
+                                buttonVariants({ variant: "secondary" }),
+                                "basis-full sm:basis-auto",
+                            )}
                         >
                             <Store aria-hidden="true" className="size-4" strokeWidth={1.7} />
                             {t("adminContentNotices.content.openSource")}
@@ -721,7 +734,7 @@ function NotifierSection({ notice }: { readonly notice: AdminContentNotice }) {
                         href={`mailto:${email}?subject=${encodeURIComponent(
                             t("adminContentNotices.notifier.mailSubject", { id: notice.id }),
                         )}`}
-                        className={cn(SECONDARY_PILL_CLASS, "w-full sm:w-auto")}
+                        className={cn(buttonVariants({ variant: "secondary" }), "w-full sm:w-auto")}
                     >
                         <Mail aria-hidden="true" className="size-4" strokeWidth={1.7} />
                         {t("adminContentNotices.notifier.write")}

@@ -22,7 +22,6 @@ import {
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminSectionViews } from "@/features/admin/common/components/AdminSectionViews.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { SECONDARY_PILL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminProductListingSummary } from "@/data/internal/product/AdminProductListing.ts";
 import { LISTING_AVAILABILITY_TRANSLATION_KEYS } from "@/data/internal/product/ListingAvailability.ts";
 import { formatDateTime } from "@/lib/utils.ts";
@@ -46,6 +45,7 @@ import {
     DEFAULT_ADMIN_PRODUCT_LISTING_SORT,
     isWithinFilterByteLimit,
 } from "../lib/adminProductListingSearch.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const LEDGER_COLUMNS =
     "minmax(0,2.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,0.8fr) minmax(0,0.9fr) 16px";
@@ -353,7 +353,7 @@ function AdminProductListingResults({
                 <button
                     type="button"
                     onClick={() => listingsQuery.refetch()}
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("adminCommon.retry")}
                 </button>
@@ -363,7 +363,11 @@ function AdminProductListingResults({
     if (listings.length === 0) {
         return hasFilters(filters) ? (
             <AdminStatePanel tone="empty" title={t("adminProductListings.list.noMatches")}>
-                <button type="button" onClick={onClearFilters} className={SECONDARY_PILL_CLASS}>
+                <button
+                    type="button"
+                    onClick={onClearFilters}
+                    className={buttonVariants({ variant: "secondary" })}
+                >
                     {t("adminCommon.filters.clearSearch")}
                 </button>
             </AdminStatePanel>

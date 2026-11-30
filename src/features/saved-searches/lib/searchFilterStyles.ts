@@ -1,16 +1,4 @@
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
-
-/** Class names shared by the search filter list, detail page and wizard (design page "Search Filters"). */
-export const PRIMARY_PILL_CLASS = buttonVariants({ variant: "primary" });
-
-export const SECONDARY_PILL_CLASS = buttonVariants({ variant: "secondary" });
-
-export const GHOST_PILL_CLASS = buttonVariants({ variant: "ghost" });
-
-export const DANGER_PILL_CLASS = buttonVariants({ variant: "danger" });
-
-export const ICON_BUTTON_CLASS = buttonVariants({ variant: "icon" });
 
 export const MENU_CONTENT_CLASS =
     "w-60 rounded-panel border-0 bg-surface-raised p-1 text-ink shadow-menu";
@@ -27,5 +15,3 @@ export const FIELD_CLASS = cn(
     "h-11 w-full min-w-0 rounded-md border-0 bg-surface px-3 text-[15px] text-ink shadow-field placeholder:text-ink-placeholder aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:opacity-60",
     "focus-ring",
 );
-
-export { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";

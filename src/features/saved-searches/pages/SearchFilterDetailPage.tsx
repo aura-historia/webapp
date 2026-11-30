@@ -12,18 +12,11 @@ import { DeleteSearchFilterDialog } from "@/features/saved-searches/components/D
 import { SearchFilterDetailHeaderSkeleton } from "@/features/saved-searches/components/detail/SearchFilterDetailHeaderSkeleton.tsx";
 import { SearchFilterMatches } from "@/features/saved-searches/components/match/SearchFilterMatches.tsx";
 import { SearchFilterConfigurationGrid } from "@/features/saved-searches/components/SearchFilterConfigurationGrid.tsx";
-import {
-    ICON_BUTTON_CLASS,
-    PAGE_COLUMN_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-    SECTION_HEADING_CLASS,
-} from "@/features/saved-searches/lib/searchFilterStyles.ts";
-import {
-    RESULT_SECONDARY_BUTTON_CLASS,
-    ResultStatePanel,
-} from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
+import { SECTION_HEADING_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
+import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 type Props = {
     readonly filterId: string;
@@ -80,7 +73,7 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                     <button
                         type="button"
                         onClick={() => refetch()}
-                        className={RESULT_SECONDARY_BUTTON_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("searchFilters.loadingError.retry")}
                     </button>
@@ -166,7 +159,10 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                         patch: { notifications: !filter.notifications },
                                     })
                                 }
-                                className={cn(SECONDARY_PILL_CLASS, "pr-4 pl-3.5")}
+                                className={cn(
+                                    buttonVariants({ variant: "secondary" }),
+                                    "pr-4 pl-3.5",
+                                )}
                             >
                                 <ToggleBellIcon
                                     on={isActive && filter.notifications}
@@ -183,7 +179,10 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                     hash="pricing"
                                     params={true}
                                     from="/$lng"
-                                    className={cn(PRIMARY_PILL_CLASS, "bg-oxblood text-on-oxblood")}
+                                    className={cn(
+                                        buttonVariants({ variant: "primary" }),
+                                        "bg-oxblood text-on-oxblood",
+                                    )}
                                 >
                                     {t("searchFilters.upgradeToResume")}
                                 </Link>
@@ -199,7 +198,10 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                             },
                                         })
                                     }
-                                    className={cn(SECONDARY_PILL_CLASS, "pr-4 pl-3.5")}
+                                    className={cn(
+                                        buttonVariants({ variant: "secondary" }),
+                                        "pr-4 pl-3.5",
+                                    )}
                                 >
                                     {isActive ? (
                                         <Pause
@@ -222,7 +224,10 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                             <button
                                 type="button"
                                 onClick={() => setEditOpen(true)}
-                                className={cn(PRIMARY_PILL_CLASS, "pr-[18px] pl-3.5")}
+                                className={cn(
+                                    buttonVariants({ variant: "primary" }),
+                                    "pr-[18px] pl-3.5",
+                                )}
                             >
                                 <Pencil aria-hidden="true" className="size-4" strokeWidth={1.7} />
                                 {t("searchFilters.edit")}
@@ -233,7 +238,7 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                 title={t("searchFilters.delete")}
                                 onClick={() => setDeleteOpen(true)}
                                 className={cn(
-                                    ICON_BUTTON_CLASS,
+                                    buttonVariants({ variant: "icon" }),
                                     "text-oxblood shadow-[inset_0_0_0_1px_var(--line-strong)]",
                                 )}
                             >

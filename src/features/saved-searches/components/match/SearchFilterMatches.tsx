@@ -9,15 +9,14 @@ import { useSearchFilterMatchedProducts } from "@/features/saved-searches/api/us
 import { SearchFilterMatchCard } from "@/features/saved-searches/components/match/SearchFilterMatchCard.tsx";
 import {
     MONO_LABEL_CLASS,
-    SECONDARY_PILL_CLASS,
     SECTION_HEADING_CLASS,
 } from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import {
-    RESULT_SECONDARY_BUTTON_CLASS,
     ResultStatePanel,
     SearchResultCardSkeleton,
 } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type Props = {
     readonly filterId: string;
@@ -81,7 +80,7 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                 <button
                     type="button"
                     onClick={() => refetch()}
-                    className={RESULT_SECONDARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("searchFilters.loadingError.retry")}
                 </button>
@@ -112,7 +111,7 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                     <button
                         type="button"
                         onClick={onEdit}
-                        className={cn(SECONDARY_PILL_CLASS, "pr-5")}
+                        className={cn(buttonVariants({ variant: "secondary" }), "pr-5")}
                     >
                         <Pencil aria-hidden="true" className="size-4" strokeWidth={1.7} />
                         {t("searchFilters.noMatches.editCta")}

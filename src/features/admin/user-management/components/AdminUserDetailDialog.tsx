@@ -9,11 +9,9 @@ import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecor
 import {
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_SKELETON_CLASS,
-    ADMIN_SMALL_DANGER_OUTLINE_CLASS,
     ADMIN_STRONG_TAG_CLASS,
     ADMIN_TAG_CLASS,
     MONO_LABEL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
 import { cn } from "@/lib/utils.ts";
@@ -26,6 +24,7 @@ import { adminUserDisplayName } from "./AdminUserPicker.tsx";
 import { AdminUserProfileForm } from "./AdminUserProfileForm.tsx";
 import { AdminUserRoleForm } from "./AdminUserRoleForm.tsx";
 import { AdminUserTierForm } from "./AdminUserTierForm.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /**
  * One account in a dialog (board "Admin · User account"): profile, role and tier, the security
@@ -102,7 +101,7 @@ export function AdminUserDetailDialog({
                     <button
                         type="button"
                         onClick={() => void user.refetch()}
-                        className={SMALL_SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary", size: "sm" })}
                     >
                         <span className="text-box-cap">{t("adminCommon.retry")}</span>
                     </button>
@@ -410,7 +409,10 @@ function DeleteBlock({
                         onAsk();
                         setConfirming(true);
                     }}
-                    className={cn(ADMIN_SMALL_DANGER_OUTLINE_CLASS, "self-start")}
+                    className={cn(
+                        buttonVariants({ variant: "dangerOutline", size: "sm" }),
+                        "self-start",
+                    )}
                 >
                     <span className="text-box-cap">{t("adminUsers.actions.delete")}</span>
                 </button>

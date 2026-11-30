@@ -12,8 +12,6 @@ import {
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
     INLINE_ALERT_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import {
     buildUpdatePartyData,
@@ -21,6 +19,7 @@ import {
     type PartyFormValues,
 } from "@/data/internal/party/Party.ts";
 import { useCreateAdminParty, useUpdateAdminParty } from "../api/useAdminParties.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const partyFormSchema = z.object({
     name: z
@@ -182,11 +181,15 @@ export function AdminPartyFormDialog({
                     <button
                         type="button"
                         onClick={() => handleOpenChange(false)}
-                        className={SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("adminCommon.cancel")}
                     </button>
-                    <button type="submit" disabled={pending} className={PRIMARY_PILL_CLASS}>
+                    <button
+                        type="submit"
+                        disabled={pending}
+                        className={buttonVariants({ variant: "primary" })}
+                    >
                         {pending && (
                             <Loader2
                                 aria-hidden="true"

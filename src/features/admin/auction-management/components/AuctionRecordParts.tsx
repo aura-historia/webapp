@@ -1,12 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { CircleAlert, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import {
-    INLINE_ALERT_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { AdminAuctionRequestError } from "../api/useAdminAuctions.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** Cancel (back to the directory) and the submit button, under a hairline. */
 export function AuctionFormActions({
@@ -26,7 +23,7 @@ export function AuctionFormActions({
             <Link
                 to="/$lng/admin/auctions"
                 params={{ lng: language }}
-                className={SECONDARY_PILL_CLASS}
+                className={buttonVariants({ variant: "secondary" })}
             >
                 {t("adminCommon.cancel")}
             </Link>
@@ -34,7 +31,7 @@ export function AuctionFormActions({
                 type="submit"
                 disabled={pending}
                 aria-busy={pending}
-                className={PRIMARY_PILL_CLASS}
+                className={buttonVariants({ variant: "primary" })}
             >
                 {pending && (
                     <Loader2

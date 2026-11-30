@@ -3,7 +3,6 @@ import { ConsentToggle } from "@/features/consent-management/components/ConsentT
 import {
     CONSENT_DECISION_BUTTON_CLASS,
     CONSENT_LINK_CLASS,
-    CONSENT_SELECTION_BUTTON_CLASS,
 } from "@/features/consent-management/lib/consentStyles.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
@@ -11,6 +10,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** How long the banner fades out after a decision before it unmounts. */
 const LEAVE_DURATION_MS = 150;
@@ -201,7 +201,7 @@ export function ConsentBanner() {
                         type="button"
                         onClick={() => decide(analyticsSelected, externalMapsSelected)}
                         className={cn(
-                            CONSENT_SELECTION_BUTTON_CLASS,
+                            buttonVariants({ variant: "secondary" }),
                             "w-full md:inline-flex md:w-auto",
                             !purposesOpen && "hidden",
                         )}

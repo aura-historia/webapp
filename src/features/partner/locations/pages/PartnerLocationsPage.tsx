@@ -6,11 +6,11 @@ import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { PartnerPageHeader } from "@/features/partner/common/components/PartnerPageHeader.tsx";
 import { PartnerStatePanel } from "@/features/partner/common/components/PartnerStatePanel.tsx";
-import { SECONDARY_PILL_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { PartyLocationWorkspace } from "@/features/party-locations/components/PartyLocationWorkspace.tsx";
 import { useManagedParties } from "../api/useManagedParties.ts";
 import { PartnerLocationsPublicNote } from "../components/PartnerLocationsPublicNote.tsx";
 import { PartnerOrganizationBar } from "../components/PartnerOrganizationBar.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const SKELETON_CLASS = "animate-pulse bg-surface-sunken motion-reduce:animate-none";
 
@@ -56,7 +56,11 @@ export function PartnerLocationsPage() {
                 titleKey="partnerLocations.loadErrorHeading"
                 description={t("partnerLocations.loadError")}
             >
-                <button type="button" className={SECONDARY_PILL_CLASS} onClick={managed.retry}>
+                <button
+                    type="button"
+                    className={buttonVariants({ variant: "secondary" })}
+                    onClick={managed.retry}
+                >
                     {t("partnerDashboard.tryAgain")}
                 </button>
             </PartnerStatePanel>
@@ -73,7 +77,7 @@ export function PartnerLocationsPage() {
                     to="/$lng/partners/applications"
                     params={true}
                     from="/$lng"
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("partnerLocations.viewApplications")}
                 </Link>
@@ -108,7 +112,7 @@ export function PartnerLocationsPage() {
                         >
                             <button
                                 type="button"
-                                className={SECONDARY_PILL_CLASS}
+                                className={buttonVariants({ variant: "secondary" })}
                                 onClick={backToOrganizations}
                             >
                                 {t("partnerLocations.backToOrganizations")}

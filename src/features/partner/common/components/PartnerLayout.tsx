@@ -3,8 +3,8 @@ import {
     PartnerDashboardMenu,
     PartnerDashboardRail,
 } from "@/features/partner/common/components/PartnerDashboardNav.tsx";
-import { PAGE_COLUMN_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 interface PartnerLayoutProps {
     readonly children: ReactNode;

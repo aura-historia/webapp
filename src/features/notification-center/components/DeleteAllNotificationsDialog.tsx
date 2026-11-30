@@ -10,10 +10,7 @@ import {
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useDeleteAllNotifications } from "@/features/notification-center/api/useDeleteAllNotifications.ts";
-import {
-    DANGER_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/saved-searches/lib/searchFilterStyles.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type Props = {
     readonly open: boolean;
@@ -50,7 +47,7 @@ export function DeleteAllNotificationsDialog({ open, onOpenChange }: Props) {
                         type="button"
                         onClick={() => onOpenChange(false)}
                         disabled={isPending}
-                        className={SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("notifications.deleteAllConfirm.cancel")}
                     </button>
@@ -58,7 +55,7 @@ export function DeleteAllNotificationsDialog({ open, onOpenChange }: Props) {
                         type="button"
                         onClick={handleDelete}
                         disabled={isPending}
-                        className={DANGER_PILL_CLASS}
+                        className={buttonVariants({ variant: "danger" })}
                     >
                         {isPending && <Spinner aria-hidden="true" />}
                         {isPending

@@ -4,7 +4,6 @@ import {
     ADMIN_SKELETON_CLASS,
     FIELD_LABEL_CLASS,
     OPTION_CARD_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import {
@@ -13,6 +12,7 @@ import {
     usePartyLocationList,
 } from "../api/usePartyLocations.ts";
 import { formatPartyLocationPlace } from "../lib/partyLocationSummary.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /**
  * Chooses one active location of a Party, for example as a listing-source default. Retired
@@ -51,7 +51,7 @@ export function PartyLocationSelector({
                 <button
                     type="button"
                     onClick={() => query.refetch()}
-                    className={SMALL_SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "sm" })}
                 >
                     <span className="text-box-cap">{t("partyLocations.actions.retry")}</span>
                 </button>
@@ -108,7 +108,10 @@ export function PartyLocationSelector({
                         type="button"
                         disabled={query.isFetchingNextPage}
                         onClick={() => query.fetchNextPage()}
-                        className={cn(SMALL_SECONDARY_PILL_CLASS, "self-start")}
+                        className={cn(
+                            buttonVariants({ variant: "secondary", size: "sm" }),
+                            "self-start",
+                        )}
                     >
                         <span className="text-box-cap">
                             {query.isFetchingNextPage

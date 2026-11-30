@@ -4,16 +4,15 @@ import { useTranslation } from "react-i18next";
 import { useDebounce } from "use-debounce";
 import {
     ADMIN_PANEL_CLASS,
-    ADMIN_ROW_ACTION_CLASS,
     FIELD_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { PickerState } from "@/features/admin/product-listing-management/components/AdminPickerState.tsx";
 import type { AdminListingSourceSummary } from "@/data/internal/listing-source/AdminListingSource.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminAuctionListingSources } from "../api/useAdminAuctions.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const SEARCH_DEBOUNCE_MS = 350;
 
@@ -147,7 +146,7 @@ function ListingSourceResults({
                     <button
                         type="button"
                         onClick={() => sourceSearch.refetch()}
-                        className={ADMIN_ROW_ACTION_CLASS}
+                        className={buttonVariants({ variant: "secondary", size: "xs" })}
                     >
                         <span className="text-box-cap">{t("adminCommon.retry")}</span>
                     </button>
@@ -192,7 +191,10 @@ function ListingSourceResults({
                     type="button"
                     disabled={sourceSearch.isFetchingNextPage}
                     onClick={() => sourceSearch.fetchNextPage()}
-                    className={cn(SMALL_SECONDARY_PILL_CLASS, "self-center")}
+                    className={cn(
+                        buttonVariants({ variant: "secondary", size: "sm" }),
+                        "self-center",
+                    )}
                 >
                     <span className="text-box-cap">
                         {sourceSearch.isFetchingNextPage

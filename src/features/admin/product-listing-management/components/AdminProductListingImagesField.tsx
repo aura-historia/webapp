@@ -2,13 +2,11 @@ import { ArrowDown, ArrowUp, Eye, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useFieldArray, useWatch, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import {
-    ADMIN_RAISED_FIELD_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_RAISED_FIELD_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { type AdminProductListingFormValues, toHttpUrl } from "../lib/adminProductListingForm.ts";
 import { FormFieldError } from "./AdminProductListingPresentation.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const ROW_ICON_CLASS = cn(
     "inline-flex size-9 cursor-pointer items-center justify-center rounded-sm text-ink-secondary hover:enabled:bg-surface-sunken hover:enabled:text-ink disabled:cursor-not-allowed disabled:opacity-40",
@@ -185,7 +183,7 @@ export function AdminProductListingImagesField({
                     type="button"
                     disabled={disabled}
                     onClick={() => images.append({ url: "" })}
-                    className={cn(SMALL_SECONDARY_PILL_CLASS, "pl-3")}
+                    className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "pl-3")}
                 >
                     <Plus aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                     <span className="text-box-cap">{t("adminProductListings.edit.addImage")}</span>

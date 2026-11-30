@@ -8,11 +8,11 @@ import type { ApplicationListingSource } from "@/data/internal/partner-applicati
 import {
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useApplicationListingSourceSearch } from "../api/useApplicationListingSourceSearch.ts";
 import { ApplicationTile } from "./PartnerApplicationRow.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const STATE_ROW_CLASS =
     "flex min-h-13 items-center justify-between gap-3 rounded-md bg-surface px-3.5 py-3 text-body-sm shadow-ring";
@@ -45,7 +45,7 @@ export function ApplicationListingSourceField({
                     {t("partnerApplications.search.error")}
                     <button
                         type="button"
-                        className={SMALL_SECONDARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "secondary", size: "sm" })}
                         onClick={() => refetch()}
                     >
                         <span className="text-box-cap">{t("partnerDashboard.tryAgain")}</span>
@@ -123,7 +123,7 @@ export function ApplicationListingSourceField({
                     </span>
                     <button
                         type="button"
-                        className={cn(SMALL_SECONDARY_PILL_CLASS, "h-9")}
+                        className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "h-9")}
                         onClick={() => onChange(null)}
                     >
                         <span className="text-box-cap">

@@ -17,12 +17,7 @@ import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHea
 import { AdminSectionViews } from "@/features/admin/common/components/AdminSectionViews.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    ADMIN_MONO_CLASS,
-    ADMIN_TAG_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_MONO_CLASS, ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import {
     ADMIN_LISTING_SOURCE_SORT_FIELDS,
     type AdminListingSourceDetail,
@@ -41,6 +36,7 @@ import {
 } from "../lib/adminListingSourceSearch.ts";
 import { formatAdminDay } from "../lib/formatAdminListingSourceDate.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const LEDGER_COLUMNS =
     "minmax(0,2fr) minmax(0,0.9fr) minmax(0,1.3fr) minmax(0,0.8fr) minmax(0,0.8fr) 16px";
@@ -88,7 +84,11 @@ export function AdminListingSourcesPage({
 
     const openCreate = () => setForm({ open: true });
     const createAction = (
-        <button type="button" onClick={openCreate} className={PRIMARY_PILL_CLASS}>
+        <button
+            type="button"
+            onClick={openCreate}
+            className={buttonVariants({ variant: "primary" })}
+        >
             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
             {t("adminListingSources.actions.create")}
         </button>
@@ -102,7 +102,7 @@ export function AdminListingSourcesPage({
                 <button
                     type="button"
                     onClick={() => void query.refetch()}
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("adminCommon.retry")}
                 </button>
@@ -113,7 +113,11 @@ export function AdminListingSourcesPage({
     } else if (sources.length === 0) {
         content = filtered ? (
             <AdminStatePanel tone="empty" title={t("adminListingSources.states.noMatches")}>
-                <button type="button" onClick={resetFilters} className={SECONDARY_PILL_CLASS}>
+                <button
+                    type="button"
+                    onClick={resetFilters}
+                    className={buttonVariants({ variant: "secondary" })}
+                >
                     {t("adminCommon.filters.clearSearch")}
                 </button>
             </AdminStatePanel>

@@ -4,14 +4,11 @@ import { useTranslation } from "react-i18next";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
 import type { ManagedParty, ManagedPartyAccess } from "@/data/internal/party/ManagedParty.ts";
-import {
-    MONO_LABEL_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/partner/common/lib/partnerDashboardStyles.ts";
+import { MONO_LABEL_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { cn } from "@/lib/utils.ts";
 import type { ManagedParties } from "../api/useManagedParties.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const ACCESS_MARK: Record<ManagedPartyAccess, string> = {
     PARTNERSHIP_MEMBER: "bg-ink",
@@ -106,7 +103,7 @@ export function PartnerOrganizationBar({
                     type="button"
                     onClick={onAdd}
                     disabled={addDisabled}
-                    className={cn(PRIMARY_PILL_CLASS, "pr-5 pl-4")}
+                    className={cn(buttonVariants({ variant: "primary" }), "pr-5 pl-4")}
                 >
                     <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                     {t("partyLocations.actions.create")}
@@ -141,7 +138,7 @@ function OrganizationPicker({
             aria-expanded={open}
             aria-haspopup="dialog"
             onClick={desktop ? undefined : () => setOpen(true)}
-            className={cn(SECONDARY_PILL_CLASS, "pr-4 pl-5")}
+            className={cn(buttonVariants({ variant: "secondary" }), "pr-4 pl-5")}
         >
             {t("partnerLocations.switchOrganization")}
             <ChevronDown

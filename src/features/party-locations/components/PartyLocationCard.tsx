@@ -9,11 +9,7 @@ import {
     AdminMark,
     type AdminMarkTone,
 } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    ADMIN_SMALL_DANGER_OUTLINE_CLASS,
-    ADMIN_TAG_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { AdminConfirmDialog } from "@/features/admin/party-management/components/AdminConfirmDialog.tsx";
 import { cn, formatShortDate } from "@/lib/utils.ts";
 import { type PartyLocationScope, useSetPartyLocationLifecycle } from "../api/usePartyLocations.ts";
@@ -22,6 +18,7 @@ import {
     formatPartyLocationRegion,
 } from "../lib/partyLocationSummary.ts";
 import { PartyLocationConsequence } from "./PartyLocationConsequence.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type CardRow = {
     readonly key: string;
@@ -222,7 +219,7 @@ export function PartyLocationCard({
                                 type="button"
                                 disabled={lifecycle.isPending}
                                 onClick={() => onCorrect(location)}
-                                className={SMALL_SECONDARY_PILL_CLASS}
+                                className={buttonVariants({ variant: "secondary", size: "sm" })}
                             >
                                 <span className="text-box-cap">
                                     {t("partyLocations.actions.correct")}
@@ -232,7 +229,7 @@ export function PartyLocationCard({
                                 type="button"
                                 disabled={lifecycle.isPending}
                                 onClick={() => onRelocate(location)}
-                                className={SMALL_SECONDARY_PILL_CLASS}
+                                className={buttonVariants({ variant: "secondary", size: "sm" })}
                             >
                                 <span className="text-box-cap">
                                     {t("partyLocations.actions.relocate")}
@@ -243,7 +240,7 @@ export function PartyLocationCard({
                                 type="button"
                                 disabled={lifecycle.isPending}
                                 onClick={() => confirm("RETIRED")}
-                                className={ADMIN_SMALL_DANGER_OUTLINE_CLASS}
+                                className={buttonVariants({ variant: "dangerOutline", size: "sm" })}
                             >
                                 <span className="text-box-cap">
                                     {t("partyLocations.actions.retire")}
@@ -256,7 +253,7 @@ export function PartyLocationCard({
                             type="button"
                             disabled={lifecycle.isPending}
                             onClick={() => confirm("ACTIVE")}
-                            className={SMALL_SECONDARY_PILL_CLASS}
+                            className={buttonVariants({ variant: "secondary", size: "sm" })}
                         >
                             <span className="text-box-cap">
                                 {t("partyLocations.actions.restore")}

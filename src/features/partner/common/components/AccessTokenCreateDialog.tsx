@@ -19,14 +19,13 @@ import {
     FIELD_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import type { CreatedAccessToken } from "@/data/internal/access-tokens/AccessToken.ts";
 import { cn } from "@/lib/utils.ts";
 import { AccessTokenExpirationField } from "./AccessTokenExpirationField.tsx";
 import { AccessTokenScopesField } from "./AccessTokenScopesField.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 interface AccessTokenCreateDialogProps {
     readonly open: boolean;
@@ -164,7 +163,7 @@ export function AccessTokenCreateDialog({
                             <div className="flex flex-wrap justify-end gap-2.5 pt-1">
                                 <button
                                     type="button"
-                                    className={SECONDARY_PILL_CLASS}
+                                    className={buttonVariants({ variant: "secondary" })}
                                     disabled={createAccessToken.isPending}
                                     onClick={() => handleOpenChange(false)}
                                 >
@@ -172,7 +171,7 @@ export function AccessTokenCreateDialog({
                                 </button>
                                 <button
                                     type="submit"
-                                    className={PRIMARY_PILL_CLASS}
+                                    className={buttonVariants({ variant: "primary" })}
                                     disabled={createAccessToken.isPending}
                                 >
                                     {createAccessToken.isPending && <Spinner aria-hidden="true" />}
@@ -261,7 +260,7 @@ function CreatedAccessTokenCredential({
                         type="button"
                         aria-label={t("partnerAccessTokens.create.copy")}
                         onClick={() => void handleCopy()}
-                        className={PRIMARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "primary" })}
                     >
                         {copied ? (
                             <Check aria-hidden="true" className="size-[15px]" strokeWidth={1.9} />
@@ -280,7 +279,11 @@ function CreatedAccessTokenCredential({
             </div>
             <p className="text-meta text-ink-muted">{t("partnerAccessTokens.create.keepSafe")}</p>
             <div className="flex justify-end">
-                <button type="button" className={PRIMARY_PILL_CLASS} onClick={onClose}>
+                <button
+                    type="button"
+                    className={buttonVariants({ variant: "primary" })}
+                    onClick={onClose}
+                >
                     {t("partnerAccessTokens.create.close")}
                 </button>
             </div>

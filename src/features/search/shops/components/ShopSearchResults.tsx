@@ -7,10 +7,7 @@ import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { ShopSearchFilterArguments } from "@/data/internal/search/ShopSearchFilterArguments.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { RESULT_GRID_CLASS } from "@/features/search/products/components/SearchResults.tsx";
-import {
-    RESULT_SECONDARY_BUTTON_CLASS,
-    ResultStatePanel,
-} from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
+import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { useShopSearch } from "@/features/search/shops/api/useShopSearch.ts";
 import {
     ShopResultCard,
@@ -19,8 +16,6 @@ import {
 import { buttonVariants } from "@/components/ui/button.tsx";
 
 const SKELETON_IDS = ["s1", "s2", "s3", "s4", "s5", "s6"] as const;
-
-const PRIMARY_BUTTON_CLASS = buttonVariants({ variant: "primary" });
 
 const TEXT_BUTTON_CLASS =
     "inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink focus-ring";
@@ -83,7 +78,7 @@ export function ShopSearchResults({ searchFilters }: ShopSearchResultsProps) {
                 <button
                     type="button"
                     onClick={() => refetch()}
-                    className={RESULT_SECONDARY_BUTTON_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("search.messages.error.retry")}
                 </button>
@@ -125,7 +120,7 @@ export function ShopSearchResults({ searchFilters }: ShopSearchResultsProps) {
                             params={true}
                             from="/$lng"
                             search={{ q: query }}
-                            className={PRIMARY_BUTTON_CLASS}
+                            className={buttonVariants({ variant: "primary" })}
                         >
                             {t("search.providers.searchObjectsFor", { query })}
                         </Link>
@@ -134,7 +129,7 @@ export function ShopSearchResults({ searchFilters }: ShopSearchResultsProps) {
                             params={true}
                             from="/$lng"
                             search={{ q: "" }}
-                            className={RESULT_SECONDARY_BUTTON_CLASS}
+                            className={buttonVariants({ variant: "secondary" })}
                         >
                             {t("search.providers.showAll")}
                         </Link>

@@ -27,8 +27,10 @@ together with the design system.
 | `CopyTextButton` | `src/components/common/CopyTextButton.tsx` | Copy a text to the clipboard: "Copied" for two seconds, the text selected and an error toast when the clipboard is refused. |
 | `ToggleBellIcon` | `src/components/common/ToggleBellIcon.tsx` | The bell of every notification-alert toggle. |
 
-Feature style files (`*Styles.ts`) still export pill constants such as `PRIMARY_PILL_CLASS`; they
-are now `buttonVariants(...)` and exist only for existing callers. In new code use `Button`.
+Do not alias `buttonVariants(...)` in a constant: call it where the class is used, or render
+`Button`. A constant is kept only where it adds a rule the slice shares, such as the full-width
+form buttons in `authStyles.ts`, `accountStyles.ts`, `contentNoticeStyles.ts` and
+`oauthConsentStyles.ts`, or the consent banner's minimum width; in new code use `Button`.
 
 ## Layout and editorial
 

@@ -5,14 +5,11 @@ import { useTranslation } from "react-i18next";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import type { ConnectedApp } from "@/data/internal/access-tokens/OwnCredentials.ts";
 import { ACCESS_TOKEN_SCOPE_METADATA } from "@/data/internal/access-tokens/AccessTokenScope.ts";
-import {
-    DANGER_PILL_CLASS,
-    MONO_LABEL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/partner/common/lib/partnerDashboardStyles.ts";
+import { MONO_LABEL_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn, formatDateTime } from "@/lib/utils.ts";
 import type { ConnectedAppExpiry, ConnectedAppKind } from "../lib/connectedApps.ts";
 import { AccessTokenExpiry } from "./AccessTokenRow.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const VISIBLE_SCOPES = 3;
 
@@ -240,7 +237,10 @@ export function ConnectedAppRow({
                     <div className="flex basis-full justify-end gap-2.5 sm:basis-auto">
                         <button
                             type="button"
-                            className={cn(SECONDARY_PILL_CLASS, "flex-1 sm:flex-none")}
+                            className={cn(
+                                buttonVariants({ variant: "secondary" }),
+                                "flex-1 sm:flex-none",
+                            )}
                             disabled={pending}
                             onClick={onCancel}
                         >
@@ -248,7 +248,10 @@ export function ConnectedAppRow({
                         </button>
                         <button
                             type="button"
-                            className={cn(DANGER_PILL_CLASS, "flex-1 sm:flex-none")}
+                            className={cn(
+                                buttonVariants({ variant: "danger" }),
+                                "flex-1 sm:flex-none",
+                            )}
                             disabled={pending}
                             onClick={onConfirm}
                         >

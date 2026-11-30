@@ -7,9 +7,7 @@ import { useDebounce } from "use-debounce";
 import {
     ADMIN_PANEL_CLASS,
     ADMIN_RAISED_FIELD_CLASS,
-    ADMIN_ROW_ACTION_CLASS,
     FIELD_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import {
@@ -20,6 +18,7 @@ import { cn } from "@/lib/utils.ts";
 import type { AdminProductListingFormValues } from "../lib/adminProductListingForm.ts";
 import { PickerState } from "./AdminPickerState.tsx";
 import { FormField, UtcLabel } from "./AdminProductListingPresentation.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const SEARCH_DEBOUNCE_MS = 350;
 const AUCTION_PICKER_PAGE_SIZE = 10;
@@ -173,7 +172,7 @@ function AuctionMembership({
                         type="button"
                         aria-expanded={open}
                         onClick={() => setChoosing((value) => !value)}
-                        className={ADMIN_ROW_ACTION_CLASS}
+                        className={buttonVariants({ variant: "secondary", size: "xs" })}
                     >
                         <span className="text-box-cap">
                             {t(pickerToggleKey(open, Boolean(current)))}
@@ -183,7 +182,7 @@ function AuctionMembership({
                         <button
                             type="button"
                             onClick={() => auctionId.onChange("")}
-                            className={ADMIN_ROW_ACTION_CLASS}
+                            className={buttonVariants({ variant: "secondary", size: "xs" })}
                         >
                             <span className="text-box-cap">
                                 {t("adminProductListings.actions.detach")}
@@ -298,7 +297,7 @@ function AuctionPicker({
                         <button
                             type="button"
                             onClick={() => auctionsQuery.refetch()}
-                            className={ADMIN_ROW_ACTION_CLASS}
+                            className={buttonVariants({ variant: "secondary", size: "xs" })}
                         >
                             <span className="text-box-cap">{t("adminCommon.retry")}</span>
                         </button>
@@ -358,7 +357,10 @@ function AuctionPicker({
                             type="button"
                             disabled={auctionsQuery.isFetchingNextPage}
                             onClick={() => auctionsQuery.fetchNextPage()}
-                            className={cn(SMALL_SECONDARY_PILL_CLASS, "self-center")}
+                            className={cn(
+                                buttonVariants({ variant: "secondary", size: "sm" }),
+                                "self-center",
+                            )}
                         >
                             <span className="text-box-cap">
                                 {auctionsQuery.isFetchingNextPage

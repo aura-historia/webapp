@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import type { GeographicPoint } from "@/data/internal/geography/GeographicPosition.ts";
 import type { SearchLocation } from "@/data/internal/search/SearchLocation.ts";
 import type { SavedSearchLocation } from "@/features/saved-searches/lib/savedSearchLocation.ts";
-import { SECONDARY_PILL_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import {
     DistanceControls,
     type LocationMode,
@@ -15,6 +14,7 @@ import {
 import { LocationInfo } from "@/features/search/products/components/filters/LocationInfo.tsx";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type Props = {
     readonly location: SavedSearchLocation | undefined;
@@ -51,7 +51,7 @@ export function SearchFilterLocationStep({ location, onChange, origin, savedPoin
                 <button
                     type="button"
                     onClick={() => onChange(undefined)}
-                    className={cn(SECONDARY_PILL_CLASS, "px-[18px]")}
+                    className={cn(buttonVariants({ variant: "secondary" }), "px-[18px]")}
                 >
                     {t("searchFilter.location.remove")}
                 </button>

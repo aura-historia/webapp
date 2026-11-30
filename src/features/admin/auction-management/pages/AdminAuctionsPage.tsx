@@ -24,10 +24,6 @@ import {
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { AdminStatusMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminAuction } from "@/data/internal/auction/AdminAuction.ts";
 import { formatDate } from "@/lib/utils.ts";
 import { useAdminAuctions } from "../api/useAdminAuctions.ts";
@@ -43,6 +39,7 @@ import {
     type AdminAuctionSortOrder,
     DEFAULT_ADMIN_AUCTION_SORT,
 } from "../lib/adminAuctionSearch.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const LEDGER_COLUMNS =
     "minmax(0,2.2fr) minmax(0,1.1fr) minmax(0,0.7fr) minmax(0,0.9fr) minmax(0,0.8fr) 16px";
@@ -91,7 +88,7 @@ function CreateAuctionLink({ language }: { readonly language: string }) {
         <Link
             to="/$lng/admin/auctions/new"
             params={{ lng: language }}
-            className={PRIMARY_PILL_CLASS}
+            className={buttonVariants({ variant: "primary" })}
         >
             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
             {t("adminAuctions.actions.create")}
@@ -317,7 +314,7 @@ function AdminAuctionResults({
                 <button
                     type="button"
                     onClick={() => auctionsQuery.refetch()}
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("adminCommon.retry")}
                 </button>
@@ -327,7 +324,11 @@ function AdminAuctionResults({
     if (auctions.length === 0) {
         return hasFilters(filters) ? (
             <AdminStatePanel tone="empty" title={t("adminAuctions.list.noMatches")}>
-                <button type="button" onClick={onClearFilters} className={SECONDARY_PILL_CLASS}>
+                <button
+                    type="button"
+                    onClick={onClearFilters}
+                    className={buttonVariants({ variant: "secondary" })}
+                >
                     {t("adminCommon.filters.clearSearch")}
                 </button>
             </AdminStatePanel>

@@ -39,13 +39,7 @@ import type { UserSearchFilter } from "@/data/internal/search-filter/UserSearchF
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { SearchFilterWizardConfirmStep } from "@/features/saved-searches/components/SearchFilterWizardConfirmStep.tsx";
-import {
-    FIELD_CLASS,
-    GHOST_PILL_CLASS,
-    ICON_BUTTON_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/saved-searches/lib/searchFilterStyles.ts";
+import { FIELD_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
 import type { Variants } from "motion";
 import type { Currency } from "@/data/internal/common/Currency.ts";
 import {
@@ -66,6 +60,7 @@ import {
     type SearchOrigin,
     useSearchOrigin,
 } from "@/features/search/products/hooks/useSearchOrigin.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const createNameSchema = (t: (key: string) => string) =>
     z.object({
@@ -219,7 +214,7 @@ function StepHeader({ step, title, description, optional = false, onClose }: Ste
                 aria-label={t("searchFilter.saveDialog.close")}
                 onClick={onClose}
                 className={cn(
-                    ICON_BUTTON_CLASS,
+                    buttonVariants({ variant: "icon" }),
                     "-mt-1.5 -mr-2.5 hidden size-10 text-ink-muted lg:inline-flex",
                 )}
             >
@@ -840,7 +835,10 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                     type="button"
                                     aria-label={t("searchFilter.saveDialog.close")}
                                     onClick={close}
-                                    className={cn(ICON_BUTTON_CLASS, "-mr-2.5 text-ink-muted")}
+                                    className={cn(
+                                        buttonVariants({ variant: "icon" }),
+                                        "-mr-2.5 text-ink-muted",
+                                    )}
                                 >
                                     <X
                                         aria-hidden="true"
@@ -918,7 +916,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                 disabled={isPending}
                                 onClick={() => (step === 1 ? close() : goTo(step - 1))}
                                 className={cn(
-                                    SECONDARY_PILL_CLASS,
+                                    buttonVariants({ variant: "secondary" }),
                                     "pr-[18px]",
                                     step === 1 && "pl-[18px]",
                                 )}
@@ -941,7 +939,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                             type="button"
                                             onClick={handleSaveDirect}
                                             disabled={isPending || preparingLocation}
-                                            className={GHOST_PILL_CLASS}
+                                            className={buttonVariants({ variant: "ghost" })}
                                         >
                                             {isPending && <Spinner aria-hidden="true" />}
                                             {t("searchFilter.wizard.saveDirectly")}
@@ -949,7 +947,10 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                         <button
                                             type="button"
                                             onClick={handleNext}
-                                            className={cn(PRIMARY_PILL_CLASS, "pr-[18px]")}
+                                            className={cn(
+                                                buttonVariants({ variant: "primary" }),
+                                                "pr-[18px]",
+                                            )}
                                         >
                                             {t("searchFilter.wizard.next")}
                                             <ArrowRight
@@ -964,7 +965,10 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                         type="button"
                                         onClick={handleSave}
                                         disabled={isPending || preparingLocation}
-                                        className={cn(PRIMARY_PILL_CLASS, "px-6")}
+                                        className={cn(
+                                            buttonVariants({ variant: "primary" }),
+                                            "px-6",
+                                        )}
                                     >
                                         {(isPending || preparingLocation) && (
                                             <Spinner aria-hidden="true" />

@@ -1,4 +1,3 @@
-import { buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
 /** Shared class strings for the provider page, from the Redesign's Providers boards. */
@@ -12,8 +11,6 @@ export const SHOP_PAGE_CLASS = cn(PAGE_COLUMN_CLASS, "pt-8 pb-24 sm:pt-14 sm:pb-
  */
 export const SHOP_GRID_CLASS =
     "grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 min-[73.75rem]:grid-cols-4";
-
-export const SHOP_PRIMARY_BUTTON_CLASS = buttonVariants({ variant: "primary" });
 
 /** Mono uppercase label under a heading, e.g. "Most recently updated first". */
 export const SHOP_MONO_LABEL_CLASS =

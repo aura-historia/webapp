@@ -13,8 +13,6 @@ export const FALLBACK_PRIMARY_BUTTON_CLASS = cn(
     "aria-disabled:pointer-events-auto aria-disabled:cursor-progress aria-disabled:opacity-70",
 );
 
-const SECONDARY_BUTTON_CLASS = buttonVariants({ variant: "secondary" });
-
 export type FallbackKind = "notFound" | "error";
 
 /** Round icon: a raised disc for a missing page, an oxblood disc for an error. */
@@ -87,7 +85,7 @@ export function FallbackPage({
                             to="/$lng"
                             params={true}
                             from="/$lng"
-                            className={SECONDARY_BUTTON_CLASS}
+                            className={buttonVariants({ variant: "secondary" })}
                         >
                             {t("fallback.goHome")}
                         </Link>

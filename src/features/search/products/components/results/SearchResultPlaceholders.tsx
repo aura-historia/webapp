@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** Loading stand-in shaped like a result card. */
 export function SearchResultCardSkeleton() {
@@ -20,8 +19,6 @@ export function SearchResultCardSkeleton() {
         </div>
     );
 }
-
-export const RESULT_SECONDARY_BUTTON_CLASS = buttonVariants({ variant: "secondary" });
 
 /** Centred empty or error state for a result list: icon, serif headline, copy and actions. */
 export function ResultStatePanel({

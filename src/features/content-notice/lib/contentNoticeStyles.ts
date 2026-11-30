@@ -43,8 +43,6 @@ export const PRIMARY_BUTTON_CLASS = cn(
     "w-full sm:w-auto",
 );
 
-export const SECONDARY_BUTTON_CLASS = buttonVariants({ variant: "secondary", size: "lg" });
-
 export const SMALL_SECONDARY_BUTTON_CLASS = cn(
     buttonVariants({ variant: "secondary" }),
     "self-start",

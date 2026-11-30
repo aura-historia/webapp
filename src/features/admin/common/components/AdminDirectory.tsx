@@ -35,11 +35,10 @@ import {
     FIELD_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /*
  * The shared directory used by every admin list page (board "Admin · Directory"): toolbar with
@@ -328,11 +327,11 @@ export function AdminFilterPanel({
                         onReset();
                         closePanel?.();
                     }}
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("adminCommon.filters.reset")}
                 </button>
-                <button type="submit" className={PRIMARY_PILL_CLASS}>
+                <button type="submit" className={buttonVariants({ variant: "primary" })}>
                     {t("adminCommon.filters.apply")}
                 </button>
             </div>
@@ -957,7 +956,11 @@ export function AdminLoadMore({
                     <p role="alert" className="text-meta text-oxblood">
                         {t("adminCommon.loadMoreFailed")}
                     </p>
-                    <button type="button" onClick={onLoadMore} className={SECONDARY_PILL_CLASS}>
+                    <button
+                        type="button"
+                        onClick={onLoadMore}
+                        className={buttonVariants({ variant: "secondary" })}
+                    >
                         {t("adminCommon.retry")}
                     </button>
                 </div>
@@ -967,7 +970,7 @@ export function AdminLoadMore({
                     type="button"
                     onClick={onLoadMore}
                     disabled={isFetchingNextPage}
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {isFetchingNextPage && (
                         <Loader2

@@ -29,14 +29,11 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import {
-    PRIMARY_PILL_CLASS,
-    SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminParties } from "../api/useAdminParties.ts";
 import { AdminPartyFormDialog } from "../components/AdminPartyFormDialog.tsx";
 import { formatAdminDay } from "../lib/adminDates.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const COLUMNS = "minmax(0, 2fr) minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 0.8fr) 16px";
 const DEFAULT_SORT = "name:asc";
@@ -143,7 +140,7 @@ export function AdminPartiesPage({
                 <button
                     type="button"
                     onClick={() => partiesQuery.refetch()}
-                    className={SECONDARY_PILL_CLASS}
+                    className={buttonVariants({ variant: "secondary" })}
                 >
                     {t("adminCommon.retry")}
                 </button>
@@ -158,14 +155,18 @@ export function AdminPartiesPage({
                 title={t(hasFilters ? "adminParties.noMatches" : "adminParties.emptyTitle")}
             >
                 {hasFilters ? (
-                    <button type="button" onClick={resetFilters} className={SECONDARY_PILL_CLASS}>
+                    <button
+                        type="button"
+                        onClick={resetFilters}
+                        className={buttonVariants({ variant: "secondary" })}
+                    >
                         {t("adminCommon.filters.clearSearch")}
                     </button>
                 ) : (
                     <button
                         type="button"
                         onClick={() => setFormOpen(true)}
-                        className={PRIMARY_PILL_CLASS}
+                        className={buttonVariants({ variant: "primary" })}
                     >
                         {t("adminParties.actions.create")}
                     </button>
@@ -208,7 +209,7 @@ export function AdminPartiesPage({
                     <button
                         type="button"
                         onClick={() => setFormOpen(true)}
-                        className={cn(PRIMARY_PILL_CLASS, "pl-4")}
+                        className={cn(buttonVariants({ variant: "primary" }), "pl-4")}
                     >
                         <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                         {t("adminParties.actions.create")}

@@ -3,14 +3,10 @@ import { Loader2, Search } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { PartyIdentity } from "@/data/internal/party/Party.ts";
-import {
-    ADMIN_ROW_ACTION_CLASS,
-    FIELD_CLASS,
-    FIELD_LABEL_CLASS,
-    SMALL_SECONDARY_PILL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { FIELD_CLASS, FIELD_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminParties } from "../api/useAdminParties.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type SelectedParty = PartyIdentity & { readonly name: string };
 
@@ -81,7 +77,7 @@ export function AdminPartyPicker({
                 <button
                     type="button"
                     onClick={() => partiesQuery.refetch()}
-                    className={ADMIN_ROW_ACTION_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "xs" })}
                 >
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </button>
@@ -94,7 +90,7 @@ export function AdminPartyPicker({
                     to="/$lng/admin/parties"
                     from="/$lng"
                     params={true}
-                    className={ADMIN_ROW_ACTION_CLASS}
+                    className={buttonVariants({ variant: "secondary", size: "xs" })}
                 >
                     <span className="text-box-cap">
                         {t("adminParties.picker.openOrganizations")}
@@ -157,7 +153,10 @@ export function AdminPartyPicker({
                         type="button"
                         disabled={partiesQuery.isFetchingNextPage}
                         onClick={() => partiesQuery.fetchNextPage()}
-                        className={cn(SMALL_SECONDARY_PILL_CLASS, "self-center")}
+                        className={cn(
+                            buttonVariants({ variant: "secondary", size: "sm" }),
+                            "self-center",
+                        )}
                     >
                         <span className="text-box-cap">
                             {partiesQuery.isFetchingNextPage

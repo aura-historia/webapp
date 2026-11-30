@@ -20,14 +20,11 @@ import {
     useUserAddressList,
 } from "@/features/account-management/hooks/useUserAddresses.ts";
 import { CARD_CLASS, GROUP_LABEL_CLASS } from "@/features/account-management/lib/accountStyles.ts";
-import {
-    ADDRESS_PRIMARY_BUTTON_CLASS,
-    ADDRESS_ROW_BUTTON_CLASS,
-    addressAlertClass,
-} from "@/features/account-management/lib/addressStyles.ts";
+import { addressAlertClass } from "@/features/account-management/lib/addressStyles.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 type DialogState =
     | { readonly kind: "create" }
@@ -99,7 +96,7 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
                         <button
                             type="button"
                             onClick={() => void list.fetchNextPage()}
-                            className={ADDRESS_ROW_BUTTON_CLASS}
+                            className={buttonVariants({ variant: "secondary" })}
                         >
                             {t("account.addresses.retry")}
                         </button>
@@ -112,7 +109,7 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
                                 disabled={list.isFetchingNextPage}
                                 onClick={() => void list.fetchNextPage()}
                                 className={cn(
-                                    ADDRESS_ROW_BUTTON_CLASS,
+                                    buttonVariants({ variant: "secondary" }),
                                     "w-full px-[22px] sm:w-auto",
                                 )}
                             >
@@ -137,7 +134,7 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
                         type="button"
                         aria-haspopup="dialog"
                         onClick={() => setDialog({ kind: "create" })}
-                        className={cn(ADDRESS_PRIMARY_BUTTON_CLASS, "w-full sm:w-auto")}
+                        className={cn(buttonVariants({ variant: "primary" }), "w-full sm:w-auto")}
                     >
                         <Plus aria-hidden="true" className="size-[15px]" strokeWidth={2} />
                         {t("account.addresses.add")}
@@ -156,7 +153,7 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
                     <button
                         type="button"
                         onClick={searchLocation.retry}
-                        className={ADDRESS_ROW_BUTTON_CLASS}
+                        className={buttonVariants({ variant: "secondary" })}
                     >
                         {t("account.addresses.retry")}
                     </button>
@@ -352,7 +349,7 @@ function ListErrorPanel({ onRetry }: { readonly onRetry: () => void }) {
             <button
                 type="button"
                 onClick={onRetry}
-                className={cn(ADDRESS_ROW_BUTTON_CLASS, "mt-1 px-[22px]")}
+                className={cn(buttonVariants({ variant: "secondary" }), "mt-1 px-[22px]")}
             >
                 {t("account.addresses.retry")}
             </button>
@@ -379,7 +376,7 @@ function AccessLostPanel() {
                 search={{ mode: "sign-in" }}
                 params={true}
                 from="/$lng"
-                className={cn(ADDRESS_PRIMARY_BUTTON_CLASS, "mt-1 px-[22px]")}
+                className={cn(buttonVariants({ variant: "primary" }), "mt-1 px-[22px]")}
             >
                 {t("account.addresses.accessLost.action")}
             </Link>
