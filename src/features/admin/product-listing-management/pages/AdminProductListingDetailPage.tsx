@@ -8,11 +8,7 @@ import {
 } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    ADMIN_PANEL_CLASS,
-    ADMIN_SKELETON_CLASS,
-    TEXT_LINK_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_PANEL_CLASS, TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminProductListingDetail } from "@/data/internal/product/AdminProductListing.ts";
 import { cn } from "@/lib/utils.ts";
 import {
@@ -25,6 +21,7 @@ import { AdminProductListingLifecycleAction } from "../components/AdminProductLi
 import { lifecycleTone, UtcDateTime } from "../components/AdminProductListingPresentation.tsx";
 import { toHttpUrl } from "../lib/adminProductListingForm.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /** Responses after which previously loaded data must no longer be shown. */
 const ACCESS_LOSS_REASONS = new Set<AdminProductListingErrorReason>([
@@ -51,9 +48,9 @@ export function AdminProductListingDetailPage({
     if (listingQuery.isPending) {
         return (
             <div aria-busy="true" className="flex flex-col gap-3.5 pt-2">
-                <span className={cn(ADMIN_SKELETON_CLASS, "h-3 w-1/4")} />
-                <span className={cn(ADMIN_SKELETON_CLASS, "h-11 w-2/3 rounded-sm")} />
-                <span className={cn(ADMIN_SKELETON_CLASS, "mt-6 h-[420px] rounded-panel")} />
+                <Skeleton className="h-3 w-1/4" />
+                <Skeleton className="h-11 w-2/3 rounded-sm" />
+                <Skeleton className="mt-6 h-[420px] rounded-panel" />
                 <output className="block text-meta text-ink-secondary">
                     {t("adminProductListings.detail.loading")}
                 </output>

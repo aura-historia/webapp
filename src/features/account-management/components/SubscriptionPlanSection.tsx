@@ -40,7 +40,7 @@ export function SubscriptionPlanSection() {
                 onClick={() => void handleSubscribe("PRO", "YEARLY")}
                 disabled={isLoading}
             >
-                {isLoading && <Spinner aria-hidden="true" />}
+                {isLoading && <Spinner />}
                 {t("account.subscription.manageButton")}
                 {!isLoading && (
                     <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.8} />

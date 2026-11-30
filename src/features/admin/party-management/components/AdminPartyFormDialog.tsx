@@ -4,7 +4,6 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
 import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import {
@@ -15,6 +14,7 @@ import {
 import { useCreateAdminParty, useUpdateAdminParty } from "../api/useAdminParties.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Field, Input } from "@/components/ui/field.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 const partyFormSchema = z.object({
     name: z
@@ -156,12 +156,7 @@ export function AdminPartyFormDialog({
                         disabled={pending}
                         className={buttonVariants({ variant: "primary" })}
                     >
-                        {pending && (
-                            <Loader2
-                                aria-hidden="true"
-                                className="size-[15px] animate-spin motion-reduce:animate-none"
-                            />
-                        )}
+                        {pending && <Spinner className="size-[15px]" />}
                         {t(party ? "adminCommon.save" : "adminParties.actions.create")}
                     </button>
                 </div>

@@ -1,6 +1,5 @@
 import { RefreshCw } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { ADMIN_SKELETON_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useServiceStatus } from "@/features/service-status/hooks/useServiceStatus.ts";
 import {
     livenessState,
@@ -10,6 +9,7 @@ import {
     type ServiceProbeState,
 } from "@/features/service-status/lib/serviceAvailability.ts";
 import { cn } from "@/lib/utils.ts";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const TITLE_ID = "admin-overview-service-status-title";
 
@@ -120,14 +120,8 @@ export function AdminServiceStatusPanel({ language }: { readonly language: strin
                             <output className="sr-only">
                                 {t("adminOverview.serviceStatus.loading")}
                             </output>
-                            <span
-                                aria-hidden="true"
-                                className={cn(ADMIN_SKELETON_CLASS, "h-9 w-56 max-w-full")}
-                            />
-                            <span
-                                aria-hidden="true"
-                                className={cn(ADMIN_SKELETON_CLASS, "h-3.5 w-44 max-w-full")}
-                            />
+                            <Skeleton className="h-9 w-56 max-w-full" />
+                            <Skeleton className="h-3.5 w-44 max-w-full" />
                         </>
                     )}
                 </div>
@@ -190,8 +184,8 @@ export function AdminServiceStatusPanel({ language }: { readonly language: strin
                     aria-hidden="true"
                     className="grid grid-cols-1 gap-4 border-t border-line pt-5 md:grid-cols-2"
                 >
-                    <span className={cn(ADMIN_SKELETON_CLASS, "h-16")} />
-                    <span className={cn(ADMIN_SKELETON_CLASS, "h-16")} />
+                    <Skeleton className="h-16" />
+                    <Skeleton className="h-16" />
                 </div>
             )}
         </section>

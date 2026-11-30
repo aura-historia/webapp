@@ -35,14 +35,11 @@ import {
 } from "@/features/admin/common/components/AdminStatisticsFigures.tsx";
 import { currencyName, languageName } from "@/features/admin/common/lib/adminDisplayNames.ts";
 import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    ADMIN_PANEL_CLASS,
-    ADMIN_SKELETON_CLASS,
-    MONO_LABEL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_PANEL_CLASS, MONO_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminUserOverview } from "../api/useAdminUserOverview.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const TIER_TONES: Record<AdminTierKey, SplitSegment["tone"]> = {
     free: "line",
@@ -765,9 +762,7 @@ function DeletionsBlock({
 
 function StatisticsSkeleton() {
     const { t } = useTranslation();
-    const bar = (className: string) => (
-        <span aria-hidden="true" className={cn(ADMIN_SKELETON_CLASS, "block", className)} />
-    );
+    const bar = (className: string) => <Skeleton className={className} />;
     return (
         <div aria-busy="true" className="flex flex-col gap-14 md:gap-[72px]">
             <output className="sr-only">{t("adminStatistics.users.loading")}</output>

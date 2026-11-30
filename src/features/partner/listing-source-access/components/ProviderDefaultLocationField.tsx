@@ -22,8 +22,7 @@ import {
     ProviderDefaultLocationDialog,
 } from "./ProviderDefaultLocationDialog.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
-
-const SKELETON_CLASS = "animate-pulse rounded-md bg-surface-sunken motion-reduce:animate-none";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /**
  * The provider card's default location (board "Partner dashboard · Provider card"): a dropdown of
@@ -105,7 +104,7 @@ function DefaultLocationField({
                 <output className="sr-only">
                     {t("partnerListingSources.defaultLocation.loading")}
                 </output>
-                <span className={cn(SKELETON_CLASS, "h-14")} />
+                <Skeleton className="rounded-md h-14" />
             </div>
         );
     }
@@ -453,8 +452,8 @@ function LocationMenu({
         options = (
             <div aria-busy="true" className="flex flex-col gap-1.5 px-2.5 py-1">
                 <output className="sr-only">{t("partyLocations.list.loading")}</output>
-                <span className={cn(SKELETON_CLASS, "h-11")} />
-                <span className={cn(SKELETON_CLASS, "h-11")} />
+                <Skeleton className="rounded-md h-11" />
+                <Skeleton className="rounded-md h-11" />
             </div>
         );
     } else if (active.length === 0 && !query.hasNextPage) {

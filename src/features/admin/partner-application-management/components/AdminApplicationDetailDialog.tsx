@@ -16,7 +16,6 @@ import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecor
 import { AdminStatusMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
 import {
     ADMIN_SECTION_TITLE_CLASS,
-    ADMIN_SKELETON_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { formatAdminTimestamp } from "@/features/admin/party-management/lib/adminDates.ts";
@@ -38,6 +37,7 @@ import {
 } from "../lib/adminApplicationPresentation.ts";
 import { AdminApplicationProposal } from "./AdminApplicationProposal.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /**
  * The review dialog (board "Admin · Application"). Timestamps come only from the list row that
@@ -86,7 +86,7 @@ export function AdminApplicationDetailDialog({
             <div aria-busy="true" className="flex flex-col gap-3.5">
                 <div className="grid grid-cols-2 gap-2.5">
                     {[0, 1, 2, 3].map((index) => (
-                        <span key={index} className={cn(ADMIN_SKELETON_CLASS, "h-10 rounded-sm")} />
+                        <Skeleton key={index} className="h-10 rounded-sm" />
                     ))}
                 </div>
                 <output className="block text-meta text-ink-secondary">

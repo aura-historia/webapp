@@ -21,7 +21,6 @@ import {
 import {
     ADMIN_INSET_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
-    ADMIN_SKELETON_CLASS,
     ADMIN_TAG_CLASS,
     MONO_LABEL_CLASS,
     TEXT_LINK_CLASS,
@@ -42,6 +41,7 @@ import {
     CONTENT_NOTICE_STATE,
 } from "../lib/adminContentNoticePresentation.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /** Only web addresses become links; anything else the notifier typed stays text. */
 export function safeExternalUrl(value: string): string | undefined {
@@ -181,10 +181,10 @@ function DialogContent({
         <div aria-busy="true" className="flex flex-col gap-3.5">
             <div className="grid grid-cols-2 gap-2.5">
                 {[0, 1, 2, 3].map((index) => (
-                    <span key={index} className={cn(ADMIN_SKELETON_CLASS, "h-10 rounded-sm")} />
+                    <Skeleton key={index} className="h-10 rounded-sm" />
                 ))}
             </div>
-            <span className={cn(ADMIN_SKELETON_CLASS, "h-32 rounded-md")} />
+            <Skeleton className="h-32 rounded-md" />
             <output className="block text-meta text-ink-secondary">
                 {t("adminContentNotices.loadingDetail")}
             </output>

@@ -17,6 +17,7 @@ import {
 import { cn } from "@/lib/utils.ts";
 import { ProviderDefaultLocationField } from "./ProviderDefaultLocationField.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /** At most two columns: each card carries its default-location field. */
 const GRID_CLASS = "grid items-start gap-4 md:grid-cols-2";
@@ -233,11 +234,11 @@ function ProviderCardsSkeleton() {
                         className="flex flex-col gap-4 rounded-panel bg-surface-raised p-5 shadow-ring"
                     >
                         <span className="flex items-center gap-3.5">
-                            <span className="size-12 animate-pulse rounded-thumb bg-image-ground motion-reduce:animate-none" />
-                            <span className="h-[18px] w-[55%] animate-pulse rounded-xs bg-surface-sunken motion-reduce:animate-none" />
+                            <Skeleton tone="image" className="size-12" />
+                            <Skeleton className="h-[18px] w-[55%]" />
                         </span>
-                        <span className="h-13 animate-pulse rounded-sm bg-surface-sunken motion-reduce:animate-none" />
-                        <span className="h-10 w-30 animate-pulse rounded-pill bg-surface-sunken motion-reduce:animate-none" />
+                        <Skeleton className="h-13 rounded-sm" />
+                        <Skeleton className="h-10 w-30 rounded-pill" />
                     </li>
                 ))}
             </ul>

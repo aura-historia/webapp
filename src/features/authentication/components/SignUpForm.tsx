@@ -234,7 +234,7 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
                         disabled={isSubmitting}
                         className={cn(AUTH_PRIMARY_BUTTON_CLASS, "mt-1")}
                     >
-                        {isSubmitting && <Spinner aria-hidden="true" />}
+                        {isSubmitting && <Spinner />}
                         {t("auth.signUp.submit")}
                     </button>
                 </form>

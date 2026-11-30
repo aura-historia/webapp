@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "@tanstack/react-router";
-import { AlertCircle, Check, LoaderCircle, Plus, X } from "lucide-react";
+import { AlertCircle, Check, Plus, X } from "lucide-react";
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { type FieldErrors, type UseFormReturn, useFieldArray, useForm } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
@@ -58,6 +58,7 @@ import {
     Input,
     inputVariants,
 } from "@/components/ui/field.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 export type ContentNoticeSubmission = {
     /** Absent for an anonymous report of illegal content: no receipt, no decision e-mail. */
@@ -720,13 +721,7 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
 
                     <div className="flex flex-col items-stretch sm:flex-row sm:justify-end">
                         <button type="submit" disabled={pending} className={PRIMARY_BUTTON_CLASS}>
-                            {pending && (
-                                <LoaderCircle
-                                    aria-hidden="true"
-                                    className="size-4 animate-spin"
-                                    strokeWidth={2}
-                                />
-                            )}
+                            {pending && <Spinner />}
                             {t(submitLabelKey(pending, failure))}
                         </button>
                     </div>

@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
-import { CircleAlert, Loader2 } from "lucide-react";
+import { CircleAlert } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -14,10 +14,7 @@ import {
     AdminMark,
     type AdminMarkTone,
 } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import {
-    ADMIN_SKELETON_CLASS,
-    INLINE_ALERT_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { clearViewerScopedQueries } from "@/features/authentication/lib/clearViewerScopedQueries.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { cn } from "@/lib/utils.ts";
@@ -35,6 +32,8 @@ import { AdminUserCredentialList } from "./AdminUserCredentialList.tsx";
 import { useClientNow } from "@/hooks/common/useClientNow.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 type ConfirmationKey = "suspend" | "sessions" | "revoke-all" | `revoke:${string}`;
 
@@ -381,8 +380,8 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                         <output className="sr-only">
                             {t("adminUsers.security.tokens.loading")}
                         </output>
-                        <span aria-hidden="true" className={cn(ADMIN_SKELETON_CLASS, "h-16")} />
-                        <span aria-hidden="true" className={cn(ADMIN_SKELETON_CLASS, "h-16")} />
+                        <Skeleton className="h-16" />
+                        <Skeleton className="h-16" />
                     </div>
                 )}
                 {tokenPages.isError && credentialCount === 0 && (
@@ -464,14 +463,5 @@ function BlockHeader({
             <h4 className={BLOCK_TITLE_CLASS}>{title}</h4>
             {children}
         </div>
-    );
-}
-
-function Spinner() {
-    return (
-        <Loader2
-            aria-hidden="true"
-            className="size-[15px] animate-spin motion-reduce:animate-none"
-        />
     );
 }

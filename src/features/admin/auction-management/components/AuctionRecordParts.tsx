@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { CircleAlert, Loader2 } from "lucide-react";
+import { CircleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { AdminAuctionRequestError } from "../api/useAdminAuctions.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 /** Cancel (back to the directory) and the submit button, under a hairline. */
 export function AuctionFormActions({
@@ -33,12 +34,7 @@ export function AuctionFormActions({
                 aria-busy={pending}
                 className={buttonVariants({ variant: "primary" })}
             >
-                {pending && (
-                    <Loader2
-                        aria-hidden="true"
-                        className="size-[15px] animate-spin motion-reduce:animate-none"
-                    />
-                )}
+                {pending && <Spinner className="size-[15px]" />}
                 {pending ? pendingLabel : label}
             </button>
         </div>

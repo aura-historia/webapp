@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { Loader2, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { useController, useForm, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -36,6 +36,7 @@ import { FormField, FormFieldError, useLanguageNames } from "./AdminProductListi
 import { AdminSegmentedControl } from "./AdminSegmentedControl.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_LABEL_CLASS, Input, inputVariants } from "@/components/ui/field.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 /** The listing as the draft's changes are measured against, and the version a save submits. */
 type DraftBase = {
@@ -281,12 +282,7 @@ export function AdminProductListingEditForm({
                             aria-busy={busy}
                             className={buttonVariants({ variant: "primary" })}
                         >
-                            {busy && (
-                                <Loader2
-                                    aria-hidden="true"
-                                    className="size-[15px] animate-spin motion-reduce:animate-none"
-                                />
-                            )}
+                            {busy && <Spinner className="size-[15px]" />}
                             {busy ? t("adminCommon.saving") : t("adminCommon.save")}
                         </button>
                     </span>

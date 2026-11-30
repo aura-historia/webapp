@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import type { PublicOverview } from "@/data/internal/overview/PublicOverview.ts";
 import { usePublicOverview } from "@/features/landing/hooks/usePublicOverview.ts";
 import { PRESS_LABEL_CLASS, PRESS_TEXT_LINK_CLASS } from "@/features/press/lib/pressStyles.ts";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /** The four catalogue figures journalists quote, in order. */
 const FIGURES = [
@@ -30,7 +31,7 @@ export function PressCatalogueFiguresSkeleton() {
             <div className={LIST_CLASS}>
                 {FIGURES.map(({ key }) => (
                     <div key={key} className={CELL_CLASS}>
-                        <div className="h-[30px] w-24 animate-pulse rounded-xs bg-line-subtle motion-reduce:animate-none sm:h-[clamp(40px,4vw,56px)] sm:w-32" />
+                        <Skeleton className="h-[30px] w-24 bg-line-subtle sm:h-[clamp(40px,4vw,56px)] sm:w-32" />
                         <div className={LABEL_HEIGHT_CLASS}>
                             <div className="h-[15px] w-20 rounded-xs bg-line-subtle" />
                         </div>

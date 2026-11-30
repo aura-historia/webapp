@@ -172,7 +172,7 @@ export function AccessTokenCreateDialog({
                                     className={buttonVariants({ variant: "primary" })}
                                     disabled={createAccessToken.isPending}
                                 >
-                                    {createAccessToken.isPending && <Spinner aria-hidden="true" />}
+                                    {createAccessToken.isPending && <Spinner />}
                                     {createAccessToken.isPending
                                         ? t("partnerAccessTokens.create.submitting")
                                         : t("partnerAccessTokens.create.submit")}

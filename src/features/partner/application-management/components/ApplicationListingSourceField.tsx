@@ -52,7 +52,7 @@ export function ApplicationListingSourceField({
         } else if (isPending || query !== search.trim()) {
             results = (
                 <output className={cn(STATE_ROW_CLASS, "justify-start text-ink-secondary")}>
-                    <Spinner aria-hidden="true" />
+                    <Spinner />
                     {t("partnerApplications.search.searching")}
                 </output>
             );

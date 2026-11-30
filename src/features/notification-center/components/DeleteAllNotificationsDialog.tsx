@@ -57,7 +57,7 @@ export function DeleteAllNotificationsDialog({ open, onOpenChange }: Props) {
                         disabled={isPending}
                         className={buttonVariants({ variant: "danger" })}
                     >
-                        {isPending && <Spinner aria-hidden="true" />}
+                        {isPending && <Spinner />}
                         {isPending
                             ? t("notifications.deleteAllConfirm.deleting")
                             : t("notifications.deleteAll")}

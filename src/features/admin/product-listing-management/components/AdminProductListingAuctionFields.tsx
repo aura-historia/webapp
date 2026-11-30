@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Loader2, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { useId, useState } from "react";
 import { useController, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -15,6 +15,7 @@ import { PickerState } from "./AdminPickerState.tsx";
 import { FormField, UtcLabel } from "./AdminProductListingPresentation.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Input, inputVariants } from "@/components/ui/field.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 const SEARCH_DEBOUNCE_MS = 350;
 const AUCTION_PICKER_PAGE_SIZE = 10;
@@ -270,10 +271,7 @@ function AuctionPicker({
             </div>
             {pickerState === "loading" && (
                 <PickerState>
-                    <Loader2
-                        aria-hidden="true"
-                        className="size-[15px] animate-spin motion-reduce:animate-none"
-                    />
+                    <Spinner className="size-[15px]" />
                     {t("adminProductListings.auctionSearch.loading")}
                 </PickerState>
             )}

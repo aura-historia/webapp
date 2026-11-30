@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Loader2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { PartyIdentity } from "@/data/internal/party/Party.ts";
@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils.ts";
 import { useAdminParties } from "../api/useAdminParties.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 type SelectedParty = PartyIdentity & { readonly name: string };
 
@@ -215,12 +216,7 @@ function PickerState({
             )}
         >
             <span className="inline-flex items-center gap-2">
-                {spinner && (
-                    <Loader2
-                        aria-hidden="true"
-                        className="size-[15px] animate-spin motion-reduce:animate-none"
-                    />
-                )}
+                {spinner && <Spinner className="size-[15px]" />}
                 {text}
             </span>
             {children}

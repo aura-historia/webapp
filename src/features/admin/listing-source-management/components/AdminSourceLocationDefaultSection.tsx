@@ -12,7 +12,6 @@ import {
 } from "@/features/admin/common/components/AdminStatusMark.tsx";
 import {
     ADMIN_SECTION_TITLE_CLASS,
-    ADMIN_SKELETON_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
@@ -46,6 +45,7 @@ import {
 } from "@/features/party-locations/lib/sourceLocationDefaultForm.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 type Mode =
     | { readonly kind: "view" }
@@ -118,10 +118,10 @@ function PanelSkeleton() {
     const { t } = useTranslation();
     return (
         <div aria-busy="true" className={PANEL_CLASS}>
-            <span className={cn(ADMIN_SKELETON_CLASS, "h-2.5 w-1/4")} />
-            <span className={cn(ADMIN_SKELETON_CLASS, "h-5 w-1/2 rounded-sm")} />
-            <span className={cn(ADMIN_SKELETON_CLASS, "h-3 w-1/3")} />
-            <span className={cn(ADMIN_SKELETON_CLASS, "h-10 w-full rounded-sm")} />
+            <Skeleton className="h-2.5 w-1/4" />
+            <Skeleton className="h-5 w-1/2 rounded-sm" />
+            <Skeleton className="h-3 w-1/3" />
+            <Skeleton className="h-10 w-full rounded-sm" />
             <output className="sr-only">{t("adminListingSources.locationDefault.loading")}</output>
         </div>
     );

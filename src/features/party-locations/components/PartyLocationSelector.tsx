@@ -1,9 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import {
-    ADMIN_SKELETON_CLASS,
-    OPTION_CARD_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { OPTION_CARD_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import {
     PartyLocationRequestError,
@@ -13,6 +10,7 @@ import {
 import { formatPartyLocationPlace } from "../lib/partyLocationSummary.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /**
  * Chooses one active location of a Party, for example as a listing-source default. Retired
@@ -61,8 +59,8 @@ export function PartyLocationSelector({
         content = (
             <div className="flex flex-col gap-2" aria-busy="true">
                 <output className="sr-only">{t("partyLocations.list.loading")}</output>
-                <span className={cn(ADMIN_SKELETON_CLASS, "h-14 rounded-md")} />
-                <span className={cn(ADMIN_SKELETON_CLASS, "h-14 rounded-md")} />
+                <Skeleton className="h-14 rounded-md" />
+                <Skeleton className="h-14 rounded-md" />
             </div>
         );
     } else if (active.length === 0 && !query.hasNextPage) {

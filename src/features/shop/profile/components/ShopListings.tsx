@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ImageIcon, Loader2, Search, TriangleAlert } from "lucide-react";
+import { ImageIcon, Search, TriangleAlert } from "lucide-react";
 import { type ReactNode, useEffect } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
@@ -23,6 +23,7 @@ import {
     SHOP_TEXT_LINK_CLASS,
 } from "@/features/shop/profile/lib/shopStyles.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3", "skeleton-4"] as const;
 const HEADING_ID = "shop-listings-heading";
@@ -85,10 +86,7 @@ function SearchStatusLine({
     if (loading) {
         text = (
             <>
-                <Loader2
-                    aria-hidden="true"
-                    className="size-4 animate-spin motion-reduce:animate-none"
-                />
+                <Spinner />
                 {t("shop.search.searching", { query })}
             </>
         );

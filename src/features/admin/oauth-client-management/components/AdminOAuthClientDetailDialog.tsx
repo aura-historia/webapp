@@ -1,4 +1,4 @@
-import { Loader2, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -11,16 +11,13 @@ import {
 import { ACCESS_TOKEN_SCOPE_METADATA } from "@/data/internal/access-tokens/AccessTokenScope.ts";
 import type { AdminOAuthClient } from "@/data/internal/admin/AdminOAuthClient.ts";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import {
-    ADMIN_SKELETON_CLASS,
-    ADMIN_TAG_CLASS,
-    MONO_LABEL_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_TAG_CLASS, MONO_LABEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
-import { cn } from "@/lib/utils.ts";
 import { useAdminOAuthClient, useDeleteAdminOAuthClient } from "../api/useAdminOAuthClients.ts";
 import { formatAdminDateTime } from "../lib/formatAdminOAuthClientDate.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /**
  * An OAuth client's record dialog (board "Admin · OAuth client dialogs", details): metadata links,
@@ -93,7 +90,7 @@ export function AdminOAuthClientDetailDialog({
             <div aria-busy="true" className="flex flex-col gap-3.5">
                 <div className="grid grid-cols-2 gap-2.5">
                     {[0, 1, 2, 3].map((index) => (
-                        <span key={index} className={cn(ADMIN_SKELETON_CLASS, "h-10 rounded-sm")} />
+                        <Skeleton key={index} className="h-10 rounded-sm" />
                     ))}
                 </div>
                 <output className="block text-meta text-ink-secondary">
@@ -199,10 +196,7 @@ export function AdminOAuthClientDetailDialog({
                     ) : (
                         <>
                             <span className="sr-only">{t("adminOAuthClients.loadingDetail")}</span>
-                            <span
-                                aria-hidden="true"
-                                className={cn(ADMIN_SKELETON_CLASS, "block h-8 w-3/5 rounded-sm")}
-                            />
+                            <Skeleton className="h-8 w-3/5 rounded-sm" />
                         </>
                     )
                 }
@@ -252,12 +246,7 @@ export function AdminOAuthClientDetailDialog({
                             onClick={confirmDeletion}
                             className={buttonVariants({ variant: "danger" })}
                         >
-                            {deletion.isPending && (
-                                <Loader2
-                                    aria-hidden="true"
-                                    className="size-[15px] animate-spin motion-reduce:animate-none"
-                                />
-                            )}
+                            {deletion.isPending && <Spinner className="size-[15px]" />}
                             {t("adminOAuthClients.actions.delete")}
                         </button>
                     </div>

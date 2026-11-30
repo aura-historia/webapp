@@ -8,7 +8,6 @@ import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInli
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
 import {
     ADMIN_SECTION_TITLE_CLASS,
-    ADMIN_SKELETON_CLASS,
     ADMIN_STRONG_TAG_CLASS,
     ADMIN_TAG_CLASS,
     MONO_LABEL_CLASS,
@@ -25,6 +24,7 @@ import { AdminUserProfileForm } from "./AdminUserProfileForm.tsx";
 import { AdminUserRoleForm } from "./AdminUserRoleForm.tsx";
 import { AdminUserTierForm } from "./AdminUserTierForm.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /**
  * One account in a dialog (board "Admin · User account"): profile, role and tier, the security
@@ -111,7 +111,7 @@ export function AdminUserDetailDialog({
                 <div aria-busy="true" className="flex flex-col gap-3.5">
                     <div aria-hidden="true" className="grid grid-cols-2 gap-2.5">
                         {[0, 1, 2, 3].map((index) => (
-                            <span key={index} className={cn(ADMIN_SKELETON_CLASS, "h-10")} />
+                            <Skeleton key={index} className="h-10" />
                         ))}
                     </div>
                     <output className="block text-meta text-ink-secondary">

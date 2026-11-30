@@ -1,8 +1,8 @@
 import { Slot } from "@radix-ui/react-slot";
 import { type VariantProps, cva } from "class-variance-authority";
-import { LoaderCircle } from "lucide-react";
 import type * as React from "react";
 
+import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
 /**
@@ -115,13 +115,7 @@ function Button({
             aria-busy={pending || undefined}
             {...props}
         >
-            {pending && (
-                <LoaderCircle
-                    aria-hidden="true"
-                    className="size-4 animate-spin"
-                    strokeWidth={1.8}
-                />
-            )}
+            {pending && <Spinner />}
             {pending && pendingLabel !== undefined ? pendingLabel : children}
         </button>
     );

@@ -357,7 +357,7 @@ function UserDetailsFormContent({
                             disabled={isBusy}
                             className={AUTH_PRIMARY_BUTTON_CLASS}
                         >
-                            {isBusy && <Spinner aria-hidden="true" />}
+                            {isBusy && <Spinner />}
                             {t("auth.userDetails.submit")}
                         </button>
                         <button

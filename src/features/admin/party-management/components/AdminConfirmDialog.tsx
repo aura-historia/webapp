@@ -1,4 +1,3 @@
-import { Loader2 } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -9,6 +8,7 @@ import {
 } from "@/components/ui/alert-dialog.tsx";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 type ContentProps = ComponentProps<typeof AlertDialogContent>;
 
@@ -91,12 +91,7 @@ export function AdminConfirmDialog({
                                 : buttonVariants({ variant: "primary" }),
                         )}
                     >
-                        {pending && (
-                            <Loader2
-                                aria-hidden="true"
-                                className="size-[15px] animate-spin motion-reduce:animate-none"
-                            />
-                        )}
+                        {pending && <Spinner className="size-[15px]" />}
                         {confirmLabel}
                     </button>
                 </div>

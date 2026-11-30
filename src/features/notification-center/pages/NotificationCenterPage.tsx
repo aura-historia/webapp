@@ -17,6 +17,7 @@ import { ResultStatePanel } from "@/features/search/products/components/results/
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3"] as const;
 
@@ -78,7 +79,7 @@ export function NotificationCenterPage() {
         content = (
             <div role="status" aria-busy="true" className="flex flex-col gap-3">
                 <span className="sr-only">{t("notifications.loading")}</span>
-                <div className="h-2.5 w-20 animate-pulse rounded-xs bg-surface-sunken motion-reduce:animate-none" />
+                <Skeleton className="h-2.5 w-20" />
                 <div className={GROUP_CLASS}>
                     {SKELETON_IDS.map((id, index) => (
                         <NotificationRowSkeleton

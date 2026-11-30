@@ -11,10 +11,7 @@ import {
     AdminRecordHeader,
 } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import {
-    ADMIN_LEGEND_CLASS,
-    ADMIN_SKELETON_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_LEGEND_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminAuction } from "@/data/internal/auction/AdminAuction.ts";
 import { cn, formatDateTime } from "@/lib/utils.ts";
 import {
@@ -28,6 +25,7 @@ import { AuctionMetadataFields } from "../components/AuctionMetadataFields.tsx";
 import { AuctionFormActions, AuctionRequestAlert } from "../components/AuctionRecordParts.tsx";
 import { auctionMetadataSchema } from "../lib/auctionForm.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 export function AdminAuctionDetailPage({
     auctionId,
@@ -42,18 +40,18 @@ export function AdminAuctionDetailPage({
     if (auctionQuery.isPending) {
         return (
             <div aria-busy="true" className="flex max-w-[860px] flex-col gap-3.5 pt-2">
-                <span className={cn(ADMIN_SKELETON_CLASS, "h-3 w-1/4")} />
-                <span className={cn(ADMIN_SKELETON_CLASS, "h-11 w-2/3 rounded-sm")} />
+                <Skeleton className="h-3 w-1/4" />
+                <Skeleton className="h-11 w-2/3 rounded-sm" />
                 <span className="grid grid-cols-3 gap-2.5">
                     {Array.from({ length: 6 }, (_, index) => (
                         <span
                             // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton cells
                             key={index}
-                            className={cn(ADMIN_SKELETON_CLASS, "h-10 rounded-sm")}
+                            className={cn("h-10 rounded-sm")}
                         />
                     ))}
                 </span>
-                <span className={cn(ADMIN_SKELETON_CLASS, "h-44 rounded-panel")} />
+                <Skeleton className="h-44 rounded-panel" />
                 <output className="block text-meta text-ink-secondary">
                     {t("adminAuctions.detail.loading")}
                 </output>

@@ -23,13 +23,13 @@ import {
     ADMIN_PAGE_TITLE_CLASS,
     ADMIN_PANEL_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
-    ADMIN_SKELETON_CLASS,
     MONO_LABEL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminOverview } from "../api/useAdminOverview.ts";
 import { AdminServiceStatusPanel } from "../components/AdminServiceStatusPanel.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 type Format = (value: number) => string;
 
@@ -527,9 +527,7 @@ function OverviewContent({
 
 function OverviewSkeleton() {
     const { t } = useTranslation();
-    const bar = (className: string) => (
-        <span aria-hidden="true" className={cn(ADMIN_SKELETON_CLASS, className)} />
-    );
+    const bar = (className: string) => <Skeleton className={className} />;
     return (
         <div aria-busy="true" className="flex flex-col gap-12 md:gap-16">
             <output className="sr-only">{t("adminOverview.loading")}</output>

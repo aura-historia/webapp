@@ -91,7 +91,7 @@ export function PartnerApplicationDetailDialog({
                     {t("partnerApplications.viewDetails")}
                 </DialogTitle>
                 <output className="flex min-h-13 items-center gap-2 rounded-md px-3.5 text-body-sm text-ink-secondary shadow-ring">
-                    <Spinner aria-hidden="true" />
+                    <Spinner />
                     {t("partnerApplications.loadingDetails")}
                 </output>
             </div>
@@ -292,7 +292,7 @@ function ApplicationDetails({
                                 disabled={withdrawPending}
                                 onClick={onWithdraw}
                             >
-                                {withdrawPending && <Spinner aria-hidden="true" />}
+                                {withdrawPending && <Spinner />}
                                 {t("partnerApplications.withdrawConfirm.confirm")}
                             </button>
                         </div>

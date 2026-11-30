@@ -1,9 +1,10 @@
-import { ArrowRight, Loader2, Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useGlobalSearchSubmit } from "@/features/search/common/hooks/useGlobalSearchSubmit.ts";
 import { useSearchQueryContext } from "@/features/search/common/hooks/useSearchQueryContext.tsx";
 import { cn } from "@/lib/utils.ts";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 interface NavSearchFieldProps {
     /**
@@ -123,19 +124,14 @@ export function NavSearchField({ variant, onSubmitted, className }: NavSearchFie
                     )}
                 >
                     {isPending ? (
-                        <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+                        <Spinner />
                     ) : (
                         <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.8} />
                     )}
                 </button>
             ) : (
                 <>
-                    {isPending && (
-                        <Loader2
-                            aria-hidden="true"
-                            className="size-4 shrink-0 animate-spin text-ink-muted"
-                        />
-                    )}
+                    {isPending && <Spinner className="text-ink-muted" />}
                     <button type="submit" className="sr-only">
                         {t("header.searchSubmit")}
                     </button>

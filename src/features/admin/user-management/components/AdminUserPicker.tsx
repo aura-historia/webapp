@@ -1,4 +1,4 @@
-import { Loader2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounce } from "use-debounce";
@@ -8,6 +8,7 @@ import { useAdminUsers } from "../api/useAdminUsers.ts";
 import { DEFAULT_ADMIN_USER_FILTERS } from "../lib/adminUserSearch.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 const SEARCH_DEBOUNCE_MS = 350;
 
@@ -236,12 +237,7 @@ function PickerState({
             )}
         >
             <span className="inline-flex items-center gap-2">
-                {spinner && (
-                    <Loader2
-                        aria-hidden="true"
-                        className="size-[15px] animate-spin motion-reduce:animate-none"
-                    />
-                )}
+                {spinner && <Spinner className="size-[15px]" />}
                 {text}
             </span>
             {children}

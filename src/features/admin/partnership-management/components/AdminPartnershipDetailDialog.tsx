@@ -12,7 +12,6 @@ import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecor
 import {
     ADMIN_INSET_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
-    ADMIN_SKELETON_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useAdminListingSource } from "@/features/admin/listing-source-management/api/useAdminListingSources.ts";
@@ -32,6 +31,7 @@ import {
 import { AdminConflictNotice, AdminErrorLine } from "./AdminConflictNotice.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const MAX_ID_LENGTH = 128;
 /** 44px pills with the 13px label the insets use. */
@@ -109,10 +109,7 @@ export function AdminPartnershipDetailDialog({
                 <div aria-busy="true" className="flex flex-col gap-3.5">
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                         {[0, 1, 2, 3, 4, 5].map((index) => (
-                            <span
-                                key={index}
-                                className={cn(ADMIN_SKELETON_CLASS, "h-10 rounded-sm")}
-                            />
+                            <Skeleton key={index} className="h-10 rounded-sm" />
                         ))}
                     </div>
                     <output className="block text-meta text-ink-secondary">

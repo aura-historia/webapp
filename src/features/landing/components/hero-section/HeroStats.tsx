@@ -2,6 +2,7 @@ import { ClientOnly } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import type { PublicOverview } from "@/data/internal/overview/PublicOverview.ts";
 import { usePublicOverview } from "@/features/landing/hooks/usePublicOverview.ts";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /** Indexed sources by type first, then the catalogue's reach. */
 const STAT_KEYS = [
@@ -122,7 +123,7 @@ export function HeroStatsSkeleton() {
                     <div className="order-2 flex h-[14px] items-center sm:h-[15.4px] sm:self-center">
                         <div className="h-3 w-16 rounded-xs bg-line-subtle sm:w-24" />
                     </div>
-                    <div className="order-1 h-[26px] w-12 animate-pulse rounded-xs bg-line-subtle sm:h-[37px] sm:w-16 sm:self-center" />
+                    <Skeleton className="order-1 h-[26px] w-12 bg-line-subtle sm:h-[37px] sm:w-16 sm:self-center" />
                 </div>
             ))}
         </div>

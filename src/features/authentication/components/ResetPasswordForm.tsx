@@ -213,7 +213,7 @@ function ResetPasswordConfirmStep({
                         disabled={isSubmitting}
                         className={cn(AUTH_PRIMARY_BUTTON_CLASS, "mt-1")}
                     >
-                        {isSubmitting && <Spinner aria-hidden="true" />}
+                        {isSubmitting && <Spinner />}
                         {t("auth.resetPassword.confirmSubmit")}
                     </button>
                 </form>
@@ -306,7 +306,7 @@ export function ResetPasswordForm({ onSwitchToSignIn, onSuccess }: ResetPassword
                         disabled={isSubmitting}
                         className={cn(AUTH_PRIMARY_BUTTON_CLASS, "mt-1")}
                     >
-                        {isSubmitting && <Spinner aria-hidden="true" />}
+                        {isSubmitting && <Spinner />}
                         {t("auth.resetPassword.submit")}
                     </button>
                 </form>

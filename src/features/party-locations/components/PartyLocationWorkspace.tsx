@@ -1,10 +1,7 @@
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
-import {
-    ADMIN_PAGE_SECTION_TITLE_CLASS,
-    ADMIN_SKELETON_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_PAGE_SECTION_TITLE_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import type { PartyLocation } from "@/data/internal/geography/PartyLocation.ts";
 import {
@@ -18,6 +15,7 @@ import {
     type PartyLocationEditorIntent,
 } from "./PartyLocationEditorDialog.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /** What a page's own header needs from the workspace. */
 export type PartyLocationWorkspaceHeader = {
@@ -171,7 +169,7 @@ function WorkspaceContent({
             <div aria-busy="true" className="grid gap-4 md:grid-cols-2">
                 <output className="sr-only">{t("partyLocations.list.loading")}</output>
                 {[0, 1].map((index) => (
-                    <span key={index} className={cn(ADMIN_SKELETON_CLASS, "h-72 rounded-panel")} />
+                    <Skeleton key={index} className="h-72 rounded-panel" />
                 ))}
             </div>
         );
