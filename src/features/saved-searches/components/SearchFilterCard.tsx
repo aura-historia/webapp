@@ -12,7 +12,6 @@ import {
     useSearchFilterCriteria,
 } from "@/features/saved-searches/hooks/useSearchFilterCriteria.ts";
 import {
-    FOCUS_CLASS,
     GHOST_PILL_CLASS,
     PRIMARY_PILL_CLASS,
     SECONDARY_PILL_CLASS,
@@ -43,7 +42,7 @@ function FilterNameLink({
             to="/$lng/me/search-filter/$filterId"
             params={(current) => ({ ...current, filterId: filter.id })}
             from="/$lng"
-            className={cn("group min-w-0 self-start rounded-xs", FOCUS_CLASS)}
+            className={cn("group min-w-0 self-start rounded-xs", "focus-ring")}
         >
             <h3
                 id={`search-filter-${filter.id}`}
@@ -161,7 +160,7 @@ export function SearchFilterCard({
                         from="/$lng"
                         className={cn(
                             "inline-flex min-h-11 items-center gap-1.5 rounded-xs px-2 text-sm font-medium hover:text-brass-light",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <span className="sm:hidden">

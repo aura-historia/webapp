@@ -14,7 +14,6 @@ import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecor
 import {
     ADMIN_DANGER_OUTLINE_CLASS,
     ADMIN_SKELETON_CLASS,
-    FOCUS_CLASS,
     PRIMARY_PILL_CLASS,
     SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
@@ -29,7 +28,7 @@ import { AdminSourceLocationDefaultSection } from "./AdminSourceLocationDefaultS
 
 const LINK_CLASS = cn(
     "font-medium text-ink underline decoration-line-strong underline-offset-3 hover:decoration-current",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 /**

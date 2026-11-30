@@ -1,5 +1,5 @@
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { HeroSearch } from "@/features/landing/components/hero-section/HeroSearch.tsx";
 import { HeroStats } from "@/features/landing/components/hero-section/HeroStats.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";

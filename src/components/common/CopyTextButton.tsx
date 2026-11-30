@@ -3,8 +3,8 @@ import { type RefObject, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { OUTLINE_PILL_BUTTON_CLASS } from "@/components/common/outlinePillButtonClass.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const COPIED_MS = 2000;
 
@@ -74,7 +74,7 @@ export function CopyTextButton({
                 type="button"
                 onClick={copy}
                 aria-label={copied ? copiedLabel : label}
-                className={cn(OUTLINE_PILL_BUTTON_CLASS, "shrink-0", className)}
+                className={cn(buttonVariants({ variant: "secondary" }), className)}
             >
                 <Icon aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                 <span aria-hidden="true">

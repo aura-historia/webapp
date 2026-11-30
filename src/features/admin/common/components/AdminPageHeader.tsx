@@ -5,7 +5,6 @@ import {
     ADMIN_EYEBROW_CLASS,
     ADMIN_PAGE_TITLE_CLASS,
     ADMIN_RECORD_TITLE_CLASS,
-    FOCUS_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -47,7 +46,7 @@ export function AdminBackLink({
             {...link}
             className={cn(
                 "inline-flex min-h-8 items-center gap-2 self-start text-sm text-ink-secondary hover:text-ink",
-                FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             <ArrowLeft aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />

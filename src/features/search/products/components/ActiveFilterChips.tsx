@@ -8,9 +8,6 @@ import {
 } from "@/features/search/products/lib/activeFilters.ts";
 import { cn } from "@/lib/utils.ts";
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
-
 type ActiveFilterChipsProps = {
     readonly searchArgs: SearchFilterArguments;
     readonly onChange: (next: SearchFilterArguments) => void;
@@ -65,7 +62,7 @@ export function ActiveFilterChips({
                         className={cn(
                             "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-pill bg-surface-sunken text-meta whitespace-nowrap text-ink",
                             isScroll ? "h-9 pr-2.5 pl-3.5" : "h-8 pr-2 pl-3",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <span className="text-box-cap text-ink-muted">{key}</span>
@@ -80,7 +77,7 @@ export function ActiveFilterChips({
                     onClick={onResetAll}
                     className={cn(
                         "h-8 cursor-pointer px-1.5 text-meta font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {t("search.resetAllFilters")}

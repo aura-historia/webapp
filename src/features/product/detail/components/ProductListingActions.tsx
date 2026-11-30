@@ -7,9 +7,7 @@ import { useListingWatchlistState } from "@/features/watchlist/api/watchlistMuta
 import { useWatchlistMutation } from "@/features/watchlist/api/useWatchlistMutation.ts";
 import { outboundLinkRel } from "@/lib/ui/outboundLinkRel.ts";
 import { cn } from "@/lib/utils.ts";
-
-export const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 export type PriceDisplay = {
     /** The large figure: the price, "Price on request", the estimate, or "Price unknown". */
@@ -136,7 +134,7 @@ export function ProductActionBar({ product }: { readonly product: ProductListing
                     watch.watching
                         ? "bg-surface-sunken"
                         : "shadow-[inset_0_0_0_1px_var(--color-line-strong)]",
-                    FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 <Bookmark
@@ -147,10 +145,7 @@ export function ProductActionBar({ product }: { readonly product: ProductListing
             </button>
             <ProviderLink
                 product={product}
-                className={cn(
-                    "inline-flex h-12 shrink-0 items-center gap-2 rounded-pill bg-ink px-5 text-button text-surface",
-                    FOCUS_CLASS,
-                )}
+                className={buttonVariants({ variant: "primary", size: "lg" })}
             />
         </div>
     );

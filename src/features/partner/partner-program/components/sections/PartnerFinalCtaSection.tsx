@@ -1,17 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Mail } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
-import {
-    CONTACT_EMAIL,
-    NAV_FOCUS_CLASS,
-} from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 import { cn } from "@/lib/utils.ts";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 /** The closing oxblood band: apply in the partner dashboard, or write to the partner team. */
 export default function PartnerFinalCtaSection() {
@@ -50,7 +44,7 @@ export default function PartnerFinalCtaSection() {
                     data-theme="light"
                     className={cn(
                         "inline-flex h-[52px] items-center justify-center gap-2.5 rounded-pill bg-surface px-7 text-[15px] font-medium text-ink transition-opacity hover:opacity-90 sm:h-[54px]",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {t("partnerProgram.finalCta.primary")}
@@ -60,7 +54,7 @@ export default function PartnerFinalCtaSection() {
                     href={`mailto:${CONTACT_EMAIL}`}
                     className={cn(
                         "inline-flex h-[52px] items-center justify-center gap-2.5 rounded-pill px-7 text-[15px] text-on-oxblood shadow-[inset_0_0_0_1px_rgba(251,248,242,0.4)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--on-oxblood)] sm:h-[54px]",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <Mail aria-hidden="true" className="size-4" strokeWidth={1.8} />

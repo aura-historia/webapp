@@ -7,10 +7,7 @@ import {
     SEARCHABLE_LISTING_AVAILABILITIES,
     type SearchableListingAvailability,
 } from "@/data/internal/product/ListingAvailability.ts";
-import {
-    FILTER_FOCUS_CLASS,
-    FilterCard,
-} from "@/features/search/common/components/filters/FilterCard.tsx";
+import { FilterCard } from "@/features/search/common/components/filters/FilterCard.tsx";
 import type { FilterSchema } from "@/features/search/common/lib/filterForm.ts";
 import { useFilterNavigation } from "@/features/search/products/hooks/useFilterNavigation.ts";
 import { cn, handleCheckedChange } from "@/lib/utils.ts";
@@ -110,7 +107,7 @@ export function ProductStateFilter() {
                     onClick={() => setShowAll((value) => !value)}
                     className={cn(
                         "min-h-9 cursor-pointer self-start text-meta font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink",
-                        FILTER_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {showAll

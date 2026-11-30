@@ -7,7 +7,6 @@ import { type FieldErrors, type UseFormReturn, useFieldArray, useForm } from "re
 import { Trans, useTranslation } from "react-i18next";
 import { mapToBackendLanguage, parseLanguage } from "@/data/internal/common/Language.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import { CONTACT_EMAIL } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import {
     type ContentNoticeSubmitError,
@@ -34,7 +33,6 @@ import {
     ALERT_CLASS,
     FIELD_CLASS,
     FIELD_ERROR_CLASS,
-    FOCUS_CLASS,
     HINT_CLASS,
     LABEL_CLASS,
     OPTION_CARD_CLASS,
@@ -55,6 +53,7 @@ import {
     providerStatusPageUrl,
 } from "@/features/provider-status/lib/providerStatusLinks.ts";
 import { cn } from "@/lib/utils.ts";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 export type ContentNoticeSubmission = {
     /** Absent for an anonymous report of illegal content: no receipt, no decision e-mail. */
@@ -360,7 +359,7 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
                         className={cn(
                             ALERT_CLASS,
                             "shadow-[inset_0_0_0_1.5px_var(--oxblood)]",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <span
@@ -448,7 +447,7 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
                                             })}
                                             className={cn(
                                                 "inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-surface-sunken hover:text-ink",
-                                                FOCUS_CLASS,
+                                                "focus-ring",
                                             )}
                                         >
                                             <X

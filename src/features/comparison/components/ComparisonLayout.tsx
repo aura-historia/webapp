@@ -3,7 +3,6 @@ import { ArrowRight, Check, Equal } from "lucide-react";
 import type { ReactNode } from "react";
 
 import type { ComparisonWinner } from "@/features/comparison/config/comparisonDefinition.ts";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import { HERO_SEARCH_ID } from "@/features/landing/components/hero-section/HeroSearch.tsx";
 import { cn } from "@/lib/utils.ts";
 
@@ -153,7 +152,7 @@ export function SearchMarketLink({
             data-theme="light"
             className={cn(
                 "inline-flex items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-[15px] font-medium text-ink transition-opacity hover:opacity-92",
-                NAV_FOCUS_CLASS,
+                "focus-ring",
                 className,
             )}
         >

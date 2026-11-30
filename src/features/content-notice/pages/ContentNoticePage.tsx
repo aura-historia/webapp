@@ -12,10 +12,8 @@ import {
     ContentNoticeTargetGone,
 } from "@/features/content-notice/components/ContentNoticeStatePanel.tsx";
 import type { ContentNoticeLoaderData } from "@/features/content-notice/lib/contentNoticeTarget.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
-
-const PAGE_COLUMN_CLASS =
-    "mx-auto w-full max-w-[calc(var(--container-content)+2*var(--page-gutter))] px-(--page-gutter)";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 /**
  * Notice and removal form (Art. 16 DSA, #1326; Redesign, Legal page, "Content notice" rows):

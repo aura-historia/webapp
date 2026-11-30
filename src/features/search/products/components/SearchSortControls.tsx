@@ -14,8 +14,6 @@ import {
 } from "@/components/ui/select.tsx";
 import { cn } from "@/lib/utils.ts";
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
 const PILL_CLASS = "rounded-pill shadow-[inset_0_0_0_1px_var(--line-strong)]";
 
 /** The ordinary sort modes plus the distance order of a distance search. */
@@ -83,7 +81,7 @@ export function SearchSortControls({
                         "cursor-pointer gap-2 border-0 bg-transparent pr-3.5 pl-4 font-medium text-ink dark:bg-transparent dark:hover:bg-transparent [&_svg:not([class*='text-'])]:text-ink-muted",
                         "focus-visible:ring-0",
                         PILL_CLASS,
-                        FOCUS_CLASS,
+                        "focus-ring",
                         isCompact
                             ? "min-w-0 flex-1 text-base data-[size=default]:h-11"
                             : "text-sm data-[size=default]:h-10",
@@ -130,7 +128,7 @@ export function SearchSortControls({
                     "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 text-sm font-medium text-ink",
                     PILL_CLASS,
                     isCompact ? "size-11" : "h-10 px-3.5",
-                    FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 <ArrowDownWideNarrow

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { PressSectionOpener } from "@/features/press/components/PressSectionOpener.tsx";
 import { PRESS_SECTION_IDS, PRESS_USAGE } from "@/features/press/config/pressPage.data.ts";
 import { PRESS_LABEL_CLASS, PRESS_RULED_ROW_CLASS } from "@/features/press/lib/pressStyles.ts";

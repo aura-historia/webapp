@@ -4,19 +4,15 @@ import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { canWithdrawApplication } from "@/data/internal/partner-application/OwnPartnershipApplication.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useAccessTokens } from "@/features/partner/access-token-management/api/useAccessTokens.ts";
 import { AccessTokenExpiry } from "@/features/partner/access-token-management/components/AccessTokenRow.tsx";
-import {
-    sortAccessTokens,
-    useClientNow,
-} from "@/features/partner/access-token-management/lib/accessTokenExpiry.ts";
+import { sortAccessTokens } from "@/features/partner/access-token-management/lib/accessTokenExpiry.ts";
 import { usePartnerApplications } from "@/features/partner/application-management/api/usePartnerApplications.ts";
 import { PartnerApplicationCompactRow } from "@/features/partner/application-management/components/PartnerApplicationRow.tsx";
 import { useOwnListingSources } from "@/features/partner/common/api/useOwnListingSources.ts";
 import { useProviderNames } from "@/features/partner/common/api/useProviderNames.ts";
 import {
-    FOCUS_CLASS,
     PAGE_TITLE_CLASS,
     SECTION_HEADING_CLASS,
     SMALL_SECONDARY_PILL_CLASS,
@@ -28,6 +24,8 @@ import {
 } from "@/features/partner/partner-program/config/partnerProgramLinks.ts";
 import { cn } from "@/lib/utils.ts";
 import { GlanceTile, type GlanceTileState } from "../components/GlanceTile.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
+import { useClientNow } from "@/hooks/common/useClientNow.ts";
 
 const RECENT_COUNT = 3;
 
@@ -414,10 +412,7 @@ function StepAction({
             params={true}
             from="/$lng"
             search={{ create: true }}
-            className={cn(
-                "inline-flex h-10 items-center rounded-pill bg-ink px-4 text-meta font-medium text-surface",
-                FOCUS_CLASS,
-            )}
+            className={buttonVariants({ variant: "primary", size: "sm" })}
         >
             <span className="text-box-cap">{children}</span>
         </Link>

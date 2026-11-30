@@ -1,7 +1,6 @@
 import { Download } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { OUTLINE_PILL_BUTTON_CLASS } from "@/components/common/outlinePillButtonClass.ts";
 import {
     LOGO_FORMATS,
     type PressLogo,
@@ -14,6 +13,7 @@ import {
     PRESS_PANEL_CLASS,
 } from "@/features/press/lib/pressStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const GROUND_CLASS: Record<PressLogoGround, string> = {
     parchment: "bg-surface",
@@ -68,7 +68,7 @@ export function PressLogoCard({ logo }: { readonly logo: PressLogo }) {
                                 name: title,
                                 format: format.toUpperCase(),
                             })}
-                            className={cn(OUTLINE_PILL_BUTTON_CLASS, "px-4")}
+                            className={cn(buttonVariants({ variant: "secondary" }), "px-4")}
                         >
                             <Download
                                 aria-hidden="true"

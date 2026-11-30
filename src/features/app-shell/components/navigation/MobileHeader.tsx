@@ -6,13 +6,13 @@ import { NotificationBell } from "@/features/notification-center/components/Noti
 import { cn } from "@/lib/utils.ts";
 import { MemberAvatar } from "./MemberAvatar.tsx";
 import { MobileMenu } from "./MobileMenu.tsx";
-import { NAV_FOCUS_CLASS, type SiteSectionId } from "./navigationConfig.ts";
+import type { SiteSectionId } from "./navigationConfig.ts";
 import type { NavigationViewer } from "./useNavigationViewer.ts";
 import { Wordmark } from "./Wordmark.tsx";
 
 const ICON_BUTTON_CLASS = cn(
     "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink",
-    NAV_FOCUS_CLASS,
+    "focus-ring",
 );
 
 interface MobileHeaderProps {
@@ -59,7 +59,7 @@ export function MobileHeader({
                     aria-label={t("header.home")}
                     className={cn(
                         "mr-auto inline-flex min-h-11 items-center rounded-xs",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <Wordmark label={t("header.wordmark")} className="h-[33px]" />

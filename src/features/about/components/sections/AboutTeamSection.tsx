@@ -3,11 +3,8 @@ import { Trans, useTranslation } from "react-i18next";
 import { AboutTeamMemberCard } from "@/features/about/components/AboutTeamMemberCard.tsx";
 import { ABOUT_SECTION_IDS, ABOUT_TEAM_MEMBERS } from "@/features/about/config/aboutPage.data";
 import { ABOUT_SPLIT_CLASS } from "@/features/about/lib/aboutStyles.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 /** IV — People: the origin story beside the heading, then one card per team member. */

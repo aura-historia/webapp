@@ -608,6 +608,21 @@ code {
     box-shadow: var(--shadow-field);
 }
 
+/*
+ * The brass keyboard focus ring (design system: "Focus"): a solid 2px brass outline, 3px off the
+ * element, on keyboard focus only. Every interactive element uses it instead of restating the
+ * outline utilities. It names the outline style itself: Tailwind's `outline-none` sets the style
+ * variable that `outline-2` reads, so a ring built from utilities after it is never drawn.
+ */
+@utility focus-ring {
+    outline-style: none;
+
+    &:focus-visible {
+        outline: 2px solid var(--brass);
+        outline-offset: 3px;
+    }
+}
+
 @layer base {
     * {
         @apply border-border outline-ring/50;

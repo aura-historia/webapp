@@ -1,7 +1,6 @@
 import { SlidersHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils.ts";
-import { NAV_FOCUS_CLASS } from "./navigationConfig.ts";
 import { NavSearchField } from "./NavSearchField.tsx";
 
 interface MobileAppBarProps {
@@ -46,7 +45,7 @@ export function MobileAppBar({
                     }
                     className={cn(
                         "relative inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-field bg-surface-raised text-ink shadow-[inset_0_0_0_1px_var(--line)]",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <SlidersHorizontal

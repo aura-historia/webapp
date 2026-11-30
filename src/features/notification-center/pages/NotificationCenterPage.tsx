@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useNotifications } from "@/features/notification-center/api/useNotifications.ts";
 import { useMarkAllNotificationsSeen } from "@/features/notification-center/api/useMarkAllNotificationsSeen.ts";
 import { DeleteAllNotificationsDialog } from "@/features/notification-center/components/DeleteAllNotificationsDialog.tsx";
@@ -22,11 +22,11 @@ import {
     ResultStatePanel,
 } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3"] as const;
 
-const PRIMARY_BUTTON_CLASS =
-    "inline-flex h-11 items-center justify-center gap-2 rounded-pill bg-ink px-5 text-sm font-medium text-surface outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
+const PRIMARY_BUTTON_CLASS = buttonVariants({ variant: "primary" });
 
 const DELETE_BUTTON_CLASS = cn(
     SECONDARY_PILL_CLASS,

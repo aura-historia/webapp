@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import {
     applicationName,
     canWithdrawApplication,
@@ -25,7 +24,7 @@ export function PendingPartnershipApplications({ enabled }: { readonly enabled: 
                     onClick={() => refetch()}
                     className={cn(
                         "inline-flex h-11 cursor-pointer items-center self-start rounded-pill px-5 text-sm text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {t("partnerApplications.actions.retry")}
@@ -51,7 +50,7 @@ export function PendingPartnershipApplications({ enabled }: { readonly enabled: 
                             from="/$lng"
                             className={cn(
                                 "text-body-sm break-all text-ink underline underline-offset-3",
-                                NAV_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {applicationName(application)}

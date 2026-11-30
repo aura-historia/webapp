@@ -4,7 +4,7 @@ import { ArrowLeft, Lock, Pause, Pencil, Play, Trash2, TriangleAlert } from "luc
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ToggleBellIcon } from "@/components/common/ToggleBellIcon.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useUserSearchFilter } from "@/features/saved-searches/api/useUserSearchFilter.ts";
 import { useUpdateUserSearchFilter } from "@/features/saved-searches/api/useUpdateUserSearchFilter.ts";
 import { CreateSearchFilterWizard } from "@/features/saved-searches/components/CreateSearchFilterWizard.tsx";
@@ -13,7 +13,6 @@ import { SearchFilterDetailHeaderSkeleton } from "@/features/saved-searches/comp
 import { SearchFilterMatches } from "@/features/saved-searches/components/match/SearchFilterMatches.tsx";
 import { SearchFilterConfigurationGrid } from "@/features/saved-searches/components/SearchFilterConfigurationGrid.tsx";
 import {
-    FOCUS_CLASS,
     ICON_BUTTON_CLASS,
     PAGE_COLUMN_CLASS,
     PRIMARY_PILL_CLASS,
@@ -48,7 +47,7 @@ export function SearchFilterDetailPage({ filterId }: Props) {
             from="/$lng"
             className={cn(
                 "mb-3 inline-flex min-h-11 items-center gap-2 rounded-xs text-sm text-ink-muted hover:text-brass-ink",
-                FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             <ArrowLeft aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />

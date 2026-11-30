@@ -2,11 +2,8 @@ import { Trans, useTranslation } from "react-i18next";
 
 import { ABOUT_SECTION_IDS } from "@/features/about/config/aboutPage.data";
 import { ABOUT_SPLIT_CLASS } from "@/features/about/lib/aboutStyles.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const AUDIENCE_GROUPS = [

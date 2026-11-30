@@ -5,7 +5,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { PublicListingSource } from "@/data/internal/shop/PublicListingSource.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import {
     serializeSearchParams,
     validateSearchParams,

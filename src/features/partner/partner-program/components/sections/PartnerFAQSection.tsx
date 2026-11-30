@@ -1,13 +1,10 @@
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { CONTACT_EMAIL } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { FaqItem } from "@/features/landing/components/faq-section/FAQSection.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 const FAQ_KEYS = [
     "admission",

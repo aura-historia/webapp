@@ -140,13 +140,16 @@ If the working tree has someone else's uncommitted work, stop and ask — don't 
   `*_CLASS` constants for buttons, fields, focus rings, labels, alerts or page columns. The existing
   ones (`accountStyles.ts`, `searchFilterStyles.ts`, …) are legacy and are being replaced by shared
   components ([#1424](https://github.com/aura-historia/webapp/issues/1424)): do not add to them and do
-  not copy from them into another feature. Use the shared layer (`src/components/ui`,
-  `src/components/common`, `src/components/typography`, `src/lib/ui`) and the design tokens. If the
+  not copy from them into another feature. Use the shared layer listed in
+  `docs/shared-components.md` (`Button` with its variants, sizes and `pending` state, the
+  `focus-ring` utility, `PAGE_COLUMN_CLASS`, `SectionHeading`, the `src/components/ui` primitives)
+  and the design tokens. If the
   board needs a button, field or other element the shared layer does not offer in that style, check
-  the design system, then add or extend the shared component there, not inside the feature. Class
-  strings that only this page uses stay next to the component that uses them.
+  the design system, then add or extend the shared component there (and list it in
+  `docs/shared-components.md`), not inside the feature. Class strings that only this page uses stay
+  next to the component that uses them.
 - Reuse what earlier redesigns built before writing anything new: `ResultStatePanel`,
-  `RESULT_SECONDARY_BUTTON_CLASS`, `SearchResultCard(Skeleton)` and `SearchHiddenMatchCard`
+  `SearchResultCard(Skeleton)` and `SearchHiddenMatchCard`
   (`search/products/components/results/`), `ListLoaderRow`, `ToggleBellIcon`, `HEADLINE_COMPONENTS`
   for `<em>` headings, `useDescribeActiveFilter` / `useFilterFormatters` for filter values,
   `data-theme="dark"` sections for ink bands. Import these; when something you need lives inside

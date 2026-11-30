@@ -2,7 +2,7 @@ import { ImageIcon, ShieldAlert } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { isRestrictedImage, type ProductImage } from "@/data/internal/product/ProductImageData.ts";
-import { HATCHED_PLACEHOLDER_CLASS } from "@/features/landing/components/common/ObjectCard.tsx";
+import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { ProductListingLink } from "@/features/product/catalog/components/ProductListingLink.tsx";
 import { cn } from "@/lib/utils.ts";
 

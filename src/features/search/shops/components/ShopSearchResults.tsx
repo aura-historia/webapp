@@ -5,7 +5,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { ShopSearchFilterArguments } from "@/data/internal/search/ShopSearchFilterArguments.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { RESULT_GRID_CLASS } from "@/features/search/products/components/SearchResults.tsx";
 import {
     RESULT_SECONDARY_BUTTON_CLASS,
@@ -16,14 +16,14 @@ import {
     ShopResultCard,
     ShopResultCardSkeleton,
 } from "@/features/search/shops/components/ShopResultCard.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const SKELETON_IDS = ["s1", "s2", "s3", "s4", "s5", "s6"] as const;
 
-const PRIMARY_BUTTON_CLASS =
-    "inline-flex h-11 items-center justify-center rounded-pill bg-ink px-5 text-sm font-medium text-surface outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
+const PRIMARY_BUTTON_CLASS = buttonVariants({ variant: "primary" });
 
 const TEXT_BUTTON_CLASS =
-    "inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
+    "inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink focus-ring";
 
 type ShopSearchResultsProps = {
     readonly searchFilters: ShopSearchFilterArguments;

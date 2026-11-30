@@ -15,12 +15,8 @@ import {
     FormMessage,
 } from "@/components/ui/form";
 import { Spinner } from "@/components/ui/spinner";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { cn } from "@/lib/utils.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
@@ -215,7 +211,7 @@ export default function NewsletterSection() {
                                             aria-busy={isBusy}
                                             className={cn(
                                                 "inline-flex h-[54px] cursor-pointer items-center justify-center gap-2 rounded-pill bg-surface px-7 text-base font-medium text-ink transition-opacity hover:opacity-90 disabled:opacity-35 sm:rounded-lg sm:text-[15px]",
-                                                NAV_FOCUS_CLASS,
+                                                "focus-ring",
                                             )}
                                         >
                                             {isBusy && <Spinner />}

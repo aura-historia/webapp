@@ -4,7 +4,6 @@ import { useFieldArray, useWatch, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import {
     ADMIN_RAISED_FIELD_CLASS,
-    FOCUS_CLASS,
     SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
@@ -13,7 +12,7 @@ import { FormFieldError } from "./AdminProductListingPresentation.tsx";
 
 const ROW_ICON_CLASS = cn(
     "inline-flex size-9 cursor-pointer items-center justify-center rounded-sm text-ink-secondary hover:enabled:bg-surface-sunken hover:enabled:text-ink disabled:cursor-not-allowed disabled:opacity-40",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 /**
@@ -85,7 +84,7 @@ export function AdminProductListingImagesField({
                                     }
                                     className={cn(
                                         "inline-flex size-14 cursor-pointer items-center justify-center overflow-hidden rounded-thumb bg-image-ground text-ink-muted shadow-ring disabled:cursor-not-allowed disabled:opacity-60",
-                                        FOCUS_CLASS,
+                                        "focus-ring",
                                     )}
                                 >
                                     {shown ? (

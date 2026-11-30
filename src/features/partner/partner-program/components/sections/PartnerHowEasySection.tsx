@@ -1,13 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const STANDARDS = ["specialism", "descriptions", "business", "conduct"] as const;
 
@@ -120,8 +117,8 @@ export default function PartnerHowEasySection() {
                 <a
                     href={`#${PARTNER_PROGRAM_FRAGMENTS.apply}`}
                     className={cn(
-                        "inline-flex h-[50px] w-full items-center justify-center gap-2.5 rounded-pill bg-ink px-6 text-[15px] font-medium text-surface transition-opacity hover:opacity-90 sm:w-auto",
-                        NAV_FOCUS_CLASS,
+                        buttonVariants({ variant: "primary", size: "xl" }),
+                        "w-full sm:w-auto",
                     )}
                 >
                     {t("partnerProgram.howEasy.cta")}

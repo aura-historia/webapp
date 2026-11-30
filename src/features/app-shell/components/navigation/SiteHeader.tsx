@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { NotificationBell } from "@/features/notification-center/components/NotificationBell.tsx";
 import { cn } from "@/lib/utils.ts";
 import { AccountMenu } from "./AccountMenu.tsx";
-import { NAV_FOCUS_CLASS, SITE_SECTION_LINKS, type SiteSectionId } from "./navigationConfig.ts";
+import { SITE_SECTION_LINKS, type SiteSectionId } from "./navigationConfig.ts";
 import { SiteSectionLink } from "./SiteSectionLink.tsx";
 import type { NavigationViewer } from "./useNavigationViewer.ts";
 import { Wordmark } from "./Wordmark.tsx";
@@ -54,7 +54,7 @@ export function SiteHeader({
                     aria-label={t("header.home")}
                     className={cn(
                         "inline-flex min-h-11 flex-none items-center rounded-xs text-ink-secondary",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <Wordmark label={t("header.wordmark")} className="h-[38px]" />
@@ -74,7 +74,7 @@ export function SiteHeader({
                                             ? "text-ink shadow-[inset_0_-1px_0_currentColor]"
                                             : "text-ink-secondary",
                                         linkHoverClass,
-                                        NAV_FOCUS_CLASS,
+                                        "focus-ring",
                                     )}
                                 >
                                     {t(link.translationKey)}
@@ -95,7 +95,7 @@ export function SiteHeader({
                                 className={cn(
                                     "inline-flex min-h-11 items-center whitespace-nowrap text-ink-secondary transition-colors",
                                     linkHoverClass,
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {t("header.signIn")}
@@ -107,7 +107,7 @@ export function SiteHeader({
                                 from="/$lng"
                                 className={cn(
                                     "inline-flex h-11 items-center rounded-pill bg-ink px-5 font-medium whitespace-nowrap text-surface transition-opacity hover:opacity-90",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {t("header.createAccount")}
@@ -124,7 +124,7 @@ export function SiteHeader({
                                 className={cn(
                                     "inline-flex h-11 items-center gap-2 rounded-pill px-3 whitespace-nowrap text-ink-secondary transition-colors",
                                     linkHoverClass,
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 <Bookmark

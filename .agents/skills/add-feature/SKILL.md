@@ -32,8 +32,10 @@ before it was designed.
 Do this before designing or planning. The goal is to know what to reuse, so the plan names existing
 pieces instead of inventing new ones.
 
-- **Shared layer:** `src/components/ui`, `src/components/common`, `src/components/typography`,
-  `src/hooks/common`, `src/lib`, `src/lib/ui`.
+- **Shared layer:** read `docs/shared-components.md`, the catalogue of shared components, hooks and
+  class strings (`Button`, the `focus-ring` utility, `SectionHeading`, `PAGE_COLUMN_CLASS`, …), then
+  search `src/components/ui`, `src/components/common`, `src/hooks/common`, `src/lib` and `src/lib/ui`
+  for anything it does not list.
 - **The feature's neighbours:** the slice you extend, its `common` folder if the area has one (for
   example `src/features/admin/common`, `src/features/search/common`), and one or two features with a
   similar shape (a list with filters, a settings form, a detail page).
@@ -45,10 +47,11 @@ Rules that follow from it:
 - Reuse or extend what exists. If something you need lives inside another feature, move it to the
   shared layer in the same change instead of importing across features or copying it.
 - Do not create a per-feature styles file or new `*_CLASS` constants for buttons, fields, focus
-  rings, labels, alerts or page columns. The existing `*Styles.ts` files are legacy
+  rings, labels, alerts or page columns: use `Button`, `focus-ring` and `PAGE_COLUMN_CLASS`. The
+  existing `*Styles.ts` files are legacy
   ([#1424](https://github.com/aura-historia/webapp/issues/1424)); do not add to them or copy from
   them. If the shared layer lacks an element in the style you need, add or extend the shared
-  component after checking the design system.
+  component after checking the design system, and list it in `docs/shared-components.md`.
 
 ## 3. Design before code
 

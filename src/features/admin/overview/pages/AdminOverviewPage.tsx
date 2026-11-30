@@ -25,7 +25,6 @@ import {
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_SKELETON_CLASS,
     ADMIN_SMALL_PRIMARY_CLASS,
-    FOCUS_CLASS,
     MONO_LABEL_CLASS,
     SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
@@ -130,7 +129,7 @@ function TotalTile({
                 className={cn(
                     // Every tile keeps padding on both sides, so its content never meets the edge.
                     "group flex h-full flex-col gap-2.5 px-4 py-[18px] hover:bg-surface-raised md:px-7 md:py-6",
-                    FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 <span className={cn(MONO_LABEL_CLASS, "flex items-center justify-between gap-2")}>

@@ -7,7 +7,6 @@ import type { ConnectedApp } from "@/data/internal/access-tokens/OwnCredentials.
 import { ACCESS_TOKEN_SCOPE_METADATA } from "@/data/internal/access-tokens/AccessTokenScope.ts";
 import {
     DANGER_PILL_CLASS,
-    FOCUS_CLASS,
     MONO_LABEL_CLASS,
     SECONDARY_PILL_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
@@ -185,7 +184,7 @@ export function ConnectedAppRow({
                                 onClick={() => setShowAll((value) => !value)}
                                 className={cn(
                                     "cursor-pointer rounded-sm px-2 py-[3px] text-xs leading-[1.5] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {showAll
@@ -212,7 +211,7 @@ export function ConnectedAppRow({
                         )}
                         className={cn(
                             "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-pill px-3 text-meta font-medium whitespace-nowrap text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:enabled:text-oxblood hover:enabled:shadow-[inset_0_0_0_1px_var(--oxblood)] disabled:cursor-not-allowed disabled:opacity-45 xl:pr-4 xl:pl-3.5",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <Unplug aria-hidden="true" className="size-[15px]" strokeWidth={1.7} />

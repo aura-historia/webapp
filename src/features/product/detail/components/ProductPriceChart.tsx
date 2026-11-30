@@ -19,8 +19,6 @@ import type { TFunction } from "i18next";
 import Chart from "react-apexcharts";
 
 const HEADING_ID = "product-price-history-title";
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
 const AXIS_FONT = {
     fontSize: "10px",
     fontWeight: 400,
@@ -474,7 +472,7 @@ export function ProductPriceChart({
                                         onClick={() => setSelectedViewOverride(view.key)}
                                         className={cn(
                                             "relative h-10 cursor-pointer font-mono text-label tracking-[0.14em] uppercase",
-                                            FOCUS_CLASS,
+                                            "focus-ring",
                                             selected ? "text-ink" : "text-ink-muted hover:text-ink",
                                         )}
                                     >
@@ -510,7 +508,7 @@ export function ProductPriceChart({
                                     onClick={() => handleZoom(timeRange.days)}
                                     className={cn(
                                         "h-9 min-w-0 flex-1 cursor-pointer rounded-pill px-2.5 font-mono text-label tracking-[0.06em] sm:h-8 sm:min-w-10 sm:flex-none sm:tracking-[0.08em]",
-                                        FOCUS_CLASS,
+                                        "focus-ring",
                                         selected
                                             ? "bg-oxblood text-on-oxblood"
                                             : "text-ink-secondary hover:text-ink",
@@ -532,7 +530,7 @@ export function ProductPriceChart({
                         onClick={handleResetZoom}
                         className={cn(
                             "absolute -top-1 right-0 z-10 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-pill bg-surface-raised px-3 text-meta font-medium text-ink shadow-[inset_0_0_0_1px_var(--color-line-strong)] hover:bg-surface-sunken",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <RotateCcw aria-hidden="true" className="size-3.5" strokeWidth={1.8} />

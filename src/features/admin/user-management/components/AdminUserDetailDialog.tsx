@@ -12,7 +12,6 @@ import {
     ADMIN_SMALL_DANGER_OUTLINE_CLASS,
     ADMIN_STRONG_TAG_CLASS,
     ADMIN_TAG_CLASS,
-    FOCUS_CLASS,
     MONO_LABEL_CLASS,
     SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
@@ -225,7 +224,7 @@ function AdminUserDetails({
                                 current
                                     ? "font-medium text-ink shadow-[inset_0_-2px_0_var(--oxblood)]"
                                     : "text-ink-secondary",
-                                FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {t(TAB_LABEL_KEYS[key])}
@@ -337,7 +336,7 @@ function AccountMeta({ account }: { readonly account: AdminUserAccount }) {
                     aria-label={copied ? t("adminCommon.copied") : t("adminUsers.detail.copyId")}
                     className={cn(
                         "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-sm text-ink-muted hover:bg-surface-sunken hover:text-ink",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {copied ? (

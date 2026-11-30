@@ -6,7 +6,6 @@ import type {
     PartnerApplication,
     PartnerApplicationState,
 } from "@/data/internal/partner-application/OwnPartnershipApplication.ts";
-import { FOCUS_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import {
     BUSINESS_STATE_NOTE_KEY,
@@ -130,7 +129,7 @@ export function PartnerApplicationRow({
             onClick={onOpen}
             className={cn(
                 "group grid w-full cursor-pointer grid-cols-[44px_minmax(0,1fr)_36px] items-center gap-3.5 border-b border-line-subtle py-4 text-left hover:bg-surface-sunken sm:grid-cols-[52px_minmax(0,1fr)_150px_36px] sm:gap-5 sm:px-2 sm:py-[18px]",
-                FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             <ApplicationTile
@@ -171,7 +170,7 @@ export function PartnerApplicationCompactRow({ application, providerNames }: Row
             from="/$lng"
             className={cn(
                 "group grid grid-cols-[40px_minmax(0,1fr)_36px] items-center gap-3.5 border-b border-line-subtle px-1 py-3.5 hover:bg-surface-sunken sm:grid-cols-[40px_minmax(0,1fr)_auto_36px]",
-                FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             <ApplicationTile

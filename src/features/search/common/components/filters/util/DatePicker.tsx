@@ -4,7 +4,6 @@ import { type FieldValues, type Path, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Calendar } from "@/components/ui/calendar.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
-import { FILTER_FOCUS_CLASS } from "@/features/search/common/components/filters/FilterCard.tsx";
 import { useDateFilterFormat } from "@/features/search/common/hooks/useFilterFormatters.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -67,7 +66,7 @@ export function DatePicker<TFormValues extends FieldValues = FieldValues>({
                         className={cn(
                             "flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 text-left text-body-sm disabled:cursor-not-allowed",
                             value ? "text-ink" : "text-ink-placeholder",
-                            FILTER_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <CalendarIcon
@@ -90,7 +89,7 @@ export function DatePicker<TFormValues extends FieldValues = FieldValues>({
                         onClick={clear}
                         className={cn(
                             "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:text-ink",
-                            FILTER_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <X aria-hidden="true" className="size-3" strokeWidth={2.2} />
@@ -123,7 +122,7 @@ export function DatePicker<TFormValues extends FieldValues = FieldValues>({
                         onClick={clear}
                         className={cn(
                             "min-h-8 cursor-pointer self-start text-meta font-medium underline decoration-line-strong underline-offset-3 hover:text-brass-ink",
-                            FILTER_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("search.filter.clearDate")}

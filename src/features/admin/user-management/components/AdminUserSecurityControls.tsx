@@ -25,7 +25,6 @@ import {
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { clearViewerScopedQueries } from "@/features/authentication/lib/clearViewerScopedQueries.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
-import { useClientNow } from "@/features/partner/access-token-management/lib/accessTokenExpiry.ts";
 import { cn } from "@/lib/utils.ts";
 import { adminUserDetailQueryKey } from "../api/useAdminUsers.ts";
 import {
@@ -38,6 +37,7 @@ import {
     utf8ByteLength,
 } from "../lib/adminUserSecurityValidation.ts";
 import { AdminUserCredentialList } from "./AdminUserCredentialList.tsx";
+import { useClientNow } from "@/hooks/common/useClientNow.ts";
 
 type ConfirmationKey = "suspend" | "sessions" | "revoke-all" | `revoke:${string}`;
 

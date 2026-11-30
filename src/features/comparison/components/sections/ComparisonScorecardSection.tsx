@@ -7,7 +7,7 @@ import {
     ComparisonSection,
 } from "@/features/comparison/components/ComparisonLayout.tsx";
 import type { ComparisonDefinition } from "@/features/comparison/config/comparisonDefinition.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const CELL_CLASS = "block lg:table-cell lg:border-t lg:border-line lg:px-6 lg:py-[22px]";

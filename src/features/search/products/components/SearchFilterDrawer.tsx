@@ -2,7 +2,6 @@ import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
-import { FILTER_FOCUS_CLASS } from "@/features/search/common/components/filters/FilterCard.tsx";
 import { SearchFilters } from "@/features/search/products/components/SearchFilters.tsx";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { cn } from "@/lib/utils.ts";
@@ -42,7 +41,7 @@ export function SearchFilterDrawer({
                         aria-label={t("search.closeFilters")}
                         className={cn(
                             "inline-flex size-11 cursor-pointer items-center justify-center rounded-pill text-ink",
-                            FILTER_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <X aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />

@@ -8,7 +8,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useDeleteAllNotifications } from "@/features/notification-center/api/useDeleteAllNotifications.ts";
 import {
     DANGER_PILL_CLASS,

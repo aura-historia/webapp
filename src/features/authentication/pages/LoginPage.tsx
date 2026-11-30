@@ -1,6 +1,6 @@
 import { Trans, useTranslation } from "react-i18next";
 import { AuthFlow, type AuthStep } from "@/features/authentication/components/AuthFlow.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 
 type LoginPageProps = {
     readonly step: AuthStep;

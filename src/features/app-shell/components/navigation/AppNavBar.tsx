@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { NotificationBell } from "@/features/notification-center/components/NotificationBell.tsx";
 import { cn } from "@/lib/utils.ts";
 import { AccountMenu } from "./AccountMenu.tsx";
-import { NAV_FOCUS_CLASS } from "./navigationConfig.ts";
 import { NavSearchField } from "./NavSearchField.tsx";
 import type { NavigationViewer } from "./useNavigationViewer.ts";
 import { Wordmark } from "./Wordmark.tsx";
@@ -38,7 +37,7 @@ export function AppNavBar({ viewer, showSearch, showAccountActions, className }:
                     aria-label={t("header.home")}
                     className={cn(
                         "inline-flex min-h-11 flex-none items-center rounded-xs text-ink-secondary",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <Wordmark label={t("header.wordmark")} className="h-[30px]" />
@@ -58,7 +57,7 @@ export function AppNavBar({ viewer, showSearch, showAccountActions, className }:
                                 from="/$lng"
                                 className={cn(
                                     "inline-flex min-h-10 items-center whitespace-nowrap text-ink-secondary transition-colors hover:text-ink",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {t("header.signIn")}
@@ -70,7 +69,7 @@ export function AppNavBar({ viewer, showSearch, showAccountActions, className }:
                                 from="/$lng"
                                 className={cn(
                                     "inline-flex h-10 items-center rounded-pill bg-ink px-4 font-medium whitespace-nowrap text-surface transition-opacity hover:opacity-90",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {t("header.createAccount")}
@@ -87,7 +86,7 @@ export function AppNavBar({ viewer, showSearch, showAccountActions, className }:
                                 activeProps={{ className: "text-ink" }}
                                 className={cn(
                                     "inline-flex h-10 items-center gap-[7px] rounded-md px-2.5 whitespace-nowrap transition-colors hover:text-ink",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 <Bookmark aria-hidden="true" className="size-4" strokeWidth={1.8} />

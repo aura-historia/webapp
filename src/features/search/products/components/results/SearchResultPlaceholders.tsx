@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** Loading stand-in shaped like a result card. */
 export function SearchResultCardSkeleton() {
@@ -20,8 +21,7 @@ export function SearchResultCardSkeleton() {
     );
 }
 
-export const RESULT_SECONDARY_BUTTON_CLASS =
-    "inline-flex h-11 cursor-pointer items-center justify-center rounded-pill px-5 text-sm font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
+export const RESULT_SECONDARY_BUTTON_CLASS = buttonVariants({ variant: "secondary" });
 
 /** Centred empty or error state for a result list: icon, serif headline, copy and actions. */
 export function ResultStatePanel({

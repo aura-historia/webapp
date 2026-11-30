@@ -29,7 +29,7 @@ import type { GeographicSearch } from "@/data/internal/geography/GeographicSearc
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import type { SearchDistance } from "@/data/internal/search/SearchLocation.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useCreateUserSearchFilter } from "@/features/saved-searches/api/useCreateUserSearchFilter.ts";
 import {
     getActiveRestrictedFilterLabels,
@@ -51,6 +51,7 @@ import {
     getActiveFilters,
 } from "@/features/search/products/lib/activeFilters.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const createSchema = (t: (key: string) => string) =>
     z.object({
@@ -68,18 +69,10 @@ type Props = {
     readonly children: ReactNode;
 };
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
-const SECONDARY_BUTTON_CLASS = cn(
-    "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-pill px-5 text-sm font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] disabled:cursor-not-allowed disabled:opacity-35",
-    FOCUS_CLASS,
-);
-const PRIMARY_BUTTON_CLASS = cn(
-    "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-pill bg-ink px-[22px] text-sm font-medium text-surface disabled:cursor-not-allowed disabled:opacity-35",
-    FOCUS_CLASS,
-);
+const SECONDARY_BUTTON_CLASS = buttonVariants({ variant: "secondary" });
+const PRIMARY_BUTTON_CLASS = buttonVariants({ variant: "primary" });
 const FIELD_CLASS =
-    "w-full rounded-md border-0 bg-surface px-3 text-[15px] text-ink shadow-field outline-none placeholder:text-ink-placeholder focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
+    "w-full rounded-md border-0 bg-surface px-3 text-[15px] text-ink shadow-field placeholder:text-ink-placeholder focus-ring";
 
 /** Which applied filters belong to a restricted filter group, by the group's label key. */
 const RESTRICTED_GROUP_FILTERS: Record<string, (filter: ActiveFilter) => boolean> = {
@@ -272,7 +265,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                             from="/$lng"
                             className={cn(
                                 "inline-flex min-h-8 items-center gap-1.5 self-start text-body-sm font-medium text-oxblood hover:text-brass-ink",
-                                FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {t("searchFilter.upgradeNow")}

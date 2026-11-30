@@ -2,8 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 /** Agent-facing documents, linked rather than repeated on the page. Paths are not translated. */
@@ -46,7 +45,7 @@ export function AiAgentsClosingSection() {
                         data-theme="light"
                         className={cn(
                             "inline-flex h-[50px] items-center gap-2.5 self-start rounded-pill bg-surface px-6 text-[15px] font-medium text-ink",
-                            NAV_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("aiAgentsPage.closing.cta")}
@@ -64,7 +63,7 @@ export function AiAgentsClosingSection() {
                             className={cn(
                                 "inline-flex min-h-11 items-center text-ink-secondary underline-offset-4 hover:underline",
                                 doc.mono ? "font-mono text-meta" : "text-body-sm",
-                                NAV_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {t(`aiAgentsPage.closing.docs.${doc.id}`)}

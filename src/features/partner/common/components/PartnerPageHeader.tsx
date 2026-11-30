@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Trans } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { PAGE_TITLE_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 
 /** A dashboard page's header: serif title with an italic close, a lead and the page's main action. */

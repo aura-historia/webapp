@@ -1,10 +1,7 @@
 import type { ReactNode } from "react";
 import { Trans } from "react-i18next";
 
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { PRESS_INTRO_CLASS, PRESS_SPLIT_CLASS } from "@/features/press/lib/pressStyles.ts";
 
 interface PressSectionOpenerProps {

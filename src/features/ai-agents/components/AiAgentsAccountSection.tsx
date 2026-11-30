@@ -11,12 +11,8 @@ import {
     AI_AGENTS_SPLIT_CLASS,
     AI_AGENTS_TEXT_LINK_CLASS,
 } from "@/features/ai-agents/lib/aiAgentsStyles.ts";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 /** The heading id of the connected apps list on the access tokens page. */
@@ -129,7 +125,7 @@ export function AiAgentsAccountSection() {
                                 from="/$lng"
                                 className={cn(
                                     "text-ink underline underline-offset-3",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             />
                         ),

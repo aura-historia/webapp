@@ -14,7 +14,6 @@ import {
 import {
     ADMIN_PAGE_SECTION_TITLE_CLASS,
     ADMIN_PANEL_CLASS,
-    FOCUS_CLASS,
     MONO_LABEL_CLASS,
     SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
@@ -237,7 +236,7 @@ export function AdminScopeSwitch({
                                 pressed
                                     ? "bg-ink font-medium text-surface"
                                     : "text-ink-secondary shadow-[inset_0_0_0_1px_var(--line-strong)] hover:text-ink",
-                                FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             <span className="text-box-cap">

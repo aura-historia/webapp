@@ -8,7 +8,6 @@ import type { ApplicationListingSource } from "@/data/internal/partner-applicati
 import {
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    FOCUS_CLASS,
     SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
@@ -78,7 +77,7 @@ export function ApplicationListingSourceField({
                                 type="button"
                                 className={cn(
                                     "flex min-h-13 w-full cursor-pointer flex-col justify-center gap-0.5 border-b border-line-subtle px-3.5 py-2 text-left hover:bg-surface-sunken",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                                 onClick={() => {
                                     onChange(source);

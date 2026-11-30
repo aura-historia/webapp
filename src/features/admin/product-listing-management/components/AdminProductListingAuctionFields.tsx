@@ -9,7 +9,6 @@ import {
     ADMIN_RAISED_FIELD_CLASS,
     ADMIN_ROW_ACTION_CLASS,
     FIELD_CLASS,
-    FOCUS_CLASS,
     SMALL_SECONDARY_PILL_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
@@ -128,7 +127,7 @@ export function AdminProductListingAuctionFields({
                                     }
                                     className={cn(
                                         "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:enabled:bg-surface-sunken hover:enabled:text-ink disabled:cursor-not-allowed",
-                                        FOCUS_CLASS,
+                                        "focus-ring",
                                     )}
                                 >
                                     <X aria-hidden="true" className="size-3.5" strokeWidth={1.9} />
@@ -324,7 +323,7 @@ function AuctionPicker({
                                     onClick={() => onSelect(auction.auctionId)}
                                     className={cn(
                                         "flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 border-b border-line-subtle px-2 py-2.5 text-left hover:bg-surface-sunken",
-                                        FOCUS_CLASS,
+                                        "focus-ring",
                                     )}
                                 >
                                     <span className="flex min-w-0 flex-col gap-0.5">

@@ -3,12 +3,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ShopifyBagIcon, WordPressIcon } from "@/components/icons/PlatformIcons.tsx";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import {
-    HEADLINE_COMPONENTS,
-    SectionHeading,
-} from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_CREATE_EXAMPLE } from "@/features/partner/partner-program/config/partnerRequestExamples.ts";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 import {
@@ -21,7 +17,7 @@ type IntegrationKey = "shopify" | "woocommerce" | "customApi";
 
 const EXAMPLE_FIELDS = ["sourceListingId", "title", "price", "url", "images"] as const;
 
-const CARD_LINK_CLASS = cn("group block rounded-card text-ink", NAV_FOCUS_CLASS);
+const CARD_LINK_CLASS = cn("group block rounded-card text-ink", "focus-ring");
 
 /** One field of the create example on a single line, with a space after each colon and comma. */
 function formatExampleValue(value: unknown) {

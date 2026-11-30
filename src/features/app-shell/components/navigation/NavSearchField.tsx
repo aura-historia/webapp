@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { useGlobalSearchSubmit } from "@/features/search/common/hooks/useGlobalSearchSubmit.ts";
 import { useSearchQueryContext } from "@/features/search/common/hooks/useSearchQueryContext.tsx";
 import { cn } from "@/lib/utils.ts";
-import { NAV_FOCUS_CLASS } from "./navigationConfig.ts";
 
 interface NavSearchFieldProps {
     /**
@@ -120,7 +119,7 @@ export function NavSearchField({ variant, onSubmitted, className }: NavSearchFie
                     disabled={isPending}
                     className={cn(
                         "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md bg-oxblood text-on-oxblood disabled:opacity-35",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {isPending ? (

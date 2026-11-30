@@ -25,7 +25,6 @@ import { AuthFormAlert } from "@/features/authentication/components/AuthFormAler
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { CODE_LENGTH, CodeInput } from "@/features/authentication/components/CodeInput.tsx";
 import { PasswordInput } from "@/features/authentication/components/PasswordInput.tsx";
-import { FOCUS_CLASS } from "@/features/account-management/lib/accountStyles.ts";
 import {
     AUTH_FIELD_CLASS,
     AUTH_FIELD_MESSAGE_CLASS,
@@ -77,7 +76,7 @@ function BackToSignInButton({ onClick }: { readonly onClick: () => void }) {
             onClick={onClick}
             className={cn(
                 "-my-3 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-xs text-body-sm text-ink-secondary transition-colors hover:text-ink",
-                FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={1.8} />

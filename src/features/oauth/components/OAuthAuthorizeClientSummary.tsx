@@ -3,7 +3,6 @@ import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { OAuthConsentClient } from "@/data/internal/oauth/OAuthClient.ts";
 import { getSafeHttpsUrl, getSafeHttpsUrlOnHost } from "@/features/oauth/lib/oauthAuthorizeUrls.ts";
-import { FOCUS_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
 
 interface OAuthAuthorizeClientSummaryProps {
@@ -59,7 +58,7 @@ export function OAuthAuthorizeClientSummary({ client, nameId }: OAuthAuthorizeCl
                                 rel="noopener noreferrer"
                                 className={cn(
                                     "inline-flex items-center gap-1 underline decoration-line-strong underline-offset-3 hover:text-ink hover:decoration-brass",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                                 params={true}
                                 from="/$lng"

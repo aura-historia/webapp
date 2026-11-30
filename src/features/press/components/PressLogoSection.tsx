@@ -1,14 +1,13 @@
 import { Download, X } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 
-import { OUTLINE_PILL_BUTTON_CLASS } from "@/components/common/outlinePillButtonClass.ts";
 import {
     WORDMARK_PATH,
     WORDMARK_VIEW_BOX,
     Wordmark,
 } from "@/features/app-shell/components/navigation/Wordmark.tsx";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { PressLogoCard } from "@/features/press/components/PressLogoCard.tsx";
 import { PressSectionOpener } from "@/features/press/components/PressSectionOpener.tsx";
 import {
@@ -21,6 +20,7 @@ import {
 } from "@/features/press/config/pressPage.data.ts";
 import { PRESS_CARD_TITLE_CLASS, PRESS_PANEL_CLASS } from "@/features/press/lib/pressStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 const STRONG_COMPONENTS = { strong: <strong className="font-medium text-ink" /> };
 
@@ -145,7 +145,11 @@ export function PressLogoSection() {
                 titleKey="pressPage.logo.title"
                 intro={t("pressPage.logo.description")}
             >
-                <a href={BRAND_KIT_URL} download className={OUTLINE_PILL_BUTTON_CLASS}>
+                <a
+                    href={BRAND_KIT_URL}
+                    download
+                    className={buttonVariants({ variant: "secondary" })}
+                >
                     <Download aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                     {t("pressPage.logo.downloadAll")}
                 </a>

@@ -12,7 +12,6 @@ import {
     ADMIN_RAISED_FIELD_CLASS,
     ADMIN_SMALL_PRIMARY_CLASS,
     FIELD_LABEL_CLASS,
-    FOCUS_CLASS,
     INLINE_ALERT_CLASS,
     PRIMARY_PILL_CLASS,
     SECONDARY_PILL_CLASS,
@@ -623,7 +622,7 @@ function MoneyField({
                     aria-describedby={amountError ? `${amountId}-error` : undefined}
                     className={cn(
                         "h-11 min-w-0 rounded-l-md border-0 bg-transparent px-3 text-[15px] text-ink tabular-nums placeholder:text-ink-placeholder disabled:cursor-not-allowed",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                     // The upper bound is checked against the lower one, so a new lower bound
                     // revalidates it.

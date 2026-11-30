@@ -5,7 +5,7 @@ import {
     CONSENT_LINK_CLASS,
     CONSENT_SELECTION_BUTTON_CLASS,
 } from "@/features/consent-management/lib/consentStyles.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
@@ -162,7 +162,7 @@ export function ConsentBanner() {
                             aria-expanded={purposesOpen}
                             aria-controls={purposesId}
                             onClick={() => setPurposesOpen((open) => !open)}
-                            className="flex min-h-12 cursor-pointer items-center justify-between gap-3 text-left font-sans text-[14px] font-medium text-ink outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass md:hidden"
+                            className="flex min-h-12 cursor-pointer items-center justify-between gap-3 text-left font-sans text-[14px] font-medium text-ink focus-ring md:hidden"
                         >
                             {purposesOpen ? t("consent.hidePurposes") : t("consent.choosePurposes")}
                             <ChevronDown

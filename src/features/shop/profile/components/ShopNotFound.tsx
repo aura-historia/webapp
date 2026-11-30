@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Store } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import {
     SHOP_PAGE_CLASS,

@@ -7,7 +7,6 @@ import {
     ADMIN_ROW_ACTION_CLASS,
     FIELD_CLASS,
     FIELD_LABEL_CLASS,
-    FOCUS_CLASS,
     SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
@@ -61,7 +60,7 @@ export function AdminPartyPicker({
                         }}
                         className={cn(
                             "inline-flex h-9 cursor-pointer items-center px-3 text-meta font-medium underline underline-offset-3",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("adminParties.picker.change")}
@@ -129,7 +128,7 @@ export function AdminPartyPicker({
                                     }}
                                     className={cn(
                                         "flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 border-b border-line-subtle px-2 py-2.5 text-left hover:bg-surface-sunken",
-                                        FOCUS_CLASS,
+                                        "focus-ring",
                                     )}
                                 >
                                     <span className="flex min-w-0 flex-col gap-0.5">

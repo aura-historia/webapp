@@ -4,8 +4,7 @@ import { Trans, useTranslation } from "react-i18next";
 
 import type { ComparisonDefinition } from "@/features/comparison/config/comparisonDefinition.ts";
 import { COMPARISON_REGISTRY } from "@/features/comparison/config/comparisonRegistry.ts";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 interface ComparisonOtherComparisonsSectionProps {
@@ -57,7 +56,7 @@ export function ComparisonOtherComparisonsSection({
                                 from="/$lng"
                                 className={cn(
                                     "group flex min-h-11 items-start justify-between gap-4 py-[18px]",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 <span className="flex flex-col gap-1.5">

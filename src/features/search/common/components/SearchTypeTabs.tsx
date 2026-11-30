@@ -3,16 +3,13 @@ import { useTranslation } from "react-i18next";
 import type { SearchUrlParams } from "@/features/search/products/lib/searchUrlParams.ts";
 import { cn } from "@/lib/utils.ts";
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
-
 const ACTIVE_TAB_CLASS = cn(
     "relative inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 const INACTIVE_TAB_CLASS = cn(
     "inline-flex min-h-11 items-center text-sm text-ink-muted hover:text-brass-ink",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 function ActiveMark() {

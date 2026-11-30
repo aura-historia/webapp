@@ -1,7 +1,6 @@
 import { Loader2, Search } from "lucide-react";
 import { type FormEvent, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import { useAnimatedPlaceholder } from "@/features/search/common/hooks/useAnimatedPlaceholder.ts";
 import { useGlobalSearchSubmit } from "@/features/search/common/hooks/useGlobalSearchSubmit.ts";
 import { useSearchQueryContext } from "@/features/search/common/hooks/useSearchQueryContext.tsx";
@@ -71,7 +70,7 @@ export function HeroSearch({ className }: { readonly className?: string }) {
                     aria-label={t("landingPage.hero.searchSubmit")}
                     className={cn(
                         "inline-flex size-13 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-[9px] bg-oxblood text-[15px] font-medium text-on-oxblood transition-opacity hover:opacity-90 disabled:opacity-35 sm:h-14 sm:w-auto sm:px-[26px]",
-                        NAV_FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {isPending ? (

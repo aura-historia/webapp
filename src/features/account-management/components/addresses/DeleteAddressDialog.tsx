@@ -10,17 +10,13 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
-import { Spinner } from "@/components/ui/spinner";
 import type { UserAddress } from "@/data/internal/geography/UserAddress.ts";
 import {
     UserAddressRequestError,
     useDeleteUserAddress,
 } from "@/features/account-management/hooks/useUserAddresses.ts";
-import {
-    ADDRESS_DIALOG_BUTTON_CLASS,
-    addressAlertClass,
-} from "@/features/account-management/lib/addressStyles.ts";
-import { cn } from "@/lib/utils.ts";
+import { addressAlertClass } from "@/features/account-management/lib/addressStyles.ts";
+import { Button } from "@/components/ui/button.tsx";
 
 interface DeleteAddressDialogProps {
     readonly viewerCacheKey: string;
@@ -98,29 +94,12 @@ export function DeleteAddressDialog({
                     </div>
                 )}
                 <DialogFooter className="gap-2.5">
-                    <button
-                        type="button"
-                        disabled={isPending}
-                        onClick={onClose}
-                        className={cn(
-                            ADDRESS_DIALOG_BUTTON_CLASS,
-                            "text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
-                        )}
-                    >
+                    <Button variant="secondary" disabled={isPending} onClick={onClose}>
                         {t("account.addresses.delete.cancel")}
-                    </button>
-                    <button
-                        type="button"
-                        disabled={isPending}
-                        onClick={confirm}
-                        className={cn(
-                            ADDRESS_DIALOG_BUTTON_CLASS,
-                            "bg-oxblood px-[22px] text-on-oxblood",
-                        )}
-                    >
-                        {isPending && <Spinner className="size-[15px]" />}
+                    </Button>
+                    <Button variant="danger" pending={isPending} onClick={confirm}>
                         {t("account.addresses.delete.confirm")}
-                    </button>
+                    </Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

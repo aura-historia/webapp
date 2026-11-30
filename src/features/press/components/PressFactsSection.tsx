@@ -2,8 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { SOCIAL_LINKS } from "@/features/app-shell/components/footer/Footer.data.ts";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { PressCatalogueFigures } from "@/features/press/components/PressCatalogueFigures.tsx";
 import { PressSectionOpener } from "@/features/press/components/PressSectionOpener.tsx";
 import { PRESS_FACTS, PRESS_SECTION_IDS } from "@/features/press/config/pressPage.data.ts";
@@ -53,7 +52,7 @@ export function PressFactsSection() {
                         rel="noopener noreferrer"
                         className={cn(
                             "inline-flex min-h-11 items-center gap-1.5 rounded-xs text-body-sm text-ink-secondary underline-offset-4 hover:underline",
-                            NAV_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {social.name}

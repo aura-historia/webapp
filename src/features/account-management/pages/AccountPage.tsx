@@ -6,8 +6,7 @@ import { DeleteAccountForm } from "@/features/account-management/components/Dele
 import { PersonalDataForm } from "@/features/account-management/components/PersonalDataForm.tsx";
 import { SubscriptionPlanSection } from "@/features/account-management/components/SubscriptionPlanSection.tsx";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import { FOCUS_CLASS } from "@/features/account-management/lib/accountStyles.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const SECTIONS = [
@@ -52,7 +51,7 @@ export function AccountPage() {
                         href={`#${section.id}`}
                         className={cn(
                             "inline-flex h-9 shrink-0 items-center gap-2 rounded-pill px-3.5 text-meta whitespace-nowrap text-ink shadow-[inset_0_0_0_1px_var(--line)] sm:h-auto sm:min-h-11 sm:rounded-xs sm:px-0 sm:text-body-sm sm:text-ink-muted sm:shadow-none sm:hover:text-ink",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <span className="text-box-cap font-mono text-tag text-ink-muted">

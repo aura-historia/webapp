@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import type { AccessToken } from "@/data/internal/access-tokens/AccessToken.ts";
 
 /** A token counts as expiring soon within this many days of its expiry. */
@@ -26,15 +25,6 @@ export function getExpiryState(expiresAt: Date | null, now: number | null): Acce
     const remaining = expiresAt.getTime() - now;
     if (remaining <= 0) return "expired";
     return remaining <= EXPIRING_SOON_MS ? "soon" : "later";
-}
-
-/** Reads the clock after mount and again whenever `refreshKey` changes (e.g. a refetch). */
-export function useClientNow(refreshKey: unknown): number | null {
-    const [now, setNow] = useState<number | null>(null);
-    useEffect(() => {
-        if (refreshKey !== 0) setNow(Date.now());
-    }, [refreshKey]);
-    return now;
 }
 
 export type AccessTokenWithExpiry = {

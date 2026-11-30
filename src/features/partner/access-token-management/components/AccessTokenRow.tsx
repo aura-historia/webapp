@@ -3,10 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { AccessToken } from "@/data/internal/access-tokens/AccessToken.ts";
 import { ACCESS_TOKEN_SCOPE_METADATA } from "@/data/internal/access-tokens/AccessTokenScope.ts";
-import {
-    FOCUS_CLASS,
-    ICON_BUTTON_CLASS,
-} from "@/features/partner/common/lib/partnerDashboardStyles.ts";
+import { ICON_BUTTON_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn, formatDateTime } from "@/lib/utils.ts";
 import type { AccessTokenExpiryState } from "../lib/accessTokenExpiry.ts";
 
@@ -128,7 +125,7 @@ export function AccessTokenRow({
                                 onClick={() => setShowAll((value) => !value)}
                                 className={cn(
                                     "cursor-pointer rounded-sm px-2 py-[3px] text-xs leading-[1.5] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {showAll

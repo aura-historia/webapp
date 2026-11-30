@@ -45,7 +45,6 @@ import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.ts
 import {
     ADMIN_PANEL_CLASS,
     ADMIN_SKELETON_CLASS,
-    FOCUS_CLASS,
     MONO_LABEL_CLASS,
     SMALL_SECONDARY_PILL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
@@ -96,7 +95,7 @@ function DirectoryLink({
             to="/$lng/admin/listing-sources"
             params={{ lng: language }}
             search={{ ...DEFAULT_ADMIN_LISTING_SOURCE_FILTERS, ...filter }}
-            className={cn(className, FOCUS_CLASS)}
+            className={cn(className, "focus-ring")}
         >
             {children}
         </Link>

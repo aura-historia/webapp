@@ -1,4 +1,3 @@
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
 import { cn } from "@/lib/utils.ts";
 
 export type OnThisPageLink = {
@@ -36,7 +35,7 @@ export function OnThisPageNav({ label, links }: OnThisPageNavProps) {
                             href={`#${link.id}`}
                             className={cn(
                                 "inline-flex h-11 items-center rounded-pill px-4 text-meta text-ink-secondary shadow-[inset_0_0_0_1px_var(--line-strong)] transition-colors hover:text-brass sm:h-auto sm:min-h-11 sm:rounded-none sm:px-0 sm:text-body-sm sm:shadow-none",
-                                NAV_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             <span className="text-box-cap">{link.label}</span>

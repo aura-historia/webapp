@@ -35,7 +35,6 @@ import {
     FIELD_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    FOCUS_CLASS,
     PRIMARY_PILL_CLASS,
     SECONDARY_PILL_CLASS,
     TEXT_LINK_CLASS,
@@ -50,7 +49,7 @@ import { cn } from "@/lib/utils.ts";
 
 const PILL_TRIGGER_CLASS = cn(
     "inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-pill px-4 text-sm whitespace-nowrap hover:shadow-[inset_0_0_0_1px_var(--ink)]",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 /** Lets the filter panel close the toolbar after Apply or Reset. */
@@ -125,7 +124,7 @@ export function AdminToolbar({
                             onChange={(event) => search.onChange(event.target.value)}
                             className={cn(
                                 "h-11 w-full min-w-0 rounded-pill border-0 bg-surface-raised pr-3.5 pl-[42px] text-[15px] text-ink shadow-field placeholder:text-ink-placeholder",
-                                FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         />
                     </form>
@@ -502,7 +501,7 @@ export function AdminSelect({
                 aria-describedby={describedBy}
                 className={cn(
                     "h-11 w-full min-w-0 cursor-pointer rounded-md border-0 bg-surface px-3 text-[15px] text-ink shadow-field focus-visible:ring-0 aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] data-[size=default]:h-11 dark:bg-surface [&_svg:not([class*='text-'])]:text-ink-muted",
-                    FOCUS_CLASS,
+                    "focus-ring",
                     raised && "bg-surface-raised dark:bg-surface-raised",
                     className,
                 )}
@@ -666,7 +665,7 @@ export function AdminActiveChips({
                     aria-label={t("adminCommon.filters.remove", { filter: chip.label })}
                     className={cn(
                         "inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm bg-surface-sunken pr-2 pl-3 text-meta hover:bg-line-subtle",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {chip.label}
@@ -719,7 +718,7 @@ export function AdminSortSelect({
                 aria-label={t("adminCommon.sort")}
                 className={cn(
                     "h-9 cursor-pointer gap-1.5 rounded-sm border-0 bg-transparent px-1 text-meta font-medium text-ink shadow-none focus-visible:ring-0 data-[size=default]:h-9 dark:bg-transparent dark:hover:bg-transparent [&_svg:not([class*='text-'])]:text-ink-muted",
-                    FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 <span className="font-normal text-ink-secondary">{t("adminCommon.sort")}</span>
@@ -790,7 +789,7 @@ export function AdminLedger({
 
 const ROW_CLASS = cn(
     "flex min-h-[68px] w-full cursor-pointer flex-wrap items-center gap-x-3.5 gap-y-2 rounded-sm border-0 bg-transparent px-1 py-3.5 text-left text-ink hover:bg-surface-raised lg:grid lg:grid-cols-(--admin-cols) lg:gap-5 lg:px-3 lg:py-3 [&:hover_.admin-row-chevron]:translate-x-0.5 [&:hover_.admin-row-chevron]:text-ink",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 /** One row. Pass a button or a router Link as the only child with `asChild`; put cells inside it. */

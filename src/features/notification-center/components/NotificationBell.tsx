@@ -9,23 +9,20 @@ import { Link } from "@tanstack/react-router";
 import { NotificationItem } from "./NotificationItem.tsx";
 import { type ReactNode, useState } from "react";
 import { cn } from "@/lib/utils.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3"] as const;
 const POPOVER_LIMIT = 5;
 const MAX_BADGE_COUNT = 9;
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
-
 const HEADER_ICON_CLASS = cn(
     "inline-flex size-9 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:enabled:bg-surface-sunken hover:enabled:text-ink disabled:cursor-not-allowed disabled:opacity-35",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 const SMALL_PILL_CLASS = cn(
     "inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-pill px-3.5 text-meta font-medium disabled:cursor-not-allowed disabled:opacity-35",
-    FOCUS_CLASS,
+    "focus-ring",
 );
 
 /** Scrollbar thumb on a transparent track, so row tints run to the panel edge. */
@@ -126,7 +123,7 @@ export function NotificationBell({
                 <button
                     type="button"
                     className={cn(
-                        "relative inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-secondary transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass data-[state=open]:bg-surface-sunken data-[state=open]:text-ink",
+                        "relative inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-secondary transition-colors hover:text-ink focus-ring data-[state=open]:bg-surface-sunken data-[state=open]:text-ink",
                         triggerClassName,
                     )}
                     aria-label={

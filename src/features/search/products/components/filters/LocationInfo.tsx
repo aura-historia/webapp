@@ -3,8 +3,7 @@ import { useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
-import { FILTER_FOCUS_CLASS } from "@/features/search/common/components/filters/FilterCard.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -35,7 +34,7 @@ export function LocationInfo() {
             type="button"
             className={cn(
                 "inline-flex min-h-8 cursor-pointer items-center gap-1.5 self-start text-meta font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink",
-                FILTER_FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             <Info aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
@@ -91,7 +90,7 @@ export function LocationInfo() {
                         aria-label={t("common.close")}
                         className={cn(
                             "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:text-ink",
-                            FILTER_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         <X aria-hidden="true" className="size-3.5" strokeWidth={2} />

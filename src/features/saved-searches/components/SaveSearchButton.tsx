@@ -10,9 +10,6 @@ import { useUserSearchFilters } from "@/features/saved-searches/api/useUserSearc
 import { SaveSearchFilterDialog } from "@/features/saved-searches/components/SaveSearchFilterDialog.tsx";
 import { cn } from "@/lib/utils.ts";
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
-
 type SaveSearchButtonProps = {
     readonly searchArgs: SearchFilterArguments;
     /** `pill`: the ink "Save search" button; `floating`: the round phone button. */
@@ -65,7 +62,7 @@ export function SaveSearchButton({
                           "gap-2 rounded-pill px-4 text-sm font-medium",
                           size === "sm" ? "h-10" : "h-11 px-5",
                       ),
-                FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             <Bookmark

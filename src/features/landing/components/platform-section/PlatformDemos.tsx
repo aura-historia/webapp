@@ -1,7 +1,7 @@
 import { ImageIcon } from "lucide-react";
 import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { HATCHED_PLACEHOLDER_CLASS } from "@/features/landing/components/common/ObjectCard.tsx";
+import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { useTypewriter } from "@/hooks/common/useTypewriter.ts";
 import { cn } from "@/lib/utils.ts";
 

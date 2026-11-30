@@ -15,7 +15,7 @@ import {
     useOwnCredentials,
 } from "@/features/partner/access-token-management/api/useAccessTokens.ts";
 import { AccessTokenEditDialog } from "@/features/partner/access-token-management/components/AccessTokenEditDialog.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { AccessTokenCreateDialog } from "@/features/partner/common/components/AccessTokenCreateDialog.tsx";
 import { PartnerPageHeader } from "@/features/partner/common/components/PartnerPageHeader.tsx";
 import { PartnerStatePanel } from "@/features/partner/common/components/PartnerStatePanel.tsx";
@@ -30,11 +30,7 @@ import {
     SECTION_HEADING_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
-import {
-    sortAccessTokens,
-    type AccessTokenWithExpiry,
-    useClientNow,
-} from "../lib/accessTokenExpiry.ts";
+import { sortAccessTokens, type AccessTokenWithExpiry } from "../lib/accessTokenExpiry.ts";
 import {
     getConnectedAppExpiry,
     getConnectedAppKind,
@@ -42,6 +38,7 @@ import {
 } from "../lib/connectedApps.ts";
 import { AccessTokenRow } from "./AccessTokenRow.tsx";
 import { ConnectedAppRow } from "./ConnectedAppRow.tsx";
+import { useClientNow } from "@/hooks/common/useClientNow.ts";
 
 const CONNECTED_APPS_HEADING_ID = "partner-connected-apps";
 const PERSONAL_TOKENS_HEADING_ID = "partner-personal-access-tokens";

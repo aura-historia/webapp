@@ -10,7 +10,7 @@ import {
 import type { UserSearchFilter } from "@/data/internal/search-filter/UserSearchFilter.ts";
 import { countActiveSearchFilters } from "@/data/internal/search-filter/UserSearchFilterCollection.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useUserSearchFilters } from "@/features/saved-searches/api/useUserSearchFilters.ts";
 import { CreateSearchFilterWizard } from "@/features/saved-searches/components/CreateSearchFilterWizard.tsx";
 import {
@@ -22,7 +22,6 @@ import {
     SearchFilterRowSkeleton,
 } from "@/features/saved-searches/components/SearchFilterCardSkeleton.tsx";
 import {
-    FOCUS_CLASS,
     MONO_LABEL_CLASS,
     PAGE_COLUMN_CLASS,
     PRIMARY_PILL_CLASS,
@@ -343,7 +342,7 @@ export function SearchFiltersPage() {
                                             onClick={() => setQuery("")}
                                             className={cn(
                                                 "-mr-1.5 inline-flex size-8 cursor-pointer items-center justify-center rounded-pill text-ink-muted",
-                                                FOCUS_CLASS,
+                                                "focus-ring",
                                             )}
                                         >
                                             <X

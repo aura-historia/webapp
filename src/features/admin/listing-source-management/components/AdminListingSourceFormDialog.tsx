@@ -38,7 +38,6 @@ import {
     FIELD_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    FOCUS_CLASS,
     INLINE_ALERT_CLASS,
     MONO_LABEL_CLASS,
     PRIMARY_PILL_CLASS,
@@ -970,7 +969,7 @@ function ReplaceSwitch({
                 }}
                 className={cn(
                     "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill",
-                    FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 <span
@@ -1027,7 +1026,7 @@ function MethodCard({
                         aria-label={t("adminListingSources.form.removeMethod", { method: name })}
                         className={cn(
                             "min-h-9 cursor-pointer px-2.5 text-meta font-medium underline underline-offset-3",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("adminListingSources.actions.removeMethod")}

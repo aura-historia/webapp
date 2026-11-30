@@ -5,7 +5,6 @@ import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
 import type { ManagedParty, ManagedPartyAccess } from "@/data/internal/party/ManagedParty.ts";
 import {
-    FOCUS_CLASS,
     MONO_LABEL_CLASS,
     PRIMARY_PILL_CLASS,
     SECONDARY_PILL_CLASS,
@@ -195,7 +194,7 @@ function OrganizationPicker({
                                 onClick={() => setOpen(false)}
                                 className={cn(
                                     "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface-sunken",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 <X aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
@@ -231,7 +230,7 @@ function OrganizationList({
                     disabled={managed.isLoadingMore}
                     className={cn(
                         "min-h-11 cursor-pointer text-left text-sm font-medium underline underline-offset-3 disabled:cursor-wait disabled:opacity-60",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     {managed.isLoadingMore
@@ -259,7 +258,7 @@ function OrganizationList({
                             className={cn(
                                 "flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left hover:bg-surface-sunken",
                                 touch ? "min-h-15" : "min-h-14",
-                                FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             <span className="flex min-w-0 flex-1 flex-col gap-0.5">

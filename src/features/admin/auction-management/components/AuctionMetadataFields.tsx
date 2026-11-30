@@ -8,7 +8,6 @@ import {
     ADMIN_LEGEND_CLASS,
     ADMIN_RAISED_FIELD_CLASS,
     FIELD_LABEL_CLASS,
-    FOCUS_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import {
     FormField,
@@ -231,7 +230,7 @@ function Schedule({ form }: { readonly form: AuctionForm }) {
                                 }
                                 className={cn(
                                     "inline-flex size-11 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-surface-sunken hover:text-ink",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 <X aria-hidden="true" className="size-3.5" strokeWidth={1.9} />

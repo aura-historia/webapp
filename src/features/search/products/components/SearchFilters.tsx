@@ -4,7 +4,6 @@ import { PriceSpanFilter } from "@/features/search/products/components/filters/P
 import { LocationFilter } from "@/features/search/products/components/filters/LocationFilter.tsx";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { Form } from "@/components/ui/form.tsx";
-import { FILTER_FOCUS_CLASS } from "@/features/search/common/components/filters/FilterCard.tsx";
 import { cn } from "@/lib/utils.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -157,7 +156,7 @@ export function SearchFilters({
                             onClick={handleResetAll}
                             className={cn(
                                 "min-h-12 shrink-0 cursor-pointer rounded-pill px-[18px] py-2 text-button leading-tight text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
-                                FILTER_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {t("search.resetAll")}
@@ -167,7 +166,7 @@ export function SearchFilters({
                             onClick={onShowResults}
                             className={cn(
                                 "min-h-12 min-w-0 flex-1 cursor-pointer rounded-pill bg-ink px-[18px] py-2 text-button leading-tight text-surface",
-                                FILTER_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {totalResults
@@ -190,7 +189,7 @@ export function SearchFilters({
                         onClick={handleResetAll}
                         className={cn(
                             "min-h-8 cursor-pointer text-meta font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink",
-                            FILTER_FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     >
                         {t("search.resetAllFilters")}

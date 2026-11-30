@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Trans, useTranslation } from "react-i18next";
 import { H1 } from "@/components/typography/H1.tsx";
 import { Button } from "@/components/ui/button.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import {
     type NewsletterConfirmationStatus,
@@ -72,11 +71,10 @@ export function NewsletterConfirmationPage() {
                         <Button
                             type="button"
                             onClick={confirm}
-                            disabled={status === "reading" || isSubmitting}
-                            aria-busy={isSubmitting}
+                            disabled={status === "reading"}
+                            pending={isSubmitting}
                             className="w-full sm:w-auto sm:self-start"
                         >
-                            {isSubmitting && <Spinner />}
                             {t("newsletter.confirmation.request.button")}
                         </Button>
                     </>

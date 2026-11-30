@@ -1,5 +1,5 @@
 import { SOCIAL_LINKS } from "@/features/app-shell/components/footer/Footer.data.ts";
-import { CONTACT_EMAIL } from "@/features/app-shell/components/navigation/navigationConfig.ts";
+import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 /** The brand as search engines should name the site; not translated. */
 export const SITE_NAME = "Aura Historia";

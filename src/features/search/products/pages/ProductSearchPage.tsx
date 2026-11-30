@@ -4,7 +4,7 @@ import { useCallback, useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import { MobileAppBar } from "@/features/app-shell/components/navigation/MobileAppBar.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { SaveSearchButton } from "@/features/saved-searches/components/SaveSearchButton.tsx";
 import { SearchTypeTabs } from "@/features/search/common/components/SearchTypeTabs.tsx";
 import { ScrollToTopButton } from "@/features/search/common/components/ScrollToTopButton.tsx";
@@ -26,8 +26,6 @@ import {
 import { serializeSearchParams } from "@/features/search/products/lib/searchValidation.ts";
 import { cn } from "@/lib/utils.ts";
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
 // One item of the phone count line: never breaks inside, a "·" in its 18px lead-in.
 const COUNT_LINE_ITEM_CLASS =
     "relative pl-[18px] font-mono text-label whitespace-nowrap text-ink-muted uppercase before:absolute before:left-0 before:w-[18px] before:text-center before:content-['·']";
@@ -167,7 +165,7 @@ export function ProductSearchPage({ searchArgs }: ProductSearchPageProps) {
                                 aria-controls={drawerId}
                                 className={cn(
                                     "inline-flex h-10 cursor-pointer items-center gap-2 rounded-pill px-4 text-sm font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] lg:hidden",
-                                    FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 <SlidersHorizontal

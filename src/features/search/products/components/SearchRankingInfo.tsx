@@ -10,11 +10,9 @@ import {
 } from "@/components/ui/drawer.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
 import type { SortMode } from "@/data/internal/search/SortMode.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
 const MONO_LABEL_CLASS = "font-mono text-tag leading-[1.4] tracking-[0.14em] uppercase";
 
 type SearchRankingInfoProps = {
@@ -229,7 +227,7 @@ export function SearchRankingInfo({
             className={cn(
                 "group -my-[15px] inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm pr-1.5 font-mono text-label whitespace-nowrap uppercase transition-colors hover:text-brass-ink focus-visible:outline-offset-2 motion-reduce:transition-none",
                 open ? "text-brass-ink" : "text-ink",
-                FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             <Info aria-hidden="true" strokeWidth={2} className="size-[13px] shrink-0" />
@@ -245,7 +243,7 @@ export function SearchRankingInfo({
             className={cn(
                 "-my-2 -ml-2 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-sm px-2 text-meta font-medium whitespace-nowrap underline decoration-line-strong underline-offset-3 transition-colors hover:text-brass-ink hover:decoration-current motion-reduce:transition-none",
                 open ? "text-brass-ink" : "text-ink",
-                FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             <Info aria-hidden="true" strokeWidth={1.8} className="size-[15px] shrink-0" />
@@ -261,7 +259,7 @@ export function SearchRankingInfo({
             className={cn(
                 "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface-sunken",
                 mobile ? "-mr-2.5 size-11" : "-mt-1.5 -mr-2 size-9",
-                FOCUS_CLASS,
+                "focus-ring",
             )}
         >
             <X aria-hidden="true" strokeWidth={1.8} className={mobile ? "size-[18px]" : "size-4"} />

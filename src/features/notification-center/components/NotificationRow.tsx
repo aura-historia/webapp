@@ -95,7 +95,7 @@ export function NotificationRow({
                             onClick={markRead}
                             className={cn(
                                 titleClass,
-                                "hover:underline hover:underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass",
+                                "hover:underline hover:underline-offset-4 focus-ring",
                             )}
                         >
                             {payload.productTitle ?? t("product.untitled")}

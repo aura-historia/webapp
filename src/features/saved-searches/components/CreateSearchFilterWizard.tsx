@@ -41,7 +41,6 @@ import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferen
 import { SearchFilterWizardConfirmStep } from "@/features/saved-searches/components/SearchFilterWizardConfirmStep.tsx";
 import {
     FIELD_CLASS,
-    FOCUS_CLASS,
     GHOST_PILL_CLASS,
     ICON_BUTTON_CLASS,
     PRIMARY_PILL_CLASS,
@@ -256,7 +255,7 @@ function LockedStepNotice() {
                 from="/$lng"
                 className={cn(
                     "inline-flex min-h-11 items-center gap-1.5 rounded-xs text-sm font-medium text-oxblood",
-                    FOCUS_CLASS,
+                    "focus-ring",
                 )}
             >
                 {t("searchFilter.upgradeNow")}
@@ -628,7 +627,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                                         from="/$lng"
                                                         className={cn(
                                                             "font-medium text-oxblood",
-                                                            FOCUS_CLASS,
+                                                            "focus-ring",
                                                         )}
                                                     >
                                                         {t("searchFilter.upgradeNow")}
@@ -769,7 +768,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
                                             onClick={() => goTo(number)}
                                             className={cn(
                                                 "group flex min-h-[60px] flex-1 cursor-pointer items-start gap-3.5 rounded-xs pt-1 pb-4 text-left",
-                                                FOCUS_CLASS,
+                                                "focus-ring",
                                             )}
                                         >
                                             <span

@@ -19,11 +19,10 @@ import {
     FIELD_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    FOCUS_CLASS,
     PRIMARY_PILL_CLASS,
     SECONDARY_PILL_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import type { CreatedAccessToken } from "@/data/internal/access-tokens/AccessToken.ts";
 import { cn } from "@/lib/utils.ts";
 import { AccessTokenExpirationField } from "./AccessTokenExpirationField.tsx";
@@ -255,7 +254,7 @@ function CreatedAccessTokenCredential({
                         readOnly
                         className={cn(
                             "h-11 min-w-0 flex-1 rounded-sm border-0 bg-surface-raised px-3 font-mono text-meta text-ink",
-                            FOCUS_CLASS,
+                            "focus-ring",
                         )}
                     />
                     <button

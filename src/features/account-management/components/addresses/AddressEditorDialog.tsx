@@ -28,7 +28,6 @@ import {
     locationDisplay,
 } from "@/features/account-management/lib/addressResolution.ts";
 import {
-    ADDRESS_DIALOG_BUTTON_CLASS,
     ADDRESS_META_LABEL_CLASS,
     addressAlertClass,
 } from "@/features/account-management/lib/addressStyles.ts";
@@ -45,6 +44,7 @@ import { GeographyAttribution } from "@/features/geography/components/GeographyA
 import { GeographyDisclosure } from "@/features/geography/components/GeographyDisclosure.tsx";
 import { formatCountryName } from "@/features/geography/lib/formatGeography.ts";
 import { cn } from "@/lib/utils.ts";
+import { Button } from "@/components/ui/button.tsx";
 
 const FIELD_IDS: Record<UserAddressFormField, string> = {
     label: "address-label",
@@ -249,14 +249,12 @@ export function AddressEditorDialog({
 
                         <div className="flex flex-col-reverse gap-3 border-t border-line-subtle pt-5 sm:flex-row sm:items-center sm:justify-between">
                             {isEdit ? (
-                                <button
-                                    type="button"
+                                <Button
+                                    variant="ghost"
+                                    size="lg"
                                     disabled={busy}
                                     onClick={() => onDelete(address)}
-                                    className={cn(
-                                        ADDRESS_DIALOG_BUTTON_CLASS,
-                                        "px-1.5 text-oxblood",
-                                    )}
+                                    className="px-1.5 text-oxblood"
                                 >
                                     <Trash2
                                         aria-hidden="true"
@@ -264,33 +262,27 @@ export function AddressEditorDialog({
                                         strokeWidth={1.8}
                                     />
                                     {t("account.addresses.editor.delete")}
-                                </button>
+                                </Button>
                             ) : (
                                 <span aria-hidden="true" />
                             )}
                             <div className="flex flex-col-reverse gap-2.5 sm:flex-row">
-                                <button
-                                    type="button"
+                                <Button
+                                    variant="secondary"
+                                    size="lg"
                                     disabled={busy}
                                     onClick={close}
-                                    className={cn(
-                                        ADDRESS_DIALOG_BUTTON_CLASS,
-                                        "h-12 px-[22px] text-[15px] text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
-                                    )}
                                 >
                                     {t("account.addresses.editor.cancel")}
-                                </button>
-                                <button
+                                </Button>
+                                <Button
                                     type="submit"
+                                    size="lg"
                                     disabled={saveBlocked}
-                                    className={cn(
-                                        ADDRESS_DIALOG_BUTTON_CLASS,
-                                        "h-12 bg-ink px-6 text-[15px] text-surface",
-                                    )}
+                                    pending={mutation.isPending}
                                 >
-                                    {mutation.isPending && <Spinner className="size-4" />}
                                     {saveLabel}
-                                </button>
+                                </Button>
                             </div>
                         </div>
                     </form>
@@ -585,16 +577,14 @@ function UncertainCreateNotice({
             title={t("account.addresses.editor.uncertain.failedTitle")}
             body={t("account.addresses.editor.uncertain.failedBody")}
         >
-            <button
-                type="button"
+            <Button
+                variant="secondary"
+                size="sm"
                 onClick={onCheckAgain}
-                className={cn(
-                    ADDRESS_DIALOG_BUTTON_CLASS,
-                    "mt-1.5 h-10 self-start px-[18px] text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
-                )}
+                className="mt-1.5 self-start"
             >
                 {t("account.addresses.editor.uncertain.checkAgain")}
-            </button>
+            </Button>
         </InlineAlert>
     );
 }
@@ -609,13 +599,7 @@ function MissingAddressNotice({ onClose }: { readonly onClose: () => void }) {
                 body={t("account.addresses.editor.missing.body")}
             />
             <div className="flex justify-end">
-                <button
-                    type="button"
-                    onClick={onClose}
-                    className={cn(ADDRESS_DIALOG_BUTTON_CLASS, "bg-ink px-[22px] text-surface")}
-                >
-                    {t("account.addresses.editor.close")}
-                </button>
+                <Button onClick={onClose}>{t("account.addresses.editor.close")}</Button>
             </div>
         </div>
     );

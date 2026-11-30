@@ -2,11 +2,9 @@ import { Download } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { OnThisPageNav } from "@/components/common/OnThisPageNav.tsx";
-import { OUTLINE_PILL_BUTTON_CLASS } from "@/components/common/outlinePillButtonClass.ts";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { BRAND_KIT_URL, PRESS_SECTION_IDS } from "@/features/press/config/pressPage.data.ts";
-import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** Ink hero: what the page is for, the brand kit download, the press contact and the chapters. */
 export function PressHeroSection() {
@@ -35,17 +33,14 @@ export function PressHeroSection() {
                     <a
                         href={BRAND_KIT_URL}
                         download
-                        className={cn(
-                            "inline-flex h-12 items-center gap-2.5 rounded-pill bg-ink px-[22px] text-[15px] font-medium text-surface",
-                            NAV_FOCUS_CLASS,
-                        )}
+                        className={buttonVariants({ variant: "primary", size: "lg" })}
                     >
                         <Download aria-hidden="true" className="size-4" strokeWidth={1.8} />
                         {t("pressPage.hero.downloadKit")}
                     </a>
                     <a
                         href={`#${PRESS_SECTION_IDS.contact}`}
-                        className={cn(OUTLINE_PILL_BUTTON_CLASS, "h-12 px-[22px] text-[15px]")}
+                        className={buttonVariants({ variant: "secondary", size: "lg" })}
                     >
                         {t("pressPage.hero.contactLink")}
                     </a>

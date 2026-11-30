@@ -19,7 +19,6 @@ import {
     ADMIN_SMALL_PRIMARY_CLASS,
     FIELD_ERROR_CLASS,
     FIELD_LABEL_CLASS,
-    FOCUS_CLASS,
     PRIMARY_PILL_CLASS,
     SECONDARY_PILL_CLASS,
     SMALL_SECONDARY_PILL_CLASS,
@@ -361,7 +360,7 @@ function RowConfirm({
                     onClick={onConfirm}
                     className={cn(
                         "inline-flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-oxblood px-3 text-meta font-medium text-on-oxblood disabled:cursor-not-allowed disabled:opacity-45",
-                        FOCUS_CLASS,
+                        "focus-ring",
                     )}
                 >
                     <span className="text-box-cap">{t("adminPartnerships.actions.revoke")}</span>

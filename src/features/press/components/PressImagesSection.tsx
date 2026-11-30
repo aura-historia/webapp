@@ -2,14 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Image } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 
-import { OUTLINE_PILL_BUTTON_CLASS } from "@/components/common/outlinePillButtonClass.ts";
 import { ABOUT_SECTION_IDS } from "@/features/about/config/aboutPage.data";
-import { LandingSection } from "@/features/landing/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { LandingSection } from "@/components/common/LandingSection.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { PressSectionOpener } from "@/features/press/components/PressSectionOpener.tsx";
 import { PRESS_SECTION_IDS } from "@/features/press/config/pressPage.data.ts";
 import { PRESS_PANEL_CLASS, PRESS_TEXT_LINK_CLASS } from "@/features/press/lib/pressStyles.ts";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 
 /**
  * VI — Images: screenshots and portraits are not published yet, so images are sent on request.
@@ -51,7 +51,10 @@ export function PressImagesSection() {
                     {t("pressPage.images.emptyBody")}
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 pt-1">
-                    <a href={`#${PRESS_SECTION_IDS.contact}`} className={OUTLINE_PILL_BUTTON_CLASS}>
+                    <a
+                        href={`#${PRESS_SECTION_IDS.contact}`}
+                        className={buttonVariants({ variant: "secondary" })}
+                    >
                         {t("pressPage.images.request")}
                     </a>
                     <Link

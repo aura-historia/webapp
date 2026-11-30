@@ -7,8 +7,7 @@ import {
     WinnerBadge,
 } from "@/features/comparison/components/ComparisonLayout.tsx";
 import type { ComparisonDefinition } from "@/features/comparison/config/comparisonDefinition.ts";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const GRID_COLUMNS = Array.from({ length: 12 }, (_, index) => index);
@@ -73,7 +72,7 @@ export function ComparisonHeroSection({
                             href="#scorecard"
                             className={cn(
                                 "inline-flex h-[50px] items-center justify-center rounded-pill px-6 text-[15px] text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
-                                NAV_FOCUS_CLASS,
+                                "focus-ring",
                             )}
                         >
                             {t(`${ns}.hero.secondaryCta`)}

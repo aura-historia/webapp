@@ -6,10 +6,7 @@ import { isRestrictedImage } from "@/data/internal/product/ProductImageData.ts";
 import { ProductListingLink } from "@/features/product/catalog/components/ProductListingLink.tsx";
 import { PartnerBadge } from "@/features/provider-status/components/PartnerBadge.tsx";
 import { cn } from "@/lib/utils.ts";
-
-/** Hatched ground behind a missing or hidden object photo. */
-export const HATCHED_PLACEHOLDER_CLASS =
-    "bg-[repeating-linear-gradient(135deg,#e9e1d3_0_12px,#e3d9c9_12px_24px)] text-ink-muted";
+import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 function ImagePlaceholder({
     label,
@@ -79,7 +76,7 @@ export function ObjectCard({ product, className }: ObjectCardProps) {
         <article className={cn("min-w-0", className)}>
             <ProductListingLink
                 productListingTitleSlugId={product.productListingTitleSlugId}
-                className="group flex flex-col gap-3 rounded-field text-ink outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass sm:gap-3.5"
+                className="group flex flex-col gap-3 rounded-field text-ink focus-ring sm:gap-3.5"
             >
                 <div className="relative aspect-4/5 overflow-hidden rounded-field bg-image-ground">
                     {media}

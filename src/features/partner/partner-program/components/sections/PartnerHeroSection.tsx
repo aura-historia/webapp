@@ -1,7 +1,6 @@
 import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
-import { NAV_FOCUS_CLASS } from "@/features/app-shell/components/navigation/navigationConfig.ts";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -124,7 +123,7 @@ export default function PartnerHeroSection() {
                                 data-theme="light"
                                 className={cn(
                                     "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-[15px] font-medium text-ink transition-opacity hover:opacity-90",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {t("partnerProgram.hero.primaryCta")}
@@ -138,7 +137,7 @@ export default function PartnerHeroSection() {
                                 href={`#${PARTNER_PROGRAM_FRAGMENTS.howEasy}`}
                                 className={cn(
                                     "inline-flex h-[50px] items-center justify-center rounded-pill px-6 text-[15px] text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
-                                    NAV_FOCUS_CLASS,
+                                    "focus-ring",
                                 )}
                             >
                                 {t("partnerProgram.hero.secondaryCta")}

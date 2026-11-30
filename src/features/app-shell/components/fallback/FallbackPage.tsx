@@ -2,21 +2,18 @@ import { Link } from "@tanstack/react-router";
 import { SearchX, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/features/landing/components/common/SectionHeading.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
+import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 
-const FOCUS_CLASS =
-    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-brass";
-
+/** Retrying keeps the button in reach (`aria-disabled`), so it shows progress instead of fading out. */
 export const FALLBACK_PRIMARY_BUTTON_CLASS = cn(
-    "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-pill bg-ink px-5 text-sm font-medium text-surface aria-disabled:cursor-progress aria-disabled:opacity-70",
-    FOCUS_CLASS,
+    buttonVariants({ variant: "primary" }),
+    "aria-disabled:pointer-events-auto aria-disabled:cursor-progress aria-disabled:opacity-70",
 );
 
-const SECONDARY_BUTTON_CLASS = cn(
-    "inline-flex h-11 items-center justify-center rounded-pill px-5 text-sm font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
-    FOCUS_CLASS,
-);
+const SECONDARY_BUTTON_CLASS = buttonVariants({ variant: "secondary" });
 
 export type FallbackKind = "notFound" | "error";
 
@@ -68,7 +65,7 @@ export function FallbackPage({
     const { t } = useTranslation();
 
     return (
-        <div className="mx-auto w-full max-w-[calc(var(--container-content)+2*var(--page-gutter))] px-(--page-gutter) pt-10 pb-24 lg:pt-30 lg:pb-40">
+        <div className={cn(PAGE_COLUMN_CLASS, "pt-10 pb-24 lg:pt-30 lg:pb-40")}>
             <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[minmax(0,1fr)_360px] lg:border-b lg:border-line-subtle lg:pb-12">
                 <div className="flex min-w-0 flex-col gap-4">
                     <FallbackIcon kind={kind} className="size-14 lg:hidden" />
