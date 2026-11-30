@@ -41,7 +41,7 @@ The webapp supports:
 ### Prerequisites
 
 - Node.js 24
-- pnpm 11.17.0 (the version pinned by this repository)
+- pnpm 12.23.0 (the version pinned by this repository)
 
 ### Install and run
 
