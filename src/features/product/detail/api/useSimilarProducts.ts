@@ -15,6 +15,7 @@ import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { parseLanguage } from "@/data/internal/common/Language.ts";
 import { useTranslation } from "react-i18next";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
+import { requestError } from "@/lib/api/requestError.ts";
 
 type SimilarProductsData = {
     products: ProductListing[];
@@ -130,7 +131,7 @@ export function useSimilarProducts(productListingId: string): UseQueryResult<Sim
             });
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
 
             if (result.response?.status === 202) {

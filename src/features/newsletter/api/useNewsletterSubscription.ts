@@ -5,7 +5,7 @@ import {
     mapToBackendNewsletterSubscription,
 } from "@/data/internal/account/NewsletterSubscription.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
+import { requestError } from "@/lib/api/requestError.ts";
 
 export function useNewsletterSubscription(): UseMutationResult<
     void,
@@ -21,7 +21,7 @@ export function useNewsletterSubscription(): UseMutationResult<
             });
 
             if (response.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(response.error)));
+                throw requestError(getErrorMessage, response.error);
             }
         },
     });

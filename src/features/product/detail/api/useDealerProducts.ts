@@ -6,10 +6,10 @@ import {
 } from "@/data/internal/product/ProductListing.ts";
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import { useApiError } from "@/hooks/common/useApiError.ts";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { parseLanguage } from "@/data/internal/common/Language.ts";
 import { useTranslation } from "react-i18next";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
+import { requestError } from "@/lib/api/requestError.ts";
 
 const DEALER_PRODUCTS_SIZE = 8;
 
@@ -41,7 +41,7 @@ export function useDealerProducts(
             });
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
 
             // The rail must never show the listing being viewed, even if the API filter misses it.

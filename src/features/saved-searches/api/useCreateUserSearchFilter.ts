@@ -5,9 +5,9 @@ import {
     type UserSearchFilter,
     type UserSearchFilterCreateData,
 } from "@/data/internal/search-filter/UserSearchFilter.ts";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
 import { useMutation, useQueryClient, type UseMutationResult } from "@tanstack/react-query";
+import { requestError } from "@/lib/api/requestError.ts";
 
 export function useCreateUserSearchFilter(): UseMutationResult<
     UserSearchFilter,
@@ -24,7 +24,7 @@ export function useCreateUserSearchFilter(): UseMutationResult<
             });
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
 
             return mapToInternalUserSearchFilter(result.data);

@@ -18,6 +18,7 @@ import {
 import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdminOverview.ts";
 import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
+import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 export const ADMIN_APPLICATIONS_QUERY_KEY = ["admin", "partnership-applications"] as const;
 export const adminApplicationListQueryKey = (filters: AdminApplicationFilters) =>
@@ -31,12 +32,12 @@ export const ADMIN_APPLICATION_DEPENDENT_QUERY_KEYS = [
     ["admin", "listing-sources"],
 ] as const;
 
-export class AdminApplicationRequestError extends Error {
+export class AdminApplicationRequestError extends ApiRequestError {
     constructor(
         message: string,
         readonly status: number,
     ) {
-        super(message);
+        super(message, status);
     }
 }
 

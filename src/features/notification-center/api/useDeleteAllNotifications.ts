@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteNotifications } from "@/client";
 import { toast } from "sonner";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
 
 import { getMutationViewer } from "@/features/authentication/lib/mutationViewer.ts";
 import { commitNotificationMutation } from "./notificationCache.ts";
+import { requestError } from "@/lib/api/requestError.ts";
 
 export function useDeleteAllNotifications() {
     const queryClient = useQueryClient();
@@ -17,7 +17,7 @@ export function useDeleteAllNotifications() {
             const result = await deleteNotifications();
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
         },
         onSuccess: (_, _variables, viewerId) =>

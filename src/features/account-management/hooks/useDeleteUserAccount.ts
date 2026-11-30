@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient, type UseMutationResult } from "@tanstack/react-query";
 import { deleteUser } from "@/client";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
+import { requestError } from "@/lib/api/requestError.ts";
 
 export function useDeleteUserAccount(): UseMutationResult<void, Error, void> {
     const queryClient = useQueryClient();
@@ -12,7 +12,7 @@ export function useDeleteUserAccount(): UseMutationResult<void, Error, void> {
             const result = await deleteUser();
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
         },
         onSuccess: async () => {

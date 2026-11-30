@@ -27,6 +27,7 @@ import {
 } from "@/data/internal/partnership/AdminPartnership.ts";
 import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdminOverview.ts";
 import { OWN_LISTING_SOURCES_QUERY_KEY } from "@/features/partner/common/api/useOwnListingSources.ts";
+import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 export const ADMIN_PARTNERSHIPS_QUERY_KEY = ["admin", "partnerships"] as const;
 export const adminPartnershipListQueryKey = (filters: AdminPartnershipFilters) =>
@@ -42,12 +43,12 @@ type PartnershipOperation =
     | "revokeSource"
     | "dissolve";
 
-export class AdminPartnershipRequestError extends Error {
+export class AdminPartnershipRequestError extends ApiRequestError {
     constructor(
         message: string,
         readonly status: number,
     ) {
-        super(message);
+        super(message, status);
     }
 }
 

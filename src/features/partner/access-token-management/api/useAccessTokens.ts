@@ -16,7 +16,6 @@ import {
     patchMyAccessToken,
     postMyAccessToken,
 } from "@/client";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import {
     mapToAccessToken,
     mapToCreatedAccessToken,
@@ -29,6 +28,7 @@ import {
 } from "@/data/internal/access-tokens/OwnCredentials.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
 import { toast } from "sonner";
+import { requestError } from "@/lib/api/requestError.ts";
 
 export const ACCESS_TOKENS_QUERY_KEY = ["access-tokens"] as const;
 
@@ -43,7 +43,7 @@ export function useOwnCredentials<Selected = OwnCredentials>(
         queryFn: async () => {
             const response = await getMyAccessTokens();
             if (response.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(response.error)));
+                throw requestError(getErrorMessage, response.error);
             }
 
             return mapToOwnCredentials(response.data);
@@ -78,7 +78,7 @@ export function useCreateAccessToken() {
                 body: mapToCreateAccessTokenRequest(input),
             });
             if (response.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(response.error)));
+                throw requestError(getErrorMessage, response.error);
             }
 
             return mapToCreatedAccessToken(response.data);
@@ -102,7 +102,7 @@ export function useUpdateAccessToken() {
                 body: mapToUpdateAccessTokenRequest(input),
             });
             if (response.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(response.error)));
+                throw requestError(getErrorMessage, response.error);
             }
 
             return mapToAccessToken(response.data);
@@ -130,7 +130,7 @@ async function deleteAccessToken(
         path: { accessTokenId: id },
     });
     if (response.error) {
-        throw new Error(getErrorMessage(mapToInternalApiError(response.error)));
+        throw requestError(getErrorMessage, response.error);
     }
 }
 
@@ -185,7 +185,7 @@ export function useDisconnectConnectedApp() {
         mutationFn: async (clientId) => {
             const response = await disconnectMyOAuthClient({ query: { clientId } });
             if (response.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(response.error)));
+                throw requestError(getErrorMessage, response.error);
             }
         },
         onSuccess: (_, clientId) => {

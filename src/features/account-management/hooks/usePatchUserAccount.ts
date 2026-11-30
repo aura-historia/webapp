@@ -7,11 +7,11 @@ import {
     type UserAccountPatchData,
 } from "@/data/internal/account/UserAccountData.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { toast } from "sonner";
 import { USER_ACCOUNT_QUERY_KEY } from "@/features/account-management/api/accountQueryKeys.ts";
 import { isViewerScopedQuery } from "@/features/authentication/lib/clearViewerScopedQueries.ts";
 import { cancelRefetches, isFirstLoadInFlight } from "@/lib/query/cancelRefetches.ts";
+import { requestError } from "@/lib/api/requestError.ts";
 
 export function useUpdateUserAccount(): UseMutationResult<
     UserAccountData,
@@ -28,7 +28,7 @@ export function useUpdateUserAccount(): UseMutationResult<
             const updateResponse = await updateUserAccount({ body: patchPayload });
 
             if (updateResponse.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(updateResponse.error)));
+                throw requestError(getErrorMessage, updateResponse.error);
             }
 
             return mapToInternalUserAccount(updateResponse.data);

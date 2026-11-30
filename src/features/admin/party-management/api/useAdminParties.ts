@@ -25,6 +25,7 @@ import {
     mapToParty,
 } from "@/data/internal/party/Party.ts";
 import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdminOverview.ts";
+import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 export const ADMIN_PARTIES_QUERY_KEY = ["admin", "parties"] as const;
 export const adminPartyListQueryKey = (filters: AdminPartyFilters) =>
@@ -34,12 +35,12 @@ export const adminPartyDetailQueryKey = (id?: string) =>
 
 type PartyRequestOperation = "read" | "create" | "update" | "delete";
 
-export class AdminPartyRequestError extends Error {
+export class AdminPartyRequestError extends ApiRequestError {
     constructor(
         message: string,
         readonly status: number,
     ) {
-        super(message);
+        super(message, status);
     }
 }
 

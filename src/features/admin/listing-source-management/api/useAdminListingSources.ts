@@ -31,6 +31,7 @@ import {
     mapToAdminListingSourceSearchQuery,
 } from "@/data/internal/listing-source/AdminListingSource.ts";
 import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdminOverview.ts";
+import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 export const ADMIN_LISTING_SOURCES_QUERY_KEY = ["admin", "listing-sources"] as const;
 export const adminListingSourceListQueryKey = (filters: AdminListingSourceFilters) =>
@@ -40,12 +41,12 @@ export const adminListingSourceDetailQueryKey = (id?: string) =>
 
 type ListingSourceOperation = "read" | "create" | "update" | "delete";
 
-export class AdminListingSourceRequestError extends Error {
+export class AdminListingSourceRequestError extends ApiRequestError {
     constructor(
         message: string,
         readonly status: number,
     ) {
-        super(message);
+        super(message, status);
     }
 }
 

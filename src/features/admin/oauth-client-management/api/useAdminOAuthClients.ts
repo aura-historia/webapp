@@ -28,6 +28,7 @@ import {
     type AdminOAuthClientMetadataInput,
     type AdminOAuthClientPage,
 } from "@/data/internal/admin/AdminOAuthClient.ts";
+import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 export const ADMIN_OAUTH_CLIENTS_QUERY_KEY = ["admin", "oauth-clients"] as const;
 export const adminOAuthClientListQueryKey = (filters: AdminOAuthClientFilters) =>
@@ -37,13 +38,12 @@ export const adminOAuthClientDetailQueryKey = (clientId?: string) =>
 
 type AdminOAuthClientOperation = "list" | "detail" | "create" | "update" | "delete";
 
-export class AdminOAuthClientRequestError extends Error {
+export class AdminOAuthClientRequestError extends ApiRequestError {
     constructor(
         message: string,
         readonly status: number,
     ) {
-        super(message);
-        this.name = "AdminOAuthClientRequestError";
+        super(message, status);
     }
 }
 

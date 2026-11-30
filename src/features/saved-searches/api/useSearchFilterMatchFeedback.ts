@@ -3,13 +3,13 @@ import { updateSearchFilterMatchFeedback } from "@/client";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { useApiError } from "@/hooks/common/useApiError.ts";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { mapToInternalSearchFilterProductMatch } from "@/data/internal/search-filter/SearchFilterProductMatch.ts";
 import { productListingQueryKeys } from "@/data/internal/product/ProductListingQueryKeys.ts";
 import {
     patchListingUserState,
     withSearchFilterMatchFeedback,
 } from "@/features/product/catalog/lib/listingUserStateCache.ts";
+import { requestError } from "@/lib/api/requestError.ts";
 
 export function useSearchFilterMatchFeedback(filterId: string, productListingId: string) {
     const queryClient = useQueryClient();
@@ -24,7 +24,7 @@ export function useSearchFilterMatchFeedback(filterId: string, productListingId:
             });
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
 
             return mapToInternalSearchFilterProductMatch(result.data);

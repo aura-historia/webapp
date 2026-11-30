@@ -8,7 +8,6 @@ import {
     type UseInfiniteQueryResult,
 } from "@tanstack/react-query";
 import { useApiError } from "@/hooks/common/useApiError.ts";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useTranslation } from "react-i18next";
 import { parseLanguage } from "@/data/internal/common/Language.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
@@ -17,6 +16,7 @@ import {
     serializeListingSearchCursor,
     type ListingSearchCursor,
 } from "@/data/internal/search/SearchResultData.ts";
+import { requestError } from "@/lib/api/requestError.ts";
 
 const PAGE_SIZE = 20;
 
@@ -61,7 +61,7 @@ export function useShopProducts(
             });
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
 
             return {

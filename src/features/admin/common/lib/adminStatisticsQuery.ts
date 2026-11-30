@@ -1,6 +1,7 @@
 import type { TFunction } from "i18next";
 import { InvalidAdminStatisticsError } from "@/data/internal/admin/AdminStatistics.ts";
 import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdminOverview.ts";
+import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 /**
  * Query keys of the section statistics. They sit under the overview's key, so a mutation that
@@ -15,12 +16,12 @@ export const ADMIN_STATISTICS_QUERY_KEYS = {
 };
 
 /** The statistics endpoints reuse the overview's problems; the copy names the statistics. */
-export class AdminStatisticsRequestError extends Error {
+export class AdminStatisticsRequestError extends ApiRequestError {
     constructor(
         message: string,
         readonly status: number,
     ) {
-        super(message);
+        super(message, status);
     }
 
     /** Access is gone: trying again cannot help. */

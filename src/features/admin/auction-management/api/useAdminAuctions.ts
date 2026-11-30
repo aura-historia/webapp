@@ -34,6 +34,7 @@ import {
     mapToAdminAuctionSearchQuery,
     type AdminAuctionFilters,
 } from "../lib/adminAuctionSearch.ts";
+import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 export const ADMIN_AUCTIONS_QUERY_KEY = ["admin", "auctions"] as const;
 export const adminAuctionDetailQueryKey = (auctionId: string) =>
@@ -45,14 +46,13 @@ export const adminAuctionListQueryKey = (filters: AdminAuctionFilters) =>
 
 export type AdminAuctionOperation = "read" | "search" | "sourceSearch" | "create" | "update";
 
-export class AdminAuctionRequestError extends Error {
+export class AdminAuctionRequestError extends ApiRequestError {
     constructor(
         message: string,
         readonly status: number,
         readonly operation: AdminAuctionOperation,
     ) {
-        super(message);
-        this.name = "AdminAuctionRequestError";
+        super(message, status);
     }
 }
 
