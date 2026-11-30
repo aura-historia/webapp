@@ -5722,38 +5722,38 @@
       "locationsError": "Les sites n’ont pas pu être chargés.",
       "manageLocations": "Ajouter ou modifier des sites",
       "addLocation": "Ajouter un site",
-      "statements": "Déclarations",
-      "stated": "déclaré",
-      "notStated": "non déclaré",
+      "statements": "Ce qui s’applique",
+      "stated": "s’applique",
+      "notStated": "ne s’applique pas",
       "edit": "Modifier",
-      "editAria": "Modifier les déclarations de {{name}}",
+      "editAria": "Modifier ce qui s’applique à {{name}}",
       "statement": {
-        "advertisedInventory": "Stock proposé",
-        "businessAssociation": "Activité associée"
+        "advertisedInventory": "Objets proposés ici",
+        "businessAssociation": "Siège de l’entreprise"
       },
       "effect": {
         "none": "Aucun site par défaut : les annonces ne reçoivent aucune géographie de ce fournisseur.",
-        "inherits": "Les annonces de ce fournisseur reprennent le pays, la région et le point de ce site.",
-        "noInventory": "Ne situe aucune annonce : le stock proposé n’est pas déclaré, et une adresse commerciale seule ne montre pas où se trouvent les objets.",
+        "inherits": "Les annonces de ce fournisseur apparaissent à ce site lors d’une recherche par lieu.",
+        "noInventory": "Les annonces n’apparaissent pas ici : seule « L’entreprise est établie ici » est cochée.",
         "retired": "Ce site est retiré et ne fournit aucune géographie. Rien n’a été choisi à sa place : choisissez un autre site ou supprimez le site par défaut.",
         "unknown": "Le statut du site n’est pas reconnu ; son effet sur la géographie des annonces ne peut donc pas être affiché."
       },
       "note": {
         "defaultTitle": "Site par défaut",
-        "default": "L’un des sites actifs de l’organisation qui l’exploite. Les annonces en reprennent le pays, la région et le point uniquement si le stock proposé est déclaré : les objets y sont proposés.",
-        "businessTitle": "Une adresse commerciale n’est pas un stock",
-        "business": "Une activité associée indique où l’entreprise exerce, pas où se trouvent les objets. Rien n’est choisi à votre place ; un site retiré reste jusqu’à ce que vous le changiez."
+        "default": "L’un des sites actifs de l’organisation qui l’exploite. Les annonces n’y apparaissent que si « Les objets sont proposés depuis ce site » est cochée.",
+        "businessTitle": "Une adresse commerciale ne dit pas où sont les objets",
+        "business": "« L’entreprise est établie ici » enregistre seulement l’adresse de l’entreprise. Rien n’est choisi à votre place ; un site retiré reste jusqu’à ce que vous le changiez."
       },
       "dialog": {
         "eyebrow": "{{name}} · Site par défaut",
         "assignTitle": "Définir le site par défaut",
         "replaceTitle": "Changer le site par défaut",
-        "applicabilityTitle": "Modifier la portée",
+        "applicabilityTitle": "Modifier ce qui s’applique",
         "clearTitle": "Supprimer le site par défaut ?",
         "clearRetiredTitle": "Supprimer la référence retirée ?",
-        "assignLead": "Indiquez ce que ce site représente pour {{name}}. Les annonces en reprennent la géographie uniquement si le stock proposé est déclaré.",
-        "replaceLead": "Le nouveau site commence sans déclaration : cochez celles qui s’appliquent. Les résultats de recherche sont mis à jour peu après l’enregistrement.",
-        "applicabilityLead": "Modifiez ce que représente le site actuel. Le site reste le même.",
+        "assignLead": "Cochez ce qui s’applique à ce site pour {{name}}.",
+        "replaceLead": "Rien n’est encore coché pour le nouveau site : cochez ce qui s’applique. Les résultats de recherche sont mis à jour peu après l’enregistrement.",
+        "applicabilityLead": "Modifiez ce qui s’applique au site actuel. Le site reste le même.",
         "clearLead": "{{name}} n’aura plus de site par défaut.",
         "clearRetiredLead": "{{name}} renvoie encore à un site retiré.",
         "clearBody": "Les annonces de ce fournisseur perdent la géographie que ce site leur donnait. Aucun autre site n’est choisi ; vous pouvez redéfinir un site par défaut à tout moment.",
@@ -5764,23 +5764,25 @@
           "active": "Actif",
           "retired": "Retiré"
         },
-        "statementsLegend": "Ce que représente ce site",
-        "statementsHelp": "Deux déclarations distinctes. Cochez chacune qui est vraie et indiquez sa propre référence de justificatif.",
-        "advertisedInventoryDescription": "Les objets que liste ce fournisseur sont proposés depuis ce site. Seule cette déclaration situe des annonces dans la recherche géographique.",
-        "businessAssociationDescription": "L’entreprise derrière ce fournisseur exerce sur ce site. À elle seule, elle ne situe aucune annonce.",
-        "evidenceLabel": "Référence du justificatif",
-        "advertisedInventoryHelp": "Où cela est indiqué, par exemple une page qui précise où se trouve votre stock. Enregistrée comme texte et jamais ouverte.",
-        "businessAssociationHelp": "Où cela est indiqué, par exemple vos mentions légales. Enregistrée comme texte et jamais ouverte.",
-        "businessOnly": "Une adresse commerciale seule ne montre pas où les objets sont proposés. Sans stock proposé, ce site par défaut ne situe aucune annonce dans la recherche géographique.",
-        "neither": "Sans aucune déclaration, le site par défaut enregistre seulement le site et ne fournit aucune géographie aux annonces.",
-        "revision": "Révision {{revision}}"
+        "statementsLegend": "Ce qui s’applique à ce site",
+        "statementsHelp": "Cochez tout ce qui s’applique. Les deux peuvent s’appliquer.",
+        "advertisedInventoryDescription": "Les annonces de ce fournisseur apparaissent à ce site lors d’une recherche par lieu.",
+        "businessAssociationDescription": "Enregistre l’adresse de l’entreprise. À lui seul, cela n’affiche aucune annonce ici.",
+        "evidenceLabel": "Où est-ce indiqué ?",
+        "advertisedInventoryHelp": "Par exemple, une page de votre site qui présente votre stock.",
+        "businessAssociationHelp": "Par exemple, vos mentions légales.",
+        "businessOnly": "Si seule « L’entreprise est établie ici » est cochée, les annonces n’apparaissent pas à ce site.",
+        "neither": "Si rien n’est coché, le site est enregistré, mais les annonces n’y apparaissent pas.",
+        "revision": "Révision {{revision}}",
+        "advertisedInventoryLabel": "Les objets sont proposés depuis ce site",
+        "businessAssociationLabel": "L’entreprise est établie ici"
       },
       "actions": {
         "cancel": "Annuler",
         "saving": "Enregistrement…",
         "assign": "Définir le site par défaut",
         "replace": "Remplacer le site",
-        "saveApplicability": "Enregistrer la portée",
+        "saveApplicability": "Enregistrer",
         "clear": "Supprimer le site par défaut",
         "keepDraft": "Garder mon brouillon",
         "discardDraft": "Abandonner mon brouillon",
@@ -5789,15 +5791,15 @@
       "stale": {
         "changed": "Ce site par défaut a été modifié ailleurs et en est à la révision {{revision}}. Rien n’a été enregistré. Gardez votre brouillon pour l’enregistrer sur la nouvelle version, ou abandonnez-le.",
         "clearChanged": "Ce site par défaut a été modifié ailleurs et en est à la révision {{revision}}. Rien n’a été supprimé. Utilisez la dernière version pour confirmer à nouveau, ou annulez.",
-        "applicabilityUnavailable": "Le site par défaut ne renvoie plus au même site actif ; ses déclarations ne peuvent donc pas être modifiées ici. Abandonnez votre brouillon et consultez la dernière version sur la carte.",
+        "applicabilityUnavailable": "Le site par défaut ne renvoie plus au même site actif ; ce qui s’applique ne peut donc pas être modifié ici. Abandonnez votre brouillon et consultez la dernière version sur la carte.",
         "alreadyCleared": "Le site par défaut a déjà été supprimé. Il n’y a plus rien à supprimer."
       },
-      "assignUnsupported": "Le site par défaut actuel contient des justificatifs enregistrés que cette application ne peut pas afficher. Changer de site les supprime.",
-      "applicabilityUnsupported": "Certains justificatifs enregistrés ne peuvent pas être affichés. Les déclarations que vous laissez inchangées les conservent ; modifier une déclaration les remplace.",
+      "assignUnsupported": "Le site par défaut actuel contient des informations enregistrées que cette application ne peut pas afficher. Changer de site les supprime.",
+      "applicabilityUnsupported": "Certaines informations enregistrées ne peuvent pas être affichées. Les éléments inchangés les conservent ; modifier un élément les remplace.",
       "noChanges": "Il n’y a aucune modification à enregistrer.",
       "validation": {
-        "evidenceRequired": "Saisissez une référence de justificatif pour cette déclaration.",
-        "evidenceInvalid": "La référence du justificatif doit tenir sur une seule ligne de 2048 octets UTF-8 au maximum.",
+        "evidenceRequired": "Précisez où cela est indiqué.",
+        "evidenceInvalid": "Utilisez une seule ligne de 2048 octets au maximum.",
         "locationInactive": "Le site choisi n’est plus actif. Fermez cette fenêtre et choisissez un autre site."
       },
       "errors": {
@@ -5805,7 +5807,7 @@
         "missing": "Ce fournisseur n’est plus disponible pour votre compte.",
         "locationUnavailable": "Le site choisi n’est plus actif ou n’appartient pas à l’organisation qui exploite ce fournisseur. Les sites actuels ont été chargés ; choisissez à nouveau.",
         "conflict": "Le site par défaut a changé ou le site choisi n’est plus actif. La dernière version a été chargée ; vérifiez-la avant de réessayer.",
-        "invalid": "Vérifiez les références des justificatifs, puis réessayez.",
+        "invalid": "Vérifiez les champs « Où est-ce indiqué ? », puis réessayez.",
         "unavailable": "Les sites par défaut sont temporairement indisponibles. Veuillez réessayer dans un instant.",
         "requestFailed": "La demande n’a pas pu aboutir. Veuillez réessayer."
       },
@@ -5814,7 +5816,7 @@
       "success": {
         "assigned": "Site par défaut défini. Les résultats de recherche seront bientôt mis à jour.",
         "replaced": "Site par défaut remplacé. Les résultats de recherche seront bientôt mis à jour.",
-        "applicability": "Portée enregistrée. Les résultats de recherche seront bientôt mis à jour.",
+        "applicability": "Enregistré. Les résultats de recherche seront bientôt mis à jour.",
         "cleared": "Site par défaut supprimé. Les résultats de recherche seront bientôt mis à jour."
       }
     }

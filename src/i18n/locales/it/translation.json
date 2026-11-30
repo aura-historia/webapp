@@ -5722,38 +5722,38 @@
       "locationsError": "Impossibile caricare le sedi.",
       "manageLocations": "Aggiungi o modifica sedi",
       "addLocation": "Aggiungi una sede",
-      "statements": "Dichiarazioni",
-      "stated": "dichiarato",
-      "notStated": "non dichiarato",
+      "statements": "Cosa vale",
+      "stated": "vale",
+      "notStated": "non vale",
       "edit": "Modifica",
-      "editAria": "Modifica le dichiarazioni di {{name}}",
+      "editAria": "Modifica cosa vale per {{name}}",
       "statement": {
-        "advertisedInventory": "Inventario offerto",
-        "businessAssociation": "Attività associata"
+        "advertisedInventory": "Oggetti offerti qui",
+        "businessAssociation": "Sede dell’azienda"
       },
       "effect": {
         "none": "Nessuna predefinita: gli annunci non ricevono geografia da questo fornitore.",
-        "inherits": "Gli annunci di questo fornitore prendono paese, regione e punto da questa sede.",
-        "noInventory": "Non colloca annunci: l’inventario offerto non è dichiarato, e un indirizzo commerciale da solo non mostra dove si trovano gli oggetti.",
+        "inherits": "Gli annunci di questo fornitore compaiono in questa sede quando si cerca per luogo.",
+        "noInventory": "Gli annunci non compaiono qui: è selezionato solo «L’azienda ha sede qui».",
         "retired": "Questa sede è dismessa e non fornisce geografia. Non è stato scelto nulla al suo posto: scegli un’altra sede o rimuovi la predefinita.",
         "unknown": "Lo stato della sede non è riconosciuto, quindi il suo effetto sulla geografia degli annunci non può essere mostrato."
       },
       "note": {
         "defaultTitle": "Sede predefinita",
-        "default": "Una delle sedi attive dell’organizzazione che lo gestisce. Gli annunci ne prendono paese, regione e punto solo se è dichiarato l’inventario offerto: gli oggetti sono offerti da lì.",
-        "businessTitle": "Un indirizzo commerciale non è inventario",
-        "business": "Un’attività associata dice dove opera l’azienda, non dove si trovano gli oggetti. Non viene scelto nulla al posto tuo; una sede dismessa resta finché non la cambi."
+        "default": "Una delle sedi attive dell’organizzazione che lo gestisce. Gli annunci vi compaiono solo se è selezionato «Gli oggetti sono offerti da qui».",
+        "businessTitle": "Un indirizzo commerciale non dice dove sono gli oggetti",
+        "business": "«L’azienda ha sede qui» registra solo l’indirizzo dell’azienda. Non viene scelto nulla al posto tuo; una sede dismessa resta finché non la cambi."
       },
       "dialog": {
         "eyebrow": "{{name}} · Sede predefinita",
         "assignTitle": "Imposta la sede predefinita",
         "replaceTitle": "Cambia la sede predefinita",
-        "applicabilityTitle": "Modifica l’applicabilità",
+        "applicabilityTitle": "Modifica cosa vale",
         "clearTitle": "Rimuovere la sede predefinita?",
         "clearRetiredTitle": "Rimuovere il riferimento dismesso?",
-        "assignLead": "Indica cosa rappresenta questa sede per {{name}}. Gli annunci ne prendono la geografia solo se è dichiarato l’inventario offerto.",
-        "replaceLead": "La nuova sede parte senza dichiarazioni: seleziona quelle valide. I risultati di ricerca si aggiornano poco dopo il salvataggio.",
-        "applicabilityLead": "Modifica cosa rappresenta la sede attuale. La sede resta la stessa.",
+        "assignLead": "Seleziona cosa vale per questa sede per {{name}}.",
+        "replaceLead": "Per la nuova sede non è ancora selezionato nulla: seleziona ciò che vale. I risultati di ricerca si aggiornano poco dopo il salvataggio.",
+        "applicabilityLead": "Modifica cosa vale per la sede attuale. La sede resta la stessa.",
         "clearLead": "{{name}} non avrà più una sede predefinita.",
         "clearRetiredLead": "{{name}} rimanda ancora a una sede dismessa.",
         "clearBody": "Gli annunci di questo fornitore perdono la geografia data da questa sede. Non viene scelta un’altra sede; puoi impostarne di nuovo una predefinita in qualsiasi momento.",
@@ -5764,23 +5764,25 @@
           "active": "Attiva",
           "retired": "Dismessa"
         },
-        "statementsLegend": "Cosa rappresenta questa sede",
-        "statementsHelp": "Due dichiarazioni separate. Seleziona ognuna che sia vera e indica il suo riferimento di prova.",
-        "advertisedInventoryDescription": "Gli oggetti di questo fornitore sono offerti da questa sede. Solo questa dichiarazione colloca gli annunci nella ricerca geografica.",
-        "businessAssociationDescription": "L’azienda dietro questo fornitore opera in questa sede. Da sola non colloca annunci.",
-        "evidenceLabel": "Riferimento di prova",
-        "advertisedInventoryHelp": "Dove è dichiarato, ad esempio una pagina che indica dove si trova il tuo inventario. Salvato come testo e mai aperto.",
-        "businessAssociationHelp": "Dove è dichiarato, ad esempio le tue note legali. Salvato come testo e mai aperto.",
-        "businessOnly": "Un indirizzo commerciale da solo non mostra dove vengono offerti gli oggetti. Senza inventario offerto, questa predefinita non colloca annunci nella ricerca geografica.",
-        "neither": "Senza alcuna dichiarazione, la predefinita registra solo la sede e non fornisce geografia agli annunci.",
-        "revision": "Revisione {{revision}}"
+        "statementsLegend": "Cosa vale per questa sede",
+        "statementsHelp": "Seleziona tutto ciò che vale. Possono valere entrambe.",
+        "advertisedInventoryDescription": "Gli annunci di questo fornitore compaiono in questa sede quando si cerca per luogo.",
+        "businessAssociationDescription": "Registra l’indirizzo dell’azienda. Da solo, non mostra annunci qui.",
+        "evidenceLabel": "Dove è indicato?",
+        "advertisedInventoryHelp": "Ad esempio, una pagina del tuo sito che mostra il tuo inventario.",
+        "businessAssociationHelp": "Ad esempio, le tue note legali.",
+        "businessOnly": "Se è selezionato solo «L’azienda ha sede qui», gli annunci non compaiono in questa sede.",
+        "neither": "Se non selezioni nulla, la sede viene salvata, ma gli annunci non vi compaiono.",
+        "revision": "Revisione {{revision}}",
+        "advertisedInventoryLabel": "Gli oggetti sono offerti da qui",
+        "businessAssociationLabel": "L’azienda ha sede qui"
       },
       "actions": {
         "cancel": "Annulla",
         "saving": "Salvataggio…",
         "assign": "Imposta sede predefinita",
         "replace": "Sostituisci sede",
-        "saveApplicability": "Salva applicabilità",
+        "saveApplicability": "Salva",
         "clear": "Rimuovi predefinita",
         "keepDraft": "Mantieni la mia bozza",
         "discardDraft": "Scarta la mia bozza",
@@ -5789,15 +5791,15 @@
       "stale": {
         "changed": "Questa predefinita è stata modificata altrove ed è ora alla revisione {{revision}}. Non è stato salvato nulla. Mantieni la bozza per salvarla sulla nuova versione, oppure scartala.",
         "clearChanged": "Questa predefinita è stata modificata altrove ed è ora alla revisione {{revision}}. Non è stato rimosso nulla. Usa la versione più recente per confermare di nuovo, oppure annulla.",
-        "applicabilityUnavailable": "La predefinita non rimanda più alla stessa sede attiva, quindi le sue dichiarazioni non si possono modificare qui. Scarta la bozza e controlla la versione più recente sulla scheda.",
+        "applicabilityUnavailable": "La predefinita non rimanda più alla stessa sede attiva, quindi qui non si può modificare cosa vale. Scarta la bozza e controlla la versione più recente sulla scheda.",
         "alreadyCleared": "La predefinita è già stata rimossa. Non c’è più nulla da rimuovere."
       },
-      "assignUnsupported": "La predefinita attuale contiene prove salvate che questa app non può mostrare. Cambiare sede le rimuove.",
-      "applicabilityUnsupported": "Alcune prove salvate non possono essere mostrate. Le dichiarazioni che lasci invariate le mantengono; modificare una dichiarazione le sostituisce.",
+      "assignUnsupported": "La predefinita attuale contiene dati salvati che questa app non può mostrare. Cambiare sede li rimuove.",
+      "applicabilityUnsupported": "Alcuni dati salvati non possono essere mostrati. Le voci che lasci invariate li mantengono; modificare una voce li sostituisce.",
       "noChanges": "Non ci sono modifiche da salvare.",
       "validation": {
-        "evidenceRequired": "Inserisci un riferimento di prova per questa dichiarazione.",
-        "evidenceInvalid": "Il riferimento di prova deve essere una sola riga di massimo 2048 byte UTF-8.",
+        "evidenceRequired": "Indica dove è dichiarato.",
+        "evidenceInvalid": "Usa una sola riga di massimo 2048 byte.",
         "locationInactive": "La sede scelta non è più attiva. Chiudi questa finestra e scegli un’altra sede."
       },
       "errors": {
@@ -5805,7 +5807,7 @@
         "missing": "Questo fornitore non è più disponibile per il tuo account.",
         "locationUnavailable": "La sede scelta non è più attiva o non appartiene all’organizzazione che gestisce questo fornitore. Le sedi attuali sono state caricate; scegli di nuovo.",
         "conflict": "La predefinita è cambiata o la sede scelta non è più attiva. La versione più recente è stata caricata; controllala prima di riprovare.",
-        "invalid": "Controlla i riferimenti di prova e riprova.",
+        "invalid": "Controlla i campi «Dove è indicato?» e riprova.",
         "unavailable": "Le sedi predefinite non sono temporaneamente disponibili. Riprova tra poco.",
         "requestFailed": "Impossibile completare la richiesta. Riprova."
       },
@@ -5814,7 +5816,7 @@
       "success": {
         "assigned": "Sede predefinita impostata. I risultati di ricerca si aggiorneranno a breve.",
         "replaced": "Sede predefinita sostituita. I risultati di ricerca si aggiorneranno a breve.",
-        "applicability": "Applicabilità salvata. I risultati di ricerca si aggiorneranno a breve.",
+        "applicability": "Salvato. I risultati di ricerca si aggiorneranno a breve.",
         "cleared": "Sede predefinita rimossa. I risultati di ricerca si aggiorneranno a breve."
       }
     }

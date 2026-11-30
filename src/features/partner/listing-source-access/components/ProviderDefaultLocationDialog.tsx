@@ -745,7 +745,7 @@ function StatementFields({
                             />
                             <div className="flex flex-col gap-1">
                                 <label htmlFor={id} className="cursor-pointer text-sm font-medium">
-                                    {t(`partnerListingSources.defaultLocation.statement.${key}`)}
+                                    {t(`partnerListingSources.defaultLocation.dialog.${key}Label`)}
                                 </label>
                                 <span
                                     id={`${id}-description`}

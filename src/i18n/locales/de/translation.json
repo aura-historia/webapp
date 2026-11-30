@@ -2706,38 +2706,38 @@
       "locationsError": "Die Standorte konnten nicht geladen werden.",
       "manageLocations": "Standorte hinzufügen oder ändern",
       "addLocation": "Standort hinzufügen",
-      "statements": "Angaben",
-      "stated": "angegeben",
-      "notStated": "nicht angegeben",
+      "statements": "Was zutrifft",
+      "stated": "trifft zu",
+      "notStated": "trifft nicht zu",
       "edit": "Bearbeiten",
-      "editAria": "Angaben für {{name}} bearbeiten",
+      "editAria": "Bearbeiten, was für {{name}} zutrifft",
       "statement": {
-        "advertisedInventory": "Angebotener Bestand",
-        "businessAssociation": "Verbundenes Geschäft"
+        "advertisedInventory": "Objekte hier angeboten",
+        "businessAssociation": "Unternehmenssitz"
       },
       "effect": {
         "none": "Kein Standard: Angebote erhalten von diesem Anbieter keine Geografie.",
-        "inherits": "Angebote dieses Anbieters übernehmen Land, Region und Punkt von diesem Standort.",
-        "noInventory": "Verortet keine Angebote: Angebotener Bestand ist nicht angegeben, und eine Geschäftsadresse allein zeigt nicht, wo sich Objekte befinden.",
+        "inherits": "Angebote dieses Anbieters werden bei der Suche nach Ort an diesem Standort angezeigt.",
+        "noInventory": "Angebote werden hier nicht angezeigt: Nur „Das Unternehmen hat hier seinen Sitz“ ist ausgewählt.",
         "retired": "Dieser Standort ist stillgelegt und liefert keine Geografie. Es wurde nichts an seiner Stelle gewählt: Wählen Sie einen anderen Standort oder entfernen Sie den Standard.",
         "unknown": "Der Status des Standorts ist unbekannt, daher lässt sich seine Wirkung auf die Angebotsgeografie nicht anzeigen."
       },
       "note": {
         "defaultTitle": "Standardstandort",
-        "default": "Einer der aktiven Standorte der betreibenden Organisation. Angebote übernehmen Land, Region und Punkt nur, wenn angebotener Bestand angegeben ist: Die Objekte werden von dort angeboten.",
-        "businessTitle": "Eine Geschäftsadresse ist kein Bestand",
-        "business": "Ein verbundenes Geschäft sagt, wo das Unternehmen tätig ist, nicht wo sich Objekte befinden. Es wird nichts für Sie gewählt; ein stillgelegter Standort bleibt, bis Sie ihn ändern."
+        "default": "Einer der aktiven Standorte der betreibenden Organisation. Angebote werden dort nur angezeigt, wenn „Objekte werden von hier angeboten“ ausgewählt ist.",
+        "businessTitle": "Eine Geschäftsadresse zeigt nicht, wo Objekte sind",
+        "business": "„Das Unternehmen hat hier seinen Sitz“ hält nur die Geschäftsadresse fest. Es wird nichts für Sie gewählt; ein stillgelegter Standort bleibt, bis Sie ihn ändern."
       },
       "dialog": {
         "eyebrow": "{{name}} · Standardstandort",
         "assignTitle": "Standardstandort festlegen",
         "replaceTitle": "Standardstandort ändern",
-        "applicabilityTitle": "Geltung bearbeiten",
+        "applicabilityTitle": "Bearbeiten, was zutrifft",
         "clearTitle": "Standardstandort entfernen?",
         "clearRetiredTitle": "Stillgelegten Verweis entfernen?",
-        "assignLead": "Geben Sie an, wofür dieser Standort bei {{name}} steht. Angebote übernehmen seine Geografie nur, wenn angebotener Bestand angegeben ist.",
-        "replaceLead": "Der neue Standort beginnt ohne Angaben: Wählen Sie die zutreffenden aus. Suchergebnisse werden kurz nach dem Speichern aktualisiert.",
-        "applicabilityLead": "Ändern Sie, wofür der aktuelle Standort steht. Der Standort bleibt derselbe.",
+        "assignLead": "Wählen Sie aus, was für {{name}} auf diesen Standort zutrifft.",
+        "replaceLead": "Für den neuen Standort ist noch nichts ausgewählt: Wählen Sie aus, was zutrifft. Suchergebnisse werden kurz nach dem Speichern aktualisiert.",
+        "applicabilityLead": "Ändern Sie, was auf den aktuellen Standort zutrifft. Der Standort bleibt derselbe.",
         "clearLead": "{{name}} hat dann keinen Standardstandort.",
         "clearRetiredLead": "{{name}} verweist noch auf einen stillgelegten Standort.",
         "clearBody": "Angebote dieses Anbieters verlieren die Geografie dieses Standorts. Es wird kein anderer Standort gewählt; Sie können jederzeit wieder einen Standard festlegen.",
@@ -2748,23 +2748,25 @@
           "active": "Aktiv",
           "retired": "Stillgelegt"
         },
-        "statementsLegend": "Wofür dieser Standort steht",
-        "statementsHelp": "Zwei getrennte Angaben. Wählen Sie jede zutreffende aus und nennen Sie jeweils einen eigenen Nachweis.",
-        "advertisedInventoryDescription": "Die Objekte dieses Anbieters werden von diesem Standort aus angeboten. Nur diese Angabe verortet Angebote in der geografischen Suche.",
-        "businessAssociationDescription": "Das Unternehmen hinter diesem Anbieter ist an diesem Standort tätig. Allein verortet das keine Angebote.",
-        "evidenceLabel": "Nachweis",
-        "advertisedInventoryHelp": "Wo das angegeben ist, etwa eine Seite, die nennt, wo sich Ihr Bestand befindet. Wird als Text gespeichert und nie geöffnet.",
-        "businessAssociationHelp": "Wo das angegeben ist, etwa Ihr Impressum. Wird als Text gespeichert und nie geöffnet.",
-        "businessOnly": "Eine Geschäftsadresse allein zeigt nicht, wo Objekte angeboten werden. Ohne angebotenen Bestand verortet dieser Standard keine Angebote in der geografischen Suche.",
-        "neither": "Ohne beide Angaben hält der Standard nur den Standort fest und liefert keine Angebotsgeografie.",
-        "revision": "Revision {{revision}}"
+        "statementsLegend": "Was trifft auf diesen Standort zu?",
+        "statementsHelp": "Wählen Sie alles aus, was zutrifft. Beides kann zutreffen.",
+        "advertisedInventoryDescription": "Angebote dieses Anbieters werden bei der Suche nach Ort an diesem Standort angezeigt.",
+        "businessAssociationDescription": "Hält die Geschäftsadresse fest. Allein werden Angebote hier nicht angezeigt.",
+        "evidenceLabel": "Wo steht das?",
+        "advertisedInventoryHelp": "Zum Beispiel eine Seite Ihrer Website, die Ihren Bestand zeigt.",
+        "businessAssociationHelp": "Zum Beispiel Ihr Impressum.",
+        "businessOnly": "Ist nur „Das Unternehmen hat hier seinen Sitz“ ausgewählt, werden Angebote hier nicht angezeigt.",
+        "neither": "Ist nichts ausgewählt, wird der Standort gespeichert, Angebote werden dort aber nicht angezeigt.",
+        "revision": "Revision {{revision}}",
+        "advertisedInventoryLabel": "Objekte werden von hier angeboten",
+        "businessAssociationLabel": "Das Unternehmen hat hier seinen Sitz"
       },
       "actions": {
         "cancel": "Abbrechen",
         "saving": "Wird gespeichert…",
         "assign": "Standardstandort festlegen",
         "replace": "Standort ersetzen",
-        "saveApplicability": "Geltung speichern",
+        "saveApplicability": "Speichern",
         "clear": "Standard entfernen",
         "keepDraft": "Meinen Entwurf behalten",
         "discardDraft": "Meinen Entwurf verwerfen",
@@ -2773,15 +2775,15 @@
       "stale": {
         "changed": "Dieser Standard wurde an anderer Stelle geändert und hat jetzt Revision {{revision}}. Es wurde nichts gespeichert. Behalten Sie Ihren Entwurf, um ihn über die neue Fassung zu speichern, oder verwerfen Sie ihn.",
         "clearChanged": "Dieser Standard wurde an anderer Stelle geändert und hat jetzt Revision {{revision}}. Es wurde nichts entfernt. Verwenden Sie die neueste Fassung, um erneut zu bestätigen, oder brechen Sie ab.",
-        "applicabilityUnavailable": "Der Standard verweist nicht mehr auf denselben aktiven Standort, daher lassen sich seine Angaben hier nicht ändern. Verwerfen Sie Ihren Entwurf und prüfen Sie die neueste Fassung auf der Karte.",
+        "applicabilityUnavailable": "Der Standard verweist nicht mehr auf denselben aktiven Standort, daher lässt sich hier nicht ändern, was zutrifft. Verwerfen Sie Ihren Entwurf und prüfen Sie die neueste Fassung auf der Karte.",
         "alreadyCleared": "Der Standard wurde bereits entfernt. Es gibt nichts mehr zu entfernen."
       },
-      "assignUnsupported": "Der aktuelle Standard enthält gespeicherte Nachweise, die diese App nicht anzeigen kann. Ein Standortwechsel entfernt sie.",
-      "applicabilityUnsupported": "Einige gespeicherte Nachweise können nicht angezeigt werden. Unveränderte Angaben behalten sie; eine geänderte Angabe ersetzt sie.",
+      "assignUnsupported": "Der aktuelle Standard enthält gespeicherte Angaben, die diese App nicht anzeigen kann. Ein Standortwechsel entfernt sie.",
+      "applicabilityUnsupported": "Einige gespeicherte Angaben können nicht angezeigt werden. Unveränderte Punkte behalten sie; ein geänderter Punkt ersetzt sie.",
       "noChanges": "Es gibt keine Änderungen zu speichern.",
       "validation": {
-        "evidenceRequired": "Geben Sie einen Nachweis für diese Angabe ein.",
-        "evidenceInvalid": "Der Nachweis muss eine einzelne Zeile mit höchstens 2048 UTF-8-Bytes sein.",
+        "evidenceRequired": "Geben Sie an, wo das steht.",
+        "evidenceInvalid": "Verwenden Sie eine einzelne Zeile mit höchstens 2048 Bytes.",
         "locationInactive": "Der gewählte Standort ist nicht mehr aktiv. Schließen Sie diesen Dialog und wählen Sie einen anderen Standort."
       },
       "errors": {
@@ -2789,7 +2791,7 @@
         "missing": "Dieser Anbieter ist für Ihr Konto nicht mehr verfügbar.",
         "locationUnavailable": "Der gewählte Standort ist nicht mehr aktiv oder gehört nicht zum Betreiber dieses Anbieters. Die aktuellen Standorte wurden geladen; wählen Sie erneut.",
         "conflict": "Der Standard wurde geändert oder der gewählte Standort ist nicht mehr aktiv. Die neueste Fassung wurde geladen; prüfen Sie sie, bevor Sie es erneut versuchen.",
-        "invalid": "Prüfen Sie die Nachweise und versuchen Sie es erneut.",
+        "invalid": "Prüfen Sie die Felder „Wo steht das?“ und versuchen Sie es erneut.",
         "unavailable": "Standardstandorte sind vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze erneut.",
         "requestFailed": "Die Anfrage konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut."
       },
@@ -2798,7 +2800,7 @@
       "success": {
         "assigned": "Standardstandort festgelegt. Suchergebnisse werden in Kürze aktualisiert.",
         "replaced": "Standardstandort ersetzt. Suchergebnisse werden in Kürze aktualisiert.",
-        "applicability": "Geltung gespeichert. Suchergebnisse werden in Kürze aktualisiert.",
+        "applicability": "Gespeichert. Suchergebnisse werden in Kürze aktualisiert.",
         "cleared": "Standardstandort entfernt. Suchergebnisse werden in Kürze aktualisiert."
       }
     }

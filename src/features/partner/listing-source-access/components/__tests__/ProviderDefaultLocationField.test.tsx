@@ -174,7 +174,7 @@ describe("ProviderDefaultLocationField", () => {
 
         await user.click(
             within(dialog).getByRole("checkbox", {
-                name: new RegExp(t(`${KEY}.statement.advertisedInventory`)),
+                name: new RegExp(t(`${KEY}.dialog.advertisedInventoryLabel`)),
             }),
         );
         await user.click(within(dialog).getByRole("button", { name: t(`${KEY}.actions.assign`) }));
@@ -217,7 +217,7 @@ describe("ProviderDefaultLocationField", () => {
         });
         await user.click(
             within(dialog).getByRole("checkbox", {
-                name: new RegExp(t(`${KEY}.statement.businessAssociation`)),
+                name: new RegExp(t(`${KEY}.dialog.businessAssociationLabel`)),
             }),
         );
         expect(within(dialog).getByText(t(`${KEY}.dialog.businessOnly`))).toBeInTheDocument();
@@ -249,7 +249,7 @@ describe("ProviderDefaultLocationField", () => {
         });
         await user.click(
             within(dialog).getByRole("checkbox", {
-                name: new RegExp(t(`${KEY}.statement.advertisedInventory`)),
+                name: new RegExp(t(`${KEY}.dialog.advertisedInventoryLabel`)),
             }),
         );
         const [inventoryEvidence] = within(dialog).getAllByLabelText(

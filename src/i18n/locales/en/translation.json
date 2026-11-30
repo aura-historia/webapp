@@ -2706,38 +2706,38 @@
       "locationsError": "The locations could not be loaded.",
       "manageLocations": "Add or change locations",
       "addLocation": "Add a location",
-      "statements": "Statements",
-      "stated": "stated",
-      "notStated": "not stated",
+      "statements": "What applies",
+      "stated": "applies",
+      "notStated": "does not apply",
       "edit": "Edit",
-      "editAria": "Edit statements for {{name}}",
+      "editAria": "Edit what applies to {{name}}",
       "statement": {
-        "advertisedInventory": "Advertised inventory",
-        "businessAssociation": "Associated business"
+        "advertisedInventory": "Objects offered here",
+        "businessAssociation": "Business based here"
       },
       "effect": {
         "none": "No default: listings get no geography from this provider.",
-        "inherits": "Listings from this provider take their country, region and point from this location.",
-        "noInventory": "Places no listings: advertised inventory is not stated, and a business address alone does not show where objects are.",
+        "inherits": "Listings from this provider are shown at this location when people search by place.",
+        "noInventory": "Listings are not shown here: only “The business is based here” is ticked.",
         "retired": "This location is retired and supplies no geography. Nothing was chosen in its place: choose another location or clear the default.",
         "unknown": "The location's status is not recognized, so its effect on listing geography cannot be shown."
       },
       "note": {
         "defaultTitle": "Default location",
-        "default": "One of the operating organization's active locations. Listings take their country, region and point from it only when advertised inventory is stated: the objects are offered from there.",
-        "businessTitle": "A business address is not inventory",
-        "business": "An associated business says where the business operates, not where objects are. Nothing is chosen for you; a retired location stays until you change it."
+        "default": "One of the operating organization's active locations. Listings are shown there only when “Objects are offered here” is ticked.",
+        "businessTitle": "A business address is not where objects are",
+        "business": "“The business is based here” records the business address only. Nothing is chosen for you; a retired location stays until you change it."
       },
       "dialog": {
         "eyebrow": "{{name}} · Default location",
         "assignTitle": "Set the default location",
         "replaceTitle": "Change the default location",
-        "applicabilityTitle": "Edit applicability",
+        "applicabilityTitle": "Edit what applies",
         "clearTitle": "Clear the default location?",
         "clearRetiredTitle": "Clear the retired reference?",
-        "assignLead": "Say what this location stands for for {{name}}. Listings take geography from it only when advertised inventory is stated.",
-        "replaceLead": "The new location starts without statements: check the ones that apply to it. Search results update a short time after you save.",
-        "applicabilityLead": "Change what the current location stands for. The location stays the same.",
+        "assignLead": "Tick what applies to this location for {{name}}.",
+        "replaceLead": "Nothing is ticked for the new location yet: tick what applies. Search results update shortly after you save.",
+        "applicabilityLead": "Change what applies to the current location. The location stays the same.",
         "clearLead": "{{name}} will have no default location.",
         "clearRetiredLead": "{{name}} still points to a retired location.",
         "clearBody": "Listings from this provider lose the geography this location gave them. No other location is chosen; you can set a default again at any time.",
@@ -2748,23 +2748,25 @@
           "active": "Active",
           "retired": "Retired"
         },
-        "statementsLegend": "What this location stands for",
-        "statementsHelp": "Two separate statements. Check each one that is true and give its own evidence reference.",
-        "advertisedInventoryDescription": "The objects this provider lists are offered from this location. Only this places listings in geographic search.",
-        "businessAssociationDescription": "The business behind this provider operates at this location. On its own it places no listings.",
-        "evidenceLabel": "Evidence reference",
-        "advertisedInventoryHelp": "Where this is stated, such as a page that names where your stock is. Stored as text and never opened.",
-        "businessAssociationHelp": "Where this is stated, such as your legal notice. Stored as text and never opened.",
-        "businessOnly": "A business address alone does not show where objects are offered. Without advertised inventory, this default places no listings in geographic search.",
-        "neither": "With neither statement, the default only records the location and supplies no listing geography.",
-        "revision": "Revision {{revision}}"
+        "statementsLegend": "What applies to this location",
+        "statementsHelp": "Tick everything that applies. Both can be true.",
+        "advertisedInventoryDescription": "Listings from this provider are shown at this location when people search by place.",
+        "businessAssociationDescription": "Records the business address. On its own, listings are not shown here.",
+        "evidenceLabel": "Where is this stated?",
+        "advertisedInventoryHelp": "For example, a page on your website that shows your stock.",
+        "businessAssociationHelp": "For example, your legal notice.",
+        "businessOnly": "With only “The business is based here” ticked, listings are not shown at this location.",
+        "neither": "With nothing ticked, the location is saved but listings are not shown there.",
+        "revision": "Revision {{revision}}",
+        "advertisedInventoryLabel": "Objects are offered here",
+        "businessAssociationLabel": "The business is based here"
       },
       "actions": {
         "cancel": "Cancel",
         "saving": "Saving…",
         "assign": "Set default location",
         "replace": "Replace location",
-        "saveApplicability": "Save applicability",
+        "saveApplicability": "Save",
         "clear": "Clear default",
         "keepDraft": "Keep my draft",
         "discardDraft": "Discard my draft",
@@ -2773,15 +2775,15 @@
       "stale": {
         "changed": "This default was changed elsewhere and is now revision {{revision}}. Nothing was saved. Keep your draft to save it over the new version, or discard it.",
         "clearChanged": "This default was changed elsewhere and is now revision {{revision}}. Nothing was cleared. Use the latest version to confirm again, or cancel.",
-        "applicabilityUnavailable": "The default no longer points to the same active location, so its statements cannot be changed here. Discard your draft and review the latest version on the card.",
+        "applicabilityUnavailable": "The default no longer points to the same active location, so what applies can't be changed here. Discard your draft and check the latest version on the card.",
         "alreadyCleared": "The default has already been cleared. There is nothing left to clear."
       },
-      "assignUnsupported": "The current default has stored evidence this app cannot display. Changing the location removes it.",
-      "applicabilityUnsupported": "Some stored evidence cannot be displayed. Statements you leave unchanged keep it; changing a statement replaces it.",
+      "assignUnsupported": "The current default has saved sources this app can't display. Changing the location removes them.",
+      "applicabilityUnsupported": "Some saved sources can't be displayed. Items you leave unchanged keep them; changing an item replaces them.",
       "noChanges": "There are no changes to save.",
       "validation": {
-        "evidenceRequired": "Enter an evidence reference for this statement.",
-        "evidenceInvalid": "The evidence reference must be a single line of 2048 UTF-8 bytes or fewer.",
+        "evidenceRequired": "Enter where this is stated.",
+        "evidenceInvalid": "Use a single line of at most 2048 bytes.",
         "locationInactive": "The chosen location is no longer active. Close this dialog and choose another location."
       },
       "errors": {
@@ -2789,7 +2791,7 @@
         "missing": "This provider is no longer available to your account.",
         "locationUnavailable": "The chosen location is no longer active, or does not belong to this provider's operator. The current locations have been loaded; choose again.",
         "conflict": "The default changed, or the chosen location is no longer active. The latest version has been loaded; review it before trying again.",
-        "invalid": "Check the evidence references, then try again.",
+        "invalid": "Check the “Where is this stated?” fields, then try again.",
         "unavailable": "Default locations are temporarily unavailable. Please try again shortly.",
         "requestFailed": "The request could not be completed. Please try again."
       },
@@ -2798,7 +2800,7 @@
       "success": {
         "assigned": "Default location set. Search results update shortly.",
         "replaced": "Default location replaced. Search results update shortly.",
-        "applicability": "Applicability saved. Search results update shortly.",
+        "applicability": "Saved. Search results update shortly.",
         "cleared": "Default location cleared. Search results update shortly."
       }
     }

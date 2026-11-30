@@ -145,7 +145,9 @@ describe("granted-source portfolio", () => {
         ];
         await renderSection();
 
-        expect(screen.getByText("Eine Geschäftsadresse ist kein Bestand")).toBeInTheDocument();
+        expect(
+            screen.getByText("Eine Geschäftsadresse zeigt nicht, wo Objekte sind"),
+        ).toBeInTheDocument();
         const [card] = providerCards();
         expect(within(card).getByTestId("default-location")).toHaveTextContent(
             "Aurora Antiques · pty_11bczr8va9ek4abckdkrqda538 · user-1",
