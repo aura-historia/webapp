@@ -2675,7 +2675,7 @@
     "loading": "Loading providers you can access.",
     "loadError": "Provider access could not be verified. Access may have changed. Please try again.",
     "heading": "Your <em>providers.</em>",
-    "lead": "The providers your account can send listings for. Use a provider's ID in the API or when you connect your shop.",
+    "lead": "The providers your account can send listings for. Use a provider's ID in the API or when you connect your shop, and choose the location its listings belong to.",
     "applyForAnother": "Apply for another provider",
     "withAccess": "With access",
     "count_one": "{{count}} provider",
@@ -2688,11 +2688,120 @@
     "idCopied": "Provider ID copied.",
     "idCopyError": "The provider ID could not be copied. Select it and copy it manually.",
     "publicPage": "Public page",
-    "accessNote": "Access is not ownership: being listed here does not make you the provider's owner or partner, and does not let you edit its details.",
+    "accessNote": "Access is not ownership: being listed here does not make you the provider's owner or partner, and does not let you edit its details. Setting a default location also needs membership in the operating organization's partnership.",
     "loadErrorHeading": "Access could not be <em>verified.</em>",
     "emptyHeading": "No providers <em>yet.</em>",
     "emptyDescription": "You have no access to a provider yet. An earlier grant may have been revoked.",
-    "viewApplications": "View applications"
+    "viewApplications": "View applications",
+    "defaultLocation": {
+      "label": "Default location",
+      "loading": "Loading the default location.",
+      "loadError": "The default location could not be loaded.",
+      "choose": "Choose a location",
+      "retiredLabel": "{{label}} · Retired",
+      "locationUnavailable": "Location details not loaded",
+      "menuTitle": "Active locations",
+      "menuAria": "Default location for {{name}}",
+      "noDefault": "No default location",
+      "locationsError": "The locations could not be loaded.",
+      "manageLocations": "Add or change locations",
+      "addLocation": "Add a location",
+      "statements": "Statements",
+      "stated": "stated",
+      "notStated": "not stated",
+      "edit": "Edit",
+      "editAria": "Edit statements for {{name}}",
+      "statement": {
+        "advertisedInventory": "Advertised inventory",
+        "businessAssociation": "Associated business"
+      },
+      "effect": {
+        "none": "No default: listings get no geography from this provider.",
+        "inherits": "Listings from this provider take their country, region and point from this location.",
+        "noInventory": "Places no listings: advertised inventory is not stated, and a business address alone does not show where objects are.",
+        "retired": "This location is retired and supplies no geography. Nothing was chosen in its place: choose another location or clear the default.",
+        "unknown": "The location's status is not recognized, so its effect on listing geography cannot be shown."
+      },
+      "note": {
+        "defaultTitle": "Default location",
+        "default": "One of the operating organization's active locations. Listings take their country, region and point from it only when advertised inventory is stated: the objects are offered from there.",
+        "businessTitle": "A business address is not inventory",
+        "business": "An associated business says where the business operates, not where objects are. Nothing is chosen for you; a retired location stays until you change it."
+      },
+      "dialog": {
+        "eyebrow": "{{name}} · Default location",
+        "assignTitle": "Set the default location",
+        "replaceTitle": "Change the default location",
+        "applicabilityTitle": "Edit applicability",
+        "clearTitle": "Clear the default location?",
+        "clearRetiredTitle": "Clear the retired reference?",
+        "assignLead": "Say what this location stands for for {{name}}. Listings take geography from it only when advertised inventory is stated.",
+        "replaceLead": "The new location starts without statements: check the ones that apply to it. Search results update a short time after you save.",
+        "applicabilityLead": "Change what the current location stands for. The location stays the same.",
+        "clearLead": "{{name}} will have no default location.",
+        "clearRetiredLead": "{{name}} still points to a retired location.",
+        "clearBody": "Listings from this provider lose the geography this location gave them. No other location is chosen; you can set a default again at any time.",
+        "clearRetiredBody": "The retired location already supplies no geography. Clearing removes the reference; no other location is chosen.",
+        "chosen": "Chosen location",
+        "current": "Current location",
+        "status": {
+          "active": "Active",
+          "retired": "Retired"
+        },
+        "statementsLegend": "What this location stands for",
+        "statementsHelp": "Two separate statements. Check each one that is true and give its own evidence reference.",
+        "advertisedInventoryDescription": "The objects this provider lists are offered from this location. Only this places listings in geographic search.",
+        "businessAssociationDescription": "The business behind this provider operates at this location. On its own it places no listings.",
+        "evidenceLabel": "Evidence reference",
+        "advertisedInventoryHelp": "Where this is stated, such as a page that names where your stock is. Stored as text and never opened.",
+        "businessAssociationHelp": "Where this is stated, such as your legal notice. Stored as text and never opened.",
+        "businessOnly": "A business address alone does not show where objects are offered. Without advertised inventory, this default places no listings in geographic search.",
+        "neither": "With neither statement, the default only records the location and supplies no listing geography.",
+        "revision": "Revision {{revision}}"
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "saving": "Saving…",
+        "assign": "Set default location",
+        "replace": "Replace location",
+        "saveApplicability": "Save applicability",
+        "clear": "Clear default",
+        "keepDraft": "Keep my draft",
+        "discardDraft": "Discard my draft",
+        "reviewLatest": "Use the latest version"
+      },
+      "stale": {
+        "changed": "This default was changed elsewhere and is now revision {{revision}}. Nothing was saved. Keep your draft to save it over the new version, or discard it.",
+        "clearChanged": "This default was changed elsewhere and is now revision {{revision}}. Nothing was cleared. Use the latest version to confirm again, or cancel.",
+        "applicabilityUnavailable": "The default no longer points to the same active location, so its statements cannot be changed here. Discard your draft and review the latest version on the card.",
+        "alreadyCleared": "The default has already been cleared. There is nothing left to clear."
+      },
+      "assignUnsupported": "The current default has stored evidence this app cannot display. Changing the location removes it.",
+      "applicabilityUnsupported": "Some stored evidence cannot be displayed. Statements you leave unchanged keep it; changing a statement replaces it.",
+      "noChanges": "There are no changes to save.",
+      "validation": {
+        "evidenceRequired": "Enter an evidence reference for this statement.",
+        "evidenceInvalid": "The evidence reference must be a single line of 2048 UTF-8 bytes or fewer.",
+        "locationInactive": "The chosen location is no longer active. Close this dialog and choose another location."
+      },
+      "errors": {
+        "forbidden": "You can't set this provider's default location. That needs membership in the operating organization's partnership as well as access to the provider.",
+        "missing": "This provider is no longer available to your account.",
+        "locationUnavailable": "The chosen location is no longer active, or does not belong to this provider's operator. The current locations have been loaded; choose again.",
+        "conflict": "The default changed, or the chosen location is no longer active. The latest version has been loaded; review it before trying again.",
+        "invalid": "Check the evidence references, then try again.",
+        "unavailable": "Default locations are temporarily unavailable. Please try again shortly.",
+        "requestFailed": "The request could not be completed. Please try again."
+      },
+      "accessEndedHeading": "You can no longer <em>set this default.</em>",
+      "accessEndedDescription": "Your access to this provider or to the organization's partnership has ended. The default shown before has been removed from this page.",
+      "success": {
+        "assigned": "Default location set. Search results update shortly.",
+        "replaced": "Default location replaced. Search results update shortly.",
+        "applicability": "Applicability saved. Search results update shortly.",
+        "cleared": "Default location cleared. Search results update shortly."
+      }
+    }
   },
   "ownListingSources": {
     "moreAvailable": "More providers are available. This list is not complete yet.",

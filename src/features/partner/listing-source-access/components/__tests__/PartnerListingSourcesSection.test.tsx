@@ -19,7 +19,12 @@ const state = vi.hoisted(() => ({
     loadMore: vi.fn(),
     retry: vi.fn(),
 }));
-const auth = vi.hoisted(() => ({ isAuthenticated: true, isResolved: true }));
+const auth = vi.hoisted(
+    (): { isAuthenticated: boolean; isResolved: boolean; user?: { userId: string } } => ({
+        isAuthenticated: true,
+        isResolved: true,
+    }),
+);
 const useSources = vi.hoisted(() => vi.fn());
 vi.mock("@/features/partner/common/api/useOwnListingSources.ts", () => ({
     useOwnListingSources: useSources,
@@ -28,6 +33,19 @@ vi.mock("@/features/authentication/hooks/useResolvedAuth.ts", () => ({
     useResolvedAuth: () => auth,
 }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+vi.mock("../ProviderDefaultLocationField.tsx", () => ({
+    ProviderDefaultLocationField: ({
+        source,
+        viewerCacheKey,
+    }: {
+        source: { name: string; operatorPartyId?: string };
+        viewerCacheKey: string;
+    }) => (
+        <p data-testid="default-location">
+            {source.name} · {source.operatorPartyId} · {viewerCacheKey}
+        </p>
+    ),
+}));
 
 const EMPTY_HEADING = "Noch keine Anbieter.";
 const EMPTY_MESSAGE =
@@ -63,6 +81,7 @@ describe("granted-source portfolio", () => {
         vi.clearAllMocks();
         auth.isAuthenticated = true;
         auth.isResolved = true;
+        auth.user = undefined;
         state.sources = [
             {
                 listingSourceId: "ls_dealer",
@@ -112,6 +131,25 @@ describe("granted-source portfolio", () => {
         expect(within(card).queryByRole("img")).not.toBeInTheDocument();
         expect(screen.getByText(/Zugriff ist kein Eigentum/)).toBeInTheDocument();
         expect(screen.queryByText(/Diese Liste ist/)).not.toBeInTheDocument();
+    });
+
+    it("explains default locations and gives each card its field once the viewer is known", async () => {
+        auth.user = { userId: "user-1" };
+        state.sources = [
+            {
+                listingSourceId: "ls_dealer",
+                listingSourceSlugId: "dealer",
+                name: "Aurora Antiques",
+                operatorPartyId: "pty_11bczr8va9ek4abckdkrqda538",
+            } as (typeof state.sources)[number],
+        ];
+        await renderSection();
+
+        expect(screen.getByText("Eine Geschäftsadresse ist kein Bestand")).toBeInTheDocument();
+        const [card] = providerCards();
+        expect(within(card).getByTestId("default-location")).toHaveTextContent(
+            "Aurora Antiques · pty_11bczr8va9ek4abckdkrqda538 · user-1",
+        );
     });
 
     it("copies a provider ID", async () => {

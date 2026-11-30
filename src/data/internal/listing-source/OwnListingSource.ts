@@ -1,10 +1,17 @@
 import type { AdministeredListingSourceData, AdministeredListingSourcesPageData } from "@/client";
+import { isPartyId } from "@/data/internal/party/ManagedParty.ts";
 
 /** A currently granted source reference, without ownership or metadata-edit permission. */
 export interface OwnListingSource {
     readonly listingSourceId: string;
     readonly listingSourceSlugId: string;
     readonly name: string;
+    /**
+     * The Party that operates the source; its active locations are the source's selectable default
+     * locations. Context only: the source-default endpoints decide authority. Absent when the
+     * response carries no valid Party ID.
+     */
+    readonly operatorPartyId?: string;
 }
 
 /** One page of granted sources. */
@@ -19,6 +26,7 @@ export function mapToOwnListingSource(data: AdministeredListingSourceData): OwnL
         listingSourceId: data.listingSourceId,
         listingSourceSlugId: data.listingSourceSlugId,
         name: data.name,
+        ...(isPartyId(data.operatorPartyId) ? { operatorPartyId: data.operatorPartyId } : {}),
     };
 }
 
