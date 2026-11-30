@@ -10,7 +10,7 @@ import {
     type AdminMarkTone,
 } from "@/features/admin/common/components/AdminStatusMark.tsx";
 import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
-import { AdminConfirmDialog } from "@/features/admin/party-management/components/AdminConfirmDialog.tsx";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 import { cn, formatShortDate } from "@/lib/utils.ts";
 import { type PartyLocationScope, useSetPartyLocationLifecycle } from "../api/usePartyLocations.ts";
 import {
@@ -269,7 +269,7 @@ export function PartyLocationCard({
                 </p>
             )}
 
-            <AdminConfirmDialog
+            <ConfirmDialog
                 open={confirmOpen}
                 onOpenChange={setConfirmOpen}
                 tone={retiring ? "danger" : "primary"}

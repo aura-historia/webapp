@@ -17,7 +17,7 @@ import {
     useAdminParty,
     useDeleteAdminParty,
 } from "../api/useAdminParties.ts";
-import { AdminConfirmDialog } from "../components/AdminConfirmDialog.tsx";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 import { AdminPartyFormDialog } from "../components/AdminPartyFormDialog.tsx";
 import { AdminPartyLocationAccessSection } from "../components/AdminPartyLocationAccessSection.tsx";
 import { formatAdminTimestamp } from "../lib/adminDates.ts";
@@ -222,7 +222,7 @@ function PartyHeader({
                 open={editing}
                 onOpenChange={setEditing}
             />
-            <AdminConfirmDialog
+            <ConfirmDialog
                 open={confirmingDelete}
                 onOpenChange={setConfirmingDelete}
                 title={t("adminParties.page.deleteTitle", { name: party.name })}

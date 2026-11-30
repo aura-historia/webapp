@@ -1,16 +1,7 @@
 import { Trans, useTranslation } from "react-i18next";
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from "@/components/ui/dialog.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useDeleteAllNotifications } from "@/features/notification-center/api/useDeleteAllNotifications.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 
 type Props = {
     readonly open: boolean;
@@ -25,45 +16,21 @@ export function DeleteAllNotificationsDialog({ open, onOpenChange }: Props) {
     const handleDelete = () => deleteAll(undefined, { onSuccess: () => onOpenChange(false) });
 
     return (
-        <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-            <DialogContent
-                role="alertdialog"
-                showCloseButton={false}
-                className="gap-5 rounded-panel border-0 bg-surface-raised p-7 text-ink shadow-menu sm:max-w-[460px]"
-            >
-                <DialogHeader className="gap-2 text-left">
-                    <DialogTitle className="font-serif text-[26px] leading-[1.15] font-normal [&_em]:italic">
-                        <Trans
-                            i18nKey="notifications.deleteAllConfirm.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    </DialogTitle>
-                    <DialogDescription className="text-body text-ink-secondary">
-                        {t("notifications.deleteAllConfirm.description")}
-                    </DialogDescription>
-                </DialogHeader>
-                <DialogFooter className="flex-row flex-wrap justify-end gap-2.5 sm:justify-end">
-                    <button
-                        type="button"
-                        onClick={() => onOpenChange(false)}
-                        disabled={isPending}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
-                        {t("notifications.deleteAllConfirm.cancel")}
-                    </button>
-                    <button
-                        type="button"
-                        onClick={handleDelete}
-                        disabled={isPending}
-                        className={buttonVariants({ variant: "danger" })}
-                    >
-                        {isPending && <Spinner />}
-                        {isPending
-                            ? t("notifications.deleteAllConfirm.deleting")
-                            : t("notifications.deleteAll")}
-                    </button>
-                </DialogFooter>
-            </DialogContent>
-        </Dialog>
+        <ConfirmDialog
+            open={open}
+            onOpenChange={onOpenChange}
+            title={
+                <Trans
+                    i18nKey="notifications.deleteAllConfirm.title"
+                    components={HEADLINE_COMPONENTS}
+                />
+            }
+            description={t("notifications.deleteAllConfirm.description")}
+            confirmLabel={t("notifications.deleteAll")}
+            pendingLabel={t("notifications.deleteAllConfirm.deleting")}
+            cancelLabel={t("notifications.deleteAllConfirm.cancel")}
+            pending={isPending}
+            onConfirm={handleDelete}
+        />
     );
 }

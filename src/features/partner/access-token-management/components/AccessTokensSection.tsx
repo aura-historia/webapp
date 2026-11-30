@@ -4,8 +4,6 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
 import type { AccessToken } from "@/data/internal/access-tokens/AccessToken.ts";
 import type { ConnectedApp } from "@/data/internal/access-tokens/OwnCredentials.ts";
 import {
@@ -19,12 +17,7 @@ import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { AccessTokenCreateDialog } from "@/features/partner/common/components/AccessTokenCreateDialog.tsx";
 import { PartnerPageHeader } from "@/features/partner/common/components/PartnerPageHeader.tsx";
 import { PartnerStatePanel } from "@/features/partner/common/components/PartnerStatePanel.tsx";
-import {
-    DIALOG_CONTENT_CLASS,
-    DIALOG_DESCRIPTION_CLASS,
-    DIALOG_TITLE_CLASS,
-    SECTION_HEADING_CLASS,
-} from "@/features/partner/common/lib/partnerDashboardStyles.ts";
+import { SECTION_HEADING_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { sortAccessTokens, type AccessTokenWithExpiry } from "../lib/accessTokenExpiry.ts";
 import {
@@ -37,6 +30,7 @@ import { ConnectedAppRow } from "./ConnectedAppRow.tsx";
 import { useClientNow } from "@/hooks/common/useClientNow.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 
 const CONNECTED_APPS_HEADING_ID = "partner-connected-apps";
 const PERSONAL_TOKENS_HEADING_ID = "partner-personal-access-tokens";
@@ -379,40 +373,17 @@ function DeleteConfirmationDialog({
 }) {
     const { t } = useTranslation();
     return (
-        <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-            <DialogContent
-                role="alertdialog"
-                showCloseButton={false}
-                aria-busy={isPending}
-                className={cn(DIALOG_CONTENT_CLASS, "gap-5 p-7 sm:max-w-[520px]")}
-            >
-                <div className="flex flex-col gap-2">
-                    <DialogTitle className={DIALOG_TITLE_CLASS}>{title}</DialogTitle>
-                    <DialogDescription className={DIALOG_DESCRIPTION_CLASS}>
-                        {description}
-                    </DialogDescription>
-                </div>
-                <div className="flex flex-wrap justify-end gap-2.5">
-                    <button
-                        type="button"
-                        className={buttonVariants({ variant: "secondary" })}
-                        disabled={isPending}
-                        onClick={() => onOpenChange(false)}
-                    >
-                        {t("partnerAccessTokens.delete.cancel")}
-                    </button>
-                    <button
-                        type="button"
-                        className={buttonVariants({ variant: "danger" })}
-                        disabled={isPending}
-                        onClick={onConfirm}
-                    >
-                        {isPending && <Spinner />}
-                        {isPending ? pendingLabel : confirmLabel}
-                    </button>
-                </div>
-            </DialogContent>
-        </Dialog>
+        <ConfirmDialog
+            open={open}
+            onOpenChange={onOpenChange}
+            title={title}
+            description={description}
+            confirmLabel={confirmLabel}
+            pendingLabel={pendingLabel}
+            pending={isPending}
+            onConfirm={onConfirm}
+            cancelLabel={t("partnerAccessTokens.delete.cancel")}
+        />
     );
 }
 

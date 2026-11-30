@@ -12,7 +12,8 @@
       "failedDescription": "Votre navigateur a bloqué le presse-papiers. Sélectionnez le texte et copiez-le vous-même."
     },
     "optional": "(facultatif)",
-    "tryAgain": "Réessayer"
+    "tryAgain": "Réessayer",
+    "cancel": "Annuler"
   },
   "meta": {
     "siteName": "Aura Historia | Plateforme mondiale d’art et d’antiquités",

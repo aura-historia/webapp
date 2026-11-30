@@ -12,7 +12,8 @@
       "failedDescription": "Su navegador ha bloqueado el portapapeles. Seleccione el texto y cópielo usted mismo."
     },
     "optional": "(opcional)",
-    "tryAgain": "Reintentar"
+    "tryAgain": "Reintentar",
+    "cancel": "Cancelar"
   },
   "meta": {
     "siteName": "Aura Historia | Plataforma global de arte y antigüedades",

@@ -1,21 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from "@/components/ui/dialog";
 import type { UserAddress } from "@/data/internal/geography/UserAddress.ts";
 import {
     UserAddressRequestError,
     useDeleteUserAddress,
 } from "@/features/account-management/hooks/useUserAddresses.ts";
-import { Button } from "@/components/ui/button.tsx";
-import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 
 interface DeleteAddressDialogProps {
     readonly viewerCacheKey: string;
@@ -57,39 +48,23 @@ export function DeleteAddressDialog({
     };
 
     return (
-        <Dialog open onOpenChange={(open) => !open && !isPending && onClose()}>
-            <DialogContent
-                role="alertdialog"
-                showCloseButton={false}
-                onInteractOutside={(event) => isPending && event.preventDefault()}
-                onEscapeKeyDown={(event) => isPending && event.preventDefault()}
-                className="gap-5 p-7 sm:max-w-[440px]"
-            >
-                <DialogHeader className="gap-2 text-left">
-                    <DialogTitle className="leading-[1.15] wrap-anywhere">
-                        {t("account.addresses.delete.title", { label: address.label })}
-                    </DialogTitle>
-                    <DialogDescription asChild>
-                        <div className="flex flex-col gap-2 leading-[1.6]">
-                            <p>{t("account.addresses.delete.body")}</p>
-                            {address.preferred && (
-                                <p className="text-ink">
-                                    {t("account.addresses.delete.preferred")}
-                                </p>
-                            )}
-                        </div>
-                    </DialogDescription>
-                </DialogHeader>
-                {conflicted && <InlineAlert>{t("account.addresses.delete.conflict")}</InlineAlert>}
-                <DialogFooter className="gap-2.5">
-                    <Button variant="secondary" disabled={isPending} onClick={onClose}>
-                        {t("account.addresses.delete.cancel")}
-                    </Button>
-                    <Button variant="danger" pending={isPending} onClick={confirm}>
-                        {t("account.addresses.delete.confirm")}
-                    </Button>
-                </DialogFooter>
-            </DialogContent>
-        </Dialog>
+        <ConfirmDialog
+            open
+            onOpenChange={(open) => !open && onClose()}
+            title={t("account.addresses.delete.title", { label: address.label })}
+            description={
+                <div className="flex flex-col gap-2">
+                    <p>{t("account.addresses.delete.body")}</p>
+                    {address.preferred && (
+                        <p className="text-ink">{t("account.addresses.delete.preferred")}</p>
+                    )}
+                </div>
+            }
+            confirmLabel={t("account.addresses.delete.confirm")}
+            cancelLabel={t("account.addresses.delete.cancel")}
+            pending={isPending}
+            error={conflicted ? t("account.addresses.delete.conflict") : undefined}
+            onConfirm={confirm}
+        />
     );
 }

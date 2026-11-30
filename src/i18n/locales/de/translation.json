@@ -12,7 +12,8 @@
       "failedDescription": "Ihr Browser hat die Zwischenablage blockiert. Markieren Sie den Text und kopieren Sie ihn selbst."
     },
     "optional": "(optional)",
-    "tryAgain": "Erneut versuchen"
+    "tryAgain": "Erneut versuchen",
+    "cancel": "Abbrechen"
   },
   "meta": {
     "siteName": "Aura Historia | Globale Kunst- und Antiquitäten-Plattform",

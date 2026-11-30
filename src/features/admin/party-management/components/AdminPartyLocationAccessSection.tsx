@@ -20,7 +20,7 @@ import {
     usePartyLocationManagers,
     useSetPartyLocationManagementGrant,
 } from "../api/usePartyLocationManagers.ts";
-import { AdminConfirmDialog } from "./AdminConfirmDialog.tsx";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
@@ -129,7 +129,7 @@ export function AdminPartyLocationAccessSection({ party }: { readonly party: Par
                 )}
             </div>
 
-            <AdminConfirmDialog
+            <ConfirmDialog
                 open={confirming}
                 onOpenChange={setConfirming}
                 tone={grantRequested ? "primary" : "danger"}
@@ -157,7 +157,7 @@ export function AdminPartyLocationAccessSection({ party }: { readonly party: Par
                         {action.user.userId}
                     </p>
                 )}
-            </AdminConfirmDialog>
+            </ConfirmDialog>
         </section>
     );
 }

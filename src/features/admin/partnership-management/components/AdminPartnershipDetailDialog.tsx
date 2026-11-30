@@ -15,7 +15,7 @@ import {
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useAdminListingSource } from "@/features/admin/listing-source-management/api/useAdminListingSources.ts";
-import { AdminConfirmDialog } from "@/features/admin/party-management/components/AdminConfirmDialog.tsx";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 import { formatAdminDay } from "@/features/admin/party-management/lib/adminDates.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
 import { cn } from "@/lib/utils.ts";
@@ -717,7 +717,7 @@ function DissolveBlock({
             >
                 {t("adminPartnerships.actions.dissolve")}
             </button>
-            <AdminConfirmDialog
+            <ConfirmDialog
                 open={confirming}
                 onOpenChange={setConfirming}
                 title={t("adminPartnerships.dissolution.confirmQuestion")}
