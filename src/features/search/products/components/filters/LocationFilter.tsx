@@ -94,6 +94,18 @@ function fold(text: string): string {
         .toLocaleLowerCase();
 }
 
+/**
+ * Orders a region match: a name that starts with the text first, then one with a word that does
+ * (`Provinz Nordholland` for "nord"), then any other. Folded names, the shown one first.
+ */
+function rankMatch(names: readonly (string | undefined)[], needle: string): number {
+    if (names.some((name) => name?.startsWith(needle))) return 0;
+    if (names.some((name) => name?.split(/[\s\-–'’]+/).some((word) => word.startsWith(needle)))) {
+        return 1;
+    }
+    return 2;
+}
+
 function defaultUnit(unitSystem: string | undefined): SearchDistanceUnit {
     return unitSystem === "IMPERIAL" ? "MILES" : "KILOMETERS";
 }
@@ -286,9 +298,24 @@ export function RegionPlaces({
     const [focused, setFocused] = useState(false);
     const [highlighted, setHighlighted] = useState(0);
     const region = location?.kind === "REGION" ? location : undefined;
-    // Region names are only needed once someone searches or a region is chosen.
-    const { names, formatSubdivisionName } = useSubdivisionNames(
+    // Region names are only needed once someone searches or a region is chosen. Local names are
+    // searched too, so `Bayern` still finds Bavaria in English.
+    const { names, localNames, formatSubdivisionName } = useSubdivisionNames(
         focused || query !== "" || (region?.subdivisions.length ?? 0) > 0,
+        { withLocalNames: focused || query !== "" },
+    );
+    const regionNames = useMemo(
+        () =>
+            Object.entries(names ?? {}).map(([code, name]) => {
+                const local = localNames?.[code];
+                return {
+                    code: code as SubdivisionCode,
+                    name,
+                    folded: fold(name),
+                    foldedLocal: local && local !== name ? fold(local) : undefined,
+                };
+            }),
+        [names, localNames],
     );
     const chosen = useMemo(
         () => new Set<string>([...(region?.countries ?? []), ...(region?.subdivisions ?? [])]),
@@ -318,24 +345,28 @@ export function RegionPlaces({
                 name: country.name,
                 detail: t("search.location.country"),
             }));
-        const regions = Object.entries(names ?? {})
-            .filter(([code, name]) => !chosen.has(code) && fold(name).includes(needle))
-            .map(([code, name]) => ({
-                code: code as SubdivisionCode,
-                name,
+        const regions = regionNames
+            .filter(
+                (region) =>
+                    !chosen.has(region.code) &&
+                    (region.folded.includes(needle) || region.foldedLocal?.includes(needle)),
+            )
+            .map((region) => ({
+                code: region.code,
+                name: region.name,
+                rank: rankMatch([region.folded, region.foldedLocal], needle),
                 detail: t("search.location.regionOf", {
-                    country: formatCountryName(
-                        getSubdivisionCountry(code as SubdivisionCode),
-                        i18n.language,
-                    ),
+                    country: formatCountryName(getSubdivisionCountry(region.code), i18n.language),
                 }),
             }));
         const startsWith = (suggestion: PlaceSuggestion) =>
             fold(suggestion.name).startsWith(needle) ? 0 : 1;
         countries.sort((a, b) => startsWith(a) - startsWith(b));
-        regions.sort((a, b) => startsWith(a) - startsWith(b));
-        return [...countries, ...regions].slice(0, MAX_PLACE_SUGGESTIONS);
-    }, [query, countryNames, names, chosen, t, i18n.language]);
+        regions.sort((a, b) => a.rank - b.rank);
+        return [...countries, ...regions]
+            .slice(0, MAX_PLACE_SUGGESTIONS)
+            .map(({ code, name, detail }) => ({ code, name, detail }));
+    }, [query, countryNames, regionNames, chosen, t, i18n.language]);
 
     const open = query.trim() !== "";
     const pick = (suggestion: PlaceSuggestion) => {
