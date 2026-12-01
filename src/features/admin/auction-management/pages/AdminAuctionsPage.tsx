@@ -23,9 +23,9 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { AdminStatusMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusMark } from "@/components/ui/status-mark.tsx";
 import type { AdminAuction } from "@/data/internal/auction/AdminAuction.ts";
-import { formatDate } from "@/lib/utils.ts";
+import { formatDate, formatNumber } from "@/lib/utils.ts";
 import { useAdminAuctions } from "../api/useAdminAuctions.ts";
 import { AUCTION_STATUS_TONES } from "../components/AuctionStatus.ts";
 import {
@@ -39,7 +39,7 @@ import {
     type AdminAuctionSortOrder,
     DEFAULT_ADMIN_AUCTION_SORT,
 } from "../lib/adminAuctionSearch.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 
 const LEDGER_COLUMNS =
     "minmax(0,2.2fr) minmax(0,1.1fr) minmax(0,0.7fr) minmax(0,0.9fr) minmax(0,0.8fr) 16px";
@@ -311,26 +311,18 @@ function AdminAuctionResults({
     if (auctionsQuery.error && auctions.length === 0) {
         return (
             <AdminStatePanel tone="error" title={t("adminAuctions.list.loadFailed")}>
-                <button
-                    type="button"
-                    onClick={() => auctionsQuery.refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => auctionsQuery.refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     }
     if (auctions.length === 0) {
         return hasFilters(filters) ? (
             <AdminStatePanel tone="empty" title={t("adminAuctions.list.noMatches")}>
-                <button
-                    type="button"
-                    onClick={onClearFilters}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={onClearFilters} variant="secondary">
                     {t("adminCommon.filters.clearSearch")}
-                </button>
+                </Button>
             </AdminStatePanel>
         ) : (
             <AdminStatePanel tone="empty" title={t("adminAuctions.list.none")}>
@@ -343,7 +335,7 @@ function AdminAuctionResults({
         <>
             <AdminResultLine
                 summary={t("adminCommon.result.loaded", {
-                    loaded: new Intl.NumberFormat(i18n.language).format(auctions.length),
+                    loaded: formatNumber(auctions.length, i18n.language),
                 })}
                 sort={
                     <AdminSortSelect
@@ -435,7 +427,7 @@ function AdminAuctionRow({
                 </AdminCell>
                 <AdminCell head={t("adminAuctions.fields.status")}>
                     {auction.reportedStatus ? (
-                        <AdminStatusMark
+                        <StatusMark
                             tone={AUCTION_STATUS_TONES[auction.reportedStatus]}
                             label={t(`adminAuctions.reportedStatuses.${auction.reportedStatus}`)}
                         />

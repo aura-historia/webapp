@@ -19,7 +19,7 @@ import {
     DIALOG_TITLE_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 
 interface AccessTokenEditDialogProps {
@@ -169,24 +169,19 @@ function AccessTokenEditDialogContent({
                 />
 
                 <div className="flex flex-wrap justify-end gap-2.5 pt-1">
-                    <button
-                        type="button"
-                        className={buttonVariants({ variant: "secondary" })}
+                    <Button
+                        variant="secondary"
                         disabled={updateAccessToken.isPending}
                         onClick={onClose}
                     >
                         {t("partnerAccessTokens.edit.cancel")}
-                    </button>
-                    <button
-                        type="submit"
-                        className={buttonVariants({ variant: "primary" })}
-                        disabled={updateAccessToken.isPending}
-                    >
+                    </Button>
+                    <Button type="submit" variant="primary" disabled={updateAccessToken.isPending}>
                         {updateAccessToken.isPending && <Spinner />}
                         {updateAccessToken.isPending
                             ? t("partnerAccessTokens.edit.submitting")
                             : t("partnerAccessTokens.edit.submit")}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </DialogContent>

@@ -8,19 +8,11 @@ export const TEXT_LINK_CLASS = cn(
 export const SECTION_HEADING_CLASS =
     "font-serif text-2xl leading-[1.12] font-normal sm:text-[30px] [&_em]:italic";
 
-export const PAGE_TITLE_CLASS =
-    "font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] sm:text-[clamp(40px,4.6vw,68px)] sm:leading-[1.02] [&_em]:italic";
-
-export const DIALOG_CONTENT_CLASS =
-    "gap-0 rounded-panel border-0 bg-surface-raised p-0 text-ink shadow-menu";
+export const DIALOG_CONTENT_CLASS = "gap-0 p-0";
 
 export const DIALOG_TITLE_CLASS = "font-serif text-[26px] leading-[1.15] font-normal [&_em]:italic";
 
 export const DIALOG_DESCRIPTION_CLASS = "text-body-sm text-ink-secondary";
-
-/** An inline alert inside a form or dialog: oxblood ring on the page ground. */
-export const INLINE_ALERT_CLASS =
-    "flex gap-2.5 rounded-md bg-surface p-3.5 text-body-sm text-ink shadow-[inset_0_0_0_1.5px_var(--oxblood)]";
 
 /** A selectable option card (radio or checkbox) whose input sits inside it. */
 export const OPTION_CARD_CLASS = cn(

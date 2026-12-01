@@ -11,7 +11,10 @@
       "failedTitle": "Kopieren nicht möglich",
       "failedDescription": "Ihr Browser hat die Zwischenablage blockiert. Markieren Sie den Text und kopieren Sie ihn selbst."
     },
-    "optional": "(optional)"
+    "optional": "(optional)",
+    "tryAgain": "Erneut versuchen",
+    "cancel": "Abbrechen",
+    "loading": "Wird geladen…"
   },
   "meta": {
     "siteName": "Aura Historia | Globale Kunst- und Antiquitäten-Plattform",
@@ -2003,8 +2006,7 @@
     "loginRequired": "Bitte melden Sie sich an, um die Merkliste nutzen zu können.",
     "loadingError": {
       "headline": "Merkliste <em>nicht erreichbar.</em>",
-      "description": "Die Merkliste kann zurzeit nicht erreicht werden. Bitte versuchen Sie es später erneut.",
-      "retry": "Erneut versuchen"
+      "description": "Die Merkliste kann zurzeit nicht erreicht werden. Bitte versuchen Sie es später erneut."
     },
     "loadingMore": "Lade neue Ergebnisse…",
     "allLoaded_one": "Sie haben {{count}} Artikel Ihrer Merkliste gesehen.",
@@ -2355,8 +2357,7 @@
       },
       "error": {
         "headline": "Angebote <em>nicht verfügbar.</em>",
-        "description": "Die Angebote dieses Anbieters konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
-        "retry": "Erneut versuchen"
+        "description": "Die Angebote dieses Anbieters konnten nicht geladen werden. Bitte versuchen Sie es später erneut."
       }
     },
     "search": {
@@ -2506,8 +2507,7 @@
     "moreActions": "Weitere Aktionen",
     "loadingError": {
       "description": "Die Suchaufträge konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
-      "headline": "Suchaufträge <em>nicht verfügbar.</em>",
-      "retry": "Erneut versuchen"
+      "headline": "Suchaufträge <em>nicht verfügbar.</em>"
     },
     "noResults": {
       "description": "Sie haben noch keine Suchaufträge gespeichert. Speichern Sie eine Suche, und wir schreiben Ihnen, sobald neue Objekte passen.",
@@ -6815,7 +6815,6 @@
     "cancel": "Abbrechen",
     "close": "Schließen",
     "retry": "Erneut versuchen",
-    "loading": "Wird geladen…",
     "loadMoreFailed": "Weitere Einträge konnten nicht geladen werden.",
     "sort": "Sortierung",
     "copy": "Kopieren",

@@ -17,9 +17,9 @@ import {
     useAdminListingSource,
     useDeleteAdminListingSource,
 } from "../api/useAdminListingSources.ts";
-import { formatAdminDateTime } from "../lib/formatAdminListingSourceDate.ts";
+import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
 import { AdminSourceLocationDefaultSection } from "./AdminSourceLocationDefaultSection.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const LINK_CLASS = cn(
@@ -87,13 +87,9 @@ export function AdminListingSourceDetailDialog({
                     />
                     {detailQuery.error.message}
                 </span>
-                <button
-                    type="button"
-                    onClick={() => void detailQuery.refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={() => void detailQuery.refetch()} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                </button>
+                </Button>
             </div>
         );
     } else if (!source) {
@@ -137,24 +133,22 @@ export function AdminListingSourceDetailDialog({
                     />
                 ) : (
                     <div className="flex flex-wrap items-center justify-between gap-2.5">
-                        <button
+                        <Button
                             ref={deleteTriggerRef}
-                            type="button"
                             onClick={() => {
                                 deleteSource.reset();
                                 setConfirmDelete(true);
                             }}
-                            className={buttonVariants({ variant: "dangerOutline" })}
+                            variant="dangerOutline"
                         >
                             {t("adminListingSources.actions.delete")}
-                        </button>
-                        <button
-                            type="button"
+                        </Button>
+                        <Button
                             onClick={() => onEdit(source, referralConfiguration)}
-                            className={buttonVariants({ variant: "primary" })}
+                            variant="primary"
                         >
                             {t("adminListingSources.actions.edit")}
-                        </button>
+                        </Button>
                     </div>
                 )}
                 <AdminSourceLocationDefaultSection source={source} />

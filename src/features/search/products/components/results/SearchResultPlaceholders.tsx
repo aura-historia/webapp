@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 /** Loading stand-in shaped like a result card. */
 export function SearchResultCardSkeleton() {
     return (
@@ -16,37 +14,6 @@ export function SearchResultCardSkeleton() {
                 <div className="h-3 w-[30%] rounded-xs bg-surface-sunken" />
                 <div className="h-3 w-[22%] rounded-xs bg-surface-sunken" />
             </div>
-        </div>
-    );
-}
-
-/** Centred empty or error state for a result list: icon, serif headline, copy and actions. */
-export function ResultStatePanel({
-    icon,
-    title,
-    description,
-    alert = false,
-    children,
-}: {
-    readonly icon: ReactNode;
-    readonly title: ReactNode;
-    readonly description: string;
-    readonly alert?: boolean;
-    readonly children?: ReactNode;
-}) {
-    return (
-        <div
-            role={alert ? "alert" : undefined}
-            className="flex flex-col items-center gap-4 px-4 py-16 text-center sm:py-24"
-        >
-            {icon}
-            <h2 className="font-serif text-[30px] leading-[1.15] font-normal [&_em]:italic">
-                {title}
-            </h2>
-            <p className="max-w-[400px] text-body text-ink-secondary">{description}</p>
-            {children && (
-                <div className="mt-2 flex flex-wrap justify-center gap-2.5">{children}</div>
-            )}
         </div>
     );
 }

@@ -23,14 +23,15 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { useAdminOAuthClients } from "../api/useAdminOAuthClients.ts";
 import { AdminOAuthClientDetailDialog } from "../components/AdminOAuthClientDetailDialog.tsx";
 import { AdminOAuthClientFormDialog } from "../components/AdminOAuthClientFormDialog.tsx";
 import { hasAdminOAuthClientFilters } from "../lib/adminOAuthClientSearch.ts";
-import { formatAdminDay } from "../lib/formatAdminOAuthClientDate.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { formatAdminDay } from "@/features/admin/common/lib/adminDates.ts";
+import { Button } from "@/components/ui/button.tsx";
+import { formatNumber } from "@/lib/utils.ts";
 
 const LEDGER_COLUMNS = "minmax(0,1.8fr) minmax(0,2fr) minmax(0,0.8fr) 16px";
 const VISIBLE_SCOPES = 2;
@@ -50,34 +51,25 @@ export function AdminOAuthClientsPage({
     const query = useAdminOAuthClients(filters);
     const clients = query.data?.pages.flatMap((page) => page.items) ?? [];
     const total = query.data?.pages[0]?.total;
-    const numbers = new Intl.NumberFormat(i18n.language);
 
     const openCreate = () => {
         setEditingClient(undefined);
         setFormOpen(true);
     };
     const createAction = (
-        <button
-            type="button"
-            onClick={openCreate}
-            className={buttonVariants({ variant: "primary" })}
-        >
+        <Button onClick={openCreate} variant="primary">
             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
             {t("adminOAuthClients.actions.create")}
-        </button>
+        </Button>
     );
 
     let content: ReactNode;
     if (query.error && clients.length === 0) {
         content = (
             <AdminStatePanel tone="error" title={t("adminOAuthClients.states.error")}>
-                <button
-                    type="button"
-                    onClick={() => void query.refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => void query.refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     } else if (query.isPending) {
@@ -85,13 +77,9 @@ export function AdminOAuthClientsPage({
     } else if (clients.length === 0) {
         content = hasAdminOAuthClientFilters(filters) ? (
             <AdminStatePanel tone="empty" title={t("adminOAuthClients.states.noMatches")}>
-                <button
-                    type="button"
-                    onClick={() => onFiltersChange({})}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => onFiltersChange({})} variant="secondary">
                     {t("adminCommon.filters.clearSearch")}
-                </button>
+                </Button>
             </AdminStatePanel>
         ) : (
             <AdminStatePanel tone="empty" title={t("adminOAuthClients.states.empty")}>
@@ -105,11 +93,11 @@ export function AdminOAuthClientsPage({
                     summary={
                         typeof total === "number"
                             ? t("adminCommon.result.loadedOfTotal", {
-                                  loaded: numbers.format(clients.length),
-                                  total: numbers.format(total),
+                                  loaded: formatNumber(clients.length, i18n.language),
+                                  total: formatNumber(total, i18n.language),
                               })
                             : t("adminCommon.result.loaded", {
-                                  loaded: numbers.format(clients.length),
+                                  loaded: formatNumber(clients.length, i18n.language),
                               })
                     }
                 />
@@ -280,7 +268,7 @@ function OAuthClientRow({
                     </span>
                 ) : (
                     <span className="inline-flex items-center gap-1.5 text-meta text-ink-muted">
-                        <AdminMark tone="brass" className="size-2" />
+                        <StatusDot tone="brass" className="size-2" />
                         {t("adminOAuthClients.list.noScopes")}
                     </span>
                 )}

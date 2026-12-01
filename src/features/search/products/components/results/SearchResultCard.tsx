@@ -22,6 +22,7 @@ import {
     formatCountryName,
     formatEvidenceDistance,
 } from "@/features/geography/lib/formatGeography.ts";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 
 const IMAGE_BUTTON_CLASS = cn(
     "inline-flex size-9 cursor-pointer items-center justify-center rounded-pill disabled:cursor-default",
@@ -46,7 +47,15 @@ const GONE: readonly (ListingAvailability | null)[] = [
     null,
 ];
 
-function statusTone(product: ProductListing): "available" | "reserved" | "gone" {
+type ResultStatusTone = "available" | "reserved" | "gone";
+
+const STATUS_DOT: Record<ResultStatusTone, StatusTone> = {
+    available: "ink",
+    reserved: "brassFill",
+    gone: "hollow",
+};
+
+function statusTone(product: ProductListing): ResultStatusTone {
     if (product.lifecycle === "WITHDRAWN" || GONE.includes(product.availability)) return "gone";
     if (RESERVED.includes(product.availability)) return "reserved";
     return "available";
@@ -272,15 +281,7 @@ function SearchResultCardComponent({
                             tone === "gone" ? "text-ink-muted" : "text-ink-secondary",
                         )}
                     >
-                        <span
-                            aria-hidden="true"
-                            className={cn(
-                                "size-[7px] shrink-0 rounded-pill border-[1.5px]",
-                                tone === "available" && "border-ink bg-ink",
-                                tone === "reserved" && "border-brass bg-brass",
-                                tone === "gone" && "border-ink-muted",
-                            )}
-                        />
+                        <StatusDot tone={STATUS_DOT[tone]} size="sm" />
                         {t(getListingStatusLabelKey(product.availability, product.lifecycle))}
                     </span>
                     <span className="flex flex-col items-start sm:items-end">

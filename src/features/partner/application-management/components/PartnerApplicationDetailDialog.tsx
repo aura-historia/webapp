@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CircleAlert } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -13,7 +13,6 @@ import {
 import {
     DIALOG_CONTENT_CLASS,
     DIALOG_TITLE_CLASS,
-    INLINE_ALERT_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
@@ -28,8 +27,9 @@ import {
     ApplicationTile,
     useApplicationLabels,
 } from "./PartnerApplicationRow.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 export function PartnerApplicationDetailDialog({
     applicationId: requestedApplicationId,
@@ -74,13 +74,9 @@ export function PartnerApplicationDetailDialog({
                     className="flex flex-wrap items-center justify-between gap-3 rounded-md p-3.5 text-body-sm text-oxblood shadow-ring"
                 >
                     {error.message}
-                    <button
-                        type="button"
-                        className={buttonVariants({ variant: "secondary", size: "sm" })}
-                        onClick={() => refetch()}
-                    >
+                    <Button variant="secondary" size="sm" onClick={() => refetch()}>
                         <span className="text-box-cap">{t("partnerDashboard.tryAgain")}</span>
-                    </button>
+                    </Button>
                 </div>
             </div>
         );
@@ -266,16 +262,7 @@ function ApplicationDetails({
                 ))}
             </dl>
             <div className="flex flex-col gap-3.5 px-7 pt-5 pb-6">
-                {withdrawError && (
-                    <p role="alert" className={INLINE_ALERT_CLASS}>
-                        <CircleAlert
-                            aria-hidden="true"
-                            className="mt-0.5 size-4 shrink-0 text-oxblood"
-                            strokeWidth={2}
-                        />
-                        {withdrawError}
-                    </p>
-                )}
+                {withdrawError && <InlineAlert>{withdrawError}</InlineAlert>}
                 {confirming ? (
                     <fieldset className="m-0 min-w-0 rounded-md border-0 bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--oxblood)]">
                         <legend className="float-left w-full p-0 text-[15px] font-medium">
@@ -285,36 +272,33 @@ function ApplicationDetails({
                             {t("partnerApplications.withdrawConfirm.description")}
                         </p>
                         <div className="flex flex-wrap justify-end gap-2.5">
-                            <button
-                                type="button"
-                                className={buttonVariants({ variant: "secondary" })}
+                            <Button
+                                variant="secondary"
                                 disabled={withdrawPending}
                                 onClick={() => onConfirmingChange(false)}
                             >
                                 {t("partnerApplications.withdrawConfirm.keep")}
-                            </button>
-                            <button
-                                type="button"
-                                className={buttonVariants({ variant: "danger" })}
+                            </Button>
+                            <Button
+                                variant="danger"
                                 disabled={withdrawPending}
                                 onClick={onWithdraw}
                             >
                                 {withdrawPending && <Spinner />}
                                 {t("partnerApplications.withdrawConfirm.confirm")}
-                            </button>
+                            </Button>
                         </div>
                     </fieldset>
                 ) : (
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         {canWithdraw && (
-                            <button
-                                type="button"
-                                className={buttonVariants({ variant: "dangerOutline" })}
+                            <Button
+                                variant="dangerOutline"
                                 aria-expanded={false}
                                 onClick={() => onConfirmingChange(true)}
                             >
                                 {t("partnerApplications.withdrawConfirm.open")}
-                            </button>
+                            </Button>
                         )}
                         {application.state === "APPROVED" && (
                             <Link
@@ -331,13 +315,9 @@ function ApplicationDetails({
                                 />
                             </Link>
                         )}
-                        <button
-                            type="button"
-                            className={cn(buttonVariants({ variant: "primary" }), "ml-auto")}
-                            onClick={onClose}
-                        >
+                        <Button variant="primary" className="ml-auto" onClick={onClose}>
                             {t("partnerDashboard.close")}
-                        </button>
+                        </Button>
                     </div>
                 )}
             </div>

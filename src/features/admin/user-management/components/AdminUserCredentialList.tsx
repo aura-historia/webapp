@@ -9,7 +9,7 @@ import type {
 } from "@/data/internal/access-tokens/OwnCredentials.ts";
 import type { AdminUserCredentials } from "@/data/internal/admin/AdminAccessToken.ts";
 import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInlineConfirm.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { getExpiryState } from "@/features/partner/access-token-management/lib/accessTokenExpiry.ts";
 import {
@@ -17,7 +17,7 @@ import {
     getConnectedAppKind,
 } from "@/features/partner/access-token-management/lib/connectedApps.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 const KNOWN_ORIGINS: ReadonlySet<string> = new Set<AccessTokenOrigin>([
@@ -87,15 +87,15 @@ export function AdminUserCredentialList({
         // The inline confirmation replaces its trigger.
         if (confirmation === key) return null;
         return (
-            <button
-                type="button"
+            <Button
                 disabled={disabled}
                 data-confirmation-trigger={key}
                 onClick={() => onAsk(key)}
-                className={buttonVariants({ variant: "secondary", size: "xs" })}
+                variant="secondary"
+                size="xs"
             >
                 <span className="text-box-cap">{t("adminUsers.security.actions.revokeToken")}</span>
-            </button>
+            </Button>
         );
     };
 
@@ -185,7 +185,7 @@ export function AdminUserCredentialList({
                                                 <div className="flex items-center justify-between gap-3">
                                                     <span className="flex min-w-0 flex-col gap-0.5">
                                                         <span className="inline-flex items-center gap-2 text-meta">
-                                                            <AdminMark
+                                                            <StatusDot
                                                                 tone={
                                                                     getExpiryState(
                                                                         token.expiresAt,

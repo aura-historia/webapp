@@ -10,14 +10,10 @@ import { z } from "zod";
 import { groupAdminCredentials } from "@/data/internal/admin/AdminAccessToken.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
 import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInlineConfirm.tsx";
-import {
-    AdminMark,
-    type AdminMarkTone,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import { clearViewerScopedQueries } from "@/features/authentication/lib/clearViewerScopedQueries.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
-import { cn } from "@/lib/utils.ts";
+import { cn, formatNumber } from "@/lib/utils.ts";
 import { adminUserDetailQueryKey } from "../api/useAdminUsers.ts";
 import {
     useAdminUserAccessTokens,
@@ -30,10 +26,12 @@ import {
 } from "../lib/adminUserSecurityValidation.ts";
 import { AdminUserCredentialList } from "./AdminUserCredentialList.tsx";
 import { useClientNow } from "@/hooks/common/useClientNow.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
 
 type ConfirmationKey = "suspend" | "sessions" | "revoke-all" | `revoke:${string}`;
 
@@ -71,7 +69,6 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
     const rootRef = useRef<HTMLDivElement>(null);
     const [restoreFocusTo, setRestoreFocusTo] = useState<ConfirmationKey | null>(null);
     const reasonId = useId();
-    const number = new Intl.NumberFormat(i18n.language);
 
     useEffect(() => {
         if (!restoreFocusTo) return;
@@ -209,13 +206,9 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
 
     const busy = pending !== null;
     const blockError = (block: Block) =>
-        requestError?.block === block ? (
-            <p role="alert" className={INLINE_ALERT_CLASS}>
-                {requestError.message}
-            </p>
-        ) : null;
+        requestError?.block === block ? <InlineAlert>{requestError.message}</InlineAlert> : null;
 
-    let suspensionTone: AdminMarkTone = "dashed";
+    let suspensionTone: StatusTone = "dashed";
     let suspensionLabel = t("adminUsers.security.suspension.status.unknown");
     if (confirmedSuspension !== null) {
         suspensionTone = confirmedSuspension ? "oxblood" : "ink";
@@ -233,7 +226,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                         {t("adminUsers.security.suspension.heading")}
                     </h4>
                     <output className="inline-flex items-center gap-2 font-mono text-legend text-ink-secondary uppercase">
-                        <AdminMark tone={suspensionTone} />
+                        <StatusDot tone={suspensionTone} />
                         {suspensionLabel}
                     </output>
                 </div>
@@ -267,8 +260,8 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                         <span>{t("adminUsers.security.suspension.reasonHint")}</span>
                         <span className="shrink-0 tabular-nums">
                             {t("adminUsers.security.suspension.reasonBytes", {
-                                used: number.format(utf8ByteLength(reason)),
-                                max: number.format(ADMIN_SUSPENSION_REASON_MAX_BYTES),
+                                used: formatNumber(utf8ByteLength(reason), i18n.language),
+                                max: formatNumber(ADMIN_SUSPENSION_REASON_MAX_BYTES, i18n.language),
                             })}
                         </span>
                     </span>
@@ -288,23 +281,23 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                     />
                 ) : (
                     <div className="flex flex-wrap gap-2.5">
-                        <button
-                            type="button"
+                        <Button
                             disabled={busy}
                             data-confirmation-trigger="suspend"
                             onClick={() => void reasonForm.handleSubmit(askSuspension)()}
-                            className={buttonVariants({ variant: "dangerOutline", size: "sm" })}
+                            variant="dangerOutline"
+                            size="sm"
                         >
                             <span className="text-box-cap">
                                 {t("adminUsers.security.actions.suspend")}
                             </span>
-                        </button>
-                        <button
-                            type="button"
+                        </Button>
+                        <Button
                             disabled={busy}
                             aria-busy={pending === "unsuspend"}
                             onClick={() => void runUnsuspend()}
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
+                            variant="secondary"
+                            size="sm"
                         >
                             {pending === "unsuspend" && <Spinner />}
                             <span className="text-box-cap">
@@ -312,7 +305,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                                     ? t("adminUsers.security.actions.unsuspending")
                                     : t("adminUsers.security.actions.unsuspend")}
                             </span>
-                        </button>
+                        </Button>
                     </div>
                 )}
                 {blockError("suspension")}
@@ -322,17 +315,17 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
             <div className={BLOCK_CLASS}>
                 <BlockHeader title={t("adminUsers.security.sessions.heading")}>
                     {confirmation !== "sessions" && (
-                        <button
-                            type="button"
+                        <Button
                             disabled={busy}
                             data-confirmation-trigger="sessions"
                             onClick={() => ask("sessions")}
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
+                            variant="secondary"
+                            size="sm"
                         >
                             <span className="text-box-cap">
                                 {t("adminUsers.security.actions.confirmSessionRevocation")}
                             </span>
-                        </button>
+                        </Button>
                     )}
                 </BlockHeader>
                 {confirmation === "sessions" && (
@@ -351,17 +344,17 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
             <div className={cn(BLOCK_CLASS, "gap-4")}>
                 <BlockHeader title={t("adminUsers.security.tokens.heading")}>
                     {confirmation !== "revoke-all" && (
-                        <button
-                            type="button"
+                        <Button
                             disabled={busy}
                             data-confirmation-trigger="revoke-all"
                             onClick={() => ask("revoke-all")}
-                            className={buttonVariants({ variant: "dangerOutline", size: "sm" })}
+                            variant="dangerOutline"
+                            size="sm"
                         >
                             <span className="text-box-cap">
                                 {t("adminUsers.security.actions.revokeAllTokens")}
                             </span>
-                        </button>
+                        </Button>
                     )}
                 </BlockHeader>
                 {confirmation === "revoke-all" && (
@@ -397,13 +390,13 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                             />
                             {tokenPages.error.message}
                         </span>
-                        <button
-                            type="button"
+                        <Button
                             onClick={() => void tokenPages.refetch()}
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
+                            variant="secondary"
+                            size="sm"
                         >
                             <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                        </button>
+                        </Button>
                     </div>
                 )}
                 {tokenPages.data && credentialCount === 0 && (
@@ -430,20 +423,14 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                                 {t("adminCommon.loadMoreFailed")}
                             </p>
                         )}
-                        <button
-                            type="button"
-                            disabled={tokenPages.isFetchingNextPage || busy}
-                            aria-busy={tokenPages.isFetchingNextPage}
-                            onClick={() => void tokenPages.fetchNextPage()}
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
-                        >
-                            {tokenPages.isFetchingNextPage && <Spinner />}
-                            <span className="text-box-cap">
-                                {tokenPages.isFetchingNextPage
-                                    ? t("adminCommon.loading")
-                                    : t("adminUsers.security.tokens.loadMore")}
-                            </span>
-                        </button>
+                        <LoadMoreButton
+                            hasNextPage={tokenPages.hasNextPage}
+                            isFetchingNextPage={tokenPages.isFetchingNextPage}
+                            onLoadMore={() => void tokenPages.fetchNextPage()}
+                            label={t("adminUsers.security.tokens.loadMore")}
+                            size="sm"
+                            disabled={busy}
+                        />
                     </div>
                 )}
             </div>

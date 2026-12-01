@@ -1,10 +1,9 @@
 import { Info, X } from "lucide-react";
 import { useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer.tsx";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
+import { DrawerTitle } from "@/components/ui/drawer.tsx";
+import { ResponsivePopover } from "@/components/common/ResponsivePopover.tsx";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
-import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { cn } from "@/lib/utils.ts";
 
 function LocationInfoBody() {
@@ -25,7 +24,6 @@ function LocationInfoBody() {
  */
 export function LocationInfo() {
     const { t } = useTranslation();
-    const desktop = useMediaQuery("(min-width: 768px)");
     const [open, setOpen] = useState(false);
     const titleId = useId();
 
@@ -44,60 +42,59 @@ export function LocationInfo() {
 
     const title = <Trans i18nKey="search.location.info.title" components={HEADLINE_COMPONENTS} />;
 
-    if (!desktop) {
-        return (
-            <Drawer open={open} onOpenChange={setOpen}>
-                <DrawerTrigger asChild>{trigger}</DrawerTrigger>
-                <DrawerContent
-                    data-theme="light"
-                    aria-describedby={undefined}
-                    className="z-[70] rounded-t-[20px] border-0 bg-surface-raised text-ink"
-                    overlayClassName="z-[70]"
-                >
+    return (
+        <ResponsivePopover
+            open={open}
+            onOpenChange={setOpen}
+            trigger={trigger}
+            popoverProps={{
+                "data-theme": "light",
+                align: "start",
+                sideOffset: 8,
+                role: "dialog",
+                "aria-labelledby": titleId,
+                className: "z-[70] flex w-[min(27.5rem,calc(100vw-2rem))] flex-col gap-3.5 p-6",
+            }}
+            sheetProps={{
+                "data-theme": "light",
+                "aria-describedby": undefined,
+                className: "z-[70] rounded-t-[20px] border-0 bg-surface-raised text-ink",
+                overlayClassName: "z-[70]",
+            }}
+        >
+            {(mode) =>
+                mode === "popover" ? (
+                    <>
+                        <div className="flex items-start justify-between gap-3">
+                            <h3
+                                id={titleId}
+                                className="font-serif text-[24px] leading-[1.2] font-normal [&_em]:italic"
+                            >
+                                {title}
+                            </h3>
+                            <button
+                                type="button"
+                                onClick={() => setOpen(false)}
+                                aria-label={t("common.close")}
+                                className={cn(
+                                    "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:text-ink",
+                                    "focus-ring",
+                                )}
+                            >
+                                <X aria-hidden="true" className="size-3.5" strokeWidth={2} />
+                            </button>
+                        </div>
+                        <LocationInfoBody />
+                    </>
+                ) : (
                     <div className="flex flex-col gap-4 px-5 pt-2 pb-6">
                         <DrawerTitle className="font-serif text-title-md font-normal text-ink [&_em]:italic">
                             {title}
                         </DrawerTitle>
                         <LocationInfoBody />
                     </div>
-                </DrawerContent>
-            </Drawer>
-        );
-    }
-
-    return (
-        <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-            <PopoverContent
-                data-theme="light"
-                align="start"
-                sideOffset={8}
-                collisionPadding={16}
-                role="dialog"
-                aria-labelledby={titleId}
-                className="z-[70] flex w-[min(27.5rem,calc(100vw-2rem))] flex-col gap-3.5 rounded-panel border-0 bg-surface-raised p-6 text-ink shadow-menu"
-            >
-                <div className="flex items-start justify-between gap-3">
-                    <h3
-                        id={titleId}
-                        className="font-serif text-[24px] leading-[1.2] font-normal [&_em]:italic"
-                    >
-                        {title}
-                    </h3>
-                    <button
-                        type="button"
-                        onClick={() => setOpen(false)}
-                        aria-label={t("common.close")}
-                        className={cn(
-                            "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:text-ink",
-                            "focus-ring",
-                        )}
-                    >
-                        <X aria-hidden="true" className="size-3.5" strokeWidth={2} />
-                    </button>
-                </div>
-                <LocationInfoBody />
-            </PopoverContent>
-        </Popover>
+                )
+            }
+        </ResponsivePopover>
     );
 }

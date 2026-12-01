@@ -5,10 +5,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import {
-    AdminBackLink,
-    AdminRecordHeader,
-} from "@/features/admin/common/components/AdminPageHeader.tsx";
+import { AdminRecordHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
+
 import { FormField } from "@/features/admin/product-listing-management/components/AdminProductListingPresentation.tsx";
 import type { AdminListingSourceSummary } from "@/data/internal/listing-source/AdminListingSource.ts";
 import { cn } from "@/lib/utils.ts";
@@ -26,6 +24,7 @@ import {
     sourceAuctionIdSchema,
 } from "../lib/auctionForm.ts";
 import { inputVariants } from "@/components/ui/field.tsx";
+import { BackLink } from "@/components/common/PageHeader.tsx";
 
 export function AdminAuctionCreatePage({ language }: { readonly language: string }) {
     const { t } = useTranslation();
@@ -75,9 +74,9 @@ export function AdminAuctionCreatePage({ language }: { readonly language: string
         <div className="flex max-w-[860px] flex-col">
             <AdminRecordHeader
                 back={
-                    <AdminBackLink to="/$lng/admin/auctions" params={{ lng: language }}>
+                    <BackLink to="/$lng/admin/auctions" params={{ lng: language }}>
                         {t("adminAuctions.actions.allAuctions")}
-                    </AdminBackLink>
+                    </BackLink>
                 }
                 title={t("adminAuctions.create.heading")}
             />

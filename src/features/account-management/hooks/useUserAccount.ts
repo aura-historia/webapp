@@ -5,9 +5,9 @@ import {
 } from "@/data/internal/account/UserAccountData.ts";
 import { getUserAccount } from "@/client";
 import { useApiError } from "@/hooks/common/useApiError.ts";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { USER_ACCOUNT_QUERY_KEY } from "@/features/account-management/api/accountQueryKeys.ts";
+import { requestError } from "@/lib/api/requestError.ts";
 
 export function useUserAccount(enabled: boolean = true): UseQueryResult<UserAccountData> {
     const { getErrorMessage } = useApiError();
@@ -19,7 +19,7 @@ export function useUserAccount(enabled: boolean = true): UseQueryResult<UserAcco
             const userAccountData = await getUserAccount();
 
             if (userAccountData.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(userAccountData.error)));
+                throw requestError(getErrorMessage, userAccountData.error);
             }
 
             return mapToInternalUserAccount(userAccountData.data);

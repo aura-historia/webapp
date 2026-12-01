@@ -96,10 +96,7 @@ export function DatePicker<TFormValues extends FieldValues = FieldValues>({
                     </button>
                 )}
             </div>
-            <PopoverContent
-                align="start"
-                className="flex w-auto flex-col gap-2 rounded-panel border-0 bg-surface-raised p-3 text-ink shadow-menu"
-            >
+            <PopoverContent align="start" className="flex w-auto flex-col gap-2 p-3">
                 <Calendar
                     locale={dateLocale}
                     mode="single"

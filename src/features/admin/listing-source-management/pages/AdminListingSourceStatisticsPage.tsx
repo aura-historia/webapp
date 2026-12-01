@@ -41,12 +41,12 @@ import {
     useCalculationAge,
     useStatisticsFormat,
 } from "@/features/admin/common/components/AdminStatistics.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_PANEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminListingSourceOverview } from "../api/useAdminListingSourceOverview.ts";
 import { DEFAULT_ADMIN_LISTING_SOURCE_FILTERS } from "../lib/adminListingSourceSearch.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
@@ -286,15 +286,13 @@ function Breakdown({
                 })}
             </ul>
             {rows.length > COLLAPSED_ROWS && showAllLabel && (
-                <button
-                    type="button"
+                <Button
                     aria-expanded={expanded}
                     aria-controls={listId}
                     onClick={() => setExpanded((open) => !open)}
-                    className={cn(
-                        buttonVariants({ variant: "secondary", size: "sm" }),
-                        "self-start",
-                    )}
+                    variant="secondary"
+                    size="sm"
+                    className="self-start"
                 >
                     <span className="text-box-cap">
                         {expanded ? t("adminStatistics.listingSources.showFewer") : showAllLabel}
@@ -304,7 +302,7 @@ function Breakdown({
                         className={cn("size-[13px]", expanded && "rotate-180")}
                         strokeWidth={1.9}
                     />
-                </button>
+                </Button>
             )}
         </AdminStatPanel>
     );
@@ -481,7 +479,7 @@ function GroupStatistics({
                         </div>
                     </dl>
                     <div className="flex items-start gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
-                        <AdminMark
+                        <StatusDot
                             tone={activity.quietSources > 0 ? "brass" : "hollow"}
                             className="mt-1.5"
                         />
@@ -605,7 +603,7 @@ function CalculatedListings({
         >
             {age.stale && (
                 <output className="flex items-center gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-sm">
-                    <AdminMark tone="brass" />
+                    <StatusDot tone="brass" />
                     {t("adminStatistics.stale")}
                 </output>
             )}

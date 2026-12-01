@@ -24,6 +24,7 @@ import {
     type SourceLocationDefault,
 } from "@/data/internal/geography/SourceLocationDefault.ts";
 import { adminListingSourceDetailQueryKey } from "./useAdminListingSources.ts";
+import { apiErrorCode, ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 /**
  * The source whose default is managed, with the operator Party that owns every selectable
@@ -46,27 +47,20 @@ export type AdminSourceLocationDefaultErrorReason =
     | "unavailable"
     | "requestFailed";
 
-export class AdminSourceLocationDefaultRequestError extends Error {
+export class AdminSourceLocationDefaultRequestError extends ApiRequestError {
     constructor(
         message: string,
         /** Absent when no response arrived. */
         readonly status: number | undefined,
         readonly reason: AdminSourceLocationDefaultErrorReason,
     ) {
-        super(message);
-        this.name = "AdminSourceLocationDefaultRequestError";
+        super(message, status);
     }
 
     /** Administrator authority is missing or was removed: hide loaded content. */
     get isAccessLoss() {
         return this.reason === "forbidden";
     }
-}
-
-/** Reads only the stable error code; problem details are never shown. */
-function errorCode(error: unknown): string | undefined {
-    if (typeof error !== "object" || error === null || !("error" in error)) return undefined;
-    return typeof error.error === "string" ? error.error : undefined;
 }
 
 export function adminSourceLocationDefaultErrorReason(
@@ -99,7 +93,11 @@ export function createAdminSourceLocationDefaultErrorFactory(
     t: TFunction,
 ): SourceLocationDefaultErrorFactory {
     return (status, operation, error) => {
-        const reason = adminSourceLocationDefaultErrorReason(status, operation, errorCode(error));
+        const reason = adminSourceLocationDefaultErrorReason(
+            status,
+            operation,
+            apiErrorCode(error),
+        );
         // Problem details can echo evidence references; show only fixed localized copy.
         return new AdminSourceLocationDefaultRequestError(
             t(`adminListingSources.locationDefault.errors.${reason}`),

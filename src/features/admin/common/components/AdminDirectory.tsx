@@ -18,13 +18,10 @@ import {
     DropdownMenuRadioItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu.tsx";
-import {
-    AdminMark,
-    type AdminMarkTone,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import { TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import {
     Field,
     FIELD_ERROR_CLASS,
@@ -32,9 +29,9 @@ import {
     Input,
     inputVariants,
 } from "@/components/ui/field.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
+import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
 
 /*
  * The shared directory used by every admin list page (board "Admin · Directory"): toolbar with
@@ -284,7 +281,7 @@ export function AdminQuickMulti({
     );
 }
 
-const MENU_CLASS = "min-w-52 rounded-lg border-0 bg-surface-raised p-1.5 text-ink shadow-menu";
+const MENU_CLASS = "min-w-52 rounded-lg p-1.5";
 const MENU_ITEM_CLASS =
     "min-h-10 cursor-pointer rounded-md text-sm focus:bg-surface-sunken data-highlighted:bg-surface-sunken [&_svg]:text-oxblood";
 
@@ -317,19 +314,18 @@ export function AdminFilterPanel({
                 {children}
             </div>
             <div className="flex flex-wrap justify-end gap-2.5 border-t border-line-subtle pt-5">
-                <button
-                    type="button"
+                <Button
                     onClick={() => {
                         onReset();
                         closePanel?.();
                     }}
-                    className={buttonVariants({ variant: "secondary" })}
+                    variant="secondary"
                 >
                     {t("adminCommon.filters.reset")}
-                </button>
-                <button type="submit" className={buttonVariants({ variant: "primary" })}>
+                </Button>
+                <Button type="submit" variant="primary">
                     {t("adminCommon.filters.apply")}
-                </button>
+                </Button>
             </div>
         </form>
     );
@@ -422,8 +418,7 @@ const toItemValue = (value: string) => (value === "" ? EMPTY_VALUE : value);
 const fromItemValue = (value: string) => (value === EMPTY_VALUE ? "" : value);
 
 /** Styled menu shared by every admin select (design-system popover: raised, menu shadow). */
-export const ADMIN_SELECT_CONTENT_CLASS =
-    "z-[70] max-h-80 min-w-48 rounded-panel border-0 bg-surface-raised p-1 text-ink shadow-menu";
+export const ADMIN_SELECT_CONTENT_CLASS = "z-[70] max-h-80 min-w-48 p-1";
 export const ADMIN_SELECT_ITEM_CLASS =
     "min-h-11 cursor-pointer rounded-md px-2.5 pr-9 text-sm text-ink focus:bg-surface-sunken focus:text-ink data-[state=checked]:font-medium [&_svg:not([class*='text-'])]:text-oxblood";
 
@@ -798,7 +793,7 @@ export function AdminPrimaryCell({
 }: {
     readonly title: string;
     readonly sub?: string;
-    readonly mark?: AdminMarkTone;
+    readonly mark?: StatusTone;
     readonly titleMono?: boolean;
     readonly subMono?: boolean;
     /** A missing value, shown in italics ("No title recorded"). */
@@ -806,7 +801,7 @@ export function AdminPrimaryCell({
 }) {
     return (
         <span className="flex min-w-0 basis-full items-center gap-2 lg:basis-auto">
-            {mark && <AdminMark tone={mark} />}
+            {mark && <StatusDot tone={mark} />}
             <span className="flex min-w-0 flex-col gap-0.5">
                 <span
                     className={cn(
@@ -916,25 +911,18 @@ export function AdminLoadMore({
                     <p role="alert" className="text-meta text-oxblood">
                         {t("adminCommon.loadMoreFailed")}
                     </p>
-                    <button
-                        type="button"
-                        onClick={onLoadMore}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button variant="secondary" onClick={onLoadMore}>
                         {t("adminCommon.retry")}
-                    </button>
+                    </Button>
                 </div>
             )}
             {more && (
-                <button
-                    type="button"
-                    onClick={onLoadMore}
-                    disabled={isFetchingNextPage}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
-                    {isFetchingNextPage && <Spinner className="size-[15px]" />}
-                    {isFetchingNextPage ? t("adminCommon.loading") : label}
-                </button>
+                <LoadMoreButton
+                    hasNextPage={hasNextPage}
+                    isFetchingNextPage={isFetchingNextPage}
+                    onLoadMore={onLoadMore}
+                    label={label}
+                />
             )}
             {!failed && !more && (
                 <output className="flex items-center gap-2.5 text-sm text-ink-secondary">

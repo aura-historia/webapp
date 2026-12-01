@@ -4,8 +4,6 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
 import type { AccessToken } from "@/data/internal/access-tokens/AccessToken.ts";
 import type { ConnectedApp } from "@/data/internal/access-tokens/OwnCredentials.ts";
 import {
@@ -19,12 +17,7 @@ import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { AccessTokenCreateDialog } from "@/features/partner/common/components/AccessTokenCreateDialog.tsx";
 import { PartnerPageHeader } from "@/features/partner/common/components/PartnerPageHeader.tsx";
 import { PartnerStatePanel } from "@/features/partner/common/components/PartnerStatePanel.tsx";
-import {
-    DIALOG_CONTENT_CLASS,
-    DIALOG_DESCRIPTION_CLASS,
-    DIALOG_TITLE_CLASS,
-    SECTION_HEADING_CLASS,
-} from "@/features/partner/common/lib/partnerDashboardStyles.ts";
+import { SECTION_HEADING_CLASS } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { sortAccessTokens, type AccessTokenWithExpiry } from "../lib/accessTokenExpiry.ts";
 import {
@@ -35,8 +28,9 @@ import {
 import { AccessTokenRow } from "./AccessTokenRow.tsx";
 import { ConnectedAppRow } from "./ConnectedAppRow.tsx";
 import { useClientNow } from "@/hooks/common/useClientNow.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 
 const CONNECTED_APPS_HEADING_ID = "partner-connected-apps";
 const PERSONAL_TOKENS_HEADING_ID = "partner-personal-access-tokens";
@@ -151,13 +145,9 @@ export function AccessTokensSection({
                 titleKey="partnerAccessTokens.loadErrorHeading"
                 description={t("partnerAccessTokens.loadErrorDescription")}
             >
-                <button
-                    type="button"
-                    className={buttonVariants({ variant: "secondary" })}
-                    onClick={() => refetch()}
-                >
+                <Button variant="secondary" onClick={() => refetch()}>
                     {t("partnerDashboard.tryAgain")}
-                </button>
+                </Button>
             </PartnerStatePanel>
         );
     } else {
@@ -212,17 +202,14 @@ export function AccessTokensSection({
                     titleKey="partnerAccessTokens.personal.heading"
                     lead={t("partnerAccessTokens.personal.lead")}
                     aside={
-                        <button
-                            type="button"
-                            className={cn(
-                                buttonVariants({ variant: "primary" }),
-                                "w-full sm:w-auto",
-                            )}
+                        <Button
+                            variant="primary"
+                            className="w-full sm:w-auto"
                             onClick={() => setCreateOpen(true)}
                         >
                             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                             {t("partnerAccessTokens.create.open")}
-                        </button>
+                        </Button>
                     }
                     ruled
                 >
@@ -267,12 +254,9 @@ export function AccessTokensSection({
                                         {t("partnerAccessTokens.deleteAll.lead")}
                                     </p>
                                 </div>
-                                <button
-                                    type="button"
-                                    className={cn(
-                                        buttonVariants({ variant: "dangerOutline" }),
-                                        "w-full sm:w-auto",
-                                    )}
+                                <Button
+                                    variant="dangerOutline"
+                                    className="w-full sm:w-auto"
                                     disabled={actionsDisabled}
                                     onClick={() => setDeleteAllOpen(true)}
                                 >
@@ -282,7 +266,7 @@ export function AccessTokensSection({
                                         strokeWidth={1.7}
                                     />
                                     {t("partnerAccessTokens.deleteAll.openEllipsis")}
-                                </button>
+                                </Button>
                             </section>
                         </>
                     )}
@@ -379,40 +363,17 @@ function DeleteConfirmationDialog({
 }) {
     const { t } = useTranslation();
     return (
-        <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-            <DialogContent
-                role="alertdialog"
-                showCloseButton={false}
-                aria-busy={isPending}
-                className={cn(DIALOG_CONTENT_CLASS, "gap-5 p-7 sm:max-w-[520px]")}
-            >
-                <div className="flex flex-col gap-2">
-                    <DialogTitle className={DIALOG_TITLE_CLASS}>{title}</DialogTitle>
-                    <DialogDescription className={DIALOG_DESCRIPTION_CLASS}>
-                        {description}
-                    </DialogDescription>
-                </div>
-                <div className="flex flex-wrap justify-end gap-2.5">
-                    <button
-                        type="button"
-                        className={buttonVariants({ variant: "secondary" })}
-                        disabled={isPending}
-                        onClick={() => onOpenChange(false)}
-                    >
-                        {t("partnerAccessTokens.delete.cancel")}
-                    </button>
-                    <button
-                        type="button"
-                        className={buttonVariants({ variant: "danger" })}
-                        disabled={isPending}
-                        onClick={onConfirm}
-                    >
-                        {isPending && <Spinner />}
-                        {isPending ? pendingLabel : confirmLabel}
-                    </button>
-                </div>
-            </DialogContent>
-        </Dialog>
+        <ConfirmDialog
+            open={open}
+            onOpenChange={onOpenChange}
+            title={title}
+            description={description}
+            confirmLabel={confirmLabel}
+            pendingLabel={pendingLabel}
+            pending={isPending}
+            onConfirm={onConfirm}
+            cancelLabel={t("partnerAccessTokens.delete.cancel")}
+        />
     );
 }
 

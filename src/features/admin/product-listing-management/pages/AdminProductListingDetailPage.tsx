@@ -2,12 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Unlink } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { type AdminFact, AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
-import {
-    AdminBackLink,
-    AdminRecordHeader,
-} from "@/features/admin/common/components/AdminPageHeader.tsx";
+import { AdminRecordHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
+
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_PANEL_CLASS, TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminProductListingDetail } from "@/data/internal/product/AdminProductListing.ts";
 import { cn } from "@/lib/utils.ts";
@@ -20,8 +18,9 @@ import { AdminProductListingEditForm } from "../components/AdminProductListingEd
 import { AdminProductListingLifecycleAction } from "../components/AdminProductListingLifecycleAction.tsx";
 import { lifecycleTone, UtcDateTime } from "../components/AdminProductListingPresentation.tsx";
 import { toHttpUrl } from "../lib/adminProductListingForm.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { BackLink } from "@/components/common/PageHeader.tsx";
 
 /** Responses after which previously loaded data must no longer be shown. */
 const ACCESS_LOSS_REASONS = new Set<AdminProductListingErrorReason>([
@@ -79,13 +78,9 @@ export function AdminProductListingDetailPage({
                     {t("adminProductListings.actions.allListings")}
                 </Link>
                 {!accessLost && (
-                    <button
-                        type="button"
-                        onClick={() => listingQuery.refetch()}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={() => listingQuery.refetch()} variant="secondary">
                         {t("adminCommon.retry")}
-                    </button>
+                    </Button>
                 )}
             </AdminStatePanel>
         );
@@ -96,13 +91,13 @@ export function AdminProductListingDetailPage({
         <>
             <AdminRecordHeader
                 back={
-                    <AdminBackLink to="/$lng/admin/product-listings" params={{ lng: language }}>
+                    <BackLink to="/$lng/admin/product-listings" params={{ lng: language }}>
                         {t("adminProductListings.actions.allListings")}
-                    </AdminBackLink>
+                    </BackLink>
                 }
                 eyebrow={
                     <>
-                        <AdminMark tone={lifecycleTone(listing.lifecycle)} />
+                        <StatusDot tone={lifecycleTone(listing.lifecycle)} />
                         {t("adminProductListings.detail.eyebrowLifecycle", {
                             lifecycle: t(`adminProductListings.lifecycles.${listing.lifecycle}`),
                         })}
@@ -147,7 +142,7 @@ export function AdminProductListingDetailPage({
                     <code className="font-mono text-xs break-all">{listing.sourceListingId}</code>
                 </p>
                 <p className="flex gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-meta leading-normal text-ink-secondary">
-                    <AdminMark tone="brass" className="mt-[5px] size-2" />
+                    <StatusDot tone="brass" className="mt-[5px] size-2" />
                     {t("adminProductListings.detail.correctionsNote")}
                 </p>
                 {listingQuery.error && (

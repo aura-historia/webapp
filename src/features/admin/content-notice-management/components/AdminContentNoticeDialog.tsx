@@ -13,18 +13,14 @@ import {
 import { AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import {
-    AdminMark,
-    type AdminMarkTone,
-    AdminStatusMark,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot, type StatusTone, StatusMark } from "@/components/ui/status-mark.tsx";
 import {
     ADMIN_INSET_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_TAG_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
-import { formatAdminTimestamp } from "@/features/admin/party-management/lib/adminDates.ts";
+import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
 import { AdminErrorLine } from "@/features/admin/partnership-management/components/AdminConflictNotice.tsx";
 import { useLanguageNames } from "@/features/admin/product-listing-management/components/AdminProductListingPresentation.tsx";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
@@ -39,7 +35,7 @@ import {
     CONTENT_NOTICE_ROLE_KEY,
     CONTENT_NOTICE_STATE,
 } from "../lib/adminContentNoticePresentation.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
@@ -113,13 +109,13 @@ function HeaderSubtitle({ header }: { readonly header: DialogHeader }) {
     const state = CONTENT_NOTICE_STATE[header.state];
     return (
         <span className="flex flex-wrap items-center gap-2">
-            <AdminStatusMark tone={state.tone} label={t(state.key)} className="text-ink" />
+            <StatusMark tone={state.tone} label={t(state.key)} className="text-ink" />
             <span aria-hidden="true" className="text-ink-muted">
                 ·
             </span>
             <span>
                 {t("adminContentNotices.detail.received", {
-                    time: formatAdminTimestamp(header.created, i18n.language),
+                    time: formatAdminDateTime(header.created, i18n.language),
                 })}
             </span>
         </span>
@@ -152,13 +148,9 @@ function DialogContent({
                 className="min-h-0 py-6"
                 title={t("adminContentNotices.errors.missing")}
             >
-                <button
-                    type="button"
-                    onClick={onClose}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={onClose} variant="secondary">
                     {t("adminContentNotices.detail.back")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     }
@@ -166,13 +158,9 @@ function DialogContent({
         return (
             <div className="flex flex-wrap items-center justify-between gap-3.5">
                 <AdminErrorLine message={error.message} className="text-sm" />
-                <button
-                    type="button"
-                    onClick={onRetry}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={onRetry} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                </button>
+                </Button>
             </div>
         );
     }
@@ -326,7 +314,7 @@ type CompareRow = {
     readonly key: string;
     readonly label: string;
     readonly value: ReactNode;
-    readonly mark?: AdminMarkTone;
+    readonly mark?: StatusTone;
     readonly muted?: boolean;
 };
 
@@ -354,7 +342,7 @@ function CompareColumn({ title, rows }: { readonly title: string; readonly rows:
                                 row.muted && "text-ink-muted",
                             )}
                         >
-                            {row.mark && <AdminMark tone={row.mark} />}
+                            {row.mark && <StatusDot tone={row.mark} />}
                             {row.value}
                         </dd>
                     </div>
@@ -366,7 +354,7 @@ function CompareColumn({ title, rows }: { readonly title: string; readonly rows:
 
 type Translate = ReturnType<typeof useTranslation>["t"];
 
-const LIFECYCLE: Record<string, { readonly key: string; readonly tone: AdminMarkTone }> = {
+const LIFECYCLE: Record<string, { readonly key: string; readonly tone: StatusTone }> = {
     ACTIVE: { key: "adminContentNotices.content.active", tone: "ink" },
     WITHDRAWN: { key: "adminContentNotices.content.withdrawn", tone: "muted" },
 };
@@ -530,12 +518,12 @@ function NoticeFacts({ notice }: { readonly notice: AdminContentNotice }) {
                 {
                     key: "received",
                     label: t("adminContentNotices.fields.received"),
-                    value: formatAdminTimestamp(notice.created, i18n.language),
+                    value: formatAdminDateTime(notice.created, i18n.language),
                 },
                 {
                     key: "updated",
                     label: t("adminContentNotices.fields.updated"),
-                    value: formatAdminTimestamp(notice.updated, i18n.language),
+                    value: formatAdminDateTime(notice.updated, i18n.language),
                 },
             ]}
         />
@@ -774,7 +762,7 @@ function receiptValue(notice: AdminContentNotice, t: Translate, language: string
     if (!receipt) {
         return (
             <span className="flex flex-col gap-1">
-                <AdminStatusMark tone="dashed" label={t("adminContentNotices.receipt.none")} />
+                <StatusMark tone="dashed" label={t("adminContentNotices.receipt.none")} />
                 <span className="text-meta text-ink-secondary">
                     {t("adminContentNotices.receipt.noneNote")}
                 </span>
@@ -784,11 +772,11 @@ function receiptValue(notice: AdminContentNotice, t: Translate, language: string
     const presentation = CONTENT_NOTICE_RECEIPT[receipt.status];
     const note = t(presentation.noteKey, {
         count: receipt.attempts,
-        time: receipt.deliveredAt ? formatAdminTimestamp(receipt.deliveredAt, language) : "—",
+        time: receipt.deliveredAt ? formatAdminDateTime(receipt.deliveredAt, language) : "—",
     });
     return (
         <span className="flex flex-col gap-1">
-            <AdminStatusMark tone={presentation.tone} label={t(presentation.key)} />
+            <StatusMark tone={presentation.tone} label={t(presentation.key)} />
             <span
                 className={cn(
                     "text-meta leading-normal",

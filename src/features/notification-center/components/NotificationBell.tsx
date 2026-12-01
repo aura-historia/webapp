@@ -161,7 +161,7 @@ export function NotificationBell({
                 collisionPadding={8}
                 aria-label={t("notifications.title")}
                 data-theme="light"
-                className="flex w-[min(400px,calc(100vw-16px))] flex-col overflow-hidden rounded-panel border-0 bg-surface-raised p-0 text-ink shadow-menu"
+                className="flex w-[min(400px,calc(100vw-16px))] flex-col overflow-hidden p-0"
             >
                 <header className="flex items-center gap-2.5 border-b border-line-subtle py-3.5 pr-3 pl-5">
                     <div className="flex min-w-0 items-baseline gap-2.5">

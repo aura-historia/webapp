@@ -35,7 +35,3 @@ export const CONSENT_OUTLINE_BUTTON_CLASS = cn(
     buttonVariants({ variant: "secondary", size: "lg" }),
     "w-full sm:w-auto",
 );
-
-/** An alert inside the card: oxblood ring on a faint oxblood wash. */
-export const CONSENT_ALERT_CLASS =
-    "flex items-start gap-3 rounded-lg bg-[color-mix(in_srgb,var(--oxblood)_6%,var(--surface-raised))] px-4 py-3.5 shadow-[inset_0_0_0_1px_var(--oxblood)]";

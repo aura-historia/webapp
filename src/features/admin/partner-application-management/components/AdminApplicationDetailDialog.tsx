@@ -13,12 +13,12 @@ import {
 import { AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
 import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInlineConfirm.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import { AdminStatusMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusMark } from "@/components/ui/status-mark.tsx";
 import {
     ADMIN_SECTION_TITLE_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
-import { formatAdminTimestamp } from "@/features/admin/party-management/lib/adminDates.ts";
+import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
 import {
     AdminConflictNotice,
     AdminErrorLine,
@@ -36,7 +36,7 @@ import {
     ADMIN_APPLICATION_STATE_TRANSLATION_KEY,
 } from "../lib/adminApplicationPresentation.ts";
 import { AdminApplicationProposal } from "./AdminApplicationProposal.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 /**
@@ -72,13 +72,9 @@ export function AdminApplicationDetailDialog({
         content = (
             <div className="flex flex-wrap items-center justify-between gap-3.5">
                 <AdminErrorLine message={error.message} className="text-sm" />
-                <button
-                    type="button"
-                    onClick={() => refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={() => refetch()} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                </button>
+                </Button>
             </div>
         );
     } else if (isPending) {
@@ -122,7 +118,7 @@ export function AdminApplicationDetailDialog({
             }
             subtitle={
                 shown ? (
-                    <AdminStatusMark
+                    <StatusMark
                         tone={ADMIN_APPLICATION_STATE_TONE[shown.state]}
                         label={t(ADMIN_APPLICATION_STATE_TRANSLATION_KEY[shown.state])}
                         className="text-ink"
@@ -157,12 +153,12 @@ function ApplicationBody({
                   {
                       key: "created",
                       label: t("adminApplications.fields.created"),
-                      value: formatAdminTimestamp(timestamps.created, i18n.language),
+                      value: formatAdminDateTime(timestamps.created, i18n.language),
                   },
                   {
                       key: "updated",
                       label: t("adminApplications.fields.updated"),
-                      value: formatAdminTimestamp(timestamps.updated, i18n.language),
+                      value: formatAdminDateTime(timestamps.updated, i18n.language),
                   },
               ]
             : []),
@@ -261,14 +257,9 @@ function DecisionBlock({ application }: { readonly application: AdminPartnership
         >
             {canReview && (
                 <div className="flex justify-end">
-                    <button
-                        type="button"
-                        disabled={pending}
-                        onClick={startReview}
-                        className={buttonVariants({ variant: "primary" })}
-                    >
+                    <Button disabled={pending} onClick={startReview} variant="primary">
                         {t("adminApplications.actions.markInReview")}
-                    </button>
+                    </Button>
                 </div>
             )}
             {canDecide &&
@@ -290,24 +281,22 @@ function DecisionBlock({ application }: { readonly application: AdminPartnership
                     />
                 ) : (
                     <div className="flex flex-wrap justify-end gap-2.5">
-                        <button
+                        <Button
                             ref={rejectButton}
-                            type="button"
                             disabled={pending}
                             onClick={() => ask("REJECT")}
-                            className={buttonVariants({ variant: "dangerOutline" })}
+                            variant="dangerOutline"
                         >
                             {t("adminApplications.actions.REJECT")}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             ref={approveButton}
-                            type="button"
                             disabled={pending}
                             onClick={() => ask("APPROVE")}
-                            className={buttonVariants({ variant: "primary" })}
+                            variant="primary"
                         >
                             {t("adminApplications.actions.APPROVE")}
-                        </button>
+                        </Button>
                     </div>
                 ))}
             {hasLinks && (

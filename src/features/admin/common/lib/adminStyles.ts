@@ -1,16 +1,11 @@
 import { cn } from "@/lib/utils.ts";
 
 export {
-    INLINE_ALERT_CLASS,
     OPTION_CARD_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 
 /** Class names shared by the admin pages (design page "Admin"). */
-
-/** Page title: the section name alone, no lead and no rule under it. */
-export const ADMIN_PAGE_TITLE_CLASS =
-    "font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] sm:text-[clamp(40px,4.6vw,68px)] sm:leading-[1.02]";
 
 /** A record page's title (an organization, a listing, an auction). */
 export const ADMIN_RECORD_TITLE_CLASS =
@@ -48,4 +43,4 @@ export const ADMIN_MONO_CLASS = "font-mono text-xs break-all text-ink-secondary"
 
 /** Record dialog content (a raised card with a menu shadow). */
 export const ADMIN_DIALOG_CONTENT_CLASS =
-    "max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto rounded-card border-0 bg-surface-raised p-0 text-ink shadow-menu";
+    "max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto rounded-card p-0";

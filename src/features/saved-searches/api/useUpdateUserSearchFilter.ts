@@ -6,13 +6,13 @@ import {
     type UserSearchFilter,
     type UserSearchFilterPatchData,
 } from "@/data/internal/search-filter/UserSearchFilter.ts";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
 import { useMutation, useQueryClient, type UseMutationResult } from "@tanstack/react-query";
 import {
     patchListingUserState,
     withSearchFilterName,
 } from "@/features/product/catalog/lib/listingUserStateCache.ts";
+import { requestError } from "@/lib/api/requestError.ts";
 
 type UpdateUserSearchFilterVariables = {
     id: string;
@@ -35,7 +35,7 @@ export function useUpdateUserSearchFilter(): UseMutationResult<
             });
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
 
             return mapToInternalUserSearchFilter(result.data);

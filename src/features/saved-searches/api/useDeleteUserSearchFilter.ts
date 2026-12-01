@@ -1,5 +1,4 @@
 import { deleteUserSearchFilter } from "@/client";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
 import { useMutation, useQueryClient, type UseMutationResult } from "@tanstack/react-query";
 import { productListingQueryKeys } from "@/data/internal/product/ProductListingQueryKeys.ts";
@@ -8,6 +7,7 @@ import {
     patchListingUserState,
     withoutSearchFilterMatch,
 } from "@/features/product/catalog/lib/listingUserStateCache.ts";
+import { requestError } from "@/lib/api/requestError.ts";
 
 export function useDeleteUserSearchFilter(): UseMutationResult<void, Error, string> {
     const queryClient = useQueryClient();
@@ -20,7 +20,7 @@ export function useDeleteUserSearchFilter(): UseMutationResult<void, Error, stri
             });
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
         },
         onSuccess: (_, id) => {

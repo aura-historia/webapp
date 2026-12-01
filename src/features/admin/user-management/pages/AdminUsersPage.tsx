@@ -31,7 +31,8 @@ import {
     findAdminUserSortOption,
     hasActiveAdminUserFilters,
 } from "../lib/adminUserSearch.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import { formatNumber } from "@/lib/utils.ts";
 
 const LEDGER_COLUMNS = "minmax(0,2.4fr) minmax(0,1fr) minmax(0,1fr) 16px";
 
@@ -54,7 +55,6 @@ export function AdminUsersPage({
     const summaries = pages.flatMap((page) => page.items);
     const total = pages[0]?.total;
     const filtered = hasActiveAdminUserFilters(filters);
-    const number = new Intl.NumberFormat(i18n.language);
 
     const sortOptions = ADMIN_USER_SORT_OPTIONS.map((option) => ({
         value: option.value,
@@ -73,11 +73,11 @@ export function AdminUsersPage({
                     summary={
                         total === undefined
                             ? t("adminCommon.result.loaded", {
-                                  loaded: number.format(summaries.length),
+                                  loaded: formatNumber(summaries.length, i18n.language),
                               })
                             : t("adminCommon.result.loadedOfTotal", {
-                                  loaded: number.format(summaries.length),
-                                  total: number.format(total),
+                                  loaded: formatNumber(summaries.length, i18n.language),
+                                  total: formatNumber(total, i18n.language),
                               })
                     }
                     sort={
@@ -127,25 +127,17 @@ export function AdminUsersPage({
     } else if (users.isError) {
         content = (
             <AdminStatePanel tone="error" title={t("adminUsers.loadFailed")}>
-                <button
-                    type="button"
-                    onClick={() => void users.refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => void users.refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     } else if (users.data) {
         content = filtered ? (
             <AdminStatePanel tone="empty" title={t("adminUsers.noMatches")}>
-                <button
-                    type="button"
-                    onClick={resetFilters}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={resetFilters} variant="secondary">
                     {t("adminCommon.filters.clearSearch")}
-                </button>
+                </Button>
             </AdminStatePanel>
         ) : (
             <AdminStatePanel tone="empty" title={t("adminUsers.noUsers")} />

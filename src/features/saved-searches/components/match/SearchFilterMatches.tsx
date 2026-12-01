@@ -1,20 +1,18 @@
-import { Pencil, Search, TriangleAlert } from "lucide-react";
-import { type ReactNode, useEffect } from "react";
+import { Pencil, Search } from "lucide-react";
+import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useSearchFilterMatchedProducts } from "@/features/saved-searches/api/useSearchFilterMatchedProducts.ts";
 import { SearchFilterMatchCard } from "@/features/saved-searches/components/match/SearchFilterMatchCard.tsx";
 import { SECTION_HEADING_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
-import {
-    ResultStatePanel,
-    SearchResultCardSkeleton,
-} from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
+import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
+import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 
 type Props = {
     readonly filterId: string;
@@ -29,16 +27,23 @@ const MATCH_GRID_CLASS =
     "grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 min-[1180px]:grid-cols-4";
 
 export function SearchFilterMatches({ filterId, onEdit }: Props) {
-    const { ref, inView } = useInView();
     const { t } = useTranslation();
-    const { data, isPending, error, fetchNextPage, hasNextPage, isFetchingNextPage, refetch } =
-        useSearchFilterMatchedProducts(filterId);
-
-    useEffect(() => {
-        if (inView && hasNextPage && !isFetchingNextPage) {
-            fetchNextPage();
-        }
-    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
+    const {
+        data,
+        isPending,
+        error,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        refetch,
+    } = useSearchFilterMatchedProducts(filterId);
+    const ref = useInfiniteScroll({
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        fetchNextPage,
+    });
 
     const allProducts: ProductListing[] = data?.pages.flatMap((page) => [...page.items]) ?? [];
     const totalProducts = data?.pages[0]?.total ?? allProducts.length;
@@ -57,16 +62,7 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
         );
     } else if (error) {
         content = (
-            <ResultStatePanel
-                alert
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className="inline-flex size-14 items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
-                    >
-                        <TriangleAlert className="size-[22px]" strokeWidth={1.8} />
-                    </span>
-                }
+            <ErrorState
                 title={
                     <Trans
                         i18nKey="searchFilters.matchesError.headline"
@@ -74,29 +70,15 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                     />
                 }
                 description={t("searchFilters.matchesError.description")}
-            >
-                <button
-                    type="button"
-                    onClick={() => refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
-                    {t("searchFilters.loadingError.retry")}
-                </button>
-            </ResultStatePanel>
+                onRetry={() => refetch()}
+            />
         );
     } else if (allProducts.length === 0 && hasNextPage) {
         content = <div ref={ref} aria-hidden className="h-px w-full" />;
     } else if (allProducts.length === 0) {
         content = (
-            <ResultStatePanel
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className="inline-flex size-14 items-center justify-center rounded-pill bg-surface-raised text-ink-muted shadow-ring"
-                    >
-                        <Search className="size-[22px]" strokeWidth={1.7} />
-                    </span>
-                }
+            <StatePanel
+                icon={Search}
                 title={
                     <Trans
                         i18nKey="searchFilters.noMatches.headline"
@@ -106,16 +88,12 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                 description={t("searchFilters.noMatches.description")}
             >
                 {onEdit && (
-                    <button
-                        type="button"
-                        onClick={onEdit}
-                        className={cn(buttonVariants({ variant: "secondary" }), "pr-5")}
-                    >
+                    <Button onClick={onEdit} variant="secondary" className="pr-5">
                         <Pencil aria-hidden="true" className="size-4" strokeWidth={1.7} />
                         {t("searchFilters.noMatches.editCta")}
-                    </button>
+                    </Button>
                 )}
-            </ResultStatePanel>
+            </StatePanel>
         );
     } else {
         content = (

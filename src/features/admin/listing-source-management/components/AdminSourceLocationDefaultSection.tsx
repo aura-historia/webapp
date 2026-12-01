@@ -6,10 +6,7 @@ import { toast } from "sonner";
 import type { SourceLocationDefault } from "@/data/internal/geography/SourceLocationDefault.ts";
 import type { AdminListingSourceDetail } from "@/data/internal/listing-source/AdminListingSource.ts";
 import { AdminInlineConfirm } from "@/features/admin/common/components/AdminInlineConfirm.tsx";
-import {
-    AdminMark,
-    type AdminMarkTone,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import {
     ADMIN_SECTION_TITLE_CLASS,
     TEXT_LINK_CLASS,
@@ -43,7 +40,7 @@ import {
     toAssignedApplicability,
     validateApplicabilityDraft,
 } from "@/features/party-locations/lib/sourceLocationDefaultForm.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
@@ -62,7 +59,7 @@ function geographyEffect(current: SourceLocationDefault): GeographyEffect {
 }
 
 function statusOf(current: SourceLocationDefault): {
-    readonly tone: AdminMarkTone;
+    readonly tone: StatusTone;
     readonly key: "none" | "ACTIVE" | "RETIRED" | "UNKNOWN";
 } {
     if (!current.assignment) return { tone: "dashed", key: "none" };
@@ -150,13 +147,9 @@ function ErrorRow({
                 {message}
             </span>
             {onRetry && (
-                <button
-                    type="button"
-                    onClick={onRetry}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={onRetry} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                </button>
+                </Button>
             )}
         </div>
     );
@@ -266,7 +259,7 @@ function CurrentDefault({
         <div className={PANEL_CLASS}>
             <div className="flex flex-col gap-1.5">
                 <span className="inline-flex items-center gap-2 font-mono text-legend text-ink-secondary uppercase">
-                    <AdminMark tone={status.tone} className="size-2" />
+                    <StatusDot tone={status.tone} className="size-2" />
                     {t(`adminListingSources.locationDefault.status.${status.key}`)} ·{" "}
                     {t("adminListingSources.locationDefault.status.revision", {
                         revision: current.revision,
@@ -323,11 +316,7 @@ function CurrentDefault({
                 </p>
             )}
             <div className="flex flex-wrap gap-2">
-                <button
-                    type="button"
-                    onClick={onAssign}
-                    className={buttonVariants({ variant: "primary", size: "sm" })}
-                >
+                <Button onClick={onAssign} variant="primary" size="sm">
                     <span className="text-box-cap">
                         {t(
                             assignment
@@ -335,28 +324,20 @@ function CurrentDefault({
                                 : "adminListingSources.locationDefault.actions.assign",
                         )}
                     </span>
-                </button>
+                </Button>
                 {assignment && current.eligibility === "ACTIVE" && (
-                    <button
-                        type="button"
-                        onClick={onEditApplicability}
-                        className={buttonVariants({ variant: "secondary", size: "sm" })}
-                    >
+                    <Button onClick={onEditApplicability} variant="secondary" size="sm">
                         <span className="text-box-cap">
                             {t("adminListingSources.locationDefault.actions.editApplicability")}
                         </span>
-                    </button>
+                    </Button>
                 )}
                 {assignment && (
-                    <button
-                        type="button"
-                        onClick={onClear}
-                        className={buttonVariants({ variant: "secondary", size: "sm" })}
-                    >
+                    <Button onClick={onClear} variant="secondary" size="sm">
                         <span className="text-box-cap">
                             {t("adminListingSources.locationDefault.actions.clear")}
                         </span>
-                    </button>
+                    </Button>
                 )}
             </div>
         </div>
@@ -424,39 +405,27 @@ function StaleBlock({
             className="flex flex-col gap-3 rounded-md bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--brass)]"
         >
             <p className="flex gap-2.5 text-sm leading-normal">
-                <AdminMark tone="brass" className="mt-1.5" />
+                <StatusDot tone="brass" className="mt-1.5" />
                 {message}
             </p>
             {error && <p className={FIELD_ERROR_CLASS}>{error}</p>}
             <div className="flex flex-wrap justify-end gap-2">
-                <button
-                    type="button"
-                    onClick={onDiscard}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={onDiscard} variant="secondary" size="sm">
                     <span className="text-box-cap">{discardLabel}</span>
-                </button>
+                </Button>
                 {onUseLatest && (
-                    <button
-                        type="button"
-                        onClick={onUseLatest}
-                        className={buttonVariants({ variant: "secondary", size: "sm" })}
-                    >
+                    <Button onClick={onUseLatest} variant="secondary" size="sm">
                         <span className="text-box-cap">
                             {t("adminListingSources.locationDefault.actions.reviewLatest")}
                         </span>
-                    </button>
+                    </Button>
                 )}
                 {onKeep && (
-                    <button
-                        type="button"
-                        onClick={onKeep}
-                        className={buttonVariants({ variant: "primary", size: "sm" })}
-                    >
+                    <Button onClick={onKeep} variant="primary" size="sm">
                         <span className="text-box-cap">
                             {t("adminListingSources.locationDefault.actions.keepDraft")}
                         </span>
-                    </button>
+                    </Button>
                 )}
             </div>
         </div>
@@ -477,24 +446,20 @@ function FormFooter({
     const { t } = useTranslation();
     return (
         <div className="flex flex-wrap justify-end gap-2">
-            <button
-                type="button"
-                disabled={pending}
-                onClick={onCancel}
-                className={buttonVariants({ variant: "secondary", size: "sm" })}
-            >
+            <Button disabled={pending} onClick={onCancel} variant="secondary" size="sm">
                 <span className="text-box-cap">{t("adminCommon.cancel")}</span>
-            </button>
-            <button
+            </Button>
+            <Button
                 type="submit"
                 disabled={disabled}
                 aria-busy={pending}
-                className={buttonVariants({ variant: "primary", size: "sm" })}
+                variant="primary"
+                size="sm"
             >
                 <span className="text-box-cap">
                     {pending ? t("adminCommon.saving") : submitLabel}
                 </span>
-            </button>
+            </Button>
         </div>
     );
 }

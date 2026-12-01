@@ -28,9 +28,6 @@ export const OPTION_CARD_CLASS = cn(
     "has-disabled:cursor-not-allowed has-disabled:opacity-60",
 );
 
-export const RADIO_CLASS =
-    "mt-px size-[18px] shrink-0 cursor-pointer appearance-none rounded-pill bg-surface-raised shadow-[inset_0_0_0_1.5px_var(--ink-muted)] outline-none checked:bg-on-oxblood checked:shadow-[inset_0_0_0_5px_var(--oxblood)]";
-
 export const PRIMARY_BUTTON_CLASS = cn(
     buttonVariants({ variant: "primary", size: "lg" }),
     "w-full sm:w-auto",

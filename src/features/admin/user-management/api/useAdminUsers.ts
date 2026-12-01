@@ -22,6 +22,7 @@ import {
 } from "@/data/internal/admin/AdminUser.ts";
 import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdminOverview.ts";
 import { type AdminUserFilters, mapToAdminUserSearchQuery } from "../lib/adminUserSearch.ts";
+import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 export const ADMIN_USERS_QUERY_KEY = ["admin", "users"] as const;
 export const ADMIN_USER_PATCH_MUTATION_KEY = [...ADMIN_USERS_QUERY_KEY, "patch"] as const;
@@ -39,13 +40,12 @@ export type AdminUserPage = {
 
 type AdminUserOperation = "search" | "detail" | "profile" | "role" | "tier" | "delete";
 
-export class AdminUserRequestError extends Error {
+export class AdminUserRequestError extends ApiRequestError {
     constructor(
         message: string,
         readonly status: number,
     ) {
-        super(message);
-        this.name = "AdminUserRequestError";
+        super(message, status);
     }
 }
 

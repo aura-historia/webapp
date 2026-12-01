@@ -29,7 +29,7 @@ import {
 import { formatPartyLocationPlace } from "../lib/partyLocationSummary.ts";
 import { PartyLocationConsequence } from "./PartyLocationConsequence.tsx";
 import { PartyLocationFields } from "./PartyLocationFields.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 export type PartyLocationEditorIntent =
     | { readonly kind: "create" }
@@ -242,24 +242,16 @@ export function PartyLocationEditorDialog({
                         </p>
                         {!inactive && (
                             <div className="flex flex-wrap gap-2">
-                                <button
-                                    type="button"
-                                    onClick={keepDraft}
-                                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                                >
+                                <Button onClick={keepDraft} variant="secondary" size="sm">
                                     <span className="text-box-cap">
                                         {t("partyLocations.editor.keepDraft")}
                                     </span>
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={discardDraft}
-                                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                                >
+                                </Button>
+                                <Button onClick={discardDraft} variant="secondary" size="sm">
                                     <span className="text-box-cap">
                                         {t("partyLocations.editor.discardDraft")}
                                     </span>
-                                </button>
+                                </Button>
                             </div>
                         )}
                     </div>
@@ -280,48 +272,44 @@ export function PartyLocationEditorDialog({
                     <div className={ALERT_BOX_CLASS}>
                         <p className="text-sm">{t("partyLocations.editor.confirmRelocation")}</p>
                         <div className="flex flex-wrap justify-end gap-2">
-                            <button
-                                type="button"
+                            <Button
                                 disabled={pending}
                                 onClick={() => setPendingRelocation(undefined)}
-                                className={buttonVariants({ variant: "secondary", size: "sm" })}
+                                variant="secondary"
+                                size="sm"
                             >
                                 <span className="text-box-cap">
                                     {t("partyLocations.actions.back")}
                                 </span>
-                            </button>
-                            <button
-                                type="button"
+                            </Button>
+                            <Button
                                 disabled={pending || stale || inactive || unreconciled}
                                 onClick={() => saveCreated(pendingRelocation)}
-                                className={buttonVariants({ variant: "danger", size: "sm" })}
+                                variant="danger"
+                                size="sm"
                             >
                                 <span className="text-box-cap">
                                     {pending
                                         ? t("partyLocations.actions.saving")
                                         : t("partyLocations.actions.confirmRelocate")}
                                 </span>
-                            </button>
+                            </Button>
                         </div>
                     </div>
                 ) : (
                     <div className="flex flex-col-reverse gap-2.5 border-t border-line-subtle pt-5 sm:flex-row sm:justify-end">
-                        <button
-                            type="button"
-                            onClick={close}
-                            className={buttonVariants({ variant: "secondary" })}
-                        >
+                        <Button onClick={close} variant="secondary">
                             {t("partyLocations.actions.cancel")}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="submit"
                             disabled={pending || stale || inactive || unreconciled}
-                            className={buttonVariants({ variant: "primary" })}
+                            variant="primary"
                         >
                             {pending
                                 ? t("partyLocations.actions.saving")
                                 : t(`partyLocations.editor.${intent.kind}.submit`)}
-                        </button>
+                        </Button>
                     </div>
                 )}
             </form>
@@ -382,16 +370,9 @@ function ReconciliationStatus({
         return (
             <div role="alert" className={ALERT_BOX_CLASS}>
                 <p className="text-meta">{t("partyLocations.editor.reconciliation.failed")}</p>
-                <button
-                    type="button"
-                    onClick={onRefresh}
-                    className={cn(
-                        buttonVariants({ variant: "secondary", size: "sm" }),
-                        "self-start",
-                    )}
-                >
+                <Button onClick={onRefresh} variant="secondary" size="sm" className="self-start">
                     <span className="text-box-cap">{t("partyLocations.actions.refresh")}</span>
-                </button>
+                </Button>
             </div>
         );
     }

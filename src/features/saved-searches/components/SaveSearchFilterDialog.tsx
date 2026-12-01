@@ -51,7 +51,7 @@ import {
     getActiveFilters,
 } from "@/features/search/products/lib/activeFilters.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Input, textareaVariants } from "@/components/ui/field.tsx";
 
 const createSchema = (t: (key: string) => string) =>
@@ -208,7 +208,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
             <DialogContent
                 closeLabel={t("searchFilter.saveDialog.close")}
                 onOpenAutoFocus={keepTouchKeyboardClosed}
-                className="gap-5 rounded-panel border-0 bg-surface-raised p-7 text-ink shadow-menu sm:max-w-[480px] [&>[data-slot=dialog-close]]:top-6 [&>[data-slot=dialog-close]]:right-6 [&>[data-slot=dialog-close]]:inline-flex [&>[data-slot=dialog-close]]:size-9 [&>[data-slot=dialog-close]]:items-center [&>[data-slot=dialog-close]]:justify-center [&>[data-slot=dialog-close]]:rounded-pill [&>[data-slot=dialog-close]]:text-ink-muted"
+                className="gap-5 p-7 sm:max-w-[480px] [&>[data-slot=dialog-close]]:top-6 [&>[data-slot=dialog-close]]:right-6 [&>[data-slot=dialog-close]]:inline-flex [&>[data-slot=dialog-close]]:size-9 [&>[data-slot=dialog-close]]:items-center [&>[data-slot=dialog-close]]:justify-center [&>[data-slot=dialog-close]]:rounded-pill [&>[data-slot=dialog-close]]:text-ink-muted"
             >
                 {locationProblem && (
                     <NoStartingPointView
@@ -268,23 +268,21 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                             <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
                         </Link>
                         <div className="flex flex-wrap justify-end gap-2.5">
-                            <button
-                                type="button"
+                            <Button
                                 onClick={() => setShowResetConfirm(false)}
                                 disabled={isPending}
-                                className={buttonVariants({ variant: "secondary" })}
+                                variant="secondary"
                             >
                                 {t("searchFilter.saveDialog.cancelButton")}
-                            </button>
-                            <button
-                                type="button"
+                            </Button>
+                            <Button
                                 onClick={handleConfirmReset}
                                 disabled={isPending}
-                                className={buttonVariants({ variant: "primary" })}
+                                variant="primary"
                             >
                                 {isPending && <Spinner />}
                                 {t("searchFilter.saveDialog.resetAndSaveButton")}
-                            </button>
+                            </Button>
                         </div>
                     </>
                 )}
@@ -419,24 +417,23 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                                     )}
                                 />
                                 <div className="flex flex-wrap justify-end gap-2.5 pt-1">
-                                    <button
-                                        type="button"
+                                    <Button
                                         onClick={() => setOpen(false)}
                                         disabled={isPending}
-                                        className={buttonVariants({ variant: "secondary" })}
+                                        variant="secondary"
                                     >
                                         {t("searchFilter.saveDialog.cancelButton")}
-                                    </button>
-                                    <button
+                                    </Button>
+                                    <Button
                                         type="submit"
                                         disabled={isPending || preparingLocation}
-                                        className={buttonVariants({ variant: "primary" })}
+                                        variant="primary"
                                     >
                                         {(isPending || preparingLocation) && <Spinner />}
                                         {preparingLocation
                                             ? t("searchFilter.saveDialog.preparing")
                                             : t("searchFilter.saveDialog.saveButton")}
-                                    </button>
+                                    </Button>
                                 </div>
                             </form>
                         </Form>
@@ -514,34 +511,19 @@ function NoStartingPointView({
             </ul>
             <div className="flex flex-wrap justify-end gap-2.5">
                 {problem === "currentNotKept" && geolocation ? (
-                    <button
-                        type="button"
-                        onClick={requestLocationAgain}
-                        disabled={busy}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={requestLocationAgain} disabled={busy} variant="secondary">
                         {locating && <Spinner />}
                         {t("search.location.useLocationAgain")}
-                    </button>
+                    </Button>
                 ) : (
-                    <button
-                        type="button"
-                        onClick={onChooseAnother}
-                        disabled={isPending}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={onChooseAnother} disabled={isPending} variant="secondary">
                         {t("searchFilter.saveDialog.location.chooseAnother")}
-                    </button>
+                    </Button>
                 )}
-                <button
-                    type="button"
-                    onClick={onSaveWithout}
-                    disabled={busy}
-                    className={buttonVariants({ variant: "primary" })}
-                >
+                <Button onClick={onSaveWithout} disabled={busy} variant="primary">
                     {isPending && <Spinner />}
                     {t("searchFilter.saveDialog.location.saveWithout")}
-                </button>
+                </Button>
             </div>
         </>
     );

@@ -6,16 +6,17 @@ import {
     InvalidAdminOverviewError,
     mapToAdminOverview,
 } from "@/data/internal/admin/AdminOverview.ts";
+import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 /** Shared key: admin mutations that change any aggregate invalidate this prefix. */
 export const ADMIN_OVERVIEW_QUERY_KEY = ["admin", "overview"] as const;
 
-export class AdminOverviewRequestError extends Error {
+export class AdminOverviewRequestError extends ApiRequestError {
     constructor(
         message: string,
         readonly status: number,
     ) {
-        super(message);
+        super(message, status);
     }
 }
 

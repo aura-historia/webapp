@@ -30,6 +30,8 @@ together with the design system.
 | Name | Where | Use |
 | --- | --- | --- |
 | `Button`, `buttonVariants` | `src/components/ui/button.tsx` | Every pill and icon button. Variants `primary` (ink, one per view), `secondary` (hairline), `danger` (oxblood, confirms a destructive action), `dangerOutline` (opens a destructive confirmation), `ghost`, `link`, `icon` (round, needs an `aria-label`); sizes `xs` 36px, `sm` 40px, `md` 44px (default), `lg` 48px, `xl` 50px. `pending` and `pendingLabel` for work the reader waits for (see "Pending actions" in `docs/design-guidelines.md`). `asChild` gives a router `Link` the look; `buttonVariants({ variant, size })` returns the classes for an element that cannot render `Button`. |
+| `LoadMoreButton` | `src/components/common/LoadMoreButton.tsx` | The secondary pill under a list read page by page (ledgers, pickers, saved addresses): pending while the next page loads, gone once every page is in. Lists that load on scroll use `useInfiniteScroll` and `ListLoaderRow`. |
+| `ConfirmDialog` | `src/components/common/ConfirmDialog.tsx` | Every "Are you sure?": title, consequence, the named action (`tone="danger"` for destructive ones), Cancel; locks with `pending` (no Escape, no Cancel, `aria-busy`) and shows a translated `error`. |
 | `CopyTextButton` | `src/components/common/CopyTextButton.tsx` | Copy a text to the clipboard: "Copied" for two seconds, the text selected and an error toast when the clipboard is refused. |
 | `ToggleBellIcon` | `src/components/common/ToggleBellIcon.tsx` | The bell of every notification-alert toggle. |
 
@@ -48,6 +50,8 @@ form buttons in `authStyles.ts`, `accountStyles.ts`, `contentNoticeStyles.ts` an
 | `inputVariants`, `textareaVariants`, `FIELD_LABEL_CLASS`, `FIELD_ERROR_CLASS` | `src/components/ui/field.tsx` | The same looks for markup that cannot use the components yet, such as react-hook-form's `FormControl`, which passes its own id and ARIA. |
 | `Checkbox`, `CheckboxCard` | `src/components/ui/checkbox.tsx` | Every checkbox: a native input drawn with `appearance: none` (`.checkbox` in `src/styles.css`), `sm` 14px in filter lists, `md` 18px in forms; `checked="indeterminate"` draws the dash; `register(...)` works on it. `CheckboxCard` adds the label and a description in a field-ringed panel (`ground`, `quiet` for long consents) for settings and consents. Never `accent-oxblood` or a hidden input beside a drawn box. |
 
+| `Radio` | `src/components/ui/radio.tsx` | Every radio: a native input drawn with `appearance: none` (`.radio` in `src/styles.css`), a hairline circle that becomes an oxblood ring; `sm` 14px, `md` 18px. In an option card the card is the label and the radio carries the focus ring. Never `accent-oxblood`. Segmented controls hide the input instead. |
+
 Errors are not live regions: after a failed submit, focus moves to the first invalid field (react-hook-form's default), which reads its error. The `react-hook-form-writer` skill shows complete forms built this way.
 
 ## Loading
@@ -57,12 +61,23 @@ Errors are not live regions: after a failed submit, focus moves to the first inv
 | `Spinner` | `src/components/ui/spinner.tsx` | A 16px turning circle in the text colour. Decorative by default, beside words that say what is happening (a pending `Button` adds it itself); `label` makes it a polite status when nothing visible does. Still under reduced motion. |
 | `Skeleton` | `src/components/ui/skeleton.tsx` | A pulsing placeholder block shaped like the content it stands in for: `tone="sunken"` (default, text, figures, panels) or `tone="image"` (a photo's place); size and radius through `className` (`bg-line-subtle` on the ink ground). Hidden from screen readers: mark the region `aria-busy` once. A whole placeholder card may instead pulse as one around static blocks. |
 
+## Status and feedback
+
+| Name | Where | Use |
+| --- | --- | --- |
+| `StatusMark`, `StatusDot` | `src/components/ui/status-mark.tsx` | A state as a dot beside its label: tones `ink`, `brass` (ring), `brassFill`, `hollow`, `hollowInk`, `muted`, `oxblood`, `live`, `dashed`; `sm` 7px, `md` 9px. `StatusDot` alone when the label is set beside it. Not for unread counts, chart legends or timeline nodes. |
+| `InlineAlert` | `src/components/ui/inline-alert.tsx` | A message inside a form or panel: `tone` `danger` (default) or `notice`, `title`, `description`, optional actions as children. Form-level auth errors use it. |
+| `StatePanel`, `ErrorState` | `src/components/common/StatePanel.tsx` | The empty or error state of a list or page: icon, serif title, description, actions. `ErrorState` adds "Try again". |
+
 ## Layout and editorial
 
 | Name | Where | Use |
 | --- | --- | --- |
 | `SectionHeading`, `HEADLINE_COMPONENTS` | `src/components/common/SectionHeading.tsx` | The editorial opener: mono eyebrow, serif headline with its closing phrase in `<em>` (pass `HEADLINE_COMPONENTS` to `<Trans>`), optional intro. |
 | `LandingSection` | `src/components/common/LandingSection.tsx` | A full-bleed chapter: ground, gutter, section padding and content column, for landing, marketing and comparison pages. |
+| `PageHeader`, `BackLink`, `PAGE_TITLE_CLASS` | `src/components/common/PageHeader.tsx` | A dashboard page's title, lead, action and view switch; `BackLink` is the "← Back to …" router link. |
+| `SectionNavLayout`, `SectionNavRailLink`, `SectionNavMenu`, `SectionNavMenuLink` | `src/components/common/SectionNav.tsx` | The admin and partner shells: a rail of sections from 1024px, a section menu above the content below. |
+| `ResponsivePopover`, `POPOVER_MIN_WIDTH_QUERY` | `src/components/common/ResponsivePopover.tsx` | Every popover, picker and info panel that becomes a bottom sheet below 768px: one trigger, content told its `mode`, frame props per mode, `mode` to force one. |
 | `OnThisPageNav` | `src/components/common/OnThisPageNav.tsx` | The "On this page" row that closes an ink hero. |
 | `ListLoaderRow` | `src/components/common/ListLoaderRow.tsx` | The row under every infinite list: spinner while loading, then the oxblood check. |
 | `PasswordPolicyChecklist` | `src/components/common/PasswordPolicyChecklist.tsx` | The live password policy under a new-password field. |
@@ -75,7 +90,7 @@ bottom sheet below 768px), `popover`, `dropdown-menu`, `select`, `tooltip`, `col
 `carousel`, `timeline`. Floating surfaces share one frame; see "Floating surfaces" in
 `docs/design-guidelines.md`.
 
-Still carrying pre-redesign styling, so a redesigned page cannot use them yet (#1424): `badge`,
+Still carrying pre-redesign styling, so a redesigned page cannot use them yet: `badge`,
 `progress`, `src/components/typography/H1.tsx`.
 
 ## Hooks (`src/hooks/common`)
@@ -86,6 +101,8 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet (#
 | `useMediaQuery(query)` | Whether a media query matches; `false` until mounted. Behaviour only; use CSS for layout. |
 | `useRetainedDialogValue` | Keeps what a dialog shows while it animates closed, then releases it. |
 | `useApiError` | Maps an API error to a translated message. |
+| `useCopyToClipboard` | Copies a text: `copied` for two seconds; on refusal selects the text and toasts. `CopyTextButton` is built on it. |
+| `useInfiniteScroll` | The sentinel ref that loads the next page on scroll; after a failed page it waits until the sentinel leaves the view and returns. |
 | `useTypewriter` | Types and deletes example queries in turn. |
 
 ## Helpers (`src/lib`)
@@ -95,13 +112,17 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet (#
 | `CONTACT_EMAIL` | `src/lib/contact.ts` | The public contact address. |
 | `outboundLinkRel(affiliate)` | `src/lib/ui/outboundLinkRel.ts` | The `rel` of a link to a provider's site. |
 | `keepTouchKeyboardClosed`, `hasFinePointer` | `src/lib/ui/touchKeyboard.ts` | `onOpenAutoFocus` for dialogs whose first field is a text input. |
+| `ApiRequestError`, `isIndefiniteStatus`, `apiErrorCode`, `apiErrorField` | `src/lib/api/apiRequestError.ts` | The error a mutation hook throws: a translated message, the status and code, never the API body. |
+| `requestError` | `src/lib/api/requestError.ts` | `throw requestError(getErrorMessage, result.error)` in query hooks: an `Error` with the translated message only. |
+| `formatNumber` | `src/lib/utils.ts` | A count in the reader's language. |
 | `SONNER_TOASTER_PROPS` | `src/lib/ui/sonnerToasterConfig.ts` | The toaster's configuration. |
 
-## Not shared yet
+## Feature-level shared parts
 
-Issue #1424 tracks the components that are still rebuilt per feature. Until they land, reuse the
-nearest existing feature component, do not add another copy, and do not invent a shared version
-outside that issue's order of work: `StatePanel` /
-`ErrorState`, `ConfirmDialog`, `InlineAlert`, `PageHeader` / `SectionNavLayout`,
-`useInfiniteScroll`, `ListingImage`, `useCopyToClipboard`, `StatusMark`, `ResponsivePopover`,
-the admin `EntityPicker` and `LoadMoreButton`, and `ApiRequestError`.
+Shared within one area, not across the product:
+
+| Name | Where | Use |
+| --- | --- | --- |
+| `ListingImage`, `useListingImage` | `src/features/product/catalog/components/ListingImage.tsx` | Every listing photo: the sensitive-content gate, the missing and failed fallbacks, loading priority. Never render a listing image without it. |
+| `PickerSearchField`, `PickerResults`, `PickerState`, `PickedEntity`, `EntityDescription` | `src/features/admin/common/components/AdminEntityPicker.tsx` | Admin pickers that choose an existing record by search: the field, its one-line states, the results with Load more, the choice as a ringed card. |
+| `formatAdminDay`, `formatAdminDateTime` | `src/features/admin/common/lib/adminDates.ts` | Admin dates in UTC: "14 Jan 2026" and "14 Jan 2026, 11:02 UTC". |

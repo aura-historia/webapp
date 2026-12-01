@@ -29,6 +29,12 @@ import {
     type AdminProductListingFilters,
     mapToAdminProductListingSearchQuery,
 } from "../lib/adminProductListingSearch.ts";
+import {
+    apiErrorCode,
+    apiErrorField,
+    ApiRequestError,
+    isIndefiniteStatus,
+} from "@/lib/api/apiRequestError.ts";
 
 export const ADMIN_PRODUCT_LISTINGS_QUERY_KEY = ["admin", "product-listings"] as const;
 export const adminProductListingDetailQueryKey = (productListingId: string) =>
@@ -66,7 +72,7 @@ const RECONCILIATION_REASONS = new Set<AdminProductListingErrorReason>([
     "missing",
 ]);
 
-export class AdminProductListingRequestError extends Error {
+export class AdminProductListingRequestError extends ApiRequestError {
     constructor(
         message: string,
         /** Absent when no response arrived. */
@@ -74,31 +80,12 @@ export class AdminProductListingRequestError extends Error {
         readonly operation: AdminProductListingOperation,
         readonly reason: AdminProductListingErrorReason,
     ) {
-        super(message);
-        this.name = "AdminProductListingRequestError";
+        super(message, status);
     }
 
     get requiresReconciliation() {
         return RECONCILIATION_REASONS.has(this.reason);
     }
-}
-
-function isIndefiniteStatus(status: number | undefined) {
-    return status === undefined || status === 408 || status === 429 || status >= 500;
-}
-
-/** Reads only the stable error code; problem details are never shown. */
-function errorCode(error: unknown): string | undefined {
-    if (typeof error !== "object" || error === null || !("error" in error)) return undefined;
-    return typeof error.error === "string" ? error.error : undefined;
-}
-
-/** Reads only the stable problem field name; the rejected value is never shown. */
-function errorField(error: unknown): string | undefined {
-    if (typeof error !== "object" || error === null || !("source" in error)) return undefined;
-    const source = error.source;
-    if (typeof source !== "object" || source === null || !("field" in source)) return undefined;
-    return typeof source.field === "string" ? source.field : undefined;
 }
 
 export function adminProductListingErrorReason(
@@ -148,8 +135,8 @@ export function createAdminProductListingErrorFactory(
         const reason = adminProductListingErrorReason(
             status,
             operation,
-            errorCode(error),
-            errorField(error),
+            apiErrorCode(error),
+            apiErrorField(error),
         );
         // API bodies can echo submitted URLs and identifiers. Only expose localized status copy.
         return new AdminProductListingRequestError(

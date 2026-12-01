@@ -14,16 +14,17 @@ import {
 import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
 import { useTranslation } from "react-i18next";
+import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 export const PARTNER_APPLICATIONS_QUERY_KEY = ["own-partnership-applications"] as const;
 export const partnerApplicationDetailQueryKey = (id?: string) =>
     [...PARTNER_APPLICATIONS_QUERY_KEY, "detail", id] as const;
-export class ApplicationRequestError extends Error {
+export class ApplicationRequestError extends ApiRequestError {
     constructor(
         message: string,
         readonly status: number,
     ) {
-        super(message);
+        super(message, status);
     }
 }
 function useApplicationError(missingKey = "partnerApplications.proposals.missing") {

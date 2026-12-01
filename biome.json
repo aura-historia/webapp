@@ -50,7 +50,7 @@
         "noLabelWithoutControl": {
           "level": "error",
           "options": {
-            "inputComponents": ["Checkbox", "Input", "Textarea"]
+            "inputComponents": ["Checkbox", "Input", "Radio", "Textarea"]
           }
         }
       },

@@ -1,7 +1,6 @@
 import type { FormEventHandler, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 
 /** A small card holding one access setting (role or tier) and its own Save button. */
@@ -40,13 +39,15 @@ export function AdminUserAccessCard({
                     {error}
                 </p>
             )}
-            <button
+            <Button
                 type="submit"
                 disabled={disabled}
-                className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "self-start")}
+                variant="secondary"
+                size="sm"
+                className="self-start"
             >
                 <span className="text-box-cap">{saving ? t("adminCommon.saving") : saveLabel}</span>
-            </button>
+            </Button>
         </form>
     );
 }

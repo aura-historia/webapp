@@ -4,7 +4,6 @@ import {
     mapToInternalSearchFilterMatchProductCollection,
     type SearchFilterMatchProductCollection,
 } from "@/data/internal/search-filter/SearchFilterMatchProductCollection.ts";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
 import { parseLanguage } from "@/data/internal/common/Language.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
@@ -14,6 +13,7 @@ import {
     type UseInfiniteQueryResult,
 } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { requestError } from "@/lib/api/requestError.ts";
 
 const PAGE_SIZE = 20;
 
@@ -42,7 +42,7 @@ export function useSearchFilterMatchedProducts(
             });
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
 
             return mapToInternalSearchFilterMatchProductCollection(result.data, i18n.language);

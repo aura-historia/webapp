@@ -6,8 +6,7 @@ import { useController, useForm, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { CURRENCIES } from "@/data/internal/common/Currency.ts";
 import { isSourceTextLanguage, SOURCE_TEXT_LANGUAGES } from "@/data/internal/common/Language.ts";
 import type { AdminProductListingDetail } from "@/data/internal/product/AdminProductListing.ts";
@@ -34,11 +33,12 @@ import { AdminProductListingAuctionFields } from "./AdminProductListingAuctionFi
 import { AdminProductListingImagesField } from "./AdminProductListingImagesField.tsx";
 import { FormField, FormFieldError, useLanguageNames } from "./AdminProductListingPresentation.tsx";
 import { AdminSegmentedControl } from "./AdminSegmentedControl.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { FIELD_LABEL_CLASS, Input, inputVariants } from "@/components/ui/field.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 /** The listing as the draft's changes are measured against, and the version a save submits. */
 type DraftBase = {
@@ -183,25 +183,17 @@ export function AdminProductListingEditForm({
                     </p>
                     <div className="flex flex-wrap gap-2">
                         {editable && (
-                            <button
-                                type="button"
-                                onClick={keepDraft}
-                                className={buttonVariants({ variant: "primary", size: "sm" })}
-                            >
+                            <Button onClick={keepDraft} variant="primary" size="sm">
                                 <span className="text-box-cap">
                                     {t("adminProductListings.actions.keepDraft")}
                                 </span>
-                            </button>
+                            </Button>
                         )}
-                        <button
-                            type="button"
-                            onClick={discardDraft}
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
-                        >
+                        <Button onClick={discardDraft} variant="secondary" size="sm">
                             <span className="text-box-cap">
                                 {t("adminProductListings.actions.discardDraft")}
                             </span>
-                        </button>
+                        </Button>
                     </div>
                 </div>
             )}
@@ -258,35 +250,32 @@ export function AdminProductListingEditForm({
 
             <div className="sticky bottom-4 z-10 mt-6 flex flex-col gap-2.5">
                 {update.error && (
-                    <p role="alert" className={cn(INLINE_ALERT_CLASS, "shadow-menu")}>
-                        {update.error.message}
-                    </p>
+                    <InlineAlert className="shadow-menu">{update.error.message}</InlineAlert>
                 )}
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-[28px] bg-surface-raised py-3 pr-3 pl-5 shadow-menu">
                     <output className="inline-flex items-center gap-2 text-meta text-ink-secondary">
-                        {hasChanges && <AdminMark tone="brass" className="size-2 bg-brass" />}
+                        {hasChanges && <StatusDot tone="brass" className="size-2 bg-brass" />}
                         {hasChanges
                             ? t("adminProductListings.edit.unsaved", { count: changeCount })
                             : t("adminProductListings.edit.noUnsaved")}
                     </output>
                     <span className="flex flex-wrap gap-2">
-                        <button
-                            type="button"
+                        <Button
                             disabled={busy || !hasChanges || stale}
                             onClick={discardDraft}
-                            className={buttonVariants({ variant: "secondary" })}
+                            variant="secondary"
                         >
                             {t("adminProductListings.actions.resetDraft")}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="submit"
                             disabled={locked || stale || !hasChanges}
                             aria-busy={busy}
-                            className={buttonVariants({ variant: "primary" })}
+                            variant="primary"
                         >
                             {busy && <Spinner className="size-[15px]" />}
                             {busy ? t("adminCommon.saving") : t("adminCommon.save")}
-                        </button>
+                        </Button>
                     </span>
                 </div>
             </div>

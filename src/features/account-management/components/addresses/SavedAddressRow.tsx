@@ -9,17 +9,13 @@ import {
 } from "@/features/account-management/lib/addressResolution.ts";
 import { ADDRESS_ICON_BUTTON_CLASS } from "@/features/account-management/lib/addressStyles.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 
 /** Dashed ring beside "Not located"; always paired with its label. */
 export function NotLocatedMark() {
-    return (
-        <span
-            aria-hidden="true"
-            className="size-[9px] shrink-0 rounded-pill border-[1.5px] border-dashed border-ink-muted"
-        />
-    );
+    return <StatusDot tone="dashed" />;
 }
 
 /** A row's search location switch: whether it is on, and whether it can change right now. */
@@ -122,16 +118,16 @@ export function SavedAddressRow({
                 </div>
             </div>
             <div className="flex shrink-0 gap-2">
-                <button
-                    type="button"
+                <Button
                     aria-haspopup="dialog"
                     aria-label={t("account.addresses.editNamed", { label: address.label })}
                     onClick={onEdit}
-                    className={cn(buttonVariants({ variant: "secondary" }), "flex-1 sm:flex-none")}
+                    variant="secondary"
+                    className="flex-1 sm:flex-none"
                 >
                     <Pencil aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
                     {t("account.addresses.edit")}
-                </button>
+                </Button>
                 <button
                     type="button"
                     aria-haspopup="dialog"

@@ -7,6 +7,7 @@ import { usePublicOverview } from "@/features/landing/hooks/usePublicOverview.ts
 import { PRESS_TEXT_LINK_CLASS } from "@/features/press/lib/pressStyles.ts";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { formatNumber } from "@/lib/utils.ts";
 
 /** The four catalogue figures journalists quote, in order. */
 const FIGURES = [
@@ -48,7 +49,6 @@ export function PressCatalogueFiguresSkeleton() {
 
 function FigureList({ overview }: { readonly overview: PublicOverview }) {
     const { t, i18n } = useTranslation();
-    const number = new Intl.NumberFormat(i18n.language);
     const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: "long" });
     // A figure at zero says nothing yet, so it is left out, as on the landing page.
     const figures = FIGURES.map(({ key, value }) => ({ key, value: value(overview) })).filter(
@@ -67,7 +67,9 @@ function FigureList({ overview }: { readonly overview: PublicOverview }) {
                         >
                             {t(`pressPage.facts.figures.${key}`, { count: value })}
                         </dt>
-                        <dd className={`order-1 ${FIGURE_CLASS}`}>{number.format(value)}</dd>
+                        <dd className={`order-1 ${FIGURE_CLASS}`}>
+                            {formatNumber(value, i18n.language)}
+                        </dd>
                     </div>
                 ))}
             </dl>

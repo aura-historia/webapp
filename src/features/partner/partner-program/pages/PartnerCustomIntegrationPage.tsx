@@ -13,18 +13,12 @@ import { cn } from "@/lib/utils.ts";
 import { PARTNER_CREATE_EXAMPLE } from "../config/partnerRequestExamples.ts";
 import { ClientOnly, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, Copy, KeyRound, RefreshCw } from "lucide-react";
-import {
-    type KeyboardEvent,
-    type ReactNode,
-    lazy,
-    Suspense,
-    useEffect,
-    useId,
-    useRef,
-    useState,
-} from "react";
+import { type KeyboardEvent, type ReactNode, lazy, Suspense, useId, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
+import { Radio } from "@/components/ui/radio.tsx";
 
 type GuideStepKey = "selectSource" | "requestKey" | "preparePayload" | "verifyResults";
 
@@ -456,17 +450,17 @@ function RecommendedBadge() {
  * A hollow ring for admitted work, a filled dot for completed writes: the shape carries the
  * difference, the label beside it names it. signal-live stays on ink; parchment uses ink.
  */
-function StatusDot({ mode, onParchment = false }: { mode: BatchMode; onParchment?: boolean }) {
+function ModeDot({
+    mode,
+    onParchment = false,
+}: {
+    readonly mode: BatchMode;
+    readonly onParchment?: boolean;
+}) {
+    const asyncTone = onParchment ? "hollowInk" : "brass";
+    const syncTone = onParchment ? "ink" : "live";
     return (
-        <span
-            aria-hidden="true"
-            className={cn(
-                "size-[7px] shrink-0 rounded-full sm:size-2",
-                mode === "async" && onParchment && "shadow-[inset_0_0_0_1.5px_var(--ink)]",
-                mode === "async" && !onParchment && "shadow-[inset_0_0_0_1.5px_var(--brass)]",
-                mode === "sync" && (onParchment ? "bg-ink" : "bg-signal-live"),
-            )}
-        />
+        <StatusDot tone={mode === "async" ? asyncTone : syncTone} size="sm" className="sm:size-2" />
     );
 }
 
@@ -525,7 +519,7 @@ function FlowPanel() {
     const { t } = useTranslation();
     const statusCode = (mode: BatchMode) => (
         <code className="inline-flex items-center gap-1.5 font-mono text-xs text-ink sm:gap-2">
-            <StatusDot mode={mode} />
+            <ModeDot mode={mode} />
             HTTP {BATCH_STATUS[mode]}
         </code>
     );
@@ -736,7 +730,7 @@ function BatchModeCard({ mode }: { mode: BatchMode }) {
                     {isRecommended && <RecommendedBadge />}
                 </p>
                 <span className="inline-flex h-[26px] items-center gap-2 rounded-pill px-2.5 font-mono text-tag text-ink uppercase shadow-[inset_0_0_0_1px_var(--line-strong)] sm:h-7 sm:px-3 sm:text-label sm:tracking-[0.08em]">
-                    <StatusDot mode={mode} onParchment={!isRecommended} />
+                    <ModeDot mode={mode} onParchment={!isRecommended} />
                     HTTP {BATCH_STATUS[mode]} ·{" "}
                     {t(`partnerProgram.customIntegrationPage.modes.${mode}.status`)}
                 </span>
@@ -985,14 +979,12 @@ function ListingSourceRequirement({
                                 : "shadow-[inset_0_0_0_1px_var(--line)] hover:shadow-[inset_0_0_0_1px_var(--line-strong)]",
                         )}
                     >
-                        <input
-                            type="radio"
+                        <Radio
                             name="custom_integration_listing_source"
                             value={source.listingSourceId}
                             checked={isSelected}
                             onChange={() => onSelectListingSource(source.listingSourceId)}
                             aria-labelledby={labelId}
-                            className="size-[18px] accent-oxblood"
                         />
                         <span className="flex min-w-0 flex-col gap-0.5">
                             <span id={labelId} className="text-[15px] font-medium">
@@ -1024,7 +1016,7 @@ function ProductRequestExample({
     readonly listingSourceId: string | undefined;
 }) {
     const { t } = useTranslation();
-    const [copied, setCopied] = useState(false);
+    const { copied, copy, reset: resetCopied } = useCopyToClipboard();
     // Asynchronous is the recommended default; a fixed default keeps server and client alike.
     const [mode, setMode] = useState<BatchMode>(RECOMMENDED_MODE);
     const tabRefs = useRef<Partial<Record<BatchMode, HTMLButtonElement | null>>>({});
@@ -1032,15 +1024,9 @@ function ProductRequestExample({
     const panelId = `${tabsId}-panel`;
     const markClass = "rounded-sm bg-oxblood px-1 py-px text-on-oxblood";
 
-    useEffect(() => {
-        if (!copied) return;
-        const timeout = setTimeout(() => setCopied(false), 2000);
-        return () => clearTimeout(timeout);
-    }, [copied]);
-
     const selectMode = (next: BatchMode, focus = false) => {
         setMode(next);
-        setCopied(false);
+        resetCopied();
         if (focus) tabRefs.current[next]?.focus();
     };
 
@@ -1061,16 +1047,8 @@ function ProductRequestExample({
         selectMode(BATCH_MODES[target], true);
     };
 
-    const copyCommand = async () => {
-        try {
-            await navigator.clipboard.writeText(
-                buildCurlCommand(listingSourceId ?? LISTING_SOURCE_PLACEHOLDER, mode),
-            );
-            setCopied(true);
-        } catch {
-            setCopied(false);
-        }
-    };
+    const copyCommand = () =>
+        copy(buildCurlCommand(listingSourceId ?? LISTING_SOURCE_PLACEHOLDER, mode));
 
     return (
         <figure
@@ -1169,7 +1147,7 @@ function ProductRequestExample({
                 </pre>
                 <p className="flex items-start gap-2 border-t border-line px-3.5 py-2.5 font-mono text-legend leading-normal text-ink-muted uppercase sm:items-center sm:px-4 sm:text-label sm:tracking-[0.14em]">
                     <span className="mt-[3px] flex sm:mt-0">
-                        <StatusDot mode={mode} />
+                        <ModeDot mode={mode} />
                     </span>
                     {t(
                         `partnerProgram.customIntegrationPage.guide.steps.preparePayload.returns.${mode}`,
@@ -1225,7 +1203,7 @@ function BatchResult() {
                                     )}
                                 </dt>
                                 <dd className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-[13px]">
-                                    {outcome.marked && <StatusDot mode={mode} />}
+                                    {outcome.marked && <ModeDot mode={mode} />}
                                     {outcome.code}
                                     {outcome.suffix &&
                                         t(

@@ -14,7 +14,8 @@ import {
 import { AI_AGENTS_DEV_TAG_CLASS } from "@/features/ai-agents/lib/aiAgentsStyles.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI"] as const;
 
@@ -23,10 +24,7 @@ function DevelopmentTag({ labelKey }: { readonly labelKey: string }) {
 
     return (
         <span className={AI_AGENTS_DEV_TAG_CLASS}>
-            <span
-                aria-hidden="true"
-                className="size-[7px] rounded-full shadow-[inset_0_0_0_1.5px_var(--ink-muted)]"
-            />
+            <StatusDot tone="hollow" size="sm" />
             {t(labelKey)}
         </span>
     );
@@ -93,11 +91,10 @@ function ComingSoon({
                 </p>
                 <div className="flex flex-wrap gap-2.5">
                     {alternatives.map((other) => (
-                        <button
+                        <Button
                             key={other.id}
-                            type="button"
                             onClick={() => onSelect(other.id)}
-                            className={buttonVariants({ variant: "secondary" })}
+                            variant="secondary"
                         >
                             {other.name}
                             <ArrowRight
@@ -105,7 +102,7 @@ function ComingSoon({
                                 className="size-[15px]"
                                 strokeWidth={1.8}
                             />
-                        </button>
+                        </Button>
                     ))}
                 </div>
             </div>

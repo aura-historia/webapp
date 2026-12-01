@@ -16,14 +16,13 @@ import type {
     AdminOAuthClientMetadataInput,
 } from "@/data/internal/admin/AdminOAuthClient.ts";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import {
     AdminOAuthClientRequestError,
     useCreateAdminOAuthClient,
     useUpdateAdminOAuthClient,
 } from "../api/useAdminOAuthClients.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import {
     Field,
     FIELD_ERROR_CLASS,
@@ -33,6 +32,8 @@ import {
 } from "@/components/ui/field.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 const isHttpsUrl = (value: string) => {
     try {
@@ -278,13 +279,9 @@ export function AdminOAuthClientFormDialog({
                         />
                     </div>
                     <div className="flex justify-end">
-                        <button
-                            type="button"
-                            onClick={() => handleOpenChange(false)}
-                            className={buttonVariants({ variant: "primary" })}
-                        >
+                        <Button onClick={() => handleOpenChange(false)} variant="primary">
                             {t("adminOAuthClients.actions.done")}
-                        </button>
+                        </Button>
                     </div>
                 </>
             ) : (
@@ -370,32 +367,19 @@ export function AdminOAuthClientFormDialog({
                             </fieldset>
                         ))}
                     </fieldset>
-                    {requestError && (
-                        <p role="alert" className={INLINE_ALERT_CLASS}>
-                            <TriangleAlert
-                                aria-hidden="true"
-                                className="mt-0.5 size-4 shrink-0 text-oxblood"
-                                strokeWidth={2}
-                            />
-                            {requestError}
-                        </p>
-                    )}
+                    {requestError && <InlineAlert icon={TriangleAlert}>{requestError}</InlineAlert>}
                     <div className="flex flex-wrap justify-end gap-2.5">
-                        <button
-                            type="button"
-                            onClick={() => handleOpenChange(false)}
-                            className={buttonVariants({ variant: "secondary" })}
-                        >
+                        <Button onClick={() => handleOpenChange(false)} variant="secondary">
                             {t("adminCommon.cancel")}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="submit"
                             disabled={isSaving || (mode === "edit" && !isDirty)}
                             aria-busy={isSaving}
-                            className={buttonVariants({ variant: "primary" })}
+                            variant="primary"
                         >
                             {t(submitLabelKey(isSaving, mode))}
-                        </button>
+                        </Button>
                     </div>
                 </form>
             )}
@@ -452,22 +436,9 @@ function ScopeCheckbox({
 function SecretField({ label, value }: { readonly label: string; readonly value: string }) {
     const { t } = useTranslation();
     const id = useId();
-    const [copied, setCopied] = useState(false);
-
-    useEffect(() => {
-        if (!copied) return;
-        const timer = window.setTimeout(() => setCopied(false), 2000);
-        return () => window.clearTimeout(timer);
-    }, [copied]);
-
-    const copy = async () => {
-        try {
-            await navigator.clipboard.writeText(value);
-            setCopied(true);
-        } catch {
-            toast.error(t("adminOAuthClients.secret.copyFailed"));
-        }
-    };
+    const { copied, copy: copyText } = useCopyToClipboard();
+    const copy = () =>
+        copyText(value, { failureMessage: t("adminOAuthClients.secret.copyFailed") });
 
     return (
         <div className="flex flex-col gap-2">
@@ -483,15 +454,14 @@ function SecretField({ label, value }: { readonly label: string; readonly value:
                     onFocus={(event) => event.currentTarget.select()}
                     className="h-11 min-w-0 flex-1 rounded-sm border-0 bg-surface-raised px-3 font-mono text-[13px] text-ink outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-brass"
                 />
-                <button
-                    type="button"
+                <Button
                     onClick={() => void copy()}
                     aria-label={
                         copied
                             ? t("adminCommon.copied")
                             : t("adminOAuthClients.secret.copyNamed", { field: label })
                     }
-                    className={buttonVariants({ variant: "primary" })}
+                    variant="primary"
                 >
                     {copied ? (
                         <Check aria-hidden="true" className="size-[15px]" strokeWidth={1.9} />
@@ -499,7 +469,7 @@ function SecretField({ label, value }: { readonly label: string; readonly value:
                         <Copy aria-hidden="true" className="size-[15px]" strokeWidth={1.9} />
                     )}
                     {copied ? t("adminCommon.copied") : t("adminCommon.copy")}
-                </button>
+                </Button>
             </div>
         </div>
     );

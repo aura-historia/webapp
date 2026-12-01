@@ -14,8 +14,9 @@ import {
     PartyLocationEditorDialog,
     type PartyLocationEditorIntent,
 } from "./PartyLocationEditorDialog.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
 
 /** What a page's own header needs from the workspace. */
 export type PartyLocationWorkspaceHeader = {
@@ -92,15 +93,15 @@ export function PartyLocationWorkspace({
                     <h2 id="party-locations-title" className={ADMIN_PAGE_SECTION_TITLE_CLASS}>
                         {t("partyLocations.title")}
                     </h2>
-                    <button
-                        type="button"
+                    <Button
                         disabled={accessLost}
                         onClick={openCreate}
-                        className={cn(buttonVariants({ variant: "secondary" }), "pr-[18px] pl-3.5")}
+                        variant="secondary"
+                        className="pr-[18px] pl-3.5"
                     >
                         <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                         {t("partyLocations.actions.create")}
-                    </button>
+                    </Button>
                 </div>
             )}
             {intro}
@@ -154,13 +155,9 @@ function WorkspaceContent({
                 className="flex flex-wrap items-center justify-between gap-3 rounded-panel p-5 shadow-ring"
             >
                 <p className="text-sm text-oxblood">{query.error.message}</p>
-                <button
-                    type="button"
-                    onClick={() => query.refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={() => query.refetch()} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("partyLocations.actions.retry")}</span>
-                </button>
+                </Button>
             </div>
         );
     }
@@ -203,18 +200,14 @@ function WorkspaceContent({
                     {query.error.message}
                 </p>
             )}
-            {query.hasNextPage && (
-                <button
-                    type="button"
-                    disabled={query.isFetchingNextPage}
-                    onClick={() => query.fetchNextPage()}
-                    className={cn(buttonVariants({ variant: "secondary" }), "self-center")}
-                >
-                    {query.isFetchingNextPage
-                        ? t("partyLocations.list.loadingMore")
-                        : t("partyLocations.list.loadMore")}
-                </button>
-            )}
+            <LoadMoreButton
+                hasNextPage={query.hasNextPage}
+                isFetchingNextPage={query.isFetchingNextPage}
+                onLoadMore={() => void query.fetchNextPage()}
+                label={t("partyLocations.list.loadMore")}
+                pendingLabel={t("partyLocations.list.loadingMore")}
+                className="self-center"
+            />
         </>
     );
 }

@@ -16,7 +16,7 @@ import {
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminSectionViews } from "@/features/admin/common/components/AdminSectionViews.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { AdminMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_MONO_CLASS, ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import {
     ADMIN_LISTING_SOURCE_SORT_FIELDS,
@@ -34,9 +34,9 @@ import {
     DEFAULT_ADMIN_LISTING_SOURCE_FILTERS,
     hasAdminListingSourceFilters,
 } from "../lib/adminListingSourceSearch.ts";
-import { formatAdminDay } from "../lib/formatAdminListingSourceDate.ts";
-import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { formatAdminDay } from "@/features/admin/common/lib/adminDates.ts";
+import { cn, formatNumber } from "@/lib/utils.ts";
+import { Button } from "@/components/ui/button.tsx";
 
 const LEDGER_COLUMNS =
     "minmax(0,2fr) minmax(0,0.9fr) minmax(0,1.3fr) minmax(0,0.8fr) minmax(0,0.8fr) 16px";
@@ -80,18 +80,13 @@ export function AdminListingSourcesPage({
     // Referral data is only exposed on search summaries; read it from the live list cache so it
     // refreshes after mutations instead of keeping a snapshot from when the dialog was opened.
     const selectedSummary = sources.find((source) => source.listingSourceId === selectedSourceId);
-    const numbers = new Intl.NumberFormat(i18n.language);
 
     const openCreate = () => setForm({ open: true });
     const createAction = (
-        <button
-            type="button"
-            onClick={openCreate}
-            className={buttonVariants({ variant: "primary" })}
-        >
+        <Button onClick={openCreate} variant="primary">
             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
             {t("adminListingSources.actions.create")}
-        </button>
+        </Button>
     );
     const resetFilters = () => onFiltersChange({ ...DEFAULT_ADMIN_LISTING_SOURCE_FILTERS });
 
@@ -99,13 +94,9 @@ export function AdminListingSourcesPage({
     if (query.error && sources.length === 0) {
         content = (
             <AdminStatePanel tone="error" title={t("adminListingSources.states.error")}>
-                <button
-                    type="button"
-                    onClick={() => void query.refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => void query.refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     } else if (query.isPending) {
@@ -113,13 +104,9 @@ export function AdminListingSourcesPage({
     } else if (sources.length === 0) {
         content = filtered ? (
             <AdminStatePanel tone="empty" title={t("adminListingSources.states.noMatches")}>
-                <button
-                    type="button"
-                    onClick={resetFilters}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={resetFilters} variant="secondary">
                     {t("adminCommon.filters.clearSearch")}
-                </button>
+                </Button>
             </AdminStatePanel>
         ) : (
             <AdminStatePanel tone="empty" title={t("adminListingSources.states.empty")}>
@@ -133,11 +120,11 @@ export function AdminListingSourcesPage({
                     summary={
                         typeof total === "number"
                             ? t("adminCommon.result.loadedOfTotal", {
-                                  loaded: numbers.format(sources.length),
-                                  total: numbers.format(total),
+                                  loaded: formatNumber(sources.length, i18n.language),
+                                  total: formatNumber(total, i18n.language),
                               })
                             : t("adminCommon.result.loaded", {
-                                  loaded: numbers.format(sources.length),
+                                  loaded: formatNumber(sources.length, i18n.language),
                               })
                     }
                     sort={
@@ -263,7 +250,7 @@ function ListingSourceRow({
                     </span>
                 ) : (
                     <span className="inline-flex items-center gap-1.5 text-meta text-ink-muted">
-                        <AdminMark tone="brass" className="size-2" />
+                        <StatusDot tone="brass" className="size-2" />
                         {t("adminListingSources.list.none")}
                     </span>
                 )}

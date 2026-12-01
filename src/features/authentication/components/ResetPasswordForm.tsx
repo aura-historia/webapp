@@ -21,13 +21,14 @@ import {
     PasswordPolicyChecklist,
     PasswordPolicyFormControl,
 } from "@/components/common/PasswordPolicyChecklist.tsx";
-import { AuthFormAlert } from "@/features/authentication/components/AuthFormAlert.tsx";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { CODE_LENGTH, CodeInput } from "@/features/authentication/components/CodeInput.tsx";
 import { PasswordInput } from "@/features/authentication/components/PasswordInput.tsx";
 import { AUTH_PRIMARY_BUTTON_CLASS } from "@/features/authentication/lib/authStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import { BACK_LINK_CLASS } from "@/components/common/PageHeader.tsx";
 
 const requestSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
     z.object({
@@ -70,10 +71,7 @@ function BackToSignInButton({ onClick }: { readonly onClick: () => void }) {
         <button
             type="button"
             onClick={onClick}
-            className={cn(
-                "-my-3 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-xs text-body-sm text-ink-secondary transition-colors hover:text-ink",
-                "focus-ring",
-            )}
+            className={cn(BACK_LINK_CLASS, "-my-3 text-body-sm")}
         >
             <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={1.8} />
             {t("auth.resetPassword.backToSignIn")}
@@ -205,7 +203,9 @@ function ResetPasswordConfirmStep({
                     />
 
                     {form.formState.errors.root && (
-                        <AuthFormAlert>{form.formState.errors.root.message}</AuthFormAlert>
+                        <InlineAlert ground="raised">
+                            {form.formState.errors.root.message}
+                        </InlineAlert>
                     )}
 
                     <button
@@ -298,7 +298,9 @@ export function ResetPasswordForm({ onSwitchToSignIn, onSuccess }: ResetPassword
                     />
 
                     {requestForm.formState.errors.root && (
-                        <AuthFormAlert>{requestForm.formState.errors.root.message}</AuthFormAlert>
+                        <InlineAlert ground="raised">
+                            {requestForm.formState.errors.root.message}
+                        </InlineAlert>
                     )}
 
                     <button

@@ -14,22 +14,19 @@ import {
 } from "@/data/internal/admin/AdminOverview.ts";
 import type { AdminSectionRoute } from "@/features/admin/common/components/AdminNav.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import {
-    AdminMark,
-    type AdminMarkTone,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import {
     ADMIN_PAGE_SECTION_TITLE_CLASS,
-    ADMIN_PAGE_TITLE_CLASS,
     ADMIN_PANEL_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminOverview } from "../api/useAdminOverview.ts";
 import { AdminServiceStatusPanel } from "../components/AdminServiceStatusPanel.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { PAGE_TITLE_CLASS } from "@/components/common/PageHeader.tsx";
 
 type Format = (value: number) => string;
 
@@ -37,12 +34,12 @@ type CountRow = {
     readonly id: string;
     readonly label: string;
     readonly value: number;
-    readonly mark?: AdminMarkTone;
+    readonly mark?: StatusTone;
     /** Brass bar for the "nothing reported" remainder rows. */
     readonly remainder?: boolean;
 };
 
-const APPLICATION_MARKS: Record<AdminApplicationStateKey, AdminMarkTone> = {
+const APPLICATION_MARKS: Record<AdminApplicationStateKey, StatusTone> = {
     submitted: "hollow",
     inReview: "brass",
     approved: "ink",
@@ -54,7 +51,7 @@ function rowsFor<Key extends string>(
     values: AdminOverviewBreakdown<Key>,
     keys: readonly Key[],
     label: (key: Key) => string,
-    mark?: (key: Key) => AdminMarkTone,
+    mark?: (key: Key) => StatusTone,
 ): CountRow[] {
     return keys.map((key) => ({
         id: key,
@@ -148,7 +145,7 @@ function TotalTile({
                     {format(total.value)}
                 </span>
                 <span className="flex min-h-5 items-center gap-2 text-meta leading-normal text-ink-secondary">
-                    {total.flag && <AdminMark tone="brass" className="size-2" />}
+                    {total.flag && <StatusDot tone="brass" className="size-2" />}
                     {total.detail}
                 </span>
             </Link>
@@ -203,7 +200,7 @@ function CountGroup({
                         >
                             <div className="flex items-baseline justify-between gap-3">
                                 <dt className="inline-flex items-center gap-2 text-sm">
-                                    {row.mark && <AdminMark tone={row.mark} />}
+                                    {row.mark && <StatusDot tone={row.mark} />}
                                     {row.label}
                                 </dt>
                                 <dd className="font-serif text-lg tabular-nums lining-nums">
@@ -401,7 +398,7 @@ function OverviewContent({
                             {contentNotices.byState.submitted > 0 && (
                                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
                                     <p className="flex items-center gap-2.5 text-sm">
-                                        <AdminMark tone="hollow" />
+                                        <StatusDot tone="hollow" />
                                         <span>
                                             <Trans
                                                 i18nKey="adminOverview.contentNotices.submitted"
@@ -451,7 +448,7 @@ function OverviewContent({
                             {awaitingReview > 0 && (
                                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
                                     <p className="flex items-center gap-2.5 text-sm">
-                                        <AdminMark tone="brass" />
+                                        <StatusDot tone="brass" />
                                         <span>
                                             <Trans
                                                 i18nKey="adminOverview.applications.awaitingReview"
@@ -577,13 +574,9 @@ export function AdminOverviewPage({ language }: { readonly language: string }) {
         // Counters stay unavailable on failure; never substitute zero for an unknown value.
         content = (
             <AdminStatePanel tone="error" title={t("adminOverview.unavailable")}>
-                <button
-                    type="button"
-                    onClick={() => void overviewQuery.refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => void overviewQuery.refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     } else {
@@ -593,13 +586,13 @@ export function AdminOverviewPage({ language }: { readonly language: string }) {
     return (
         <div className="flex flex-col gap-12 md:gap-16">
             <div className="-mb-4 flex flex-col gap-8 md:-mb-6 md:gap-10">
-                <h1 className={ADMIN_PAGE_TITLE_CLASS}>{t("adminOverview.pageTitle")}</h1>
+                <h1 className={PAGE_TITLE_CLASS}>{t("adminOverview.pageTitle")}</h1>
                 {stale && (
                     <p
                         role="alert"
                         className="flex gap-2.5 rounded-md px-3.5 py-3 text-sm leading-normal shadow-[inset_0_0_0_1.5px_var(--brass)]"
                     >
-                        <AdminMark tone="brass" className="mt-1.5" />
+                        <StatusDot tone="brass" className="mt-1.5" />
                         {t("adminOverview.errors.outOfDate")}
                     </p>
                 )}

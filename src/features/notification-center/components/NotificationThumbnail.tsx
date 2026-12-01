@@ -5,10 +5,11 @@ import {
     type NotificationPayload,
     isProductNotification,
 } from "@/data/internal/notification/Notification.ts";
-import { isRestrictedImage } from "@/data/internal/product/ProductImageData.ts";
+import type { ProductImage } from "@/data/internal/product/ProductImageData.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
 import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
+import { useListingImage } from "@/features/product/catalog/components/ListingImage.tsx";
 
 function initials(name: string): string {
     return name
@@ -30,7 +31,6 @@ export function NotificationThumbnail({
     readonly payload: NotificationPayload;
     readonly className?: string;
 }) {
-    const { t } = useTranslation();
     const { data: userAccount } = useUserAccount();
     const [failed, setFailed] = useState(false);
     const consentGiven = userAccount?.showUnassessedOrSensitiveContent ?? false;
@@ -63,7 +63,23 @@ export function NotificationThumbnail({
         );
     }
 
-    if (payload.image && isRestrictedImage(payload.image, consentGiven)) {
+    return <ProductThumbnail payload={payload} consentGiven={consentGiven} base={base} />;
+}
+
+/** A listing notification's photo, behind the sensitive-content gate. */
+function ProductThumbnail({
+    payload,
+    consentGiven,
+    base,
+}: {
+    readonly payload: NotificationPayload & { readonly image?: ProductImage };
+    readonly consentGiven: boolean;
+    readonly base: string;
+}) {
+    const { t } = useTranslation();
+    const image = useListingImage(payload.image, consentGiven);
+
+    if (image.status === "restricted") {
         return (
             <div
                 role="img"
@@ -79,21 +95,21 @@ export function NotificationThumbnail({
         );
     }
 
-    if (payload.image?.url && !failed) {
+    if (image.status === "ready") {
         return (
             <div className={base} aria-hidden="true">
                 <img
-                    src={payload.image.url.href}
+                    src={image.src}
                     alt=""
                     loading="lazy"
-                    onError={() => setFailed(true)}
+                    onError={image.onError}
                     className="size-full object-cover"
                 />
             </div>
         );
     }
 
-    const Icon = failed ? ImageOff : ImageIcon;
+    const Icon = image.status === "failed" ? ImageOff : ImageIcon;
     return (
         <div
             aria-hidden="true"

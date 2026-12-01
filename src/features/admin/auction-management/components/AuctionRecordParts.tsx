@@ -1,10 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { CircleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { AdminAuctionRequestError } from "../api/useAdminAuctions.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 /** Cancel (back to the directory) and the submit button, under a hairline. */
 export function AuctionFormActions({
@@ -28,15 +27,10 @@ export function AuctionFormActions({
             >
                 {t("adminCommon.cancel")}
             </Link>
-            <button
-                type="submit"
-                disabled={pending}
-                aria-busy={pending}
-                className={buttonVariants({ variant: "primary" })}
-            >
+            <Button type="submit" disabled={pending} aria-busy={pending} variant="primary">
                 {pending && <Spinner className="size-[15px]" />}
                 {pending ? pendingLabel : label}
-            </button>
+            </Button>
         </div>
     );
 }
@@ -45,15 +39,10 @@ export function AuctionFormActions({
 export function AuctionRequestAlert({ error }: { readonly error: Error }) {
     const { t } = useTranslation();
     return (
-        <p role="alert" className={INLINE_ALERT_CLASS}>
-            <CircleAlert
-                aria-hidden="true"
-                className="mt-0.5 size-4 shrink-0 text-oxblood"
-                strokeWidth={2}
-            />
+        <InlineAlert>
             {error instanceof AdminAuctionRequestError
                 ? error.message
                 : t("adminAuctions.errors.requestFailed")}
-        </p>
+        </InlineAlert>
     );
 }

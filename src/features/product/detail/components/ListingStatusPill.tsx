@@ -5,10 +5,19 @@ import type {
 } from "@/data/internal/product/ProductListingDomain.ts";
 import { getListingStatusLabelKey } from "@/features/product/catalog/components/badges/ListingStatusBadge.tsx";
 import { cn } from "@/lib/utils.ts";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 
 export type ListingStatusTone = "offered" | "reserved" | "ended" | "unknown";
 
 const ENDED: readonly ListingAvailability[] = ["UNAVAILABLE", "OUT_OF_STOCK", "SOLD_OUT"];
+
+/** The status mark of each listing tone. */
+export const LISTING_STATUS_DOT: Record<ListingStatusTone, StatusTone> = {
+    offered: "ink",
+    reserved: "brassFill",
+    ended: "hollow",
+    unknown: "dashed",
+};
 
 /** Offered listings get an ink dot, reserved a brass dot, ended a hollow dot, unreported a dashed one. */
 export function getListingStatusTone(
@@ -46,16 +55,7 @@ export function ListingStatusPill({
                 className,
             )}
         >
-            <span
-                aria-hidden="true"
-                className={cn(
-                    "size-[7px] shrink-0 rounded-pill border-[1.5px]",
-                    tone === "offered" && "border-ink bg-ink",
-                    tone === "reserved" && "border-brass bg-brass",
-                    tone === "ended" && "border-ink-muted",
-                    tone === "unknown" && "border-dashed border-ink-muted",
-                )}
-            />
+            <StatusDot tone={LISTING_STATUS_DOT[tone]} size="sm" />
             {t(getListingStatusLabelKey(availability, lifecycle))}
         </span>
     );

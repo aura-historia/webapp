@@ -1,5 +1,4 @@
 import { useParams } from "@tanstack/react-router";
-import { CircleAlert } from "lucide-react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { OAuthConsentUnavailableError } from "@/features/oauth/api/oauthConsentMetadata.ts";
@@ -21,7 +20,6 @@ import { useOAuthListingSources } from "@/features/oauth/hooks/useOAuthListingSo
 import { useNoProviderState } from "@/features/oauth/hooks/useNoProviderState.ts";
 import {
     CONSENT_ACTIONS_CLASS,
-    CONSENT_ALERT_CLASS,
     CONSENT_CARD_CLASS,
     CONSENT_COPY_CLASS,
 } from "@/features/oauth/lib/oauthConsentStyles.ts";
@@ -33,6 +31,7 @@ import type { BrokerConsentSearchParams } from "@/features/oauth-client-broker/l
 import { BROKER_RANDOM_VALUE_PATTERN } from "@/features/oauth-client-broker/lib/brokerProtocol.ts";
 import { formatMerchantSiteAddress } from "@/features/oauth-client-broker/lib/brokerMerchantRedirectUri.ts";
 import type { OAuthBrokerConsent } from "@/data/internal/oauth/OAuthBrokerConsent.ts";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 type TerminalState = "declined" | "answered" | "invalid" | "unavailable" | "sessionMismatch";
 
@@ -218,23 +217,13 @@ function PendingBrokerConsent({
                 <OAuthSecurityNote />
 
                 {inlineError && (
-                    <div role="alert" className={CONSENT_ALERT_CLASS}>
-                        <CircleAlert
-                            aria-hidden="true"
-                            className="mt-0.5 size-[18px] shrink-0 text-oxblood"
-                            strokeWidth={1.8}
-                        />
-                        <div className="flex min-w-0 flex-col gap-1">
-                            <p className="text-sm leading-normal font-semibold text-ink">
-                                {t(`oauth.authorize.broker.errors.${inlineError}.title`)}
-                            </p>
-                            <p className="text-sm leading-[1.6] text-ink-secondary">
-                                {t(`oauth.authorize.broker.errors.${inlineError}.description`, {
-                                    recipient: formatMerchantSiteAddress(consent.recipient),
-                                })}
-                            </p>
-                        </div>
-                    </div>
+                    <InlineAlert
+                        ground="raised"
+                        title={t(`oauth.authorize.broker.errors.${inlineError}.title`)}
+                        description={t(`oauth.authorize.broker.errors.${inlineError}.description`, {
+                            recipient: formatMerchantSiteAddress(consent.recipient),
+                        })}
+                    />
                 )}
 
                 <div className={CONSENT_ACTIONS_CLASS}>

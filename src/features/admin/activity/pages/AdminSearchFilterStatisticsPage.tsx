@@ -39,7 +39,7 @@ import {
     STRONG_FIGURE,
     windowFigures,
 } from "@/features/admin/common/components/AdminStatisticsFigures.tsx";
-import type { AdminMarkTone } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import type { StatusTone } from "@/components/ui/status-mark.tsx";
 import { useAdminSearchFilterOverview } from "../api/useAdminActivityOverviews.ts";
 import { languageName } from "@/features/admin/common/lib/adminDisplayNames.ts";
 import {
@@ -60,7 +60,7 @@ const FEEDBACK_TONES: Record<AdminMatchFeedbackKey, SplitSegment["tone"]> = {
     none: "line",
 };
 
-const RUN_MARKS: Record<AdminMatchingRunStatus, AdminMarkTone> = {
+const RUN_MARKS: Record<AdminMatchingRunStatus, StatusTone> = {
     COMPLETED: "ink",
     RUNNING: "brass",
     INTERRUPTED: "oxblood",

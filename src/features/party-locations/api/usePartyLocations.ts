@@ -29,6 +29,7 @@ import {
     type PartyLocationPage,
     validatePartyLocationInput,
 } from "@/data/internal/geography/PartyLocation.ts";
+import { ApiRequestError, isIndefiniteStatus } from "@/lib/api/apiRequestError.ts";
 
 export const PARTY_LOCATION_PAGE_SIZE = 25;
 
@@ -44,37 +45,7 @@ export type PartyLocationScope = {
 
 type PartyLocationOperation = "read" | "create" | "relocate" | "correct" | "lifecycle";
 
-export class PartyLocationRequestError extends Error {
-    constructor(
-        message: string,
-        /** Absent when no response arrived. */
-        readonly status: number | undefined,
-    ) {
-        super(message);
-    }
-
-    /** Stale revision or retired-location write: refetch, never retry blindly. */
-    get isConflict() {
-        return this.status === 409;
-    }
-
-    /** Authorization was missing or removed, or the Party or location is no longer available. */
-    get isAccessLoss() {
-        return this.status === 401 || this.status === 403 || this.status === 404;
-    }
-
-    /**
-     * No definite outcome: a create or relocation may have been committed. Creates are not
-     * deduplicated, so refresh the locations before deliberately submitting again.
-     */
-    get isIndefinite() {
-        return isIndefiniteStatus(this.status);
-    }
-}
-
-function isIndefiniteStatus(status: number | undefined) {
-    return status === undefined || status === 408 || status === 429 || status >= 500;
-}
+export class PartyLocationRequestError extends ApiRequestError {}
 
 type PartyLocationErrorFactory = (
     status: number | undefined,

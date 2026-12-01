@@ -8,7 +8,7 @@ import type { ApplicationListingSource } from "@/data/internal/partner-applicati
 import { cn } from "@/lib/utils.ts";
 import { useApplicationListingSourceSearch } from "../api/useApplicationListingSourceSearch.ts";
 import { ApplicationTile } from "./PartnerApplicationRow.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 
 const STATE_ROW_CLASS =
@@ -40,13 +40,9 @@ export function ApplicationListingSourceField({
             results = (
                 <div role="alert" className={cn(STATE_ROW_CLASS, "text-oxblood")}>
                     {t("partnerApplications.search.error")}
-                    <button
-                        type="button"
-                        className={buttonVariants({ variant: "secondary", size: "sm" })}
-                        onClick={() => refetch()}
-                    >
+                    <Button variant="secondary" size="sm" onClick={() => refetch()}>
                         <span className="text-box-cap">{t("partnerDashboard.tryAgain")}</span>
-                    </button>
+                    </Button>
                 </div>
             );
         } else if (isPending || query !== search.trim()) {
@@ -118,15 +114,16 @@ export function ApplicationListingSourceField({
                             })}
                         </span>
                     </span>
-                    <button
-                        type="button"
-                        className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "h-9")}
+                    <Button
+                        variant="secondary"
+                        size="sm"
+                        className="h-9"
                         onClick={() => onChange(null)}
                     >
                         <span className="text-box-cap">
                             {t("partnerApplications.search.change")}
                         </span>
-                    </button>
+                    </Button>
                 </div>
             ) : (
                 <div className="flex flex-col gap-2">

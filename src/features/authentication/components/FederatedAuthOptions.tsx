@@ -11,8 +11,8 @@ import {
     type FederatedAuthIntent,
     isFederatedRedirectPathTooLong,
 } from "@/features/authentication/lib/federatedAuthState.ts";
-import { AuthFormAlert } from "@/features/authentication/components/AuthFormAlert.tsx";
 import { AUTH_OUTLINE_BUTTON_CLASS } from "@/features/authentication/lib/authStyles.ts";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 type FederatedAuthOptionsProps = {
     readonly intent: FederatedAuthIntent;
@@ -80,7 +80,7 @@ export function FederatedAuthOptions({ intent, locale, redirect }: FederatedAuth
                 })}
             </div>
 
-            {errorKey && <AuthFormAlert>{t(errorKey)}</AuthFormAlert>}
+            {errorKey && <InlineAlert ground="raised">{t(errorKey)}</InlineAlert>}
 
             <div className="flex items-center gap-3 font-mono text-kicker text-ink-muted uppercase">
                 <div aria-hidden="true" className="h-px flex-1 bg-line" />

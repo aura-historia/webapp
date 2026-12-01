@@ -18,6 +18,7 @@ import {
     mapToPartyLocationManagerQuery,
 } from "@/data/internal/geography/PartyLocationManager.ts";
 import { adminPartyDetailQueryKey } from "./useAdminParties.ts";
+import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 /** Under the `admin` root, so viewer changes clear the identities these reads return. */
 export const partyLocationManagersQueryKey = (partyId: string) =>
@@ -35,15 +36,7 @@ export type PartyLocationManagementGrantInput = {
 
 type PartyLocationManagerOperation = "read" | "set";
 
-export class PartyLocationManagementGrantError extends Error {
-    constructor(
-        message: string,
-        /** Absent when no response arrived. */
-        readonly status: number | undefined,
-    ) {
-        super(message);
-    }
-}
+export class PartyLocationManagementGrantError extends ApiRequestError {}
 
 function errorKey(status: number | undefined, operation: PartyLocationManagerOperation): string {
     if (operation === "read") {

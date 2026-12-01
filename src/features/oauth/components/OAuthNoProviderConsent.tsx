@@ -1,4 +1,4 @@
-import { CircleAlert, Info, Link2 } from "lucide-react";
+import { Info, Link2 } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import type { OAuthConsentClient } from "@/data/internal/oauth/OAuthClient.ts";
@@ -12,7 +12,6 @@ import {
 } from "@/features/oauth/components/OAuthAuthorizePageContainer.tsx";
 import {
     CONSENT_ACTIONS_CLASS,
-    CONSENT_ALERT_CLASS,
     CONSENT_CARD_CLASS,
     CONSENT_COPY_CLASS,
     CONSENT_PANEL_CLASS,
@@ -24,6 +23,7 @@ import { PartnerApplicationDetailDialog } from "@/features/partner/application-m
 import { PartnerApplicationRow } from "@/features/partner/application-management/components/PartnerApplicationRow.tsx";
 import { cn } from "@/lib/utils.ts";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 /** Where the panel stands, from the account's applications (board "Shop connection without a provider"). */
 export type NoProviderStage =
@@ -221,21 +221,11 @@ export function OAuthNoProviderConsent({
                 </section>
 
                 {checkFailed && (
-                    <div role="alert" className={CONSENT_ALERT_CLASS}>
-                        <CircleAlert
-                            aria-hidden="true"
-                            className="mt-0.5 size-[18px] shrink-0 text-oxblood"
-                            strokeWidth={1.8}
-                        />
-                        <div className="flex min-w-0 flex-col gap-1">
-                            <p className="text-sm leading-normal font-semibold text-ink">
-                                {t("oauth.authorize.noProvider.checkFailed.title")}
-                            </p>
-                            <p className="text-sm leading-[1.6] text-ink-secondary">
-                                {t("oauth.authorize.noProvider.checkFailed.description")}
-                            </p>
-                        </div>
-                    </div>
+                    <InlineAlert
+                        ground="raised"
+                        title={t("oauth.authorize.noProvider.checkFailed.title")}
+                        description={t("oauth.authorize.noProvider.checkFailed.description")}
+                    />
                 )}
 
                 <div className={CONSENT_ACTIONS_CLASS}>

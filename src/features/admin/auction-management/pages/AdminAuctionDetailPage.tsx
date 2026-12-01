@@ -6,10 +6,8 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
-import {
-    AdminBackLink,
-    AdminRecordHeader,
-} from "@/features/admin/common/components/AdminPageHeader.tsx";
+import { AdminRecordHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
+
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import type { AdminAuction } from "@/data/internal/auction/AdminAuction.ts";
 import { cn, formatDateTime } from "@/lib/utils.ts";
@@ -23,9 +21,10 @@ import {
 import { AuctionMetadataFields } from "../components/AuctionMetadataFields.tsx";
 import { AuctionFormActions, AuctionRequestAlert } from "../components/AuctionRecordParts.tsx";
 import { auctionMetadataSchema } from "../lib/auctionForm.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { BackLink } from "@/components/common/PageHeader.tsx";
 
 export function AdminAuctionDetailPage({
     auctionId,
@@ -80,13 +79,9 @@ export function AdminAuctionDetailPage({
                     {t("adminAuctions.actions.allAuctions")}
                 </Link>
                 {!forbidden && (
-                    <button
-                        type="button"
-                        onClick={() => auctionQuery.refetch()}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={() => auctionQuery.refetch()} variant="secondary">
                         {t("adminCommon.retry")}
-                    </button>
+                    </Button>
                 )}
             </AdminStatePanel>
         );
@@ -144,9 +139,9 @@ function AdminAuctionUpdateForm({
         <div className="flex max-w-[860px] flex-col">
             <AdminRecordHeader
                 back={
-                    <AdminBackLink to="/$lng/admin/auctions" params={{ lng: language }}>
+                    <BackLink to="/$lng/admin/auctions" params={{ lng: language }}>
                         {t("adminAuctions.actions.allAuctions")}
-                    </AdminBackLink>
+                    </BackLink>
                 }
                 eyebrow={t("adminAuctions.detail.eyebrow")}
                 title={
@@ -170,18 +165,16 @@ function AdminAuctionUpdateForm({
                         <p className="text-sm leading-normal">
                             {t("adminAuctions.errors.changedElsewhere")}
                         </p>
-                        <button
-                            type="button"
+                        <Button
                             onClick={() => void reloadLatest()}
-                            className={cn(
-                                buttonVariants({ variant: "secondary", size: "sm" }),
-                                "self-start",
-                            )}
+                            variant="secondary"
+                            size="sm"
+                            className="self-start"
                         >
                             <span className="text-box-cap">
                                 {t("adminAuctions.actions.loadLatest")}
                             </span>
-                        </button>
+                        </Button>
                     </div>
                 ) : (
                     updateAuction.error && <AuctionRequestAlert error={updateAuction.error} />

@@ -7,17 +7,14 @@ import {
 } from "@/data/internal/admin/AdminStatistics.ts";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import {
-    AdminMark,
-    type AdminMarkTone,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 import {
     ADMIN_PAGE_SECTION_TITLE_CLASS,
     ADMIN_PANEL_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import type { AdminStatisticsRequestError } from "@/features/admin/common/lib/adminStatisticsQuery.ts";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
 /**
@@ -124,9 +121,9 @@ export function AdminStatisticsTag({
             />
         );
     } else if (tone === "sample") {
-        mark = <AdminMark tone="brass" className="size-[7px]" />;
+        mark = <StatusDot tone="brass" className="size-[7px]" />;
     } else {
-        mark = <AdminMark tone="ink" className="size-[7px]" />;
+        mark = <StatusDot tone="ink" className="size-[7px]" />;
     }
     return (
         <span
@@ -398,7 +395,15 @@ export type SplitSegment = {
     /** The segment's share as text, shown in mono before the value. */
     readonly percent?: string;
     readonly share: number;
-    readonly tone: AdminMarkTone | "brassFill" | "line";
+    readonly tone:
+        | "ink"
+        | "muted"
+        | "brassFill"
+        | "brass"
+        | "hollow"
+        | "line"
+        | "oxblood"
+        | "dashed";
 };
 
 export const SEGMENT_CLASS: Record<SplitSegment["tone"], string> = {
@@ -686,7 +691,7 @@ export function AdminStatisticsNotice({
 }) {
     return (
         <output className={cn(ADMIN_PANEL_CLASS, "flex items-start gap-4 px-5 py-[22px] md:p-7")}>
-            <AdminMark tone={tone} className="mt-1.5 size-3" />
+            <StatusDot tone={tone} className="mt-1.5 size-3" />
             <span className="flex flex-col gap-1.5">
                 <span className="font-serif text-[22px] leading-[1.2]">{title}</span>
                 <span className="text-sm leading-normal text-ink-secondary">{children}</span>
@@ -703,7 +708,7 @@ export function AdminStatisticsOutOfDate() {
             role="alert"
             className="mb-8 flex gap-2.5 rounded-md px-3.5 py-3 text-sm leading-normal shadow-[inset_0_0_0_1.5px_var(--brass)]"
         >
-            <AdminMark tone="brass" className="mt-1.5" />
+            <StatusDot tone="brass" className="mt-1.5" />
             {t("adminStatistics.errors.outOfDate")}
         </p>
     );
@@ -737,13 +742,9 @@ export function AdminStatisticsError({
     return (
         <AdminStatePanel tone="error" title={error.message}>
             {!forbidden && (
-                <button
-                    type="button"
-                    onClick={onRetry}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={onRetry} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             )}
         </AdminStatePanel>
     );

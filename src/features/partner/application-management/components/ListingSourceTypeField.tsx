@@ -5,6 +5,7 @@ import {
     LISTING_SOURCE_TYPES,
     type ListingSourceType,
 } from "@/data/internal/listing-source/ListingSourceType.ts";
+import { Radio } from "@/components/ui/radio.tsx";
 
 const ID_PREFIX = "application-listing-source-type";
 const ERROR_ID = `${ID_PREFIX}-error`;
@@ -52,11 +53,10 @@ export function ListingSourceTypeField({
                         <label
                             key={sourceType}
                             htmlFor={inputId}
-                            className="flex min-h-11 cursor-pointer items-start gap-3 rounded-md bg-surface p-3.5 shadow-field transition-colors has-[:checked]:bg-surface-raised has-[:checked]:shadow-[inset_0_0_0_1.5px_var(--oxblood)] has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-55 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring hover:[&:not(:has(:checked,:disabled))]:bg-surface-sunken"
+                            className="flex min-h-11 cursor-pointer items-start gap-3 rounded-md bg-surface p-3.5 shadow-field transition-colors has-[:checked]:bg-surface-raised has-[:checked]:shadow-[inset_0_0_0_1.5px_var(--oxblood)] has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-55 hover:[&:not(:has(:checked,:disabled))]:bg-surface-sunken"
                         >
-                            <input
+                            <Radio
                                 id={inputId}
-                                type="radio"
                                 required
                                 name={name}
                                 value={sourceType}
@@ -69,7 +69,7 @@ export function ListingSourceTypeField({
                                 checked={value === sourceType}
                                 onBlur={onBlur}
                                 onChange={() => onChange(sourceType)}
-                                className="mt-px size-[18px] shrink-0 cursor-pointer appearance-none rounded-full bg-surface-raised shadow-[inset_0_0_0_1.5px_var(--ink-muted)] outline-none checked:bg-on-oxblood checked:shadow-[inset_0_0_0_5px_var(--oxblood)] disabled:cursor-not-allowed forced-colors:appearance-auto"
+                                className="mt-px"
                             />
                             <span className="grid min-w-0 flex-1 gap-1">
                                 <span

@@ -1,12 +1,12 @@
 import { listNotifications } from "@/client";
 import { mapToInternalNotificationCollection } from "@/data/internal/notification/Notification.ts";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { parseLanguage } from "@/data/internal/common/Language.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
+import { requestError } from "@/lib/api/requestError.ts";
 
 export function useNotifications() {
     const { getErrorMessage } = useApiError();
@@ -26,7 +26,7 @@ export function useNotifications() {
             });
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
 
             return mapToInternalNotificationCollection(result.data);

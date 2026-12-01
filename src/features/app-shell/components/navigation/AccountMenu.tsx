@@ -73,7 +73,7 @@ export function AccountMenu({ viewer, size }: AccountMenuProps) {
                 data-theme="light"
                 align="end"
                 sideOffset={10}
-                className="w-72 rounded-panel border-0 bg-surface-raised p-2 text-ink shadow-menu"
+                className="w-72 p-2"
             >
                 <div className="mb-1.5 flex items-center gap-3 border-b border-line-subtle px-2.5 pt-3 pb-3.5">
                     <MemberAvatar initials={viewer.initials} className="size-10 text-[13px]" />

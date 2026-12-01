@@ -32,8 +32,8 @@ import {
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
-import { formatAdminTimestamp } from "@/features/admin/party-management/lib/adminDates.ts";
-import { cn, formatShortDate, formatTime } from "@/lib/utils.ts";
+import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
+import { cn, formatShortDate, formatTime, formatNumber } from "@/lib/utils.ts";
 import { Flag } from "lucide-react";
 import {
     AdminContentNoticeRequestError,
@@ -49,7 +49,7 @@ import {
     type AdminContentNoticeRouteSearch,
     adminContentNoticeFiltersOf,
 } from "../lib/adminContentNoticeSearch.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 const COLUMNS = "minmax(0, 2.4fr) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 0.9fr) 16px";
 
@@ -124,7 +124,7 @@ export function AdminContentNoticesPage({
     const panelCount = noticePanelCount(filters);
     const hasFilters = chips.length > 0;
     const summary = t("adminCommon.result.loaded", {
-        loaded: new Intl.NumberFormat(i18n.language).format(notices.length),
+        loaded: formatNumber(notices.length, i18n.language),
     });
     const filterRejected = error instanceof AdminContentNoticeRequestError && error.status === 400;
 
@@ -132,23 +132,15 @@ export function AdminContentNoticesPage({
     if (error && notices.length === 0) {
         content = filterRejected ? (
             <AdminStatePanel tone="error" title={t("adminContentNotices.errors.filterRejected")}>
-                <button
-                    type="button"
-                    onClick={resetFilters}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={resetFilters} variant="secondary">
                     {t("adminCommon.filters.clearSearch")}
-                </button>
+                </Button>
             </AdminStatePanel>
         ) : (
             <AdminStatePanel tone="error" title={t("adminContentNotices.loadFailed")}>
-                <button
-                    type="button"
-                    onClick={() => refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     } else if (isPending) {
@@ -163,13 +155,9 @@ export function AdminContentNoticesPage({
                 )}
             >
                 {hasFilters && (
-                    <button
-                        type="button"
-                        onClick={resetFilters}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={resetFilters} variant="secondary">
                         {t("adminCommon.filters.clearSearch")}
-                    </button>
+                    </Button>
                 )}
             </AdminStatePanel>
         );
@@ -345,7 +333,7 @@ function NoticeRow({
                 <time
                     dateTime={notice.created.toISOString()}
                     className="tabular-nums"
-                    title={formatAdminTimestamp(notice.created, i18n.language)}
+                    title={formatAdminDateTime(notice.created, i18n.language)}
                 >
                     {received}
                 </time>

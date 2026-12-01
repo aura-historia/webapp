@@ -5,6 +5,7 @@ import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 import { cn } from "@/lib/utils.ts";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 
 /**
  * The shift from search to agents, in five sourced figures. Each figure, claim and source label is
@@ -72,7 +73,7 @@ function AvailableTag({ className }: { readonly className?: string }) {
                 className,
             )}
         >
-            <span aria-hidden="true" className="size-[7px] rounded-full bg-signal-live" />
+            <StatusDot tone="live" size="sm" />
             {t("partnerProgram.discovery.routes.status")}
         </span>
     );
@@ -83,10 +84,7 @@ function InDevelopmentTag() {
 
     return (
         <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-dashed border-line-strong px-[7px] py-1 font-mono text-legend whitespace-nowrap text-ink-secondary uppercase sm:gap-2 sm:px-2 sm:tracking-[0.12em]">
-            <span
-                aria-hidden="true"
-                className="size-[7px] rounded-full shadow-[inset_0_0_0_1.5px_var(--ink-muted)]"
-            />
+            <StatusDot tone="hollow" size="sm" />
             {t("partnerProgram.discovery.apps.status")}
         </span>
     );

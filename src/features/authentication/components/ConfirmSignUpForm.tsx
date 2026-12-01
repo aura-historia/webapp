@@ -16,7 +16,6 @@ import {
 } from "@/components/ui/form";
 import { getAuthErrorMessage } from "@/features/authentication/lib/getAuthErrorMessage.ts";
 import { Spinner } from "@/components/ui/spinner";
-import { AuthFormAlert } from "@/features/authentication/components/AuthFormAlert.tsx";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { CODE_LENGTH, CodeInput } from "@/features/authentication/components/CodeInput.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
@@ -26,6 +25,7 @@ import {
     AUTH_PRIMARY_BUTTON_CLASS,
 } from "@/features/authentication/lib/authStyles.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 const confirmSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
     z.object({
@@ -156,7 +156,9 @@ export function ConfirmSignUpForm({
                     />
 
                     {form.formState.errors.root && (
-                        <AuthFormAlert>{form.formState.errors.root.message}</AuthFormAlert>
+                        <InlineAlert ground="raised">
+                            {form.formState.errors.root.message}
+                        </InlineAlert>
                     )}
 
                     <button

@@ -1,16 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from "@/components/ui/dialog.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
 import { useDeleteUserSearchFilter } from "@/features/saved-searches/api/useDeleteUserSearchFilter.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 
 type Props = {
     readonly filterId: string;
@@ -42,40 +33,15 @@ export function DeleteSearchFilterDialog({
         });
 
     return (
-        <Dialog open={open} onOpenChange={(next) => !isPending && onOpenChange(next)}>
-            <DialogContent
-                role="alertdialog"
-                showCloseButton={false}
-                className="gap-5 rounded-panel border-0 bg-surface-raised p-7 text-ink shadow-menu sm:max-w-[460px]"
-            >
-                <DialogHeader className="gap-2 text-left">
-                    <DialogTitle className="font-serif text-[24px] leading-[1.2] font-normal">
-                        {t("searchFilters.deleteConfirm.title", { name: filterName })}
-                    </DialogTitle>
-                    <DialogDescription className="text-body-sm text-ink-secondary">
-                        {t("searchFilters.deleteConfirm.description")}
-                    </DialogDescription>
-                </DialogHeader>
-                <DialogFooter className="flex-row flex-wrap justify-end gap-2.5 sm:justify-end">
-                    <button
-                        type="button"
-                        onClick={() => onOpenChange(false)}
-                        disabled={isPending}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
-                        {t("searchFilters.deleteConfirm.cancel")}
-                    </button>
-                    <button
-                        type="button"
-                        onClick={handleDelete}
-                        disabled={isPending}
-                        className={buttonVariants({ variant: "danger" })}
-                    >
-                        {isPending && <Spinner />}
-                        {t("searchFilters.deleteConfirm.confirm")}
-                    </button>
-                </DialogFooter>
-            </DialogContent>
-        </Dialog>
+        <ConfirmDialog
+            open={open}
+            onOpenChange={onOpenChange}
+            title={t("searchFilters.deleteConfirm.title", { name: filterName })}
+            description={t("searchFilters.deleteConfirm.description")}
+            confirmLabel={t("searchFilters.deleteConfirm.confirm")}
+            cancelLabel={t("searchFilters.deleteConfirm.cancel")}
+            pending={isPending}
+            onConfirm={handleDelete}
+        />
     );
 }

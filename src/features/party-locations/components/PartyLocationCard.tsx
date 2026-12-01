@@ -5,12 +5,9 @@ import type {
     PartyLocation,
     PartyLocationLifecycle,
 } from "@/data/internal/geography/PartyLocation.ts";
-import {
-    AdminMark,
-    type AdminMarkTone,
-} from "@/features/admin/common/components/AdminStatusMark.tsx";
+import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
-import { AdminConfirmDialog } from "@/features/admin/party-management/components/AdminConfirmDialog.tsx";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 import { cn, formatShortDate } from "@/lib/utils.ts";
 import { type PartyLocationScope, useSetPartyLocationLifecycle } from "../api/usePartyLocations.ts";
 import {
@@ -18,7 +15,7 @@ import {
     formatPartyLocationRegion,
 } from "../lib/partyLocationSummary.ts";
 import { PartyLocationConsequence } from "./PartyLocationConsequence.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 type CardRow = {
     readonly key: string;
@@ -28,7 +25,7 @@ type CardRow = {
     readonly muted?: boolean;
 };
 
-const LIFECYCLE_TONE: Record<PartyLocation["lifecycle"], AdminMarkTone> = {
+const LIFECYCLE_TONE: Record<PartyLocation["lifecycle"], StatusTone> = {
     ACTIVE: "ink",
     RETIRED: "hollow",
     UNKNOWN: "dashed",
@@ -156,7 +153,7 @@ export function PartyLocationCard({
         >
             <div className="flex flex-col gap-2">
                 <span className="inline-flex items-center gap-2 font-mono text-legend text-ink-secondary uppercase">
-                    <AdminMark tone={LIFECYCLE_TONE[location.lifecycle]} className="size-2" />
+                    <StatusDot tone={LIFECYCLE_TONE[location.lifecycle]} className="size-2" />
                     {t(`partyLocations.lifecycle.${location.lifecycle}`)}
                 </span>
                 <h3
@@ -215,50 +212,50 @@ export function PartyLocationCard({
                 <div className="mt-auto flex flex-wrap gap-2">
                     {location.lifecycle === "ACTIVE" ? (
                         <>
-                            <button
-                                type="button"
+                            <Button
                                 disabled={lifecycle.isPending}
                                 onClick={() => onCorrect(location)}
-                                className={buttonVariants({ variant: "secondary", size: "sm" })}
+                                variant="secondary"
+                                size="sm"
                             >
                                 <span className="text-box-cap">
                                     {t("partyLocations.actions.correct")}
                                 </span>
-                            </button>
-                            <button
-                                type="button"
+                            </Button>
+                            <Button
                                 disabled={lifecycle.isPending}
                                 onClick={() => onRelocate(location)}
-                                className={buttonVariants({ variant: "secondary", size: "sm" })}
+                                variant="secondary"
+                                size="sm"
                             >
                                 <span className="text-box-cap">
                                     {t("partyLocations.actions.relocate")}
                                 </span>
-                            </button>
-                            <button
+                            </Button>
+                            <Button
                                 ref={lifecycleButton}
-                                type="button"
                                 disabled={lifecycle.isPending}
                                 onClick={() => confirm("RETIRED")}
-                                className={buttonVariants({ variant: "dangerOutline", size: "sm" })}
+                                variant="dangerOutline"
+                                size="sm"
                             >
                                 <span className="text-box-cap">
                                     {t("partyLocations.actions.retire")}
                                 </span>
-                            </button>
+                            </Button>
                         </>
                     ) : (
-                        <button
+                        <Button
                             ref={lifecycleButton}
-                            type="button"
                             disabled={lifecycle.isPending}
                             onClick={() => confirm("ACTIVE")}
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
+                            variant="secondary"
+                            size="sm"
                         >
                             <span className="text-box-cap">
                                 {t("partyLocations.actions.restore")}
                             </span>
-                        </button>
+                        </Button>
                     )}
                 </div>
             )}
@@ -269,7 +266,7 @@ export function PartyLocationCard({
                 </p>
             )}
 
-            <AdminConfirmDialog
+            <ConfirmDialog
                 open={confirmOpen}
                 onOpenChange={setConfirmOpen}
                 tone={retiring ? "danger" : "primary"}

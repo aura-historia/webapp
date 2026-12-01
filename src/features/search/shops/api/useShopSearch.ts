@@ -8,7 +8,7 @@ import type { ShopSearchFilterArguments } from "@/data/internal/search/ShopSearc
 import type { PublicListingSource } from "@/data/internal/shop/PublicListingSource.ts";
 import { mapPublicListingSource } from "@/data/internal/shop/PublicListingSource.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
+import { requestError } from "@/lib/api/requestError.ts";
 
 const PAGE_SIZE = 30;
 
@@ -48,7 +48,7 @@ export function useShopSearch(
             });
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
 
             const { items, size, searchAfter } = result.data ?? {};

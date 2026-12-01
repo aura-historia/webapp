@@ -1,6 +1,6 @@
 import type { PartnershipProposalType } from "@/data/internal/partner-application/AdminPartnershipApplication.ts";
 import type { PartnerApplicationState } from "@/data/internal/partner-application/OwnPartnershipApplication.ts";
-import type { AdminMarkTone } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import type { StatusTone } from "@/components/ui/status-mark.tsx";
 
 export const ADMIN_APPLICATION_STATE_TRANSLATION_KEY: Record<PartnerApplicationState, string> = {
     SUBMITTED: "adminApplications.state.SUBMITTED",
@@ -17,7 +17,7 @@ export const PROPOSAL_OPTION_TRANSLATION_KEY: Record<PartnershipProposalType, st
 };
 
 /** The status marks shared with the partner dashboard. */
-export const ADMIN_APPLICATION_STATE_TONE: Record<PartnerApplicationState, AdminMarkTone> = {
+export const ADMIN_APPLICATION_STATE_TONE: Record<PartnerApplicationState, StatusTone> = {
     SUBMITTED: "hollow",
     IN_REVIEW: "brass",
     APPROVED: "ink",

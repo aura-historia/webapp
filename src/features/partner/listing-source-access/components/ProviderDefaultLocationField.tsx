@@ -2,8 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronDown, Minus, X } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
+import { DrawerTitle } from "@/components/ui/drawer.tsx";
+import {
+    POPOVER_MIN_WIDTH_QUERY,
+    ResponsivePopover,
+} from "@/components/common/ResponsivePopover.tsx";
 import type { SourceLocationDefault } from "@/data/internal/geography/SourceLocationDefault.ts";
 import type { OwnListingSource } from "@/data/internal/listing-source/OwnListingSource.ts";
 import { formatPartyLocationPlace } from "@/features/party-locations/lib/partyLocationSummary.ts";
@@ -20,7 +23,7 @@ import {
     type ProviderDefaultLocationDialogMode,
     ProviderDefaultLocationDialog,
 } from "./ProviderDefaultLocationDialog.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
@@ -63,7 +66,7 @@ function DefaultLocationField({
     const labelId = useId();
     const query = useProviderLocationDefault(scope);
     const [dialog, setDialog] = useState<ProviderDefaultLocationDialogMode>();
-    const desktop = useMediaQuery("(min-width: 768px)");
+    const desktop = useMediaQuery(POPOVER_MIN_WIDTH_QUERY);
     const accessLost =
         query.error instanceof ProviderLocationDefaultRequestError && query.error.isAccessLoss;
 
@@ -89,13 +92,9 @@ function DefaultLocationField({
                 <p className="text-meta text-oxblood">
                     {t("partnerListingSources.defaultLocation.loadError")}
                 </p>
-                <button
-                    type="button"
-                    onClick={() => void query.refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={() => void query.refetch()} variant="secondary" size="sm">
                     {t("partnerDashboard.tryAgain")}
-                </button>
+                </Button>
             </div>
         );
     } else if (!accessLost) {
@@ -247,7 +246,7 @@ function LocationPicker({
     readonly onClear: () => void;
 }) {
     const { t, i18n } = useTranslation();
-    const desktop = useMediaQuery("(min-width: 768px)");
+    const desktop = useMediaQuery(POPOVER_MIN_WIDTH_QUERY);
     const valueId = useId();
     const [open, setOpen] = useState(false);
     const locations = useOperatorLocations(scope);
@@ -312,7 +311,6 @@ function LocationPicker({
             aria-haspopup="dialog"
             aria-expanded={open}
             aria-labelledby={`${labelId} ${valueId}`}
-            onClick={desktop ? undefined : () => setOpen(true)}
             className={cn(
                 "flex min-h-14 w-full cursor-pointer items-center gap-2.5 rounded-md bg-surface py-2 pr-3 pl-3.5 text-left",
                 open ? "shadow-[inset_0_0_0_1.5px_var(--ink)]" : "shadow-field",
@@ -355,38 +353,37 @@ function LocationPicker({
         />
     );
 
-    if (desktop) {
-        return (
-            <Popover open={open} onOpenChange={setOpen}>
-                <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-                <PopoverContent
-                    align="start"
-                    sideOffset={8}
-                    collisionPadding={16}
-                    aria-label={t("partnerListingSources.defaultLocation.menuAria", {
-                        name: providerName,
-                    })}
-                    className="flex max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) min-w-[300px] flex-col gap-1 overflow-y-auto p-2"
-                >
-                    <p
-                        className={cn(
-                            monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
-                            "px-2.5 pt-2 pb-1",
-                        )}
-                    >
-                        {title}
-                    </p>
-                    {menu}
-                </PopoverContent>
-            </Popover>
-        );
-    }
-
     return (
-        <>
-            {trigger}
-            <Drawer open={open} onOpenChange={setOpen}>
-                <DrawerContent className="rounded-t-[20px] border-0 bg-surface-raised shadow-menu">
+        <ResponsivePopover
+            open={open}
+            onOpenChange={setOpen}
+            mode={desktop ? "popover" : "sheet"}
+            trigger={trigger}
+            popoverProps={{
+                align: "start",
+                sideOffset: 8,
+                "aria-label": t("partnerListingSources.defaultLocation.menuAria", {
+                    name: providerName,
+                }),
+                className:
+                    "flex max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) min-w-[300px] flex-col gap-1 overflow-y-auto p-2",
+            }}
+            sheetProps={{ className: "rounded-t-[20px] border-0 bg-surface-raised shadow-menu" }}
+        >
+            {(mode) =>
+                mode === "popover" ? (
+                    <>
+                        <p
+                            className={cn(
+                                monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
+                                "px-2.5 pt-2 pb-1",
+                            )}
+                        >
+                            {title}
+                        </p>
+                        {menu}
+                    </>
+                ) : (
                     <div className="flex flex-col gap-2 overflow-y-auto px-3 pt-2.5 pb-5">
                         <div className="flex items-center justify-between gap-3 pl-3">
                             <DrawerTitle
@@ -416,9 +413,9 @@ function LocationPicker({
                         </div>
                         {menu}
                     </div>
-                </DrawerContent>
-            </Drawer>
-        </>
+                )
+            }
+        </ResponsivePopover>
     );
 }
 
@@ -454,13 +451,9 @@ function LocationMenu({
                 <p className="text-sm text-oxblood">
                     {t("partnerListingSources.defaultLocation.locationsError")}
                 </p>
-                <button
-                    type="button"
-                    onClick={() => void query.refetch()}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
+                <Button onClick={() => void query.refetch()} variant="secondary" size="sm">
                     {t("partnerDashboard.tryAgain")}
-                </button>
+                </Button>
             </div>
         );
     } else if (query.isPending) {

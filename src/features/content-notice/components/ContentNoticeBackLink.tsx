@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { PRIMARY_BUTTON_CLASS } from "@/features/content-notice/lib/contentNoticeStyles.ts";
 import type { ContentNoticeTarget } from "@/features/content-notice/lib/contentNoticeTarget.ts";
 import { cn } from "@/lib/utils.ts";
+import { BACK_LINK_CLASS } from "@/components/common/PageHeader.tsx";
 
 /** "Back to the listing / provider": a quiet link above the header, or the confirmation's main action. */
 export function ContentNoticeBackLink({
@@ -15,12 +16,7 @@ export function ContentNoticeBackLink({
 }) {
     const { t } = useTranslation();
     const className =
-        variant === "button"
-            ? PRIMARY_BUTTON_CLASS
-            : cn(
-                  "-mt-3 mb-2 inline-flex min-h-11 items-center gap-1.5 self-start text-sm text-ink-secondary hover:text-ink",
-                  "focus-ring",
-              );
+        variant === "button" ? PRIMARY_BUTTON_CLASS : cn(BACK_LINK_CLASS, "-mt-3 mb-2");
     const content = (
         <>
             <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={1.8} />

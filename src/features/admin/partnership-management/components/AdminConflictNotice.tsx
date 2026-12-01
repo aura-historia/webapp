@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils.ts";
+import { StatusDot } from "@/components/ui/status-mark.tsx";
 
 /**
  * A 409 shown in place (board "Admin · States", conflicts): brass ring and mark beside one line;
@@ -19,10 +20,7 @@ export function AdminConflictNotice({
                 className,
             )}
         >
-            <span
-                aria-hidden="true"
-                className="mt-1.5 inline-block size-[9px] shrink-0 rounded-pill shadow-[inset_0_0_0_1.5px_var(--brass)]"
-            />
+            <StatusDot tone="brass" className="mt-1.5" />
             {message}
         </p>
     );

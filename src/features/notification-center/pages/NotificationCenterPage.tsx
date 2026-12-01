@@ -1,8 +1,7 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
-import { ArrowRight, Bell, Bookmark, CheckCheck, Trash2, TriangleAlert } from "lucide-react";
-import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { ArrowRight, Bell, Bookmark, CheckCheck, Trash2 } from "lucide-react";
+import { type ReactNode, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { useInView } from "react-intersection-observer";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useNotifications } from "@/features/notification-center/api/useNotifications.ts";
@@ -13,11 +12,12 @@ import {
     NotificationRowSkeleton,
 } from "@/features/notification-center/components/NotificationRow.tsx";
 import { groupNotificationsByDay } from "@/features/notification-center/lib/notificationUtils.ts";
-import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
+import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3"] as const;
 
@@ -46,21 +46,28 @@ function GroupLabel({ label, count }: { readonly label: string; readonly count: 
 }
 
 export function NotificationCenterPage() {
-    const { ref: sentinelRef, inView } = useInView();
     const { t } = useTranslation();
     const { timeZone } = useRouteContext({ from: "__root__" });
-    const { data, isPending, error, fetchNextPage, hasNextPage, isFetchingNextPage, refetch } =
-        useNotifications();
+    const {
+        data,
+        isPending,
+        error,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        refetch,
+    } = useNotifications();
+    const sentinelRef = useInfiniteScroll({
+        hasNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+        fetchNextPage,
+    });
     const markAllSeen = useMarkAllNotificationsSeen();
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
     // Notifications load on the client only, so reading the clock here never reaches server markup.
     const [now] = useState(() => new Date());
-
-    useEffect(() => {
-        if (inView && hasNextPage && !isFetchingNextPage) {
-            fetchNextPage();
-        }
-    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
     const allNotifications = useMemo(() => data?.pages.flatMap((p) => p.items) ?? [], [data]);
     const groups = useMemo(
@@ -93,16 +100,7 @@ export function NotificationCenterPage() {
         );
     } else if (error) {
         content = (
-            <ResultStatePanel
-                alert
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className="inline-flex size-14 items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
-                    >
-                        <TriangleAlert className="size-[22px]" strokeWidth={1.8} />
-                    </span>
-                }
+            <ErrorState
                 title={
                     <Trans
                         i18nKey="notifications.loadingError.headline"
@@ -110,27 +108,13 @@ export function NotificationCenterPage() {
                     />
                 }
                 description={t("notifications.loadingError.description")}
-            >
-                <button
-                    type="button"
-                    onClick={() => refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
-                    {t("notifications.loadingError.retry")}
-                </button>
-            </ResultStatePanel>
+                onRetry={() => refetch()}
+            />
         );
     } else if (total === 0) {
         content = (
-            <ResultStatePanel
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className="inline-flex size-14 items-center justify-center rounded-pill bg-surface-raised text-ink-muted shadow-ring"
-                    >
-                        <Bell className="size-[22px]" strokeWidth={1.7} />
-                    </span>
-                }
+            <StatePanel
+                icon={Bell}
                 title={
                     <Trans
                         i18nKey="notifications.noResults.headline"
@@ -156,7 +140,7 @@ export function NotificationCenterPage() {
                 >
                     {t("notifications.overview.searchFiltersLink")}
                 </Link>
-            </ResultStatePanel>
+            </StatePanel>
         );
     } else {
         content = (
@@ -232,11 +216,10 @@ export function NotificationCenterPage() {
                         </p>
                         <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-0 sm:flex sm:flex-wrap sm:gap-2.5">
                             {unseenCount > 0 && (
-                                <button
-                                    type="button"
+                                <Button
                                     onClick={() => markAllSeen.mutate()}
                                     disabled={markAllSeen.isPending}
-                                    className={buttonVariants({ variant: "secondary" })}
+                                    variant="secondary"
                                 >
                                     <CheckCheck
                                         aria-hidden="true"
@@ -244,7 +227,7 @@ export function NotificationCenterPage() {
                                         strokeWidth={1.8}
                                     />
                                     {t("notifications.markAllRead")}
-                                </button>
+                                </Button>
                             )}
                             <button
                                 type="button"

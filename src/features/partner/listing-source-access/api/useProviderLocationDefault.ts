@@ -18,6 +18,7 @@ import {
     type SourceLocationDefault,
 } from "@/data/internal/geography/SourceLocationDefault.ts";
 import { OWN_LISTING_SOURCES_QUERY_KEY } from "@/features/partner/common/api/useOwnListingSources.ts";
+import { apiErrorCode, ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 /**
  * A granted provider whose default location is managed, with the operator Party whose active
@@ -41,27 +42,20 @@ export type ProviderLocationDefaultErrorReason =
     | "unavailable"
     | "requestFailed";
 
-export class ProviderLocationDefaultRequestError extends Error {
+export class ProviderLocationDefaultRequestError extends ApiRequestError {
     constructor(
         message: string,
         /** Absent when no response arrived. */
         readonly status: number | undefined,
         readonly reason: ProviderLocationDefaultErrorReason,
     ) {
-        super(message);
-        this.name = "ProviderLocationDefaultRequestError";
+        super(message, status);
     }
 
     /** Authority is missing or ended, or the provider is gone: hide protected content. */
     get isAccessLoss() {
         return this.reason === "forbidden" || this.reason === "missing";
     }
-}
-
-/** Reads only the stable error code; problem details are never shown. */
-function errorCode(error: unknown): string | undefined {
-    if (typeof error !== "object" || error === null || !("error" in error)) return undefined;
-    return typeof error.error === "string" ? error.error : undefined;
 }
 
 export function providerLocationDefaultErrorReason(
@@ -92,7 +86,7 @@ type ErrorFactory = (
 
 export function createProviderLocationDefaultErrorFactory(t: TFunction): ErrorFactory {
     return (status, operation, error) => {
-        const reason = providerLocationDefaultErrorReason(status, operation, errorCode(error));
+        const reason = providerLocationDefaultErrorReason(status, operation, apiErrorCode(error));
         // Problem details can echo evidence references; show only fixed localized copy.
         return new ProviderLocationDefaultRequestError(
             t(`partnerListingSources.defaultLocation.errors.${reason}`),

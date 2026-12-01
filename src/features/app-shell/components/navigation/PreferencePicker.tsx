@@ -11,13 +11,10 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import {
-    Drawer,
-    DrawerClose,
-    DrawerContent,
-    DrawerTitle,
-    DrawerTrigger,
-} from "@/components/ui/drawer.tsx";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.tsx";
+    POPOVER_MIN_WIDTH_QUERY,
+    ResponsivePopover,
+} from "@/components/common/ResponsivePopover.tsx";
+import { DrawerClose, DrawerTitle } from "@/components/ui/drawer.tsx";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -67,9 +64,6 @@ interface PreferencePickerProps {
     readonly onOpenChange?: (open: boolean) => void;
 }
 
-const FOCUS_CLASS =
-    "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-brass";
-
 function matches(option: PreferenceOption, query: string): boolean {
     return [option.value, option.label, option.code, option.detail, ...(option.searchTerms ?? [])]
         .filter((term): term is string => Boolean(term))
@@ -101,7 +95,7 @@ export function PreferencePicker({
     onOpenChange,
 }: PreferencePickerProps) {
     const { t } = useTranslation();
-    const desktop = useMediaQuery("(min-width: 768px)");
+    const desktop = useMediaQuery(POPOVER_MIN_WIDTH_QUERY);
     const sheet = !desktop;
     const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
     const open = controlledOpen ?? uncontrolledOpen;
@@ -265,21 +259,40 @@ export function PreferencePicker({
         children: triggerContent ?? displayValue,
     };
 
-    if (sheet) {
-        return (
-            <Drawer open={open} onOpenChange={handleOpenChange}>
-                <DrawerTrigger {...triggerProps} />
-                <DrawerContent
-                    data-theme="light"
-                    aria-describedby={undefined}
-                    onOpenAutoFocus={(event) => {
-                        event.preventDefault();
-                        listboxRef.current?.focus({ preventScroll: true });
-                    }}
-                    // Above the phone menu (z-60), which opens the language, currency and unit pickers.
-                    overlayClassName="z-[70]"
-                    className="z-[70] rounded-t-[20px] border-0 bg-surface-raised text-ink shadow-menu"
-                >
+    return (
+        <ResponsivePopover
+            open={open}
+            onOpenChange={handleOpenChange}
+            mode={sheet ? "sheet" : "popover"}
+            trigger={<button type="button" {...triggerProps} />}
+            popoverProps={{
+                "data-theme": "light",
+                align: "start",
+                sideOffset: 10,
+                onOpenAutoFocus: (event) => {
+                    event.preventDefault();
+                    (search ? searchRef.current : listboxRef.current)?.focus();
+                },
+                className: cn(
+                    "z-[70] flex w-[min(18rem,calc(100vw-2rem))] flex-col gap-1.5 p-2",
+                    className,
+                ),
+            }}
+            sheetProps={{
+                "data-theme": "light",
+                "aria-describedby": undefined,
+                onOpenAutoFocus: (event) => {
+                    event.preventDefault();
+                    listboxRef.current?.focus({ preventScroll: true });
+                },
+                // Above the phone menu (z-60), which opens the language, currency and unit pickers.
+                overlayClassName: "z-[70]",
+                className:
+                    "z-[70] rounded-t-[20px] border-0 bg-surface-raised text-ink shadow-menu",
+            }}
+        >
+            {(mode) =>
+                mode === "sheet" ? (
                     <div className="flex min-h-0 flex-col gap-1.5 px-3 pt-1.5 pb-2">
                         <div className="flex items-center justify-between gap-3 pl-2.5">
                             <DrawerTitle className="font-mono text-kicker font-normal text-ink-muted uppercase">
@@ -288,8 +301,8 @@ export function PreferencePicker({
                             <DrawerClose
                                 aria-label={t("common.close")}
                                 className={cn(
-                                    "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted outline-none hover:bg-surface-sunken",
-                                    FOCUS_CLASS,
+                                    "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface-sunken",
+                                    "focus-ring",
                                 )}
                             >
                                 <X aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
@@ -300,40 +313,22 @@ export function PreferencePicker({
                         {empty}
                         {footer}
                     </div>
-                </DrawerContent>
-            </Drawer>
-        );
-    }
-
-    return (
-        <Popover open={open} onOpenChange={handleOpenChange}>
-            <PopoverTrigger {...triggerProps} />
-            <PopoverContent
-                data-theme="light"
-                align="start"
-                sideOffset={10}
-                collisionPadding={16}
-                onOpenAutoFocus={(event) => {
-                    event.preventDefault();
-                    (search ? searchRef.current : listboxRef.current)?.focus();
-                }}
-                className={cn(
-                    "z-[70] flex w-[min(18rem,calc(100vw-2rem))] flex-col gap-1.5 rounded-panel border-0 bg-surface-raised p-2 text-ink shadow-menu",
-                    className,
-                )}
-            >
-                <span
-                    aria-hidden="true"
-                    className="px-2.5 pt-2.5 pb-0.5 font-mono text-kicker text-ink-muted uppercase"
-                >
-                    {label}
-                </span>
-                {searchField}
-                {list}
-                {empty}
-                {footer}
-            </PopoverContent>
-        </Popover>
+                ) : (
+                    <>
+                        <span
+                            aria-hidden="true"
+                            className="px-2.5 pt-2.5 pb-0.5 font-mono text-kicker text-ink-muted uppercase"
+                        >
+                            {label}
+                        </span>
+                        {searchField}
+                        {list}
+                        {empty}
+                        {footer}
+                    </>
+                )
+            }
+        </ResponsivePopover>
     );
 }
 
@@ -381,7 +376,7 @@ function PreferenceList({
             className={cn(
                 "flex flex-col overflow-y-auto overscroll-contain outline-none",
                 sheet ? "min-h-0 flex-1" : "max-h-[312px]",
-                ownsKeys && cn("rounded-md", FOCUS_CLASS),
+                ownsKeys && "rounded-md focus-ring",
             )}
         >
             {options.map((option, index) => {

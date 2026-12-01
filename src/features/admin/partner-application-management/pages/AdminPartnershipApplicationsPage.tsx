@@ -31,8 +31,8 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { AdminMark, AdminStatusMark } from "@/features/admin/common/components/AdminStatusMark.tsx";
-import { formatAdminDay } from "@/features/admin/party-management/lib/adminDates.ts";
+import { StatusDot, StatusMark } from "@/components/ui/status-mark.tsx";
+import { formatAdminDay } from "@/features/admin/common/lib/adminDates.ts";
 import { useAdminPartnershipApplications } from "../api/useAdminPartnershipApplications.ts";
 import { AdminApplicationDetailDialog } from "../components/AdminApplicationDetailDialog.tsx";
 import {
@@ -44,7 +44,8 @@ import {
     type AdminApplicationRouteSearch,
     adminApplicationFiltersOf,
 } from "../lib/adminApplicationSearch.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import { formatNumber } from "@/lib/utils.ts";
 
 const COLUMNS =
     "minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 0.8fr) 16px";
@@ -114,26 +115,23 @@ export function AdminPartnershipApplicationsPage({
     const hasFilters = chips.length > 0;
     const sortValue =
         filters.sort && filters.order ? `${filters.sort}:${filters.order}` : DEFAULT_SORT;
-    const number = new Intl.NumberFormat(i18n.language);
     const summary =
         typeof total === "number"
             ? t("adminCommon.result.loadedOfTotal", {
-                  loaded: number.format(applications.length),
-                  total: number.format(total),
+                  loaded: formatNumber(applications.length, i18n.language),
+                  total: formatNumber(total, i18n.language),
               })
-            : t("adminCommon.result.loaded", { loaded: number.format(applications.length) });
+            : t("adminCommon.result.loaded", {
+                  loaded: formatNumber(applications.length, i18n.language),
+              });
 
     let content: ReactNode;
     if (error && applications.length === 0) {
         content = (
             <AdminStatePanel tone="error" title={t("adminApplications.loadFailed")}>
-                <button
-                    type="button"
-                    onClick={() => refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     } else if (isPending) {
@@ -147,13 +145,9 @@ export function AdminPartnershipApplicationsPage({
                 )}
             >
                 {hasFilters && (
-                    <button
-                        type="button"
-                        onClick={resetFilters}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={resetFilters} variant="secondary">
                         {t("adminCommon.filters.clearSearch")}
-                    </button>
+                    </Button>
                 )}
             </AdminStatePanel>
         );
@@ -172,12 +166,10 @@ export function AdminPartnershipApplicationsPage({
                                 id={`admin-applications-${group.key}`}
                                 className="flex items-center gap-2.5 font-serif text-2xl leading-[1.2] font-normal"
                             >
-                                {group.key === "open" && <AdminMark tone="brass" />}
+                                {group.key === "open" && <StatusDot tone="brass" />}
                                 {t(`adminApplications.groups.${group.key}`)}
                                 <span className="font-mono text-[11px] tracking-[0.12em] text-ink-muted">
-                                    {new Intl.NumberFormat(i18n.language).format(
-                                        group.items.length,
-                                    )}
+                                    {formatNumber(group.items.length, i18n.language)}
                                 </span>
                             </h2>
                             <AdminLedger
@@ -325,7 +317,7 @@ function ApplicationRow({
                 subMono
             />
             <AdminCell head={t("adminApplications.columns.status")}>
-                <AdminStatusMark
+                <StatusMark
                     tone={ADMIN_APPLICATION_STATE_TONE[application.state]}
                     label={t(ADMIN_APPLICATION_STATE_TRANSLATION_KEY[application.state])}
                 />

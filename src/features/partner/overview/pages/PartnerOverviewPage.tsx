@@ -13,7 +13,6 @@ import { PartnerApplicationCompactRow } from "@/features/partner/application-man
 import { useOwnListingSources } from "@/features/partner/common/api/useOwnListingSources.ts";
 import { useProviderNames } from "@/features/partner/common/api/useProviderNames.ts";
 import {
-    PAGE_TITLE_CLASS,
     SECTION_HEADING_CLASS,
     TEXT_LINK_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
@@ -25,6 +24,7 @@ import { cn } from "@/lib/utils.ts";
 import { GlanceTile, type GlanceTileState } from "../components/GlanceTile.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { useClientNow } from "@/hooks/common/useClientNow.ts";
+import { PAGE_TITLE_CLASS } from "@/components/common/PageHeader.tsx";
 
 const RECENT_COUNT = 3;
 

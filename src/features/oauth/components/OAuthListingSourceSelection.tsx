@@ -4,6 +4,7 @@ import { CONSENT_HEADING_CLASS } from "@/features/oauth/lib/oauthConsentStyles.t
 import type { OwnListingSourcesPaging } from "@/features/partner/common/api/useOwnListingSources.ts";
 import { OwnListingSourcesMore } from "@/features/partner/common/components/OwnListingSourcesMore.tsx";
 import { cn } from "@/lib/utils.ts";
+import { Radio } from "@/components/ui/radio.tsx";
 
 interface OAuthListingSourceSelectionProps {
     readonly listingSources: readonly OAuthListingSource[];
@@ -51,18 +52,16 @@ export function OAuthListingSourceSelection({
                             key={shop.listingSourceId}
                             className={cn(
                                 SOURCE_OPTION_CLASS,
-                                "cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3 has-focus-visible:outline-brass",
+                                "cursor-pointer",
                                 selected && SOURCE_OPTION_SELECTED_CLASS,
                             )}
                         >
-                            <input
-                                type="radio"
+                            <Radio
                                 name="listing_source_selection"
                                 value={shop.listingSourceId}
                                 checked={selected}
                                 onChange={() => onSelectListingSource(shop.listingSourceId)}
                                 aria-labelledby={labelId}
-                                className="m-0 size-[18px] accent-oxblood outline-none"
                             />
                             <span className="flex min-w-0 flex-col gap-0.5">
                                 <span

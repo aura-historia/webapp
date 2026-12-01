@@ -3,7 +3,7 @@ import { TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { Trans } from "react-i18next";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
-import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
+import { StatePanel } from "@/components/common/StatePanel.tsx";
 
 /** An empty or error state in a hairline panel (board "Partner dashboard · States"). */
 export function PartnerStatePanel({
@@ -19,28 +19,16 @@ export function PartnerStatePanel({
     readonly description: string;
     readonly children?: ReactNode;
 }) {
-    const isError = tone === "error";
     return (
         <div className="rounded-panel shadow-ring">
-            <ResultStatePanel
-                alert={isError}
-                icon={
-                    <span
-                        aria-hidden="true"
-                        className={
-                            isError
-                                ? "inline-flex size-14 items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
-                                : "inline-flex size-14 items-center justify-center rounded-pill bg-surface-raised text-ink-muted shadow-ring"
-                        }
-                    >
-                        <Icon className="size-[22px]" strokeWidth={isError ? 1.8 : 1.7} />
-                    </span>
-                }
+            <StatePanel
+                tone={tone}
+                icon={Icon}
                 title={<Trans i18nKey={titleKey} components={HEADLINE_COMPONENTS} />}
                 description={description}
             >
                 {children}
-            </ResultStatePanel>
+            </StatePanel>
         </div>
     );
 }

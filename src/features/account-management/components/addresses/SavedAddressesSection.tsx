@@ -3,7 +3,6 @@ import { CircleAlert, Info, Lock, MapPin, Plus, TriangleAlert } from "lucide-rea
 import { type ReactNode, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Spinner } from "@/components/ui/spinner";
 import type { UserAddress } from "@/data/internal/geography/UserAddress.ts";
 import { AddressEditorDialog } from "@/features/account-management/components/addresses/AddressEditorDialog.tsx";
 import { DeleteAddressDialog } from "@/features/account-management/components/addresses/DeleteAddressDialog.tsx";
@@ -20,12 +19,13 @@ import {
     useUserAddressList,
 } from "@/features/account-management/hooks/useUserAddresses.ts";
 import { CARD_CLASS } from "@/features/account-management/lib/accountStyles.ts";
-import { addressAlertClass } from "@/features/account-management/lib/addressStyles.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
 
 type DialogState =
     | { readonly kind: "create" }
@@ -94,29 +94,21 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
                             />
                             {t("account.addresses.loadMoreError")}
                         </span>
-                        <button
-                            type="button"
-                            onClick={() => void list.fetchNextPage()}
-                            className={buttonVariants({ variant: "secondary" })}
-                        >
+                        <Button onClick={() => void list.fetchNextPage()} variant="secondary">
                             {t("account.addresses.retry")}
-                        </button>
+                        </Button>
                     </div>
                 ) : (
                     list.hasNextPage && (
                         <div className="flex justify-center border-t border-line-subtle pt-5">
-                            <button
-                                type="button"
-                                disabled={list.isFetchingNextPage}
-                                onClick={() => void list.fetchNextPage()}
-                                className={cn(
-                                    buttonVariants({ variant: "secondary" }),
-                                    "w-full px-[22px] sm:w-auto",
-                                )}
-                            >
-                                {list.isFetchingNextPage && <Spinner className="size-[15px]" />}
-                                {t("account.addresses.showMore")}
-                            </button>
+                            <LoadMoreButton
+                                hasNextPage={list.hasNextPage}
+                                isFetchingNextPage={list.isFetchingNextPage}
+                                onLoadMore={() => void list.fetchNextPage()}
+                                label={t("account.addresses.showMore")}
+                                pendingLabel={t("account.addresses.showMore")}
+                                className="w-full px-[22px] sm:w-auto"
+                            />
                         </div>
                     )
                 )}
@@ -134,15 +126,15 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
                     {t("account.addresses.listLabel")}
                 </span>
                 {!accessLost && (
-                    <button
-                        type="button"
+                    <Button
                         aria-haspopup="dialog"
                         onClick={() => setDialog({ kind: "create" })}
-                        className={cn(buttonVariants({ variant: "primary" }), "w-full sm:w-auto")}
+                        variant="primary"
+                        className="w-full sm:w-auto"
                     >
                         <Plus aria-hidden="true" className="size-[15px]" strokeWidth={2} />
                         {t("account.addresses.add")}
-                    </button>
+                    </Button>
                 )}
             </div>
             {searchLocation.loadFailed && !accessLost && (
@@ -154,31 +146,16 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
                         <CircleAlert aria-hidden="true" className="size-[15px]" strokeWidth={2} />
                         {t("account.addresses.searchLocationLoadError")}
                     </span>
-                    <button
-                        type="button"
-                        onClick={searchLocation.retry}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={searchLocation.retry} variant="secondary">
                         {t("account.addresses.retry")}
-                    </button>
+                    </Button>
                 </div>
             )}
             {searchLocation.conflict && (
-                <div role="alert" className={addressAlertClass("danger")}>
-                    <CircleAlert
-                        aria-hidden="true"
-                        className="mt-0.5 size-[18px] shrink-0 text-oxblood"
-                        strokeWidth={1.8}
-                    />
-                    <div className="flex flex-col gap-1">
-                        <p className="font-medium">
-                            {t("account.addresses.searchLocationConflict.title")}
-                        </p>
-                        <p className="leading-[1.55] text-ink-secondary">
-                            {t("account.addresses.searchLocationConflict.body")}
-                        </p>
-                    </div>
-                </div>
+                <InlineAlert
+                    title={t("account.addresses.searchLocationConflict.title")}
+                    description={t("account.addresses.searchLocationConflict.body")}
+                />
             )}
             {body}
             {showNote && (
@@ -350,13 +327,9 @@ function ListErrorPanel({ onRetry }: { readonly onRetry: () => void }) {
             }
             description={t("account.addresses.error.description")}
         >
-            <button
-                type="button"
-                onClick={onRetry}
-                className={cn(buttonVariants({ variant: "secondary" }), "mt-1 px-[22px]")}
-            >
+            <Button onClick={onRetry} variant="secondary" className="mt-1 px-[22px]">
                 {t("account.addresses.retry")}
-            </button>
+            </Button>
         </StatePanel>
     );
 }

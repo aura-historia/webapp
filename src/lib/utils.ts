@@ -100,6 +100,11 @@ export function formatCompactCurrency(value: number, currency: string, locale: s
     return replaceCurrencyCodeWithSymbol(formatted, currency);
 }
 
+/** A count or figure in the reader's language: "1,204", "1.204". */
+export function formatNumber(value: number, locale: string): string {
+    return new Intl.NumberFormat(locale).format(value);
+}
+
 export function formatShortDate(date: Date, locale?: string, timeZone?: string): string {
     return new Intl.DateTimeFormat(locale ?? navigator.language, {
         day: "numeric",

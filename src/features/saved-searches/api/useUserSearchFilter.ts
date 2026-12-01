@@ -3,9 +3,9 @@ import {
     mapToInternalUserSearchFilter,
     type UserSearchFilter,
 } from "@/data/internal/search-filter/UserSearchFilter.ts";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
+import { requestError } from "@/lib/api/requestError.ts";
 
 export function useUserSearchFilter(id: string): UseQueryResult<UserSearchFilter> {
     const { getErrorMessage } = useApiError();
@@ -18,7 +18,7 @@ export function useUserSearchFilter(id: string): UseQueryResult<UserSearchFilter
             });
 
             if (result.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(result.error)));
+                throw requestError(getErrorMessage, result.error);
             }
 
             return mapToInternalUserSearchFilter(result.data);

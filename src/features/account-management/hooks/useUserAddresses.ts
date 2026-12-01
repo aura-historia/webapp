@@ -30,23 +30,19 @@ import {
     type UserAddressPage,
     validateUserAddressInput,
 } from "@/data/internal/geography/UserAddress.ts";
+import { ApiRequestError, isIndefiniteStatus } from "@/lib/api/apiRequestError.ts";
 
 export const USER_ADDRESS_PAGE_SIZE = 25;
 
 type UserAddressOperation = "read" | "create" | "update" | "delete";
 
-export class UserAddressRequestError extends Error {
+export class UserAddressRequestError extends ApiRequestError {
     constructor(
         message: string,
         /** Absent when no response arrived. */
         readonly status: number | undefined,
     ) {
-        super(message);
-    }
-
-    /** Stale version: refetch, never retry blindly. */
-    get isConflict() {
-        return this.status === 409;
+        super(message, status);
     }
 
     /** The signed-in owner can no longer read their addresses. */
@@ -57,15 +53,6 @@ export class UserAddressRequestError extends Error {
     get isNotFound() {
         return this.status === 404;
     }
-
-    /** No definite outcome: a create may have been committed. */
-    get isIndefinite() {
-        return isIndefiniteStatus(this.status);
-    }
-}
-
-function isIndefiniteStatus(status: number | undefined) {
-    return status === undefined || status === 408 || status === 429 || status >= 500;
 }
 
 type UserAddressErrorFactory = (

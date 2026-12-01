@@ -29,11 +29,11 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
-import { cn } from "@/lib/utils.ts";
+import { cn, formatNumber } from "@/lib/utils.ts";
 import { useAdminParties } from "../api/useAdminParties.ts";
 import { AdminPartyFormDialog } from "../components/AdminPartyFormDialog.tsx";
-import { formatAdminDay } from "../lib/adminDates.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { formatAdminDay } from "@/features/admin/common/lib/adminDates.ts";
+import { Button } from "@/components/ui/button.tsx";
 
 const COLUMNS = "minmax(0, 2fr) minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 0.8fr) 16px";
 const DEFAULT_SORT = "name:asc";
@@ -124,26 +124,23 @@ export function AdminPartiesPage({
     ];
     const hasFilters = chips.length > 0;
     const panelCount = chips.filter((chip) => chip.key !== "query").length;
-    const number = new Intl.NumberFormat(i18n.language);
     const summary =
         typeof total === "number"
             ? t("adminCommon.result.loadedOfTotal", {
-                  loaded: number.format(parties.length),
-                  total: number.format(total),
+                  loaded: formatNumber(parties.length, i18n.language),
+                  total: formatNumber(total, i18n.language),
               })
-            : t("adminCommon.result.loaded", { loaded: number.format(parties.length) });
+            : t("adminCommon.result.loaded", {
+                  loaded: formatNumber(parties.length, i18n.language),
+              });
 
     let content: ReactNode;
     if (partiesQuery.error && parties.length === 0) {
         content = (
             <AdminStatePanel tone="error" title={t("adminParties.loadFailed")}>
-                <button
-                    type="button"
-                    onClick={() => partiesQuery.refetch()}
-                    className={buttonVariants({ variant: "secondary" })}
-                >
+                <Button onClick={() => partiesQuery.refetch()} variant="secondary">
                     {t("adminCommon.retry")}
-                </button>
+                </Button>
             </AdminStatePanel>
         );
     } else if (partiesQuery.isPending) {
@@ -155,21 +152,13 @@ export function AdminPartiesPage({
                 title={t(hasFilters ? "adminParties.noMatches" : "adminParties.emptyTitle")}
             >
                 {hasFilters ? (
-                    <button
-                        type="button"
-                        onClick={resetFilters}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={resetFilters} variant="secondary">
                         {t("adminCommon.filters.clearSearch")}
-                    </button>
+                    </Button>
                 ) : (
-                    <button
-                        type="button"
-                        onClick={() => setFormOpen(true)}
-                        className={buttonVariants({ variant: "primary" })}
-                    >
+                    <Button onClick={() => setFormOpen(true)} variant="primary">
                         {t("adminParties.actions.create")}
-                    </button>
+                    </Button>
                 )}
             </AdminStatePanel>
         );
@@ -206,14 +195,10 @@ export function AdminPartiesPage({
             <AdminPageHeader
                 title={t("adminParties.pageTitle")}
                 action={
-                    <button
-                        type="button"
-                        onClick={() => setFormOpen(true)}
-                        className={cn(buttonVariants({ variant: "primary" }), "pl-4")}
-                    >
+                    <Button onClick={() => setFormOpen(true)} variant="primary" className="pl-4">
                         <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                         {t("adminParties.actions.create")}
-                    </button>
+                    </Button>
                 }
             />
             <AdminToolbar

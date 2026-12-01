@@ -1,5 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CircleAlert } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { type Control, type UseFormReturn, useController, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -14,7 +13,6 @@ import {
     DIALOG_CONTENT_CLASS,
     DIALOG_DESCRIPTION_CLASS,
     DIALOG_TITLE_CLASS,
-    INLINE_ALERT_CLASS,
     OPTION_CARD_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
 import { cn } from "@/lib/utils.ts";
@@ -30,10 +28,12 @@ import {
     type PartnerApplicationCreateFormData,
     type PartnerApplicationCreateFormValues,
 } from "./PartnerApplicationCreateForm.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Field, Input } from "@/components/ui/field.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import { Radio } from "@/components/ui/radio.tsx";
 
 type ApplicationForm = UseFormReturn<
     PartnerApplicationCreateFormValues,
@@ -310,15 +310,14 @@ export function PartnerApplicationCreateDialog({
                                         key={kind.type}
                                         className={cn(OPTION_CARD_CLASS, "items-start")}
                                     >
-                                        <input
-                                            type="radio"
+                                        <Radio
                                             name="application-kind"
                                             value={kind.type}
                                             checked={type === kind.type}
                                             onChange={() => chooseKind(kind.type)}
                                             aria-labelledby={`application-kind-${kind.type}-title`}
                                             aria-describedby={`application-kind-${kind.type}`}
-                                            className="mt-0.5 size-4 shrink-0 accent-oxblood"
+                                            className="mt-0.5"
                                         />
                                         <span className="flex flex-col gap-1">
                                             <span
@@ -385,29 +384,19 @@ export function PartnerApplicationCreateDialog({
                             </>
                         )}
 
-                        {mutation.error && (
-                            <p role="alert" className={INLINE_ALERT_CLASS}>
-                                <CircleAlert
-                                    aria-hidden="true"
-                                    className="mt-0.5 size-4 shrink-0 text-oxblood"
-                                    strokeWidth={2}
-                                />
-                                {mutation.error.message}
-                            </p>
-                        )}
+                        {mutation.error && <InlineAlert>{mutation.error.message}</InlineAlert>}
                     </fieldset>
                     <div className="flex flex-wrap justify-end gap-2.5 border-t border-line-subtle px-7 pt-[18px] pb-6">
-                        <button
-                            type="button"
-                            className={buttonVariants({ variant: "secondary" })}
+                        <Button
+                            variant="secondary"
                             disabled={mutation.isPending}
                             onClick={() => close(false)}
                         >
                             {t("partnerApplications.create.cancel")}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="submit"
-                            className={buttonVariants({ variant: "primary" })}
+                            variant="primary"
                             disabled={
                                 mutation.isPending ||
                                 (type === "EXISTING_LISTING_SOURCE" && !selected)
@@ -419,7 +408,7 @@ export function PartnerApplicationCreateDialog({
                                     ? "partnerApplications.create.sending"
                                     : "partnerApplications.create.send",
                             )}
-                        </button>
+                        </Button>
                     </div>
                 </form>
             </DialogContent>

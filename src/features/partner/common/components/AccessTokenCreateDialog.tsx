@@ -22,8 +22,9 @@ import type { CreatedAccessToken } from "@/data/internal/access-tokens/AccessTok
 import { cn } from "@/lib/utils.ts";
 import { AccessTokenExpirationField } from "./AccessTokenExpirationField.tsx";
 import { AccessTokenScopesField } from "./AccessTokenScopesField.tsx";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
+import { useCopyToClipboard } from "@/hooks/common/useCopyToClipboard.ts";
 
 interface AccessTokenCreateDialogProps {
     readonly open: boolean;
@@ -159,24 +160,23 @@ export function AccessTokenCreateDialog({
                             />
 
                             <div className="flex flex-wrap justify-end gap-2.5 pt-1">
-                                <button
-                                    type="button"
-                                    className={buttonVariants({ variant: "secondary" })}
+                                <Button
+                                    variant="secondary"
                                     disabled={createAccessToken.isPending}
                                     onClick={() => handleOpenChange(false)}
                                 >
                                     {t("partnerAccessTokens.create.cancel")}
-                                </button>
-                                <button
+                                </Button>
+                                <Button
                                     type="submit"
-                                    className={buttonVariants({ variant: "primary" })}
+                                    variant="primary"
                                     disabled={createAccessToken.isPending}
                                 >
                                     {createAccessToken.isPending && <Spinner />}
                                     {createAccessToken.isPending
                                         ? t("partnerAccessTokens.create.submitting")
                                         : t("partnerAccessTokens.create.submit")}
-                                </button>
+                                </Button>
                             </div>
                         </form>
                     </>
@@ -195,19 +195,14 @@ function CreatedAccessTokenCredential({
     readonly onClose: () => void;
 }) {
     const { t } = useTranslation();
-    const [copied, setCopied] = useState(false);
+    // The token stays visible after a refused copy, so "Copied" holds until the dialog closes.
+    const { copied, copy } = useCopyToClipboard({ resetAfterMs: Number.POSITIVE_INFINITY });
 
     const handleCopy = async () => {
-        try {
-            await navigator.clipboard.writeText(createdAccessToken.plaintextToken);
-        } catch {
-            // No clipboard API (insecure context) or the write was refused: say so, keep the token visible.
-            setCopied(false);
-            toast.error(t("partnerAccessTokens.create.copyError"));
-            return;
-        }
-        setCopied(true);
-        toast.success(t("partnerAccessTokens.create.copySuccess"));
+        const done = await copy(createdAccessToken.plaintextToken, {
+            failureMessage: t("partnerAccessTokens.create.copyError"),
+        });
+        if (done) toast.success(t("partnerAccessTokens.create.copySuccess"));
     };
 
     return (
@@ -254,11 +249,10 @@ function CreatedAccessTokenCredential({
                             "focus-ring",
                         )}
                     />
-                    <button
-                        type="button"
+                    <Button
                         aria-label={t("partnerAccessTokens.create.copy")}
                         onClick={() => void handleCopy()}
-                        className={buttonVariants({ variant: "primary" })}
+                        variant="primary"
                     >
                         {copied ? (
                             <Check aria-hidden="true" className="size-[15px]" strokeWidth={1.9} />
@@ -272,18 +266,14 @@ function CreatedAccessTokenCredential({
                                     : "partnerAccessTokens.create.copyShort",
                             )}
                         </span>
-                    </button>
+                    </Button>
                 </div>
             </div>
             <p className="text-meta text-ink-muted">{t("partnerAccessTokens.create.keepSafe")}</p>
             <div className="flex justify-end">
-                <button
-                    type="button"
-                    className={buttonVariants({ variant: "primary" })}
-                    onClick={onClose}
-                >
+                <Button variant="primary" onClick={onClose}>
                     {t("partnerAccessTokens.create.close")}
-                </button>
+                </Button>
             </div>
         </div>
     );

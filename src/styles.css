@@ -682,6 +682,40 @@ code {
             background-color: CanvasText;
         }
     }
+
+    /* The Radio: a hairline circle, then an oxblood ring around a parchment centre. */
+    .radio {
+        appearance: none;
+        display: inline-block;
+        flex-shrink: 0;
+        aspect-ratio: 1;
+        margin: 0;
+        border-radius: 9999px;
+        background-color: var(--surface-raised);
+        box-shadow: inset 0 0 0 1.5px var(--line-strong);
+        cursor: pointer;
+    }
+    .radio:checked {
+        background-color: var(--on-oxblood);
+        box-shadow: inset 0 0 0 var(--radio-ring, 5px) var(--oxblood);
+    }
+    .radio[aria-invalid="true"]:not(:checked) {
+        box-shadow: inset 0 0 0 1.5px var(--oxblood);
+    }
+    .radio:disabled {
+        cursor: not-allowed;
+        opacity: 0.35;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .radio {
+            transition: box-shadow 120ms ease-out;
+        }
+    }
+    @media (forced-colors: active) {
+        .radio {
+            appearance: auto;
+        }
+    }
 }
 
 @layer base {

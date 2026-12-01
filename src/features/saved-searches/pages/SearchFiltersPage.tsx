@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Bell, Pause, Plus, Search, TriangleAlert, X } from "lucide-react";
+import { Bell, Pause, Plus, Search, X } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
@@ -22,11 +22,11 @@ import {
     SearchFilterRowSkeleton,
 } from "@/features/saved-searches/components/SearchFilterCardSkeleton.tsx";
 import { SECTION_HEADING_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
-import { ResultStatePanel } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 
 type WizardState = {
     readonly open: boolean;
@@ -74,18 +74,15 @@ export function SearchFiltersPage() {
         <Tooltip>
             <TooltipTrigger asChild>
                 <span className="inline-flex w-full sm:w-auto">
-                    <button
-                        type="button"
+                    <Button
                         disabled={!canCreate}
                         onClick={() => openWizard("create")}
-                        className={cn(
-                            buttonVariants({ variant: "primary" }),
-                            "h-12 w-full pr-5 pl-4 sm:h-11 sm:w-auto",
-                        )}
+                        variant="primary"
+                        className="h-12 w-full pr-5 pl-4 sm:h-11 sm:w-auto"
                     >
                         <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                         {t("searchFilters.createCta")}
-                    </button>
+                    </Button>
                 </span>
             </TooltipTrigger>
             {!canCreate && !isAccountPending && !isPending && (
@@ -118,16 +115,7 @@ export function SearchFiltersPage() {
     } else if (error) {
         content = (
             <div className={cn(PAGE_COLUMN_CLASS, "pb-24")}>
-                <ResultStatePanel
-                    alert
-                    icon={
-                        <span
-                            aria-hidden="true"
-                            className="inline-flex size-14 items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
-                        >
-                            <TriangleAlert className="size-[22px]" strokeWidth={1.8} />
-                        </span>
-                    }
+                <ErrorState
                     title={
                         <Trans
                             i18nKey="searchFilters.loadingError.headline"
@@ -135,29 +123,15 @@ export function SearchFiltersPage() {
                         />
                     }
                     description={t("searchFilters.loadingError.description")}
-                >
-                    <button
-                        type="button"
-                        onClick={() => refetch()}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
-                        {t("searchFilters.loadingError.retry")}
-                    </button>
-                </ResultStatePanel>
+                    onRetry={() => refetch()}
+                />
             </div>
         );
     } else if (items.length === 0) {
         content = (
             <div className={cn(PAGE_COLUMN_CLASS, "pb-24")}>
-                <ResultStatePanel
-                    icon={
-                        <span
-                            aria-hidden="true"
-                            className="inline-flex size-14 items-center justify-center rounded-pill bg-surface-raised text-ink-muted shadow-ring"
-                        >
-                            <Bell className="size-[22px]" strokeWidth={1.7} />
-                        </span>
-                    }
+                <StatePanel
+                    icon={Bell}
                     title={
                         <Trans
                             i18nKey="searchFilters.noResults.headline"
@@ -167,15 +141,15 @@ export function SearchFiltersPage() {
                     description={t("searchFilters.noResults.description")}
                 >
                     {(canCreate || isAccountPending) && (
-                        <button
-                            type="button"
+                        <Button
                             disabled={!canCreate}
                             onClick={() => openWizard("create")}
-                            className={cn(buttonVariants({ variant: "primary" }), "pr-5 pl-4")}
+                            variant="primary"
+                            className="pr-5 pl-4"
                         >
                             <Plus aria-hidden="true" className="size-4" strokeWidth={1.8} />
                             {t("searchFilters.createCta")}
-                        </button>
+                        </Button>
                     )}
                     <Link
                         to="/$lng/search"
@@ -185,7 +159,7 @@ export function SearchFiltersPage() {
                     >
                         {t("searchFilters.noResults.searchCta")}
                     </Link>
-                </ResultStatePanel>
+                </StatePanel>
             </div>
         );
     } else if (filtered.length === 0) {
@@ -202,13 +176,9 @@ export function SearchFiltersPage() {
                     <p className="text-body-sm text-ink-secondary">
                         {t("searchFilters.noNameMatch.description", { count: items.length })}
                     </p>
-                    <button
-                        type="button"
-                        onClick={() => setQuery("")}
-                        className={cn(buttonVariants({ variant: "secondary" }), "mt-1 h-10")}
-                    >
+                    <Button onClick={() => setQuery("")} variant="secondary" className="mt-1 h-10">
                         {t("searchFilters.noNameMatch.clear")}
-                    </button>
+                    </Button>
                 </div>
             </div>
         );

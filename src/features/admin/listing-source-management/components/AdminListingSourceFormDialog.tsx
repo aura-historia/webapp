@@ -33,7 +33,6 @@ import {
 import { LISTING_SOURCE_TYPES } from "@/data/internal/listing-source/ListingSourceType.ts";
 import { AdminSelect } from "@/features/admin/common/components/AdminDirectory.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
-import { INLINE_ALERT_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { AdminPartyPicker } from "@/features/admin/party-management/components/AdminPartyPicker.tsx";
 import { cn } from "@/lib/utils.ts";
 import {
@@ -41,9 +40,11 @@ import {
     useCreateAdminListingSource,
     useUpdateAdminListingSource,
 } from "../api/useAdminListingSources.ts";
-import { buttonVariants } from "@/components/ui/button.tsx";
+import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Field, FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import { Radio } from "@/components/ui/radio.tsx";
 
 const MAX_NAME_BYTES = 255;
 
@@ -256,7 +257,7 @@ type ConfigurationErrors = {
 
 /** A dialog option card on the raised ground; the checked card gets the oxblood ring. */
 const OPTION_CARD_CLASS =
-    "flex cursor-pointer items-start gap-2.5 rounded-md bg-surface px-3.5 py-3 shadow-[inset_0_0_0_1px_var(--line)] has-checked:bg-surface-raised has-checked:shadow-[inset_0_0_0_1.5px_var(--oxblood)] has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3 has-focus-visible:outline-brass";
+    "flex cursor-pointer items-start gap-2.5 rounded-md bg-surface px-3.5 py-3 shadow-[inset_0_0_0_1px_var(--line)] has-checked:bg-surface-raised has-checked:shadow-[inset_0_0_0_1.5px_var(--oxblood)]";
 
 /**
  * Creates or edits a listing source (board "Admin · Listing source form"): four numbered groups —
@@ -819,12 +820,7 @@ function SourceTypeField({
             >
                 {LISTING_SOURCE_TYPES.map((type) => (
                     <label key={type} className={OPTION_CARD_CLASS}>
-                        <input
-                            type="radio"
-                            value={type}
-                            {...registration}
-                            className="mt-0.5 size-[17px] shrink-0 accent-oxblood"
-                        />
+                        <Radio value={type} {...registration} className="mt-0.5" />
                         <span className="text-sm font-medium">
                             {t(`listingSourceTypes.${type}`)}
                         </span>
@@ -1142,10 +1138,7 @@ function AddMethodMenu({
                 <Plus aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                 <span className="text-box-cap">{t("adminListingSources.actions.addMethod")}</span>
             </DropdownMenuTrigger>
-            <DropdownMenuContent
-                align="start"
-                className="min-w-52 rounded-lg border-0 bg-surface-raised p-1.5 text-ink shadow-menu"
-            >
+            <DropdownMenuContent align="start" className="min-w-52 rounded-lg p-1.5">
                 {available.map((method) => (
                     <DropdownMenuItem
                         key={method}
@@ -1176,36 +1169,18 @@ function FormFooter({
     const { t } = useTranslation();
     return (
         <div className="sticky bottom-0 -mx-5 -mb-7 flex flex-col gap-3 border-t border-line bg-surface-raised px-5 py-[18px] sm:-mx-7 sm:px-7">
-            {requestError && (
-                <p role="alert" className={INLINE_ALERT_CLASS}>
-                    <TriangleAlert
-                        aria-hidden="true"
-                        className="mt-0.5 size-4 shrink-0 text-oxblood"
-                        strokeWidth={2}
-                    />
-                    {requestError}
-                </p>
-            )}
+            {requestError && <InlineAlert icon={TriangleAlert}>{requestError}</InlineAlert>}
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="font-mono text-legend break-all text-ink-muted uppercase">
                     {slug ? t("adminListingSources.form.slug", { slug }) : null}
                 </span>
                 <div className="flex flex-wrap gap-2.5">
-                    <button
-                        type="button"
-                        onClick={onCancel}
-                        className={buttonVariants({ variant: "secondary" })}
-                    >
+                    <Button onClick={onCancel} variant="secondary">
                         {t("adminCommon.cancel")}
-                    </button>
-                    <button
-                        type="submit"
-                        disabled={pending}
-                        aria-busy={pending}
-                        className={buttonVariants({ variant: "primary" })}
-                    >
+                    </Button>
+                    <Button type="submit" disabled={pending} aria-busy={pending} variant="primary">
                         {pending ? t("adminCommon.saving") : submitLabel}
-                    </button>
+                    </Button>
                 </div>
             </div>
         </div>

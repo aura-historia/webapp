@@ -1,6 +1,5 @@
 import { type InfiniteData, useInfiniteQuery } from "@tanstack/react-query";
 import { getMyListingSources } from "@/client";
-import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import {
     combineOwnListingSourcePages,
     mapToOwnListingSourcePage,
@@ -8,6 +7,7 @@ import {
     type OwnListingSourcePage,
 } from "@/data/internal/listing-source/OwnListingSource.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
+import { requestError } from "@/lib/api/requestError.ts";
 
 export type { OwnListingSource } from "@/data/internal/listing-source/OwnListingSource.ts";
 
@@ -62,7 +62,7 @@ export function useOwnListingSources(enabled: boolean): OwnListingSources {
                 signal,
             });
             if (response.error) {
-                throw new Error(getErrorMessage(mapToInternalApiError(response.error)));
+                throw requestError(getErrorMessage, response.error);
             }
             return mapToOwnListingSourcePage(response.data);
         },

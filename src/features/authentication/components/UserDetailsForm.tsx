@@ -18,7 +18,6 @@ import { useRegistrationPreferences } from "@/features/authentication/hooks/useR
 import { useFederatedIdentity } from "@/features/authentication/hooks/useFederatedIdentity.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import type { FederatedIdentity } from "@/features/authentication/lib/federatedIdentity.ts";
-import { AuthFormAlert } from "@/features/authentication/components/AuthFormAlert.tsx";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
 import {
@@ -40,6 +39,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 import { CheckboxCard } from "@/components/ui/checkbox.tsx";
+import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 type UserDetailsFormProps = {
     readonly onSuccess: () => void;
@@ -356,7 +356,9 @@ function UserDetailsFormContent({
                     )}
 
                     {form.formState.errors.root && (
-                        <AuthFormAlert>{form.formState.errors.root.message}</AuthFormAlert>
+                        <InlineAlert ground="raised">
+                            {form.formState.errors.root.message}
+                        </InlineAlert>
                     )}
 
                     <div className="flex flex-col gap-2 border-t border-line-subtle pt-5">

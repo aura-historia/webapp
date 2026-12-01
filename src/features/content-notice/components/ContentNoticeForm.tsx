@@ -34,7 +34,6 @@ import {
     HINT_CLASS,
     OPTION_CARD_CLASS,
     PRIMARY_BUTTON_CLASS,
-    RADIO_CLASS,
     SECTION_NUMBER_CLASS,
     SECTION_TITLE_CLASS,
     SMALL_SECONDARY_BUTTON_CLASS,
@@ -60,6 +59,7 @@ import {
 } from "@/components/ui/field.tsx";
 import { CheckboxCard } from "@/components/ui/checkbox.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
+import { Radio } from "@/components/ui/radio.tsx";
 
 export type ContentNoticeSubmission = {
     /** Absent for an anonymous report of illegal content: no receipt, no decision e-mail. */
@@ -724,13 +724,7 @@ function OptionCard({
     const descriptionId = useId();
     return (
         <label data-invalid={invalid} className={cn(OPTION_CARD_CLASS, large && "px-4")}>
-            <input
-                type="radio"
-                value={value}
-                {...field}
-                aria-describedby={descriptionId}
-                className={RADIO_CLASS}
-            />
+            <Radio value={value} {...field} aria-describedby={descriptionId} className="mt-px" />
             <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span
                     className={cn("leading-[1.35] font-medium", large ? "text-[15px]" : "text-sm")}

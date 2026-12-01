@@ -10,6 +10,7 @@ import {
 } from "@/data/internal/content-notice/AdminContentNotice.ts";
 import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
+import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
 
 export const ADMIN_CONTENT_NOTICES_QUERY_KEY = ["admin", "content-notices"] as const;
 export const adminContentNoticeListQueryKey = (filters: AdminContentNoticeFilters) =>
@@ -20,12 +21,12 @@ export const adminContentNoticeDetailQueryKey = (id?: string) =>
 /** Notices hold the notifier's personal data: keep them only while a page shows them. */
 const PERSONAL_DATA_GC_TIME = 60_000;
 
-export class AdminContentNoticeRequestError extends Error {
+export class AdminContentNoticeRequestError extends ApiRequestError {
     constructor(
         message: string,
         readonly status: number,
     ) {
-        super(message);
+        super(message, status);
     }
 }
 

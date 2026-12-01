@@ -1,5 +1,5 @@
 import type { AuctionReportedStatusData } from "@/client";
-import type { AdminMarkTone } from "@/features/admin/common/components/AdminStatusMark.tsx";
+import type { StatusTone } from "@/components/ui/status-mark.tsx";
 
 /** Reported status marks: scheduled hollow, in progress ink, ended muted, postponed brass, cancelled dashed. */
 export const AUCTION_STATUS_TONES = {
@@ -8,4 +8,4 @@ export const AUCTION_STATUS_TONES = {
     ENDED: "muted",
     POSTPONED: "brass",
     CANCELLED: "dashed",
-} as const satisfies Record<AuctionReportedStatusData, AdminMarkTone>;
+} as const satisfies Record<AuctionReportedStatusData, StatusTone>;
