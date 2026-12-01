@@ -39,7 +39,7 @@ import { Field, Input } from "@/components/ui/field.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
-const FIELD_IDS: Record<UserAddressFormField, string> = {
+export const ADDRESS_FIELD_IDS: Record<UserAddressFormField, string> = {
     label: "address-label",
     addressText: "address-text",
 };
@@ -119,7 +119,7 @@ export function AddressEditorDialog({
         const invalid = firstInvalidField(nextErrors);
         setErrors(nextErrors);
         if (invalid) {
-            document.getElementById(FIELD_IDS[invalid])?.focus();
+            document.getElementById(ADDRESS_FIELD_IDS[invalid])?.focus();
             return;
         }
         // A pick counts only while the text is still the picked label.
@@ -290,7 +290,8 @@ export function AddressEditorDialog({
     );
 }
 
-function AddressFields({
+/** The editor's name and address search fields; also used by the registration address step. */
+export function AddressFields({
     values,
     errors,
     disabled,
@@ -320,7 +321,7 @@ function AddressFields({
     return (
         <>
             <Field
-                id={FIELD_IDS.label}
+                id={ADDRESS_FIELD_IDS.label}
                 label={t("account.addresses.editor.fields.label")}
                 error={errorText("label")}
             >
@@ -336,7 +337,7 @@ function AddressFields({
             </Field>
 
             <AddressSearchField
-                id={FIELD_IDS.addressText}
+                id={ADDRESS_FIELD_IDS.addressText}
                 label={t("account.addresses.editor.fields.address")}
                 // An address saved over several lines is shown on one; it is sent unchanged
                 // unless the user edits it.
@@ -471,7 +472,8 @@ function ConflictNotice({ current }: { readonly current: UserAddress }) {
     );
 }
 
-function UncertainCreateNotice({
+/** Explains a create whose outcome is unknown while the addresses are checked again. */
+export function UncertainCreateNotice({
     status,
     onCheckAgain,
 }: {

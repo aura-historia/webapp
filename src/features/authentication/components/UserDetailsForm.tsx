@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button.tsx";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Trans, useTranslation } from "react-i18next";
@@ -20,11 +21,8 @@ import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth
 import type { FederatedIdentity } from "@/features/authentication/lib/federatedIdentity.ts";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
-import {
-    AUTH_GHOST_BUTTON_CLASS,
-    AUTH_LINK_CLASS,
-    AUTH_PRIMARY_BUTTON_CLASS,
-} from "@/features/authentication/lib/authStyles.ts";
+import { SkipSetupRow } from "@/features/authentication/components/SkipSetupButton.tsx";
+import { AUTH_LINK_CLASS } from "@/features/authentication/lib/authStyles.ts";
 import { useNewsletterSubscription } from "@/features/newsletter/api/useNewsletterSubscription.ts";
 import {
     Form,
@@ -34,7 +32,6 @@ import {
     FormLabel,
     FormMessage,
 } from "@/components/ui/form";
-import { Spinner } from "@/components/ui/spinner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
@@ -164,7 +161,8 @@ function UserDetailsFormContent({
 
     return (
         <div className="flex flex-col gap-7">
-            <RegistrationSteps current={3} />
+            <SkipSetupRow />
+            <RegistrationSteps current={4} />
 
             <AuthFormHeader
                 eyebrow={t("auth.userDetails.eyebrow")}
@@ -362,22 +360,18 @@ function UserDetailsFormContent({
                     )}
 
                     <div className="flex flex-col gap-2 border-t border-line-subtle pt-5">
-                        <button
-                            type="submit"
-                            disabled={isBusy}
-                            className={AUTH_PRIMARY_BUTTON_CLASS}
-                        >
-                            {isBusy && <Spinner />}
+                        <Button type="submit" size="lg" pending={isBusy} className="w-full">
                             {t("auth.userDetails.submit")}
-                        </button>
-                        <button
-                            type="button"
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            size="lg"
                             onClick={handleSkip}
                             disabled={isBusy}
-                            className={AUTH_GHOST_BUTTON_CLASS}
+                            className="w-full text-ink-secondary hover:text-ink"
                         >
                             {t("auth.userDetails.skip")}
-                        </button>
+                        </Button>
                     </div>
                 </form>
             </Form>

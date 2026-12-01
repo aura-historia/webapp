@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button.tsx";
 import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -16,7 +17,6 @@ import {
 } from "@/components/ui/form";
 import { getAuthErrorMessage } from "@/features/authentication/lib/getAuthErrorMessage.ts";
 import { normalizeEmail } from "@/features/authentication/lib/normalizeEmail.ts";
-import { Spinner } from "@/components/ui/spinner";
 import {
     PasswordPolicyChecklist,
     PasswordPolicyFormControl,
@@ -24,7 +24,6 @@ import {
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { CODE_LENGTH, CodeInput } from "@/features/authentication/components/CodeInput.tsx";
 import { PasswordInput } from "@/features/authentication/components/PasswordInput.tsx";
-import { AUTH_PRIMARY_BUTTON_CLASS } from "@/features/authentication/lib/authStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
@@ -208,14 +207,9 @@ function ResetPasswordConfirmStep({
                         </InlineAlert>
                     )}
 
-                    <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className={cn(AUTH_PRIMARY_BUTTON_CLASS, "mt-1")}
-                    >
-                        {isSubmitting && <Spinner />}
+                    <Button type="submit" size="lg" pending={isSubmitting} className="w-full mt-1">
                         {t("auth.resetPassword.confirmSubmit")}
-                    </button>
+                    </Button>
                 </form>
             </Form>
         </div>
@@ -303,14 +297,9 @@ export function ResetPasswordForm({ onSwitchToSignIn, onSuccess }: ResetPassword
                         </InlineAlert>
                     )}
 
-                    <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className={cn(AUTH_PRIMARY_BUTTON_CLASS, "mt-1")}
-                    >
-                        {isSubmitting && <Spinner />}
+                    <Button type="submit" size="lg" pending={isSubmitting} className="w-full mt-1">
                         {t("auth.resetPassword.submit")}
-                    </button>
+                    </Button>
                 </form>
             </Form>
         </div>

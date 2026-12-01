@@ -302,6 +302,19 @@ describe("mapToBackendCreateUserSearchFilter", () => {
         });
         expect(result.search.enhancedSearchDescription).toBe("KI-Beschreibung");
     });
+
+    it("sends the notification choice only when one was made", () => {
+        expect(
+            mapToBackendCreateUserSearchFilter({ name: "Test", search: { q: "Sofa" } }),
+        ).not.toHaveProperty("notifications");
+        expect(
+            mapToBackendCreateUserSearchFilter({
+                name: "Test",
+                notifications: false,
+                search: { q: "Sofa" },
+            }).notifications,
+        ).toBe(false);
+    });
 });
 
 describe("mapToBackendPreviewUserSearchFilter", () => {

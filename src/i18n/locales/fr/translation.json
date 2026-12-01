@@ -2163,11 +2163,37 @@
       "label": "Inscription, étape {{current}} sur {{total}}",
       "account": "Compte",
       "verify": "Vérification",
-      "profile": "Profil"
+      "profile": "Profil",
+      "filter": "Filtre",
+      "address": "Adresse"
     },
     "password": {
       "show": "Afficher le mot de passe",
       "hide": "Masquer le mot de passe"
+    },
+    "onboarding": {
+      "skipSetup": "Tout passer"
+    },
+    "searchFilter": {
+      "eyebrow": "Votre recherche",
+      "title": "Créez votre premier <em>filtre de recherche.</em>",
+      "lead": "Dites-nous ce que vous cherchez. Nous continuons à chercher pour vous et vous écrivons dès qu’une nouvelle annonce correspond. Vous pouvez modifier le filtre à tout moment dans Filtres de recherche.",
+      "nameHint": "Affiché dans votre liste de filtres de recherche et dans les e-mails qui s’y rapportent.",
+      "moreCriteria": "Ajouter prix, lieu et plus",
+      "previewTitle": "Correspondances actuelles",
+      "previewLead": "Annonces qui correspondent à ces termes aujourd’hui. Les nouvelles vous parviennent par e-mail.",
+      "previewEmpty": "Rien ne correspond pour l’instant. C’est justement l’intérêt : une fois le filtre enregistré, nous continuons à chercher et vous écrivons dès que quelque chose apparaît.",
+      "notifyLabel": "M’avertir par e-mail des nouvelles correspondances",
+      "notifyDescription": "Envoyé à l’adresse e-mail de votre compte. Vous pouvez le désactiver sur le filtre à tout moment.",
+      "submit": "Créer le filtre de recherche"
+    },
+    "address": {
+      "eyebrow": "Dernière étape",
+      "title": "Ajoutez une <em>adresse.</em>",
+      "lead": "Enregistrez une adresse pour trouver des objets à proximité. Vous seul voyez vos adresses enregistrées, et vous pourrez les modifier plus tard dans Compte et paramètres.",
+      "defaultLabel": "Domicile",
+      "searchLocationHint": "Nous l’utilisons pour indiquer si les annonces peuvent vous être expédiées, et comme point de départ des recherches par distance.",
+      "submit": "Enregistrer et terminer"
     }
   },
   "amplify": {

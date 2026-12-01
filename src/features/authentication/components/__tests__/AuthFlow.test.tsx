@@ -44,6 +44,16 @@ vi.mock("@/features/authentication/components/UserDetailsForm.tsx", () => ({
     ),
 }));
 
+vi.mock("@/features/authentication/components/SearchFilterStep.tsx", () => ({
+    SearchFilterStep: ({ onDone }: { onDone: () => void }) => (
+        <Button onClick={onDone}>search-filter</Button>
+    ),
+}));
+
+vi.mock("@/features/authentication/components/AddressStep.tsx", () => ({
+    AddressStep: ({ onDone }: { onDone: () => void }) => <Button onClick={onDone}>address</Button>,
+}));
+
 vi.mock("@/features/authentication/components/ResetPasswordForm.tsx", () => ({
     ResetPasswordForm: () => <div>reset-password</div>,
 }));
@@ -85,7 +95,34 @@ describe("AuthFlow", () => {
         expect(confirmationSpy).toHaveBeenCalledWith("user@example.com", "");
     });
 
-    it("clears the pending signup email when user details are completed", async () => {
+    it.each([
+        ["search-filter", "user-details"],
+        ["user-details", "address"],
+    ] as const)("continues from %s to %s and keeps the pending email", async (step, next) => {
+        const user = userEvent.setup();
+        const onStepChange = vi.fn();
+        const onComplete = vi.fn();
+        window.sessionStorage.setItem("auth.signUp.pendingEmail", "user@example.com");
+
+        await act(async () =>
+            renderWithRouter(
+                <AuthFlow
+                    step={step}
+                    locale="de"
+                    onStepChange={onStepChange}
+                    onComplete={onComplete}
+                />,
+            ),
+        );
+
+        await user.click(screen.getByRole("button", { name: step }));
+
+        expect(onStepChange).toHaveBeenCalledWith(next);
+        expect(onComplete).not.toHaveBeenCalled();
+        expect(window.sessionStorage.getItem("auth.signUp.pendingEmail")).toBe("user@example.com");
+    });
+
+    it("clears the pending signup email when the address step is left", async () => {
         const user = userEvent.setup();
         const onComplete = vi.fn();
         window.sessionStorage.setItem("auth.signUp.pendingEmail", "user@example.com");
@@ -93,7 +130,7 @@ describe("AuthFlow", () => {
         await act(async () =>
             renderWithRouter(
                 <AuthFlow
-                    step="user-details"
+                    step="address"
                     locale="de"
                     onStepChange={vi.fn()}
                     onComplete={onComplete}
@@ -101,7 +138,7 @@ describe("AuthFlow", () => {
             ),
         );
 
-        await user.click(screen.getByRole("button", { name: "user-details" }));
+        await user.click(screen.getByRole("button", { name: "address" }));
 
         expect(onComplete).toHaveBeenCalled();
         expect(window.sessionStorage.getItem("auth.signUp.pendingEmail")).toBeNull();

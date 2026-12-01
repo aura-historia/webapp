@@ -1,21 +1,21 @@
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils.ts";
 
-const STEPS = ["account", "verify", "profile"] as const;
+const STEPS = ["account", "verify", "filter", "profile", "address"] as const;
 
 type RegistrationStepsProps = {
     /** The current step, 1-based. */
-    readonly current: 1 | 2 | 3;
+    readonly current: 1 | 2 | 3 | 4 | 5;
 };
 
-/** Three-part progress rule above the registration steps: done oxblood, current ink. */
+/** Five-part progress rule above the registration steps: done oxblood, current ink. */
 export function RegistrationSteps({ current }: RegistrationStepsProps) {
     const { t } = useTranslation();
 
     return (
         <ol
             aria-label={t("auth.steps.label", { current, total: STEPS.length })}
-            className="grid grid-cols-3 gap-2"
+            className="grid grid-cols-5 gap-2"
         >
             {STEPS.map((step, index) => {
                 const position = index + 1;
@@ -27,7 +27,7 @@ export function RegistrationSteps({ current }: RegistrationStepsProps) {
                         key={step}
                         aria-current={isCurrent ? "step" : undefined}
                         className={cn(
-                            "flex flex-col gap-2 font-mono text-tag uppercase",
+                            "flex min-w-0 flex-col gap-2 font-mono text-tag uppercase hyphens-auto wrap-break-word",
                             isCurrent ? "text-ink" : "text-ink-muted",
                         )}
                     >

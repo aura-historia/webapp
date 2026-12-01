@@ -55,6 +55,8 @@ export type UserSearchFilter = {
 
 export type UserSearchFilterCreateData = {
     readonly name: string;
+    /** Email notifications for new matches; the backend enables them when omitted. */
+    readonly notifications?: boolean;
     readonly enhancedSearchDescription?: string;
     readonly search: SearchFilterArguments;
     readonly geography?: GeographicSearch;
@@ -248,6 +250,7 @@ export function mapToBackendCreateUserSearchFilter(
     const search = mapSearchFilterArgumentsToProductSearchData(data.search);
     return {
         name: data.name,
+        ...(data.notifications === undefined ? {} : { notifications: data.notifications }),
         search: {
             ...search,
             enhancedSearchDescription: data.enhancedSearchDescription,

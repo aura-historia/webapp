@@ -92,6 +92,12 @@ const adminUsersRoute = createRoute({
     component: () => <>{injectedChildren}</>,
 });
 
+const loginRoute = createRoute({
+    getParentRoute: () => languageRoute,
+    path: "login",
+    component: () => <>{injectedChildren}</>,
+});
+
 const routeTree = rootRoute.addChildren([
     languageRoute.addChildren([
         indexRoute,
@@ -105,6 +111,7 @@ const routeTree = rootRoute.addChildren([
         partnerApplicationsRoute,
         adminOverviewRoute,
         adminUsersRoute,
+        loginRoute,
     ]),
 ]);
 

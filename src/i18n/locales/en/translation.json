@@ -2163,11 +2163,37 @@
       "label": "Registration, step {{current}} of {{total}}",
       "account": "Account",
       "verify": "Verify",
-      "profile": "Profile"
+      "profile": "Profile",
+      "filter": "Filter",
+      "address": "Address"
     },
     "password": {
       "show": "Show password",
       "hide": "Hide password"
+    },
+    "onboarding": {
+      "skipSetup": "Skip setup"
+    },
+    "searchFilter": {
+      "eyebrow": "Your search",
+      "title": "Create your first <em>search filter.</em>",
+      "lead": "Tell us what you are looking for. We keep searching for you and email you when a new listing matches. You can change the filter any time under Search filters.",
+      "nameHint": "Shown in your list of search filters and in the emails about it.",
+      "moreCriteria": "Add price, location and more",
+      "previewTitle": "Matching now",
+      "previewLead": "Listings that match these terms today. New ones reach you by email.",
+      "previewEmpty": "Nothing matches right now. That is often the point: once you save the filter, we keep looking and email you as soon as something appears.",
+      "notifyLabel": "Email me about new matches",
+      "notifyDescription": "Sent to the email address of your account. You can switch this off on the filter at any time.",
+      "submit": "Create search filter"
+    },
+    "address": {
+      "eyebrow": "Last step",
+      "title": "Where are you <em>based?</em>",
+      "lead": "Save an address to find objects within reach of it. Only you can see your saved addresses, and you can change them later under Account & settings.",
+      "defaultLabel": "Home",
+      "searchLocationHint": "We use it to show whether listings ship to you, and as the starting point for searches by distance.",
+      "submit": "Save and finish"
     }
   },
   "amplify": {
