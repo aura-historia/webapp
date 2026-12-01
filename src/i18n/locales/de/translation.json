@@ -2189,7 +2189,7 @@
     },
     "address": {
       "eyebrow": "Letzter Schritt",
-      "title": "Wo sind Sie <em>zu Hause?</em>",
+      "title": "Adresse <em>hinzufügen.</em>",
       "lead": "Speichern Sie eine Adresse, um Objekte in ihrer Nähe zu finden. Nur Sie sehen Ihre gespeicherten Adressen, und Sie können sie später unter Account & Einstellungen ändern.",
       "defaultLabel": "Zuhause",
       "searchLocationHint": "Damit zeigen wir, ob Angebote zu Ihnen versandt werden, und nutzen sie als Ausgangspunkt für die Umkreissuche.",
