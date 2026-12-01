@@ -20,6 +20,7 @@ import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth
 import type { FederatedIdentity } from "@/features/authentication/lib/federatedIdentity.ts";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
+import { SkipSetupRow } from "@/features/authentication/components/SkipSetupButton.tsx";
 import {
     AUTH_GHOST_BUTTON_CLASS,
     AUTH_LINK_CLASS,
@@ -164,7 +165,8 @@ function UserDetailsFormContent({
 
     return (
         <div className="flex flex-col gap-7">
-            <RegistrationSteps current={3} />
+            <SkipSetupRow />
+            <RegistrationSteps current={4} />
 
             <AuthFormHeader
                 eyebrow={t("auth.userDetails.eyebrow")}

@@ -183,6 +183,42 @@ describe("Header", () => {
             expect(screen.queryByRole("search")).not.toBeInTheDocument();
             expect(screen.queryByRole("link", { name: "Anmelden" })).not.toBeInTheDocument();
         });
+
+        it.each(["search-filter", "user-details", "address"])(
+            "replaces the phone menu with Skip setup on the %s onboarding step",
+            async (mode) => {
+                setupViewer({ isAuthenticated: true, account: MAX });
+                await renderHeader(`/login?mode=${mode}`);
+
+                expect(
+                    screen.getByRole("button", { name: "Alle überspringen" }),
+                ).toBeInTheDocument();
+                expect(
+                    screen.queryByRole("button", { name: "Menü öffnen" }),
+                ).not.toBeInTheDocument();
+            },
+        );
+
+        it("keeps the phone menu on the other login steps", async () => {
+            setupViewer();
+            await renderHeader("/login?mode=sign-up");
+
+            expect(screen.getByRole("button", { name: "Menü öffnen" })).toBeInTheDocument();
+            expect(
+                screen.queryByRole("button", { name: "Alle überspringen" }),
+            ).not.toBeInTheDocument();
+        });
+
+        it("ends the registration handoff when setup is skipped", async () => {
+            const user = userEvent.setup();
+            setupViewer({ isAuthenticated: true, account: MAX });
+            window.sessionStorage.setItem("auth.signUp.pendingEmail", "max@example.com");
+            await renderHeader("/login?mode=address");
+
+            await user.click(screen.getByRole("button", { name: "Alle überspringen" }));
+
+            expect(window.sessionStorage.getItem("auth.signUp.pendingEmail")).toBeNull();
+        });
     });
 
     describe("auth state", () => {

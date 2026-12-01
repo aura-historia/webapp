@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { Search } from "lucide-react";
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NotificationBell } from "@/features/notification-center/components/NotificationBell.tsx";
 import { cn } from "@/lib/utils.ts";
@@ -22,6 +22,8 @@ interface MobileHeaderProps {
     readonly activeSection?: SiteSectionId;
     readonly showSearch: boolean;
     readonly showAccountActions: boolean;
+    /** Shown in place of the menu button, e.g. "Skip setup" during registration. */
+    readonly action?: ReactNode;
     readonly className?: string;
 }
 
@@ -32,6 +34,7 @@ export function MobileHeader({
     activeSection,
     showSearch,
     showAccountActions,
+    action,
     className,
 }: MobileHeaderProps) {
     const { t } = useTranslation();
@@ -94,26 +97,28 @@ export function MobileHeader({
                     </>
                 )}
 
-                <button
-                    type="button"
-                    aria-label={t("header.openMenu")}
-                    aria-expanded={menu.open}
-                    aria-haspopup="dialog"
-                    onClick={() => setMenu({ open: true, focusSearch: false })}
-                    className={ICON_BUTTON_CLASS}
-                >
-                    <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        className="size-[22px]"
+                {action ?? (
+                    <button
+                        type="button"
+                        aria-label={t("header.openMenu")}
+                        aria-expanded={menu.open}
+                        aria-haspopup="dialog"
+                        onClick={() => setMenu({ open: true, focusSearch: false })}
+                        className={ICON_BUTTON_CLASS}
                     >
-                        <path d="M4 9h16M4 15h16" />
-                    </svg>
-                </button>
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            strokeLinecap="round"
+                            className="size-[22px]"
+                        >
+                            <path d="M4 9h16M4 15h16" />
+                        </svg>
+                    </button>
+                )}
             </nav>
 
             <MobileMenu

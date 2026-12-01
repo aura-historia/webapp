@@ -9,6 +9,7 @@ import {
 } from "@/features/authentication/lib/federatedAuthRedirect.ts";
 import { readFederatedIdentity } from "@/features/authentication/lib/federatedIdentity.ts";
 import { localizeHref } from "@/i18n/routing.ts";
+import { ONBOARDING_STEPS } from "@/features/authentication/lib/onboardingSteps.ts";
 
 type CompletionContext = {
     navigate: ReturnType<typeof useNavigate>;
@@ -35,7 +36,7 @@ async function completeFederatedAuthRedirect(
     const identity = await readFederatedIdentity();
     if (identity?.email && (identity.isNewUser || state?.intent === "sign-up")) {
         storePendingEmail(identity.email);
-        const search = new URLSearchParams({ mode: "user-details" });
+        const search = new URLSearchParams({ mode: ONBOARDING_STEPS[0] });
         if (state?.redirectPath) {
             search.set("redirect", state.redirectPath);
         }

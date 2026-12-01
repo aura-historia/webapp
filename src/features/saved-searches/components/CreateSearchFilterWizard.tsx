@@ -261,9 +261,26 @@ type Props = {
     readonly onOpenChange: (open: boolean) => void;
     readonly mode: "create" | "edit" | "duplicate";
     readonly filter?: UserSearchFilter;
+    /**
+     * Name and search terms a new filter starts with (create only), e.g. from the registration
+     * step. Pass a stable object: it is read whenever the dialog opens.
+     */
+    readonly initialValues?: { readonly name: string; readonly queryTerms: readonly string[] };
+    /** The step the dialog opens on; defaults to the first. */
+    readonly initialStep?: number;
+    /** Called after the filter was saved and the dialog closed. */
+    readonly onSaved?: () => void;
 };
 
-export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: Props) {
+export function CreateSearchFilterWizard({
+    open,
+    onOpenChange,
+    mode,
+    filter,
+    initialValues,
+    initialStep = 1,
+    onSaved,
+}: Props) {
     const { t } = useTranslation();
     const nameSchema = useMemo(() => createNameSchema(t), [t]);
 
@@ -290,20 +307,23 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
 
     useEffect(() => {
         if (!open) return;
+        const initial = mode === "create" ? initialValues : undefined;
         nameForm.reset({
             name:
                 mode === "duplicate"
                     ? t("searchFilters.duplicateNamePrefix", { name: filter?.name })
-                    : (filter?.name ?? ""),
-            queryTerms: filter?.search.queryTerms ?? (filter?.search.q ? [filter.search.q] : []),
+                    : (initial?.name ?? filter?.name ?? ""),
+            queryTerms: initial
+                ? [...initial.queryTerms]
+                : (filter?.search.queryTerms ?? (filter?.search.q ? [filter.search.q] : [])),
             enhancedSearchDescription: filter?.enhancedSearchDescription ?? "",
         });
         setFilters(filter?.search ?? EMPTY_FILTERS);
         setLocation(mode === "create" ? undefined : toSavedSearchLocation(filter?.geography));
         setLocationTouched(false);
-        setStep(1);
+        setStep(initialStep);
         setDirection(1);
-    }, [open, filter, mode, nameForm.reset, t]);
+    }, [open, filter, mode, nameForm.reset, t, initialValues, initialStep]);
 
     const goTo = useCallback(
         (next: number) => {
@@ -380,6 +400,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
             onSuccess: () => {
                 toast.success(t("searchFilter.saveSuccess"));
                 onOpenChange(false);
+                onSaved?.();
             },
             onError: (e: Error) => toast.error(e.message),
         };
@@ -418,6 +439,7 @@ export function CreateSearchFilterWizard({ open, onOpenChange, mode, filter }: P
         preferences.currency,
         t,
         onOpenChange,
+        onSaved,
         mode,
     ]);
 

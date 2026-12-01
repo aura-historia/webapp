@@ -398,6 +398,45 @@ describe("CreateSearchFilterWizard", () => {
             );
             expect(mockUpdateMutate).not.toHaveBeenCalled();
         });
+
+        it("opens on the given step with initial values and reports the save", async () => {
+            const user = userEvent.setup();
+            const onSaved = vi.fn();
+            const onOpenChange = vi.fn();
+            mockCreateMutate.mockImplementation((_data: unknown, opts: { onSuccess: () => void }) =>
+                opts?.onSuccess?.(),
+            );
+            const initialValues = { name: "Bronzen", queryTerms: ["Chiparus"] };
+
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard
+                        open
+                        onOpenChange={onOpenChange}
+                        mode="create"
+                        initialValues={initialValues}
+                        initialStep={2}
+                        onSaved={onSaved}
+                    />,
+                ),
+            );
+
+            expect(screen.getAllByText(/Schritt 2 von 6/).length).toBeGreaterThan(0);
+            for (let step = 2; step < TOTAL_STEPS; step++) {
+                await user.click(screen.getByRole("button", { name: /^Weiter$/i }));
+            }
+            await user.click(screen.getByRole("button", { name: /Speichern/i }));
+
+            expect(mockCreateMutate).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    name: "Bronzen",
+                    search: expect.objectContaining({ queryTerms: ["Chiparus"] }),
+                }),
+                expect.anything(),
+            );
+            expect(onOpenChange).toHaveBeenCalledWith(false);
+            expect(onSaved).toHaveBeenCalled();
+        });
     });
 
     describe("mode: edit", () => {

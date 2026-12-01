@@ -2163,11 +2163,37 @@
       "label": "Registro, paso {{current}} de {{total}}",
       "account": "Cuenta",
       "verify": "Verificación",
-      "profile": "Perfil"
+      "profile": "Perfil",
+      "filter": "Filtro",
+      "address": "Dirección"
     },
     "password": {
       "show": "Mostrar contraseña",
       "hide": "Ocultar contraseña"
+    },
+    "onboarding": {
+      "skipSetup": "Omitir todo"
+    },
+    "searchFilter": {
+      "eyebrow": "Correo confirmado",
+      "title": "Crea tu primer <em>filtro de búsqueda.</em>",
+      "lead": "Cuéntanos qué buscas. Seguimos buscando por ti y te avisamos por correo cuando aparece un anuncio nuevo que coincide. Puedes cambiar el filtro en cualquier momento en Filtros de búsqueda.",
+      "nameHint": "Aparece en tu lista de filtros de búsqueda y en los correos sobre él.",
+      "moreCriteria": "Añadir precio, ubicación y más",
+      "previewTitle": "Coincidencias ahora",
+      "previewLead": "Anuncios que coinciden hoy con estos términos. Los nuevos te llegan por correo.",
+      "previewEmpty": "Ahora mismo no hay coincidencias. Para eso sirve el filtro: en cuanto lo guardes, seguimos buscando y te escribimos en cuanto aparezca algo.",
+      "notifyLabel": "Avisarme por correo de nuevas coincidencias",
+      "notifyDescription": "Se envía a la dirección de correo de tu cuenta. Puedes desactivarlo en el filtro en cualquier momento.",
+      "submit": "Crear filtro de búsqueda"
+    },
+    "address": {
+      "eyebrow": "Último paso",
+      "title": "¿Dónde <em>estás?</em>",
+      "lead": "Guarda una dirección para encontrar objetos a tu alcance. Solo tú puedes ver tus direcciones guardadas y puedes cambiarlas más tarde en Cuenta y ajustes.",
+      "defaultLabel": "Casa",
+      "searchLocationHint": "La usamos para mostrar si los anuncios se envían a tu dirección y como punto de partida de las búsquedas por distancia.",
+      "submit": "Guardar y terminar"
     }
   },
   "amplify": {

@@ -2163,11 +2163,37 @@
       "label": "Registrierung, Schritt {{current}} von {{total}}",
       "account": "Konto",
       "verify": "Bestätigen",
-      "profile": "Profil"
+      "profile": "Profil",
+      "filter": "Filter",
+      "address": "Adresse"
     },
     "password": {
       "show": "Passwort anzeigen",
       "hide": "Passwort verbergen"
+    },
+    "onboarding": {
+      "skipSetup": "Alle überspringen"
+    },
+    "searchFilter": {
+      "eyebrow": "E-Mail bestätigt",
+      "title": "Erstellen Sie Ihren ersten <em>Suchauftrag.</em>",
+      "lead": "Sagen Sie uns, wonach Sie suchen. Wir suchen für Sie weiter und benachrichtigen Sie per E-Mail, sobald ein neues Angebot passt. Sie können den Suchauftrag jederzeit unter Suchaufträge ändern.",
+      "nameHint": "Wird in Ihrer Liste der Suchaufträge und in den E-Mails dazu angezeigt.",
+      "moreCriteria": "Preis, Standort und mehr hinzufügen",
+      "previewTitle": "Aktuelle Treffer",
+      "previewLead": "Angebote, die heute zu diesen Suchbegriffen passen. Neue erhalten Sie per E-Mail.",
+      "previewEmpty": "Derzeit passt nichts. Genau dafür ist ein Suchauftrag da: Sobald Sie ihn speichern, suchen wir weiter und schreiben Ihnen, sobald etwas auftaucht.",
+      "notifyLabel": "Per E-Mail über neue Treffer informieren",
+      "notifyDescription": "An die E-Mail-Adresse Ihres Kontos. Sie können das jederzeit am Suchauftrag ausschalten.",
+      "submit": "Suchauftrag erstellen"
+    },
+    "address": {
+      "eyebrow": "Letzter Schritt",
+      "title": "Wo sind Sie <em>zu Hause?</em>",
+      "lead": "Speichern Sie eine Adresse, um Objekte in ihrer Nähe zu finden. Nur Sie sehen Ihre gespeicherten Adressen, und Sie können sie später unter Account & Einstellungen ändern.",
+      "defaultLabel": "Zuhause",
+      "searchLocationHint": "Damit zeigen wir, ob Angebote zu Ihnen versandt werden, und nutzen sie als Ausgangspunkt für die Umkreissuche.",
+      "submit": "Speichern und abschließen"
     }
   },
   "amplify": {

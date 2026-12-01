@@ -2163,11 +2163,37 @@
       "label": "Registrazione, passaggio {{current}} di {{total}}",
       "account": "Account",
       "verify": "Verifica",
-      "profile": "Profilo"
+      "profile": "Profilo",
+      "filter": "Filtro",
+      "address": "Indirizzo"
     },
     "password": {
       "show": "Mostra password",
       "hide": "Nascondi password"
+    },
+    "onboarding": {
+      "skipSetup": "Salta tutto"
+    },
+    "searchFilter": {
+      "eyebrow": "Email confermata",
+      "title": "Crea il tuo primo <em>filtro di ricerca.</em>",
+      "lead": "Dicci cosa stai cercando. Continuiamo a cercare per te e ti scriviamo quando arriva un nuovo annuncio corrispondente. Puoi modificare il filtro in qualsiasi momento in Filtri di ricerca.",
+      "nameHint": "Compare nel tuo elenco di filtri di ricerca e nelle email che lo riguardano.",
+      "moreCriteria": "Aggiungi prezzo, luogo e altro",
+      "previewTitle": "Corrispondenze ora",
+      "previewLead": "Annunci che corrispondono oggi a questi termini. Quelli nuovi ti arrivano per email.",
+      "previewEmpty": "Al momento non c’è nulla. È proprio a questo che serve il filtro: una volta salvato, continuiamo a cercare e ti scriviamo appena compare qualcosa.",
+      "notifyLabel": "Avvisami via email delle nuove corrispondenze",
+      "notifyDescription": "Inviata all’indirizzo email del tuo account. Puoi disattivarla sul filtro in qualsiasi momento.",
+      "submit": "Crea filtro di ricerca"
+    },
+    "address": {
+      "eyebrow": "Ultimo passaggio",
+      "title": "Dove ti <em>trovi?</em>",
+      "lead": "Salva un indirizzo per trovare oggetti nelle vicinanze. Solo tu vedi i tuoi indirizzi salvati e puoi modificarli in seguito in Account e impostazioni.",
+      "defaultLabel": "Casa",
+      "searchLocationHint": "Lo usiamo per mostrare se gli annunci possono esserti spediti e come punto di partenza per le ricerche per distanza.",
+      "submit": "Salva e termina"
     }
   },
   "amplify": {

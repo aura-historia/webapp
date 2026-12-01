@@ -74,7 +74,7 @@ describe("useFederatedAuthRedirectCompletion", () => {
         expect(mockStorePendingEmail).not.toHaveBeenCalled();
     });
 
-    it("routes a new user through the user-details step even from the sign-in button", async () => {
+    it("routes a new user through the first onboarding step even from the sign-in button", async () => {
         mockReadFederatedIdentity.mockResolvedValue({
             email: "new@example.com",
             isNewUser: true,
@@ -87,14 +87,14 @@ describe("useFederatedAuthRedirectCompletion", () => {
 
         await waitFor(() => {
             expect(mockNavigate).toHaveBeenCalledWith({
-                href: "/fr/login?mode=user-details&redirect=%2Ffr%2Fsearch",
+                href: "/fr/login?mode=search-filter&redirect=%2Ffr%2Fsearch",
                 replace: true,
             });
         });
         expect(mockStorePendingEmail).toHaveBeenCalledWith("new@example.com");
     });
 
-    it("routes a new user through the user-details step without a valid state", async () => {
+    it("routes a new user through the first onboarding step without a valid state", async () => {
         mockReadFederatedIdentity.mockResolvedValue({
             email: "new@example.com",
             isNewUser: true,
@@ -104,7 +104,7 @@ describe("useFederatedAuthRedirectCompletion", () => {
 
         await waitFor(() => {
             expect(mockNavigate).toHaveBeenCalledWith({
-                href: "/de/login?mode=user-details",
+                href: "/de/login?mode=search-filter",
                 replace: true,
             });
         });
@@ -118,7 +118,7 @@ describe("useFederatedAuthRedirectCompletion", () => {
         });
     });
 
-    it("routes sign-up intent through the user-details step", async () => {
+    it("routes sign-up intent through the first onboarding step", async () => {
         emit({
             status: "success",
             state: { version: 1, intent: "sign-up", locale: "it", redirectPath: "/it/me" },
@@ -126,7 +126,7 @@ describe("useFederatedAuthRedirectCompletion", () => {
 
         await waitFor(() => {
             expect(mockNavigate).toHaveBeenCalledWith({
-                href: "/it/login?mode=user-details&redirect=%2Fit%2Fme",
+                href: "/it/login?mode=search-filter&redirect=%2Fit%2Fme",
                 replace: true,
             });
         });

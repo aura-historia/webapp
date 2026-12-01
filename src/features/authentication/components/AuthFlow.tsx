@@ -3,20 +3,29 @@ import { SignInForm } from "@/features/authentication/components/SignInForm.tsx"
 import { SignUpForm } from "@/features/authentication/components/SignUpForm.tsx";
 import { ConfirmSignUpForm } from "@/features/authentication/components/ConfirmSignUpForm.tsx";
 import { UserDetailsForm } from "@/features/authentication/components/UserDetailsForm.tsx";
+import { SearchFilterStep } from "@/features/authentication/components/SearchFilterStep.tsx";
+import { AddressStep } from "@/features/authentication/components/AddressStep.tsx";
 import { ResetPasswordForm } from "@/features/authentication/components/ResetPasswordForm.tsx";
 import {
     getStoredPendingEmail,
     storePendingEmail,
 } from "@/features/authentication/components/pendingSignUpEmail.ts";
 
-export type AuthStep = "sign-in" | "sign-up" | "confirm" | "user-details" | "reset-password";
+export type AuthStep =
+    | "sign-in"
+    | "sign-up"
+    | "confirm"
+    | "search-filter"
+    | "user-details"
+    | "address"
+    | "reset-password";
 
 type AuthFlowProps = {
     readonly step: AuthStep;
     readonly onStepChange: (step: AuthStep) => void;
     readonly locale: string;
     readonly redirect?: string;
-    /** Called when the entire flow is complete (sign-in done, or user-details submitted/skipped). */
+    /** Called when the entire flow is complete (sign-in done, or the last onboarding step left). */
     readonly onComplete: () => void;
 };
 
@@ -61,14 +70,22 @@ export function AuthFlow({ step, onStepChange, onComplete, locale, redirect }: A
                 <ConfirmSignUpForm
                     email={pendingEmail}
                     password={pendingPassword}
-                    onSuccess={() => onStepChange("user-details")}
+                    onSuccess={() => onStepChange("search-filter")}
                     onSignInRequired={() => onStepChange("sign-in")}
                 />
             )}
 
+            {step === "search-filter" && (
+                <SearchFilterStep onDone={() => onStepChange("user-details")} />
+            )}
+
             {step === "user-details" && (
-                <UserDetailsForm
-                    onSuccess={() => {
+                <UserDetailsForm onSuccess={() => onStepChange("address")} />
+            )}
+
+            {step === "address" && (
+                <AddressStep
+                    onDone={() => {
                         storePendingEmail("");
                         onComplete();
                     }}

@@ -4,23 +4,32 @@ import { hasStoredPendingEmail } from "@/features/authentication/components/pend
 import { LoginPage } from "@/features/authentication/pages/LoginPage.tsx";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import type { AuthStep } from "@/features/authentication/components/AuthFlow.tsx";
+import { isOnboardingStep } from "@/features/authentication/lib/onboardingSteps.ts";
 import { generatePageHeadMeta } from "@/lib/seo/pageHeadMeta.ts";
 import { env } from "@/env";
 import "../amplify-config";
 import { localizeHref, stripLanguageFromPathname } from "@/i18n/routing.ts";
 
+const AUTH_STEPS: readonly AuthStep[] = [
+    "sign-in",
+    "sign-up",
+    "confirm",
+    "search-filter",
+    "user-details",
+    "address",
+    "reset-password",
+];
+
 type LoginSearch = {
     redirect?: string;
-    mode?: "sign-in" | "sign-up" | "confirm" | "user-details" | "reset-password";
+    mode?: AuthStep;
 };
 
 export const Route = createFileRoute("/$lng/login")({
     validateSearch: (search: Record<string, unknown>): LoginSearch => {
         const redirect = typeof search.redirect === "string" ? search.redirect : undefined;
-        const mode = ["sign-up", "sign-in", "confirm", "user-details", "reset-password"].includes(
-            String(search.mode),
-        )
-            ? (search.mode as LoginSearch["mode"])
+        const mode = AUTH_STEPS.includes(search.mode as AuthStep)
+            ? (search.mode as AuthStep)
             : undefined;
 
         if (
@@ -50,8 +59,8 @@ function LoginRoutePage() {
     const { isAuthenticated, isResolved } = useResolvedAuth();
 
     useEffect(() => {
-        const isOnboardingStep = mode === "confirm" || mode === "user-details";
-        const canContinueOnboarding = isOnboardingStep && hasStoredPendingEmail();
+        const isHandoffStep = mode === "confirm" || isOnboardingStep(mode);
+        const canContinueOnboarding = isHandoffStep && hasStoredPendingEmail();
 
         // Redirect existing sessions away from login unless they are still
         // finishing the post-signup onboarding handoff in this browser session.
