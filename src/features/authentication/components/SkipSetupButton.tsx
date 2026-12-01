@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button.tsx";
 import { useSkipSetup } from "@/features/authentication/hooks/useSkipSetup.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -19,35 +20,31 @@ export function SkipSetupButton({ variant, className }: SkipSetupButtonProps) {
 
     if (variant === "pill") {
         return (
-            <button
-                type="button"
+            <Button
+                variant="secondary"
+                size="xs"
                 onClick={skipSetup}
+                // The 36px pill gets a 44px touch area from an invisible ring around it.
                 className={cn(
-                    "group inline-flex min-h-11 shrink-0 cursor-pointer items-center px-1 focus-visible:outline-none",
+                    "relative mx-1 gap-1.5 after:absolute after:-inset-1 after:content-['']",
                     className,
                 )}
             >
-                <span className="inline-flex h-9 items-center gap-1.5 rounded-pill px-3.5 text-[13px] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow group-hover:shadow-[inset_0_0_0_1px_var(--ink)] group-focus-visible:outline-2 group-focus-visible:outline-offset-3 group-focus-visible:outline-brass group-focus-visible:outline-solid">
-                    {t("auth.onboarding.skipSetup")}
-                    <ArrowRight aria-hidden="true" className="size-[13px]" strokeWidth={1.8} />
-                </span>
-            </button>
+                {t("auth.onboarding.skipSetup")}
+                <ArrowRight aria-hidden="true" className="size-[13px]" strokeWidth={1.8} />
+            </Button>
         );
     }
 
     return (
-        <button
-            type="button"
+        <Button
+            variant="ghost"
             onClick={skipSetup}
-            className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-pill px-2.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-sunken hover:text-ink",
-                "focus-ring",
-                className,
-            )}
+            className={cn("gap-1.5 px-2.5 text-ink-secondary hover:text-ink", className)}
         >
             {t("auth.onboarding.skipSetup")}
             <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
-        </button>
+        </Button>
     );
 }
 
