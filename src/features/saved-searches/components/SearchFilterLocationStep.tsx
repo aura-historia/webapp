@@ -14,6 +14,7 @@ import {
 import { LocationInfo } from "@/features/search/products/components/filters/LocationInfo.tsx";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { Button } from "@/components/ui/button.tsx";
+import { cn } from "@/lib/utils.ts";
 
 type Props = {
     readonly location: SavedSearchLocation | undefined;
@@ -22,6 +23,8 @@ type Props = {
     readonly origin: SearchOrigin;
     /** The starting point the filter already stores, offered as "Keep saved starting point". */
     readonly savedPoint?: GeographicPoint;
+    /** On a plan that cannot save a location: the controls stay readable but cannot be used. */
+    readonly disabled?: boolean;
 };
 
 /**
@@ -29,7 +32,13 @@ type Props = {
  * search page's location controls, by region or by distance. A stored starting point can be
  * kept as it is; it is a private copy, so address changes never move it.
  */
-export function SearchFilterLocationStep({ location, onChange, origin, savedPoint }: Props) {
+export function SearchFilterLocationStep({
+    location,
+    onChange,
+    origin,
+    savedPoint,
+    disabled = false,
+}: Props) {
     const { t } = useTranslation();
     const defaultRadius = useDefaultSearchRadius();
     const [mode, setMode] = useState<LocationMode>(
@@ -47,13 +56,15 @@ export function SearchFilterLocationStep({ location, onChange, origin, savedPoin
                 <p className="text-body-sm text-ink-secondary">
                     {t("searchFilter.location.unsupportedEdit")}
                 </p>
-                <Button
-                    onClick={() => onChange(undefined)}
-                    variant="secondary"
-                    className="px-[18px]"
-                >
-                    {t("searchFilter.location.remove")}
-                </Button>
+                {!disabled && (
+                    <Button
+                        onClick={() => onChange(undefined)}
+                        variant="secondary"
+                        className="px-[18px]"
+                    >
+                        {t("searchFilter.location.remove")}
+                    </Button>
+                )}
             </div>
         );
     }
@@ -83,53 +94,65 @@ export function SearchFilterLocationStep({ location, onChange, origin, savedPoin
 
     return (
         <div className="flex flex-col gap-6">
-            <div className="max-w-[360px]">
-                <ModeSwitch mode={mode} onChange={switchMode} sheet />
-            </div>
-            {mode === "region" ? (
-                <div className="max-w-[520px]">
-                    <RegionPlaces
-                        location={region}
-                        onChange={(next) => onChange(next?.kind === "REGION" ? next : undefined)}
-                        sheet
-                    />
+            <div
+                inert={disabled}
+                aria-disabled={disabled || undefined}
+                className={cn("flex flex-col gap-6", disabled && "opacity-45 select-none")}
+            >
+                <div className="max-w-[360px]">
+                    <ModeSwitch mode={mode} onChange={switchMode} sheet />
                 </div>
-            ) : (
-                <DistanceControls
-                    near={distance && distance.near.kind !== "SAVED" ? distance.near : undefined}
-                    savedOrigin={
-                        savedPoint
-                            ? {
-                                  selected: savedSelected,
-                                  onSelect: () =>
-                                      onChange({
-                                          kind: "DISTANCE",
-                                          near: { kind: "SAVED", point: savedPoint },
-                                          radius,
-                                      }),
-                              }
-                            : undefined
-                    }
-                    radius={radius}
-                    origin={shownOrigin}
-                    onNearChange={(near) =>
-                        onChange(near ? { kind: "DISTANCE", near, radius } : undefined)
-                    }
-                    onRadiusChange={(next) => distance && onChange({ ...distance, radius: next })}
-                    sheet
-                    wide
-                />
-            )}
-            {distance && (
-                <p className="flex max-w-[620px] gap-2.5 rounded-md bg-surface-sunken px-3.5 py-3 text-meta leading-[1.55] text-ink-secondary">
-                    <LockKeyhole
-                        aria-hidden="true"
-                        className="mt-0.5 size-4 shrink-0 text-ink-muted"
-                        strokeWidth={1.8}
+                {mode === "region" ? (
+                    <div className="max-w-[520px]">
+                        <RegionPlaces
+                            location={region}
+                            onChange={(next) =>
+                                onChange(next?.kind === "REGION" ? next : undefined)
+                            }
+                            sheet
+                        />
+                    </div>
+                ) : (
+                    <DistanceControls
+                        near={
+                            distance && distance.near.kind !== "SAVED" ? distance.near : undefined
+                        }
+                        savedOrigin={
+                            savedPoint
+                                ? {
+                                      selected: savedSelected,
+                                      onSelect: () =>
+                                          onChange({
+                                              kind: "DISTANCE",
+                                              near: { kind: "SAVED", point: savedPoint },
+                                              radius,
+                                          }),
+                                  }
+                                : undefined
+                        }
+                        radius={radius}
+                        origin={shownOrigin}
+                        onNearChange={(near) =>
+                            onChange(near ? { kind: "DISTANCE", near, radius } : undefined)
+                        }
+                        onRadiusChange={(next) =>
+                            distance && onChange({ ...distance, radius: next })
+                        }
+                        sheet
+                        wide
                     />
-                    {t("geography.disclosure.savedOrigin")}
-                </p>
-            )}
+                )}
+                {distance && (
+                    <p className="flex max-w-[620px] gap-2.5 rounded-md bg-surface-sunken px-3.5 py-3 text-meta leading-[1.55] text-ink-secondary">
+                        <LockKeyhole
+                            aria-hidden="true"
+                            className="mt-0.5 size-4 shrink-0 text-ink-muted"
+                            strokeWidth={1.8}
+                        />
+                        {t("geography.disclosure.savedOrigin")}
+                    </p>
+                )}
+            </div>
             <LocationInfo />
         </div>
     );
