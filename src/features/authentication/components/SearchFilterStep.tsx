@@ -24,7 +24,6 @@ import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterA
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
 import { SkipSetupRow } from "@/features/authentication/components/SkipSetupButton.tsx";
-import {} from "@/features/authentication/lib/authStyles.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { useCreateUserSearchFilter } from "@/features/saved-searches/api/useCreateUserSearchFilter.ts";
 import { CreateSearchFilterWizard } from "@/features/saved-searches/components/CreateSearchFilterWizard.tsx";
