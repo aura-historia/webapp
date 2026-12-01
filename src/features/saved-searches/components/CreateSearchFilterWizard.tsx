@@ -313,14 +313,14 @@ export function CreateSearchFilterWizard({
     useEffect(() => {
         if (!open) return;
         const initial = mode === "create" ? initialValues : undefined;
+        const storedTerms =
+            filter?.search.queryTerms ?? (filter?.search.q ? [filter.search.q] : []);
         nameForm.reset({
             name:
                 mode === "duplicate"
                     ? t("searchFilters.duplicateNamePrefix", { name: filter?.name })
                     : (initial?.name ?? filter?.name ?? ""),
-            queryTerms: initial
-                ? [...initial.queryTerms]
-                : (filter?.search.queryTerms ?? (filter?.search.q ? [filter.search.q] : [])),
+            queryTerms: initial ? [...initial.queryTerms] : storedTerms,
             enhancedSearchDescription: filter?.enhancedSearchDescription ?? "",
         });
         setFilters(filter?.search ?? EMPTY_FILTERS);

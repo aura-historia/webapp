@@ -55,21 +55,22 @@ export function SearchFilterPreviewResults({
         );
     } else if (preview.isPending) {
         content = (
-            <div className={PREVIEW_GRID_CLASS} role="status" aria-busy="true">
+            <output className={PREVIEW_GRID_CLASS} aria-busy="true">
                 <SearchResultCardSkeleton />
                 <SearchResultCardSkeleton />
-            </div>
+            </output>
         );
     } else if (preview.error) {
         // Saving must never be blocked by a failed preview: a transient classifier outage gets
         // its own reassuring copy, a restricted field reuses the same message the save request
         // would show, and anything else falls back to the generic preview error.
-        const message =
-            preview.error instanceof SearchFilterPreviewError
-                ? preview.error.code === "SEARCH_FILTER_TEMPORARILY_UNAVAILABLE"
+        let message = t("searchFilters.preview.error");
+        if (preview.error instanceof SearchFilterPreviewError) {
+            message =
+                preview.error.code === "SEARCH_FILTER_TEMPORARILY_UNAVAILABLE"
                     ? t("searchFilters.preview.unavailable")
-                    : preview.error.message
-                : t("searchFilters.preview.error");
+                    : preview.error.message;
+        }
         content = <output className={cn(PREVIEW_NOTE_CLASS, "block")}>{message}</output>;
     } else if (preview.data?.items.length) {
         content = (

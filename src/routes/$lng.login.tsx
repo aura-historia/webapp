@@ -10,7 +10,7 @@ import { env } from "@/env";
 import "../amplify-config";
 import { localizeHref, stripLanguageFromPathname } from "@/i18n/routing.ts";
 
-const AUTH_STEPS: readonly AuthStep[] = [
+const AUTH_STEPS: ReadonlySet<string> = new Set<AuthStep>([
     "sign-in",
     "sign-up",
     "confirm",
@@ -18,7 +18,7 @@ const AUTH_STEPS: readonly AuthStep[] = [
     "user-details",
     "address",
     "reset-password",
-];
+]);
 
 type LoginSearch = {
     redirect?: string;
@@ -28,9 +28,7 @@ type LoginSearch = {
 export const Route = createFileRoute("/$lng/login")({
     validateSearch: (search: Record<string, unknown>): LoginSearch => {
         const redirect = typeof search.redirect === "string" ? search.redirect : undefined;
-        const mode = AUTH_STEPS.includes(search.mode as AuthStep)
-            ? (search.mode as AuthStep)
-            : undefined;
+        const mode = AUTH_STEPS.has(String(search.mode)) ? (search.mode as AuthStep) : undefined;
 
         if (
             redirect &&
