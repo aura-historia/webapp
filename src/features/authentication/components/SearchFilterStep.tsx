@@ -19,16 +19,12 @@ import {
 } from "@/components/ui/form.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
 import { TagInput } from "@/components/ui/tag-input.tsx";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
 import { SkipSetupRow } from "@/features/authentication/components/SkipSetupButton.tsx";
-import {
-    AUTH_GHOST_BUTTON_CLASS,
-    AUTH_PRIMARY_BUTTON_CLASS,
-} from "@/features/authentication/lib/authStyles.ts";
+import {} from "@/features/authentication/lib/authStyles.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { useCreateUserSearchFilter } from "@/features/saved-searches/api/useCreateUserSearchFilter.ts";
 import { CreateSearchFilterWizard } from "@/features/saved-searches/components/CreateSearchFilterWizard.tsx";
@@ -277,22 +273,18 @@ export function SearchFilterStep({ onDone }: SearchFilterStepProps) {
                     )}
 
                     <div className="flex flex-col gap-2 border-t border-line-subtle pt-5">
-                        <button
-                            type="submit"
-                            disabled={isPending}
-                            className={AUTH_PRIMARY_BUTTON_CLASS}
-                        >
-                            {isPending && <Spinner />}
+                        <Button type="submit" size="lg" pending={isPending} className="w-full">
                             {t("auth.searchFilter.submit")}
-                        </button>
-                        <button
-                            type="button"
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            size="lg"
                             onClick={onDone}
                             disabled={isPending}
-                            className={AUTH_GHOST_BUTTON_CLASS}
+                            className="w-full text-ink-secondary hover:text-ink"
                         >
                             {t("auth.userDetails.skip")}
-                        </button>
+                        </Button>
                     </div>
                 </form>
             </Form>

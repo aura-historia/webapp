@@ -1,9 +1,9 @@
 import { type FormEvent, useId, useState } from "react";
+import { Button } from "@/components/ui/button.tsx";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
 import type { AddressSuggestion } from "@/data/internal/geography/AddressSuggestion.ts";
 import type { UserAddress } from "@/data/internal/geography/UserAddress.ts";
 import type { AddressPick } from "@/features/account-management/components/addresses/AddressSearchField.tsx";
@@ -32,11 +32,7 @@ import { AuthFormHeader } from "@/features/authentication/components/AuthFormHea
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
 import { SkipSetupRow } from "@/features/authentication/components/SkipSetupButton.tsx";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
-import {
-    AUTH_GHOST_BUTTON_CLASS,
-    AUTH_PANEL_CLASS,
-    AUTH_PRIMARY_BUTTON_CLASS,
-} from "@/features/authentication/lib/authStyles.ts";
+import { AUTH_PANEL_CLASS } from "@/features/authentication/lib/authStyles.ts";
 import { ConsentToggle } from "@/features/consent-management/components/ConsentToggle.tsx";
 import { GeographyDisclosure } from "@/features/geography/components/GeographyDisclosure.tsx";
 
@@ -226,22 +222,24 @@ function AddressStepContent({
                 />
 
                 <div className="flex flex-col gap-2 border-t border-line-subtle pt-5">
-                    <button
+                    <Button
                         type="submit"
+                        size="lg"
+                        pending={busy}
                         disabled={saveBlocked}
-                        className={AUTH_PRIMARY_BUTTON_CLASS}
+                        className="w-full"
                     >
-                        {busy && <Spinner />}
                         {saveLabel}
-                    </button>
-                    <button
-                        type="button"
+                    </Button>
+                    <Button
+                        variant="ghost"
+                        size="lg"
                         onClick={onDone}
                         disabled={busy}
-                        className={AUTH_GHOST_BUTTON_CLASS}
+                        className="w-full text-ink-secondary hover:text-ink"
                     >
                         {t("auth.userDetails.skip")}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </div>

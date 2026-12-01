@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { resendSignUpCode, signIn } from "aws-amplify/auth";
+import { Button } from "@/components/ui/button.tsx";
 import { useTranslation } from "react-i18next";
 import {
     Form,
@@ -13,15 +14,10 @@ import {
 } from "@/components/ui/form";
 import { getAuthErrorMessage } from "@/features/authentication/lib/getAuthErrorMessage.ts";
 import { normalizeEmail } from "@/features/authentication/lib/normalizeEmail.ts";
-import { Spinner } from "@/components/ui/spinner";
 import { FederatedAuthOptions } from "@/features/authentication/components/FederatedAuthOptions.tsx";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { PasswordInput } from "@/features/authentication/components/PasswordInput.tsx";
-import {
-    AUTH_FOOTER_CLASS,
-    AUTH_LINK_CLASS,
-    AUTH_PRIMARY_BUTTON_CLASS,
-} from "@/features/authentication/lib/authStyles.ts";
+import { AUTH_FOOTER_CLASS, AUTH_LINK_CLASS } from "@/features/authentication/lib/authStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
@@ -190,14 +186,14 @@ export function SignInForm({
                         </InlineAlert>
                     )}
 
-                    <button
+                    <Button
                         type="submit"
-                        disabled={form.formState.isSubmitting}
-                        className={cn(AUTH_PRIMARY_BUTTON_CLASS, "mt-1")}
+                        size="lg"
+                        pending={form.formState.isSubmitting}
+                        className="w-full mt-1"
                     >
-                        {form.formState.isSubmitting && <Spinner />}
                         {t("auth.signIn.submit")}
-                    </button>
+                    </Button>
                 </form>
             </Form>
 

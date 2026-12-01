@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { signInWithRedirect } from "aws-amplify/auth";
+import { Button } from "@/components/ui/button.tsx";
 import { useTranslation } from "react-i18next";
-import { Spinner } from "@/components/ui/spinner.tsx";
 import {
     FEDERATED_AUTH_PROVIDERS,
     type FederatedAuthProvider,
@@ -11,7 +11,6 @@ import {
     type FederatedAuthIntent,
     isFederatedRedirectPathTooLong,
 } from "@/features/authentication/lib/federatedAuthState.ts";
-import { AUTH_OUTLINE_BUTTON_CLASS } from "@/features/authentication/lib/authStyles.ts";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 type FederatedAuthOptionsProps = {
@@ -61,21 +60,19 @@ export function FederatedAuthOptions({ intent, locale, redirect }: FederatedAuth
                     const Icon = provider.icon;
 
                     return (
-                        <button
+                        <Button
                             key={provider.id}
-                            type="button"
-                            className={AUTH_OUTLINE_BUTTON_CLASS}
+                            variant="secondary"
+                            size="lg"
+                            className="w-full"
                             disabled={pendingProviderId !== null}
-                            aria-busy={pendingProviderId === provider.id || undefined}
+                            pending={pendingProviderId === provider.id}
+                            pendingLabel={t(provider.labelKey)}
                             onClick={() => startRedirect(provider)}
                         >
-                            {pendingProviderId === provider.id ? (
-                                <Spinner className="size-[18px]" />
-                            ) : (
-                                <Icon className="size-[18px]" />
-                            )}
+                            <Icon className="size-[18px]" />
                             {t(provider.labelKey)}
-                        </button>
+                        </Button>
                     );
                 })}
             </div>

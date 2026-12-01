@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button.tsx";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -15,15 +16,10 @@ import {
     FormMessage,
 } from "@/components/ui/form";
 import { getAuthErrorMessage } from "@/features/authentication/lib/getAuthErrorMessage.ts";
-import { Spinner } from "@/components/ui/spinner";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { CODE_LENGTH, CodeInput } from "@/features/authentication/components/CodeInput.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
-import {
-    AUTH_FOOTER_CLASS,
-    AUTH_LINK_CLASS,
-    AUTH_PRIMARY_BUTTON_CLASS,
-} from "@/features/authentication/lib/authStyles.ts";
+import { AUTH_FOOTER_CLASS, AUTH_LINK_CLASS } from "@/features/authentication/lib/authStyles.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
@@ -161,14 +157,9 @@ export function ConfirmSignUpForm({
                         </InlineAlert>
                     )}
 
-                    <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className={AUTH_PRIMARY_BUTTON_CLASS}
-                    >
-                        {isSubmitting && <Spinner />}
+                    <Button type="submit" size="lg" pending={isSubmitting} className="w-full">
                         {t("auth.confirm.submit")}
-                    </button>
+                    </Button>
                 </form>
             </Form>
 

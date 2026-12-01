@@ -37,8 +37,9 @@ together with the design system.
 
 Do not alias `buttonVariants(...)` in a constant: call it where the class is used, or render
 `Button`. A constant is kept only where it adds a rule the slice shares, such as the full-width
-form buttons in `authStyles.ts`, `accountStyles.ts`, `contentNoticeStyles.ts` and
-`oauthConsentStyles.ts`, or the consent banner's minimum width; in new code use `Button`.
+form buttons in `accountStyles.ts`, `contentNoticeStyles.ts` and `oauthConsentStyles.ts`, or
+the consent banner's minimum width; in new code use `Button` (the sign-in and registration forms
+render it with `size="lg"` and `w-full`).
 
 ## Forms
 
