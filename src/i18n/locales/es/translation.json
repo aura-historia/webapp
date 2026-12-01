@@ -2175,7 +2175,7 @@
       "skipSetup": "Omitir todo"
     },
     "searchFilter": {
-      "eyebrow": "Correo confirmado",
+      "eyebrow": "Tu búsqueda",
       "title": "Crea tu primer <em>filtro de búsqueda.</em>",
       "lead": "Cuéntanos qué buscas. Seguimos buscando por ti y te avisamos por correo cuando aparece un anuncio nuevo que coincide. Puedes cambiar el filtro en cualquier momento en Filtros de búsqueda.",
       "nameHint": "Aparece en tu lista de filtros de búsqueda y en los correos sobre él.",

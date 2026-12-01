@@ -2175,7 +2175,7 @@
       "skipSetup": "Skip setup"
     },
     "searchFilter": {
-      "eyebrow": "Email confirmed",
+      "eyebrow": "Your search",
       "title": "Create your first <em>search filter.</em>",
       "lead": "Tell us what you are looking for. We keep searching for you and email you when a new listing matches. You can change the filter any time under Search filters.",
       "nameHint": "Shown in your list of search filters and in the emails about it.",

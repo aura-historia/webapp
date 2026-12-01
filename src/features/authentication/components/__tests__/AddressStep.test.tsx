@@ -14,6 +14,7 @@ const mockToast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 const destinationQuery = vi.hoisted(() => ({
     current: { data: { version: 4, destination: { kind: "NONE" } } } as {
         data?: { version: number; destination: { kind: string } };
+        refetch?: () => Promise<{ data?: { version: number } }>;
     },
 }));
 
@@ -124,7 +125,10 @@ describe("AddressStep", () => {
 
     it("finishes with a notice when the search location cannot be read", async () => {
         const user = userEvent.setup();
-        destinationQuery.current = { data: undefined };
+        destinationQuery.current = {
+            data: undefined,
+            refetch: vi.fn().mockResolvedValue({ data: undefined }),
+        };
         const onDone = await renderStep();
 
         await typeAddress(user);
@@ -135,6 +139,25 @@ describe("AddressStep", () => {
         expect(mockToast.error).toHaveBeenCalledWith(
             "Der Suchstandort konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
         );
+    });
+
+    it("waits for a pending search location read before setting it", async () => {
+        const user = userEvent.setup();
+        destinationQuery.current = {
+            data: undefined,
+            refetch: vi.fn().mockResolvedValue({ data: { version: 7 } }),
+        };
+        const onDone = await renderStep();
+
+        await typeAddress(user);
+        await user.click(screen.getByRole("button", { name: "Speichern und abschließen" }));
+
+        await waitFor(() => expect(onDone).toHaveBeenCalled());
+        expect(mockSetDestination).toHaveBeenCalledWith(
+            { destination: { kind: "ADDRESS", addressId: "address-1" }, expectedVersion: 7 },
+            expect.anything(),
+        );
+        expect(mockToast.error).not.toHaveBeenCalled();
     });
 
     it("finishes without saving when skipped", async () => {

@@ -2175,7 +2175,7 @@
       "skipSetup": "Tout passer"
     },
     "searchFilter": {
-      "eyebrow": "E-mail confirmé",
+      "eyebrow": "Votre recherche",
       "title": "Créez votre premier <em>filtre de recherche.</em>",
       "lead": "Dites-nous ce que vous cherchez. Nous continuons à chercher pour vous et vous écrivons dès qu’une nouvelle annonce correspond. Vous pouvez modifier le filtre à tout moment dans Filtres de recherche.",
       "nameHint": "Affiché dans votre liste de filtres de recherche et dans les e-mails qui s’y rapportent.",

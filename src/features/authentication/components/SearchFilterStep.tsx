@@ -75,6 +75,7 @@ export function SearchFilterStep({ onDone }: SearchFilterStepProps) {
     const [wizardValues, setWizardValues] = useState<{
         readonly name: string;
         readonly queryTerms: readonly string[];
+        readonly notifications: boolean;
     }>();
 
     const form = useForm<SearchFilterStepValues>({
@@ -114,7 +115,11 @@ export function SearchFilterStep({ onDone }: SearchFilterStepProps) {
     };
 
     const openWizard = form.handleSubmit((values) =>
-        setWizardValues({ name: values.name, queryTerms: values.queryTerms }),
+        setWizardValues({
+            name: values.name,
+            queryTerms: values.queryTerms,
+            notifications: values.notifications,
+        }),
     );
 
     return (

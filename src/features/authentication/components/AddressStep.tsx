@@ -2,6 +2,7 @@ import { type FormEvent, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import type { AddressSuggestion } from "@/data/internal/geography/AddressSuggestion.ts";
 import type { UserAddress } from "@/data/internal/geography/UserAddress.ts";
@@ -49,13 +50,26 @@ type AddressStepProps = {
  * plus "Use as search location", on by default for this first address.
  */
 export function AddressStep({ onDone }: AddressStepProps) {
-    const { user } = useResolvedAuth();
+    const { user, isResolved } = useResolvedAuth();
+    // Addresses are cached per viewer: wait for the session instead of mounting without one.
+    if (!isResolved || !user) return <AddressStepSkeleton />;
+    return <AddressStepContent key={user.userId} viewerCacheKey={user.userId} onDone={onDone} />;
+}
+
+function AddressStepSkeleton() {
     return (
-        <AddressStepContent
-            key={user?.userId ?? ""}
-            viewerCacheKey={user?.userId ?? ""}
-            onDone={onDone}
-        />
+        <div className="flex flex-col gap-7" aria-busy="true">
+            <Skeleton className="h-6 w-full rounded-xs" />
+            <div className="flex flex-col gap-3">
+                <Skeleton className="h-4 w-32 rounded-xs" />
+                <Skeleton className="h-11 w-3/4" />
+                <Skeleton className="h-5 w-full" />
+            </div>
+            <Skeleton className="h-[4.5rem] w-full" />
+            <Skeleton className="h-[4.5rem] w-full" />
+            <Skeleton className="h-20 w-full rounded-lg" />
+            <Skeleton className="h-12 w-full rounded-pill" />
+        </div>
     );
 }
 
@@ -75,7 +89,7 @@ function AddressStepContent({
     const [settingLocation, setSettingLocation] = useState(false);
 
     const create = useCreateUserAddress(viewerCacheKey);
-    const destination = useBrowsingDestination(viewerCacheKey, viewerCacheKey !== "");
+    const destination = useBrowsingDestination(viewerCacheKey);
     const setDestination = useSetBrowsingDestination(viewerCacheKey);
 
     const reconciliation = create.reconciliation.status;
@@ -95,14 +109,16 @@ function AddressStepContent({
     };
 
     // The address is saved either way; a failed search location only gets its own toast.
-    const chooseAsSearchLocation = (address: UserAddress) => {
-        const version = destination.data?.version;
+    const chooseAsSearchLocation = async (address: UserAddress) => {
+        setSettingLocation(true);
+        // A read still running or failed is (re)fetched before giving up on the choice.
+        const version = destination.data?.version ?? (await destination.refetch()).data?.version;
         if (version === undefined) {
+            setSettingLocation(false);
             toast.error(t("account.addresses.toasts.searchLocationFailed"));
             finish();
             return;
         }
-        setSettingLocation(true);
         setDestination.mutate(
             {
                 destination: { kind: "ADDRESS", addressId: address.addressId },
@@ -133,7 +149,7 @@ function AddressStepContent({
         const input = { ...buildUserAddressInput(values), ...(placeId ? { placeId } : {}) };
         create.mutate(input, {
             onSuccess: (address) => {
-                if (useAsSearchLocation) chooseAsSearchLocation(address);
+                if (useAsSearchLocation) void chooseAsSearchLocation(address);
                 else finish();
             },
         });

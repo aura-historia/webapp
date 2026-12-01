@@ -265,7 +265,12 @@ type Props = {
      * Name and search terms a new filter starts with (create only), e.g. from the registration
      * step. Pass a stable object: it is read whenever the dialog opens.
      */
-    readonly initialValues?: { readonly name: string; readonly queryTerms: readonly string[] };
+    readonly initialValues?: {
+        readonly name: string;
+        readonly queryTerms: readonly string[];
+        /** Email notifications for the new filter; the backend default when omitted. */
+        readonly notifications?: boolean;
+    };
     /** The step the dialog opens on; defaults to the first. */
     readonly initialStep?: number;
     /** Called after the filter was saved and the dialog closed. */
@@ -424,6 +429,9 @@ export function CreateSearchFilterWizard({
                     enhancedSearchDescription: description,
                     search,
                     ...(geography.geography ? { geography: geography.geography } : {}),
+                    ...(mode === "create" && initialValues?.notifications !== undefined
+                        ? { notifications: initialValues.notifications }
+                        : {}),
                 },
                 callbacks,
             );
@@ -440,6 +448,7 @@ export function CreateSearchFilterWizard({
         t,
         onOpenChange,
         onSaved,
+        initialValues,
         mode,
     ]);
 

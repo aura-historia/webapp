@@ -406,7 +406,11 @@ describe("CreateSearchFilterWizard", () => {
             mockCreateMutate.mockImplementation((_data: unknown, opts: { onSuccess: () => void }) =>
                 opts?.onSuccess?.(),
             );
-            const initialValues = { name: "Bronzen", queryTerms: ["Chiparus"] };
+            const initialValues = {
+                name: "Bronzen",
+                queryTerms: ["Chiparus"],
+                notifications: false,
+            };
 
             await act(() =>
                 renderWithRouter(
@@ -430,6 +434,7 @@ describe("CreateSearchFilterWizard", () => {
             expect(mockCreateMutate).toHaveBeenCalledWith(
                 expect.objectContaining({
                     name: "Bronzen",
+                    notifications: false,
                     search: expect.objectContaining({ queryTerms: ["Chiparus"] }),
                 }),
                 expect.anything(),
