@@ -2189,7 +2189,7 @@
     },
     "address": {
       "eyebrow": "Dernière étape",
-      "title": "Où êtes-vous <em>installé ?</em>",
+      "title": "Ajoutez une <em>adresse.</em>",
       "lead": "Enregistrez une adresse pour trouver des objets à proximité. Vous seul voyez vos adresses enregistrées, et vous pourrez les modifier plus tard dans Compte et paramètres.",
       "defaultLabel": "Domicile",
       "searchLocationHint": "Nous l’utilisons pour indiquer si les annonces peuvent vous être expédiées, et comme point de départ des recherches par distance.",

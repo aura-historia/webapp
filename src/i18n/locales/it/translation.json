@@ -2189,7 +2189,7 @@
     },
     "address": {
       "eyebrow": "Ultimo passaggio",
-      "title": "Dove ti <em>trovi?</em>",
+      "title": "Aggiungi un <em>indirizzo.</em>",
       "lead": "Salva un indirizzo per trovare oggetti nelle vicinanze. Solo tu vedi i tuoi indirizzi salvati e puoi modificarli in seguito in Account e impostazioni.",
       "defaultLabel": "Casa",
       "searchLocationHint": "Lo usiamo per mostrare se gli annunci possono esserti spediti e come punto di partenza per le ricerche per distanza.",

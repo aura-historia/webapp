@@ -2189,7 +2189,7 @@
     },
     "address": {
       "eyebrow": "Último paso",
-      "title": "¿Dónde <em>estás?</em>",
+      "title": "Añade una <em>dirección.</em>",
       "lead": "Guarda una dirección para encontrar objetos a tu alcance. Solo tú puedes ver tus direcciones guardadas y puedes cambiarlas más tarde en Cuenta y ajustes.",
       "defaultLabel": "Casa",
       "searchLocationHint": "La usamos para mostrar si los anuncios se envían a tu dirección y como punto de partida de las búsquedas por distancia.",
