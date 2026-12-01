@@ -16,5 +16,5 @@ export const DIALOG_DESCRIPTION_CLASS = "text-body-sm text-ink-secondary";
 
 /** A selectable option card (radio or checkbox) whose input sits inside it. */
 export const OPTION_CARD_CLASS = cn(
-    "flex cursor-pointer gap-3 rounded-md bg-surface-raised p-3.5 shadow-[inset_0_0_0_1px_var(--line)] has-checked:bg-surface has-checked:shadow-[inset_0_0_0_1.5px_var(--oxblood)] has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3 has-focus-visible:outline-brass has-disabled:cursor-not-allowed has-disabled:opacity-60",
+    "flex cursor-pointer gap-3 rounded-md bg-surface-raised p-3.5 shadow-[inset_0_0_0_1px_var(--line)] has-checked:bg-surface has-checked:shadow-[inset_0_0_0_1.5px_var(--oxblood)] has-disabled:cursor-not-allowed has-disabled:opacity-60",
 );

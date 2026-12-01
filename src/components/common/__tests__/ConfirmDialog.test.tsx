@@ -42,15 +42,27 @@ describe("ConfirmDialog", () => {
     });
 
     it("shows a failure inside and stays open", () => {
+        const onOpenChange = vi.fn();
         render(
             <ConfirmDialog
                 {...base}
                 error="The address changed."
-                onOpenChange={vi.fn()}
+                onOpenChange={onOpenChange}
                 onConfirm={vi.fn()}
             />,
         );
 
         expect(screen.getByRole("alert")).toHaveTextContent("The address changed.");
+        expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+        expect(onOpenChange).not.toHaveBeenCalled();
+    });
+
+    it("closes on Cancel when nothing is pending", async () => {
+        const user = userEvent.setup();
+        const onOpenChange = vi.fn();
+        render(<ConfirmDialog {...base} onOpenChange={onOpenChange} onConfirm={vi.fn()} />);
+
+        await user.click(screen.getByRole("button", { name: /cancel|abbrechen/i }));
+        expect(onOpenChange).toHaveBeenCalledWith(false);
     });
 });

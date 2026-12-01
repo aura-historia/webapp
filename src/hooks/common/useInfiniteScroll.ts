@@ -28,9 +28,14 @@ export function useInfiniteScroll({
         if (!inView) blocked.current = false;
     }, [inView]);
 
+    // Block when a next-page fetch ends in an error. The flag alone is not enough: TanStack Query
+    // keeps it true through a retry, so a second failure would not change it.
+    const wasFetching = useRef(false);
     useEffect(() => {
-        if (isFetchNextPageError) blocked.current = true;
-    }, [isFetchNextPageError]);
+        if (!isFetchNextPageError) blocked.current = false;
+        else if (wasFetching.current && !isFetchingNextPage) blocked.current = true;
+        wasFetching.current = isFetchingNextPage;
+    }, [isFetchingNextPage, isFetchNextPageError]);
 
     useEffect(() => {
         if (inView && hasNextPage && !isFetchingNextPage && !blocked.current) {

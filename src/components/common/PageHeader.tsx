@@ -29,6 +29,7 @@ export function PageHeader({
     action,
     views,
     ruled = false,
+    align = "end",
     className,
 }: {
     readonly title: ReactNode;
@@ -37,6 +38,11 @@ export function PageHeader({
     /** A switch between the section's views (Directory, Statistics), under the title. */
     readonly views?: ReactNode;
     readonly ruled?: boolean;
+    /**
+     * Where the action sits beside the title: `end` on the title's last line under a lead (partner
+     * dashboard), `center` on its middle in the admin directories, which have no lead.
+     */
+    readonly align?: "end" | "center";
     readonly className?: string;
 }) {
     return (
@@ -47,8 +53,18 @@ export function PageHeader({
                 className,
             )}
         >
-            <div className="flex flex-wrap items-end justify-between gap-5 sm:gap-6">
-                <div className="flex max-w-[640px] min-w-0 flex-col gap-4">
+            <div
+                className={cn(
+                    "flex flex-wrap justify-between gap-5 sm:gap-6",
+                    align === "center" ? "items-center" : "items-end",
+                )}
+            >
+                <div
+                    className={cn(
+                        "flex min-w-0 flex-col gap-4",
+                        align === "end" && "max-w-[640px]",
+                    )}
+                >
                     <h1 className={PAGE_TITLE_CLASS}>{title}</h1>
                     {lead && <p className="text-body-sm text-ink-secondary sm:text-body">{lead}</p>}
                 </div>

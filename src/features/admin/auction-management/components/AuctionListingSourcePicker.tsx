@@ -53,6 +53,7 @@ export function AuctionListingSourcePicker({
             {value ? (
                 <PickedEntity
                     ground="raised"
+                    action="clear"
                     actionLabel={t("adminAuctions.actions.clearSource")}
                     onChange={() => {
                         onChange(undefined);

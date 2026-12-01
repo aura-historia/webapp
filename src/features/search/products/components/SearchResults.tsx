@@ -1,4 +1,4 @@
-import { SearchX } from "lucide-react";
+import { SearchX, TriangleAlert } from "lucide-react";
 import { useEffect } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
@@ -87,7 +87,8 @@ export function SearchResults({
     if (error instanceof GeographySearchError) {
         return (
             <StatePanel
-                tone="error"
+                icon={TriangleAlert}
+                alert
                 title={
                     <Trans
                         i18nKey="search.location.rejected.headline"

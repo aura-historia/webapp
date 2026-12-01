@@ -17,7 +17,9 @@ export function AdminPageHeader({
     readonly action?: ReactNode;
     readonly views?: ReactNode;
 }) {
-    return <PageHeader title={title} action={action} views={views} className="mb-8" />;
+    return (
+        <PageHeader title={title} action={action} views={views} align="center" className="mb-8" />
+    );
 }
 
 /** A record page's header: back link, eyebrow, title, actions; facts and notes go below as children. */

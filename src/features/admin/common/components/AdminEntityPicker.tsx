@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import type { ComponentProps, ReactNode, Ref } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
@@ -183,6 +183,7 @@ export function PickerResults<T>({
 /** The chosen entity as a card ringed in ink, with the action that reopens the search. */
 export function PickedEntity({
     actionLabel,
+    action = "change",
     onChange,
     disabled = false,
     ground = "surface",
@@ -191,6 +192,11 @@ export function PickedEntity({
 }: {
     /** "Change", "Clear selection". */
     readonly actionLabel: string;
+    /**
+     * `change`: an underlined text link that reopens the search (the choice is required).
+     * `clear`: a ghost pill with an X that empties an optional choice.
+     */
+    readonly action?: "change" | "clear";
     readonly onChange: () => void;
     readonly disabled?: boolean;
     /** `surface` on a raised card or dialog, `raised` on the parchment page. */
@@ -208,9 +214,22 @@ export function PickedEntity({
             )}
         >
             {children}
-            <Button variant="ghost" size="xs" disabled={disabled} onClick={onChange}>
-                <span className="text-box-cap">{actionLabel}</span>
-            </Button>
+            {action === "clear" ? (
+                <Button variant="ghost" size="xs" disabled={disabled} onClick={onChange}>
+                    <X aria-hidden="true" className="size-[13px]" strokeWidth={1.9} />
+                    <span className="text-box-cap">{actionLabel}</span>
+                </Button>
+            ) : (
+                <Button
+                    variant="link"
+                    size="xs"
+                    disabled={disabled}
+                    onClick={onChange}
+                    className="min-h-9 px-3"
+                >
+                    {actionLabel}
+                </Button>
+            )}
         </Element>
     );
 }

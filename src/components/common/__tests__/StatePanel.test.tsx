@@ -16,6 +16,20 @@ describe("StatePanel", () => {
         expect(screen.getByRole("link", { name: "Search objects" })).toBeInTheDocument();
         expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
+
+    it("announces a fixable problem on the neutral disc when asked", () => {
+        const { container } = render(
+            <StatePanel
+                icon={Bookmark}
+                alert
+                title="Location not found."
+                description="Reset it."
+            />,
+        );
+
+        expect(screen.getByRole("alert")).toHaveTextContent("Location not found.");
+        expect(container.querySelector(".bg-oxblood")).toBeNull();
+    });
 });
 
 describe("ErrorState", () => {

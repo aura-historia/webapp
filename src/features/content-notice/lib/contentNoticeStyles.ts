@@ -24,7 +24,6 @@ export const OPTION_CARD_CLASS = cn(
     "flex min-h-11 cursor-pointer items-start gap-3 rounded-md bg-surface p-3.5 shadow-field",
     "has-checked:bg-surface-raised has-checked:shadow-[inset_0_0_0_1.5px_var(--oxblood)]",
     "data-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--oxblood)]",
-    "has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3 has-focus-visible:outline-brass",
     "has-disabled:cursor-not-allowed has-disabled:opacity-60",
 );
 

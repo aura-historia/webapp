@@ -24,21 +24,22 @@ type CopyOptions = {
 };
 
 /**
- * Copies text to the clipboard. `copied` is true for `resetAfterMs` after a copy, for a "Copied"
- * state. When the browser refuses (an insecure context, a denied permission), the text is selected
+ * Copies text to the clipboard. `copied` is true for `resetAfterMs` after a copy (or until
+ * unmount with `null`), for a "Copied" state. When the browser refuses (an insecure context, a denied permission), the text is selected
  * where given and an error toast says so; the promise resolves to whether the copy worked and never
  * rejects.
  */
 export function useCopyToClipboard({
     resetAfterMs = 2000,
 }: {
-    readonly resetAfterMs?: number;
+    /** How long "Copied" shows; `null` keeps it until the component unmounts. */
+    readonly resetAfterMs?: number | null;
 } = {}) {
     const { t } = useTranslation();
     const [copied, setCopied] = useState(false);
 
     useEffect(() => {
-        if (!copied) return;
+        if (!copied || resetAfterMs === null) return;
         const timeout = setTimeout(() => setCopied(false), resetAfterMs);
         return () => clearTimeout(timeout);
     }, [copied, resetAfterMs]);

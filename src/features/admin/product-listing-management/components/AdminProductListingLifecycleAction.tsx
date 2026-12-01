@@ -92,19 +92,14 @@ export function AdminProductListingLifecycleAction({
 
     return (
         <>
-            <button
+            <Button
                 ref={actionButton}
-                type="button"
                 disabled={pending}
                 onClick={open}
-                className={
-                    action === "withdraw"
-                        ? buttonVariants({ variant: "dangerOutline" })
-                        : buttonVariants({ variant: "primary" })
-                }
+                variant={action === "withdraw" ? "dangerOutline" : "primary"}
             >
                 {t(`adminProductListings.lifecycle.${action}Action`)}
-            </button>
+            </Button>
             <AlertDialog
                 open={confirmation !== undefined}
                 onOpenChange={(nextOpen) => {
