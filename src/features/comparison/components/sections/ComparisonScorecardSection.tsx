@@ -50,7 +50,7 @@ export function ComparisonScorecardSection({
                         <col className="lg:w-[37%]" />
                         <col className="lg:w-[37%]" />
                     </colgroup>
-                    <thead className="max-lg:sr-only">
+                    <thead className="max-lg:hidden">
                         <tr className="bg-surface-sunken">
                             <th scope="col" className="px-6 py-4 text-body-sm font-semibold">
                                 {t(`${ns}.scorecard.headers.criterion`)}
@@ -106,13 +106,15 @@ export function ComparisonScorecardSection({
     );
 }
 
-/** A description cell; stacked rows repeat the column label above it (hidden from assistive tech). */
+/**
+ * A description cell. Stacked rows hide the header row entirely and repeat the column label above
+ * each cell instead, so screen readers read that label with the cell; from 1024px the header row
+ * names the columns and the repeated label is hidden.
+ */
 function ScorecardCell({ label, children }: { readonly label: string; readonly children: string }) {
     return (
         <td className={CELL_CLASS}>
-            <span aria-hidden="true" className="mb-1 block text-meta font-semibold lg:hidden">
-                {label}
-            </span>
+            <span className="mb-1 block text-meta font-semibold lg:hidden">{label}</span>
             <p className="text-body-sm text-ink-secondary lg:text-body">{children}</p>
         </td>
     );

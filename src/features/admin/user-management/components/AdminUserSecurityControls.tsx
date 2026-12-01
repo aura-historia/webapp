@@ -266,7 +266,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                         </span>
                     </span>
                     {reasonError && (
-                        <p id={`${reasonId}-error`} role="alert" className={FIELD_ERROR_CLASS}>
+                        <p id={`${reasonId}-error`} className={FIELD_ERROR_CLASS}>
                             {reasonError}
                         </p>
                     )}

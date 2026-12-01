@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AuthStepFocusContext } from "@/features/authentication/components/authStepFocus.ts";
 import { SignInForm } from "@/features/authentication/components/SignInForm.tsx";
 import { SignUpForm } from "@/features/authentication/components/SignUpForm.tsx";
 import { ConfirmSignUpForm } from "@/features/authentication/components/ConfirmSignUpForm.tsx";
@@ -33,71 +34,78 @@ export function AuthFlow({ step, onStepChange, onComplete, locale, redirect }: A
     // Stored between sign-up and confirm steps so we can auto-sign-in after confirm
     const [pendingEmail, setPendingEmail] = useState(getStoredPendingEmail);
     const [pendingPassword, setPendingPassword] = useState("");
+    // Set after the first render: every step header mounted later takes focus.
+    const flowStarted = useRef(false);
+    useEffect(() => {
+        flowStarted.current = true;
+    }, []);
 
     return (
-        <div className="w-full">
-            {step === "sign-in" && (
-                <SignInForm
-                    onSwitchToSignUp={() => onStepChange("sign-up")}
-                    onSwitchToResetPassword={() => onStepChange("reset-password")}
-                    onConfirmationRequired={(email, password) => {
-                        setPendingEmail(email);
-                        storePendingEmail(email);
-                        setPendingPassword(password);
-                        onStepChange("confirm");
-                    }}
-                    onSuccess={onComplete}
-                    locale={locale}
-                    redirect={redirect}
-                />
-            )}
+        <AuthStepFocusContext.Provider value={flowStarted}>
+            <div className="w-full">
+                {step === "sign-in" && (
+                    <SignInForm
+                        onSwitchToSignUp={() => onStepChange("sign-up")}
+                        onSwitchToResetPassword={() => onStepChange("reset-password")}
+                        onConfirmationRequired={(email, password) => {
+                            setPendingEmail(email);
+                            storePendingEmail(email);
+                            setPendingPassword(password);
+                            onStepChange("confirm");
+                        }}
+                        onSuccess={onComplete}
+                        locale={locale}
+                        redirect={redirect}
+                    />
+                )}
 
-            {step === "sign-up" && (
-                <SignUpForm
-                    onSwitchToSignIn={() => onStepChange("sign-in")}
-                    onSuccess={(email, password) => {
-                        setPendingEmail(email);
-                        storePendingEmail(email);
-                        setPendingPassword(password);
-                        onStepChange("confirm");
-                    }}
-                    locale={locale}
-                    redirect={redirect}
-                />
-            )}
+                {step === "sign-up" && (
+                    <SignUpForm
+                        onSwitchToSignIn={() => onStepChange("sign-in")}
+                        onSuccess={(email, password) => {
+                            setPendingEmail(email);
+                            storePendingEmail(email);
+                            setPendingPassword(password);
+                            onStepChange("confirm");
+                        }}
+                        locale={locale}
+                        redirect={redirect}
+                    />
+                )}
 
-            {step === "confirm" && (
-                <ConfirmSignUpForm
-                    email={pendingEmail}
-                    password={pendingPassword}
-                    onSuccess={() => onStepChange("search-filter")}
-                    onSignInRequired={() => onStepChange("sign-in")}
-                />
-            )}
+                {step === "confirm" && (
+                    <ConfirmSignUpForm
+                        email={pendingEmail}
+                        password={pendingPassword}
+                        onSuccess={() => onStepChange("search-filter")}
+                        onSignInRequired={() => onStepChange("sign-in")}
+                    />
+                )}
 
-            {step === "search-filter" && (
-                <SearchFilterStep onDone={() => onStepChange("user-details")} />
-            )}
+                {step === "search-filter" && (
+                    <SearchFilterStep onDone={() => onStepChange("user-details")} />
+                )}
 
-            {step === "user-details" && (
-                <UserDetailsForm onSuccess={() => onStepChange("address")} />
-            )}
+                {step === "user-details" && (
+                    <UserDetailsForm onSuccess={() => onStepChange("address")} />
+                )}
 
-            {step === "address" && (
-                <AddressStep
-                    onDone={() => {
-                        storePendingEmail("");
-                        onComplete();
-                    }}
-                />
-            )}
+                {step === "address" && (
+                    <AddressStep
+                        onDone={() => {
+                            storePendingEmail("");
+                            onComplete();
+                        }}
+                    />
+                )}
 
-            {step === "reset-password" && (
-                <ResetPasswordForm
-                    onSwitchToSignIn={() => onStepChange("sign-in")}
-                    onSuccess={() => onStepChange("sign-in")}
-                />
-            )}
-        </div>
+                {step === "reset-password" && (
+                    <ResetPasswordForm
+                        onSwitchToSignIn={() => onStepChange("sign-in")}
+                        onSuccess={() => onStepChange("sign-in")}
+                    />
+                )}
+            </div>
+        </AuthStepFocusContext.Provider>
     );
 }

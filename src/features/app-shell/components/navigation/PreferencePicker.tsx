@@ -17,6 +17,7 @@ import {
 import { DrawerClose, DrawerTitle } from "@/components/ui/drawer.tsx";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { cn } from "@/lib/utils.ts";
+import { isImeConfirm } from "@/lib/ui/imeComposition.ts";
 
 export interface PreferenceOption {
     readonly value: string;
@@ -152,6 +153,7 @@ export function PreferencePicker({
 
     /** `typing`: the search field has focus, so Home, End and Space stay with the text. */
     const handleKeyDown = (event: KeyboardEvent<HTMLElement>, typing: boolean) => {
+        if (isImeConfirm(event)) return;
         const last = visibleOptions.length - 1;
         const moves: Record<string, () => number> = {
             ArrowDown: () => Math.min(highlighted + 1, last),

@@ -31,6 +31,7 @@ import { getServerPreferences } from "@/features/preferences/server/preferences.
 import { getServerTimezone } from "@/lib/server/timezone.ts";
 import type { UserPreferences } from "@/features/preferences/types/UserPreferences.ts";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils.ts";
 import { getPreferredLocale } from "@/lib/server/i18n.ts";
 import i18n from "@/i18n/i18n.ts";
 import { SUPPORTED_LANGUAGES } from "@/i18n/languages.ts";
@@ -197,7 +198,7 @@ function RootDocument({ children }: { readonly children: React.ReactNode }) {
     const matches = useMatches();
     const location = useLocation();
     const isLandingPage = matches.some((match) => match.routeId === "/$lng/");
-    const { i18n } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { initialPreferences } = Route.useRouteContext();
     const queryClient = useQueryClient();
     useFederatedAuthRedirectCompletion();
@@ -237,11 +238,25 @@ function RootDocument({ children }: { readonly children: React.ReactNode }) {
                 </head>
                 <body className="bg-background">
                     <NavigationProgress />
+                    <a
+                        href="#main-content"
+                        // Above the viewport until it has focus; the first stop for keyboard users.
+                        className="fixed top-4 left-4 z-110 -translate-y-[calc(100%+2rem)] rounded-pill bg-ink px-5 py-3 text-button text-surface focus-ring focus:translate-y-0"
+                    >
+                        {t("common.skipToContent")}
+                    </a>
                     <div className={"min-h-screen flex flex-col"}>
                         {/* Above the header so the landing hero still tucks under the header bar. */}
                         <ServiceStatusBanner />
                         <Header />
-                        <main className={isLandingPage ? "flex-1 -mt-15 lg:-mt-22" : "flex-1"}>
+                        <main
+                            id="main-content"
+                            tabIndex={-1}
+                            className={cn(
+                                "flex-1 scroll-mt-16 outline-none",
+                                isLandingPage && "-mt-15 lg:-mt-22",
+                            )}
+                        >
                             {children}
                         </main>
                         <Footer />

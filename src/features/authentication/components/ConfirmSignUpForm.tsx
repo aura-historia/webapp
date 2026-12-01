@@ -5,6 +5,7 @@ import { z } from "zod";
 import { confirmSignUp, resendSignUpCode, signIn } from "aws-amplify/auth";
 import { Trans, useTranslation } from "react-i18next";
 import { useState } from "react";
+import { cn } from "@/lib/utils.ts";
 import { Check } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -166,25 +167,33 @@ export function ConfirmSignUpForm({
             <div className={AUTH_FOOTER_CLASS}>
                 <p aria-live="polite" className="flex flex-wrap items-center gap-x-1.5">
                     {t("auth.confirm.noCode")}
-                    {resendStatus === "idle" && (
-                        <button type="button" onClick={handleResend} className={AUTH_LINK_CLASS}>
-                            {t("auth.confirm.resend")}
-                        </button>
-                    )}
-                    {resendStatus === "sending" && (
-                        <span className="text-ink-muted">{t("auth.confirm.resendSending")}</span>
-                    )}
-                    {resendStatus === "sent" && (
-                        <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-                            <span
-                                aria-hidden="true"
-                                className="inline-flex size-4 items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
-                            >
-                                <Check className="size-2.5" strokeWidth={3.4} />
-                            </span>
-                            {t("auth.confirm.resendSent")}
-                        </span>
-                    )}
+                    {/* One button through every state, so focus stays on it while the code is sent. */}
+                    <button
+                        type="button"
+                        aria-disabled={resendStatus !== "idle" || undefined}
+                        onClick={resendStatus === "idle" ? handleResend : undefined}
+                        className={cn(
+                            AUTH_LINK_CLASS,
+                            resendStatus === "sending" &&
+                                "cursor-default font-normal text-ink-muted no-underline hover:text-ink-muted",
+                            resendStatus === "sent" &&
+                                "inline-flex cursor-default items-center gap-1.5 no-underline hover:text-ink",
+                        )}
+                    >
+                        {resendStatus === "idle" && t("auth.confirm.resend")}
+                        {resendStatus === "sending" && t("auth.confirm.resendSending")}
+                        {resendStatus === "sent" && (
+                            <>
+                                <span
+                                    aria-hidden="true"
+                                    className="inline-flex size-4 items-center justify-center rounded-pill bg-oxblood text-on-oxblood"
+                                >
+                                    <Check className="size-2.5" strokeWidth={3.4} />
+                                </span>
+                                {t("auth.confirm.resendSent")}
+                            </>
+                        )}
+                    </button>
                 </p>
                 <p className="mt-1.5 text-meta leading-[1.55] text-ink-muted">
                     {t("auth.confirm.hint")}

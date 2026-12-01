@@ -1,4 +1,4 @@
-import { act, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CreateSearchFilterWizard } from "../CreateSearchFilterWizard.tsx";
@@ -817,6 +817,35 @@ describe("CreateSearchFilterWizard", () => {
                 expect.objectContaining({ id: "filter-1" }),
                 expect.objectContaining({ onSuccess: expect.any(Function) }),
             );
+        });
+
+        it("makes step 1 a real form whose submit button is Next", async () => {
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard
+                        open
+                        onOpenChange={vi.fn()}
+                        mode="edit"
+                        filter={mockFilter}
+                    />,
+                ),
+            );
+
+            const name = screen.getByRole("textbox", { name: /Name/ });
+            expect(name).toBeRequired();
+            const form = name.closest("form");
+            expect(form).not.toBeNull();
+            // Next sits in the dialog footer, outside the form, and submits it through `form`,
+            // which makes it the default button for Enter in the name field.
+            const next = screen.getByRole("button", { name: /^Weiter$/i });
+            expect(next).toHaveAttribute("type", "submit");
+            expect(next).toHaveAttribute("form", form?.id);
+
+            await act(async () => {
+                fireEvent.submit(form as HTMLFormElement);
+            });
+
+            expect((await screen.findAllByText(/Schritt 2 von 6/)).length).toBeGreaterThan(0);
         });
 
         it("does not save when Enter activates an interactive preview control", async () => {

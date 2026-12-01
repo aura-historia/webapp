@@ -20,7 +20,7 @@ export const ADMIN_PAGE_SECTION_TITLE_CLASS =
 
 /** A native select styled as a field; pair with a chevron icon positioned inside. */
 export const ADMIN_SELECT_CLASS = cn(
-    "h-11 w-full min-w-0 cursor-pointer appearance-none rounded-md border-0 bg-surface py-0 pr-9 pl-3 text-[15px] text-ink shadow-field aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:opacity-60",
+    "h-11 w-full min-w-0 cursor-pointer appearance-none rounded-md border-0 bg-surface py-0 pr-9 pl-3 text-[15px] text-ink shadow-field pointer-coarse:text-base aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:opacity-60",
     "focus-ring",
 );
 

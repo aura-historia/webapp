@@ -59,7 +59,6 @@ function DateSpanFilter({
                 {error && (
                     <p
                         id={errorId}
-                        role="alert"
                         className="col-start-2 flex items-center gap-1.5 text-meta text-oxblood"
                     >
                         <CircleAlert

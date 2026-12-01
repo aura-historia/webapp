@@ -16,7 +16,7 @@ import { getAuthErrorMessage } from "@/features/authentication/lib/getAuthErrorM
 import { normalizeEmail } from "@/features/authentication/lib/normalizeEmail.ts";
 import { FederatedAuthOptions } from "@/features/authentication/components/FederatedAuthOptions.tsx";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
-import { PasswordInput } from "@/features/authentication/components/PasswordInput.tsx";
+import { PasswordInput } from "@/components/common/PasswordInput.tsx";
 import { AUTH_FOOTER_CLASS, AUTH_LINK_CLASS } from "@/features/authentication/lib/authStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
@@ -129,7 +129,8 @@ export function SignInForm({
                                     <Input
                                         {...field}
                                         type="email"
-                                        autoComplete="email"
+                                        autoComplete="username"
+                                        required
                                         placeholder={t("auth.signIn.emailPlaceholder")}
                                         disabled={form.formState.isSubmitting}
                                         size="lg"
@@ -158,6 +159,7 @@ export function SignInForm({
                                         <PasswordInput
                                             {...field}
                                             autoComplete="current-password"
+                                            required
                                             placeholder={t("auth.signIn.passwordPlaceholder")}
                                             disabled={form.formState.isSubmitting}
                                         />

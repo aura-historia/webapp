@@ -115,7 +115,7 @@ export function AdminToolbar({
                             placeholder={search.label}
                             onChange={(event) => search.onChange(event.target.value)}
                             className={cn(
-                                "h-11 w-full min-w-0 rounded-pill border-0 bg-surface-raised pr-3.5 pl-[42px] text-[15px] text-ink shadow-field placeholder:text-ink-placeholder",
+                                "h-11 w-full min-w-0 rounded-pill border-0 bg-surface-raised pr-3.5 pl-[42px] text-[15px] text-ink shadow-field placeholder:text-ink-placeholder pointer-coarse:text-base",
                                 "focus-ring",
                             )}
                         />
@@ -458,7 +458,7 @@ export function AdminSelect({
                 aria-invalid={invalid ? true : undefined}
                 aria-describedby={describedBy}
                 className={cn(
-                    "h-11 w-full min-w-0 cursor-pointer rounded-md border-0 bg-surface px-3 text-[15px] text-ink shadow-field focus-visible:ring-0 aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] data-[size=default]:h-11 dark:bg-surface [&_svg:not([class*='text-'])]:text-ink-muted",
+                    "h-11 w-full min-w-0 cursor-pointer rounded-md border-0 bg-surface px-3 text-[15px] text-ink shadow-field pointer-coarse:text-base focus-visible:ring-0 aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] data-[size=default]:h-11 dark:bg-surface [&_svg:not([class*='text-'])]:text-ink-muted",
                     "focus-ring",
                     raised && "bg-surface-raised dark:bg-surface-raised",
                     className,

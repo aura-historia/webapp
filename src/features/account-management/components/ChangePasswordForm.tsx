@@ -22,7 +22,8 @@ import {
     PRIMARY_BUTTON_CLASS,
 } from "@/features/account-management/lib/accountStyles.ts";
 import { getChangePasswordError } from "@/features/account-management/lib/changePasswordError.ts";
-import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
+import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
+import { PasswordInput } from "@/components/common/PasswordInput.tsx";
 
 function getChangePasswordSchema(t: (key: string) => string) {
     return z
@@ -112,6 +113,7 @@ export function ChangePasswordForm() {
                     onSubmit={form.handleSubmit(onSubmit)}
                     aria-label={t("account.changePassword.title")}
                     className="flex flex-col gap-6"
+                    noValidate
                 >
                     <FormField
                         control={form.control}
@@ -122,11 +124,11 @@ export function ChangePasswordForm() {
                                     {t("account.changePassword.currentPasswordLabel")}
                                 </FormLabel>
                                 <FormControl>
-                                    <Input
+                                    <PasswordInput
                                         {...field}
-                                        type="password"
                                         autoComplete="current-password"
-                                        size="lg"
+                                        required
+                                        ground="surface"
                                     />
                                 </FormControl>
                                 <FormMessage className={FIELD_ERROR_CLASS} />
@@ -144,11 +146,11 @@ export function ChangePasswordForm() {
                                         {t("account.changePassword.newPasswordLabel")}
                                     </FormLabel>
                                     <NewPasswordControl rulesId={rulesId}>
-                                        <Input
+                                        <PasswordInput
                                             {...field}
-                                            type="password"
                                             autoComplete="new-password"
-                                            size="lg"
+                                            required
+                                            ground="surface"
                                         />
                                     </NewPasswordControl>
                                     <FormMessage className={FIELD_ERROR_CLASS} />
@@ -164,11 +166,11 @@ export function ChangePasswordForm() {
                                         {t("account.changePassword.confirmPasswordLabel")}
                                     </FormLabel>
                                     <FormControl>
-                                        <Input
+                                        <PasswordInput
                                             {...field}
-                                            type="password"
                                             autoComplete="new-password"
-                                            size="lg"
+                                            required
+                                            ground="surface"
                                         />
                                     </FormControl>
                                     <FormMessage className={FIELD_ERROR_CLASS} />

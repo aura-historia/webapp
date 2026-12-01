@@ -14,7 +14,11 @@
     "optional": "(facoltativo)",
     "tryAgain": "Riprova",
     "cancel": "Annulla",
-    "loading": "Caricamento…"
+    "loading": "Caricamento…",
+    "skipToContent": "Vai al contenuto principale",
+    "pageLoading": "Caricamento della pagina",
+    "showPassword": "Mostra password",
+    "breadcrumb": "Percorso di navigazione"
   },
   "meta": {
     "siteName": "Aura Historia | Piattaforma globale per arte e antiquariato",
@@ -736,7 +740,8 @@
       "allLoaded_other": "Hai visualizzato tutti i {{count}} risultati corrispondenti ai tuoi filtri.",
       "allLoadedFallback": "Tutti i risultati di ricerca sono stati caricati.",
       "loading": "Caricamento dei risultati",
-      "loadedOf": "{{loaded}} di {{total}}"
+      "loadedOf": "{{loaded}} di {{total}}",
+      "noResultsAnnouncement": "Nessun risultato trovato."
     },
     "sortMode": {
       "sortBy": "Ordina per",
@@ -1070,7 +1075,8 @@
     "translationNote": {
       "processing": "Questo oggetto è ancora in elaborazione. Il testo è mostrato in {{language}} finché la traduzione non sarà pronta.",
       "unavailable": "Mostrato in {{language}}, poiché per questo oggetto non è disponibile una traduzione."
-    }
+    },
+    "watchlistToggle": "Lista di osservazione"
   },
   "listingAvailability": {
     "available": "Disponibile",
@@ -1114,9 +1120,7 @@
       "privacy": "Ti invieremo prima un link di conferma via email. L'iscrizione inizia solo dopo averlo confermato. Dettagli nella nostra <privacyLink>informativa sulla privacy</privacyLink>.",
       "successMessage": "Controlla la tua casella di posta.",
       "firstNameLabel": "Nome",
-      "firstNamePlaceholder": "Nome (facoltativo)",
       "lastNameLabel": "Cognome",
-      "lastNamePlaceholder": "Cognome (facoltativo)",
       "emailLabel": "Indirizzo email",
       "emailRequired": "Inserisci un indirizzo email valido.",
       "eyebrow": "Newsletter",
@@ -2166,10 +2170,6 @@
       "profile": "Profilo",
       "filter": "Filtro",
       "address": "Indirizzo"
-    },
-    "password": {
-      "show": "Mostra password",
-      "hide": "Nascondi password"
     },
     "onboarding": {
       "skipSetup": "Salta tutto"

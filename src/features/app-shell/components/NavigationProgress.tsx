@@ -1,9 +1,11 @@
 import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Progress } from "@/components/ui/progress.tsx";
 import { cn } from "@/lib/utils.ts";
 
 export function NavigationProgress() {
+    const { t } = useTranslation();
     const isLoading = useRouterState({ select: (s) => s.isLoading });
     const [progress, setProgress] = useState(0);
     const [visible, setVisible] = useState(false);
@@ -54,7 +56,11 @@ export function NavigationProgress() {
                 progress === 100 && "opacity-0 transition-opacity duration-300",
             )}
         >
-            <Progress className="rounded-none h-full " value={progress} />
+            <Progress
+                className="rounded-none h-full"
+                value={progress}
+                aria-label={t("common.pageLoading")}
+            />
         </div>
     );
 }

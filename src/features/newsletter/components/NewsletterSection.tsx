@@ -4,7 +4,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { MailCheck } from "lucide-react";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import {
     Form,
@@ -41,6 +41,10 @@ export default function NewsletterSection() {
     const { preferences } = useUserPreferences();
     const [requestedEmail, setRequestedEmail] = useState<string | null>(null);
     const isSubmittingRef = useRef(false);
+    // The form unmounts on success; focus moves to the confirmation that replaces it.
+    const confirmationRef = useCallback((element: HTMLDivElement | null) => {
+        element?.focus();
+    }, []);
 
     const schema = getNewsletterSchema(t);
 
@@ -85,6 +89,9 @@ export default function NewsletterSection() {
     const fieldClass =
         "h-[54px] min-w-0 rounded-lg border-0 bg-[rgba(23,13,14,0.35)] px-4 text-base text-ink shadow-field outline-none placeholder:text-on-oxblood-placeholder focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-brass aria-invalid:shadow-[inset_0_0_0_1px_var(--brass-light)]";
 
+    const labelClass =
+        "font-mono text-legend font-normal text-on-oxblood-muted uppercase data-[error=true]:text-brass-light";
+
     return (
         <LandingSection
             ground="oxblood"
@@ -113,8 +120,10 @@ export default function NewsletterSection() {
 
             {requestedEmail !== null ? (
                 <div
+                    ref={confirmationRef}
                     role="status"
-                    className="flex flex-col gap-3 rounded-lg bg-[rgba(23,13,14,0.35)] p-6 shadow-field"
+                    tabIndex={-1}
+                    className="flex flex-col gap-3 rounded-lg outline-none bg-[rgba(23,13,14,0.35)] p-6 shadow-field"
                 >
                     <p className="flex items-center gap-3 font-serif text-title-sm font-normal italic">
                         <MailCheck
@@ -143,16 +152,14 @@ export default function NewsletterSection() {
                                 control={form.control}
                                 name="firstName"
                                 render={({ field }) => (
-                                    <FormItem className="gap-0">
-                                        <FormLabel className="sr-only">
-                                            {t("landingPage.newsletter.firstNameLabel")}
+                                    <FormItem className="gap-1.5">
+                                        <FormLabel className={labelClass}>
+                                            {t("landingPage.newsletter.firstNameLabel")}{" "}
+                                            {t("common.optional")}
                                         </FormLabel>
                                         <FormControl>
                                             <input
                                                 autoComplete="given-name"
-                                                placeholder={t(
-                                                    "landingPage.newsletter.firstNamePlaceholder",
-                                                )}
                                                 className={cn(fieldClass, "w-full")}
                                                 {...field}
                                             />
@@ -164,16 +171,14 @@ export default function NewsletterSection() {
                                 control={form.control}
                                 name="lastName"
                                 render={({ field }) => (
-                                    <FormItem className="gap-0">
-                                        <FormLabel className="sr-only">
-                                            {t("landingPage.newsletter.lastNameLabel")}
+                                    <FormItem className="gap-1.5">
+                                        <FormLabel className={labelClass}>
+                                            {t("landingPage.newsletter.lastNameLabel")}{" "}
+                                            {t("common.optional")}
                                         </FormLabel>
                                         <FormControl>
                                             <input
                                                 autoComplete="family-name"
-                                                placeholder={t(
-                                                    "landingPage.newsletter.lastNamePlaceholder",
-                                                )}
                                                 className={cn(fieldClass, "w-full")}
                                                 {...field}
                                             />
@@ -187,8 +192,8 @@ export default function NewsletterSection() {
                             control={form.control}
                             name="email"
                             render={({ field }) => (
-                                <FormItem className="gap-2">
-                                    <FormLabel className="sr-only">
+                                <FormItem className="gap-1.5">
+                                    <FormLabel className={labelClass}>
                                         {t("landingPage.newsletter.emailLabel")}
                                     </FormLabel>
                                     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-2">
@@ -196,7 +201,7 @@ export default function NewsletterSection() {
                                             <input
                                                 type="email"
                                                 autoComplete="email"
-                                                aria-required="true"
+                                                required
                                                 placeholder={t(
                                                     "landingPage.newsletter.placeholder",
                                                 )}

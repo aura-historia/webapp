@@ -397,7 +397,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                                                     )}
                                                     className={cn(
                                                         textareaVariants(),
-                                                        "min-h-24 resize-none py-2.5 text-sm leading-normal",
+                                                        "min-h-24 resize-y py-2.5 text-sm leading-normal",
                                                     )}
                                                 />
                                             </FormControl>

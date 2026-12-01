@@ -6,6 +6,8 @@ type ProductListingLinkProps = {
     readonly children: ReactNode;
     readonly className?: string;
     readonly onClick?: () => void;
+    /** `-1` takes a duplicate link (the card photo beside the title link) out of the tab order. */
+    readonly tabIndex?: number;
 };
 
 /** A hidden or redacted listing has no public detail link. */
@@ -14,6 +16,7 @@ export function ProductListingLink({
     children,
     className,
     onClick,
+    tabIndex,
 }: ProductListingLinkProps) {
     if (!productListingTitleSlugId) {
         return <span className={className}>{children}</span>;
@@ -25,6 +28,7 @@ export function ProductListingLink({
             params={(current) => ({ ...current, productListingTitleSlugId })}
             className={className}
             onClick={onClick}
+            tabIndex={tabIndex}
             from="/$lng"
         >
             {children}

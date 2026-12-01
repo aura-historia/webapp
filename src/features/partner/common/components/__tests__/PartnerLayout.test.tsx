@@ -31,7 +31,8 @@ describe("PartnerLayout", () => {
     it("renders the dashboard navigation and route content without a page title", async () => {
         renderLayout("/de/partners/applications");
 
-        expect(await screen.findByRole("main")).toHaveTextContent("Route content");
+        expect(await screen.findByText("Route content")).toBeInTheDocument();
+        expect(screen.queryByRole("main")).not.toBeInTheDocument();
         expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
         expect(screen.getAllByRole("navigation", { name: "Partner-Dashboard" })).toHaveLength(2);
     });

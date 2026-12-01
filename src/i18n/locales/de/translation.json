@@ -14,7 +14,11 @@
     "optional": "(optional)",
     "tryAgain": "Erneut versuchen",
     "cancel": "Abbrechen",
-    "loading": "Wird geladen…"
+    "loading": "Wird geladen…",
+    "skipToContent": "Zum Inhalt springen",
+    "pageLoading": "Seite wird geladen",
+    "showPassword": "Passwort anzeigen",
+    "breadcrumb": "Brotkrümelnavigation"
   },
   "meta": {
     "siteName": "Aura Historia | Globale Kunst- und Antiquitäten-Plattform",
@@ -736,7 +740,8 @@
       "allLoaded_other": "Sie haben alle {{count}} Ergebnisse gesehen, die Ihren Filtern entsprechen.",
       "allLoadedFallback": "Alle Suchergebnisse geladen.",
       "loading": "Ergebnisse werden geladen",
-      "loadedOf": "{{loaded}} von {{total}}"
+      "loadedOf": "{{loaded}} von {{total}}",
+      "noResultsAnnouncement": "Keine Ergebnisse gefunden."
     },
     "sortMode": {
       "sortBy": "Sortieren nach",
@@ -1070,7 +1075,8 @@
     "translationNote": {
       "processing": "Dieses Objekt wird noch verarbeitet. Der Text erscheint auf {{language}}, bis die Übersetzung fertig ist.",
       "unavailable": "Auf {{language}} angezeigt, da für dieses Objekt keine Übersetzung vorliegt."
-    }
+    },
+    "watchlistToggle": "Merkliste"
   },
   "listingAvailability": {
     "available": "Verfügbar",
@@ -1114,9 +1120,7 @@
       "privacy": "Wir senden Ihnen zunächst einen Bestätigungslink per E-Mail. Ihr Abonnement beginnt erst, wenn Sie ihn bestätigen. Details in unserer <privacyLink>Datenschutzerklärung</privacyLink>.",
       "successMessage": "Bitte prüfen Sie Ihr Postfach.",
       "firstNameLabel": "Vorname",
-      "firstNamePlaceholder": "Vorname (optional)",
       "lastNameLabel": "Nachname",
-      "lastNamePlaceholder": "Nachname (optional)",
       "emailLabel": "E-Mail-Adresse",
       "emailRequired": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
       "eyebrow": "Newsletter",
@@ -2166,10 +2170,6 @@
       "profile": "Profil",
       "filter": "Filter",
       "address": "Adresse"
-    },
-    "password": {
-      "show": "Passwort anzeigen",
-      "hide": "Passwort verbergen"
     },
     "onboarding": {
       "skipSetup": "Alle überspringen"

@@ -601,7 +601,7 @@ function MoneyField({
                     aria-invalid={amountError ? true : undefined}
                     aria-describedby={amountError ? `${amountId}-error` : undefined}
                     className={cn(
-                        "h-11 min-w-0 rounded-l-md border-0 bg-transparent px-3 text-[15px] text-ink tabular-nums placeholder:text-ink-placeholder disabled:cursor-not-allowed",
+                        "h-11 min-w-0 rounded-l-md border-0 bg-transparent px-3 text-[15px] text-ink tabular-nums placeholder:text-ink-placeholder disabled:cursor-not-allowed pointer-coarse:text-base",
                         "focus-ring",
                     )}
                     // The upper bound is checked against the lower one, so a new lower bound

@@ -29,16 +29,19 @@ describe("NewsletterSection", () => {
         ).toBeInTheDocument();
     });
 
-    it("renders the email input field", () => {
-        expect(screen.getByPlaceholderText("sie@beispiel.de")).toBeInTheDocument();
+    it("renders the email input field with a visible label", () => {
+        expect(screen.getByLabelText("E-Mail-Adresse")).toHaveAttribute(
+            "placeholder",
+            "sie@beispiel.de",
+        );
     });
 
     it("renders the first name input field", () => {
-        expect(screen.getByPlaceholderText("Vorname (optional)")).toBeInTheDocument();
+        expect(screen.getByLabelText("Vorname (optional)")).toBeInTheDocument();
     });
 
     it("renders the last name input field", () => {
-        expect(screen.getByPlaceholderText("Nachname (optional)")).toBeInTheDocument();
+        expect(screen.getByLabelText("Nachname (optional)")).toBeInTheDocument();
     });
 
     it("renders the subscribe button", () => {
@@ -87,6 +90,7 @@ describe("NewsletterSection", () => {
         );
         expect(status).toHaveTextContent("Der Link ist 24 Stunden gültig.");
         expect(status).not.toHaveTextContent(/Vielen Dank für Ihre Anmeldung/);
+        expect(status).toHaveFocus();
     });
 });
 

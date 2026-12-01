@@ -1,5 +1,5 @@
 import { CalendarIcon, X } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { type FieldValues, type Path, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Calendar } from "@/components/ui/calendar.tsx";
@@ -43,9 +43,13 @@ export function DatePicker<TFormValues extends FieldValues = FieldValues>({
     const { t } = useTranslation();
     const { dateLocale, formatDate } = useDateFilterFormat();
 
+    const triggerRef = useRef<HTMLButtonElement>(null);
+
     const clear = () => {
         setValue(fieldName, undefined as never, { shouldDirty: true, shouldValidate: true });
         setCalendarOpen(false);
+        // The clear button unmounts with the value; the date button keeps focus instead.
+        triggerRef.current?.focus();
     };
 
     return (
@@ -58,6 +62,7 @@ export function DatePicker<TFormValues extends FieldValues = FieldValues>({
             >
                 <PopoverTrigger asChild>
                     <button
+                        ref={triggerRef}
                         type="button"
                         disabled={disabled}
                         aria-label={value ? `${label}: ${formatDate(value)}` : label}

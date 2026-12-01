@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils.ts";
 import type React from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -61,6 +61,7 @@ import {
 } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Button } from "@/components/ui/button.tsx";
+import { isImeConfirm } from "@/lib/ui/imeComposition.ts";
 
 const createNameSchema = (t: (key: string) => string) =>
     z.object({
@@ -363,6 +364,7 @@ export function CreateSearchFilterWizard({
     }, []);
 
     const scrollRef = useRef<HTMLDivElement>(null);
+    const nameFormId = useId();
 
     // Focus the scroll container on every step change so Enter-key events are captured. Back on
     // step 1 a mouse or trackpad returns to the name field; a touch screen keeps the keyboard
@@ -474,7 +476,9 @@ export function CreateSearchFilterWizard({
 
     const handleContentKeyDown = useCallback(
         (e: React.KeyboardEvent) => {
-            if (e.key !== "Enter" || (e.target as HTMLElement).tagName === "TEXTAREA") return;
+            // Step 1 is a real form; Enter there submits it natively.
+            if (step === 1 || e.key !== "Enter" || isImeConfirm(e)) return;
+            if ((e.target as HTMLElement).tagName === "TEXTAREA") return;
             const target = e.target;
             if (
                 target instanceof Element &&
@@ -528,7 +532,16 @@ export function CreateSearchFilterWizard({
         if (step === 1)
             return (
                 <Form {...nameForm}>
-                    <div className="flex flex-col gap-7">
+                    {/* A real form, so Enter in the name field submits it (to the next step) natively. */}
+                    <form
+                        id={nameFormId}
+                        noValidate
+                        onSubmit={(event) => {
+                            event.preventDefault();
+                            handleNext();
+                        }}
+                        className="flex flex-col gap-7"
+                    >
                         <FormField
                             control={nameForm.control}
                             name="name"
@@ -540,6 +553,7 @@ export function CreateSearchFilterWizard({
                                     <FormControl>
                                         <input
                                             {...field}
+                                            required
                                             maxLength={255}
                                             placeholder={t(
                                                 "searchFilter.saveDialog.namePlaceholder",
@@ -631,7 +645,7 @@ export function CreateSearchFilterWizard({
                                             maxLength={1000}
                                             className={cn(
                                                 inputVariants(),
-                                                "h-auto min-h-28 resize-none py-2.5 text-base leading-[1.5] lg:text-sm",
+                                                "h-auto min-h-28 resize-y py-2.5 text-base leading-[1.5] lg:text-sm",
                                             )}
                                         />
                                     </FormControl>
@@ -665,7 +679,7 @@ export function CreateSearchFilterWizard({
                                 </FormItem>
                             )}
                         />
-                    </div>
+                    </form>
                 </Form>
             );
         if (step === TOTAL_STEPS)
@@ -964,7 +978,9 @@ export function CreateSearchFilterWizard({
                                             {t("searchFilter.wizard.saveDirectly")}
                                         </Button>
                                         <Button
-                                            onClick={handleNext}
+                                            type={step === 1 ? "submit" : "button"}
+                                            form={step === 1 ? nameFormId : undefined}
+                                            onClick={step === 1 ? undefined : handleNext}
                                             variant="primary"
                                             className="pr-[18px]"
                                         >

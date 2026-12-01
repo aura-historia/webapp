@@ -23,7 +23,7 @@ import { getAuthErrorMessage } from "@/features/authentication/lib/getAuthErrorM
 import { normalizeEmail } from "@/features/authentication/lib/normalizeEmail.ts";
 import { FederatedAuthOptions } from "@/features/authentication/components/FederatedAuthOptions.tsx";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
-import { PasswordInput } from "@/features/authentication/components/PasswordInput.tsx";
+import { PasswordInput } from "@/components/common/PasswordInput.tsx";
 import { RegistrationSteps } from "@/features/authentication/components/RegistrationSteps.tsx";
 import { AUTH_FOOTER_CLASS, AUTH_LINK_CLASS } from "@/features/authentication/lib/authStyles.ts";
 import { cn } from "@/lib/utils.ts";
@@ -125,7 +125,8 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
                                     <Input
                                         {...field}
                                         type="email"
-                                        autoComplete="email"
+                                        autoComplete="username"
+                                        required
                                         placeholder={t("auth.signUp.emailPlaceholder")}
                                         disabled={isSubmitting}
                                         size="lg"
@@ -149,6 +150,7 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
                                     <PasswordInput
                                         {...field}
                                         autoComplete="new-password"
+                                        required
                                         placeholder={t("auth.signUp.passwordPlaceholder")}
                                         disabled={isSubmitting}
                                     />
@@ -176,6 +178,7 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
                                     <PasswordInput
                                         {...field}
                                         autoComplete="new-password"
+                                        required
                                         placeholder={t("auth.signUp.confirmPasswordPlaceholder")}
                                         disabled={isSubmitting}
                                     />

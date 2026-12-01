@@ -159,7 +159,7 @@ export function PreferenceField({
                 }
             />
             {error ? (
-                <p id={messageId} role="alert" className={FIELD_ERROR_CLASS}>
+                <p id={messageId} className={FIELD_ERROR_CLASS}>
                     {error}
                 </p>
             ) : (

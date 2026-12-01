@@ -14,7 +14,11 @@
     "optional": "(opcional)",
     "tryAgain": "Reintentar",
     "cancel": "Cancelar",
-    "loading": "Cargando…"
+    "loading": "Cargando…",
+    "skipToContent": "Ir al contenido principal",
+    "pageLoading": "Cargando la página",
+    "showPassword": "Mostrar contraseña",
+    "breadcrumb": "Ruta de navegación"
   },
   "meta": {
     "siteName": "Aura Historia | Plataforma global de arte y antigüedades",
@@ -736,7 +740,8 @@
       "allLoaded_other": "Ha visto los {{count}} resultados que coinciden con sus filtros.",
       "allLoadedFallback": "Todos los resultados de búsqueda cargados.",
       "loading": "Cargando resultados",
-      "loadedOf": "{{loaded}} de {{total}}"
+      "loadedOf": "{{loaded}} de {{total}}",
+      "noResultsAnnouncement": "No se encontraron resultados."
     },
     "sortMode": {
       "sortBy": "Ordenar por",
@@ -1070,7 +1075,8 @@
     "translationNote": {
       "processing": "Este objeto aún se está procesando. Su texto se muestra en {{language}} hasta que la traducción esté lista.",
       "unavailable": "Se muestra en {{language}}, ya que no hay traducción disponible para este objeto."
-    }
+    },
+    "watchlistToggle": "Lista de seguimiento"
   },
   "listingAvailability": {
     "available": "Disponible",
@@ -1114,9 +1120,7 @@
       "privacy": "Primero le enviaremos un enlace de confirmación por correo electrónico. Su suscripción solo comienza cuando lo confirme. Más detalles en nuestra <privacyLink>política de privacidad</privacyLink>.",
       "successMessage": "Revise su bandeja de entrada.",
       "firstNameLabel": "Nombre",
-      "firstNamePlaceholder": "Nombre (opcional)",
       "lastNameLabel": "Apellido",
-      "lastNamePlaceholder": "Apellido (opcional)",
       "emailLabel": "Dirección de correo electrónico",
       "emailRequired": "Por favor, introduzca una dirección de correo electrónico válida.",
       "eyebrow": "Boletín",
@@ -2166,10 +2170,6 @@
       "profile": "Perfil",
       "filter": "Filtro",
       "address": "Dirección"
-    },
-    "password": {
-      "show": "Mostrar contraseña",
-      "hide": "Ocultar contraseña"
     },
     "onboarding": {
       "skipSetup": "Omitir todo"
