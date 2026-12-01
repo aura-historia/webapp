@@ -69,6 +69,9 @@ export function NavSearchField({ variant, onSubmitted, className }: NavSearchFie
         event.preventDefault();
         const query = value.trim();
 
+        // Give up focus so the results are not left under an open on-screen keyboard;
+        // only the landing hero search takes focus on its own.
+        inputRef.current?.blur();
         submit(query, isOnShopSearch ? "shops" : "products");
         onSubmitted?.();
     };
