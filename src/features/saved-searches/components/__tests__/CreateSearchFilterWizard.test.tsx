@@ -26,8 +26,12 @@ vi.mock("@/features/saved-searches/api/useUpdateUserSearchFilter.ts", () => ({
     useUpdateUserSearchFilter: () => ({ mutate: mockUpdateMutate, isPending: false }),
 }));
 
+const mockSubscription = vi.hoisted(() => ({ current: "ultimate" }));
 vi.mock("@/features/account-management/hooks/useUserAccount.ts", () => ({
-    useUserAccount: () => ({ data: { subscriptionType: "ultimate" }, isPending: false }),
+    useUserAccount: () => ({
+        data: { subscriptionType: mockSubscription.current },
+        isPending: false,
+    }),
 }));
 
 vi.mock("@tanstack/react-query", async (importOriginal) => {
@@ -46,7 +50,9 @@ vi.mock("@/features/saved-searches/components/SearchFilterWizardConfirmStep.tsx"
     ),
 }));
 vi.mock("@/features/saved-searches/components/SearchFilterLocationStep.tsx", () => ({
-    SearchFilterLocationStep: () => <div data-testid="location-step" />,
+    SearchFilterLocationStep: ({ disabled }: { disabled?: boolean }) => (
+        <div data-testid="location-step" data-disabled={disabled ? "true" : undefined} />
+    ),
 }));
 vi.mock("@/features/search/products/hooks/useSearchOrigin.ts", () => ({
     useSearchOrigin: () => ({ status: "none" }),
@@ -91,6 +97,7 @@ async function navigateToConfirmStep(user: ReturnType<typeof userEvent.setup>) {
 describe("CreateSearchFilterWizard", () => {
     beforeEach(() => {
         vi.clearAllMocks();
+        mockSubscription.current = "ultimate";
     });
 
     describe("focus on open", () => {
@@ -729,6 +736,66 @@ describe("CreateSearchFilterWizard", () => {
             await user.click(screen.getByRole("button", { name: /^Weiter$/i }));
             expect(screen.getByTestId("location-step")).toBeInTheDocument();
             expect(screen.getAllByText(/Schritt 3 von 6/).length).toBeGreaterThan(0);
+        });
+
+        it("keeps the Location step usable on Pro", async () => {
+            mockSubscription.current = "pro";
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard
+                        open
+                        onOpenChange={vi.fn()}
+                        mode="edit"
+                        filter={filterWithLocation}
+                        initialStep={3}
+                    />,
+                ),
+            );
+            expect(screen.getByTestId("location-step")).not.toHaveAttribute("data-disabled");
+            expect(screen.queryByText("Nur für Pro & Ultimate")).toBeNull();
+        });
+
+        describe("on the Free plan", () => {
+            beforeEach(() => {
+                mockSubscription.current = "free";
+            });
+
+            it("locks the Location step", async () => {
+                await act(() =>
+                    renderWithRouter(
+                        <CreateSearchFilterWizard
+                            open
+                            onOpenChange={vi.fn()}
+                            mode="create"
+                            initialStep={3}
+                        />,
+                    ),
+                );
+                expect(screen.getByTestId("location-step")).toHaveAttribute(
+                    "data-disabled",
+                    "true",
+                );
+                expect(screen.getByText("Nur für Pro & Ultimate")).toBeInTheDocument();
+                const steps = screen.getAllByRole("listitem");
+                expect(steps[2]).toHaveTextContent("Pro & Ultimate");
+            });
+
+            it("does not copy a saved location into a duplicate", async () => {
+                const user = userEvent.setup();
+                await act(() =>
+                    renderWithRouter(
+                        <CreateSearchFilterWizard
+                            open
+                            onOpenChange={vi.fn()}
+                            mode="duplicate"
+                            filter={filterWithLocation}
+                        />,
+                    ),
+                );
+                await user.click(screen.getByRole("button", { name: /Speichern/i }));
+                const [data] = mockCreateMutate.mock.calls[0];
+                expect(data).not.toHaveProperty("geography");
+            });
         });
     });
 

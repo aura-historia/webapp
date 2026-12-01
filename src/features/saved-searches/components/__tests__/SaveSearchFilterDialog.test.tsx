@@ -13,8 +13,9 @@ vi.mock("@/features/saved-searches/api/useCreateUserSearchFilter.ts", () => ({
     useCreateUserSearchFilter: () => ({ mutate: mockCreateMutate, isPending: false }),
 }));
 
+const mockSubscription = vi.hoisted(() => ({ current: "ultimate" }));
 vi.mock("@/features/account-management/hooks/useUserAccount.ts", () => ({
-    useUserAccount: () => ({ data: { subscriptionType: "ultimate" } }),
+    useUserAccount: () => ({ data: { subscriptionType: mockSubscription.current } }),
 }));
 
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
@@ -53,6 +54,7 @@ describe("SaveSearchFilterDialog", () => {
     beforeEach(() => {
         vi.clearAllMocks();
         mockOrigin.current = { status: "none" };
+        mockSubscription.current = "ultimate";
     });
 
     describe("location", () => {
@@ -144,6 +146,55 @@ describe("SaveSearchFilterDialog", () => {
             await user.click(screen.getByRole("button", { name: "Öffnen" }));
 
             expect(screen.getByRole("button", { name: /Wird vorbereitet/ })).toBeDisabled();
+        });
+    });
+
+    describe("location on the Free plan", () => {
+        beforeEach(() => {
+            mockSubscription.current = "free";
+        });
+
+        it("lists the location as not saved and saves without it", async () => {
+            mockOrigin.current = {
+                status: "ready",
+                point: { latitude: 51.34, longitude: 12.37 },
+                label: "Zuhause",
+                key: "address:a1:3",
+            };
+            const user = await openAndSave(NEAR_HOME);
+
+            expect(mockCreateMutate).not.toHaveBeenCalled();
+            expect(screen.getByText("Standort")).toBeInTheDocument();
+
+            await user.click(screen.getByRole("button", { name: "Ohne diese Filter speichern" }));
+            const [data] = mockCreateMutate.mock.calls[0];
+            expect(data).not.toHaveProperty("geography");
+            expect(data.search).not.toHaveProperty("location");
+        });
+
+        it("does not wait for a starting point it will not save", async () => {
+            mockOrigin.current = { status: "loading" };
+            await openAndSave(NEAR_HOME);
+
+            expect(screen.queryByRole("button", { name: /Wird vorbereitet/ })).toBeNull();
+            expect(
+                screen.getByRole("button", { name: "Ohne diese Filter speichern" }),
+            ).toBeInTheDocument();
+        });
+
+        it("saves countries for Pro", async () => {
+            mockSubscription.current = "pro";
+            await openAndSave({
+                q: "Tisch",
+                location: {
+                    kind: "REGION",
+                    countries: ["DE"] as CountryCode[],
+                    subdivisions: [],
+                },
+            });
+
+            const [data] = mockCreateMutate.mock.calls[0];
+            expect(data.geography).toEqual({ countries: ["DE"], subdivisions: [] });
         });
     });
 
