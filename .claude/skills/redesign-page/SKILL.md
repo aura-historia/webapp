@@ -148,7 +148,7 @@ If the working tree has someone else's uncommitted work, stop and ask — don't 
   the design system, then add or extend the shared component there (and list it in
   `docs/shared-components.md`), not inside the feature. Class strings that only this page uses stay
   next to the component that uses them.
-- Reuse what earlier redesigns built before writing anything new: `ResultStatePanel`,
+- Reuse what earlier redesigns built before writing anything new: `StatePanel` / `ErrorState`,
   `SearchResultCard(Skeleton)` and `SearchHiddenMatchCard`
   (`search/products/components/results/`), `ListLoaderRow`, `ToggleBellIcon`, `HEADLINE_COMPONENTS`
   for `<em>` headings, `useDescribeActiveFilter` / `useFilterFormatters` for filter values,

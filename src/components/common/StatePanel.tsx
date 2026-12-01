@@ -13,6 +13,11 @@ type StatePanelProps = {
     /** A serif headline; put its closing phrase in `<em>` (`HEADLINE_COMPONENTS`). */
     readonly title: ReactNode;
     readonly description: ReactNode;
+    /**
+     * Announce the panel as an alert; errors do by default. Set it on a neutral panel that reports a
+     * problem the reader can fix (a rejected filter), which keeps the raised disc.
+     */
+    readonly alert?: boolean;
     readonly className?: string;
     /** The actions under the copy. */
     readonly children?: ReactNode;
@@ -27,6 +32,7 @@ export function StatePanel({
     icon,
     title,
     description,
+    alert,
     className,
     children,
 }: StatePanelProps) {
@@ -34,7 +40,7 @@ export function StatePanel({
     const Icon = icon ?? (error ? TriangleAlert : undefined);
     return (
         <div
-            role={error ? "alert" : undefined}
+            role={(alert ?? error) ? "alert" : undefined}
             className={cn(
                 "flex flex-col items-center gap-4 px-4 py-16 text-center sm:py-24",
                 className,

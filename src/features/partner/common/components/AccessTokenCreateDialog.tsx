@@ -195,8 +195,8 @@ function CreatedAccessTokenCredential({
     readonly onClose: () => void;
 }) {
     const { t } = useTranslation();
-    // The token stays visible after a refused copy, so "Copied" holds until the dialog closes.
-    const { copied, copy } = useCopyToClipboard({ resetAfterMs: Number.POSITIVE_INFINITY });
+    // The token is shown only once, so "Copied" holds until the dialog closes.
+    const { copied, copy } = useCopyToClipboard({ resetAfterMs: null });
 
     const handleCopy = async () => {
         const done = await copy(createdAccessToken.plaintextToken, {

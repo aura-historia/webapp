@@ -58,4 +58,35 @@ describe("useInfiniteScroll", () => {
 
         expect(fetchNextPage).toHaveBeenCalledTimes(1);
     });
+
+    it("stays stopped when the retry after re-entry fails again", () => {
+        view.inView = true;
+        const { rerender } = render({ ...idle, isFetchingNextPage: true });
+        rerender({ ...idle, isFetchNextPageError: true });
+
+        view.inView = false;
+        rerender({ ...idle, isFetchNextPageError: true });
+        view.inView = true;
+        rerender({ ...idle, isFetchNextPageError: true });
+        expect(fetchNextPage).toHaveBeenCalledTimes(1);
+
+        // TanStack Query keeps the error flag set while the retry runs and after it fails.
+        rerender({ ...idle, isFetchingNextPage: true, isFetchNextPageError: true });
+        rerender({ ...idle, isFetchNextPageError: true });
+        rerender({ ...idle, isFetchNextPageError: true });
+
+        expect(fetchNextPage).toHaveBeenCalledTimes(1);
+    });
+
+    it("loads on again once the list's own retry succeeds, without leaving the view", () => {
+        view.inView = true;
+        const { rerender } = render({ ...idle, isFetchingNextPage: true });
+        rerender({ ...idle, isFetchNextPageError: true });
+        expect(fetchNextPage).not.toHaveBeenCalled();
+
+        rerender({ ...idle, isFetchingNextPage: true, isFetchNextPageError: true });
+        rerender(idle);
+
+        expect(fetchNextPage).toHaveBeenCalledTimes(1);
+    });
 });

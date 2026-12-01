@@ -49,7 +49,6 @@ form buttons in `authStyles.ts`, `accountStyles.ts`, `contentNoticeStyles.ts` an
 | `FieldError` | `src/components/ui/field.tsx` | An error message outside a `Field` (a radio group, a fieldset): oxblood text after an alert icon. |
 | `inputVariants`, `textareaVariants`, `FIELD_LABEL_CLASS`, `FIELD_ERROR_CLASS` | `src/components/ui/field.tsx` | The same looks for markup that cannot use the components yet, such as react-hook-form's `FormControl`, which passes its own id and ARIA. |
 | `Checkbox`, `CheckboxCard` | `src/components/ui/checkbox.tsx` | Every checkbox: a native input drawn with `appearance: none` (`.checkbox` in `src/styles.css`), `sm` 14px in filter lists, `md` 18px in forms; `checked="indeterminate"` draws the dash; `register(...)` works on it. `CheckboxCard` adds the label and a description in a field-ringed panel (`ground`, `quiet` for long consents) for settings and consents. Never `accent-oxblood` or a hidden input beside a drawn box. |
-
 | `Radio` | `src/components/ui/radio.tsx` | Every radio: a native input drawn with `appearance: none` (`.radio` in `src/styles.css`), a hairline circle that becomes an oxblood ring; `sm` 14px, `md` 18px. In an option card the card is the label and the radio carries the focus ring. Never `accent-oxblood`. Segmented controls hide the input instead. |
 
 Errors are not live regions: after a failed submit, focus moves to the first invalid field (react-hook-form's default), which reads its error. The `react-hook-form-writer` skill shows complete forms built this way.
@@ -66,8 +65,8 @@ Errors are not live regions: after a failed submit, focus moves to the first inv
 | Name | Where | Use |
 | --- | --- | --- |
 | `StatusMark`, `StatusDot` | `src/components/ui/status-mark.tsx` | A state as a dot beside its label: tones `ink`, `brass` (ring), `brassFill`, `hollow`, `hollowInk`, `muted`, `oxblood`, `live`, `dashed`; `sm` 7px, `md` 9px. `StatusDot` alone when the label is set beside it. Not for unread counts, chart legends or timeline nodes. |
-| `InlineAlert` | `src/components/ui/inline-alert.tsx` | A message inside a form or panel: `tone` `danger` (default) or `notice`, `title`, `description`, optional actions as children. Form-level auth errors use it. |
-| `StatePanel`, `ErrorState` | `src/components/common/StatePanel.tsx` | The empty or error state of a list or page: icon, serif title, description, actions. `ErrorState` adds "Try again". |
+| `InlineAlert` | `src/components/ui/inline-alert.tsx` | A message inside a form or panel: `tone` `danger` (default, announced as an alert) or `neutral` (a status); `ground` `surface` on a card or dialog, `raised` on the parchment page; `title`, `description`, `icon` or `leading`, actions as children. Form-level auth errors use it. |
+| `StatePanel`, `ErrorState` | `src/components/common/StatePanel.tsx` | The empty or error state of a list or page: icon, serif title, description, actions. `ErrorState` adds "Try again". `alert` announces a fixable problem (a rejected filter) on the neutral disc. |
 
 ## Layout and editorial
 
@@ -101,7 +100,7 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet: `
 | `useMediaQuery(query)` | Whether a media query matches; `false` until mounted. Behaviour only; use CSS for layout. |
 | `useRetainedDialogValue` | Keeps what a dialog shows while it animates closed, then releases it. |
 | `useApiError` | Maps an API error to a translated message. |
-| `useCopyToClipboard` | Copies a text: `copied` for two seconds; on refusal selects the text and toasts. `CopyTextButton` is built on it. |
+| `useCopyToClipboard` | Copies a text: `copied` for two seconds (`resetAfterMs`, `null` to keep it until unmount); on refusal selects the text and toasts. `CopyTextButton` is built on it. |
 | `useInfiniteScroll` | The sentinel ref that loads the next page on scroll; after a failed page it waits until the sentinel leaves the view and returns. |
 | `useTypewriter` | Types and deletes example queries in turn. |
 
@@ -124,5 +123,5 @@ Shared within one area, not across the product:
 | Name | Where | Use |
 | --- | --- | --- |
 | `ListingImage`, `useListingImage` | `src/features/product/catalog/components/ListingImage.tsx` | Every listing photo: the sensitive-content gate, the missing and failed fallbacks, loading priority. Never render a listing image without it. |
-| `PickerSearchField`, `PickerResults`, `PickerState`, `PickedEntity`, `EntityDescription` | `src/features/admin/common/components/AdminEntityPicker.tsx` | Admin pickers that choose an existing record by search: the field, its one-line states, the results with Load more, the choice as a ringed card. |
+| `PickerSearchField`, `PickerResults`, `PickerState`, `PickedEntity`, `EntityDescription` | `src/features/admin/common/components/AdminEntityPicker.tsx` | Admin pickers that choose an existing record by search: the field, its one-line states, the results with Load more, the choice as a ringed card with Change (a required choice, text link) or Clear selection (an optional one, ghost pill with an X). |
 | `formatAdminDay`, `formatAdminDateTime` | `src/features/admin/common/lib/adminDates.ts` | Admin dates in UTC: "14 Jan 2026" and "14 Jan 2026, 11:02 UTC". |

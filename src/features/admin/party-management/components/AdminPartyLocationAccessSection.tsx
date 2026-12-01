@@ -221,6 +221,7 @@ function PartyLocationManagerList({
                     onLoadMore={() => void managersQuery.fetchNextPage()}
                     label={t("adminParties.list.loadMore")}
                     size="sm"
+                    className="self-center"
                 />
             </>
         );

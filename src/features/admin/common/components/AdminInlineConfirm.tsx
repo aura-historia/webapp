@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils.ts";
-import { Button, buttonVariants } from "@/components/ui/button.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 /**
  * An inline confirmation that replaces its trigger (board "Admin · States"): a one-line question on
@@ -63,20 +62,14 @@ export function AdminInlineConfirm({
                 >
                     <span className="text-box-cap">{t("adminCommon.cancel")}</span>
                 </Button>
-                <button
-                    type="button"
+                <Button
                     onClick={onConfirm}
-                    disabled={pending}
-                    aria-busy={pending}
-                    className={
-                        tone === "danger"
-                            ? buttonVariants({ variant: "danger", size: "sm" })
-                            : buttonVariants({ variant: "primary", size: "sm" })
-                    }
+                    pending={pending}
+                    variant={tone === "danger" ? "danger" : "primary"}
+                    size="sm"
                 >
-                    {pending && <Spinner className="size-[15px]" />}
                     {confirmLabel}
-                </button>
+                </Button>
             </div>
         </fieldset>
     );

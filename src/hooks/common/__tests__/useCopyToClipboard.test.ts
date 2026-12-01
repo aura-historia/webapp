@@ -34,6 +34,19 @@ describe("useCopyToClipboard", () => {
         expect(result.current.copied).toBe(false);
     });
 
+    it("keeps Copied until unmount with a null reset", async () => {
+        vi.useFakeTimers();
+        writeText.mockResolvedValue(undefined);
+        const { result } = renderHook(() => useCopyToClipboard({ resetAfterMs: null }));
+
+        await act(async () => {
+            await result.current.copy("ah_123");
+        });
+        act(() => vi.advanceTimersByTime(60_000));
+
+        expect(result.current.copied).toBe(true);
+    });
+
     it("never rejects when the clipboard is refused: it toasts and selects the text", async () => {
         writeText.mockRejectedValue(new DOMException("denied", "NotAllowedError"));
         const target = document.createElement("code");
