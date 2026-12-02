@@ -193,11 +193,16 @@ export type WindowColumn<Key extends string> = {
     readonly label: string;
 };
 
+/** The hour windows (24 hours, 7 days, 30 days before the read) as table columns. */
+export function hourWindowColumns(t: TFunction): readonly WindowColumn<AdminWindowKey>[] {
+    return ADMIN_WINDOW_KEYS.map((key) => ({ key, label: t(`adminStatistics.windows.${key}`) }));
+}
+
 /**
- * Counts per window, one row per measure. The columns default to the hour windows (24 hours,
- * 7 days, 30 days); pass `columns` for other windows, such as the UTC days of active users.
+ * Counts per window, one row per measure: the hour windows (`hourWindowColumns`) or others, such
+ * as the UTC days of active users. The columns name the windows each row must count.
  */
-export function AdminWindowTable<Key extends string = AdminWindowKey>({
+export function AdminWindowTable<Key extends string>({
     label,
     firstColumn,
     rows,
@@ -209,19 +214,12 @@ export function AdminWindowTable<Key extends string = AdminWindowKey>({
     readonly firstColumn: string;
     readonly rows: readonly WindowRow<Key>[];
     readonly format: StatisticsFormat;
-    readonly columns?: readonly WindowColumn<Key>[];
+    readonly columns: readonly WindowColumn<Key>[];
 }) {
-    const { t } = useTranslation();
     const headClass = cn(
         monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
         "pb-2.5 font-normal",
     );
-    const shown =
-        columns ??
-        (ADMIN_WINDOW_KEYS.map((key) => ({
-            key,
-            label: t(`adminStatistics.windows.${key}`),
-        })) as unknown as readonly WindowColumn<Key>[]);
     return (
         <table aria-label={label} className="w-full border-collapse">
             <thead>
@@ -229,7 +227,7 @@ export function AdminWindowTable<Key extends string = AdminWindowKey>({
                     <th scope="col" className={cn(headClass, "text-left")}>
                         {firstColumn}
                     </th>
-                    {shown.map((column) => (
+                    {columns.map((column) => (
                         <th
                             key={column.key}
                             scope="col"
@@ -246,7 +244,7 @@ export function AdminWindowTable<Key extends string = AdminWindowKey>({
                         <th scope="row" className="py-3 text-left text-sm font-normal">
                             {row.label}
                         </th>
-                        {shown.map((column) => (
+                        {columns.map((column) => (
                             <td
                                 key={column.key}
                                 className="py-3 text-right font-serif text-lg tabular-nums lining-nums"

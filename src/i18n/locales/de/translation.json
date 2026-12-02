@@ -7726,7 +7726,7 @@
       "signupsMeta": "Angelegte Konten",
       "active": {
         "title": "Aktive Benutzer",
-        "lead": "Benutzer mit einer angemeldeten Anfrage an einem Kalendertag in UTC: in der Web-App oder über ein Zugriffstoken oder eine verbundene App, die für sie handelt. Jedes Fenster endet mit heute und schließt heute ein – anders als die Stundenfenster sonst auf dieser Seite.",
+        "lead": "Benutzer mit einer authentifizierten Anfrage an einem Kalendertag in UTC: in der Web-App oder über ein Zugriffstoken oder eine verbundene App, die für sie handelt. Jeder Zeitraum endet mit dem heutigen Tag und schließt ihn ein – anders als die Stunden-Zeiträume sonst auf dieser Seite.",
         "tiles": {
           "today": "Heute · UTC",
           "last7Days": "Letzte 7 UTC-Tage",
@@ -7735,16 +7735,16 @@
         "ofAllUsers": "{{percent}} aller Benutzer",
         "windows": {
           "today": "Heute",
-          "last7Days": "7 Tage",
-          "last30Days": "30 Tage"
+          "last7Days": "7 UTC-Tage",
+          "last30Days": "30 UTC-Tage"
         },
         "byTier": "Aktiv nach Tarif",
         "byTierMeta": "Aktive Benutzer · UTC-Tage",
         "tierColumn": "Tarif",
-        "byTierNote": "Die Tarife ergeben in jedem Fenster zusammen alle aktiven Benutzer.",
-        "last30DaysByTier": "Aktiv in den letzten 30 Tagen",
+        "byTierNote": "Die Tarife ergeben in jedem Zeitraum zusammen alle aktiven Benutzer.",
+        "last30DaysByTier": "Aktiv in den letzten 30 UTC-Tagen",
         "recording": "Die Erfassung hat erst kürzlich begonnen.",
-        "recordingNote": "Gespeichert wird nur der letzte aktive Tag jedes Benutzers, und zwar erst seit dem Release, mit dem die Erfassung begann. Bis 30 Tage vergangen sind, liegen die 7- und 30-Tage-Werte zu niedrig, und Benutzer, die seitdem nicht wiederkamen, zählen in keinem Fenster."
+        "recordingNote": "Gespeichert wird nur der letzte aktive Tag jedes Benutzers, und zwar erst seit der Version, mit der die Erfassung begann. Die 7- und 30-Tage-Werte liegen zu niedrig, bis die Erfassung so lange läuft, und Benutzer, die seitdem nicht aktiv waren, zählen in keinem Zeitraum."
       },
       "consent": "Newsletter-Einwilligung",
       "consentSplit": "Einwilligung",

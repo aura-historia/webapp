@@ -141,11 +141,8 @@ describe("mapToAdminUserOverview", () => {
             {
                 ...userOverviewFixture,
                 activity: {
+                    ...userOverviewFixture.activity,
                     active: { today: 2000, last7Days: 1986, last30Days: 4870 },
-                    activeByTier: {
-                        ...userOverviewFixture.activity.activeByTier,
-                        free: { today: 1939, last7Days: 1727, last30Days: 4387 },
-                    },
                 },
             },
         ],
@@ -153,8 +150,9 @@ describe("mapToAdminUserOverview", () => {
             "a tier active in 7 days but fewer in 30",
             {
                 ...userOverviewFixture,
+                // The tiers still add up, so only the ultimate tier's own windows are wrong.
                 activity: {
-                    ...userOverviewFixture.activity,
+                    active: { today: 412, last7Days: 1986, last30Days: 4849 },
                     activeByTier: {
                         ...userOverviewFixture.activity.activeByTier,
                         ultimate: { today: 20, last7Days: 61, last30Days: 60 },

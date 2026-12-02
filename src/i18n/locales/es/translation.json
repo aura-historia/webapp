@@ -7726,7 +7726,7 @@
       "signupsMeta": "Cuentas creadas",
       "active": {
         "title": "Usuarios activos",
-        "lead": "Usuarios con una solicitud con sesión iniciada en un día natural en UTC: en la aplicación web, o mediante un token de acceso o una aplicación conectada que actúa en su nombre. Cada ventana termina hoy y lo incluye, a diferencia de las ventanas en horas del resto de esta página.",
+        "lead": "Usuarios que hicieron una solicitud autenticada en un día natural en UTC: en la aplicación web, o mediante un token de acceso o una aplicación conectada que actúa en su nombre. Cada periodo termina hoy y lo incluye, a diferencia de los periodos en horas del resto de esta página.",
         "tiles": {
           "today": "Hoy · UTC",
           "last7Days": "Últimos 7 días UTC",
@@ -7735,16 +7735,16 @@
         "ofAllUsers": "{{percent}} de todos los usuarios",
         "windows": {
           "today": "Hoy",
-          "last7Days": "7 días",
-          "last30Days": "30 días"
+          "last7Days": "7 días UTC",
+          "last30Days": "30 días UTC"
         },
         "byTier": "Activos por plan",
         "byTierMeta": "Usuarios activos · días UTC",
         "tierColumn": "Plan",
-        "byTierNote": "Los planes suman todos los usuarios activos en cada ventana.",
-        "last30DaysByTier": "Activos en los últimos 30 días",
+        "byTierNote": "Los planes suman todos los usuarios activos en cada periodo.",
+        "last30DaysByTier": "Activos en los últimos 30 días UTC",
         "recording": "El registro empezó hace poco.",
-        "recordingNote": "Solo se guarda el último día activo de cada usuario, desde la versión que empezó a registrarlo. Hasta que pasen 30 días, las cifras de 7 y 30 días se quedan cortas, y los usuarios que no han vuelto desde entonces no cuentan en ninguna ventana."
+        "recordingNote": "Solo se guarda el último día activo de cada usuario, y solo desde la versión que empezó a registrarlo. Las cifras de 7 y 30 días están subestimadas hasta que el registro lleve ese tiempo, y los usuarios sin actividad desde entonces no cuentan en ningún periodo."
       },
       "consent": "Consentimiento para el boletín",
       "consentSplit": "Consentimiento",

@@ -47,8 +47,8 @@ admin workflows in [admin workflows](admin-workflows.md).
     [#1440](https://github.com/aura-historia/webapp/issues/1440)): `getAdminUserOverview` gains a
     required `activity` part (`AdminUserActivityData`): `active` and `activeByTier`
     (`AdminActiveUsersData`, `AdminActiveUsersByTierData`) count the users active today and in the
-    last 7 and 30 days. A user is active on a day when a request authenticated as them (web app
-    session or any Aura access token, including integrations acting for them). The windows are UTC
+    last 7 and 30 days. A user is active on a day when a request was authenticated as them (web
+    app session or any Aura access token, including integrations acting for them). The windows are UTC
     calendar days ending with the read's day, today included, not the 24, 168 and 720 hours of the
     other parts; only each user's last active day is stored, so it is a snapshot, not a history.
     Additive; `schemaVersion` stays `1`. Decisions: `mapToAdminUserOverview` maps it as
@@ -57,8 +57,9 @@ admin workflows in [admin workflows](admin-workflows.md).
     a shorter window counting more than a longer one, tiers that do not add up to `active` in every
     window, and `active.last30Days` above `accounts.total`. Users · Statistics shows it as the
     "Active users" block: the three windows with their share of all users, the windows per tier and
-    the 30-day share of each tier, every label saying UTC days, and a callout that recording started
-    recently, so the 7- and 30-day figures undercount until it has run 30 days. Release this webapp
+    the 30-day share of each tier, each day window labelled as UTC days, and a callout that recording
+    started recently, so the 7- and 30-day figures undercount until it has run that long (remove it
+    once it has run more than 30 days). Release this webapp
     with or after a backend that serves this capture: an older one sends no `activity`, and the
     page then shows its error.
 - The MCP tool snapshot of the `21d23513` commit is unchanged (`--check` passed), so it was not

@@ -102,7 +102,9 @@ describe("AdminUserStatisticsPage", () => {
             t("adminStatistics.users.active.ofAllUsers", { percent: "39.0%" }),
         );
         // The windows are UTC days, labelled apart from the hour windows of the other blocks.
-        expect(t("adminStatistics.users.active.tiles.today")).toContain("UTC");
+        for (const tile of within(tiles).getAllByRole("listitem")) {
+            expect(tile).toHaveTextContent("UTC");
+        }
         expect(within(active).getByText(t("adminStatistics.users.active.lead"))).toBeTruthy();
     });
 
@@ -118,7 +120,14 @@ describe("AdminUserStatisticsPage", () => {
 
     it("shows active users per tier in each UTC window and as a share of the tier", () => {
         renderWith({ data: overview });
-        const table = within(region("adminStatistics.users.active.byTier")).getByRole("table");
+        const panel = region("adminStatistics.users.active.byTier");
+        const table = within(panel).getByRole("table", {
+            name: t("adminStatistics.users.active.byTier"),
+        });
+        expect(panel).toHaveTextContent(t("adminStatistics.users.active.byTierMeta"));
+        const [, , week, month] = within(table).getAllByRole("columnheader");
+        expect(week).toHaveTextContent("UTC");
+        expect(month).toHaveTextContent("UTC");
 
         expect(
             within(table)

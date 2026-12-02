@@ -7726,7 +7726,7 @@
       "signupsMeta": "Account creati",
       "active": {
         "title": "Utenti attivi",
-        "lead": "Utenti con una richiesta autenticata in un giorno di calendario in UTC: nell’app web, oppure tramite un token di accesso o un’app collegata che agisce per loro. Ogni finestra termina con oggi e lo include, a differenza delle finestre in ore nel resto di questa pagina.",
+        "lead": "Utenti con una richiesta autenticata in un giorno di calendario in UTC: nell’app web, oppure tramite un token di accesso o un’app collegata che agisce per loro. Ogni periodo termina con oggi e lo include, a differenza dei periodi in ore nel resto di questa pagina.",
         "tiles": {
           "today": "Oggi · UTC",
           "last7Days": "Ultimi 7 giorni UTC",
@@ -7735,16 +7735,16 @@
         "ofAllUsers": "{{percent}} di tutti gli utenti",
         "windows": {
           "today": "Oggi",
-          "last7Days": "7 giorni",
-          "last30Days": "30 giorni"
+          "last7Days": "7 giorni UTC",
+          "last30Days": "30 giorni UTC"
         },
         "byTier": "Attivi per piano",
         "byTierMeta": "Utenti attivi · giorni UTC",
         "tierColumn": "Piano",
-        "byTierNote": "I piani sommati danno tutti gli utenti attivi in ogni finestra.",
-        "last30DaysByTier": "Attivi negli ultimi 30 giorni",
+        "byTierNote": "I piani sommati danno tutti gli utenti attivi in ogni periodo.",
+        "last30DaysByTier": "Attivi negli ultimi 30 giorni UTC",
         "recording": "La registrazione è iniziata da poco.",
-        "recordingNote": "Si conserva solo l’ultimo giorno di attività di ogni utente, a partire dalla versione che ha iniziato a registrarlo. Finché non saranno trascorsi 30 giorni, i valori a 7 e 30 giorni sono sottostimati e gli utenti non più tornati da allora non contano in nessuna finestra."
+        "recordingNote": "Si conserva solo l’ultimo giorno di attività di ogni utente, e solo a partire dalla versione che ha iniziato a registrarlo. I valori a 7 e 30 giorni sono sottostimati finché la registrazione non dura così a lungo, e gli utenti che non sono più stati attivi da allora non contano in nessun periodo."
       },
       "consent": "Consenso alla newsletter",
       "consentSplit": "Consenso",

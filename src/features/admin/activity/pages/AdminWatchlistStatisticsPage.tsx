@@ -25,6 +25,7 @@ import {
     AdminStatCallout,
     AdminStatTiles,
     AdminWindowTable,
+    hourWindowColumns,
     distributionColumns,
     distributionRow,
     STRONG_FIGURE,
@@ -286,6 +287,7 @@ function AlertsBlock({
                     <AdminWindowTable
                         label={t("adminStatistics.watchlist.notifications")}
                         firstColumn={t("adminStatistics.watchlist.change")}
+                        columns={hourWindowColumns(t)}
                         format={format}
                         rows={[
                             {

@@ -33,6 +33,7 @@ import {
     AdminStatCallout,
     AdminStatTiles,
     AdminWindowTable,
+    hourWindowColumns,
     type ShareRow,
     STRONG_FIGURE,
     windowFigures,
@@ -197,6 +198,7 @@ function ActivityBlock({
                     }),
                 }))}
             />
+            {/* Temporary: remove once recording (backend#3224) has run for more than 30 days. */}
             <AdminStatCallout attention note={t("adminStatistics.users.active.recordingNote")}>
                 {t("adminStatistics.users.active.recording")}
             </AdminStatCallout>
@@ -208,7 +210,7 @@ function ActivityBlock({
                     note={t("adminStatistics.users.active.byTierNote")}
                 >
                     <AdminWindowTable
-                        label={t("adminStatistics.users.active.byTierMeta")}
+                        label={t("adminStatistics.users.active.byTier")}
                         firstColumn={t("adminStatistics.users.active.tierColumn")}
                         format={format}
                         columns={ADMIN_DAY_WINDOW_KEYS.map((key) => ({
@@ -321,6 +323,7 @@ function ConsentBlock({
                     <AdminWindowTable
                         label={t("adminStatistics.users.consentChanges")}
                         firstColumn={t("adminStatistics.users.consentColumn")}
+                        columns={hourWindowColumns(t)}
                         format={format}
                         rows={[
                             {
