@@ -7742,9 +7742,7 @@
         "byTierMeta": "Utilisateurs actifs · jours UTC",
         "tierColumn": "Formule",
         "byTierNote": "Les formules additionnées donnent tous les utilisateurs actifs de chaque période.",
-        "last30DaysByTier": "Actifs ces 30 derniers jours UTC",
-        "recording": "L’enregistrement a commencé récemment.",
-        "recordingNote": "Seul le dernier jour d’activité de chaque utilisateur est conservé, et seulement depuis la version qui a commencé à l’enregistrer. Les chiffres sur 7 et 30 jours sont sous-estimés tant que l’enregistrement n’a pas duré aussi longtemps, et les utilisateurs inactifs depuis ne comptent dans aucune période."
+        "last30DaysByTier": "Actifs ces 30 derniers jours UTC"
       },
       "consent": "Consentement à la newsletter",
       "consentSplit": "Consentement",

@@ -7742,9 +7742,7 @@
         "byTierMeta": "Active users · UTC days",
         "tierColumn": "Tier",
         "byTierNote": "The tiers add up to all active users in each window.",
-        "last30DaysByTier": "Active in the last 30 UTC days",
-        "recording": "Recording started recently.",
-        "recordingNote": "Only each user’s last active day is stored, and only since the release that began recording it. The 7- and 30-day figures undercount until recording has run that long, and users not active since it began count in no window."
+        "last30DaysByTier": "Active in the last 30 UTC days"
       },
       "consent": "Newsletter consent",
       "consentSplit": "Consent",

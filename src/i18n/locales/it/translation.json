@@ -7742,9 +7742,7 @@
         "byTierMeta": "Utenti attivi · giorni UTC",
         "tierColumn": "Piano",
         "byTierNote": "I piani sommati danno tutti gli utenti attivi in ogni periodo.",
-        "last30DaysByTier": "Attivi negli ultimi 30 giorni UTC",
-        "recording": "La registrazione è iniziata da poco.",
-        "recordingNote": "Si conserva solo l’ultimo giorno di attività di ogni utente, e solo a partire dalla versione che ha iniziato a registrarlo. I valori a 7 e 30 giorni sono sottostimati finché la registrazione non dura così a lungo, e gli utenti che non sono più stati attivi da allora non contano in nessun periodo."
+        "last30DaysByTier": "Attivi negli ultimi 30 giorni UTC"
       },
       "consent": "Consenso alla newsletter",
       "consentSplit": "Consenso",

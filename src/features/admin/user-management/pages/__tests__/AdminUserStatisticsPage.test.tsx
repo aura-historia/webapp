@@ -108,16 +108,6 @@ describe("AdminUserStatisticsPage", () => {
         expect(within(active).getByText(t("adminStatistics.users.active.lead"))).toBeTruthy();
     });
 
-    it("notes that recording started recently, next to the active-user figures", () => {
-        renderWith({ data: overview });
-        const active = region("adminStatistics.users.active.title");
-
-        expect(within(active).getByText(t("adminStatistics.users.active.recording"))).toBeTruthy();
-        expect(
-            within(active).getByText(t("adminStatistics.users.active.recordingNote")),
-        ).toBeTruthy();
-    });
-
     it("shows active users per tier in each UTC window and as a share of the tier", () => {
         renderWith({ data: overview });
         const panel = region("adminStatistics.users.active.byTier");

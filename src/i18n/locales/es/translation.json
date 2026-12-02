@@ -7742,9 +7742,7 @@
         "byTierMeta": "Usuarios activos · días UTC",
         "tierColumn": "Plan",
         "byTierNote": "Los planes suman todos los usuarios activos en cada periodo.",
-        "last30DaysByTier": "Activos en los últimos 30 días UTC",
-        "recording": "El registro empezó hace poco.",
-        "recordingNote": "Solo se guarda el último día activo de cada usuario, y solo desde la versión que empezó a registrarlo. Las cifras de 7 y 30 días están subestimadas hasta que el registro lleve ese tiempo, y los usuarios sin actividad desde entonces no cuentan en ningún periodo."
+        "last30DaysByTier": "Activos en los últimos 30 días UTC"
       },
       "consent": "Consentimiento para el boletín",
       "consentSplit": "Consentimiento",

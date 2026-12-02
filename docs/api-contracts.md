@@ -57,11 +57,10 @@ admin workflows in [admin workflows](admin-workflows.md).
     a shorter window counting more than a longer one, tiers that do not add up to `active` in every
     window, and `active.last30Days` above `accounts.total`. Users · Statistics shows it as the
     "Active users" block: the three windows with their share of all users, the windows per tier and
-    the 30-day share of each tier, each day window labelled as UTC days, and a callout that recording
-    started recently, so the 7- and 30-day figures undercount until it has run that long (remove it
-    once it has run more than 30 days). Release this webapp
-    with or after a backend that serves this capture: an older one sends no `activity`, and the
-    page then shows its error.
+    the 30-day share of each tier, each day window labelled as UTC days. Until recording has run
+    7 and 30 days, those windows undercount; the page does not say so. Release this webapp with or
+    after a backend that serves this capture: an older one sends no `activity`, and the page then
+    shows its error.
 - The MCP tool snapshot of the `21d23513` commit is unchanged (`--check` passed), so it was not
   re-synced.
 - Changes adopted with the `dd5d9465` capture (against `16ac2192`, 2026-11-29), with their decisions:

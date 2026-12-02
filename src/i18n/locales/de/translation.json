@@ -7742,9 +7742,7 @@
         "byTierMeta": "Aktive Benutzer · UTC-Tage",
         "tierColumn": "Tarif",
         "byTierNote": "Die Tarife ergeben in jedem Zeitraum zusammen alle aktiven Benutzer.",
-        "last30DaysByTier": "Aktiv in den letzten 30 UTC-Tagen",
-        "recording": "Die Erfassung hat erst kürzlich begonnen.",
-        "recordingNote": "Gespeichert wird nur der letzte aktive Tag jedes Benutzers, und zwar erst seit der Version, mit der die Erfassung begann. Die 7- und 30-Tage-Werte liegen zu niedrig, bis die Erfassung so lange läuft, und Benutzer, die seitdem nicht aktiv waren, zählen in keinem Zeitraum."
+        "last30DaysByTier": "Aktiv in den letzten 30 UTC-Tagen"
       },
       "consent": "Newsletter-Einwilligung",
       "consentSplit": "Einwilligung",

@@ -198,10 +198,6 @@ function ActivityBlock({
                     }),
                 }))}
             />
-            {/* Temporary: remove once recording (backend#3224) has run for more than 30 days. */}
-            <AdminStatCallout attention note={t("adminStatistics.users.active.recordingNote")}>
-                {t("adminStatistics.users.active.recording")}
-            </AdminStatCallout>
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                 <AdminStatPanel
                     id="active-tier"
