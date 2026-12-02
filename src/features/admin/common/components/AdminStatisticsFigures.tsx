@@ -1,10 +1,13 @@
 import { ChevronDown } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { AdminWindowCounts } from "@/data/internal/admin/AdminStatistics.ts";
-import { ADMIN_WINDOW_KEYS, type AdminWindowKey } from "@/data/internal/admin/AdminStatistics.ts";
+import {
+    ADMIN_WINDOW_KEYS,
+    type AdminCountDistribution,
+    type AdminWindowCounts,
+    type AdminWindowKey,
+} from "@/data/internal/admin/AdminStatistics.ts";
 import type { TFunction } from "i18next";
-import type { AdminCountDistribution } from "@/data/internal/admin/AdminStatistics.ts";
 import {
     AdminShareRowContent,
     AdminStatisticsBlock,
