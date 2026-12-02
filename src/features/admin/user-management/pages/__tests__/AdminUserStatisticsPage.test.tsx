@@ -83,7 +83,63 @@ describe("AdminUserStatisticsPage", () => {
         ).toBeTruthy();
         expect(rowText(region("adminStatistics.users.byTier"), "Pro")).toContain("486");
         expect(region("adminStatistics.users.signups")).toHaveTextContent("268");
-        expect(screen.getAllByText(t("adminStatistics.live"))).toHaveLength(6);
+        expect(screen.getAllByText(t("adminStatistics.live"))).toHaveLength(7);
+    });
+
+    it("shows active users by UTC day with their share of all users", () => {
+        renderWith({ data: overview });
+        const active = region("adminStatistics.users.active.title");
+        const tiles = within(active).getByRole("list", {
+            name: t("adminStatistics.users.active.title"),
+        });
+
+        expect(within(active).getByText(t("adminStatistics.live"))).toBeTruthy();
+        expect(rowText(tiles, t("adminStatistics.users.active.tiles.today"))).toContain("412");
+        expect(rowText(tiles, t("adminStatistics.users.active.tiles.last7Days"))).toContain(
+            "1,986",
+        );
+        expect(rowText(tiles, t("adminStatistics.users.active.tiles.last30Days"))).toContain(
+            t("adminStatistics.users.active.ofAllUsers", { percent: "39.0%" }),
+        );
+        // The windows are UTC days, labelled apart from the hour windows of the other blocks.
+        for (const tile of within(tiles).getAllByRole("listitem")) {
+            expect(tile).toHaveTextContent("UTC");
+        }
+        expect(within(active).getByText(t("adminStatistics.users.active.lead"))).toBeTruthy();
+    });
+
+    it("shows active users per tier in each UTC window and as a share of the tier", () => {
+        renderWith({ data: overview });
+        const panel = region("adminStatistics.users.active.byTier");
+        const table = within(panel).getByRole("table", {
+            name: t("adminStatistics.users.active.byTier"),
+        });
+        expect(panel).toHaveTextContent(t("adminStatistics.users.active.byTierMeta"));
+        const [, , week, month] = within(table).getAllByRole("columnheader");
+        expect(week).toHaveTextContent("UTC");
+        expect(month).toHaveTextContent("UTC");
+
+        expect(
+            within(table)
+                .getAllByRole("columnheader")
+                .map((cell) => cell.textContent),
+        ).toEqual([
+            t("adminStatistics.users.active.tierColumn"),
+            t("adminStatistics.users.active.windows.today"),
+            t("adminStatistics.users.active.windows.last7Days"),
+            t("adminStatistics.users.active.windows.last30Days"),
+        ]);
+        const pro = within(table).getByRole("row", { name: /Pro/ });
+        expect(
+            within(pro)
+                .getAllByRole("cell")
+                .map((cell) => cell.textContent),
+        ).toEqual(["41", "198", "402"]);
+
+        const share = region("adminStatistics.users.active.last30DaysByTier");
+        // 402 of 486 Pro users, 81 of 92 Ultimate users.
+        expect(rowText(share, "Pro")).toContain("82.7%");
+        expect(rowText(share, "Ultimate")).toContain("88.0%");
     });
 
     it("splits the users by the features they use, so the parts add up", () => {

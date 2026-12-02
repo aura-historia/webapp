@@ -124,6 +124,36 @@ export function windowCounts(data: AdminWindowCountsData): AdminWindowCounts {
     return windows;
 }
 
+/**
+ * Counts per run of UTC calendar days that ends with the read's UTC day, today included. Unlike
+ * {@link AdminWindowCounts}, these are days, not the hours before the read.
+ */
+export type AdminDayWindowCounts = {
+    readonly today: number;
+    readonly last7Days: number;
+    readonly last30Days: number;
+};
+
+export type AdminDayWindowKey = keyof AdminDayWindowCounts;
+
+export const ADMIN_DAY_WINDOW_KEYS: readonly AdminDayWindowKey[] = [
+    "today",
+    "last7Days",
+    "last30Days",
+];
+
+export function dayWindowCounts(data: AdminDayWindowCounts): AdminDayWindowCounts {
+    const windows = {
+        today: count(data.today),
+        last7Days: count(data.last7Days),
+        last30Days: count(data.last30Days),
+    };
+    if (windows.today > windows.last7Days || windows.last7Days > windows.last30Days) {
+        throw new InvalidAdminStatisticsError("Statistics windows must contain the shorter ones");
+    }
+    return windows;
+}
+
 /** Mean, median, P90 and max of a count over the members of a group. */
 export type AdminCountDistribution = {
     readonly mean: number;

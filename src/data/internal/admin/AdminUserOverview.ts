@@ -1,10 +1,18 @@
-import type { AdminIntegrationUsersData, AdminUserOverviewData } from "@/client";
+import type {
+    AdminIntegrationUsersData,
+    AdminUserActivityData,
+    AdminUserOverviewData,
+} from "@/client";
 import type { AdminUserRoleKey } from "./AdminOverview.ts";
 import {
+    ADMIN_DAY_WINDOW_KEYS,
+    ADMIN_TIER_KEYS,
+    type AdminDayWindowCounts,
     type AdminTierKey,
     type AdminWindowCounts,
     checkSchemaVersion,
     count,
+    dayWindowCounts,
     difference,
     InvalidAdminStatisticsError,
     positiveCount,
@@ -36,6 +44,16 @@ export type AdminUserOverview = {
         /** Free users with a Stripe customer: churned subscriptions and abandoned checkouts. */
         readonly stripeCustomersOnFree: number;
         readonly signups: AdminWindowCounts;
+    };
+    /**
+     * Users by the last UTC day a request was authenticated as them (web app session or any Aura
+     * access token). A snapshot as of the read, not a history; recording started with the backend
+     * release of backend#3224, so the longer windows undercount until it has run for 30 days.
+     */
+    readonly activity: {
+        readonly active: AdminDayWindowCounts;
+        /** Adds up to `active` in every window. */
+        readonly activeByTier: Readonly<Record<AdminTierKey, AdminDayWindowCounts>>;
     };
     readonly marketingConsent: {
         readonly withConsent: number;
@@ -105,15 +123,47 @@ function integration(data: AdminIntegrationUsersData): AdminIntegrationUsers {
     };
 }
 
+function activity(
+    data: AdminUserActivityData | undefined,
+    totalUsers: number,
+): AdminUserOverview["activity"] {
+    // Required since backend#3224; a response without it is not one this client understands.
+    if (!data?.active || !data.activeByTier) {
+        throw new InvalidAdminStatisticsError("The user overview needs its activity part");
+    }
+    const active = dayWindowCounts(data.active);
+    const activeByTier = Object.fromEntries(
+        ADMIN_TIER_KEYS.map((key) => {
+            const tier: AdminDayWindowCounts | undefined = data.activeByTier[key];
+            if (!tier) {
+                throw new InvalidAdminStatisticsError("Active users need every tier");
+            }
+            return [key, dayWindowCounts(tier)];
+        }),
+    ) as Record<AdminTierKey, AdminDayWindowCounts>;
+    for (const window of ADMIN_DAY_WINDOW_KEYS) {
+        const tiers = ADMIN_TIER_KEYS.reduce((sum, key) => sum + activeByTier[key][window], 0);
+        if (tiers !== active[window]) {
+            throw new InvalidAdminStatisticsError("Active users by tier must add up to all");
+        }
+    }
+    if (active.last30Days > totalUsers) {
+        throw new InvalidAdminStatisticsError("Active users must not exceed the users");
+    }
+    return { active, activeByTier };
+}
+
 export function mapToAdminUserOverview(data: AdminUserOverviewData): AdminUserOverview {
     checkSchemaVersion(data.schemaVersion, "user overview");
     const { accounts, marketingConsent, engagement, integrations, preferences, deletions } = data;
     const withActiveWatchlist = count(engagement.withActiveWatchlist);
     const withActiveSearchFilter = count(engagement.withActiveSearchFilter);
     const withBoth = count(engagement.withBoth);
+    const total = count(accounts.total);
     return {
+        activity: activity(data.activity, total),
         accounts: {
-            total: count(accounts.total),
+            total,
             byTier: tierCounts(accounts.byTier),
             byRole: { user: count(accounts.byRole.user), admin: count(accounts.byRole.admin) },
             suspended: count(accounts.suspended),

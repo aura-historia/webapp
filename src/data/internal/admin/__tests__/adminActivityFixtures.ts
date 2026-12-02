@@ -21,6 +21,14 @@ export const userOverviewFixture: AdminUserOverviewData = {
         stripeCustomersOnFree: 311,
         signups: windows(41, 268, 1094),
     },
+    activity: {
+        active: { today: 412, last7Days: 1986, last30Days: 4870 },
+        activeByTier: {
+            free: { today: 351, last7Days: 1727, last30Days: 4387 },
+            pro: { today: 41, last7Days: 198, last30Days: 402 },
+            ultimate: { today: 20, last7Days: 61, last30Days: 81 },
+        },
+    },
     marketingConsent: {
         withConsent: 4212,
         withoutConsent: 8268,

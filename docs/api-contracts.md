@@ -10,13 +10,13 @@ admin workflows in [admin workflows](admin-workflows.md).
   (`public/partner-products.openapi.json`) from the same pinned contract, `openapi/swagger.yaml`.
   Generation never fetches a moving contract. Never hand-edit either output.
 - The pinned capture is the complete backend `docs/swagger.yaml` at `develop`
-  `dd5d946566eeb1e8082660d5f0e503515b58d072` (2026-11-29; its last contract change is
-  [backend#3199](https://github.com/aura-historia/backend/pull/3199)). Git blob
-  `30a9f6872c1c8ee5a376abe5f7dfcc49ac1bb48b`; file SHA-256
-  `8921e4d2a71162c8248a30e079bff5813f3857ca989a913957291e3ccdbadf5e`; canonical parsed-JSON
+  `21d23513f2cc62bba04094587e9939c4d3bfba27` (2026-12-02; its last contract change is
+  [backend#3224](https://github.com/aura-historia/backend/pull/3224)). Git blob
+  `05c7dedd91fd8d0860800cacf27a73ce85a5adef`; file SHA-256
+  `b49da4f28439d05a149ad0826324b5e65c766f5f2f27e4794f7aeed8c8bfc4c6`; canonical parsed-JSON
   SHA-256 (recorded as `x-source-contract-sha256` in the partner reference):
-  `468d48facb6b09cfeb356da269e3346f0d3765caf9fddac0d62c5ca9fc25324c`. It replaces the
-  `16ac2192` capture (2026-11-29).
+  `b030459c23e72335e788c85f4da709019533f1ee156f313a9afbf09f806e615d`. It replaces the
+  `dd5d9465` capture (2026-11-29).
 - Every REST operation lives under `/v1/...` on `https://api.aura-historia.com` (production) and
   `https://api.stage.aura-historia.com`; `/api/v1/...` is gone without aliases
   ([backend#2216](https://github.com/aura-historia/backend/issues/2216)). The generated client and
@@ -41,7 +41,29 @@ admin workflows in [admin workflows](admin-workflows.md).
   Treat the sentence as stale until the backend corrects it. A duplicate Shopify domain answers
   with the same `409 CONFLICT` as a concurrent edit, so the form cannot tell them apart and
   reports both as "changed elsewhere".
-- Changes against the previous pin (`16ac2192`, 2026-11-29), with their decisions:
+- Changes against the previous pin (`dd5d9465`, 2026-11-29), with their decisions:
+  - **Active users in the admin user overview**
+    ([backend#3196](https://github.com/aura-historia/backend/issues/3196),
+    [#1440](https://github.com/aura-historia/webapp/issues/1440)): `getAdminUserOverview` gains a
+    required `activity` part (`AdminUserActivityData`): `active` and `activeByTier`
+    (`AdminActiveUsersData`, `AdminActiveUsersByTierData`) count the users active today and in the
+    last 7 and 30 days. A user is active on a day when a request was authenticated as them (web
+    app session or any Aura access token, including integrations acting for them). The windows are UTC
+    calendar days ending with the read's day, today included, not the 24, 168 and 720 hours of the
+    other parts; only each user's last active day is stored, so it is a snapshot, not a history.
+    Additive; `schemaVersion` stays `1`. Decisions: `mapToAdminUserOverview` maps it as
+    `activity` with the day windows (`AdminDayWindowCounts`: `today`, `last7Days`, `last30Days`) and
+    fails closed, like the other parts, on a missing part or tier, negative or non-integer counts,
+    a shorter window counting more than a longer one, tiers that do not add up to `active` in every
+    window, and `active.last30Days` above `accounts.total`. Users · Statistics shows it as the
+    "Active users" block: the three windows with their share of all users, the windows per tier and
+    the 30-day share of each tier, each day window labelled as UTC days. Until recording has run
+    7 and 30 days, those windows undercount; the page does not say so. Release this webapp with or
+    after a backend that serves this capture: an older one sends no `activity`, and the page then
+    shows its error.
+- The MCP tool snapshot of the `21d23513` commit is unchanged (`--check` passed), so it was not
+  re-synced.
+- Changes adopted with the `dd5d9465` capture (against `16ac2192`, 2026-11-29), with their decisions:
   - **Admin user, saved-search and watchlist overviews**
     ([backend#3192](https://github.com/aura-historia/backend/issues/3192),
     [#1413](https://github.com/aura-historia/webapp/issues/1413)): new
