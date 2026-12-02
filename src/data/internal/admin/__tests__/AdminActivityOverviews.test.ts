@@ -41,6 +41,24 @@ describe("mapToAdminUserOverview", () => {
         ).toBe(accounts.total);
     });
 
+    it("maps active users by UTC day, overall and per tier", () => {
+        const { activity } = mapToAdminUserOverview(userOverviewFixture);
+
+        expect(activity.active).toEqual({ today: 412, last7Days: 1986, last30Days: 4870 });
+        expect(activity.activeByTier.pro).toEqual({ today: 41, last7Days: 198, last30Days: 402 });
+        expect(activity.activeByTier.ultimate.last30Days).toBe(81);
+    });
+
+    it("accepts a fresh recording where nobody has been active yet", () => {
+        const none = { today: 0, last7Days: 0, last30Days: 0 };
+        const { activity } = mapToAdminUserOverview({
+            ...userOverviewFixture,
+            activity: { active: none, activeByTier: { free: none, pro: none, ultimate: none } },
+        });
+
+        expect(activity.active).toEqual(none);
+    });
+
     it("keeps each app's verified host beside its self-chosen name, in the API's order", () => {
         const { integrations } = mapToAdminUserOverview(userOverviewFixture);
 
@@ -72,6 +90,96 @@ describe("mapToAdminUserOverview", () => {
                     ...userOverviewFixture.accounts,
                     signups: { last24Hours: 9, last7Days: 3, last30Days: 30 },
                 },
+            },
+        ],
+        ["a missing activity part", { ...userOverviewFixture, activity: undefined }],
+        [
+            "activity without its tiers",
+            {
+                ...userOverviewFixture,
+                activity: { active: userOverviewFixture.activity.active },
+            },
+        ],
+        [
+            "activity missing a tier",
+            {
+                ...userOverviewFixture,
+                activity: {
+                    ...userOverviewFixture.activity,
+                    activeByTier: {
+                        free: userOverviewFixture.activity.activeByTier.free,
+                        pro: userOverviewFixture.activity.activeByTier.pro,
+                    },
+                },
+            },
+        ],
+        [
+            "a negative active count",
+            {
+                ...userOverviewFixture,
+                activity: {
+                    active: { today: -1, last7Days: 1986, last30Days: 4870 },
+                    activeByTier: {
+                        ...userOverviewFixture.activity.activeByTier,
+                        free: { today: -42, last7Days: 1727, last30Days: 4387 },
+                    },
+                },
+            },
+        ],
+        [
+            "a fractional active count",
+            {
+                ...userOverviewFixture,
+                activity: {
+                    ...userOverviewFixture.activity,
+                    active: { today: 412.5, last7Days: 1986, last30Days: 4870 },
+                },
+            },
+        ],
+        [
+            "more users active today than in the last 7 days",
+            {
+                ...userOverviewFixture,
+                activity: {
+                    active: { today: 2000, last7Days: 1986, last30Days: 4870 },
+                    activeByTier: {
+                        ...userOverviewFixture.activity.activeByTier,
+                        free: { today: 1939, last7Days: 1727, last30Days: 4387 },
+                    },
+                },
+            },
+        ],
+        [
+            "a tier active in 7 days but fewer in 30",
+            {
+                ...userOverviewFixture,
+                activity: {
+                    ...userOverviewFixture.activity,
+                    activeByTier: {
+                        ...userOverviewFixture.activity.activeByTier,
+                        ultimate: { today: 20, last7Days: 61, last30Days: 60 },
+                    },
+                },
+            },
+        ],
+        [
+            "tiers that do not add up to all active users",
+            {
+                ...userOverviewFixture,
+                activity: {
+                    ...userOverviewFixture.activity,
+                    activeByTier: {
+                        ...userOverviewFixture.activity.activeByTier,
+                        pro: { today: 41, last7Days: 199, last30Days: 402 },
+                    },
+                },
+            },
+        ],
+        [
+            "more users active in 30 days than there are users",
+            {
+                ...userOverviewFixture,
+                accounts: { ...userOverviewFixture.accounts, total: 4869 },
             },
         ],
         [

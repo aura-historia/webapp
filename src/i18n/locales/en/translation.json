@@ -7724,6 +7724,28 @@
       "byTier": "By tier",
       "signups": "Sign-ups",
       "signupsMeta": "Accounts created",
+      "active": {
+        "title": "Active users",
+        "lead": "Users with a signed-in request on a calendar day in UTC: in the web app, or through an access token or a connected app acting for them. Each window ends with today and includes it, unlike the hour windows elsewhere on this page.",
+        "tiles": {
+          "today": "Today · UTC",
+          "last7Days": "Last 7 UTC days",
+          "last30Days": "Last 30 UTC days"
+        },
+        "ofAllUsers": "{{percent}} of all users",
+        "windows": {
+          "today": "Today",
+          "last7Days": "7 days",
+          "last30Days": "30 days"
+        },
+        "byTier": "Active by tier",
+        "byTierMeta": "Active users · UTC days",
+        "tierColumn": "Tier",
+        "byTierNote": "The tiers add up to all active users in each window.",
+        "last30DaysByTier": "Active in the last 30 days",
+        "recording": "Recording started recently.",
+        "recordingNote": "Only each user’s last active day is stored, from the release that began recording it. Until 30 days have passed, the 7- and 30-day figures undercount, and users not back since then count in no window."
+      },
       "consent": "Newsletter consent",
       "consentSplit": "Consent",
       "consentNote": "The consent stored with the account. It does not prove the email provider will deliver.",

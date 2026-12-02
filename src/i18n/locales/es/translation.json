@@ -7724,6 +7724,28 @@
       "byTier": "Por plan",
       "signups": "Registros",
       "signupsMeta": "Cuentas creadas",
+      "active": {
+        "title": "Usuarios activos",
+        "lead": "Usuarios con una solicitud con sesión iniciada en un día natural en UTC: en la aplicación web, o mediante un token de acceso o una aplicación conectada que actúa en su nombre. Cada ventana termina hoy y lo incluye, a diferencia de las ventanas en horas del resto de esta página.",
+        "tiles": {
+          "today": "Hoy · UTC",
+          "last7Days": "Últimos 7 días UTC",
+          "last30Days": "Últimos 30 días UTC"
+        },
+        "ofAllUsers": "{{percent}} de todos los usuarios",
+        "windows": {
+          "today": "Hoy",
+          "last7Days": "7 días",
+          "last30Days": "30 días"
+        },
+        "byTier": "Activos por plan",
+        "byTierMeta": "Usuarios activos · días UTC",
+        "tierColumn": "Plan",
+        "byTierNote": "Los planes suman todos los usuarios activos en cada ventana.",
+        "last30DaysByTier": "Activos en los últimos 30 días",
+        "recording": "El registro empezó hace poco.",
+        "recordingNote": "Solo se guarda el último día activo de cada usuario, desde la versión que empezó a registrarlo. Hasta que pasen 30 días, las cifras de 7 y 30 días se quedan cortas, y los usuarios que no han vuelto desde entonces no cuentan en ninguna ventana."
+      },
       "consent": "Consentimiento para el boletín",
       "consentSplit": "Consentimiento",
       "consentNote": "El consentimiento guardado en la cuenta. No garantiza que el proveedor de correo entregue los mensajes.",

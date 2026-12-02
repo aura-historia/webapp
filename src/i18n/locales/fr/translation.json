@@ -7724,6 +7724,28 @@
       "byTier": "Par formule",
       "signups": "Inscriptions",
       "signupsMeta": "Comptes créés",
+      "active": {
+        "title": "Utilisateurs actifs",
+        "lead": "Utilisateurs ayant fait une requête authentifiée lors d’un jour calendaire en UTC : dans l’application web, ou via un jeton d’accès ou une application connectée agissant pour eux. Chaque fenêtre se termine aujourd’hui et l’inclut, contrairement aux fenêtres en heures ailleurs sur cette page.",
+        "tiles": {
+          "today": "Aujourd’hui · UTC",
+          "last7Days": "7 derniers jours UTC",
+          "last30Days": "30 derniers jours UTC"
+        },
+        "ofAllUsers": "{{percent}} de tous les utilisateurs",
+        "windows": {
+          "today": "Aujourd’hui",
+          "last7Days": "7 jours",
+          "last30Days": "30 jours"
+        },
+        "byTier": "Actifs par formule",
+        "byTierMeta": "Utilisateurs actifs · jours UTC",
+        "tierColumn": "Formule",
+        "byTierNote": "Les formules additionnées donnent tous les utilisateurs actifs de chaque fenêtre.",
+        "last30DaysByTier": "Actifs ces 30 derniers jours",
+        "recording": "L’enregistrement a commencé récemment.",
+        "recordingNote": "Seul le dernier jour d’activité de chaque utilisateur est conservé, depuis la version qui a commencé à l’enregistrer. Tant que 30 jours ne se sont pas écoulés, les chiffres sur 7 et 30 jours sont sous-estimés, et les utilisateurs non revenus depuis ne comptent dans aucune fenêtre."
+      },
       "consent": "Consentement à la newsletter",
       "consentSplit": "Consentement",
       "consentNote": "Le consentement enregistré sur le compte. Il ne garantit pas la remise par le fournisseur d’e-mails.",

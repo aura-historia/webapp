@@ -1,7 +1,11 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { ADMIN_TIER_KEYS, type AdminTierKey } from "@/data/internal/admin/AdminStatistics.ts";
+import {
+    ADMIN_DAY_WINDOW_KEYS,
+    ADMIN_TIER_KEYS,
+    type AdminTierKey,
+} from "@/data/internal/admin/AdminStatistics.ts";
 import type {
     AdminIntegrationUsers,
     AdminUserOverview,
@@ -149,6 +153,91 @@ function AccountsBlock({
                         figures={windowFigures(accounts.signups, format, (key) =>
                             t(`adminStatistics.windowsIn.${key}`),
                         )}
+                    />
+                </AdminStatPanel>
+            </div>
+        </AdminStatisticsBlock>
+    );
+}
+
+/**
+ * Active users by UTC calendar day (today, 7 and 30 days, today included); every other block on
+ * the page counts hours before the read, so these windows are labelled as UTC days throughout.
+ */
+function ActivityBlock({
+    overview,
+    format,
+}: {
+    readonly overview: AdminUserOverview;
+    readonly format: StatisticsFormat;
+}) {
+    const { t } = useTranslation();
+    const { active, activeByTier } = overview.activity;
+    const total = overview.accounts.total;
+    const byTier = overview.accounts.byTier;
+    return (
+        <AdminStatisticsBlock
+            id="active"
+            title={t("adminStatistics.users.active.title")}
+            tags={<AdminLiveTag />}
+        >
+            <p className="-mt-1 text-meta leading-normal text-ink-secondary">
+                {t("adminStatistics.users.active.lead")}
+            </p>
+            <AdminStatTiles
+                label={t("adminStatistics.users.active.title")}
+                desktopColumns={3}
+                leadSpans
+                tiles={ADMIN_DAY_WINDOW_KEYS.map((key) => ({
+                    id: key,
+                    label: t(`adminStatistics.users.active.tiles.${key}`),
+                    value: format.count(active[key]),
+                    detail: t("adminStatistics.users.active.ofAllUsers", {
+                        percent: format.percent(shareOf(active[key], total)),
+                    }),
+                }))}
+            />
+            <AdminStatCallout attention note={t("adminStatistics.users.active.recordingNote")}>
+                {t("adminStatistics.users.active.recording")}
+            </AdminStatCallout>
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                <AdminStatPanel
+                    id="active-tier"
+                    title={t("adminStatistics.users.active.byTier")}
+                    meta={t("adminStatistics.users.active.byTierMeta")}
+                    note={t("adminStatistics.users.active.byTierNote")}
+                >
+                    <AdminWindowTable
+                        label={t("adminStatistics.users.active.byTierMeta")}
+                        firstColumn={t("adminStatistics.users.active.tierColumn")}
+                        format={format}
+                        columns={ADMIN_DAY_WINDOW_KEYS.map((key) => ({
+                            key,
+                            label: t(`adminStatistics.users.active.windows.${key}`),
+                        }))}
+                        rows={ADMIN_TIER_KEYS.map((key) => ({
+                            id: key,
+                            label: t(`adminOverview.users.tiers.${key}`),
+                            windows: activeByTier[key],
+                        }))}
+                    />
+                </AdminStatPanel>
+                <AdminStatPanel
+                    id="active-tier-share"
+                    title={t("adminStatistics.users.active.last30DaysByTier")}
+                    meta={t("adminStatistics.users.shareOfTier")}
+                >
+                    <AdminShareList
+                        label={t("adminStatistics.users.active.last30DaysByTier")}
+                        rows={ADMIN_TIER_KEYS.map((key) => ({
+                            id: key,
+                            label: t(`adminOverview.users.tiers.${key}`),
+                            value: format.count(activeByTier[key].last30Days),
+                            percent: format.percent(
+                                shareOf(activeByTier[key].last30Days, byTier[key]),
+                            ),
+                            share: shareOf(activeByTier[key].last30Days, byTier[key]),
+                        }))}
                     />
                 </AdminStatPanel>
             </div>
@@ -806,6 +895,7 @@ export function AdminUserStatisticsPage({ language }: { readonly language: strin
         content = (
             <div className="flex flex-col gap-14 md:gap-[72px]">
                 <AccountsBlock accounts={state.data.accounts} format={format} />
+                <ActivityBlock overview={state.data} format={format} />
                 <ConsentBlock overview={state.data} format={format} />
                 <EngagementBlock overview={state.data} format={format} />
                 <IntegrationsBlock integrations={state.data.integrations} format={format} />

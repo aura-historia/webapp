@@ -3486,7 +3486,8 @@ export const getAdminUserOverviewQueryKey = (options?: Options<GetAdminUserOverv
  * exact**, read from one PostgreSQL snapshot on every request. Responses contain no PII or
  * secrets and always use `Cache-Control: no-store`.
  *
- * Windows count the 24, 168 and 720 hours before the read. Email-only newsletter
+ * Windows count the 24, 168 and 720 hours before the read; `activity` counts UTC days
+ * instead, since only the last active day is stored. Email-only newsletter
  * subscribers are no Users and are not counted. Deleted accounts are no longer Users;
  * `deletions` counts them from their identity-provider deletion records.
  *
