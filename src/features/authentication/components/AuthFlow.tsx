@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { AuthStepFocusContext } from "@/features/authentication/components/authStepFocus.ts";
 import { SignInForm } from "@/features/authentication/components/SignInForm.tsx";
 import { SignUpForm } from "@/features/authentication/components/SignUpForm.tsx";
@@ -30,18 +30,30 @@ type AuthFlowProps = {
     readonly onComplete: () => void;
 };
 
-export function AuthFlow({ step, onStepChange, onComplete, locale, redirect }: AuthFlowProps) {
+export function AuthFlow({
+    step,
+    onStepChange: requestStep,
+    onComplete,
+    locale,
+    redirect,
+}: AuthFlowProps) {
     // Stored between sign-up and confirm steps so we can auto-sign-in after confirm
     const [pendingEmail, setPendingEmail] = useState(getStoredPendingEmail);
     const [pendingPassword, setPendingPassword] = useState("");
-    // Set after the first render: every step header mounted later takes focus.
-    const flowStarted = useRef(false);
-    useEffect(() => {
-        flowStarted.current = true;
-    }, []);
+    // Set when the reader moves to another step: every step header mounted after that takes focus.
+    // State rather than a mount effect, so a remount (Strict Mode, a hydration retry) never counts.
+    const [stepChanged, setStepChanged] = useState(false);
+    const stepFocus = useMemo(
+        () => ({ stepChanged, markStepChange: () => setStepChanged(true) }),
+        [stepChanged],
+    );
+    const onStepChange = (next: AuthStep) => {
+        setStepChanged(true);
+        requestStep(next);
+    };
 
     return (
-        <AuthStepFocusContext.Provider value={flowStarted}>
+        <AuthStepFocusContext.Provider value={stepFocus}>
             <div className="w-full">
                 {step === "sign-in" && (
                     <SignInForm

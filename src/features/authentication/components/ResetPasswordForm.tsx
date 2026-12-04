@@ -24,6 +24,7 @@ import {
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { CODE_LENGTH, CodeInput } from "@/features/authentication/components/CodeInput.tsx";
 import { PasswordInput } from "@/components/common/PasswordInput.tsx";
+import { useMarkAuthStepChange } from "@/features/authentication/components/authStepFocus.ts";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
@@ -222,6 +223,7 @@ export function ResetPasswordForm({ onSwitchToSignIn, onSuccess }: ResetPassword
     const { t } = useTranslation();
     const [step, setStep] = useState<"request" | "confirm">("request");
     const [email, setEmail] = useState("");
+    const markStepChange = useMarkAuthStepChange();
 
     const reqSchema = requestSchema(t);
 
@@ -236,6 +238,7 @@ export function ResetPasswordForm({ onSwitchToSignIn, onSuccess }: ResetPassword
             const email = normalizeEmail(data.email);
             await resetPassword({ username: email });
             setEmail(email);
+            markStepChange();
             setStep("confirm");
         } catch (err) {
             const message = getAuthErrorMessage(err, t);

@@ -17,12 +17,14 @@ type AuthFormHeaderProps = {
  * the new step.
  */
 export function AuthFormHeader({ eyebrow, titleKey, lead }: AuthFormHeaderProps) {
-    const flowStarted = useContext(AuthStepFocusContext);
+    // Read once, as the header mounts: a header already on screen never takes focus later.
+    const stepChanged = useContext(AuthStepFocusContext)?.stepChanged ?? false;
+    const openedByStepChange = useRef(stepChanged);
     const headingRef = useRef<HTMLHeadingElement>(null);
 
     useEffect(() => {
-        if (flowStarted?.current) headingRef.current?.focus();
-    }, [flowStarted]);
+        if (openedByStepChange.current) headingRef.current?.focus();
+    }, []);
 
     return (
         <header className="flex flex-col gap-3">

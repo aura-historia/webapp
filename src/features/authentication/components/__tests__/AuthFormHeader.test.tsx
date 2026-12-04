@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import { AuthFormHeader } from "../AuthFormHeader";
 import { AuthStepFocusContext } from "../authStepFocus";
 
-function renderHeader(flowStarted: boolean) {
+function renderHeader(stepChanged: boolean) {
     return render(
-        <AuthStepFocusContext.Provider value={{ current: flowStarted }}>
+        <AuthStepFocusContext.Provider value={{ stepChanged, markStepChange: () => {} }}>
             <AuthFormHeader eyebrow="Step" titleKey="auth.signIn.title" lead="Lead" />
         </AuthStepFocusContext.Provider>,
     );
