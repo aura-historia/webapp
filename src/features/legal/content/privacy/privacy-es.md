@@ -56,6 +56,8 @@ El tratamiento sirve a las siguientes finalidades:
 - seguridad informática, prevención de abusos y detección de ataques
 - análisis de errores, estabilidad y rendimiento
 
+**Imágenes de proveedores:** Por regla general, no servimos las imágenes de los anuncios a través de nuestros propios servidores. Cuando se muestra una imagen, su navegador la obtiene directamente del servidor del comerciante, casa de subastas u otro proveedor correspondiente. Por razones técnicas, dicho proveedor recibe su dirección IP, información del navegador o del agente de usuario y la dirección de nuestro sitio web, pero no la página que está consultando ni su búsqueda. Los proveedores pueden estar establecidos fuera de la Unión Europea o del Espacio Económico Europeo. No tenemos influencia sobre el tratamiento que realiza el proveedor; este se rige por su propia información sobre privacidad.
+
 **Bases jurídicas:**
 
 - **Art. 6 apdo. 1 letra f RGPD** – interés legítimo en el funcionamiento seguro y correcto de nuestro sitio web y sistemas
@@ -312,6 +314,7 @@ Utilizamos proveedores de servicios e infraestructura externos. Los datos person
 - **Google** – si utiliza Google Analytics, Google Maps o el inicio de sesión con Google
 - **Meta/Facebook** – si utiliza el inicio de sesión con Facebook
 - **aplicaciones que usted mismo conecta, como asistentes de IA** – para los datos y resultados a los que les permite acceder; sus proveedores los tratan conforme a sus propias políticas de privacidad
+- **comerciantes, casas de subastas y otros proveedores** – cuyas imágenes su navegador carga directamente desde sus servidores al mostrar anuncios (véase la sección 3)
 - **otros proveedores técnicos, jurídicos, fiscales u organizativos** – cuando sea necesario para operaciones, soporte, seguridad, cumplimiento o ejecución de reclamaciones
 - **autoridades, tribunales y terceros** – cuando estemos legalmente obligados a ello o sea necesario para hacer valer derechos legales
 
@@ -389,4 +392,4 @@ Podemos adaptar estas notas de privacidad cuando sea necesario por cambios legal
 
 ---
 
-_Estado: 18.11.2026_
+_Estado: 04.12.2026_

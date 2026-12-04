@@ -56,6 +56,8 @@ The processing serves the following purposes:
 - IT security, abuse prevention, and attack detection
 - error analysis, stability, and performance
 
+**Images from providers:** As a rule, we do not deliver listing images through our own servers. When an image is displayed, your browser retrieves it directly from the server of the respective dealer, auction house, or other provider. For technical reasons, that provider receives your IP address, browser or user-agent information, and the address of our website, but not the page you are viewing or your search query. Providers may be established outside the European Union or the European Economic Area. We have no influence on the processing by the provider; it is governed by the provider's own privacy notices.
+
 **Legal bases:**
 
 - **Art. 6 para. 1 lit. f GDPR** – legitimate interest in the secure and functional operation of our website and systems
@@ -312,6 +314,7 @@ We use external service providers and infrastructure providers. Personal data ma
 - **Google** – if you use Google Analytics, Google Maps, or Google sign-in
 - **Meta/Facebook** – if you use Facebook sign-in
 - **applications you connect yourself, such as AI assistants** – for the data and results you allow them to access; their providers process these under their own privacy policies
+- **dealers, auction houses, and other providers** – whose images your browser loads directly from their servers when listings are displayed (see section 3)
 - **additional technical, legal, tax, or organizational service providers** – where required for operations, support, security, compliance, or the enforcement of claims
 - **authorities, courts, and third parties** – where we are legally obliged to do so or where this is necessary to enforce legal claims
 
@@ -389,4 +392,4 @@ We may adapt these privacy notices where this becomes necessary due to legal, te
 
 ---
 
-_Status: 18 November 2026_
+_Status: 4 December 2026_

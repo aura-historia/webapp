@@ -56,6 +56,8 @@ Le traitement poursuit les finalités suivantes :
 - sécurité informatique, prévention des abus et détection des attaques
 - analyse des erreurs, stabilité et performance
 
+**Images des fournisseurs :** En règle générale, nous ne diffusons pas les images des annonces depuis nos propres serveurs. Lorsqu’une image est affichée, votre navigateur la récupère directement sur le serveur du marchand, de la maison de ventes ou de l’autre fournisseur concerné. Pour des raisons techniques, ce fournisseur reçoit votre adresse IP, des informations sur votre navigateur ou votre agent utilisateur ainsi que l’adresse de notre site web, mais pas la page consultée ni votre recherche. Les fournisseurs peuvent être établis en dehors de l’Union européenne ou de l’Espace économique européen. Nous n’avons aucune influence sur le traitement effectué par le fournisseur ; celui-ci est régi par ses propres informations sur la protection des données.
+
 **Bases juridiques :**
 
 - **Art. 6, par. 1, point f RGPD** – intérêt légitime à l’exploitation sûre et fonctionnelle de notre site web et de nos systèmes
@@ -312,6 +314,7 @@ Nous faisons appel à des prestataires de services et d’infrastructure externe
 - **Google** – si vous utilisez Google Analytics, Google Maps ou la connexion Google
 - **Meta/Facebook** – si vous utilisez la connexion Facebook
 - **les applications que vous connectez vous-même, comme les assistants IA** – pour les données et résultats auxquels vous leur donnez accès ; leurs fournisseurs les traitent conformément à leurs propres politiques de confidentialité
+- **marchands, maisons de ventes et autres fournisseurs** – dont votre navigateur charge les images directement depuis leurs serveurs lors de l’affichage des annonces (voir la section 3)
 - **d’autres prestataires techniques, juridiques, fiscaux ou organisationnels** – lorsque cela est nécessaire pour l’exploitation, l’assistance, la sécurité, la conformité ou la défense de droits
 - **autorités, juridictions et tiers** – lorsque nous y sommes légalement tenus ou lorsque cela est nécessaire à la défense de droits en justice
 
@@ -389,4 +392,4 @@ Nous pouvons adapter les présentes notices de confidentialité lorsque cela dev
 
 ---
 
-_État : 18.11.2026_
+_État : 04.12.2026_

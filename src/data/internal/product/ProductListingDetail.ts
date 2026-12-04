@@ -26,7 +26,6 @@ import {
     mapListingLifecycle,
     mapListingLot,
     mapListingPricingAmounts,
-    mapListingUrl,
     mapListingViewLink,
     type ListingAvailability,
     type ListingAuctionSummary,
@@ -38,6 +37,7 @@ import {
     type ListingPricing,
     type ListingViewLink,
 } from "@/data/internal/product/ProductListingDomain.ts";
+import { parseHttpUrl } from "@/lib/httpUrl.ts";
 
 export type ProductListingDetail = {
     readonly productListingId: string;
@@ -105,7 +105,7 @@ export function mapToProductListingDetail(
         valuation: pricing.valuation,
         availability: mapListingAvailability(item.availability),
         lifecycle: mapListingLifecycle(item.lifecycle),
-        url: mapListingUrl(item.url),
+        url: parseHttpUrl(item.url),
         viewLink: mapListingViewLink(item.viewLink),
         images: mapListingImages(item.images, item.contentPolicy),
         contentPolicy: mapListingContentPolicy(item.contentPolicy),

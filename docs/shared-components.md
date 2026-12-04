@@ -112,6 +112,7 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet: `
 | --- | --- | --- |
 | `CONTACT_EMAIL` | `src/lib/contact.ts` | The public contact address. |
 | `outboundLinkRel(affiliate)` | `src/lib/ui/outboundLinkRel.ts` | The `rel` of a link to a provider's site. |
+| `parseHttpUrl` | `src/lib/httpUrl.ts` | Parse a provider or other third-party URL in a DTO mapper before it can reach an `href` or `src`; any scheme but `http:`/`https:` becomes `undefined`. |
 | `isImeConfirm` | `src/lib/ui/imeComposition.ts` | Return early from an Enter handler while it confirms an IME composition. |
 | `keepTouchKeyboardClosed`, `hasFinePointer` | `src/lib/ui/touchKeyboard.ts` | `onOpenAutoFocus` for dialogs whose first field is a text input. |
 | `ApiRequestError`, `isIndefiniteStatus`, `apiErrorCode`, `apiErrorField` | `src/lib/api/apiRequestError.ts` | The error a mutation hook throws: a translated message, the status and code, never the API body. |

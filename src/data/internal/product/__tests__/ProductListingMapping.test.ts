@@ -15,6 +15,7 @@ import {
     mapPersonalizedProductListingSummary,
 } from "../ProductListing.ts";
 import { mapToProductListingDetail } from "../ProductListingDetail.ts";
+import { mapListingImages } from "../ProductListingDomain.ts";
 
 const source = {
     listingSourceId: "ls_opaque:01",
@@ -237,6 +238,23 @@ describe("ProductListing mappers", () => {
         );
 
         expect(summary.viewLink).toBeUndefined();
+    });
+
+    it("drops provider links and images with a scheme other than http or https", () => {
+        const summary = mapPersonalizedProductListingSummary(
+            personalized({
+                ...baseSummary,
+                url: "javascript:alert(1)",
+                viewLink: { url: "data:text/html,unsafe", affiliate: false },
+            }),
+            "en-US",
+        );
+
+        expect(summary.url).toBeUndefined();
+        expect(summary.viewLink).toBeUndefined();
+        expect(mapListingImages([{ url: "javascript:alert(1)" }], { decision: "ALLOWED" })).toEqual(
+            [{ url: undefined, prohibitedContentType: "NONE" }],
+        );
     });
 
     it("keeps ON_REQUEST distinct from missing price", () => {

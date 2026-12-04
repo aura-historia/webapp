@@ -46,6 +46,19 @@ describe("mapPublicListingSource", () => {
         expect(source.viewLink).toBeUndefined();
     });
 
+    it("drops an image, url or view link with a scheme other than http or https", () => {
+        const source = mapPublicListingSource({
+            ...base,
+            image: "data:image/svg+xml,unsafe",
+            url: "javascript:alert(1)",
+            viewLink: { url: "javascript:alert(1)", affiliate: true },
+        });
+
+        expect(source.image).toBeUndefined();
+        expect(source.url).toBeUndefined();
+        expect(source.viewLink).toBeUndefined();
+    });
+
     it("leaves both links absent for a source without a website", () => {
         const source = mapPublicListingSource(base);
 

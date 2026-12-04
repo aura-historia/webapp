@@ -61,3 +61,31 @@ its `keepWhen` / `dropWhen` rubric before changing code, and treat an empty resu
 pattern", not as "follows the guides". A full audit reads the discipline guides against the code; the
 one from November 2026 is tracked in [#1344](https://github.com/aura-historia/webapp/issues/1344) and
 its child issues.
+
+## Security headers
+
+`SECURITY_HEADERS` in `src/lib/server/securityHeaders.ts` is the site-wide set. `src/server.ts` adds
+it to Worker-rendered responses; the `/*` rule in `public/_headers` gives prerendered pages and static
+files the same lines, and a test keeps the two equal. Change them together.
+
+- **Framing:** `frame-ancestors 'self' https://admin.shopify.com https://*.myshopify.com` on every
+  route, and no `X-Frame-Options`, which cannot name Shopify. The embedded Shopify app runs on its own
+  origin and opens the OAuth consent page at the top level, but a framing error was seen in the
+  embedded flow before, so the allowance stays until the flow is shown to work without it. Narrowing
+  it to the routes Shopify embeds is tracked in [#1427](https://github.com/aura-historia/webapp/issues/1427).
+- **HSTS:** `max-age=31536000; includeSubDomains`. For a year after a visit, browsers open
+  `aura-historia.com` and every subdomain only over HTTPS and allow no click-through on certificate
+  errors. This does not pin a certificate: a fixed or renewed certificate works at once. The rule it
+  sets is that every hostname under the domain serves valid HTTPS, including a new subdomain from its
+  first day (for example one created for an email, status or marketing tool) and any local development
+  hostname. Links and images on other hosts are not affected. `preload` is a separate decision:
+  leaving the browsers' preload list takes months.
+- **Referrer:** `strict-origin-when-cross-origin`, the browser default. A response may set a stricter
+  policy itself (the OAuth broker and newsletter confirmation use `no-referrer`); the Worker keeps it.
+  Do not put `no-referrer` on dealer or listing images: it hides nothing that matters for privacy
+  (the IP address is sent either way) and can get past a dealer's referrer-based hotlink protection,
+  which copyright treats as circumvention ([#1427](https://github.com/aura-historia/webapp/issues/1427)).
+- **Permissions:** `camera=(), microphone=(), geolocation=(self)`. Search asks for the location; add
+  a feature here before code starts using it.
+- **Not yet:** a script-restricting Content Security Policy and COOP are tracked in #1427; test
+  `/oauth/authorize` before adding COOP.

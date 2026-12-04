@@ -1,6 +1,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { UserPreferencesProvider, useUserPreferences } from "../useUserPreferences.tsx";
+import {
+    serializePreferencesCookie,
+    UserPreferencesProvider,
+    useUserPreferences,
+} from "../useUserPreferences.tsx";
 import { googleAnalytics } from "@/lib/tracking/googleAnalytics.ts";
 import type React from "react";
 import { renderToString } from "react-dom/server";
@@ -107,6 +111,31 @@ describe("useUserPreferences", () => {
         });
 
         expect(document.cookie).toContain("user-preferences");
+    });
+
+    it("marks the fallback cookie Secure on HTTPS and keeps SameSite=Lax", () => {
+        expect(serializePreferencesCookie("v", true)).toBe(
+            "user-preferences=v; path=/; max-age=31536000; SameSite=Lax; Secure",
+        );
+        expect(serializePreferencesCookie("v", false)).not.toContain("Secure");
+    });
+
+    it("sets the cookie through the Cookie Store API with SameSite=Lax when available", async () => {
+        const set = vi.fn().mockResolvedValue(undefined);
+        vi.stubGlobal("cookieStore", { set });
+        try {
+            const { result } = renderHook(() => useUserPreferences(), { wrapper });
+
+            await act(async () => {
+                result.current.updatePreferences({ trackingConsent: true });
+            });
+
+            expect(set).toHaveBeenCalledWith(
+                expect.objectContaining({ name: "user-preferences", path: "/", sameSite: "lax" }),
+            );
+        } finally {
+            vi.unstubAllGlobals();
+        }
     });
 
     it("should initialise with initialPreferences overriding defaults", () => {
