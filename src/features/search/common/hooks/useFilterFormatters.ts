@@ -12,21 +12,27 @@ export function getDateLocale(language: string): Locale {
     return DATE_LOCALES[language.slice(0, 2)] ?? enGB;
 }
 
-/** Medium dates in the page language ("14 Nov 2026") and one- or two-sided date ranges. */
+/** Date styles: medium ("14 Nov 2026") for chips and fields, short ("14/11/2026") for headings. */
+export type DateFilterStyle = "medium" | "short";
+
+const DATE_PATTERNS: Record<DateFilterStyle, string> = { medium: "PP", short: "P" };
+
+/** Dates in the page language and one- or two-sided date ranges, medium unless asked short. */
 export function useDateFilterFormat() {
     const { t, i18n } = useTranslation();
     const dateLocale = useMemo(() => getDateLocale(i18n.language), [i18n.language]);
 
     const formatDate = useCallback(
-        (date: Date) => format(date, "PP", { locale: dateLocale }),
+        (date: Date, style: DateFilterStyle = "medium") =>
+            format(date, DATE_PATTERNS[style], { locale: dateLocale }),
         [dateLocale],
     );
 
     const formatDateRange = useCallback(
-        (from?: Date, to?: Date) => {
-            if (from && to) return `${formatDate(from)} – ${formatDate(to)}`;
-            if (from) return t("search.filter.dateFromValue", { date: formatDate(from) });
-            if (to) return t("search.filter.dateToValue", { date: formatDate(to) });
+        (from?: Date, to?: Date, style: DateFilterStyle = "medium") => {
+            if (from && to) return `${formatDate(from, style)} – ${formatDate(to, style)}`;
+            if (from) return t("search.filter.dateFromValue", { date: formatDate(from, style) });
+            if (to) return t("search.filter.dateToValue", { date: formatDate(to, style) });
             return "";
         },
         [formatDate, t],
