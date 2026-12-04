@@ -51,6 +51,7 @@ import {
 import { serializeSearchParams } from "@/features/search/products/lib/searchValidation.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { cn } from "@/lib/utils.ts";
+import { isImeConfirm } from "@/lib/ui/imeComposition.ts";
 
 const EVERYWHERE = "everywhere";
 const CURRENT = "current";
@@ -373,6 +374,7 @@ export function RegionPlaces({
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+        if (isImeConfirm(event)) return;
         if (event.key === "ArrowDown") {
             event.preventDefault();
             setHighlighted((index) => Math.min(index + 1, suggestions.length - 1));
@@ -1086,7 +1088,7 @@ function RadiusField({
                         }}
                         onBlur={() => apply.flush()}
                         onKeyDown={(event) => {
-                            if (event.key === "Enter") {
+                            if (event.key === "Enter" && !isImeConfirm(event)) {
                                 event.preventDefault();
                                 apply.flush();
                             }
@@ -1129,7 +1131,7 @@ function RadiusField({
                 </span>
             </div>
             {error && (
-                <p id={errorId} role="alert" className={cn(MESSAGE_CLASS, "text-oxblood")}>
+                <p id={errorId} className={cn(MESSAGE_CLASS, "text-oxblood")}>
                     {t(`search.location.validation.${error}`, {
                         km: MAX_RADIUS_KILOMETRES,
                         miles: MAX_RADIUS_MILES,

@@ -171,7 +171,8 @@ export default function PartnerCustomIntegrationPage() {
             >
                 <div className="mx-auto grid w-full max-w-content items-center gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-[clamp(48px,6vw,96px)]">
                     <div className="flex flex-col gap-5 sm:gap-7">
-                        <nav aria-label={t("partnerProgram.customIntegrationPage.hero.breadcrumb")}>
+                        <nav aria-label={t("common.breadcrumb")}>
+                            {/* The slash is drawn by CSS with empty alt text, so it is not read out. */}
                             <ol className="flex flex-wrap items-center gap-2.5 font-mono text-kicker uppercase sm:text-eyebrow sm:tracking-[0.2em]">
                                 <li>
                                     <Link
@@ -186,11 +187,19 @@ export default function PartnerCustomIntegrationPage() {
                                         {t("partnerProgram.customIntegrationPage.hero.breadcrumb")}
                                     </Link>
                                 </li>
-                                <li aria-hidden="true" className="text-ink-muted">
-                                    /
-                                </li>
-                                <li aria-current="page" className="text-brass-light">
-                                    {t("partnerProgram.customIntegrationPage.hero.current")}
+                                <li className="flex items-center gap-2.5 before:text-ink-muted before:[content:'/'_/_'']">
+                                    <Link
+                                        to="/$lng/partner-program/custom-integration"
+                                        params={true}
+                                        from="/$lng"
+                                        aria-current="page"
+                                        className={cn(
+                                            "text-brass-light no-underline",
+                                            "focus-ring",
+                                        )}
+                                    >
+                                        {t("partnerProgram.customIntegrationPage.hero.current")}
+                                    </Link>
                                 </li>
                             </ol>
                         </nav>
@@ -1100,7 +1109,10 @@ function ProductRequestExample({
                             onClick={() => selectMode(tabMode)}
                             onKeyDown={onTabKeyDown}
                             className={cn(
-                                "inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 text-sm font-medium transition-colors sm:min-h-10 sm:gap-2 sm:px-3",
+                                "relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 text-sm font-medium transition-colors sm:min-h-10 sm:gap-2 sm:px-3",
+                                // The selected mark is a border, so it survives forced colours,
+                                // which drop the raised fill and its inset line.
+                                "after:absolute after:inset-x-3 after:-bottom-1 after:border-b-2 after:border-transparent aria-selected:after:border-ink",
                                 "focus-ring",
                                 isSelected
                                     ? "bg-surface-raised text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]"

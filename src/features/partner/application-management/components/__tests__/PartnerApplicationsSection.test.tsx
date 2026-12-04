@@ -424,7 +424,7 @@ describe("immutable application workflow", () => {
 
             const dialog = screen.getByRole("dialog", { name: "Neuer Antrag" });
             expect(within(dialog).getByRole("searchbox", { name: "Anbieter" })).toHaveValue("");
-            expect(within(dialog).getByRole("button", { name: SEND })).toBeDisabled();
+            expect(within(dialog).getByRole("button", { name: SEND })).toBeEnabled();
         });
 
         it("offers both kinds of application and applies for an existing provider by default", async () => {
@@ -438,7 +438,19 @@ describe("immutable application workflow", () => {
             expect(within(kinds).getByRole("radio", { name: PROPOSED_KIND })).not.toBeChecked();
             expect(within(dialog).getByRole("searchbox", { name: "Anbieter" })).toBeInTheDocument();
             expect(within(dialog).queryByLabelText("Name des Anbieters")).not.toBeInTheDocument();
-            expect(within(dialog).getByRole("button", { name: SEND })).toBeDisabled();
+            expect(within(dialog).getByRole("button", { name: SEND })).toBeEnabled();
+        });
+
+        it("focuses the provider search and explains the error when none is chosen", async () => {
+            await renderSection();
+            const dialog = await openCreateDialog();
+            await userEvent.click(within(dialog).getByRole("button", { name: SEND }));
+
+            const search = within(dialog).getByRole("searchbox", { name: "Anbieter" });
+            await waitFor(() => expect(search).toHaveFocus());
+            expect(search).toHaveAttribute("aria-invalid", "true");
+            expect(search).toHaveAccessibleDescription(/Dieses Feld ist erforderlich\./);
+            expect(mocks.create).not.toHaveBeenCalled();
         });
 
         it("lays out the proposal fields for a new provider", async () => {
@@ -529,9 +541,7 @@ describe("immutable application workflow", () => {
             await openProposalDialog();
             await fillRequiredProposal();
             await userEvent.click(screen.getByRole("button", { name: SEND }));
-            expect(await screen.findByRole("alert")).toHaveTextContent(
-                "Wählen Sie die Art des Anbieters aus.",
-            );
+            expect(await screen.findByText("Wählen Sie die Art des Anbieters aus.")).toBeVisible();
             expect(screen.getByRole("radio", { name: "Händler" })).toHaveFocus();
             expect(screen.getByRole("radio", { name: "Auktionshaus" })).toHaveAccessibleDescription(
                 /Wählen Sie die Art des Anbieters aus\./,
@@ -545,9 +555,7 @@ describe("immutable application workflow", () => {
             await userEvent.click(screen.getByRole("button", { name: SEND }));
             await waitFor(() => expect(screen.getByLabelText("Name des Anbieters")).toHaveFocus());
             expect(screen.getAllByText("Dieses Feld ist erforderlich.")).toHaveLength(2);
-            expect(screen.getByRole("alert")).toHaveTextContent(
-                "Wählen Sie die Art des Anbieters aus.",
-            );
+            expect(screen.getByText("Wählen Sie die Art des Anbieters aus.")).toBeVisible();
             expect(mocks.create).not.toHaveBeenCalled();
         });
 
@@ -566,12 +574,16 @@ describe("immutable application workflow", () => {
             await openProposalDialog();
             await fillRequiredProposal();
             await userEvent.click(screen.getByRole("button", { name: SEND }));
-            const legend = (await screen.findByRole("alert"))
+            const legend = (await screen.findByText("Wählen Sie die Art des Anbieters aus."))
                 .closest("fieldset")
                 ?.querySelector("legend");
             expect(legend).toHaveAttribute("data-error", "true");
             await userEvent.click(screen.getByRole("radio", { name: "Marktplatz" }));
-            await waitFor(() => expect(screen.queryByRole("alert")).not.toBeInTheDocument());
+            await waitFor(() =>
+                expect(
+                    screen.queryByText("Wählen Sie die Art des Anbieters aus."),
+                ).not.toBeInTheDocument(),
+            );
             expect(legend).toHaveAttribute("data-error", "false");
             expect(screen.getByRole("radio", { name: "Marktplatz" })).toHaveAccessibleDescription(
                 "Bietet anderen Verkäufern Raum für Festpreisangebote.",
@@ -596,7 +608,6 @@ describe("immutable application workflow", () => {
             await renderSection();
             const dialog = await openCreateDialog();
             await userEvent.click(screen.getByRole("radio", { name: EXISTING_KIND }));
-            expect(within(dialog).getByRole("button", { name: SEND })).toBeDisabled();
 
             await userEvent.type(screen.getByRole("searchbox", { name: "Anbieter" }), "Public");
             await act(async () => {
@@ -632,7 +643,6 @@ describe("immutable application workflow", () => {
             await userEvent.click(within(dialog).getByRole("button", { name: "Ändern" }));
 
             expect(screen.getByRole("searchbox", { name: "Anbieter" })).toHaveValue("");
-            expect(within(dialog).getByRole("button", { name: SEND })).toBeDisabled();
         });
     });
 });

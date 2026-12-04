@@ -75,7 +75,7 @@ export function SearchResults({
 
     if (isPending) {
         return (
-            <div className={RESULT_GRID_CLASS} role="status" aria-busy="true">
+            <div className={RESULT_GRID_CLASS} aria-busy="true">
                 <span className="sr-only">{t("search.messages.loading")}</span>
                 {SKELETON_IDS.map((id) => (
                     <SearchResultCardSkeleton key={id} />

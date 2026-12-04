@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Lock, RotateCcw } from "lucide-react";
+import { DrawerTitle } from "@/components/ui/drawer.tsx";
+import { ResponsivePopover } from "@/components/common/ResponsivePopover.tsx";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -36,12 +38,12 @@ export function FilterCard({
     disabled = false,
 }: FilterCardProps) {
     const [isOpen, setIsOpen] = useState(defaultOpen);
-    const { t } = useTranslation();
     const headingId = useId();
 
     return (
         <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-            <section aria-labelledby={headingId} className="border-t border-line">
+            {/* A fieldset named by its heading button groups the controls without adding a landmark. */}
+            <fieldset aria-labelledby={headingId} className="min-w-0 border-t border-line">
                 <div className="flex items-center gap-1">
                     <CollapsibleTrigger asChild>
                         <button
@@ -70,31 +72,7 @@ export function FilterCard({
                             />
                         </button>
                     </CollapsibleTrigger>
-                    {disabled && (
-                        <Tooltip>
-                            <TooltipTrigger asChild>
-                                <span className="inline-flex shrink-0 cursor-pointer">
-                                    <Lock aria-hidden="true" className="size-3.5 text-ink-muted" />
-                                    <span className="sr-only">
-                                        {t("searchFilter.upgradeRequired")}
-                                    </span>
-                                </span>
-                            </TooltipTrigger>
-                            <TooltipContent className="flex max-w-56 flex-col gap-1 text-center">
-                                <span>{t("searchFilter.upgradeRequired")}</span>
-                                <Link
-                                    to="/$lng"
-                                    hash="pricing"
-                                    className="font-medium underline underline-offset-2"
-                                    onClick={(e) => e.stopPropagation()}
-                                    params={true}
-                                    from="/$lng"
-                                >
-                                    {t("searchFilter.upgradeNow")}
-                                </Link>
-                            </TooltipContent>
-                        </Tooltip>
-                    )}
+                    {disabled && <LockedFilterInfo />}
                     {onReset && active && !disabled && (
                         <Tooltip>
                             <TooltipTrigger asChild>
@@ -127,7 +105,87 @@ export function FilterCard({
                         {children}
                     </div>
                 </CollapsibleContent>
-            </section>
+            </fieldset>
         </Collapsible>
+    );
+}
+
+/**
+ * The lock beside a plan-restricted group: a button that opens why the group is locked and the
+ * upgrade link, as a popover from 768px and a bottom sheet below (board "Search · Filter controls,
+ * locked group"). A hover tooltip could not hold a link keyboard users can reach.
+ */
+function LockedFilterInfo() {
+    const { t } = useTranslation();
+    const [open, setOpen] = useState(false);
+    const titleId = useId();
+
+    const trigger = (
+        <button
+            type="button"
+            aria-label={t("searchFilter.upgradeRequired")}
+            className={cn(
+                "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:text-ink",
+                "focus-ring",
+            )}
+        >
+            <Lock aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+        </button>
+    );
+
+    const upgradeLink = (
+        <Link
+            to="/$lng"
+            hash="pricing"
+            onClick={() => setOpen(false)}
+            params={true}
+            from="/$lng"
+            className={cn(
+                "self-start text-body-sm font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink",
+                "focus-ring",
+            )}
+        >
+            {t("searchFilter.upgradeNow")}
+        </Link>
+    );
+
+    return (
+        <ResponsivePopover
+            open={open}
+            onOpenChange={setOpen}
+            trigger={trigger}
+            popoverProps={{
+                "data-theme": "light",
+                align: "end",
+                sideOffset: 6,
+                role: "dialog",
+                "aria-labelledby": titleId,
+                className: "z-[70] flex w-60 flex-col gap-2 p-4",
+            }}
+            sheetProps={{
+                "data-theme": "light",
+                "aria-describedby": undefined,
+                className: "z-[70] rounded-t-[20px] border-0 bg-surface-raised text-ink",
+                overlayClassName: "z-[70]",
+            }}
+        >
+            {(mode) =>
+                mode === "popover" ? (
+                    <>
+                        <p id={titleId} className="text-body-sm font-medium text-ink">
+                            {t("searchFilter.upgradeRequired")}
+                        </p>
+                        {upgradeLink}
+                    </>
+                ) : (
+                    <div className="flex flex-col gap-3 px-5 pt-2 pb-6">
+                        <DrawerTitle className="text-body font-medium text-ink">
+                            {t("searchFilter.upgradeRequired")}
+                        </DrawerTitle>
+                        {upgradeLink}
+                    </div>
+                )
+            }
+        </ResponsivePopover>
     );
 }

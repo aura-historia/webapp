@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { TagInput } from "@/components/ui/tag-input.tsx";
@@ -123,6 +123,20 @@ describe("TagInput", () => {
         expect(onChange).not.toHaveBeenCalled();
         expect(input).toHaveValue("ab");
         expect(screen.getByText("Mindestens 3 Zeichen")).toBeInTheDocument();
+        expect(input).toHaveAttribute("aria-invalid", "true");
+        expect(input).toHaveAccessibleDescription("Mindestens 3 Zeichen");
+    });
+
+    it("does not add a tag on an Enter that confirms an IME composition", async () => {
+        const onChange = vi.fn();
+        render(<TagInput value={[]} onChange={onChange} />);
+        const input = screen.getByRole("textbox");
+        await userEvent.type(input, "東京");
+
+        fireEvent.keyDown(input, { key: "Enter", keyCode: 229 });
+
+        expect(onChange).not.toHaveBeenCalled();
+        expect(input).toHaveValue("東京");
     });
 
     it("clears the too-short message once the user keeps typing", async () => {

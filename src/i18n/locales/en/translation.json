@@ -14,7 +14,11 @@
     "optional": "(optional)",
     "tryAgain": "Try again",
     "cancel": "Cancel",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "skipToContent": "Skip to main content",
+    "pageLoading": "Loading page",
+    "showPassword": "Show password",
+    "breadcrumb": "Breadcrumb"
   },
   "meta": {
     "siteName": "Aura Historia | Global Art and Antiques Platform",
@@ -736,7 +740,8 @@
       "allLoaded_other": "You have seen all {{count}} results that match your filters.",
       "allLoadedFallback": "All search results loaded.",
       "loading": "Loading results",
-      "loadedOf": "{{loaded}} of {{total}}"
+      "loadedOf": "{{loaded}} of {{total}}",
+      "noResultsAnnouncement": "No results found."
     },
     "sortMode": {
       "sortBy": "Sort by",
@@ -1070,7 +1075,8 @@
     "translationNote": {
       "processing": "This item is still being processed. Its text is shown in {{language}} until the translation is ready.",
       "unavailable": "Shown in {{language}}, as no translation is available for this item."
-    }
+    },
+    "watchlistToggle": "Watchlist"
   },
   "listingAvailability": {
     "available": "Available",
@@ -1114,9 +1120,7 @@
       "privacy": "We will first email you a confirmation link. Your subscription starts only once you confirm it. Details in our <privacyLink>privacy policy</privacyLink>.",
       "successMessage": "Please check your inbox.",
       "firstNameLabel": "First Name",
-      "firstNamePlaceholder": "First name (optional)",
       "lastNameLabel": "Last Name",
-      "lastNamePlaceholder": "Last name (optional)",
       "emailLabel": "Email Address",
       "emailRequired": "Please enter a valid email address.",
       "eyebrow": "Newsletter",
@@ -2166,10 +2170,6 @@
       "profile": "Profile",
       "filter": "Filter",
       "address": "Address"
-    },
-    "password": {
-      "show": "Show password",
-      "hide": "Hide password"
     },
     "onboarding": {
       "skipSetup": "Skip setup"

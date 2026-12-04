@@ -1,6 +1,7 @@
-import { useState, type ComponentProps, type KeyboardEvent } from "react";
+import { useId, useState, type ComponentProps, type KeyboardEvent } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils.ts";
+import { isImeConfirm } from "@/lib/ui/imeComposition.ts";
 
 export type TagInputProps = {
     readonly value: string[];
@@ -30,6 +31,12 @@ export function TagInput({
 }: TagInputProps) {
     const [draft, setDraft] = useState("");
     const [tooShort, setTooShort] = useState(false);
+    const messageId = useId();
+    const showTooShort = tooShort && minLengthMessage !== undefined;
+    const describedBy =
+        [inputProps["aria-describedby"], showTooShort ? messageId : undefined]
+            .filter(Boolean)
+            .join(" ") || undefined;
 
     const addTag = (raw: string): boolean => {
         const tag = raw.trim();
@@ -47,6 +54,7 @@ export function TagInput({
     };
 
     const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+        if (isImeConfirm(e)) return;
         if (e.key === "Enter" || e.key === ",") {
             e.preventDefault();
             e.stopPropagation();
@@ -77,7 +85,7 @@ export function TagInput({
                             type="button"
                             onClick={() => removeTag(tag)}
                             aria-label={removeTagLabel?.(tag) ?? tag}
-                            className="inline-flex size-[26px] cursor-pointer items-center justify-center rounded-pill outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-brass"
+                            className="inline-flex size-[26px] cursor-pointer items-center justify-center rounded-pill focus-ring"
                         >
                             <X className="size-3" strokeWidth={2.2} aria-hidden="true" />
                         </button>
@@ -85,6 +93,8 @@ export function TagInput({
                 ))}
                 <input
                     {...inputProps}
+                    aria-describedby={describedBy}
+                    aria-invalid={showTooShort || inputProps["aria-invalid"]}
                     value={draft}
                     onChange={(e) => {
                         setDraft(e.target.value);
@@ -97,12 +107,13 @@ export function TagInput({
                         }
                     }}
                     placeholder={placeholder}
-                    className="h-8 min-w-[180px] flex-1 border-0 bg-transparent px-1.5 text-base text-ink outline-none placeholder:text-ink-placeholder sm:text-[15px]"
+                    className="h-8 min-w-[180px] flex-1 border-0 bg-transparent px-1.5 text-[15px] text-ink outline-none placeholder:text-ink-placeholder pointer-coarse:text-base"
                 />
             </div>
-            {tooShort && minLengthMessage && (
-                <p className="text-meta text-oxblood">{minLengthMessage}</p>
-            )}
+            {/* Always mounted, so the message is announced when it appears while focus stays in the field. */}
+            <p id={messageId} aria-live="polite" className="text-meta text-oxblood empty:hidden">
+                {showTooShort ? minLengthMessage : null}
+            </p>
         </div>
     );
 }

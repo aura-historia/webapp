@@ -30,7 +30,7 @@ const SHARE_TARGETS = [
 ] as const;
 
 const ROW_CLASS =
-    "flex w-full cursor-pointer items-center rounded-md px-3 text-body-sm text-ink outline-none hover:bg-surface-sunken focus-visible:bg-surface-sunken";
+    "flex w-full cursor-pointer items-center rounded-md px-3 text-body-sm text-ink hover:bg-surface-sunken focus-visible:bg-surface-sunken focus-ring";
 
 export function ProductSharer({ title, variant = "ghost", className }: ProductSharerProps) {
     const { t } = useTranslation();
@@ -93,7 +93,7 @@ export function ProductSharer({ title, variant = "ghost", className }: ProductSh
                         url={url}
                         title={shareText}
                         resetButtonStyle={false}
-                        className="w-full rounded-md text-left outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-brass"
+                        className="w-full rounded-md text-left focus-ring"
                     >
                         <span className={cn(ROW_CLASS, "h-10 justify-between")}>
                             {name}

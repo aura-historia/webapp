@@ -22,14 +22,14 @@ export function SectionNavLayout({
     menu,
     rail,
     className,
-    mainClassName,
+    contentClassName,
     children,
 }: {
     readonly menu: ReactNode;
     readonly rail: ReactNode;
     /** The page column's padding. */
     readonly className?: string;
-    readonly mainClassName?: string;
+    readonly contentClassName?: string;
     readonly children: ReactNode;
 }) {
     return (
@@ -43,7 +43,7 @@ export function SectionNavLayout({
                 )}
             >
                 <div className="sticky top-28 hidden lg:block">{rail}</div>
-                <main className={cn("flex min-w-0 flex-col", mainClassName)}>{children}</main>
+                <div className={cn("flex min-w-0 flex-col", contentClassName)}>{children}</div>
             </div>
         </div>
     );

@@ -73,9 +73,17 @@ export function ProductSearchPage({ searchArgs }: ProductSearchPageProps) {
     const countLabel = totalResults
         ? t("search.totalObjects", { count: totalResults, formattedCount: formattedTotal })
         : undefined;
+    // Filters apply as they change, so the new count is announced from one polite region that
+    // stays mounted; it is empty while results load.
+    let resultAnnouncement = "";
+    if (totalResults === 0) resultAnnouncement = t("search.messages.noResultsAnnouncement");
+    else if (countLabel) resultAnnouncement = countLabel;
 
     return (
         <div className="bg-surface text-ink">
+            <p aria-live="polite" className="sr-only">
+                {resultAnnouncement}
+            </p>
             <MobileAppBar
                 filterCount={filterCount}
                 filtersOpen={filtersOpen}

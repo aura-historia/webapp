@@ -16,14 +16,16 @@ describe("PasswordInput", () => {
         const input = screen.getByLabelText("Passwort");
         expect(input).toHaveAttribute("type", "password");
 
-        await user.click(screen.getByRole("button", { name: "Passwort anzeigen" }));
-        expect(input).toHaveAttribute("type", "text");
-        expect(screen.getByRole("button", { name: "Passwort verbergen" })).toHaveAttribute(
-            "aria-pressed",
-            "true",
-        );
+        // The toggle keeps one name; aria-pressed alone says whether the password shows.
+        const toggle = screen.getByRole("button", { name: "Passwort anzeigen" });
+        expect(toggle).toHaveAttribute("aria-pressed", "false");
 
-        await user.click(screen.getByRole("button", { name: "Passwort verbergen" }));
+        await user.click(toggle);
+        expect(input).toHaveAttribute("type", "text");
+        expect(toggle).toHaveAccessibleName("Passwort anzeigen");
+        expect(toggle).toHaveAttribute("aria-pressed", "true");
+
+        await user.click(toggle);
         expect(input).toHaveAttribute("type", "password");
     });
 });

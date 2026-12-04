@@ -4,13 +4,17 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils.ts";
 import { inputVariants } from "@/components/ui/field.tsx";
 
-type PasswordInputProps = Omit<ComponentProps<"input">, "type">;
+type PasswordInputProps = Omit<ComponentProps<"input">, "type" | "size"> & {
+    /** `raised` on the parchment page (default), `surface` on a raised card or dialog. */
+    readonly ground?: "surface" | "raised";
+};
 
 /**
- * Password field with a show/hide toggle. Props (including the form control's id and aria
+ * Password field with a show/hide toggle. The toggle keeps one name, "Show password", and states
+ * whether the password shows through `aria-pressed`. Props (including the form control's id and aria
  * attributes) go to the input itself, so it works as the direct child of `FormControl`.
  */
-export function PasswordInput({ className, id, ...props }: PasswordInputProps) {
+export function PasswordInput({ className, id, ground = "raised", ...props }: PasswordInputProps) {
     const { t } = useTranslation();
     const [isVisible, setIsVisible] = useState(false);
     const Icon = isVisible ? EyeOff : Eye;
@@ -21,11 +25,11 @@ export function PasswordInput({ className, id, ...props }: PasswordInputProps) {
                 {...props}
                 id={id}
                 type={isVisible ? "text" : "password"}
-                className={cn(inputVariants({ size: "lg", ground: "raised" }), "pr-13", className)}
+                className={cn(inputVariants({ size: "lg", ground }), "pr-13", className)}
             />
             <button
                 type="button"
-                aria-label={t(isVisible ? "auth.password.hide" : "auth.password.show")}
+                aria-label={t("common.showPassword")}
                 aria-pressed={isVisible}
                 aria-controls={id}
                 disabled={props.disabled}

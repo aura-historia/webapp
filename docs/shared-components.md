@@ -49,6 +49,7 @@ render it with `size="lg"` and `w-full`).
 | `useFieldControl` | `src/components/ui/field.tsx` | Wires another control (a native select, a combobox) into the surrounding `Field`. |
 | `FieldError` | `src/components/ui/field.tsx` | An error message outside a `Field` (a radio group, a fieldset): oxblood text after an alert icon. |
 | `inputVariants`, `textareaVariants`, `FIELD_LABEL_CLASS`, `FIELD_ERROR_CLASS` | `src/components/ui/field.tsx` | The same looks for markup that cannot use the components yet, such as react-hook-form's `FormControl`, which passes its own id and ARIA. |
+| `PasswordInput` | `src/components/common/PasswordInput.tsx` | Every password field: a 48px `Input` with a "Show password" toggle that keeps its name and states whether the password shows through `aria-pressed`; `ground` as for `Input`. Works as the direct child of `FormControl`. |
 | `Checkbox`, `CheckboxCard` | `src/components/ui/checkbox.tsx` | Every checkbox: a native input drawn with `appearance: none` (`.checkbox` in `src/styles.css`), `sm` 14px in filter lists, `md` 18px in forms; `checked="indeterminate"` draws the dash; `register(...)` works on it. `CheckboxCard` adds the label and a description in a field-ringed panel (`ground`, `quiet` for long consents) for settings and consents. Never `accent-oxblood` or a hidden input beside a drawn box. |
 | `Radio` | `src/components/ui/radio.tsx` | Every radio: a native input drawn with `appearance: none` (`.radio` in `src/styles.css`), a hairline circle that becomes an oxblood ring; `sm` 14px, `md` 18px. In an option card the card is the label and the radio carries the focus ring. Never `accent-oxblood`. Segmented controls hide the input instead. |
 
@@ -111,6 +112,7 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet: `
 | --- | --- | --- |
 | `CONTACT_EMAIL` | `src/lib/contact.ts` | The public contact address. |
 | `outboundLinkRel(affiliate)` | `src/lib/ui/outboundLinkRel.ts` | The `rel` of a link to a provider's site. |
+| `isImeConfirm` | `src/lib/ui/imeComposition.ts` | Return early from an Enter handler while it confirms an IME composition. |
 | `keepTouchKeyboardClosed`, `hasFinePointer` | `src/lib/ui/touchKeyboard.ts` | `onOpenAutoFocus` for dialogs whose first field is a text input. |
 | `ApiRequestError`, `isIndefiniteStatus`, `apiErrorCode`, `apiErrorField` | `src/lib/api/apiRequestError.ts` | The error a mutation hook throws: a translated message, the status and code, never the API body. |
 | `requestError` | `src/lib/api/requestError.ts` | `throw requestError(getErrorMessage, result.error)` in query hooks: an `Error` with the translated message only. |

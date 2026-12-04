@@ -20,10 +20,11 @@ async function findNavigations() {
 }
 
 describe("AdminLayout", () => {
-    it("renders the route content in main beside the section navigation", async () => {
+    it("renders the route content beside the section navigation without a second main landmark", async () => {
         renderLayout("/de/admin/users");
 
-        expect(await screen.findByRole("main")).toHaveTextContent("Route content");
+        expect(await screen.findByText("Route content")).toBeInTheDocument();
+        expect(screen.queryByRole("main")).not.toBeInTheDocument();
         expect(screen.getAllByRole("navigation", { name: "Admin-Bereiche" })).toHaveLength(2);
     });
 

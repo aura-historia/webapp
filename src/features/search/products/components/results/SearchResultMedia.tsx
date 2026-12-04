@@ -32,7 +32,10 @@ type SearchResultMediaProps = {
     readonly onProductClick?: () => void;
 };
 
-/** The square photo of a result: its first image, or a placeholder when it has none. */
+/**
+ * The square photo of a result: its first image, or a placeholder when it has none. It links to the
+ * listing for pointer users only; the title link is the card's one keyboard and screen-reader target.
+ */
 export function SearchResultMedia({
     image,
     productListingTitleSlugId,
@@ -44,6 +47,7 @@ export function SearchResultMedia({
             <ProductListingLink
                 productListingTitleSlugId={productListingTitleSlugId}
                 onClick={onProductClick}
+                tabIndex={-1}
                 className="block size-full"
             >
                 <ListingImage

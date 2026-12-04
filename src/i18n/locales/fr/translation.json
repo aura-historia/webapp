@@ -14,7 +14,11 @@
     "optional": "(facultatif)",
     "tryAgain": "Réessayer",
     "cancel": "Annuler",
-    "loading": "Chargement…"
+    "loading": "Chargement…",
+    "skipToContent": "Aller au contenu principal",
+    "pageLoading": "Chargement de la page",
+    "showPassword": "Afficher le mot de passe",
+    "breadcrumb": "Fil d’Ariane"
   },
   "meta": {
     "siteName": "Aura Historia | Plateforme mondiale d’art et d’antiquités",
@@ -736,7 +740,8 @@
       "allLoaded_other": "Vous avez consulté les {{count}} résultats correspondant à vos filtres.",
       "allLoadedFallback": "Tous les résultats de recherche sont chargés.",
       "loading": "Chargement des résultats",
-      "loadedOf": "{{loaded}} sur {{total}}"
+      "loadedOf": "{{loaded}} sur {{total}}",
+      "noResultsAnnouncement": "Aucun résultat trouvé."
     },
     "sortMode": {
       "sortBy": "Trier par",
@@ -1070,7 +1075,8 @@
     "translationNote": {
       "processing": "Cet objet est encore en cours de traitement. Son texte s’affiche en {{language}} jusqu’à ce que la traduction soit prête.",
       "unavailable": "Affiché en {{language}}, faute de traduction disponible pour cet objet."
-    }
+    },
+    "watchlistToggle": "Liste de suivi"
   },
   "listingAvailability": {
     "available": "Disponible",
@@ -1114,9 +1120,7 @@
       "privacy": "Nous vous enverrons d'abord un lien de confirmation par e-mail. Votre inscription ne commence qu'une fois ce lien confirmé. Plus de détails dans notre <privacyLink>politique de confidentialité</privacyLink>.",
       "successMessage": "Veuillez consulter votre boîte de réception.",
       "firstNameLabel": "Prénom",
-      "firstNamePlaceholder": "Prénom (facultatif)",
       "lastNameLabel": "Nom de famille",
-      "lastNamePlaceholder": "Nom (facultatif)",
       "emailLabel": "Adresse e-mail",
       "emailRequired": "Veuillez saisir une adresse e-mail valide.",
       "eyebrow": "Newsletter",
@@ -2166,10 +2170,6 @@
       "profile": "Profil",
       "filter": "Filtre",
       "address": "Adresse"
-    },
-    "password": {
-      "show": "Afficher le mot de passe",
-      "hide": "Masquer le mot de passe"
     },
     "onboarding": {
       "skipSetup": "Tout passer"

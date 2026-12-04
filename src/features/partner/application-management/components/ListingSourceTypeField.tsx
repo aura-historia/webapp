@@ -90,11 +90,7 @@ export function ListingSourceTypeField({
                 })}
             </div>
             {error && (
-                <p
-                    id={ERROR_ID}
-                    role="alert"
-                    className="flex items-start gap-1.5 text-meta text-oxblood"
-                >
+                <p id={ERROR_ID} className="flex items-start gap-1.5 text-meta text-oxblood">
                     <CircleAlert className="mt-px size-3.5 shrink-0" aria-hidden />
                     {error}
                 </p>

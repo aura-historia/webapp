@@ -2,17 +2,21 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type React from "react";
 import { FormProvider, useForm } from "react-hook-form";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
     AuctionDateSpanFilter,
     CreationDateSpanFilter,
     UpdateDateSpanFilter,
 } from "@/features/search/products/components/filters/DateSpanFilter.tsx";
-import { expandFilterCard } from "@/test/utils.tsx";
+import { expandFilterCard, renderWithRouter, stubMatchMedia } from "@/test/utils.tsx";
 
 vi.mock("@/features/search/products/hooks/useFilterNavigation", () => ({
     useFilterNavigation: () => vi.fn(),
 }));
+
+afterEach(() => {
+    vi.unstubAllGlobals();
+});
 
 const EMPTY_RANGE = { from: undefined, to: undefined };
 
@@ -92,16 +96,20 @@ describe.each([
 
     it("keeps a plan-locked group expandable but disables its date fields", async () => {
         const user = userEvent.setup();
-        render(
+        stubMatchMedia(() => true);
+        renderWithRouter(
             <FormWrapper>
                 <Filter disabled />
             </FormWrapper>,
         );
 
-        const heading = screen.getByRole("button", { name: title });
+        const heading = await screen.findByRole("button", { name: title });
         expect(heading).toBeEnabled();
         expect(heading).toHaveAttribute("aria-expanded", "false");
-        expect(screen.getByText("Nur für Pro & Ultimate")).toBeInTheDocument();
+        // The lock is a button whose popover holds the upgrade link, so keyboards reach it.
+        await user.click(screen.getByRole("button", { name: "Nur für Pro & Ultimate" }));
+        expect(await screen.findByRole("link", { name: "Jetzt upgraden" })).toBeInTheDocument();
+        await user.keyboard("{Escape}");
 
         await user.click(heading);
 
@@ -133,12 +141,10 @@ describe("DateSpanFilter validation", () => {
 
         render(<Invalid />);
 
-        expect(screen.getByRole("alert")).toHaveTextContent(
-            "Startdatum muss vor dem Enddatum liegen",
-        );
-        expect(screen.getByRole("button", { name: /^Auktionsdatum bis:/ })).toHaveAttribute(
-            "aria-invalid",
-            "true",
-        );
+        // Linked to the field it is about rather than announced as an alert.
+        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+        const to = screen.getByRole("button", { name: /^Auktionsdatum bis:/ });
+        expect(to).toHaveAttribute("aria-invalid", "true");
+        expect(to).toHaveAccessibleDescription(/Startdatum muss vor dem Enddatum liegen/);
     });
 });

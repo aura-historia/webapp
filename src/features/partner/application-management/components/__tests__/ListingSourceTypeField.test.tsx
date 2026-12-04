@@ -59,11 +59,10 @@ describe("ListingSourceTypeField", () => {
         expect(inputRef).toHaveBeenCalledWith(screen.getByRole("radio", { name: "Händler" }));
     });
 
-    it("announces the error and describes every option with it", () => {
+    it("shows the error, not as a live region, and describes every option with it", () => {
         renderField({ error: "Wählen Sie die Art des Anbieters aus." });
-        expect(screen.getByRole("alert")).toHaveTextContent(
-            "Wählen Sie die Art des Anbieters aus.",
-        );
+        expect(screen.getByText("Wählen Sie die Art des Anbieters aus.")).toBeVisible();
+        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
         for (const radio of screen.getAllByRole("radio")) {
             expect(radio).toHaveAccessibleDescription(/Wählen Sie die Art des Anbieters aus\.$/);
         }

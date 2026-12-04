@@ -163,7 +163,9 @@ export function AiAgentsConnectTabs() {
                 ref={tabsRef}
                 role="tablist"
                 aria-label={t("aiAgentsPage.connect.tabsLabel")}
-                className="-mx-(--page-gutter) flex scroll-mt-24 gap-2 overflow-x-auto px-(--page-gutter) [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+                // One row that scrolls at every width; the padding keeps the focus ring and the
+                // selected mark inside the scroller, which clips both axes.
+                className="-mx-(--page-gutter) -mt-1.5 flex scroll-mt-24 gap-2 overflow-x-auto px-(--page-gutter) pt-1.5 pb-2.5 [scrollbar-width:none] sm:-mx-1.5 sm:px-1.5 [&::-webkit-scrollbar]:hidden"
             >
                 {ASSISTANT_SETUPS.map((assistant) => {
                     const isSelected = assistant.id === selected;
@@ -184,6 +186,9 @@ export function AiAgentsConnectTabs() {
                             onKeyDown={onKeyDown}
                             className={cn(
                                 "relative inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-pill px-[18px] text-sm font-medium whitespace-nowrap transition-shadow",
+                                // The selected mark is a border under the pill, so it survives
+                                // forced colours, which drop the ink fill and the outline shadow.
+                                "after:absolute after:inset-x-2.5 after:-bottom-1.5 after:border-b-2 after:border-transparent aria-selected:after:border-ink",
                                 "focus-ring",
                                 isSelected
                                     ? "bg-ink text-surface"

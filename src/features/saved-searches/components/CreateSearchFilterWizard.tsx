@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils.ts";
 import type React from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -62,6 +62,7 @@ import {
 } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Button } from "@/components/ui/button.tsx";
+import { isImeConfirm } from "@/lib/ui/imeComposition.ts";
 
 const createNameSchema = (t: (key: string) => string) =>
     z.object({
@@ -224,6 +225,29 @@ function StepHeader({ step, title, description, optional = false, onClose }: Ste
 }
 
 /** The notice above a plan-restricted step on the Free plan. */
+/**
+ * Next. On step 1 it is the name form's submit button (through `form`, since it sits in the footer
+ * outside the form), so Enter in the name field submits the form; on later steps it moves on.
+ */
+function WizardNextButton({
+    nameFormId,
+    onNext,
+}: {
+    readonly nameFormId?: string;
+    readonly onNext: () => void;
+}) {
+    const { t } = useTranslation();
+    const action = nameFormId
+        ? ({ type: "submit", form: nameFormId } as const)
+        : ({ type: "button", onClick: onNext } as const);
+    return (
+        <Button {...action} variant="primary" className="pr-[18px]">
+            {t("searchFilter.wizard.next")}
+            <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+        </Button>
+    );
+}
+
 function LockedStepNotice() {
     const { t } = useTranslation();
     return (
@@ -369,6 +393,7 @@ export function CreateSearchFilterWizard({
     }, []);
 
     const scrollRef = useRef<HTMLDivElement>(null);
+    const nameFormId = useId();
 
     // Focus the scroll container on every step change so Enter-key events are captured. Back on
     // step 1 a mouse or trackpad returns to the name field; a touch screen keeps the keyboard
@@ -480,7 +505,9 @@ export function CreateSearchFilterWizard({
 
     const handleContentKeyDown = useCallback(
         (e: React.KeyboardEvent) => {
-            if (e.key !== "Enter" || (e.target as HTMLElement).tagName === "TEXTAREA") return;
+            // Step 1 is a real form; Enter there submits it natively.
+            if (step === 1 || e.key !== "Enter" || isImeConfirm(e)) return;
+            if ((e.target as HTMLElement).tagName === "TEXTAREA") return;
             const target = e.target;
             if (
                 target instanceof Element &&
@@ -534,7 +561,16 @@ export function CreateSearchFilterWizard({
         if (step === 1)
             return (
                 <Form {...nameForm}>
-                    <div className="flex flex-col gap-7">
+                    {/* A real form, so Enter in the name field submits it (to the next step) natively. */}
+                    <form
+                        id={nameFormId}
+                        noValidate
+                        onSubmit={(event) => {
+                            event.preventDefault();
+                            handleNext();
+                        }}
+                        className="flex flex-col gap-7"
+                    >
                         <FormField
                             control={nameForm.control}
                             name="name"
@@ -546,6 +582,7 @@ export function CreateSearchFilterWizard({
                                     <FormControl>
                                         <input
                                             {...field}
+                                            required
                                             maxLength={255}
                                             placeholder={t(
                                                 "searchFilter.saveDialog.namePlaceholder",
@@ -637,7 +674,7 @@ export function CreateSearchFilterWizard({
                                             maxLength={1000}
                                             className={cn(
                                                 inputVariants(),
-                                                "h-auto min-h-28 resize-none py-2.5 text-base leading-[1.5] lg:text-sm",
+                                                "h-auto min-h-28 resize-y py-2.5 text-base leading-[1.5] lg:text-sm",
                                             )}
                                         />
                                     </FormControl>
@@ -671,7 +708,7 @@ export function CreateSearchFilterWizard({
                                 </FormItem>
                             )}
                         />
-                    </div>
+                    </form>
                 </Form>
             );
         if (step === TOTAL_STEPS)
@@ -973,18 +1010,10 @@ export function CreateSearchFilterWizard({
                                             {isPending && <Spinner />}
                                             {t("searchFilter.wizard.saveDirectly")}
                                         </Button>
-                                        <Button
-                                            onClick={handleNext}
-                                            variant="primary"
-                                            className="pr-[18px]"
-                                        >
-                                            {t("searchFilter.wizard.next")}
-                                            <ArrowRight
-                                                aria-hidden="true"
-                                                className="size-3.5"
-                                                strokeWidth={1.8}
-                                            />
-                                        </Button>
+                                        <WizardNextButton
+                                            nameFormId={step === 1 ? nameFormId : undefined}
+                                            onNext={handleNext}
+                                        />
                                     </>
                                 ) : (
                                     <Button

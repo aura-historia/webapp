@@ -78,6 +78,7 @@ function TextField({
     optional = false,
     type = "text",
     hint,
+    autoComplete,
 }: {
     readonly form: ApplicationForm;
     readonly name: TextFieldName;
@@ -85,6 +86,7 @@ function TextField({
     readonly optional?: boolean;
     readonly type?: "text" | "url" | "email" | "tel";
     readonly hint?: string;
+    readonly autoComplete?: string;
 }) {
     const error = form.getFieldState(name, form.formState).error?.message;
     return (
@@ -96,7 +98,7 @@ function TextField({
             optional={optional}
             required={!optional}
         >
-            <Input type={type} {...form.register(name)} />
+            <Input type={type} autoComplete={autoComplete} {...form.register(name)} />
         </Field>
     );
 }
@@ -134,6 +136,7 @@ function ProposedPartyFields({ form }: { readonly form: ApplicationForm }) {
             <TextField
                 form={form}
                 name="partyName"
+                autoComplete="organization"
                 label={t("partnerApplications.create.fields.operator")}
                 hint={t("partnerApplications.create.fields.operatorHint")}
             />
@@ -142,6 +145,7 @@ function ProposedPartyFields({ form }: { readonly form: ApplicationForm }) {
                     form={form}
                     name="partyPhone"
                     type="tel"
+                    autoComplete="tel"
                     optional
                     label={t("partnerApplications.create.fields.phone")}
                 />
@@ -149,6 +153,7 @@ function ProposedPartyFields({ form }: { readonly form: ApplicationForm }) {
                     form={form}
                     name="partyEmail"
                     type="email"
+                    autoComplete="email"
                     optional
                     label={t("partnerApplications.create.fields.email")}
                 />
@@ -342,6 +347,7 @@ export function PartnerApplicationCreateDialog({
                             <ApplicationListingSourceField
                                 value={selected}
                                 error={sourceError}
+                                inputRef={sourceField.ref}
                                 onChange={(source) => {
                                     setSelected(source);
                                     sourceField.onChange(source?.listingSourceId ?? "");
@@ -356,6 +362,7 @@ export function PartnerApplicationCreateDialog({
                                     <TextField
                                         form={form}
                                         name="sourceName"
+                                        autoComplete="off"
                                         label={t("partnerApplications.create.fields.providerName")}
                                     />
                                     <div className="grid gap-3.5 sm:grid-cols-2">
@@ -363,6 +370,7 @@ export function PartnerApplicationCreateDialog({
                                             form={form}
                                             name="sourceUrl"
                                             type="url"
+                                            autoComplete="url"
                                             optional
                                             label={t("partnerApplications.create.fields.website")}
                                         />
@@ -370,6 +378,7 @@ export function PartnerApplicationCreateDialog({
                                             form={form}
                                             name="sourceImage"
                                             type="url"
+                                            autoComplete="off"
                                             optional
                                             label={t("partnerApplications.create.fields.image")}
                                         />
@@ -394,14 +403,7 @@ export function PartnerApplicationCreateDialog({
                         >
                             {t("partnerApplications.create.cancel")}
                         </Button>
-                        <Button
-                            type="submit"
-                            variant="primary"
-                            disabled={
-                                mutation.isPending ||
-                                (type === "EXISTING_LISTING_SOURCE" && !selected)
-                            }
-                        >
+                        <Button type="submit" variant="primary" disabled={mutation.isPending}>
                             {mutation.isPending && <Spinner />}
                             {t(
                                 mutation.isPending

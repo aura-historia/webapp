@@ -1,6 +1,6 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import { useDebounce } from "use-debounce";
 import { useTranslation } from "react-i18next";
 import { Spinner } from "@/components/ui/spinner.tsx";
@@ -19,10 +19,13 @@ export function ApplicationListingSourceField({
     value,
     error,
     onChange,
+    inputRef,
 }: {
     readonly value: ApplicationListingSource | null;
     readonly error?: string;
     readonly onChange: (source: ApplicationListingSource | null) => void;
+    /** The search field, so a submit without a provider can focus it. */
+    readonly inputRef?: Ref<HTMLInputElement>;
 }) {
     const { t } = useTranslation();
     const [search, setSearch] = useState("");
@@ -139,20 +142,29 @@ export function ApplicationListingSourceField({
                             strokeWidth={2}
                         />
                         <input
+                            ref={inputRef}
                             id="application-source-search"
                             type="search"
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             autoComplete="off"
                             aria-invalid={Boolean(error)}
-                            aria-describedby="application-source-hint"
-                            className="min-w-0 flex-1 border-0 bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-placeholder"
+                            aria-describedby={
+                                error
+                                    ? "application-source-hint application-source-error"
+                                    : "application-source-hint"
+                            }
+                            className="min-w-0 flex-1 border-0 bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-placeholder pointer-coarse:text-base"
                         />
                     </div>
                     {results}
                 </div>
             )}
-            {error && <p className={FIELD_ERROR_CLASS}>{error}</p>}
+            {error && (
+                <p id="application-source-error" className={FIELD_ERROR_CLASS}>
+                    {error}
+                </p>
+            )}
             <p id="application-source-hint" className="text-xs text-ink-muted">
                 {t("partnerApplications.proposals.selectionHint")}
             </p>

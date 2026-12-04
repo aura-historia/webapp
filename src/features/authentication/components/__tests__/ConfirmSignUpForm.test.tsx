@@ -97,12 +97,17 @@ describe("ConfirmSignUpForm", () => {
             );
         });
 
-        await user.click(screen.getByRole("button", { name: "Code erneut senden" }));
+        const resend = screen.getByRole("button", { name: "Code erneut senden" });
+        await user.click(resend);
 
         await waitFor(() => {
             expect(mockResendSignUpCode).toHaveBeenCalledWith({ username: "user@example.com" });
         });
         expect(mockSubscribe).not.toHaveBeenCalled();
+        // The button stays mounted (now disabled), so focus is not dropped to the page.
+        expect(resend).toBeInTheDocument();
+        expect(resend).toHaveAttribute("aria-disabled", "true");
+        expect(resend).toHaveFocus();
     });
     it("hands over to sign-in when a remount dropped the password", async () => {
         const user = userEvent.setup();

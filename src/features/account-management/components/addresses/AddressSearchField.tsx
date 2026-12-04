@@ -10,6 +10,7 @@ import {
 } from "@/features/account-management/hooks/useAddressSuggestions.ts";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
+import { isImeConfirm } from "@/lib/ui/imeComposition.ts";
 
 /** The suggestion the user picked; it stays valid only while the text still equals its label. */
 export type AddressPick = Pick<AddressSuggestion, "placeId" | "kind" | "label">;
@@ -80,6 +81,7 @@ export function AddressSearchField({
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+        if (isImeConfirm(event)) return;
         if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             if (!items.length) return;
             event.preventDefault();

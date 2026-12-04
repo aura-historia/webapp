@@ -533,10 +533,16 @@ describe("PartnerCustomIntegrationPage", () => {
     });
 
     it("links back to the partner program from the breadcrumb", () => {
-        expect(screen.getByRole("link", { name: "Partnerprogramm" })).toHaveAttribute(
+        const trail = screen.getByRole("navigation", { name: "Brotkrümelnavigation" });
+        expect(within(trail).getByRole("link", { name: "Partnerprogramm" })).toHaveAttribute(
             "href",
             "/de/partner-program",
         );
+        expect(within(trail).getByRole("link", { name: "Eigene API-Integration" })).toHaveAttribute(
+            "aria-current",
+            "page",
+        );
+        expect(trail).not.toHaveTextContent("/");
     });
 
     it("uses the source collection path and avoids unsupported shop verification links", () => {

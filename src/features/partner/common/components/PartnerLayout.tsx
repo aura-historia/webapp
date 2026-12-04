@@ -12,7 +12,7 @@ export function PartnerLayout({ children }: { readonly children: ReactNode }) {
             menu={<PartnerDashboardMenu />}
             rail={<PartnerDashboardRail />}
             className="pt-8"
-            mainClassName="gap-10 sm:gap-14"
+            contentClassName="gap-10 sm:gap-14"
         >
             {children}
         </SectionNavLayout>

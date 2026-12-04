@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Bookmark, MapPin } from "lucide-react";
-import { memo, useCallback } from "react";
+import { memo, useCallback, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
 import type { ListingAvailability } from "@/data/internal/product/ProductListingDomain.ts";
@@ -28,12 +28,6 @@ const IMAGE_BUTTON_CLASS = cn(
     "inline-flex size-9 cursor-pointer items-center justify-center rounded-pill disabled:cursor-default",
     "focus-ring",
 );
-/**
- * The photo link fills a clipping box, so its own outline would be hidden; the box draws the ring
- * instead while that link has keyboard focus.
- */
-const MEDIA_FOCUS_CLASS =
-    "has-[[data-slot=result-media]_a:focus-visible]:outline-2 has-[[data-slot=result-media]_a:focus-visible]:outline-solid has-[[data-slot=result-media]_a:focus-visible]:outline-offset-3 has-[[data-slot=result-media]_a:focus-visible]:outline-brass";
 const BADGE_CLASS =
     "absolute top-2.5 left-2.5 z-10 rounded-sm bg-oxblood px-[7px] py-1 font-mono text-tag text-on-oxblood uppercase";
 
@@ -131,6 +125,7 @@ function SearchResultCardComponent({
     readonly distanceUnit?: "KILOMETERS" | "MILES";
 }) {
     const { t } = useTranslation();
+    const titleId = useId();
     const unseenNotificationIds = product.userState?.notification?.unseenNotificationIds ?? [];
     const hasUnseenNotification = unseenNotificationIds.length > 0;
     const markSeen = useMarkNotificationsSeen();
@@ -166,7 +161,6 @@ function SearchResultCardComponent({
             <div
                 className={cn(
                     "relative aspect-square overflow-hidden rounded-md bg-image-ground",
-                    MEDIA_FOCUS_CLASS,
                     (hasUnseenNotification || matchedFilterId) && "shadow-selected",
                 )}
             >
@@ -208,6 +202,7 @@ function SearchResultCardComponent({
                             type="button"
                             aria-pressed={notifications}
                             aria-label={t("product.watchlistNotifications")}
+                            aria-describedby={titleId}
                             disabled={notificationMutation.isPending}
                             onClick={() => notificationMutation.mutate(!notifications)}
                             className={cn(IMAGE_BUTTON_CLASS, "bg-chip-on-image text-ink")}
@@ -218,11 +213,8 @@ function SearchResultCardComponent({
                     <button
                         type="button"
                         aria-pressed={watching}
-                        aria-label={
-                            watching
-                                ? t("product.removeFromWatchlist")
-                                : t("product.addToWatchlist")
-                        }
+                        aria-label={t("product.watchlistToggle")}
+                        aria-describedby={titleId}
                         onClick={() => {
                             if (watchlistMutation.isPending) return;
                             watchlistMutation.mutate(
@@ -264,7 +256,10 @@ function SearchResultCardComponent({
                     onClick={handleProductClick}
                     className={cn("group rounded-xs", "focus-ring")}
                 >
-                    <h3 className="line-clamp-2 font-serif text-[15px] leading-[1.25] font-normal group-hover:underline group-hover:underline-offset-3 sm:text-[17px]">
+                    <h3
+                        id={titleId}
+                        className="line-clamp-2 font-serif text-[15px] leading-[1.25] font-normal group-hover:underline group-hover:underline-offset-3 sm:text-[17px]"
+                    >
                         {title}
                     </h3>
                 </ProductListingLink>
