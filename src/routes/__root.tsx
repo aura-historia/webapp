@@ -32,6 +32,7 @@ import { getServerTimezone } from "@/lib/server/timezone.ts";
 import type { UserPreferences } from "@/features/preferences/types/UserPreferences.ts";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils.ts";
+import { RouteFocus } from "@/features/app-shell/components/RouteFocus.tsx";
 import { getPreferredLocale } from "@/lib/server/i18n.ts";
 import i18n from "@/i18n/i18n.ts";
 import { SUPPORTED_LANGUAGES } from "@/i18n/languages.ts";
@@ -238,6 +239,7 @@ function RootDocument({ children }: { readonly children: React.ReactNode }) {
                 </head>
                 <body className="bg-background">
                     <NavigationProgress />
+                    <RouteFocus />
                     <a
                         href="#main-content"
                         // Above the viewport until it has focus; the first stop for keyboard users.
