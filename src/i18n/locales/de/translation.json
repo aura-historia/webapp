@@ -3897,6 +3897,24 @@
     },
     "watchlist": {
       "title": "Merkliste"
+    },
+    "trends": {
+      "title": "Letzte 30 Tage",
+      "tag": "Täglich · UTC · {{from}} – {{to}}",
+      "emptyNote": "Jeder UTC-Tag wird kurz nach seinem Ende erfasst. Die Gesamtzahlen oben sind live.",
+      "key": "Jeder UTC-Tag wird kurz nach seinem Ende erfasst; heute steht in den Gesamtzahlen. Für 90 Tage oder ein Jahr einen Bereich öffnen.",
+      "leadingGap": "Vor dem {{day}} nichts erfasst. Tage werden nicht nachgetragen.",
+      "levelDetail": "{{first}} am {{from}} → {{last}} am {{to}}",
+      "levelSingle": "am {{day}} · ein Tag erfasst",
+      "figures": {
+        "users": "Benutzer",
+        "signups": "Registrierungen",
+        "activeUsers": "Aktive Benutzer",
+        "activeSearchFilters": "Aktive Suchaufträge",
+        "activeWatchlistEntries": "Aktive Merklisten-Einträge",
+        "activeProductListings": "Aktive Produktangebote",
+        "productListingsCreated": "Erstellte Produktangebote"
+      }
     }
   },
   "adminNavigation": {
@@ -7934,6 +7952,208 @@
       "change": "Änderung",
       "priceChanged": "Preis geändert",
       "availabilityChanged": "Verfügbarkeit geändert"
+    },
+    "history": {
+      "title": "Verlauf",
+      "tag": "Täglich · UTC",
+      "tagHint": "Einmal erfasst, kurz nach dem Ende jedes UTC-Tages; nie neu berechnet",
+      "range": "Zeitraum",
+      "groupBy": "Gruppieren nach",
+      "ranges": {
+        "30": "30 Tage",
+        "90": "90 Tage",
+        "365": "1 Jahr"
+      },
+      "groups": {
+        "day": "Tage",
+        "week": "Wochen",
+        "month": "Monate"
+      },
+      "unavailable": {
+        "day": "Tage gibt es bis 90 Tage",
+        "month": "Monate gibt es ab 90 Tagen"
+      },
+      "empty": "Noch keine Tage erfasst",
+      "emptyNote": "Jeder UTC-Tag wird kurz nach seinem Ende erfasst. Frühere Tage werden nicht nachgetragen.",
+      "recordedDays_one": "{{recorded}} von {{count}} Tag erfasst",
+      "recordedDays_other": "{{recorded}} von {{count}} Tagen erfasst",
+      "loadingRange_one": "{{count}} Tag wird geladen …",
+      "loadingRange_other": "{{count}} Tage werden geladen …",
+      "rangeFailed_one": "{{count}} Tag konnte nicht geladen werden. Angezeigt werden {{shown}} Tage.",
+      "rangeFailed_other": "{{count}} Tage konnten nicht geladen werden. Angezeigt werden {{shown}} Tage.",
+      "leadingGap": "In diesem Zeitraum ist vor dem {{day}} nichts erfasst.",
+      "leadingGapNote": "Tage werden seit der Veröffentlichung erfasst und nie nachträglich ergänzt.",
+      "figures": "Kennzahlen",
+      "table": {
+        "toggle": "Tabelle",
+        "period": {
+          "day": "Tag",
+          "week": "Woche",
+          "month": "Monat"
+        },
+        "value": {
+          "value": "Wert",
+          "sum": "Summe",
+          "average": "Pro Tag"
+        },
+        "recorded": "Erfasst"
+      },
+      "notRecorded": "Nicht erfasst",
+      "nothingRecorded": "Kein Tag dieses Zeitraums erfasst",
+      "onDay": "am {{day}}",
+      "averagePerDay": "im Schnitt pro Tag",
+      "recordedOf_one": "{{recorded}} von {{count}} Tag erfasst",
+      "recordedOf_other": "{{recorded}} von {{count}} Tagen erfasst",
+      "recordedLate": "Erfasst am {{time}}, später als üblich; Bestände enthalten Änderungen bis dahin",
+      "recordedLateShort": "{{time}}, später als üblich",
+      "toDate": "{{period}} (bisher)",
+      "chartLabel": "{{figure}} nach Zeitraum",
+      "gapKey": "Nicht erfasst: eine Lücke, keine Null",
+      "partialKey": "Umrandet: einige Tage des Zeitraums nicht erfasst",
+      "runs": {
+        "label": "Lauf",
+        "COMPLETED": "Abgeschlossen",
+        "RUNNING": "Bei der Erfassung laufend",
+        "INTERRUPTED": "Unterbrochen",
+        "NONE": "Kein Lauf an diesem Tag",
+        "summary": "{{completed}} von {{days}}",
+        "detail": "Tage mit abgeschlossenem Lauf",
+        "detailInterrupted_one": "Tage mit abgeschlossenem Lauf · {{interrupted}} unterbrochen",
+        "detailInterrupted_other": "Tage mit abgeschlossenem Lauf · {{interrupted}} unterbrochen",
+        "nonePeriod": "Kein Lauf in diesem Zeitraum"
+      },
+      "points": "{{value}} Pkt.",
+      "changeSince": "{{change}} seit {{day}}",
+      "recordedSince": "Erfasst seit {{day}}",
+      "flowDetail_one": "an {{days}} erfassten Tag · {{average}} pro Tag",
+      "flowDetail_other": "an {{days}} erfassten Tagen · {{average}} pro Tag",
+      "dailyDetail": "pro Tag im Schnitt · {{last}} am {{day}}",
+      "inRange_one": "{{value}} in {{count}} Tag",
+      "inRange_other": "{{value}} in {{count}} Tagen",
+      "lastPeriod": {
+        "day": "Letzter Tag",
+        "week": "Letzte Woche",
+        "month": "Letzter Monat"
+      },
+      "meta": {
+        "level": {
+          "day": "Bei der Erfassung jedes Tages",
+          "week": "Am Ende jeder Woche",
+          "month": "Am Ende jedes Monats"
+        },
+        "flow": {
+          "day": "Pro Tag",
+          "week": "Summe pro Woche",
+          "month": "Summe pro Monat"
+        },
+        "daily": {
+          "day": "Pro Tag",
+          "week": "Tagesschnitt pro Woche",
+          "month": "Tagesschnitt pro Monat"
+        }
+      },
+      "estimated": "Geschätzt",
+      "estimatedHint": "Ab etwa 100.000 Angeboten aus Planer-Statistiken geschätzt, wie die Live-Zahlen",
+      "sampleHint": "An einer festen Stichprobe von etwa 10.000 aktiven Angeboten gemessen",
+      "exactHint": "Jedes aktive Angebot gemessen",
+      "measurement": {
+        "EXACT": "Exakt",
+        "SAMPLE": "Stichprobe"
+      },
+      "users": {
+        "users": "Benutzer",
+        "usersTitle": "Benutzer",
+        "byTier": "Nach Tarif",
+        "signups": "Registrierungen",
+        "signupsTitle": "Registrierungen",
+        "active": "Aktive Benutzer",
+        "activeTitle": "Am Tag aktive Benutzer",
+        "activeNote": "Am Tag aktive Benutzer, gezählt bei der Erfassung; Aktivität am Folgetag bis dahin zählt mit. Wochen und Monate zeigen den Tagesschnitt.",
+        "deletions": "Löschungen",
+        "deletionsTitle": "Gelöschte Konten",
+        "suspended": "Gesperrt",
+        "suspendedTitle": "Gesperrte Konten",
+        "consent": "Newsletter-Einwilligung",
+        "consentTitle": "Benutzer mit Newsletter-Einwilligung",
+        "consentChanges": "Änderungen",
+        "granted": "Erteilt",
+        "withdrawn": "Widerrufen",
+        "consentNote": "Benutzer mit Einwilligung bei der Erfassung des Tages. Erteilt und widerrufen zählen Benutzer, deren Einwilligung sich an dem Tag zuletzt geändert hat.",
+        "withSearchFilter": "Mit Suchauftrag",
+        "withSearchFilterTitle": "Benutzer mit aktivem Suchauftrag",
+        "withWatchlist": "Mit Merkliste",
+        "withWatchlistTitle": "Benutzer mit aktivem Merklisten-Eintrag",
+        "withIntegration": "Mit verbundener App",
+        "withIntegrationTitle": "Benutzer mit verbundener App",
+        "ofThem": "Davon",
+        "usedLast7Days": "In 7 Tagen genutzt",
+        "withIntegrationNote": "„In 7 Tagen genutzt“ zählt eine App, die in den 168 Stunden vor dem Ende des Tages oder danach genutzt wurde."
+      },
+      "searchFilters": {
+        "total": "Suchaufträge",
+        "totalTitle": "Suchaufträge",
+        "byState": "Nach Status",
+        "notifying": "Aktiv · benachrichtigt",
+        "notifyingTitle": "Aktiv mit Benachrichtigungen",
+        "created": "Erstellt",
+        "createdTitle": "Erstellte Suchaufträge",
+        "matches": "Treffer",
+        "matchesTitle": "Neue Treffer",
+        "policy": "Nach Abgleich",
+        "policyTitle": "Aktive nach Abgleichsgrundlage",
+        "policyParts": "Abgleichsgrundlage",
+        "feedback": "Feedback · 30 Tage",
+        "feedbackTitle": "Feedback zu Treffern, letzte 30 Tage",
+        "feedbackParts": "Feedback",
+        "feedbackNote": "Feedback zu Treffern aus den 720 Stunden vor dem Ende jedes Tages: ein gleitendes Fenster, daher zeigen Wochen und Monate seinen Wert am Ende.",
+        "runs": "Abgleichsläufe",
+        "runsTitle": "Suchaufträge in jedem Abgleichslauf",
+        "runsNote": "Der letzte Lauf, dessen Fenster an dem Tag endete, mit seinem Status bei der Erfassung. Balken zählen die abgeglichenen Suchaufträge; Wochen und Monate zeigen den Tagesschnitt."
+      },
+      "watchlist": {
+        "total": "Einträge",
+        "totalTitle": "Merklisten-Einträge",
+        "byState": "Nach Status",
+        "notifying": "Aktiv · benachrichtigt",
+        "notifyingTitle": "Aktiv mit Benachrichtigungen",
+        "created": "Erstellt",
+        "createdTitle": "Erstellte Einträge",
+        "watched": "Gemerkte Angebote",
+        "watchedTitle": "Gemerkte Angebote",
+        "soldOrUnavailable": "Verkauft oder nicht verfügbar",
+        "soldOrUnavailableTitle": "Gemerkte Angebote verkauft oder nicht verfügbar",
+        "soldOrUnavailableNote": "Gemerkte aktive Angebote, die ausverkauft, nicht verfügbar oder nicht vorrätig sind.",
+        "price": "Preisalarme",
+        "priceTitle": "Preisalarme",
+        "availability": "Verfügbarkeitsalarme",
+        "availabilityTitle": "Verfügbarkeitsalarme"
+      },
+      "listingSources": {
+        "total": "Listing-Quellen",
+        "totalTitle": "Listing-Quellen",
+        "byType": "Nach Typ",
+        "withNewListings": "Mit neuen Angeboten",
+        "withNewListingsTitle": "Quellen mit neuen Angeboten",
+        "withNewListingsNote": "Quellen mit einem an dem Tag erstellten Angebot. Eine Quelle zählt an jedem Tag, an dem sie eines hinzugefügt hat; Wochen und Monate zeigen daher den Tagesschnitt, nie eine Summe."
+      },
+      "productListings": {
+        "total": "Produktangebote",
+        "totalTitle": "Produktangebote",
+        "byLifecycle": "Nach Lebenszyklus",
+        "estimatedNote": "Ab etwa 100.000 Angeboten geschätzt, wie die Live-Zahlen.",
+        "active": "Aktiv",
+        "activeTitle": "Aktive Produktangebote",
+        "created": "Erstellt",
+        "createdTitle": "Erstellte Produktangebote",
+        "images": "Mit Bildern",
+        "imagesTitle": "Aktive Angebote mit Bildern",
+        "availability": "Mit Verfügbarkeit",
+        "availabilityTitle": "Aktive Angebote mit Verfügbarkeit",
+        "embedding": "Mit Embedding",
+        "embeddingTitle": "Aktive Angebote mit Such-Embedding",
+        "coverageNote": "Anteile der aktiven Angebote. Ab etwa 100.000 Angeboten wird jeder Tag an einer Stichprobe von etwa 10.000 gemessen; die Tabelle nennt die Messung jedes Tages."
+      },
+      "noValue": "Kein Wert an diesem Tag"
     }
   },
   "partnerLocations": {

@@ -3112,6 +3112,9 @@ export const getOwnPartnershipApplication = <ThrowOnError extends boolean = fals
  * and needs no `content-notices:read` scope. Responses contain no PII, secrets, or
  * embedded collections and always use `Cache-Control: no-store`.
  *
+ * `trends` holds headline figures of the last 30 closed UTC days, recorded like the
+ * drill-downs' `history` and with the same meaning there; see `getAdminUserOverview`.
+ *
  */
 export const getAdminOverview = <ThrowOnError extends boolean = false>(options?: Options<GetAdminOverviewData, ThrowOnError>): RequestResult<GetAdminOverviewResponses, GetAdminOverviewErrors, ThrowOnError> => (options?.client ?? client).get<GetAdminOverviewResponses, GetAdminOverviewErrors, ThrowOnError>({
   security: [{
@@ -3147,6 +3150,13 @@ export const getAdminOverview = <ThrowOnError extends boolean = false>(options?:
  * after this endpoint is deployed. Its groups use each source's current type, and
  * `presence.withoutListings` counts the current sources that had no listing at `asOf`, so
  * a source created since counts there until the next calculation.
+ *
+ * `history` holds the figures recorded for each closed UTC day of the last `historyDays`
+ * days (default 30, at most 365), oldest first: `from` to `to`, where `to` is the day
+ * before the read's UTC day. Each day is recorded once, shortly after it ended, and is
+ * never recalculated; `asOf` is when. A day that was not recorded, such as every day before
+ * recording started, is missing from `days` rather than reported as zero. Weekly and
+ * monthly views are aggregated by the client.
  *
  */
 export const getAdminListingSourceOverview = <ThrowOnError extends boolean = false>(options?: Options<GetAdminListingSourceOverviewData, ThrowOnError>): RequestResult<GetAdminListingSourceOverviewResponses, GetAdminListingSourceOverviewErrors, ThrowOnError> => (options?.client ?? client).get<GetAdminListingSourceOverviewResponses, GetAdminListingSourceOverviewErrors, ThrowOnError>({
@@ -3195,6 +3205,13 @@ export const getAdminListingSourceOverview = <ThrowOnError extends boolean = fal
  * limit, or before the table was first analyzed, every active listing is measured and
  * `measurement` is `EXACT`.
  *
+ * `history` holds the figures recorded for each closed UTC day of the last `historyDays`
+ * days (default 30, at most 365), oldest first: `from` to `to`, where `to` is the day
+ * before the read's UTC day. Each day is recorded once, shortly after it ended, and is
+ * never recalculated; `asOf` is when. A day that was not recorded, such as every day before
+ * recording started, is missing from `days` rather than reported as zero. Weekly and
+ * monthly views are aggregated by the client.
+ *
  */
 export const getAdminProductListingOverview = <ThrowOnError extends boolean = false>(options?: Options<GetAdminProductListingOverviewData, ThrowOnError>): RequestResult<GetAdminProductListingOverviewResponses, GetAdminProductListingOverviewErrors, ThrowOnError> => (options?.client ?? client).get<GetAdminProductListingOverviewResponses, GetAdminProductListingOverviewErrors, ThrowOnError>({
   security: [{
@@ -3215,14 +3232,21 @@ export const getAdminProductListingOverview = <ThrowOnError extends boolean = fa
  *
  * Delegated Aura access tokens require `admin-overview:read`; missing scope returns `403 FORBIDDEN`.
  * Returns counts of the current Users for authenticated administrators. `schemaVersion` is
- * required so clients can select a compatible response decoder. Every figure is **live and
- * exact**, read from one PostgreSQL snapshot on every request. Responses contain no PII or
+ * required so clients can select a compatible response decoder. Every figure except
+ * `history` is **live and exact**, read from one PostgreSQL snapshot on every request. Responses contain no PII or
  * secrets and always use `Cache-Control: no-store`.
  *
  * Windows count the 24, 168 and 720 hours before the read; `activity` counts UTC days
  * instead, since only the last active day is stored. Email-only newsletter
  * subscribers are no Users and are not counted. Deleted accounts are no longer Users;
  * `deletions` counts them from their identity-provider deletion records.
+ *
+ * `history` holds the figures recorded for each closed UTC day of the last `historyDays`
+ * days (default 30, at most 365), oldest first: `from` to `to`, where `to` is the day
+ * before the read's UTC day. Each day is recorded once, shortly after it ended, and is
+ * never recalculated; `asOf` is when. A day that was not recorded, such as every day before
+ * recording started, is missing from `days` rather than reported as zero. Weekly and
+ * monthly views are aggregated by the client.
  *
  */
 export const getAdminUserOverview = <ThrowOnError extends boolean = false>(options?: Options<GetAdminUserOverviewData, ThrowOnError>): RequestResult<GetAdminUserOverviewResponses, GetAdminUserOverviewErrors, ThrowOnError> => (options?.client ?? client).get<GetAdminUserOverviewResponses, GetAdminUserOverviewErrors, ThrowOnError>({
@@ -3256,6 +3280,13 @@ export const getAdminUserOverview = <ThrowOnError extends boolean = false>(optio
  * `matchStatistics` is omitted until the first calculation is stored. Windows count the 24,
  * 168 and 720 hours before the read, or before `asOf` in `matchStatistics`.
  *
+ * `history` holds the figures recorded for each closed UTC day of the last `historyDays`
+ * days (default 30, at most 365), oldest first: `from` to `to`, where `to` is the day
+ * before the read's UTC day. Each day is recorded once, shortly after it ended, and is
+ * never recalculated; `asOf` is when. A day that was not recorded, such as every day before
+ * recording started, is missing from `days` rather than reported as zero. Weekly and
+ * monthly views are aggregated by the client.
+ *
  */
 export const getAdminSearchFilterOverview = <ThrowOnError extends boolean = false>(options?: Options<GetAdminSearchFilterOverviewData, ThrowOnError>): RequestResult<GetAdminSearchFilterOverviewResponses, GetAdminSearchFilterOverviewErrors, ThrowOnError> => (options?.client ?? client).get<GetAdminSearchFilterOverviewResponses, GetAdminSearchFilterOverviewErrors, ThrowOnError>({
   security: [{
@@ -3287,6 +3318,13 @@ export const getAdminSearchFilterOverview = <ThrowOnError extends boolean = fals
  *
  * `alerts` is omitted until the first calculation is stored. Windows count the 24, 168 and
  * 720 hours before the read, or before `asOf` in `alerts`.
+ *
+ * `history` holds the figures recorded for each closed UTC day of the last `historyDays`
+ * days (default 30, at most 365), oldest first: `from` to `to`, where `to` is the day
+ * before the read's UTC day. Each day is recorded once, shortly after it ended, and is
+ * never recalculated; `asOf` is when. A day that was not recorded, such as every day before
+ * recording started, is missing from `days` rather than reported as zero. Weekly and
+ * monthly views are aggregated by the client.
  *
  */
 export const getAdminWatchlistOverview = <ThrowOnError extends boolean = false>(options?: Options<GetAdminWatchlistOverviewData, ThrowOnError>): RequestResult<GetAdminWatchlistOverviewResponses, GetAdminWatchlistOverviewErrors, ThrowOnError> => (options?.client ?? client).get<GetAdminWatchlistOverviewResponses, GetAdminWatchlistOverviewErrors, ThrowOnError>({

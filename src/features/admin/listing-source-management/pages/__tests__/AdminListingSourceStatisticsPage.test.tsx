@@ -52,7 +52,13 @@ function renderWith(state: { data?: unknown; error?: unknown; refetch?: () => vo
         refetch: vi.fn(),
         ...state,
     });
-    return render(<AdminListingSourceStatisticsPage language="en" />);
+    return render(
+        <AdminListingSourceStatisticsPage
+            language="en"
+            historySearch={{}}
+            onHistorySearchChange={vi.fn()}
+        />,
+    );
 }
 
 function block(titleKey: string) {

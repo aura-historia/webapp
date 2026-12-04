@@ -3970,6 +3970,7 @@ export type AdminListingSourceOverviewData = {
    *
    */
   listingStatistics?: AdminListingSourceListingStatisticsData;
+  history: AdminListingSourceHistoryData;
 };
 
 /**
@@ -4198,6 +4199,7 @@ export type AdminProductListingOverviewData = {
     marketplace: AdminProductListingContentStatisticsData;
     auctionPlatform: AdminProductListingContentStatisticsData;
   };
+  history: AdminProductListingHistoryData;
 };
 
 /**
@@ -4296,7 +4298,9 @@ export type AdminPriceKindSharesData = {
 };
 
 /**
- * Versioned **live, exact** counts of the current Users; see `getAdminUserOverview`.
+ * Versioned **live, exact** counts of the current Users, and their recorded daily
+ * `history`; see `getAdminUserOverview`.
+ *
  */
 export type AdminUserOverviewData = {
   /**
@@ -4310,6 +4314,7 @@ export type AdminUserOverviewData = {
   integrations: AdminUserIntegrationsData;
   preferences: AdminUserPreferencesData;
   deletions: AdminUserDeletionsData;
+  history: AdminUserHistoryData;
 };
 
 /**
@@ -4581,6 +4586,7 @@ export type AdminSearchFilterOverviewData = {
    *
    */
   matchStatistics?: AdminSearchFilterMatchStatisticsData;
+  history: AdminSearchFilterHistoryData;
 };
 
 /**
@@ -4769,6 +4775,7 @@ export type AdminWatchlistOverviewData = {
    *
    */
   alerts?: AdminWatchlistAlertsData;
+  history: AdminWatchlistHistoryData;
 };
 
 /**
@@ -4836,6 +4843,258 @@ export type AdminWatchlistAlertsData = {
 };
 
 /**
+ * The UTC days a history covers. Its `days` are the recorded ones among them, oldest first;
+ * a day without a record is missing, not zero.
+ *
+ */
+export type AdminHistoryRangeData = {
+  /**
+   * First day of the range.
+   */
+  from: string;
+  /**
+   * Last day of the range: the day before the read's UTC day.
+   */
+  to: string;
+};
+
+/**
+ * One recorded UTC day. Levels, such as totals and states, are counted at `asOf`; flows,
+ * such as signups or created entries, count what was created within the day and still
+ * existed at `asOf`.
+ *
+ */
+export type AdminHistoryDayData = {
+  day: string;
+  /**
+   * When the day was recorded, shortly after it ended.
+   */
+  asOf: string;
+};
+
+/**
+ * Headline figures of the last 30 closed UTC days.
+ */
+export type AdminTrendsHistoryData = AdminHistoryRangeData & {
+  days: Array<AdminHistoryDayData & AdminDailyTrendsData>;
+};
+
+/**
+ * Each figure is the same as in its drill-down's `history`.
+ */
+export type AdminDailyTrendsData = {
+  /**
+   * `total` of `getAdminUserOverview`.
+   */
+  users: number;
+  /**
+   * `signups` of `getAdminUserOverview`.
+   */
+  signups: number;
+  /**
+   * `active.today` of `getAdminUserOverview`.
+   */
+  activeUsers: number;
+  /**
+   * `byState.active` of `getAdminSearchFilterOverview`.
+   */
+  activeSearchFilters: number;
+  /**
+   * `byState.active` of `getAdminWatchlistOverview`.
+   */
+  activeWatchlistEntries: number;
+  /**
+   * `byLifecycle.active` of `getAdminProductListingOverview`.
+   */
+  activeProductListings: number;
+  /**
+   * `created` of `getAdminProductListingOverview`.
+   */
+  productListingsCreated: number;
+};
+
+/**
+ * User figures of the requested closed UTC days.
+ */
+export type AdminUserHistoryData = AdminHistoryRangeData & {
+  days: Array<AdminHistoryDayData & AdminDailyUserStatisticsData>;
+};
+
+/**
+ * `byTier` adds up to `total`, and `activeByTier` to `active` in each run of days.
+ */
+export type AdminDailyUserStatisticsData = {
+  total: number;
+  byTier: AdminOverviewUserTierCountsData;
+  suspended: number;
+  /**
+   * Users created within the day.
+   */
+  signups: number;
+  /**
+   * Accounts deleted within the day.
+   */
+  deletions: number;
+  /**
+   * Users by their last active day, with the runs of UTC days ending with `day`:
+   * `today` counts the users active on `day`. Activity on the next day before `asOf`
+   * counts as well, since only the last active day is stored.
+   *
+   */
+  active: AdminActiveUsersData;
+  activeByTier: AdminActiveUsersByTierData;
+  withMarketingConsent: number;
+  /**
+   * Users whose consent is granted and last changed within the day.
+   */
+  marketingConsentGranted: number;
+  /**
+   * Users whose consent is withdrawn and last changed within the day.
+   */
+  marketingConsentWithdrawn: number;
+  withActiveSearchFilter: number;
+  withActiveWatchlist: number;
+  withIntegration: number;
+  /**
+   * Users with an integration used in the 168 hours before the day ended
+   */
+  withIntegrationUsedLast7Days: number;
+};
+
+/**
+ * Saved-search figures of the requested closed UTC days.
+ */
+export type AdminSearchFilterHistoryData = AdminHistoryRangeData & {
+  days: Array<AdminHistoryDayData & AdminDailySearchFilterStatisticsData>;
+};
+
+/**
+ * `byState` adds up to `total`; the `active…` figures count active saved searches.
+ */
+export type AdminDailySearchFilterStatisticsData = {
+  total: number;
+  byState: AdminActivationStateCountsData;
+  activeWithNotifications: number;
+  activeByMatchingEvidencePolicy: AdminMatchingEvidencePolicyCountsData;
+  /**
+   * Saved searches created within the day
+   */
+  created: number;
+  /**
+   * Matches created within the day.
+   */
+  matchesCreated: number;
+  /**
+   * Feedback on the matches created in the 720 hours before the day ended.
+   */
+  matchFeedbackLast30Days: AdminMatchFeedbackData;
+  /**
+   * The latest run whose window ended within the day, with its status at `asOf`;
+   * omitted for a day without one.
+   *
+   */
+  matchingRun?: AdminSearchFilterMatchingRunData;
+};
+
+/**
+ * Watchlist figures of the requested closed UTC days.
+ */
+export type AdminWatchlistHistoryData = AdminHistoryRangeData & {
+  days: Array<AdminHistoryDayData & AdminDailyWatchlistStatisticsData>;
+};
+
+/**
+ * `byState` adds up to `total`.
+ */
+export type AdminDailyWatchlistStatisticsData = {
+  total: number;
+  byState: AdminActivationStateCountsData;
+  activeWithNotifications: number;
+  /**
+   * Entries created within the day
+   */
+  created: number;
+  /**
+   * ProductListings with at least one active entry.
+   */
+  watchedListings: number;
+  /**
+   * Watched active listings whose availability is `SOLD_OUT`, `UNAVAILABLE` or `OUT_OF_STOCK`.
+   */
+  watchedListingsActiveSoldOrUnavailable: number;
+  /**
+   * Watchlist price notifications created within the day.
+   */
+  priceChangedAlerts: number;
+  /**
+   * Watchlist availability notifications created within the day.
+   */
+  availabilityChangedAlerts: number;
+};
+
+/**
+ * ListingSource figures of the requested closed UTC days.
+ */
+export type AdminListingSourceHistoryData = AdminHistoryRangeData & {
+  days: Array<AdminHistoryDayData & AdminDailyListingSourceStatisticsData>;
+};
+
+/**
+ * `byType` adds up to `total`.
+ */
+export type AdminDailyListingSourceStatisticsData = {
+  total: number;
+  byType: AdminListingSourceTypeCountsData;
+  /**
+   * Sources with at least one ProductListing created within the day.
+   */
+  withNewListings: number;
+};
+
+/**
+ * ProductListing figures of the requested closed UTC days.
+ */
+export type AdminProductListingHistoryData = AdminHistoryRangeData & {
+  days: Array<AdminHistoryDayData & AdminDailyProductListingStatisticsData>;
+};
+
+/**
+ * `total` and `byLifecycle` follow the estimate rule of `counts`: exact below an estimated
+ * 100,000 ProductListings, from planner statistics from there on. `byLifecycle` adds up to
+ * `total` either way.
+ *
+ */
+export type AdminDailyProductListingStatisticsData = {
+  total: number;
+  byLifecycle: AdminOverviewProductListingLifecycleCountsData;
+  /**
+   * ProductListings created within the day.
+   */
+  created: number;
+  /**
+   * Shares of the active listings, from 0 to 1, measured like `all`.
+   */
+  coverage: {
+    /**
+     * As the overview's `measurement`.
+     */
+    measurement: 'EXACT' | 'SAMPLE';
+    /**
+     * Share with at least one image.
+     */
+    images: number;
+    /**
+     * Share with a current source availability assertion.
+     */
+    availability: number;
+    /**
+     * Share with a search embedding.
+     */
+    embedding: number;
+  };
+};
+
+/**
  * Versioned bounded administrator operational summary sourced from PostgreSQL; `productListings` may be estimated.
  */
 export type AdminOverviewData = {
@@ -4852,6 +5111,7 @@ export type AdminOverviewData = {
   listingSources: AdminOverviewListingSourcesData;
   partnerships: AdminOverviewCountData;
   productListings: AdminOverviewProductListingsData;
+  trends: AdminTrendsHistoryData;
 };
 
 export type AdminOverviewCountData = {
@@ -6777,6 +7037,13 @@ export type UpdateListingSourceDataWritable = {
   image?: string | null;
   referralConfiguration?: ReferralConfigurationData | null;
 };
+
+/**
+ * Closed UTC days of `history`, counted back from the day before the read; from 1 to 365,
+ * default 30. Any other value returns `400 BAD_QUERY_PARAMETER_VALUE`.
+ *
+ */
+export type AdminOverviewHistoryDays = number;
 
 /**
  * One value only; native duplicates and comma-joined values are invalid (`400 BAD_HEADER_VALUE`) before publication. Use 1–128 visible ASCII bytes excluding comma. Supply the same key with the unchanged ordered batch for transport retries. If absent, a key is generated and returned on evaluated reports; it cannot be recovered if that response is lost.
@@ -13094,11 +13361,22 @@ export type GetAdminOverviewResponse = GetAdminOverviewResponses[keyof GetAdminO
 export type GetAdminListingSourceOverviewData = {
   body?: never;
   path?: never;
-  query?: never;
+  query?: {
+    /**
+     * Closed UTC days of `history`, counted back from the day before the read; from 1 to 365,
+     * default 30. Any other value returns `400 BAD_QUERY_PARAMETER_VALUE`.
+     *
+     */
+    historyDays?: number;
+  };
   url: '/v1/admin/listing-sources/overview';
 };
 
 export type GetAdminListingSourceOverviewErrors = {
+  /**
+   * `historyDays` is not an integer from 1 to 365.
+   */
+  400: ApiError;
   /**
    * Missing or invalid bearer credentials.
    */
@@ -13131,11 +13409,22 @@ export type GetAdminListingSourceOverviewResponse = GetAdminListingSourceOvervie
 export type GetAdminProductListingOverviewData = {
   body?: never;
   path?: never;
-  query?: never;
+  query?: {
+    /**
+     * Closed UTC days of `history`, counted back from the day before the read; from 1 to 365,
+     * default 30. Any other value returns `400 BAD_QUERY_PARAMETER_VALUE`.
+     *
+     */
+    historyDays?: number;
+  };
   url: '/v1/admin/product-listings/overview';
 };
 
 export type GetAdminProductListingOverviewErrors = {
+  /**
+   * `historyDays` is not an integer from 1 to 365.
+   */
+  400: ApiError;
   /**
    * Missing or invalid bearer credentials.
    */
@@ -13168,11 +13457,22 @@ export type GetAdminProductListingOverviewResponse = GetAdminProductListingOverv
 export type GetAdminUserOverviewData = {
   body?: never;
   path?: never;
-  query?: never;
+  query?: {
+    /**
+     * Closed UTC days of `history`, counted back from the day before the read; from 1 to 365,
+     * default 30. Any other value returns `400 BAD_QUERY_PARAMETER_VALUE`.
+     *
+     */
+    historyDays?: number;
+  };
   url: '/v1/admin/users/overview';
 };
 
 export type GetAdminUserOverviewErrors = {
+  /**
+   * `historyDays` is not an integer from 1 to 365.
+   */
+  400: ApiError;
   /**
    * Missing or invalid bearer credentials.
    */
@@ -13205,11 +13505,22 @@ export type GetAdminUserOverviewResponse = GetAdminUserOverviewResponses[keyof G
 export type GetAdminSearchFilterOverviewData = {
   body?: never;
   path?: never;
-  query?: never;
+  query?: {
+    /**
+     * Closed UTC days of `history`, counted back from the day before the read; from 1 to 365,
+     * default 30. Any other value returns `400 BAD_QUERY_PARAMETER_VALUE`.
+     *
+     */
+    historyDays?: number;
+  };
   url: '/v1/admin/search-filters/overview';
 };
 
 export type GetAdminSearchFilterOverviewErrors = {
+  /**
+   * `historyDays` is not an integer from 1 to 365.
+   */
+  400: ApiError;
   /**
    * Missing or invalid bearer credentials.
    */
@@ -13242,11 +13553,22 @@ export type GetAdminSearchFilterOverviewResponse = GetAdminSearchFilterOverviewR
 export type GetAdminWatchlistOverviewData = {
   body?: never;
   path?: never;
-  query?: never;
+  query?: {
+    /**
+     * Closed UTC days of `history`, counted back from the day before the read; from 1 to 365,
+     * default 30. Any other value returns `400 BAD_QUERY_PARAMETER_VALUE`.
+     *
+     */
+    historyDays?: number;
+  };
   url: '/v1/admin/watchlist/overview';
 };
 
 export type GetAdminWatchlistOverviewErrors = {
+  /**
+   * `historyDays` is not an integer from 1 to 365.
+   */
+  400: ApiError;
   /**
    * Missing or invalid bearer credentials.
    */

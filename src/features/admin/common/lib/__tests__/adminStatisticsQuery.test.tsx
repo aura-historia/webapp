@@ -115,7 +115,9 @@ describe("admin statistics queries", () => {
 
         expect(api.sources).toHaveBeenCalledTimes(2);
         expect(api.listings).toHaveBeenCalledTimes(2);
-        expect(client.getQueryData(ADMIN_STATISTICS_QUERY_KEYS.listingSources)).toBeDefined();
+        expect(
+            client.getQueryData([...ADMIN_STATISTICS_QUERY_KEYS.listingSources, 30]),
+        ).toBeDefined();
     });
 
     it.each([

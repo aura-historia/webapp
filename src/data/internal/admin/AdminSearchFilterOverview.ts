@@ -6,6 +6,11 @@ import type {
     AdminSearchFilterOverviewData,
 } from "@/client";
 import {
+    type AdminDailySearchFilterStatistics,
+    mapSearchFilterHistory,
+} from "./AdminDailyStatistics.ts";
+import type { AdminHistory } from "./AdminHistory.ts";
+import {
     type AdminCountDistribution,
     type AdminTierKey,
     type AdminWindowCounts,
@@ -147,6 +152,8 @@ export type AdminSearchFilterOverview = {
             >;
         };
     };
+    /** Figures recorded once per closed UTC day (`history`); a missing day was not recorded. */
+    readonly history: AdminHistory<AdminDailySearchFilterStatistics>;
 };
 
 export function activationStates(
@@ -199,6 +206,7 @@ export function mapToAdminSearchFilterOverview(
     checkSchemaVersion(data.schemaVersion, "saved-search overview");
     const { filters, perUser, composition, matching, matchStatistics } = data;
     return {
+        history: mapSearchFilterHistory(data.history),
         filters: {
             total: count(filters.total),
             byState: activationStates(filters.byState),

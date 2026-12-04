@@ -4,6 +4,11 @@ import type {
     AdminValueDistributionData,
 } from "@/client";
 import {
+    type AdminDailyProductListingStatistics,
+    mapProductListingHistory,
+} from "./AdminDailyStatistics.ts";
+import type { AdminHistory } from "./AdminHistory.ts";
+import {
     ADMIN_LISTING_AVAILABILITY_KEYS,
     ADMIN_LISTING_LIFECYCLE_KEYS,
     type AdminListingAvailabilityKey,
@@ -90,6 +95,8 @@ export type AdminProductListingOverview = {
     readonly counts: AdminProductListingCounts;
     readonly measurement: AdminListingMeasurement;
     readonly groups: Readonly<Record<AdminStatisticsScope, AdminListingContentStatistics>>;
+    /** Figures recorded once per closed UTC day (`history`); a missing day was not recorded. */
+    readonly history: AdminHistory<AdminDailyProductListingStatistics>;
 };
 
 function valueDistribution(data: AdminValueDistributionData): AdminValueDistribution {
@@ -155,6 +162,7 @@ export function mapToAdminProductListingOverview(
         );
     }
     return {
+        history: mapProductListingHistory(data.history),
         counts: counts(data.counts),
         measurement: data.measurement,
         groups: byScope(data.all, data.byType, content),

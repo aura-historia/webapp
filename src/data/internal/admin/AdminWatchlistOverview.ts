@@ -1,4 +1,6 @@
 import type { AdminWatchlistOverviewData } from "@/client";
+import { type AdminDailyWatchlistStatistics, mapWatchlistHistory } from "./AdminDailyStatistics.ts";
+import type { AdminHistory } from "./AdminHistory.ts";
 import type { AdminListingLifecycleKey } from "./AdminOverview.ts";
 import { type AdminActivationStateKey, activationStates } from "./AdminSearchFilterOverview.ts";
 import {
@@ -51,6 +53,8 @@ export type AdminWatchlistOverview = {
         readonly priceChanged: AdminWindowCounts;
         readonly availabilityChanged: AdminWindowCounts;
     };
+    /** Figures recorded once per closed UTC day (`history`); a missing day was not recorded. */
+    readonly history: AdminHistory<AdminDailyWatchlistStatistics>;
 };
 
 export function mapToAdminWatchlistOverview(
@@ -59,6 +63,7 @@ export function mapToAdminWatchlistOverview(
     checkSchemaVersion(data.schemaVersion, "watchlist overview");
     const { entries, perUser, watchedListings, alerts } = data;
     return {
+        history: mapWatchlistHistory(data.history),
         entries: {
             total: count(entries.total),
             byState: activationStates(entries.byState),

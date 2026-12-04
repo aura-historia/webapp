@@ -3,6 +3,8 @@ import type {
     AdminUserActivityData,
     AdminUserOverviewData,
 } from "@/client";
+import { type AdminDailyUserStatistics, mapUserHistory } from "./AdminDailyStatistics.ts";
+import type { AdminHistory } from "./AdminHistory.ts";
 import type { AdminUserRoleKey } from "./AdminOverview.ts";
 import {
     ADMIN_DAY_WINDOW_KEYS,
@@ -107,6 +109,8 @@ export type AdminUserOverview = {
         readonly deleted: AdminWindowCounts;
         readonly providerDeletionPending: number;
     };
+    /** Figures recorded once per closed UTC day (`history`); a missing day was not recorded. */
+    readonly history: AdminHistory<AdminDailyUserStatistics>;
 };
 
 function integration(data: AdminIntegrationUsersData): AdminIntegrationUsers {
@@ -161,6 +165,7 @@ export function mapToAdminUserOverview(data: AdminUserOverviewData): AdminUserOv
     const withBoth = count(engagement.withBoth);
     const total = count(accounts.total);
     return {
+        history: mapUserHistory(data.history),
         activity: activity(data.activity, total),
         accounts: {
             total,

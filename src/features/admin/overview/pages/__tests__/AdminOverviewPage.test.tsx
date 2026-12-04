@@ -18,11 +18,13 @@ vi.mock("@tanstack/react-router", () => ({
         children,
         to,
         params,
+        hash,
     }: {
         children: ReactNode;
         to: string;
         params: { lng: string };
-    }) => <a href={to.replace("$lng", params.lng)}>{children}</a>,
+        hash?: string;
+    }) => <a href={`${to.replace("$lng", params.lng)}${hash ? `#${hash}` : ""}`}>{children}</a>,
 }));
 
 const t = testI18n.t.bind(testI18n);
@@ -286,5 +288,38 @@ describe("AdminOverviewPage", () => {
 
         expect(screen.getByRole("alert")).toHaveTextContent(t("adminOverview.errors.outOfDate"));
         expect(within(summaryTile("adminOverview.users.title")).getByText("12")).toBeTruthy();
+    });
+
+    it("shows the last 30 recorded days, each linking to its section's history", () => {
+        renderLoaded();
+        const trends = screen.getByRole("list", { name: t("adminOverview.trends.title") });
+        const users = within(trends)
+            .getByText(t("adminOverview.trends.figures.users"))
+            .closest("a") as HTMLElement;
+
+        expect(users).toHaveAttribute("href", "/de/admin/users/statistics#history");
+        // A level leads with its change over the recorded days.
+        expect(users).toHaveTextContent("+40");
+        const created = within(trends)
+            .getByText(t("adminOverview.trends.figures.productListingsCreated"))
+            .closest("a") as HTMLElement;
+        expect(created).toHaveAttribute("href", "/de/admin/product-listings/statistics#history");
+        expect(within(trends).getByText(t("adminStatistics.history.gapKey"))).toBeTruthy();
+    });
+
+    it("says when no day has been recorded yet", () => {
+        api.useAdminOverview.mockReturnValue({
+            data: mapToAdminOverview({
+                ...adminOverviewFixture,
+                trends: { ...adminOverviewFixture.trends, days: [] },
+            }),
+            error: null,
+            isPending: false,
+        });
+        render(<AdminOverviewPage language="de" />);
+
+        const section = screen.getByRole("region", { name: t("adminOverview.trends.title") });
+        expect(within(section).getByText(t("adminStatistics.history.empty"))).toBeTruthy();
+        expect(within(section).queryByRole("link")).toBeNull();
     });
 });

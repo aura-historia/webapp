@@ -6,7 +6,7 @@
     "description": "Listing-source batch writes in two modes, each with POST, PATCH, PUT and DELETE. Asynchronous submission (recommended, /async) answers HTTP 202 once entries are admitted; admitted entries are then processed for you. Synchronous batches answer HTTP 200 with completed writes and the entries that failed. Both use product-listings:write and a current grant for the target listing source. Shipping profiles and the source shipping default are managed synchronously with listing-sources:read and listing-sources:write. A listing's delivery configuration is read and changed synchronously with product-listings:read and product-listings:write, or submitted asynchronously (HTTP 202 on admission, authority checked during processing). Every shipping operation needs an administrator or a current Partnership grant for the source, and its responses are never cached. Shipping terms are advertised arrangements, never quotes."
   },
   "x-source-url": "https://raw.githubusercontent.com/aura-historia/backend/refs/heads/develop/docs/swagger.yaml",
-  "x-source-contract-sha256": "b030459c23e72335e788c85f4da709019533f1ee156f313a9afbf09f806e615d",
+  "x-source-contract-sha256": "f6d09a566516c2ea1b4685bf7e3cfc608cb68c26f6695b4c5049d4ecdc4fa17e",
   "servers": [
     {
       "url": "https://api.stage.aura-historia.com",

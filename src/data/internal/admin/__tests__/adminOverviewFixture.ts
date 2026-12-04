@@ -1,7 +1,9 @@
 import type { AdminOverviewData } from "@/client";
+import { trendsFixture } from "./adminHistoryFixtures.ts";
 
 export const adminOverviewFixture: AdminOverviewData = {
     schemaVersion: 1,
+    trends: trendsFixture,
     users: {
         total: 12,
         byTier: { free: 9, pro: 2, ultimate: 1 },

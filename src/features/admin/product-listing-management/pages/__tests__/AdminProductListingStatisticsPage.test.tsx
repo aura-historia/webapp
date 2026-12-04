@@ -44,7 +44,13 @@ function renderWith(state: { data?: unknown; error?: unknown; refetch?: () => vo
         refetch: vi.fn(),
         ...state,
     });
-    return render(<AdminProductListingStatisticsPage language="en" />);
+    return render(
+        <AdminProductListingStatisticsPage
+            language="en"
+            historySearch={{}}
+            onHistorySearchChange={vi.fn()}
+        />,
+    );
 }
 
 function region(titleKey: string) {
