@@ -1,5 +1,10 @@
 /*
-  Content-Security-Policy: frame-ancestors 'self' https://admin.shopify.com https://*.myshopify.com
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=300
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
