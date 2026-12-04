@@ -17,6 +17,7 @@ import type {
     SensitiveContentCategory,
 } from "@/data/internal/product/ProductImageData.ts";
 import { formatPrice, formatPriceRange } from "@/data/internal/price/Price.ts";
+import { parseHttpUrl } from "@/lib/httpUrl.ts";
 
 export const LISTING_AVAILABILITIES = [
     "AVAILABLE",
@@ -137,8 +138,9 @@ export type ListingLotFacts = {
     readonly reportedClosedAt: Date | null;
 };
 
+/** A provider URL for an `href` or `src`; any scheme other than `http:` or `https:` is dropped. */
 export function mapListingUrl(value: string): URL | undefined {
-    return URL.parse(value) ?? undefined;
+    return parseHttpUrl(value);
 }
 
 /** The provider link to send people to, and whether it is an affiliate link that must be disclosed. */

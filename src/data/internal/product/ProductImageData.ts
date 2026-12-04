@@ -1,4 +1,5 @@
 import type { ContentPolicyData, ProductListingImageData } from "@/client";
+import { parseHttpUrl } from "@/lib/httpUrl.ts";
 
 export type ProductImage = {
     url?: URL;
@@ -83,9 +84,7 @@ export function mapToInternalProductImage(
         };
     }
 
-    if (!URL.canParse(apiData.url)) return undefined;
-
-    const url = URL.parse(apiData.url);
+    const url = parseHttpUrl(apiData.url);
     if (!url) return undefined;
 
     return {

@@ -15,6 +15,7 @@ import {
     type ListingAvailability,
     type ListingPrice,
 } from "@/data/internal/product/ProductListingDomain.ts";
+import { parseHttpUrl } from "@/lib/httpUrl.ts";
 
 export type NotificationWatchlistPriceChangePayload = {
     readonly type: "PRICE_CHANGE";
@@ -93,14 +94,9 @@ export type NotificationCollection = {
 
 function mapImage(data: ProductListingImageData | undefined): ProductImage | undefined {
     if (!data?.url) return undefined;
-    const url = safeImageUrl(data.url);
+    const url = parseHttpUrl(data.url);
     // Notification images have no content assessment; a URL does not prove they are allowed.
     return url ? { url, prohibitedContentType: "UNKNOWN" } : undefined;
-}
-
-function safeImageUrl(value: string): URL | undefined {
-    const url = URL.parse(value);
-    return url && (url.protocol === "https:" || url.protocol === "http:") ? url : undefined;
 }
 
 function mapProductFields(
@@ -155,7 +151,7 @@ function mapPartnershipApplicationNotification(
     return {
         type: "PARTNER_APPLICATION",
         listingSourceName: data.listingSourceName,
-        image: data.image ? safeImageUrl(data.image)?.href : undefined,
+        image: parseHttpUrl(data.image)?.href,
         partnershipApplicationId: data.partnershipApplicationId,
         decision: data.decision,
     };

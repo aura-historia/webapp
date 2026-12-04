@@ -99,6 +99,12 @@ describe("mapToInternalProductImage", () => {
     it("rejects malformed URLs", () => {
         expect(mapToInternalProductImage({ url: "invalid" })).toBeUndefined();
     });
+    it.each(["javascript:alert(1)", "data:image/svg+xml,unsafe", "ftp://example.com/a.jpg"])(
+        "rejects the non-http URL %s",
+        (url) => {
+            expect(mapToInternalProductImage({ url })).toBeUndefined();
+        },
+    );
 });
 
 describe("sortImagesRestrictedLast", () => {

@@ -1,4 +1,5 @@
 import type { PublicListingSourceData } from "@/client";
+import { parseHttpUrl } from "@/lib/httpUrl.ts";
 
 /** Public, allowlisted presentation fields for an indexed listing source. */
 export type PublicListingSource = {
@@ -31,8 +32,20 @@ export function mapPublicListingSource(data: PublicListingSourceData): PublicLis
         name: data.name,
         operatorName: data.operator.name,
         partner: data.operator.partner,
-        image: data.image,
-        url: data.url,
-        viewLink: data.viewLink && { url: data.viewLink.url, affiliate: data.viewLink.affiliate },
+        image: httpUrlOrUndefined(data.image),
+        url: httpUrlOrUndefined(data.url),
+        viewLink: mapViewLink(data.viewLink),
     };
+}
+
+/** Keeps the provider's string as sent when it is an `http:` or `https:` URL. */
+function httpUrlOrUndefined(value: string | null | undefined): string | undefined {
+    return value && parseHttpUrl(value) ? value : undefined;
+}
+
+function mapViewLink(
+    value: PublicListingSourceData["viewLink"],
+): PublicListingSourceViewLink | undefined {
+    const url = httpUrlOrUndefined(value?.url);
+    return value && url ? { url, affiliate: value.affiliate } : undefined;
 }
