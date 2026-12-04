@@ -51,6 +51,7 @@ import { SearchFilterLocationStep } from "@/features/saved-searches/components/S
 import type { PreviewGeography } from "@/features/saved-searches/api/useSearchFilterPreviewProducts.ts";
 import {
     effectiveGeography,
+    type GeographyChange,
     resolveGeographyChange,
     type SavedSearchLocation,
     toSavedSearchLocation,
@@ -100,7 +101,8 @@ type FilterStep = {
 
 /**
  * Filter steps for the wizard (steps 2–5).
- * `restricted: true` marks steps that require a paid plan.
+ * `restricted: true` marks steps that require a paid plan; the backend rejects a FREE filter
+ * that saves them (the Location step saves the `geography` criterion).
  * `content` receives `disabled`: on FREE the step and its filter groups stay open and readable,
  * while the filter controls themselves are grayed out and cannot be used.
  */
@@ -118,6 +120,7 @@ const FILTER_STEPS: FilterStep[] = [
     {
         label: "searchFilter.wizard.step.location",
         desc: "searchFilter.wizard.step.locationDescription",
+        restricted: true,
         location: true,
         content: () => null,
     },
@@ -344,16 +347,19 @@ export function CreateSearchFilterWizard({
     );
 
     const storedGeography = mode === "create" ? undefined : filter?.geography;
-    const geographyChange = useMemo(
+    // FREE cannot save a location, so its filters never send one (an edit keeps what is stored).
+    const geographyChange = useMemo<GeographyChange>(
         () =>
-            resolveGeographyChange({
-                mode,
-                stored: storedGeography,
-                location,
-                touched: locationTouched,
-                origin,
-            }),
-        [mode, storedGeography, location, locationTouched, origin],
+            isFree
+                ? { kind: "keep" }
+                : resolveGeographyChange({
+                      mode,
+                      stored: storedGeography,
+                      location,
+                      touched: locationTouched,
+                      origin,
+                  }),
+        [isFree, mode, storedGeography, location, locationTouched, origin],
     );
     const preparingLocation =
         geographyChange.kind === "blocked" && geographyChange.reason === "loading";
@@ -699,16 +705,20 @@ export function CreateSearchFilterWizard({
                 />
             );
         const fs = FILTER_STEPS[step - 2];
+        const disabled = isFree && !!fs.restricted;
         if (fs.location)
             return (
-                <SearchFilterLocationStep
-                    location={location}
-                    onChange={changeLocation}
-                    origin={origin}
-                    savedPoint={storedOriginPoint(storedGeography)}
-                />
+                <>
+                    {disabled && <LockedStepNotice />}
+                    <SearchFilterLocationStep
+                        location={location}
+                        onChange={changeLocation}
+                        origin={origin}
+                        savedPoint={storedOriginPoint(storedGeography)}
+                        disabled={disabled}
+                    />
+                </>
             );
-        const disabled = isFree && !!fs.restricted;
         return (
             <>
                 {disabled && <LockedStepNotice />}

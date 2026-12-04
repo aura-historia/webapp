@@ -4304,6 +4304,7 @@ export type AdminUserOverviewData = {
    */
   schemaVersion: 1;
   accounts: AdminUserAccountsData;
+  activity: AdminUserActivityData;
   marketingConsent: AdminUserMarketingConsentData;
   engagement: AdminUserEngagementData;
   integrations: AdminUserIntegrationsData;
@@ -4331,6 +4332,45 @@ export type AdminUserAccountsData = {
    * Users created in each window.
    */
   signups: AdminWindowCountsData;
+};
+
+/**
+ * The Users by the last UTC day they were active: a request authenticated as them with the
+ * web app's session or any Aura access token, including those of integrations acting for
+ * them. Only the last active day is stored, so these are counts as of the read, not a history.
+ * Users without a recorded day, such as those not active since recording started, count in
+ * no window. `activeByTier` adds up to `active` in each window.
+ *
+ */
+export type AdminUserActivityData = {
+  active: AdminActiveUsersData;
+  activeByTier: AdminActiveUsersByTierData;
+};
+
+/**
+ * Users last active within each run of UTC days that ends with the read's UTC day; each run
+ * contains the shorter ones.
+ *
+ */
+export type AdminActiveUsersData = {
+  /**
+   * Active on the read's UTC day.
+   */
+  today: number;
+  /**
+   * Active on one of the 7 UTC days up to and including the read's day.
+   */
+  last7Days: number;
+  /**
+   * Active on one of the 30 UTC days up to and including the read's day.
+   */
+  last30Days: number;
+};
+
+export type AdminActiveUsersByTierData = {
+  free: AdminActiveUsersData;
+  pro: AdminActiveUsersData;
+  ultimate: AdminActiveUsersData;
 };
 
 /**

@@ -21,6 +21,8 @@ const FILTER_GROUPS_RESTRICTED_FOR_FREE: FilterGroup[] = [
         displayNameKey: "search.filter.creationDate",
     },
     { formFields: ["updateDateFrom", "updateDateTo"], displayNameKey: "search.filter.updateDate" },
+    // Saved as the backend's `geography` criterion, which FREE may not save.
+    { formFields: ["location"], displayNameKey: "searchFilter.wizard.step.location" },
 ];
 
 // Default (= "no filter applied") values for array fields.
@@ -52,6 +54,14 @@ function subscriptionHasFilterRestrictions(
     subscriptionType: SubscriptionType | undefined,
 ): boolean {
     return subscriptionType === "free" || subscriptionType == null;
+}
+
+/**
+ * Whether the plan may save a location (the `geography` criterion). The backend allows it on
+ * PRO and ULTIMATE only and rejects a FREE filter that sets it.
+ */
+export function canSaveLocationFilter(subscriptionType: SubscriptionType | undefined): boolean {
+    return !subscriptionHasFilterRestrictions(subscriptionType);
 }
 
 /**

@@ -1,5 +1,7 @@
+import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import { describe, expect, it } from "vitest";
 import {
+    canSaveLocationFilter,
     getActiveRestrictedFilterLabels,
     stripRestrictedFilters,
 } from "../searchFilterRestrictions.ts";
@@ -107,5 +109,31 @@ describe("stripRestrictedFilters", () => {
     it("treats undefined subscriptionType as free and strips restricted fields", () => {
         const result = stripRestrictedFilters(argsWithSource, undefined);
         expect(result.listingSourceId).toBeUndefined();
+    });
+});
+
+describe("location", () => {
+    const argsWithLocation: SearchFilterArguments = {
+        q: "",
+        location: { kind: "REGION", countries: ["DE"] as CountryCode[], subdivisions: [] },
+    };
+
+    it("may be saved on Pro and Ultimate only", () => {
+        expect(canSaveLocationFilter("free")).toBe(false);
+        expect(canSaveLocationFilter(undefined)).toBe(false);
+        expect(canSaveLocationFilter("pro")).toBe(true);
+        expect(canSaveLocationFilter("ultimate")).toBe(true);
+    });
+
+    it("is listed as restricted for a free user", () => {
+        expect(getActiveRestrictedFilterLabels(argsWithLocation, "free")).toEqual([
+            "searchFilter.wizard.step.location",
+        ]);
+        expect(getActiveRestrictedFilterLabels(argsWithLocation, "pro")).toEqual([]);
+    });
+
+    it("is stripped for a free user and kept for pro", () => {
+        expect(stripRestrictedFilters(argsWithLocation, "free")).not.toHaveProperty("location");
+        expect(stripRestrictedFilters(argsWithLocation, "pro")).toBe(argsWithLocation);
     });
 });

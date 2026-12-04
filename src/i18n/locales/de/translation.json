@@ -7724,6 +7724,26 @@
       "byTier": "Nach Tarif",
       "signups": "Registrierungen",
       "signupsMeta": "Angelegte Konten",
+      "active": {
+        "title": "Aktive Benutzer",
+        "lead": "Benutzer mit einer authentifizierten Anfrage an einem Kalendertag in UTC: in der Web-App oder über ein Zugriffstoken oder eine verbundene App, die für sie handelt. Jeder Zeitraum endet mit dem heutigen Tag und schließt ihn ein – anders als die Stunden-Zeiträume sonst auf dieser Seite.",
+        "tiles": {
+          "today": "Heute · UTC",
+          "last7Days": "Letzte 7 UTC-Tage",
+          "last30Days": "Letzte 30 UTC-Tage"
+        },
+        "ofAllUsers": "{{percent}} aller Benutzer",
+        "windows": {
+          "today": "Heute",
+          "last7Days": "7 UTC-Tage",
+          "last30Days": "30 UTC-Tage"
+        },
+        "byTier": "Aktiv nach Tarif",
+        "byTierMeta": "Aktive Benutzer · UTC-Tage",
+        "tierColumn": "Tarif",
+        "byTierNote": "Die Tarife ergeben in jedem Zeitraum zusammen alle aktiven Benutzer.",
+        "last30DaysByTier": "Aktiv in den letzten 30 UTC-Tagen"
+      },
       "consent": "Newsletter-Einwilligung",
       "consentSplit": "Einwilligung",
       "consentNote": "Die am Konto gespeicherte Einwilligung. Sie belegt nicht, dass der E-Mail-Anbieter zustellt.",

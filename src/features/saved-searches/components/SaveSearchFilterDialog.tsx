@@ -32,6 +32,7 @@ import { useUserAccount } from "@/features/account-management/hooks/useUserAccou
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useCreateUserSearchFilter } from "@/features/saved-searches/api/useCreateUserSearchFilter.ts";
 import {
+    canSaveLocationFilter,
     getActiveRestrictedFilterLabels,
     stripRestrictedFilters,
 } from "@/features/saved-searches/lib/searchFilterRestrictions.ts";
@@ -76,6 +77,7 @@ const RESTRICTED_GROUP_FILTERS: Record<string, (filter: ActiveFilter) => boolean
     "search.filter.auctionDate": (f) => f.kind === "date" && f.field === "auctionDate",
     "search.filter.creationDate": (f) => f.kind === "date" && f.field === "creationDate",
     "search.filter.updateDate": (f) => f.kind === "date" && f.field === "updateDate",
+    "searchFilter.wizard.step.location": (f) => f.kind === "place" || f.kind === "distance",
 };
 
 export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
@@ -88,6 +90,8 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
     const { mutate: createFilter, isPending } = useCreateUserSearchFilter();
     const { data: account } = useUserAccount();
     const aiDescriptionDisabled = account?.subscriptionType !== "ultimate";
+    // FREE cannot save a location: it is listed with the other restricted filters and dropped.
+    const locationAllowed = canSaveLocationFilter(account?.subscriptionType);
     const activeFilters = useMemo(() => getActiveFilters(searchArgs), [searchArgs]);
 
     // The location is saved as a private snapshot: the starting point's resolved point, never the
@@ -99,9 +103,11 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
         location,
         origin.status === "ready" ? origin.point : undefined,
     );
-    const preparingLocation = distanceSearch && origin.status === "loading";
+    // A location FREE cannot save never holds the save back.
+    const savesDistance = distanceSearch && locationAllowed;
+    const preparingLocation = savesDistance && origin.status === "loading";
     const originProblem =
-        distanceSearch && origin.status === "unavailable" ? origin.problem : undefined;
+        savesDistance && origin.status === "unavailable" ? origin.problem : undefined;
     const describe = useDescribeActiveFilter(
         origin.status === "ready" ? origin.label : undefined,
         activeFilters.some((filter) => filter.kind === "place" && !filter.country),
@@ -167,7 +173,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
             setShowLocationProblem(true);
             return;
         }
-        continueSave(data, includeLocation ? geography : undefined);
+        continueSave(data, includeLocation && locationAllowed ? geography : undefined);
     };
 
     const saveWithoutLocation = () => {
@@ -180,7 +186,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
         saveFilter(
             form.getValues(),
             stripRestrictedFilters(searchArgs, account?.subscriptionType),
-            includeLocation ? geography : undefined,
+            includeLocation && locationAllowed ? geography : undefined,
         );
         setShowResetConfirm(false);
     };
