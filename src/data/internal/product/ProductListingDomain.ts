@@ -138,11 +138,6 @@ export type ListingLotFacts = {
     readonly reportedClosedAt: Date | null;
 };
 
-/** A provider URL for an `href` or `src`; any scheme other than `http:` or `https:` is dropped. */
-export function mapListingUrl(value: string): URL | undefined {
-    return parseHttpUrl(value);
-}
-
 /** The provider link to send people to, and whether it is an affiliate link that must be disclosed. */
 export type ListingViewLink = {
     readonly url: URL;
@@ -152,7 +147,7 @@ export type ListingViewLink = {
 /** Tolerates a response without `viewLink`, such as one from a backend that still sends `viewUrl`. */
 export function mapListingViewLink(value: ViewLinkData | undefined): ListingViewLink | undefined {
     if (!value) return undefined;
-    const url = mapListingUrl(value.url);
+    const url = parseHttpUrl(value.url);
     return url ? { url, affiliate: value.affiliate } : undefined;
 }
 
@@ -170,7 +165,7 @@ export function mapListingImages(
 ): readonly ProductImage[] {
     const prohibitedContentType = mapImageContentType(contentPolicy);
     return images.map((image) => ({
-        url: image.url ? mapListingUrl(image.url) : undefined,
+        url: parseHttpUrl(image.url),
         prohibitedContentType,
     }));
 }

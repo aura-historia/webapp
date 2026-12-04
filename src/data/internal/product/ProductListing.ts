@@ -23,7 +23,6 @@ import {
     mapListingImage,
     mapListingLifecycle,
     mapListingPrice,
-    mapListingUrl,
     mapListingViewLink,
     mapListingDetailValuation,
     mapListingSummaryValuation,
@@ -39,6 +38,7 @@ import {
     mapToListingGeography,
     type ListingGeography,
 } from "@/data/internal/geography/ListingGeography.ts";
+import { parseHttpUrl } from "@/lib/httpUrl.ts";
 
 /** Card/search projection of a listing; use ProductListingDetail for detail contracts. */
 export type ProductListing = {
@@ -93,7 +93,7 @@ function mapSummaryFields(
         formattedPrice: formatListingPrice(displayPrice, locale),
         availability: mapListingAvailability(item.availability),
         lifecycle: mapListingLifecycle(item.lifecycle),
-        url: mapListingUrl(item.url),
+        url: parseHttpUrl(item.url),
         viewLink: mapListingViewLink(item.viewLink),
         image: mapListingImage(item.image, item.contentPolicy),
         contentPolicy: mapListingContentPolicy(item.contentPolicy),
@@ -135,7 +135,7 @@ export function mapPersonalizedProductListingDetails(
         formattedPrice: formatListingPrice(displayPrice, locale),
         availability: mapListingAvailability(item.availability),
         lifecycle: mapListingLifecycle(item.lifecycle),
-        url: mapListingUrl(item.url),
+        url: parseHttpUrl(item.url),
         viewLink: mapListingViewLink(item.viewLink),
         image: mapListingImage(item.image, item.contentPolicy),
         contentPolicy: mapListingContentPolicy(item.contentPolicy),
