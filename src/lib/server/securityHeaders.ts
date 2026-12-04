@@ -5,15 +5,15 @@
  */
 
 /**
- * No other site may frame the app. The Shopify embedded app runs on its own origin and opens the
- * OAuth consent page at the top level, so Shopify Admin needs no allowance here.
+ * Only the site itself and Shopify Admin may frame the app. The embedded Shopify app runs on its own
+ * origin and opens the OAuth consent page at the top level, but a framing error was seen in the
+ * embedded flow before, so the Shopify allowance stays.
  */
-const FRAME_ANCESTORS_DIRECTIVE = "frame-ancestors 'self'";
+const FRAME_ANCESTORS_DIRECTIVE =
+    "frame-ancestors 'self' https://admin.shopify.com https://*.myshopify.com";
 
 export const SECURITY_HEADERS = {
     "Content-Security-Policy": FRAME_ANCESTORS_DIRECTIVE,
-    // Kept in step with `frame-ancestors 'self'` for clients that only read X-Frame-Options.
-    "X-Frame-Options": "SAMEORIGIN",
     // Every subdomain serves HTTPS, and any new one must from its first day (docs/web-platform-guidelines.md).
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     "X-Content-Type-Options": "nosniff",
@@ -46,15 +46,15 @@ export function applySecurityHeaders(headers: Headers): Headers {
 }
 
 /**
- * Adds `frame-ancestors` to the response's CSP unless it already has one. X-Frame-Options follows
- * only our own directive: next to a response's own framing policy it could contradict it.
+ * Adds `frame-ancestors` to the response's CSP unless it already has one. X-Frame-Options is removed:
+ * it cannot name Shopify, so a client that reads only it would block the embedded flow.
  */
 function applyFramingPolicy(headers: Headers): void {
+    headers.delete("X-Frame-Options");
     const currentPolicy = headers.get("Content-Security-Policy");
 
     if (!currentPolicy) {
         headers.set("Content-Security-Policy", FRAME_ANCESTORS_DIRECTIVE);
-        headers.set("X-Frame-Options", SECURITY_HEADERS["X-Frame-Options"]);
         return;
     }
 
@@ -67,7 +67,6 @@ function applyFramingPolicy(headers: Headers): void {
         "Content-Security-Policy",
         `${currentPolicy}${separator}${FRAME_ANCESTORS_DIRECTIVE}`,
     );
-    headers.set("X-Frame-Options", SECURITY_HEADERS["X-Frame-Options"]);
 }
 
 function hasDirective(policy: string, directiveName: string): boolean {

@@ -68,10 +68,11 @@ its child issues.
 it to Worker-rendered responses; the `/*` rule in `public/_headers` gives prerendered pages and static
 files the same lines, and a test keeps the two equal. Change them together.
 
-- **Framing:** `frame-ancestors 'self'` with `X-Frame-Options: SAMEORIGIN` on every route. Nothing
-  else frames the site: the Shopify embedded app runs on its own origin and opens the OAuth consent
-  page at the top level. Allow another embedder only on the routes it embeds, and then omit
-  `X-Frame-Options` on those routes.
+- **Framing:** `frame-ancestors 'self' https://admin.shopify.com https://*.myshopify.com` on every
+  route, and no `X-Frame-Options`, which cannot name Shopify. The embedded Shopify app runs on its own
+  origin and opens the OAuth consent page at the top level, but a framing error was seen in the
+  embedded flow before, so the allowance stays until the flow is shown to work without it. Narrowing
+  it to the routes Shopify embeds is tracked in [#1427](https://github.com/aura-historia/webapp/issues/1427).
 - **HSTS:** `max-age=31536000; includeSubDomains`. For a year after a visit, browsers open
   `aura-historia.com` and every subdomain only over HTTPS and allow no click-through on certificate
   errors. This does not pin a certificate: a fixed or renewed certificate works at once. The rule it

@@ -1,6 +1,5 @@
 /*
-  Content-Security-Policy: frame-ancestors 'self'
-  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self' https://admin.shopify.com https://*.myshopify.com
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

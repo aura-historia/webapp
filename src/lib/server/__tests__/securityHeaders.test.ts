@@ -23,12 +23,18 @@ describe("applySecurityHeaders", () => {
         }
     });
 
-    it("allows only the site itself to frame its pages", () => {
+    it("allows the site itself and Shopify Admin to frame its pages", () => {
         const headers = applySecurityHeaders(new Headers());
 
-        expect(headers.get("Content-Security-Policy")).toBe("frame-ancestors 'self'");
-        expect(headers.get("X-Frame-Options")).toBe("SAMEORIGIN");
-        expect(headers.get("Content-Security-Policy")).not.toContain("shopify");
+        expect(headers.get("Content-Security-Policy")).toBe(
+            "frame-ancestors 'self' https://admin.shopify.com https://*.myshopify.com",
+        );
+    });
+
+    it("removes X-Frame-Options because it would block Shopify Admin embedding", () => {
+        const headers = applySecurityHeaders(new Headers({ "X-Frame-Options": "DENY" }));
+
+        expect(headers.has("X-Frame-Options")).toBe(false);
     });
 
     it("sends HSTS for a year including subdomains, without preload", () => {
@@ -65,12 +71,11 @@ describe("applySecurityHeaders", () => {
         );
 
         expect(headers.get("Content-Security-Policy")).toBe(
-            "default-src 'self'; frame-ancestors 'self'",
+            `default-src 'self'; ${SECURITY_HEADERS["Content-Security-Policy"]}`,
         );
-        expect(headers.get("X-Frame-Options")).toBe("SAMEORIGIN");
     });
 
-    it("preserves an existing frame-ancestors directive and adds no X-Frame-Options to it", () => {
+    it("preserves an existing frame-ancestors directive", () => {
         const existingPolicy = "default-src 'self'; frame-ancestors 'none'";
         const headers = applySecurityHeaders(
             new Headers({
@@ -79,7 +84,6 @@ describe("applySecurityHeaders", () => {
         );
 
         expect(headers.get("Content-Security-Policy")).toBe(existingPolicy);
-        expect(headers.has("X-Frame-Options")).toBe(false);
     });
 
     it("does not mistake a directive with a longer name for frame-ancestors", () => {
@@ -90,7 +94,7 @@ describe("applySecurityHeaders", () => {
         );
 
         expect(headers.get("Content-Security-Policy")).toBe(
-            "frame-ancestors-x 'none'; frame-ancestors 'self'",
+            `frame-ancestors-x 'none'; ${SECURITY_HEADERS["Content-Security-Policy"]}`,
         );
     });
 
