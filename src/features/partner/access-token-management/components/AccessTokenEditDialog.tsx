@@ -18,6 +18,7 @@ import {
     DIALOG_DESCRIPTION_CLASS,
     DIALOG_TITLE_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
+import { formatDateTimeLocalValue } from "@/lib/calendarDate.ts";
 import { cn } from "@/lib/utils.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
@@ -26,15 +27,6 @@ interface AccessTokenEditDialogProps {
     readonly accessToken: AccessToken | null;
     readonly open: boolean;
     readonly onOpenChange: (open: boolean) => void;
-}
-
-function toLocalDateTimeInputValue(date: Date | null): string {
-    if (!date) {
-        return "";
-    }
-
-    const offsetInMilliseconds = date.getTimezoneOffset() * 60_000;
-    return new Date(date.getTime() - offsetInMilliseconds).toISOString().slice(0, 16);
 }
 
 /** Order-insensitive: selecting and clearing back to the saved grants is not a change. */
@@ -83,7 +75,7 @@ function AccessTokenEditDialogContent({
         defaultValues: {
             name: accessToken.name,
             scopes: [...accessToken.scopes],
-            expiresAt: toLocalDateTimeInputValue(accessToken.expiresAt),
+            expiresAt: accessToken.expiresAt ? formatDateTimeLocalValue(accessToken.expiresAt) : "",
         },
     });
     const scopesField = useController({ control: form.control, name: "scopes" }).field;

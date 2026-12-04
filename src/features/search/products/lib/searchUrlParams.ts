@@ -1,5 +1,3 @@
-import { format } from "date-fns";
-
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import { SEARCHABLE_LISTING_AVAILABILITIES } from "@/data/internal/product/ListingAvailability.ts";
 import type {
@@ -7,6 +5,7 @@ import type {
     SearchLocationUrlParams,
 } from "@/data/internal/search/SearchLocation.ts";
 import type { SortMode } from "@/data/internal/search/SortMode.ts";
+import { formatCalendarDate } from "@/lib/calendarDate.ts";
 
 export type SearchFilterData = {
     query: string;
@@ -44,12 +43,11 @@ export type SearchUrlParams = Omit<
         auctionDateTo?: string;
     };
 
-function formatToDateString(date?: Date): string | undefined {
-    return date === undefined ? undefined : format(date, "yyyy-MM-dd");
-}
-
 function mapDateRangeToParams(range?: { from?: Date; to?: Date }) {
-    return { from: formatToDateString(range?.from), to: formatToDateString(range?.to) };
+    return {
+        from: range?.from && formatCalendarDate(range.from),
+        to: range?.to && formatCalendarDate(range.to),
+    };
 }
 
 /** Converts the product search form into canonical listing-search URL parameters. */

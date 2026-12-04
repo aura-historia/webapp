@@ -44,6 +44,7 @@ Use effects for browser-only behavior such as scroll listeners, analytics page v
 - Gate analytics/tracking initialization behind consent and run it in effects, not render.
 - Use `useId` for React-stable IDs instead of custom random IDs.
 - When displaying dates/prices/currency/language-sensitive values, use the same locale/currency/timezone inputs on server and client.
+- Parse calendar days from URLs (`2026-11-14`) with `parseCalendarDate` (`src/lib/calendarDate.ts`), never `new Date("2026-11-14")`: that is UTC midnight, an earlier day west of UTC, and the Worker renders in UTC.
 - Use existing hooks to interact with Hydration sensitive data (`useUserPreferences`, `useTranslation`, etc.)
 
 ## Hydration review checklist

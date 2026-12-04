@@ -29,6 +29,7 @@ import { mapToBackendGeographicSearch } from "@/data/internal/geography/Geograph
 import { mapSearchLocationToGeographicSearch } from "@/data/internal/search/SearchLocation.ts";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { GeographySearchError } from "@/features/search/products/lib/searchErrors.ts";
+import { toCalendarDayBounds } from "@/lib/calendarDate.ts";
 
 const PAGE_SIZE = 30;
 
@@ -66,26 +67,25 @@ function buildFilterQuery(
 
     Object.assign(filters, mapToListingAvailabilityQuery(searchArgs));
 
-    if (searchArgs.creationDateFrom != null || searchArgs.creationDateTo != null) {
-        filters.created = {
-            min: searchArgs.creationDateFrom?.toISOString(),
-            max: searchArgs.creationDateTo?.toISOString(),
-        };
-    }
+    // Date filters are whole local calendar days; each range includes its last day. `created`
+    // and `updated` take an inclusive maximum, `lotBiddingOpens` an exclusive one.
+    const created = toCalendarDayBounds(
+        { from: searchArgs.creationDateFrom, to: searchArgs.creationDateTo },
+        "inclusive",
+    );
+    if (created) filters.created = created;
 
-    if (searchArgs.updateDateFrom != null || searchArgs.updateDateTo != null) {
-        filters.updated = {
-            min: searchArgs.updateDateFrom?.toISOString(),
-            max: searchArgs.updateDateTo?.toISOString(),
-        };
-    }
+    const updated = toCalendarDayBounds(
+        { from: searchArgs.updateDateFrom, to: searchArgs.updateDateTo },
+        "inclusive",
+    );
+    if (updated) filters.updated = updated;
 
-    if (searchArgs.auctionDateFrom != null || searchArgs.auctionDateTo != null) {
-        filters.lotBiddingOpens = {
-            min: searchArgs.auctionDateFrom?.toISOString(),
-            max: searchArgs.auctionDateTo?.toISOString(),
-        };
-    }
+    const lotBiddingOpens = toCalendarDayBounds(
+        { from: searchArgs.auctionDateFrom, to: searchArgs.auctionDateTo },
+        "exclusive",
+    );
+    if (lotBiddingOpens) filters.lotBiddingOpens = lotBiddingOpens;
 
     return filters;
 }

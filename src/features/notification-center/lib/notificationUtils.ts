@@ -4,6 +4,7 @@ import type {
     NotificationPayload,
 } from "@/data/internal/notification/Notification.ts";
 import { formatPrice, formatPriceRange } from "@/data/internal/price/Price.ts";
+import { addCalendarDays } from "@/lib/calendarDate.ts";
 
 export type NotificationKind = "price" | "availability" | "match" | "partner";
 
@@ -50,8 +51,17 @@ export function getNotificationPriceDelta(
 
 export type NotificationDayGroup = "today" | "thisWeek" | "earlier";
 
+/** The calendar day of an instant in a time zone, as `yyyy-MM-dd`. */
 function dayKey(date: Date, timeZone: string): string {
-    return new Intl.DateTimeFormat("en-CA", { timeZone, dateStyle: "short" }).format(date);
+    const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+    }).formatToParts(date);
+    const part = (type: Intl.DateTimeFormatPartTypes) =>
+        parts.find((item) => item.type === type)?.value ?? "";
+    return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
 /**
@@ -64,7 +74,7 @@ export function groupNotificationsByDay(
     timeZone: string,
 ): { readonly group: NotificationDayGroup; readonly items: readonly Notification[] }[] {
     const today = dayKey(now, timeZone);
-    const weekStart = dayKey(new Date(now.getTime() - 6 * 24 * 60 * 60 * 1000), timeZone);
+    const weekStart = addCalendarDays(today, -6);
     const groups = new Map<NotificationDayGroup, Notification[]>();
 
     for (const notification of notifications) {
