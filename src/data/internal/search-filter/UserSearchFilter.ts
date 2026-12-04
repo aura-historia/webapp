@@ -19,6 +19,7 @@ import { mapToBackendCurrency, parseCurrency } from "@/data/internal/common/Curr
 import { toMajorCurrencyAmount, toMinorCurrencyAmount } from "@/data/internal/price/Price.ts";
 import { parseListingAvailability } from "@/data/internal/product/ListingAvailability.ts";
 import { parseListingOrderability } from "@/data/internal/product/ListingOrderability.ts";
+import { calendarDayOfInstant, toCalendarDayBounds } from "@/lib/calendarDate.ts";
 import {
     parseResourceState,
     type ResourceState,
@@ -101,12 +102,12 @@ export function mapProductSearchDataToSearchFilterArguments(
         availability: parseListingAvailability(data.availability),
         orderability: parseListingOrderability(data.orderability),
         includeUnspecifiedAvailability: data.includeUnspecifiedAvailability,
-        creationDateFrom: data.created?.min ? new Date(data.created.min) : undefined,
-        creationDateTo: data.created?.max ? new Date(data.created.max) : undefined,
-        updateDateFrom: data.updated?.min ? new Date(data.updated.min) : undefined,
-        updateDateTo: data.updated?.max ? new Date(data.updated.max) : undefined,
-        auctionDateFrom: data.lotBiddingOpens?.min ? new Date(data.lotBiddingOpens.min) : undefined,
-        auctionDateTo: data.lotBiddingOpens?.max ? new Date(data.lotBiddingOpens.max) : undefined,
+        creationDateFrom: calendarDayOfInstant(data.created?.min),
+        creationDateTo: calendarDayOfInstant(data.created?.max),
+        updateDateFrom: calendarDayOfInstant(data.updated?.min),
+        updateDateTo: calendarDayOfInstant(data.updated?.max),
+        auctionDateFrom: calendarDayOfInstant(data.lotBiddingOpens?.min),
+        auctionDateTo: calendarDayOfInstant(data.lotBiddingOpens?.max),
     };
 }
 
@@ -136,27 +137,19 @@ export function mapSearchFilterArgumentsToProductSearchData(
         excludeListingSourceId: args.excludeListingSourceId,
         auctionId: args.auctionId,
         ...availabilityCriteria,
-        created:
-            args.creationDateFrom != null || args.creationDateTo != null
-                ? {
-                      min: args.creationDateFrom?.toISOString(),
-                      max: args.creationDateTo?.toISOString(),
-                  }
-                : undefined,
-        updated:
-            args.updateDateFrom != null || args.updateDateTo != null
-                ? {
-                      min: args.updateDateFrom?.toISOString(),
-                      max: args.updateDateTo?.toISOString(),
-                  }
-                : undefined,
-        lotBiddingOpens:
-            args.auctionDateFrom != null || args.auctionDateTo != null
-                ? {
-                      min: args.auctionDateFrom?.toISOString(),
-                      max: args.auctionDateTo?.toISOString(),
-                  }
-                : undefined,
+        // Saved ranges are whole local calendar days with an inclusive maximum.
+        created: toCalendarDayBounds(
+            { from: args.creationDateFrom, to: args.creationDateTo },
+            "inclusive",
+        ),
+        updated: toCalendarDayBounds(
+            { from: args.updateDateFrom, to: args.updateDateTo },
+            "inclusive",
+        ),
+        lotBiddingOpens: toCalendarDayBounds(
+            { from: args.auctionDateFrom, to: args.auctionDateTo },
+            "inclusive",
+        ),
     };
 }
 

@@ -50,23 +50,26 @@ export function FilterCard({
                             type="button"
                             id={headingId}
                             className={cn(
-                                "group flex min-h-13 flex-1 cursor-pointer items-center gap-2.5 text-left",
+                                "group flex min-h-13 min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-2 text-left",
                                 "focus-ring",
                             )}
                         >
-                            <span className="font-mono text-label text-ink-muted uppercase group-hover:text-ink">
-                                {title}
-                            </span>
-                            {summary && (
-                                <span className="min-w-0 truncate font-mono text-tag text-ink uppercase">
-                                    {summary}
+                            {/* A value too long to share the line with the title wraps below it. */}
+                            <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1">
+                                <span className="min-w-0 font-mono text-label text-ink-muted uppercase group-hover:text-ink">
+                                    {title}
                                 </span>
-                            )}
+                                {summary && (
+                                    <span className="min-w-0 max-w-full truncate font-mono text-tag text-ink uppercase">
+                                        {summary}
+                                    </span>
+                                )}
+                            </span>
                             <ChevronDown
                                 aria-hidden="true"
                                 strokeWidth={1.8}
                                 className={cn(
-                                    "ml-auto size-4 shrink-0 text-ink-muted transition-transform duration-200",
+                                    "size-4 shrink-0 text-ink-muted transition-transform duration-200",
                                     isOpen && "rotate-180",
                                 )}
                             />

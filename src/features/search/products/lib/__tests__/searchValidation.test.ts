@@ -14,6 +14,7 @@ import {
     validateSearchUrlParams,
     type RawSearchParams,
 } from "@/features/search/products/lib/searchValidation.ts";
+import { useTimeZone } from "@/test/timeZone.ts";
 
 describe("validateSearchParams", () => {
     it("parses supported listing search filters and normalizes repeated source IDs", () => {
@@ -34,7 +35,7 @@ describe("validateSearchParams", () => {
                 "NOT_A_VALUE",
             ],
             priceFrom: "100" as unknown as number,
-            creationDateFrom: "2026-01-01T00:00:00.000Z",
+            creationDateFrom: "2026-01-01",
             auctionDateTo: "2026-03-01T00:00:00.000Z",
             sortField: "CREATION_DATE",
             sortOrder: "ASC",
@@ -50,8 +51,8 @@ describe("validateSearchParams", () => {
             excludeListingSourceLabels: ["Excluded Source"],
             availability: ["IN_STOCK", "RESERVED"],
             priceFrom: 100,
-            creationDateFrom: new Date("2026-01-01T00:00:00.000Z"),
-            auctionDateTo: new Date("2026-03-01T00:00:00.000Z"),
+            creationDateFrom: new Date(2026, 0, 1),
+            auctionDateTo: new Date(2026, 2, 1),
             sortField: "CREATION_DATE",
             sortOrder: "ASC",
         });
@@ -101,12 +102,17 @@ describe("validateSearchUrlParams", () => {
         const search = defaultStringifySearch(validated);
         const roundTrip = validateSearchUrlParams(defaultParseSearch(search) as RawSearchParams);
 
-        expect(validated.creationDateFrom).toBe("1900-01-01T00:00:00.000Z");
+        expect(validated).toMatchObject({
+            creationDateFrom: "1900-01-01",
+            creationDateTo: "1950-12-31",
+            updateDateFrom: "2026-01-01",
+            updateDateTo: "2026-02-01",
+            auctionDateFrom: "2026-03-01",
+            auctionDateTo: "2026-04-01",
+        });
         expect(roundTrip).toEqual(validated);
         expect(defaultStringifySearch(roundTrip)).toBe(search);
-        expect(validateSearchParams(roundTrip).creationDateFrom).toEqual(
-            new Date("1900-01-01T00:00:00.000Z"),
-        );
+        expect(validateSearchParams(roundTrip).creationDateFrom).toEqual(new Date(1900, 0, 1));
     });
 
     it.each([
@@ -141,6 +147,30 @@ describe("validateSearchUrlParams", () => {
     });
 });
 
+describe.each(["America/New_York", "America/Los_Angeles", "UTC", "Europe/Berlin", "Asia/Tokyo"])(
+    "date filters in %s",
+    (timeZone) => {
+        useTimeZone(timeZone);
+
+        it("keeps the chosen day through the URL round trip", () => {
+            const url = validateSearchUrlParams({
+                q: "vase",
+                creationDateFrom: "2026-11-14",
+                creationDateTo: "2026-11-30",
+            } as RawSearchParams);
+            const args = validateSearchParams(url);
+
+            expect(args.creationDateFrom).toEqual(new Date(2026, 10, 14));
+            expect(args.creationDateTo).toEqual(new Date(2026, 10, 30));
+            expect(serializeSearchParams(args)).toMatchObject({
+                creationDateFrom: "2026-11-14",
+                creationDateTo: "2026-11-30",
+            });
+            expect(validateSearchUrlParams(url as RawSearchParams)).toEqual(url);
+        });
+    },
+);
+
 describe("serializeSearchParams", () => {
     it("preserves supported arrays and ranges for filter and sort navigation", () => {
         const validated = validateSearchParams({
@@ -150,7 +180,7 @@ describe("serializeSearchParams", () => {
             excludeListingSourceId: ["ls_3"],
             excludeListingSourceLabels: ["Excluded Source"],
             availability: ["AVAILABLE", "IN_STOCK"],
-            creationDateFrom: "2026-01-01T00:00:00.000Z",
+            creationDateFrom: "2026-01-01",
             sortField: "UPDATE_DATE",
         } as RawSearchParams);
 
@@ -160,7 +190,7 @@ describe("serializeSearchParams", () => {
             listingSourceId: ["ls_1", "ls_2"],
             excludeListingSourceId: ["ls_3"],
             availability: ["AVAILABLE", "IN_STOCK"],
-            creationDateFrom: "2026-01-01T00:00:00.000Z",
+            creationDateFrom: "2026-01-01",
             sortField: "UPDATE_DATE",
         });
     });

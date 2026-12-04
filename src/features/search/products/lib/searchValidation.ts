@@ -11,6 +11,7 @@ import {
 } from "@/data/internal/search/SearchLocation.ts";
 import { SEARCH_RESULT_SORT_FIELDS, type SortMode } from "@/data/internal/search/SortMode.ts";
 import type { SearchUrlParams } from "@/features/search/products/lib/searchUrlParams.ts";
+import { formatCalendarDate, parseCalendarDate } from "@/lib/calendarDate.ts";
 
 export type RawSearchParams = {
     q?: string;
@@ -42,12 +43,6 @@ function parseOptionalNumber(value: unknown): number | undefined {
     if (value === undefined || value === null || value === "") return undefined;
     const num = Number(value);
     return Number.isFinite(num) ? num : undefined;
-}
-
-function parseOptionalDate(value: string | undefined): Date | undefined {
-    if (!value) return undefined;
-    const parsed = new Date(value);
-    return Number.isNaN(parsed.getTime()) ? undefined : parsed;
 }
 
 function parseStringArray(value: string | string[] | undefined): string[] | undefined {
@@ -83,20 +78,21 @@ export function validateSearchParams(
         priceFrom: parseOptionalNumber(search.priceFrom),
         priceTo: parseOptionalNumber(search.priceTo),
         availability: parseListingAvailability(search.availability),
-        creationDateFrom: parseOptionalDate(search.creationDateFrom),
-        creationDateTo: parseOptionalDate(search.creationDateTo),
-        updateDateFrom: parseOptionalDate(search.updateDateFrom),
-        updateDateTo: parseOptionalDate(search.updateDateTo),
-        auctionDateFrom: parseOptionalDate(search.auctionDateFrom),
-        auctionDateTo: parseOptionalDate(search.auctionDateTo),
+        creationDateFrom: parseCalendarDate(search.creationDateFrom),
+        creationDateTo: parseCalendarDate(search.creationDateTo),
+        updateDateFrom: parseCalendarDate(search.updateDateFrom),
+        updateDateTo: parseCalendarDate(search.updateDateTo),
+        auctionDateFrom: parseCalendarDate(search.auctionDateFrom),
+        auctionDateTo: parseCalendarDate(search.auctionDateTo),
         sortField: distanceSort ? "RELEVANCE" : parseSortField(search.sortField),
         sortOrder: distanceSort ? "DESC" : parseSortOrder(search.sortOrder),
         location,
     };
 }
 
+/** Date filters are calendar days in the URL (`2026-11-14`), never instants. */
 function serializeOptionalDate(date: Date | string | undefined): string | undefined {
-    return typeof date === "string" ? date : date?.toISOString();
+    return typeof date === "string" || date === undefined ? date : formatCalendarDate(date);
 }
 
 /** Route search state must stay URL-safe so canonicalization is stable across reloads. */

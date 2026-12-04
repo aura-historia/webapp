@@ -15,6 +15,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select.tsx";
+import { formatCalendarDate } from "@/lib/calendarDate.ts";
 import type { AccessTokenCreateFormData } from "./AccessTokenCreateForm.ts";
 
 const CALENDAR_LOCALES = { de, en: enGB, es, fr, it };
@@ -103,7 +104,7 @@ export function AccessTokenExpirationField({
                                 }}
                                 onSelect={(date) => {
                                     field.onChange(
-                                        `${format(date, "yyyy-MM-dd")}T${timeValue || "00:00"}`,
+                                        `${formatCalendarDate(date)}T${timeValue || "00:00"}`,
                                     );
                                     field.onBlur();
                                     setOpen(false);

@@ -142,10 +142,10 @@ describe("SearchFilters", () => {
         await waitFor(() => {
             expect(router.state.location.search).toMatchObject({
                 q: "antique vase",
-                creationDateFrom: "1900-01-01T00:00:00.000Z",
-                updateDateTo: "2026-02-01T00:00:00.000Z",
-                auctionDateFrom: "2026-03-01T00:00:00.000Z",
-                auctionDateTo: "2026-04-01T00:00:00.000Z",
+                creationDateFrom: "1900-01-01",
+                updateDateTo: "2026-02-01",
+                auctionDateFrom: "2026-03-01",
+                auctionDateTo: "2026-04-01",
             });
         });
     });

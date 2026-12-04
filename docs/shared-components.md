@@ -117,6 +117,7 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet: `
 | `ApiRequestError`, `isIndefiniteStatus`, `apiErrorCode`, `apiErrorField` | `src/lib/api/apiRequestError.ts` | The error a mutation hook throws: a translated message, the status and code, never the API body. |
 | `requestError` | `src/lib/api/requestError.ts` | `throw requestError(getErrorMessage, result.error)` in query hooks: an `Error` with the translated message only. |
 | `formatNumber` | `src/lib/utils.ts` | A count in the reader's language. |
+| `parseCalendarDate`, `formatCalendarDate`, `toCalendarDayBounds`, `calendarDayOfInstant`, `addCalendarDays`, `formatDateTimeLocalValue` | `src/lib/calendarDate.ts` | Calendar days (`yyyy-MM-dd`) for date filters and pickers: held as local midnight, never parsed with `new Date("yyyy-MM-dd")` (UTC); turned into instants only at the API, where `to` includes its whole day. |
 | `SONNER_TOASTER_PROPS` | `src/lib/ui/sonnerToasterConfig.ts` | The toaster's configuration. |
 
 ## Feature-level shared parts

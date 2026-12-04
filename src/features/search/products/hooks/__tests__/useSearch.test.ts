@@ -6,6 +6,7 @@ import { createQuerySerializer } from "@/client/client/utils.gen.ts";
 import { renderHook, waitFor } from "@testing-library/react";
 import { createElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { useTimeZone } from "@/test/timeZone.ts";
 
 const mockSearchListings = vi.hoisted(() => vi.fn());
 const mockGetErrorMessage = vi.hoisted(() => vi.fn());
@@ -27,6 +28,7 @@ vi.mock("@/features/preferences/hooks/useUserPreferences.tsx", () => ({
 }));
 
 describe("useSearch", () => {
+    useTimeZone("America/New_York");
     let queryClient: QueryClient;
 
     const createWrapper =
@@ -77,12 +79,13 @@ describe("useSearch", () => {
             priceFrom: 10,
             priceTo: 20,
             availability: ["IN_STOCK", "RESERVED"],
-            creationDateFrom: new Date("2024-01-01T00:00:00.000Z"),
-            creationDateTo: new Date("2024-12-31T23:59:59.999Z"),
-            updateDateFrom: new Date("2025-01-01T00:00:00.000Z"),
-            updateDateTo: new Date("2025-06-30T23:59:59.999Z"),
-            auctionDateFrom: new Date("2026-01-01T00:00:00.000Z"),
-            auctionDateTo: new Date("2026-02-01T00:00:00.000Z"),
+            // Calendar days as the date picker and URL parsing hold them: local midnight.
+            creationDateFrom: new Date(2024, 0, 1),
+            creationDateTo: new Date(2024, 11, 31),
+            updateDateFrom: new Date(2025, 0, 1),
+            updateDateTo: new Date(2025, 5, 30),
+            auctionDateFrom: new Date(2026, 0, 1),
+            auctionDateTo: new Date(2026, 1, 1),
             orderability: ["NOT_ORDERABLE"],
             includeUnspecifiedAvailability: false,
             sortField: "CREATION_DATE",
@@ -106,9 +109,11 @@ describe("useSearch", () => {
             order: "asc",
             price: { min: 1000, max: 2000 },
             availability: ["IN_STOCK", "RESERVED"],
-            created: { min: "2024-01-01T00:00:00.000Z", max: "2024-12-31T23:59:59.999Z" },
-            updated: { min: "2025-01-01T00:00:00.000Z", max: "2025-06-30T23:59:59.999Z" },
-            lotBiddingOpens: { min: "2026-01-01T00:00:00.000Z", max: "2026-02-01T00:00:00.000Z" },
+            // Whole New York days; each range includes its last day.
+            created: { min: "2024-01-01T05:00:00.000Z", max: "2025-01-01T04:59:59.999Z" },
+            updated: { min: "2025-01-01T05:00:00.000Z", max: "2025-07-01T03:59:59.999Z" },
+            // `lotBiddingOpens` has an exclusive maximum: the start of the next day.
+            lotBiddingOpens: { min: "2026-01-01T05:00:00.000Z", max: "2026-02-02T05:00:00.000Z" },
             orderability: ["NOT_ORDERABLE"],
             includeUnspecifiedAvailability: false,
         });

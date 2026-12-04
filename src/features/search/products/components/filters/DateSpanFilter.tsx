@@ -34,7 +34,8 @@ function DateSpanFilter({
     return (
         <FilterCard
             title={title}
-            summary={isActive ? formatDateRange(range?.from, range?.to) : undefined}
+            // The heading shares a narrow column with its title and buttons: short dates fit there.
+            summary={isActive ? formatDateRange(range?.from, range?.to, "short") : undefined}
             resetTooltip={t(`search.filter.resetTooltip.${field}`)}
             onReset={() => resetAndNavigate(field)}
             active={isActive}
