@@ -68,3 +68,16 @@ export async function fetchAdminStatistics<Data, Mapped>(
         throw error;
     }
 }
+
+/**
+ * Keeps the previous range's figures on screen while another range loads, unless that read
+ * lost access: figures hidden once access is gone must not come back as a placeholder.
+ */
+export function keepPreviousStatistics<Data>(
+    previous: Data | undefined,
+    previousQuery: { readonly state: { readonly error: Error | null } } | undefined,
+): Data | undefined {
+    const error = previousQuery?.state.error;
+    if (error instanceof AdminStatisticsRequestError && error.forbidden) return undefined;
+    return previous;
+}

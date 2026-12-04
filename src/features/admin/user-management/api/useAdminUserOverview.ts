@@ -1,4 +1,4 @@
-import { keepPreviousData, queryOptions, useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getAdminUserOverview } from "@/client";
 import { mapToAdminUserOverview } from "@/data/internal/admin/AdminUserOverview.ts";
@@ -7,6 +7,7 @@ import {
     type AdminStatisticsErrorFactory,
     createAdminStatisticsErrorFactory,
     fetchAdminStatistics,
+    keepPreviousStatistics,
 } from "@/features/admin/common/lib/adminStatisticsQuery.ts";
 import {
     type AdminHistoryRange,
@@ -22,7 +23,7 @@ export function adminUserOverviewQueryOptions(
         queryKey: [...ADMIN_STATISTICS_QUERY_KEYS.users, historyDays],
         staleTime: 30_000,
         // A new range keeps the previous figures on screen until it arrives.
-        placeholderData: keepPreviousData,
+        placeholderData: keepPreviousStatistics,
         queryFn: ({ signal }) =>
             fetchAdminStatistics(
                 () => getAdminUserOverview({ signal, cache: "no-store", query: { historyDays } }),

@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { AdminStatisticsRequestError } from "../adminStatisticsQuery.ts";
+import { AdminStatisticsRequestError, keepPreviousStatistics } from "../adminStatisticsQuery.ts";
 import { adminHistoryControls, useAdminHistoryView } from "../useAdminHistoryView.ts";
 
 type Query = {
@@ -97,5 +97,21 @@ describe("adminHistoryControls", () => {
         expect(onChange).toHaveBeenLastCalledWith({ historyDays: undefined, group: "week" });
         controls.onGroupChange("day");
         expect(onChange).toHaveBeenLastCalledWith({ historyDays: 90, group: undefined });
+    });
+});
+
+describe("keepPreviousStatistics", () => {
+    it("keeps the previous range as a placeholder unless that read lost access", () => {
+        expect(keepPreviousStatistics("30 days", { state: { error: null } })).toBe("30 days");
+        expect(
+            keepPreviousStatistics("30 days", {
+                state: { error: new AdminStatisticsRequestError("failed", 500) },
+            }),
+        ).toBe("30 days");
+        expect(
+            keepPreviousStatistics("30 days", {
+                state: { error: new AdminStatisticsRequestError("forbidden", 403) },
+            }),
+        ).toBeUndefined();
     });
 });

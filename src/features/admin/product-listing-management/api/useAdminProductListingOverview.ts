@@ -1,4 +1,4 @@
-import { keepPreviousData, queryOptions, useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getAdminProductListingOverview } from "@/client";
 import { mapToAdminProductListingOverview } from "@/data/internal/admin/AdminProductListingOverview.ts";
@@ -7,6 +7,7 @@ import {
     type AdminStatisticsErrorFactory,
     createAdminStatisticsErrorFactory,
     fetchAdminStatistics,
+    keepPreviousStatistics,
 } from "@/features/admin/common/lib/adminStatisticsQuery.ts";
 import {
     type AdminHistoryRange,
@@ -22,7 +23,7 @@ export function adminProductListingOverviewQueryOptions(
         queryKey: [...ADMIN_STATISTICS_QUERY_KEYS.productListings, historyDays],
         staleTime: 30_000,
         // A new range keeps the previous figures on screen until it arrives.
-        placeholderData: keepPreviousData,
+        placeholderData: keepPreviousStatistics,
         queryFn: ({ signal }) =>
             fetchAdminStatistics(
                 () =>
