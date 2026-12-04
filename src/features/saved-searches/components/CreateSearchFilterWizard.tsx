@@ -225,6 +225,29 @@ function StepHeader({ step, title, description, optional = false, onClose }: Ste
 }
 
 /** The notice above a plan-restricted step on the Free plan. */
+/**
+ * Next. On step 1 it is the name form's submit button (through `form`, since it sits in the footer
+ * outside the form), so Enter in the name field submits the form; on later steps it moves on.
+ */
+function WizardNextButton({
+    nameFormId,
+    onNext,
+}: {
+    readonly nameFormId?: string;
+    readonly onNext: () => void;
+}) {
+    const { t } = useTranslation();
+    const action = nameFormId
+        ? ({ type: "submit", form: nameFormId } as const)
+        : ({ type: "button", onClick: onNext } as const);
+    return (
+        <Button {...action} variant="primary" className="pr-[18px]">
+            {t("searchFilter.wizard.next")}
+            <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+        </Button>
+    );
+}
+
 function LockedStepNotice() {
     const { t } = useTranslation();
     return (
@@ -987,20 +1010,10 @@ export function CreateSearchFilterWizard({
                                             {isPending && <Spinner />}
                                             {t("searchFilter.wizard.saveDirectly")}
                                         </Button>
-                                        <Button
-                                            type={step === 1 ? "submit" : "button"}
-                                            form={step === 1 ? nameFormId : undefined}
-                                            onClick={step === 1 ? undefined : handleNext}
-                                            variant="primary"
-                                            className="pr-[18px]"
-                                        >
-                                            {t("searchFilter.wizard.next")}
-                                            <ArrowRight
-                                                aria-hidden="true"
-                                                className="size-3.5"
-                                                strokeWidth={1.8}
-                                            />
-                                        </Button>
+                                        <WizardNextButton
+                                            nameFormId={step === 1 ? nameFormId : undefined}
+                                            onNext={handleNext}
+                                        />
                                     </>
                                 ) : (
                                     <Button

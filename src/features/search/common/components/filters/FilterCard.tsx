@@ -42,7 +42,8 @@ export function FilterCard({
 
     return (
         <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-            <div role="group" aria-labelledby={headingId} className="border-t border-line">
+            {/* A fieldset named by its heading button groups the controls without adding a landmark. */}
+            <fieldset aria-labelledby={headingId} className="min-w-0 border-t border-line">
                 <div className="flex items-center gap-1">
                     <CollapsibleTrigger asChild>
                         <button
@@ -104,7 +105,7 @@ export function FilterCard({
                         {children}
                     </div>
                 </CollapsibleContent>
-            </div>
+            </fieldset>
         </Collapsible>
     );
 }
