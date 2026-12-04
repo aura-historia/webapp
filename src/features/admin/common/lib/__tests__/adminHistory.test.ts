@@ -86,6 +86,44 @@ describe("grouping a daily history", () => {
     });
 });
 
+describe("grouping a year", () => {
+    const year: AdminHistory<Figures> = { from: "2025-12-04", to: "2026-12-03", days: [] };
+
+    it("covers every day once, across the turn of the year", () => {
+        const months = adminHistoryPeriods(year, "month");
+        expect(months).toHaveLength(13);
+        expect(months[0]).toMatchObject({ start: "2025-12-04", length: 28, calendarLength: 31 });
+        expect(months.at(-1)).toMatchObject({ start: "2026-12-01", length: 3, toDate: true });
+        const weeks = adminHistoryPeriods(year, "week");
+        expect(weeks).toHaveLength(53);
+        for (const periods of [months, weeks]) {
+            expect(periods.reduce((total, period) => total + period.length, 0)).toBe(365);
+        }
+    });
+
+    it("knows a leap February and a week that ends with the range", () => {
+        const february = adminHistoryPeriods(
+            { from: "2028-02-01", to: "2028-02-29", days: [] },
+            "month",
+        );
+        expect(february[0].calendarLength).toBe(29);
+        // Sun 29 Nov 2026 ends its week, so the week is complete, not "to date".
+        const [week] = adminHistoryPeriods(
+            { from: "2026-11-23", to: "2026-11-29", days: [] },
+            "week",
+        );
+        expect(week).toMatchObject({ length: 7, toDate: false });
+    });
+
+    it("reads a level from an earlier day when the last one lacks the figure", () => {
+        const [, week] = adminHistoryPeriods(history, "week");
+        const point = adminHistoryPoint(week, "level", (entry) =>
+            entry.created === 2 ? undefined : entry.total,
+        );
+        expect(point).toMatchObject({ value: 108, recorded: 2 });
+    });
+});
+
 describe("history controls", () => {
     it("offers days up to 90 days and months from 90 days", () => {
         expect(isAdminHistoryGroupAvailable(30, "day")).toBe(true);

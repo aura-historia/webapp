@@ -14,13 +14,17 @@ export const Route = createFileRoute("/$lng/_auth/admin/watchlist/statistics")({
         historyDays: search.historyDays ?? DEFAULT_ADMIN_HISTORY_RANGE,
     }),
     // The backend enforces admin authorization; prefetch failures fall back to the client query.
-    loader: ({ context: { queryClient }, deps, params: { lng } }) =>
-        queryClient.prefetchQuery(
+    loader: ({ context: { queryClient }, deps, params: { lng }, cause }) => {
+        const prefetch = queryClient.prefetchQuery(
             adminWatchlistOverviewQueryOptions(
                 createAdminStatisticsErrorFactory(i18n.getFixedT(lng)),
                 deps.historyDays,
             ),
-        ),
+        );
+        // A new range on the same page renders at once and keeps the previous figures while
+        // it loads; only entering the page waits for the read.
+        return cause === "stay" ? undefined : prefetch;
+    },
     component: AdminWatchlistStatisticsRoute,
 });
 

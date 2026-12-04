@@ -284,6 +284,9 @@ export function useSearchFilterHistoryFigures(
                 kind: "daily",
                 value: (day) => day.matchingRun?.filters,
                 runStatus: (day) => day.matchingRun?.status,
+                // The table repeats the strip's status, which is otherwise only drawn.
+                dayNote: (day) =>
+                    t(`adminStatistics.history.runs.${day.matchingRun?.status ?? "NONE"}`),
                 summary: runSummary,
                 note: k("runsNote"),
             },

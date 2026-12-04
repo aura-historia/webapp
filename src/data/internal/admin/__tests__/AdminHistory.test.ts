@@ -106,6 +106,13 @@ describe("mapping the daily history", () => {
         );
     });
 
+    it("rejects a response without its history, as from a backend before the change", () => {
+        const { history: _history, ...withoutHistory } = userOverviewFixture;
+        expect(() => mapToAdminUserOverview(withoutHistory as never)).toThrow(
+            InvalidAdminStatisticsError,
+        );
+    });
+
     it("rejects a run status or a measurement it does not know, and shares outside 0–1", () => {
         const [day] = searchFilterOverviewFixture.history.days;
         expect(() =>

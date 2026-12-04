@@ -7970,13 +7970,13 @@
         "month": "Mesi"
       },
       "unavailable": {
-        "day": "I giorni si mostrano fino a 90 giorni",
-        "month": "I mesi si mostrano da 90 giorni"
+        "day": "Solo fino a 90 giorni",
+        "month": "Solo da 90 giorni"
       },
       "empty": "Nessun giorno ancora registrato",
       "emptyNote": "Ogni giorno UTC viene registrato poco dopo la fine. I giorni precedenti non vengono integrati.",
-      "recordedDays_one": "{{recorded}} giorno registrato su {{count}}",
-      "recordedDays_other": "{{recorded}} giorni registrati su {{count}}",
+      "recordedDays_one": "Giorni registrati: {{recorded}} su {{count}}",
+      "recordedDays_other": "Giorni registrati: {{recorded}} su {{count}}",
       "loadingRange_one": "Caricamento di {{count}} giorno…",
       "loadingRange_other": "Caricamento di {{count}} giorni…",
       "rangeFailed_one": "Impossibile caricare {{count}} giorno. Sono mostrati {{shown}} giorni.",
@@ -7994,16 +7994,17 @@
         "value": {
           "value": "Valore",
           "sum": "Somma",
-          "average": "Al giorno"
+          "average": "Media giornaliera"
         },
-        "recorded": "Registrato"
+        "recorded": "Registrato",
+        "label": "{{figure}} — tabella"
       },
       "notRecorded": "Non registrato",
       "nothingRecorded": "Nessun giorno di questo periodo registrato",
       "onDay": "il {{day}}",
       "averagePerDay": "al giorno in media",
-      "recordedOf_one": "{{recorded}} giorno registrato su {{count}}",
-      "recordedOf_other": "{{recorded}} giorni registrati su {{count}}",
+      "recordedOf_one": "Giorni registrati: {{recorded}} su {{count}}",
+      "recordedOf_other": "Giorni registrati: {{recorded}} su {{count}}",
       "recordedLate": "Registrato il {{time}}, più tardi del solito; i livelli includono le modifiche fino ad allora",
       "recordedLateShort": "{{time}}, più tardi del solito",
       "toDate": "{{period}} (finora)",

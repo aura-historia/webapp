@@ -299,9 +299,9 @@ function Segmented<Value extends string | number>({
                             if (!option.unavailable && !pressed) onChange(option.value);
                         }}
                         className={cn(
-                            "min-h-10 flex-1 rounded-pill px-3.5 text-meta whitespace-nowrap md:min-h-[34px] md:flex-none",
+                            "min-h-11 flex-1 rounded-pill px-3.5 text-meta whitespace-nowrap md:min-h-[34px] md:flex-none md:pointer-coarse:min-h-11",
                             pressed
-                                ? "bg-surface-raised font-medium text-ink shadow-ring"
+                                ? "bg-surface-raised font-medium text-ink shadow-ring forced-colors:outline-2 forced-colors:-outline-offset-2"
                                 : "text-ink-secondary",
                             option.unavailable
                                 ? "cursor-default text-ink-muted"
@@ -381,12 +381,13 @@ function readout(
     return { value: f.value(figure.kind, point.value), note: notes.join(" · "), late };
 }
 
+/** Each status differs in shape as well as colour: an interrupted run is a half-height cell. */
 const RUN_TONES: Record<AdminMatchingRunStatus | "NONE" | "MISSING", string> = {
-    COMPLETED: "bg-ink",
-    RUNNING: "bg-brass",
-    INTERRUPTED: "bg-oxblood",
-    NONE: "border-[1.5px] border-dashed border-ink-muted",
-    MISSING: "bg-surface-sunken",
+    COMPLETED: "h-full bg-ink",
+    RUNNING: "h-full bg-brass",
+    INTERRUPTED: "h-1/2 bg-oxblood",
+    NONE: "h-full border-[1.5px] border-dashed border-ink-muted",
+    MISSING: "h-full bg-surface-sunken",
 };
 
 function RunStrip<Figures>({
@@ -406,7 +407,7 @@ function RunStrip<Figures>({
     const gap = cells.length > 90 ? "gap-0" : cells.length > 30 ? "gap-px" : "gap-0.5";
     return (
         <div className="flex flex-col gap-2 pt-1.5">
-            <span aria-hidden="true" className={cn("flex h-3.5", gap)}>
+            <span aria-hidden="true" className={cn("flex h-3.5 items-end", gap)}>
                 {cells.map((cell) => (
                     <span
                         key={cell.day}
@@ -419,7 +420,12 @@ function RunStrip<Figures>({
                     <span key={tone} className="inline-flex items-center gap-1.5">
                         <span
                             aria-hidden="true"
-                            className={cn("size-[9px] rounded-[2px]", RUN_TONES[tone])}
+                            className={cn(
+                                "w-[9px] rounded-[2px]",
+                                RUN_TONES[tone],
+                                tone !== "INTERRUPTED" && "h-[9px]",
+                                tone === "INTERRUPTED" && "h-[5px]",
+                            )}
                         />
                         {t(`adminStatistics.history.runs.${tone}`)}
                     </span>
@@ -443,7 +449,6 @@ function HistoryChart<Figures>({
     readonly history: AdminHistory<Figures>;
 }) {
     const { t } = useTranslation();
-    const readoutId = useId();
     const count = entries.length;
     const lastWithValue = useMemo(() => {
         for (let index = count - 1; index >= 0; index -= 1) {
@@ -531,10 +536,7 @@ function HistoryChart<Figures>({
 
     return (
         <div className="flex flex-col gap-4">
-            <p
-                id={readoutId}
-                className="flex min-h-11 flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line-subtle pb-2.5"
-            >
+            <p className="flex min-h-11 flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line-subtle pb-2.5">
                 <span className={monoLabelVariants({ size: "label", className: "text-ink-muted" })}>
                     {period}
                 </span>
@@ -551,7 +553,7 @@ function HistoryChart<Figures>({
                     {text.note}
                 </span>
             </p>
-            <div className="grid grid-cols-[34px_minmax(0,1fr)] gap-x-2.5 md:grid-cols-[44px_minmax(0,1fr)]">
+            <div className="grid grid-cols-[48px_minmax(0,1fr)] gap-x-2.5 md:grid-cols-[60px_minmax(0,1fr)]">
                 <div aria-hidden="true" className="relative h-[200px] md:h-[260px]">
                     {ticks.map((tick) => (
                         <span
@@ -571,7 +573,6 @@ function HistoryChart<Figures>({
                     aria-valuemax={count - 1}
                     aria-valuenow={cursor}
                     aria-valuetext={`${period}: ${text.value}${text.note ? `, ${text.note}` : ""}`}
-                    aria-describedby={readoutId}
                     onKeyDown={onKeyDown}
                     onPointerMove={onPointer}
                     onPointerDown={onPointer}
@@ -594,14 +595,13 @@ function HistoryChart<Figures>({
                             <span
                                 key={gap.start}
                                 aria-hidden="true"
-                                className="absolute inset-y-0 flex justify-center overflow-hidden bg-surface-sunken pt-2"
+                                className="@container absolute inset-y-0 flex justify-center overflow-hidden bg-surface-sunken pt-2"
                                 style={{ left: `${gap.start * slot}%`, width: `${width}%` }}
                             >
-                                {width > 9 && (
-                                    <span className="font-mono text-[9px] tracking-[0.12em] whitespace-nowrap text-ink-muted uppercase">
-                                        {t("adminStatistics.history.notRecorded")}
-                                    </span>
-                                )}
+                                {/* Only where the band is wide enough for the whole word. */}
+                                <span className="hidden font-mono text-[9px] tracking-[0.12em] whitespace-nowrap text-ink-muted uppercase @min-[6.5rem]:inline">
+                                    {t("adminStatistics.history.notRecorded")}
+                                </span>
                             </span>
                         );
                     })}
@@ -701,10 +701,13 @@ function HistoryChart<Figures>({
                 </div>
                 {figure.runStatus && (
                     <>
-                        <span className="self-center pt-1.5 text-right font-mono text-[9px] tracking-[0.1em] text-ink-muted uppercase">
-                            {t("adminStatistics.history.runs.label")}
-                        </span>
-                        <RunStrip history={history} status={figure.runStatus} />
+                        <span />
+                        <div className="flex flex-col gap-1.5 pt-2">
+                            <span className="font-mono text-[9px] tracking-[0.1em] text-ink-muted uppercase">
+                                {t("adminStatistics.history.runs.label")}
+                            </span>
+                            <RunStrip history={history} status={figure.runStatus} />
+                        </div>
                     </>
                 )}
             </div>
@@ -747,7 +750,7 @@ function HistoryTable<Figures>({
     return (
         <div
             role="region"
-            aria-labelledby={captionId}
+            aria-label={t("adminStatistics.history.table.label", { figure: figure.title })}
             // biome-ignore lint/a11y/noNoninteractiveTabindex: the scrolling table must be reachable by keyboard.
             tabIndex={0}
             className="max-h-[420px] overflow-auto border-t border-line focus-ring"
@@ -1011,6 +1014,7 @@ export function AdminHistoryBlock<Figures>({
         return { entry, value, detail, sparkline };
     });
 
+    const rangeDays = periods.reduce((total, period) => total + period.length, 0);
     const totalNow = [...entries].reverse().find((item) => item.point.value !== undefined)
         ?.point.value;
     const parts = figure.parts?.items.map((part) => {
@@ -1022,7 +1026,8 @@ export function AdminHistoryBlock<Figures>({
         if (kind === "flow") {
             change = t("adminStatistics.history.inRange", {
                 value: format.count(known.reduce((total, value) => total + value, 0)),
-                count: range,
+                // The days the history covers, which is the range unless the API says otherwise.
+                count: rangeDays,
             });
         } else if (known.length > 1 && last !== undefined) {
             change = changeText(kind, known[0], last, format, t);
@@ -1054,7 +1059,10 @@ export function AdminHistoryBlock<Figures>({
             className="flex min-w-0 scroll-mt-28 flex-col gap-5"
         >
             {header}
-            <p className="-mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] tracking-[0.1em] text-ink-muted uppercase">
+            <p
+                role="status"
+                className="-mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] tracking-[0.1em] text-ink-muted uppercase"
+            >
                 <span>
                     {f.day(history.from)} – {f.day(history.to)}
                 </span>
@@ -1086,7 +1094,12 @@ export function AdminHistoryBlock<Figures>({
                             shown: range,
                         })}
                     </span>
-                    <Button variant="secondary" size="sm" onClick={state.onRetry}>
+                    <Button
+                        variant="secondary"
+                        size="sm"
+                        className="pointer-coarse:h-11"
+                        onClick={state.onRetry}
+                    >
                         {t("adminCommon.retry")}
                     </Button>
                 </div>
@@ -1132,7 +1145,7 @@ export function AdminHistoryBlock<Figures>({
                                     className={cn(
                                         "flex size-full cursor-pointer flex-col gap-2 px-3 py-3.5 text-left md:px-[18px] md:pt-[18px] md:pb-4",
                                         pressed
-                                            ? "bg-surface-raised shadow-[inset_0_-2px_0_var(--ink)]"
+                                            ? "bg-surface-raised shadow-[inset_0_-2px_0_var(--ink)] forced-colors:outline-2 forced-colors:-outline-offset-2"
                                             : "hover:bg-surface-sunken",
                                         "focus-ring",
                                     )}
@@ -1199,7 +1212,11 @@ export function AdminHistoryBlock<Figures>({
                             size="sm"
                             aria-pressed={table}
                             onClick={() => setTable((value) => !value)}
-                            className={cn(table && "bg-surface-sunken")}
+                            className={cn(
+                                "pointer-coarse:h-11",
+                                table &&
+                                    "bg-surface-sunken forced-colors:outline-2 forced-colors:-outline-offset-2",
+                            )}
                         >
                             <Table2 aria-hidden="true" />
                             {t("adminStatistics.history.table.toggle")}

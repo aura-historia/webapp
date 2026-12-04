@@ -137,6 +137,22 @@ describe("AdminHistoryBlock", () => {
         expect(onGroupChange).toHaveBeenCalledWith("week");
     });
 
+    it("groups weeks, outlining a sum with days missing and naming the current week", async () => {
+        const user = userEvent.setup();
+        render(<UserHistory group="week" />);
+        await user.click(
+            screen.getByRole("button", {
+                name: new RegExp(`^${t("adminStatistics.history.users.signups")}`),
+            }),
+        );
+
+        // 23–29 Nov holds 28 and 29 Nov; 30 Nov – 6 Dec is cut at 3 Dec and misses 30 Nov.
+        expect(chart()).toHaveAttribute("aria-valuemax", "1");
+        const text = chart().getAttribute("aria-valuetext") ?? "";
+        expect(text).toContain(t("adminStatistics.history.toDate", { period: "Nov 30 – Dec 3" }));
+        expect(text).toContain(t("adminStatistics.history.recordedOf", { count: 4, recorded: 3 }));
+    });
+
     it("says nothing is recorded yet, without controls", () => {
         const empty: AdminHistory<AdminDailyUserStatistics> = { ...history, days: [] };
         render(<UserHistory history={empty} />);
@@ -203,5 +219,13 @@ describe("AdminHistoryBlock", () => {
         expect(chart().getAttribute("aria-valuetext")).toContain(
             t("adminStatistics.history.runs.NONE"),
         );
+
+        // The table repeats each day's run status, which the strip only draws.
+        await user.click(
+            screen.getByRole("button", { name: t("adminStatistics.history.table.toggle") }),
+        );
+        const rows = within(screen.getByRole("table")).getAllByRole("row");
+        expect(rows[3]).toHaveTextContent(t("adminStatistics.history.runs.INTERRUPTED"));
+        expect(rows[5]).toHaveTextContent(t("adminStatistics.history.runs.NONE"));
     });
 });

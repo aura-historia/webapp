@@ -7970,8 +7970,8 @@
         "month": "Monate"
       },
       "unavailable": {
-        "day": "Tage gibt es bis 90 Tage",
-        "month": "Monate gibt es ab 90 Tagen"
+        "day": "Nur bis 90 Tage",
+        "month": "Nur ab 90 Tagen"
       },
       "empty": "Noch keine Tage erfasst",
       "emptyNote": "Jeder UTC-Tag wird kurz nach seinem Ende erfasst. Frühere Tage werden nicht nachgetragen.",
@@ -7994,9 +7994,10 @@
         "value": {
           "value": "Wert",
           "sum": "Summe",
-          "average": "Pro Tag"
+          "average": "Tagesschnitt"
         },
-        "recorded": "Erfasst"
+        "recorded": "Erfasst",
+        "label": "{{figure}} – Tabelle"
       },
       "notRecorded": "Nicht erfasst",
       "nothingRecorded": "Kein Tag dieses Zeitraums erfasst",
@@ -8013,13 +8014,13 @@
       "runs": {
         "label": "Lauf",
         "COMPLETED": "Abgeschlossen",
-        "RUNNING": "Bei der Erfassung laufend",
-        "INTERRUPTED": "Unterbrochen",
+        "RUNNING": "Lief bei der Erfassung noch",
+        "INTERRUPTED": "Abgebrochen",
         "NONE": "Kein Lauf an diesem Tag",
         "summary": "{{completed}} von {{days}}",
         "detail": "Tage mit abgeschlossenem Lauf",
-        "detailInterrupted_one": "Tage mit abgeschlossenem Lauf · {{interrupted}} unterbrochen",
-        "detailInterrupted_other": "Tage mit abgeschlossenem Lauf · {{interrupted}} unterbrochen",
+        "detailInterrupted_one": "Tage mit abgeschlossenem Lauf · {{interrupted}} abgebrochen",
+        "detailInterrupted_other": "Tage mit abgeschlossenem Lauf · {{interrupted}} abgebrochen",
         "nonePeriod": "Kein Lauf in diesem Zeitraum"
       },
       "points": "{{value}} Pkt.",

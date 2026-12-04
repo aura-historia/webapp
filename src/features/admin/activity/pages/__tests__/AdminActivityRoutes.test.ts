@@ -22,6 +22,7 @@ vi.mock("@/features/admin/user-management/pages/AdminUserStatisticsPage.tsx", ()
 
 type Loader = (args: {
     deps: { historyDays: number };
+    cause?: "enter" | "stay";
     context: { queryClient: QueryClient };
     params: { lng: string };
 }) => Promise<void>;
@@ -84,5 +85,21 @@ describe("admin activity and user statistics routes", () => {
         expect(prefetch).toHaveBeenCalledWith(
             expect.objectContaining({ queryKey: [...queryKey, 90] }),
         );
+    });
+
+    it("does not hold back a range change on the same page until the read arrives", async () => {
+        const queryClient = new QueryClient();
+        const prefetch = vi.spyOn(queryClient, "prefetchQuery").mockResolvedValue(undefined);
+
+        const result = await (UsersStatistics.options.loader as unknown as Loader)({
+            context: { queryClient },
+            deps: { historyDays: 365 },
+            params: { lng: "en" },
+            cause: "stay",
+        });
+
+        // The read still starts, so the placeholder can give way to it.
+        expect(prefetch).toHaveBeenCalledTimes(1);
+        expect(result).toBeUndefined();
     });
 });

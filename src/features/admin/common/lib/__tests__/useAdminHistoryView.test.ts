@@ -87,6 +87,43 @@ describe("useAdminHistoryView", () => {
     });
 });
 
+describe("useAdminHistoryView after access is lost", () => {
+    it("never shows the earlier figures again when a later range fails", () => {
+        const refetch = vi.fn();
+        const { result, rerender } = renderHook(
+            ({ query, range }: { query: Query; range: 30 | 90 }) =>
+                useAdminHistoryView(query, range),
+            {
+                initialProps: {
+                    query: { data: "30 days", error: null, isPlaceholderData: false, refetch },
+                    range: 30,
+                },
+            },
+        );
+        // A refetch of the shown range loses access, then another range fails for another reason.
+        rerender({
+            query: {
+                data: "30 days",
+                error: new AdminStatisticsRequestError("forbidden", 403),
+                isPlaceholderData: false,
+                refetch,
+            },
+            range: 30,
+        });
+        expect(result.current.data).toBeUndefined();
+        rerender({
+            query: {
+                error: new AdminStatisticsRequestError("failed", 500),
+                isPlaceholderData: false,
+                refetch,
+            },
+            range: 90,
+        });
+        expect(result.current.data).toBeUndefined();
+        expect(result.current.historyState.kind).toBe("idle");
+    });
+});
+
 describe("adminHistoryControls", () => {
     it("writes the defaults as absent search params", () => {
         const onChange = vi.fn();

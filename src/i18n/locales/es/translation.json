@@ -7970,8 +7970,8 @@
         "month": "Meses"
       },
       "unavailable": {
-        "day": "Los días se muestran hasta 90 días",
-        "month": "Los meses se muestran desde 90 días"
+        "day": "Solo hasta 90 días",
+        "month": "Solo desde 90 días"
       },
       "empty": "Aún no hay días registrados",
       "emptyNote": "Cada día UTC se registra poco después de terminar. Los días anteriores no se completan.",
@@ -7994,9 +7994,10 @@
         "value": {
           "value": "Valor",
           "sum": "Suma",
-          "average": "Por día"
+          "average": "Media diaria"
         },
-        "recorded": "Registrado"
+        "recorded": "Registrado",
+        "label": "{{figure}} — tabla"
       },
       "notRecorded": "No registrado",
       "nothingRecorded": "Ningún día de este periodo registrado",

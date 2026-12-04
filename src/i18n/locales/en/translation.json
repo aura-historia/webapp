@@ -7970,8 +7970,8 @@
         "month": "Months"
       },
       "unavailable": {
-        "day": "Days show up to 90 days",
-        "month": "Months show from 90 days"
+        "day": "Only for ranges up to 90 days",
+        "month": "Only for ranges from 90 days"
       },
       "empty": "No days recorded yet",
       "emptyNote": "Each UTC day is recorded shortly after it ends. Earlier days are not filled in.",
@@ -7994,9 +7994,10 @@
         "value": {
           "value": "Value",
           "sum": "Sum",
-          "average": "A day"
+          "average": "Daily average"
         },
-        "recorded": "Recorded"
+        "recorded": "Recorded",
+        "label": "{{figure}} — table"
       },
       "notRecorded": "Not recorded",
       "nothingRecorded": "No day of this period recorded",

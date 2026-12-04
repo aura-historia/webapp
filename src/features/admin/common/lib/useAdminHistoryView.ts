@@ -36,13 +36,16 @@ export function useAdminHistoryView<Data>(
         readonly data: Data;
         readonly range: AdminHistoryRange;
     }>();
-    const settled = query.data !== undefined && !query.isPlaceholderData;
+    const forbidden = Boolean(query.error && "forbidden" in query.error && query.error.forbidden);
+    const settled = query.data !== undefined && !query.isPlaceholderData && !forbidden;
     if (settled && (shown?.data !== query.data || shown.range !== range)) {
         // Adjusting state while rendering: the last response that belongs to its range.
         setShown({ data: query.data as Data, range });
+    } else if (forbidden && shown) {
+        // Figures hidden once access is gone must not come back through a later failed range.
+        setShown(undefined);
     }
-    const forbidden = Boolean(query.error && "forbidden" in query.error && query.error.forbidden);
-    if (query.isPlaceholderData && query.data !== undefined && shown) {
+    if (query.isPlaceholderData && query.data !== undefined && shown && !forbidden) {
         return {
             data: query.data,
             outOfDate: false,

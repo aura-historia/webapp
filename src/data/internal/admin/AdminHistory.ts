@@ -56,6 +56,8 @@ export function mapHistory<Data extends AdminHistoryDayData, Figures>(
     figures: (day: Data) => Figures,
     invalid: (message: string) => Error,
 ): AdminHistory<Figures> {
+    // Required since backend#3258; a response without it is not one this client understands.
+    if (!data || !Array.isArray(data.days)) throw invalid("The overview needs its history");
     const from = dayStart(data.from);
     const to = dayStart(data.to);
     if (Number.isNaN(from) || Number.isNaN(to) || from > to) {

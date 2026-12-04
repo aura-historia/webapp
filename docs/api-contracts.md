@@ -60,10 +60,10 @@ admin workflows in [admin workflows](admin-workflows.md).
     unknown run status or measurement, and parts that do not add up to their total (tiers,
     states, types, lifecycle, active users per tier in every window) where the contract says they
     do. `activeByMatchingEvidencePolicy` is not checked against the active total, since the
-    contract does not say it adds up. An empty `days` is valid and shown as "No days recorded
+    contract does not say it adds up. A response without `history` (or `trends`) fails like any unreadable response. An empty `days` is valid and shown as "No days recorded
     yet". The Statistics views request `historyDays` 30, 90 or 365 from the URL (`?historyDays=`,
     with the grouping in `?group=week|month`; defaults are left out) and key their query by it,
-    keeping the previous range on screen while another loads. Weeks (Monday to Sunday) and
+    keeping the previous range on screen while another loads (not after a `401`/`403`); a range change on the same page does not wait for the read in the loader. Weeks (Monday to Sunday) and
     calendar months are grouped in the browser: flows are summed, levels take the period's last
     recorded day, and per-day counts that cannot be added up across days (active users that day,
     sources with new listings, the day's matching run) are averaged per recorded day. A day

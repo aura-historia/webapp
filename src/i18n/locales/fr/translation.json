@@ -7970,13 +7970,13 @@
         "month": "Mois"
       },
       "unavailable": {
-        "day": "Les jours s’affichent jusqu’à 90 jours",
-        "month": "Les mois s’affichent à partir de 90 jours"
+        "day": "Seulement jusqu’à 90 jours",
+        "month": "Seulement à partir de 90 jours"
       },
       "empty": "Aucun jour enregistré pour l’instant",
       "emptyNote": "Chaque jour UTC est enregistré peu après sa fin. Les jours antérieurs ne sont pas complétés.",
-      "recordedDays_one": "{{recorded}} jour enregistré sur {{count}}",
-      "recordedDays_other": "{{recorded}} jours enregistrés sur {{count}}",
+      "recordedDays_one": "Jours enregistrés : {{recorded}} sur {{count}}",
+      "recordedDays_other": "Jours enregistrés : {{recorded}} sur {{count}}",
       "loadingRange_one": "Chargement de {{count}} jour…",
       "loadingRange_other": "Chargement de {{count}} jours…",
       "rangeFailed_one": "Impossible de charger {{count}} jour. {{shown}} jours affichés.",
@@ -7994,16 +7994,17 @@
         "value": {
           "value": "Valeur",
           "sum": "Somme",
-          "average": "Par jour"
+          "average": "Moyenne par jour"
         },
-        "recorded": "Enregistré"
+        "recorded": "Enregistré",
+        "label": "{{figure}} — tableau"
       },
       "notRecorded": "Non enregistré",
       "nothingRecorded": "Aucun jour de cette période enregistré",
       "onDay": "le {{day}}",
       "averagePerDay": "par jour en moyenne",
-      "recordedOf_one": "{{recorded}} jour enregistré sur {{count}}",
-      "recordedOf_other": "{{recorded}} jours enregistrés sur {{count}}",
+      "recordedOf_one": "Jours enregistrés : {{recorded}} sur {{count}}",
+      "recordedOf_other": "Jours enregistrés : {{recorded}} sur {{count}}",
       "recordedLate": "Enregistré le {{time}}, plus tard que d’habitude ; les niveaux incluent les changements jusque-là",
       "recordedLateShort": "{{time}}, plus tard que d’habitude",
       "toDate": "{{period}} (à ce jour)",
@@ -8011,16 +8012,16 @@
       "gapKey": "Non enregistré : un vide, pas zéro",
       "partialKey": "Contour : certains jours de la période non enregistrés",
       "runs": {
-        "label": "Passage",
-        "COMPLETED": "Terminé",
+        "label": "Exécution",
+        "COMPLETED": "Terminée",
         "RUNNING": "En cours à l’enregistrement",
-        "INTERRUPTED": "Interrompu",
-        "NONE": "Aucun passage ce jour-là",
+        "INTERRUPTED": "Interrompue",
+        "NONE": "Aucune exécution ce jour-là",
         "summary": "{{completed}} sur {{days}}",
-        "detail": "jours avec un passage terminé",
-        "detailInterrupted_one": "jours avec un passage terminé · {{interrupted}} interrompu",
-        "detailInterrupted_other": "jours avec un passage terminé · {{interrupted}} interrompus",
-        "nonePeriod": "Aucun passage sur cette période"
+        "detail": "jours avec une exécution terminée",
+        "detailInterrupted_one": "jours avec une exécution terminée · {{interrupted}} interrompue",
+        "detailInterrupted_other": "jours avec une exécution terminée · {{interrupted}} interrompues",
+        "nonePeriod": "Aucune exécution sur cette période"
       },
       "points": "{{value}} pts",
       "changeSince": "{{change}} depuis le {{day}}",
@@ -8106,9 +8107,9 @@
         "feedbackTitle": "Avis sur les correspondances, 30 derniers jours",
         "feedbackParts": "Avis",
         "feedbackNote": "Avis sur les correspondances créées dans les 720 heures avant la fin de chaque jour : une fenêtre glissante, donc semaines et mois affichent sa valeur à leur fin.",
-        "runs": "Passages",
-        "runsTitle": "Recherches de chaque passage de correspondance",
-        "runsNote": "Le dernier passage dont la fenêtre s’est terminée dans la journée, avec son statut à l’enregistrement. Les barres comptent les recherches traitées ; semaines et mois affichent la moyenne par jour."
+        "runs": "Exécutions",
+        "runsTitle": "Recherches de chaque exécution de la mise en correspondance",
+        "runsNote": "La dernière exécution dont la fenêtre s’est terminée dans la journée, avec son statut à l’enregistrement. Les barres comptent les recherches traitées ; semaines et mois affichent la moyenne par jour."
       },
       "watchlist": {
         "total": "Entrées",
