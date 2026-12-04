@@ -56,6 +56,8 @@ Die Verarbeitung erfolgt zu folgenden Zwecken:
 - IT-Sicherheit, Missbrauchs- und Angriffserkennung
 - Fehleranalyse, Stabilität und Performance
 
+**Bilder von Anbietern:** Abbildungen von Angeboten liefern wir in der Regel nicht über unsere eigenen Server aus. Ihr Browser ruft sie beim Anzeigen direkt vom Server des jeweiligen Händlers, Auktionshauses oder anderen Anbieters ab. Dabei erhält dieser Anbieter technisch bedingt Ihre IP-Adresse, Browser- bzw. User-Agent-Informationen sowie die Adresse unserer Website, nicht jedoch die aufgerufene Unterseite oder Ihre Suchanfrage. Anbieter können ihren Sitz auch außerhalb der Europäischen Union oder des Europäischen Wirtschaftsraums haben. Auf die Verarbeitung durch den Anbieter haben wir keinen Einfluss; sie richtet sich nach dessen eigenen Datenschutzhinweisen.
+
 **Rechtsgrundlagen:**
 
 - **Art. 6 Abs. 1 lit. f DSGVO** – berechtigtes Interesse an sicherem und funktionsfähigem Betrieb unserer Website und Systeme
@@ -312,6 +314,7 @@ Wir setzen externe Dienstleister und Infrastrukturanbieter ein. Personenbezogene
 - **Google** – wenn Sie Google Analytics, Google Maps oder Google Login nutzen
 - **Meta/Facebook** – wenn Sie Facebook Login nutzen
 - **Anwendungen, die Sie selbst verbinden, etwa KI-Assistenten** – für die Daten und Ergebnisse, auf die Sie ihnen Zugriff gewähren; deren Anbieter verarbeiten diese nach ihren eigenen Datenschutzerklärungen
+- **Händler, Auktionshäuser und andere Anbieter** – deren Bilder Ihr Browser beim Anzeigen von Angeboten direkt von ihren Servern lädt (siehe Abschnitt 3)
 - **weitere technische, rechtliche, steuerliche oder organisatorische Dienstleister** – soweit dies für Betrieb, Support, Sicherheit, Compliance oder Durchsetzung von Ansprüchen erforderlich ist
 - **Behörden, Gerichte und Dritte** – soweit wir hierzu gesetzlich verpflichtet sind oder dies zur Rechtsdurchsetzung erforderlich ist
 
@@ -389,4 +392,4 @@ Wir können diese Datenschutzhinweise anpassen, wenn dies aufgrund rechtlicher, 
 
 ---
 
-_Stand: 18.11.2026_
+_Stand: 04.12.2026_

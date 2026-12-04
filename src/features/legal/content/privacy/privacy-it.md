@@ -56,6 +56,8 @@ Il trattamento serve alle seguenti finalità:
 - sicurezza informatica, prevenzione degli abusi e rilevamento di attacchi
 - analisi degli errori, stabilità e prestazioni
 
+**Immagini dei fornitori:** Di norma non distribuiamo le immagini degli annunci tramite i nostri server. Quando un’immagine viene visualizzata, il vostro browser la richiede direttamente al server del commerciante, della casa d’asta o dell’altro fornitore interessato. Per ragioni tecniche, tale fornitore riceve il vostro indirizzo IP, informazioni sul browser o sullo user agent e l’indirizzo del nostro sito web, ma non la pagina consultata né la vostra ricerca. I fornitori possono avere sede anche al di fuori dell’Unione europea o dello Spazio economico europeo. Non abbiamo alcuna influenza sul trattamento effettuato dal fornitore, che è disciplinato dalle sue informative sulla privacy.
+
 **Basi giuridiche:**
 
 - **Art. 6 par. 1 lett. f GDPR** – interesse legittimo al funzionamento sicuro e corretto del nostro sito web e dei nostri sistemi
@@ -312,6 +314,7 @@ Ci avvaliamo di prestatori di servizi e fornitori di infrastruttura esterni. I d
 - **Google** – se utilizzate Google Analytics, Google Maps o il login con Google
 - **Meta/Facebook** – se utilizzate il login con Facebook
 - **applicazioni che collegate voi stessi, come gli assistenti IA** – per i dati e i risultati a cui consentite loro di accedere; i loro fornitori li trattano secondo le proprie informative sulla privacy
+- **commercianti, case d’asta e altri fornitori** – le cui immagini il vostro browser carica direttamente dai loro server quando vengono visualizzati gli annunci (vedere la sezione 3)
 - **altri prestatori tecnici, legali, fiscali o organizzativi** – quando necessari per operatività, supporto, sicurezza, compliance o difesa di diritti
 - **autorità, tribunali e terzi** – quando siamo legalmente obbligati a farlo o quando ciò è necessario per la tutela di diritti in sede legale
 
@@ -389,4 +392,4 @@ Possiamo adeguare le presenti note sulla privacy quando ciò si renda necessario
 
 ---
 
-_Stato: 18.11.2026_
+_Stato: 04.12.2026_
