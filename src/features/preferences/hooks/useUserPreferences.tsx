@@ -48,19 +48,35 @@ function loadClientPreferences(locale: string): UserPreferences {
     };
 }
 
+/**
+ * The `document.cookie` fallback, with the attributes the Cookie Store API path gets: `Secure` on
+ * HTTPS (left out on `http://localhost` in development, where a browser would drop the cookie) and
+ * `SameSite=Lax`.
+ */
+export function serializePreferencesCookie(encodedValue: string, secure: boolean): string {
+    const secureAttribute = secure ? "; Secure" : "";
+    return `${PREFERENCES_STORAGE_KEY}=${encodedValue}; path=/; max-age=${PREFERENCES_COOKIE_MAX_AGE}; SameSite=Lax${secureAttribute}`;
+}
+
 async function syncPreferencesCookie(preferences: UserPreferences) {
     const rawValue = JSON.stringify(preferences);
     const encodedValue = encodeURIComponent(rawValue);
     if ("cookieStore" in globalThis) {
+        // Cookies set through the Cookie Store API are always Secure. Its default SameSite is
+        // Strict, which would keep the cookie off links from other sites, so set Lax as below.
         await globalThis.cookieStore.set({
             name: PREFERENCES_STORAGE_KEY,
             value: encodedValue,
             path: "/",
+            sameSite: "lax",
             expires: Date.now() + PREFERENCES_COOKIE_MAX_AGE * 1000,
         });
     } else {
         // biome-ignore lint/suspicious/noDocumentCookie: Not all browsers support cookieStore API yet
-        document.cookie = `${PREFERENCES_STORAGE_KEY}=${encodedValue}; path=/; max-age=${PREFERENCES_COOKIE_MAX_AGE}; SameSite=Lax`;
+        document.cookie = serializePreferencesCookie(
+            encodedValue,
+            globalThis.location.protocol === "https:",
+        );
     }
 }
 
