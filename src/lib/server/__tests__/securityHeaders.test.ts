@@ -31,10 +31,10 @@ describe("applySecurityHeaders", () => {
         expect(headers.get("Content-Security-Policy")).not.toContain("shopify");
     });
 
-    it("starts HSTS with a short max-age and without subdomains or preload", () => {
+    it("sends HSTS for a year including subdomains, without preload", () => {
         const hsts = applySecurityHeaders(new Headers()).get("Strict-Transport-Security");
 
-        expect(hsts).toBe("max-age=300");
+        expect(hsts).toBe("max-age=31536000; includeSubDomains");
     });
 
     it("lets search ask for the location and blocks camera and microphone", () => {

@@ -14,8 +14,8 @@ export const SECURITY_HEADERS = {
     "Content-Security-Policy": FRAME_ANCESTORS_DIRECTIVE,
     // Kept in step with `frame-ancestors 'self'` for clients that only read X-Frame-Options.
     "X-Frame-Options": "SAMEORIGIN",
-    // Short while the rollout is checked; raise in steps towards a year (docs/web-platform-guidelines.md).
-    "Strict-Transport-Security": "max-age=300",
+    // Every subdomain serves HTTPS, and any new one must from its first day (docs/web-platform-guidelines.md).
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     "X-Content-Type-Options": "nosniff",
     // The browser default, stated explicitly: other sites see our origin, never a path or query.
     "Referrer-Policy": "strict-origin-when-cross-origin",

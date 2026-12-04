@@ -72,9 +72,13 @@ files the same lines, and a test keeps the two equal. Change them together.
   else frames the site: the Shopify embedded app runs on its own origin and opens the OAuth consent
   page at the top level. Allow another embedder only on the routes it embeds, and then omit
   `X-Frame-Options` on those routes.
-- **HSTS:** starts at `max-age=300`, without `includeSubDomains` or `preload`. Raise it in steps (a
-  day, a week, a month, a year) once each step has been live without problems; add
-  `includeSubDomains` only when every subdomain serves HTTPS.
+- **HSTS:** `max-age=31536000; includeSubDomains`. For a year after a visit, browsers open
+  `aura-historia.com` and every subdomain only over HTTPS and allow no click-through on certificate
+  errors. This does not pin a certificate: a fixed or renewed certificate works at once. The rule it
+  sets is that every hostname under the domain serves valid HTTPS, including a new subdomain from its
+  first day (for example one created for an email, status or marketing tool) and any local development
+  hostname. Links and images on other hosts are not affected. `preload` is a separate decision:
+  leaving the browsers' preload list takes months.
 - **Referrer:** `strict-origin-when-cross-origin`, the browser default. A response may set a stricter
   policy itself (the OAuth broker and newsletter confirmation use `no-referrer`); the Worker keeps it.
   Do not put `no-referrer` on dealer or listing images: it hides nothing that matters for privacy
