@@ -41,9 +41,10 @@ export const Route = createFileRoute("/$lng/login")({
 
         return { redirect, mode };
     },
-    head: () =>
+    head: ({ params }) =>
         generatePageHeadMeta({
             pageKey: "login",
+            language: params.lng,
             url: `${env.VITE_APP_URL}/login`,
             noIndex: true,
         }),

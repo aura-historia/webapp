@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { generatePageHeadMeta } from "../pageHeadMeta.ts";
 import i18n from "@/i18n/i18n.ts";
 import { BANNER_IMAGE_URL } from "@/lib/seo/seoConstants.ts";
@@ -11,7 +11,7 @@ describe("pageHeadMeta", () => {
     describe("generatePageHeadMeta", () => {
         describe("basic metadata generation", () => {
             it("should generate basic meta tags for home page", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(result.meta).toContainEqual({
                     title: "Aura Historia | Globale Kunst- und Antiquitäten-Plattform",
@@ -24,7 +24,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should generate basic meta tags for search page", () => {
-                const result = generatePageHeadMeta({ pageKey: "search" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "search" });
 
                 expect(result.meta).toContainEqual({
                     title: "Kunst und Antiquitäten suchen | Aura Historia",
@@ -37,7 +37,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should generate basic meta tags for login page", () => {
-                const result = generatePageHeadMeta({ pageKey: "login" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "login" });
 
                 expect(result.meta).toContainEqual({
                     title: "Anmelden | Aura Historia",
@@ -50,7 +50,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should generate basic meta tags for imprint page", () => {
-                const result = generatePageHeadMeta({ pageKey: "imprint" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "imprint" });
 
                 expect(result.meta).toContainEqual({
                     title: "Impressum | Aura Historia",
@@ -62,7 +62,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should generate basic meta tags for privacy page", () => {
-                const result = generatePageHeadMeta({ pageKey: "privacy" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "privacy" });
 
                 expect(result.meta).toContainEqual({
                     title: "Datenschutzerklärung | Aura Historia",
@@ -75,7 +75,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should generate basic meta tags for terms page", () => {
-                const result = generatePageHeadMeta({ pageKey: "terms" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "terms" });
 
                 expect(result.meta).toContainEqual({
                     title: "AGB | Aura Historia",
@@ -88,7 +88,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should generate basic meta tags for account page without description", () => {
-                const result = generatePageHeadMeta({ pageKey: "account" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "account" });
 
                 expect(result.meta).toContainEqual({
                     title: "Mein Konto | Aura Historia",
@@ -100,7 +100,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should generate basic meta tags for watchlist page without description", () => {
-                const result = generatePageHeadMeta({ pageKey: "watchlist" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "watchlist" });
 
                 expect(result.meta).toContainEqual({
                     title: "Meine Merkliste | Aura Historia",
@@ -112,9 +112,32 @@ describe("pageHeadMeta", () => {
             });
         });
 
+        describe("language", () => {
+            afterEach(async () => {
+                await i18n.changeLanguage("de");
+            });
+
+            it("follows the given language, not the shared instance's (#1410)", async () => {
+                // On the server the shared instance may hold another request's language.
+                await i18n.changeLanguage("fr");
+
+                const result = generatePageHeadMeta({
+                    language: "de",
+                    pageKey: "login",
+                    url: "https://aura-historia.com/login",
+                });
+
+                expect(result.meta).toContainEqual({ title: "Anmelden | Aura Historia" });
+                expect(result.links).toContainEqual({
+                    rel: "canonical",
+                    href: "https://aura-historia.com/de/login",
+                });
+            });
+        });
+
         describe("Open Graph tags", () => {
             it("should include Open Graph title", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(result.meta).toContainEqual({
                     property: "og:title",
@@ -123,7 +146,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should include Open Graph description when available", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(result.meta).toContainEqual({
                     property: "og:description",
@@ -133,7 +156,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should not include Open Graph description when not available", () => {
-                const result = generatePageHeadMeta({ pageKey: "account" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "account" });
 
                 expect(
                     result.meta.find(
@@ -143,7 +166,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should include default Open Graph type as website", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(result.meta).toContainEqual({
                     property: "og:type",
@@ -153,6 +176,7 @@ describe("pageHeadMeta", () => {
 
             it("should allow custom Open Graph type", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "home",
                     type: "article",
                 });
@@ -165,6 +189,7 @@ describe("pageHeadMeta", () => {
 
             it("should include Open Graph URL when provided", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "home",
                     url: "https://example.com/home",
                 });
@@ -176,7 +201,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should not include Open Graph URL when not provided", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(
                     result.meta.find((tag) => "property" in tag && tag.property === "og:url"),
@@ -185,6 +210,7 @@ describe("pageHeadMeta", () => {
 
             it("should include Open Graph image when provided", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "home",
                     image: "https://example.com/image.jpg",
                 });
@@ -196,7 +222,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should include default banner image as Open Graph image when none provided", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(result.meta).toContainEqual({
                     property: "og:image",
@@ -207,7 +233,7 @@ describe("pageHeadMeta", () => {
 
         describe("Twitter Card tags", () => {
             it("should include summary_large_image card type when no image explicitly provided (banner fallback)", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(result.meta).toContainEqual({
                     name: "twitter:card",
@@ -217,6 +243,7 @@ describe("pageHeadMeta", () => {
 
             it("should include summary_large_image card type when image provided", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "home",
                     image: "https://example.com/image.jpg",
                 });
@@ -228,7 +255,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should include Twitter title", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(result.meta).toContainEqual({
                     name: "twitter:title",
@@ -237,7 +264,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should include Twitter description when available", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(result.meta).toContainEqual({
                     name: "twitter:description",
@@ -247,7 +274,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should not include Twitter description when not available", () => {
-                const result = generatePageHeadMeta({ pageKey: "account" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "account" });
 
                 expect(
                     result.meta.find((tag) => "name" in tag && tag.name === "twitter:description"),
@@ -256,6 +283,7 @@ describe("pageHeadMeta", () => {
 
             it("should include Twitter URL when provided", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "home",
                     url: "https://example.com/home",
                 });
@@ -267,7 +295,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should not include Twitter URL when not provided", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(
                     result.meta.find((tag) => "name" in tag && tag.name === "twitter:url"),
@@ -276,6 +304,7 @@ describe("pageHeadMeta", () => {
 
             it("should include Twitter image when provided", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "home",
                     image: "https://example.com/image.jpg",
                 });
@@ -287,7 +316,7 @@ describe("pageHeadMeta", () => {
             });
 
             it("should include default banner image as Twitter image when none provided", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(result.meta).toContainEqual({
                     name: "twitter:image",
@@ -299,6 +328,7 @@ describe("pageHeadMeta", () => {
         describe("canonical links", () => {
             it("should include canonical link when URL provided", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "home",
                     url: "https://example.com/home",
                 });
@@ -310,13 +340,14 @@ describe("pageHeadMeta", () => {
             });
 
             it("should return empty links array when URL not provided", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(result.links).toEqual([]);
             });
 
             it("should include hreflang alternate links for all supported languages when URL provided and page is indexable", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "home",
                     url: "https://example.com/home",
                 });
@@ -358,6 +389,7 @@ describe("pageHeadMeta", () => {
 
             it("should NOT include hreflang links when noIndex is true", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "imprint",
                     url: "https://example.com/imprint",
                     noIndex: true,
@@ -376,7 +408,7 @@ describe("pageHeadMeta", () => {
 
         describe("robots meta tag", () => {
             it("should not include robots meta tag by default", () => {
-                const result = generatePageHeadMeta({ pageKey: "home" });
+                const result = generatePageHeadMeta({ language: "de", pageKey: "home" });
 
                 expect(
                     result.meta.find((tag) => "name" in tag && tag.name === "robots"),
@@ -385,6 +417,7 @@ describe("pageHeadMeta", () => {
 
             it("should include noindex, nofollow when noIndex is true", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "home",
                     noIndex: true,
                 });
@@ -397,6 +430,7 @@ describe("pageHeadMeta", () => {
 
             it("should place robots meta tag before description", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "home",
                     noIndex: true,
                 });
@@ -417,6 +451,7 @@ describe("pageHeadMeta", () => {
         describe("complete metadata structure", () => {
             it("should generate complete metadata with all options", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "search",
                     url: "https://example.com/search",
                     image: "https://example.com/search-image.jpg",
@@ -440,6 +475,7 @@ describe("pageHeadMeta", () => {
 
             it("should generate minimal metadata with only required pageKey", () => {
                 const result = generatePageHeadMeta({
+                    language: "de",
                     pageKey: "account",
                 });
 

@@ -5,9 +5,10 @@ import { generatePageHeadMeta } from "@/lib/seo/pageHeadMeta.ts";
 
 export const Route = createFileRoute("/$lng/_auth/partners/locations")({
     validateSearch: validatePartnerLocationsSearch,
-    head: () =>
+    head: ({ params }) =>
         generatePageHeadMeta({
             pageKey: "partnerLocations",
+            language: params.lng,
             noIndex: true,
         }),
     component: PartnerLocationsPage,

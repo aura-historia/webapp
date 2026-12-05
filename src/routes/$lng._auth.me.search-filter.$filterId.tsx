@@ -3,9 +3,10 @@ import { generatePageHeadMeta } from "@/lib/seo/pageHeadMeta.ts";
 import { SearchFilterDetailPage } from "@/features/saved-searches/pages/SearchFilterDetailPage.tsx";
 
 export const Route = createFileRoute("/$lng/_auth/me/search-filter/$filterId")({
-    head: () =>
+    head: ({ params }) =>
         generatePageHeadMeta({
             pageKey: "searchFilters",
+            language: params.lng,
             noIndex: true,
         }),
     component: RouteComponent,

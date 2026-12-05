@@ -3,6 +3,7 @@ import { NotificationCenterPage } from "@/features/notification-center/pages/Not
 import { generatePageHeadMeta } from "@/lib/seo/pageHeadMeta.ts";
 
 export const Route = createFileRoute("/$lng/_auth/me/notifications")({
-    head: () => generatePageHeadMeta({ pageKey: "notifications", noIndex: true }),
+    head: ({ params }) =>
+        generatePageHeadMeta({ pageKey: "notifications", language: params.lng, noIndex: true }),
     component: NotificationCenterPage,
 });

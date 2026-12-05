@@ -62,8 +62,10 @@ describe("$lng.newsletter.confirm route", () => {
             "X-Robots-Tag": "noindex, nofollow",
         });
 
-        const head = Route.options.head as () => { meta: Array<Record<string, string>> };
-        expect(head().meta).toEqual(
+        const head = Route.options.head as (context: { params: { lng: string } }) => {
+            meta: Array<Record<string, string>>;
+        };
+        expect(head({ params: { lng: "de" } }).meta).toEqual(
             expect.arrayContaining([
                 { name: "robots", content: "noindex, nofollow" },
                 { name: "referrer", content: "no-referrer" },

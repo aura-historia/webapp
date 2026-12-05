@@ -4,9 +4,10 @@ import { generatePageHeadMeta } from "@/lib/seo/pageHeadMeta.ts";
 import { env } from "@/env";
 
 export const Route = createFileRoute("/$lng/consent-settings")({
-    head: () =>
+    head: ({ params }) =>
         generatePageHeadMeta({
             pageKey: "consentSettings",
+            language: params.lng,
             url: `${env.VITE_APP_URL}/consent-settings`,
             noIndex: true,
         }),

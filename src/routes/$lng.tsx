@@ -1,9 +1,9 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import i18n from "@/i18n/i18n.ts";
 import { isSupportedLanguage } from "@/i18n/routing.ts";
 
 export const Route = createFileRoute("/$lng")({
-    beforeLoad: async ({ params }) => {
+    beforeLoad: async ({ params, context: { i18n } }) => {
+        // `i18n` is this request's instance on the server (#1410).
         if (isSupportedLanguage(params.lng) && i18n.resolvedLanguage !== params.lng) {
             await i18n.changeLanguage(params.lng);
         }

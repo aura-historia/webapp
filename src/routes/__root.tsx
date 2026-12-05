@@ -31,10 +31,10 @@ import { getServerPreferences } from "@/features/preferences/server/preferences.
 import { getServerTimezone } from "@/lib/server/timezone.ts";
 import type { UserPreferences } from "@/features/preferences/types/UserPreferences.ts";
 import { useTranslation } from "react-i18next";
+import type { i18n as I18nInstance } from "i18next";
 import { cn } from "@/lib/utils.ts";
 import { RouteFocus } from "@/features/app-shell/components/RouteFocus.tsx";
 import { getPreferredLocale } from "@/lib/server/i18n.ts";
-import i18n from "@/i18n/i18n.ts";
 import { SUPPORTED_LANGUAGES } from "@/i18n/languages.ts";
 import { BANNER_IMAGE_URL, ICON_IMAGE_URL } from "@/lib/seo/seoConstants.ts";
 import { ConsentBanner } from "@/features/consent-management/components/ConsentBanner.tsx";
@@ -49,12 +49,16 @@ import { SITE_NAME } from "@/features/app-shell/lib/siteStructuredData.ts";
 
 interface MyRouterContext {
     queryClient: QueryClient;
+    /** This request's i18next instance on the server; the global one in the browser (#1410). */
+    i18n: I18nInstance;
     initialPreferences: Partial<UserPreferences>;
     timeZone: string;
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
-    head: () => {
+    // Typed by hand: inferring `match` from this route's own context is circular.
+    head: ({ match }: { match: { context: MyRouterContext } }) => {
+        const { i18n } = match.context;
         const locale = i18n.language || "en";
         const ogLocale =
             SUPPORTED_LANGUAGES.find((supportedLng) => supportedLng.code === locale)
@@ -168,7 +172,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
             ],
         };
     },
-    beforeLoad: async ({ location }) => {
+    beforeLoad: async ({ location, context: { i18n } }) => {
         let locale = getLanguageFromPathname(location.pathname);
 
         if (!locale && isLocalizedAppPath(location.pathname)) {
@@ -180,8 +184,9 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
             });
         }
 
-        locale ??= i18n.resolvedLanguage ?? i18n.language;
-        if (i18n.language !== locale) {
+        // Before the server calls below, so an error page still renders in the URL's language.
+        // `i18n` is this request's instance on the server (#1410).
+        if (locale && i18n.language !== locale) {
             await i18n.changeLanguage(locale);
         }
         const serverPreferences = await getServerPreferences();

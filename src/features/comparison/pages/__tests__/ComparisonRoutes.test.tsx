@@ -47,7 +47,7 @@ type HeadResult = {
 function headOf(route: (typeof ROUTES)[number][2]): HeadResult {
     const head = route.options.head;
     expect(head).toBeDefined();
-    return (head as (context: unknown) => HeadResult)({});
+    return (head as (context: unknown) => HeadResult)({ params: { lng: "de" } });
 }
 
 it("has a route test entry for every registered comparison", () => {

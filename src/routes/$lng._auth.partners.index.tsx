@@ -3,9 +3,10 @@ import { PartnerOverviewPage } from "@/features/partner/overview/pages/PartnerOv
 import { generatePageHeadMeta } from "@/lib/seo/pageHeadMeta.ts";
 
 export const Route = createFileRoute("/$lng/_auth/partners/")({
-    head: () =>
+    head: ({ params }) =>
         generatePageHeadMeta({
             pageKey: "partnerDashboard",
+            language: params.lng,
             noIndex: true,
         }),
     component: PartnerOverviewPage,

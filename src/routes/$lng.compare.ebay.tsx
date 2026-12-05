@@ -5,6 +5,6 @@ import { buildComparisonHead } from "@/features/comparison/lib/comparisonHead.ts
 import { ComparisonPage } from "@/features/comparison/pages/ComparisonPage.tsx";
 
 export const Route = createFileRoute("/$lng/compare/ebay")({
-    head: () => buildComparisonHead(EBAY_COMPARISON),
+    head: ({ params }) => buildComparisonHead(EBAY_COMPARISON, params.lng),
     component: () => <ComparisonPage definition={EBAY_COMPARISON} />,
 });
