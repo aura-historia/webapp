@@ -4,6 +4,10 @@ import type {
     AdminProductListingContentStatisticsData,
     AdminProductListingOverviewData,
 } from "@/client";
+import {
+    listingSourceHistoryFixture,
+    productListingHistoryFixture,
+} from "./adminHistoryFixtures.ts";
 
 const distribution = (mean: number, median: number, p90: number, max: number) => ({
     mean,
@@ -41,6 +45,7 @@ const emptyGroup = sourceGroupFixture([0, 0, 0], 0);
 
 export const listingSourceOverviewFixture: AdminListingSourceOverviewData = {
     schemaVersion: 1,
+    history: listingSourceHistoryFixture,
     sources: {
         total: 1927,
         byType: { dealer: 1412, auctionHouse: 318, marketplace: 197, auctionPlatform: 0 },
@@ -111,6 +116,7 @@ export function contentFixture(
 
 export const productListingOverviewFixture: AdminProductListingOverviewData = {
     schemaVersion: 1,
+    history: productListingHistoryFixture,
     counts: {
         total: 2184305,
         byLifecycle: { active: 2051770, withdrawn: 132535 },

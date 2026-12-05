@@ -9,6 +9,13 @@ import {
     type AdminMatchingRunStatus,
     type AdminSearchFilterOverview,
 } from "@/data/internal/admin/AdminSearchFilterOverview.ts";
+import { AdminHistoryBlock } from "@/features/admin/common/components/AdminHistoryBlock.tsx";
+import { useSearchFilterHistoryFigures } from "@/features/admin/common/components/AdminHistoryFigures.tsx";
+import {
+    type AdminHistoryPageProps,
+    adminHistoryControls,
+    useAdminHistoryView,
+} from "@/features/admin/common/lib/useAdminHistoryView.ts";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import {
     AdminDistributionLegend,
@@ -23,7 +30,6 @@ import {
     type SplitSegment,
     type StatisticsFormat,
     shareOf,
-    statisticsQueryState,
     useStatisticsFormat,
 } from "@/features/admin/common/components/AdminStatistics.tsx";
 import {
@@ -522,13 +528,19 @@ function MatchesBlock({
 }
 
 /** Saved searches · Statistics (board "Admin · Saved searches — statistics"). */
-export function AdminSearchFilterStatisticsPage({ language }: { readonly language: string }) {
+export function AdminSearchFilterStatisticsPage({
+    language,
+    historySearch,
+    onHistorySearchChange,
+}: AdminHistoryPageProps) {
     const { t } = useTranslation();
-    const query = useAdminSearchFilterOverview();
+    const controls = adminHistoryControls(historySearch, onHistorySearchChange);
+    const query = useAdminSearchFilterOverview(controls.range);
     const format = useStatisticsFormat(language);
+    const historyFigures = useSearchFilterHistoryFigures(format);
 
     let content: ReactNode;
-    const state = statisticsQueryState(query);
+    const state = useAdminHistoryView(query, controls.range);
     if (state.data) {
         content = (
             <div className="flex flex-col gap-14 md:gap-[72px]">
@@ -538,6 +550,17 @@ export function AdminSearchFilterStatisticsPage({ language }: { readonly languag
                 <RunsBlock matching={state.data.matching} language={language} format={format} />
                 <MatchesBlock
                     statistics={state.data.matchStatistics}
+                    language={language}
+                    format={format}
+                />
+                <AdminHistoryBlock
+                    history={state.data.history}
+                    figures={historyFigures}
+                    range={state.historyRange}
+                    group={controls.group}
+                    onRangeChange={controls.onRangeChange}
+                    onGroupChange={controls.onGroupChange}
+                    state={state.historyState}
                     language={language}
                     format={format}
                 />

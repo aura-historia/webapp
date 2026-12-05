@@ -3,6 +3,13 @@ import { Trans, useTranslation } from "react-i18next";
 import { ADMIN_LISTING_LIFECYCLE_KEYS } from "@/data/internal/admin/AdminOverview.ts";
 import { ADMIN_SOURCE_TYPE_KEYS } from "@/data/internal/admin/AdminStatistics.ts";
 import type { AdminWatchlistOverview } from "@/data/internal/admin/AdminWatchlistOverview.ts";
+import { AdminHistoryBlock } from "@/features/admin/common/components/AdminHistoryBlock.tsx";
+import { useWatchlistHistoryFigures } from "@/features/admin/common/components/AdminHistoryFigures.tsx";
+import {
+    type AdminHistoryPageProps,
+    adminHistoryControls,
+    useAdminHistoryView,
+} from "@/features/admin/common/lib/useAdminHistoryView.ts";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import {
     AdminDistributionLegend,
@@ -15,7 +22,6 @@ import {
     AdminStatPanel,
     type StatisticsFormat,
     shareOf,
-    statisticsQueryState,
     useStatisticsFormat,
 } from "@/features/admin/common/components/AdminStatistics.tsx";
 import {
@@ -309,13 +315,19 @@ function AlertsBlock({
 }
 
 /** Watchlist · Statistics (board "Admin · Watchlist — statistics"). */
-export function AdminWatchlistStatisticsPage({ language }: { readonly language: string }) {
+export function AdminWatchlistStatisticsPage({
+    language,
+    historySearch,
+    onHistorySearchChange,
+}: AdminHistoryPageProps) {
     const { t } = useTranslation();
-    const query = useAdminWatchlistOverview();
+    const controls = adminHistoryControls(historySearch, onHistorySearchChange);
+    const query = useAdminWatchlistOverview(controls.range);
     const format = useStatisticsFormat(language);
+    const historyFigures = useWatchlistHistoryFigures();
 
     let content: ReactNode;
-    const state = statisticsQueryState(query);
+    const state = useAdminHistoryView(query, controls.range);
     if (state.data) {
         content = (
             <div className="flex flex-col gap-14 md:gap-[72px]">
@@ -323,6 +335,17 @@ export function AdminWatchlistStatisticsPage({ language }: { readonly language: 
                 <PerUserBlock perUser={state.data.perUser} format={format} />
                 <WatchedListingsBlock watched={state.data.watchedListings} format={format} />
                 <AlertsBlock alerts={state.data.alerts} language={language} format={format} />
+                <AdminHistoryBlock
+                    history={state.data.history}
+                    figures={historyFigures}
+                    range={state.historyRange}
+                    group={controls.group}
+                    onRangeChange={controls.onRangeChange}
+                    onGroupChange={controls.onGroupChange}
+                    state={state.historyState}
+                    language={language}
+                    format={format}
+                />
             </div>
         );
     } else if (state.error) {

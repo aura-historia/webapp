@@ -20,6 +20,13 @@ import {
 import { formatCountryName, parseCountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import type { ADMIN_LISTING_SOURCE_INGESTION_METHODS } from "@/data/internal/listing-source/AdminListingSource.ts";
 import type { ListingSourceType } from "@/data/internal/listing-source/ListingSourceType.ts";
+import { AdminHistoryBlock } from "@/features/admin/common/components/AdminHistoryBlock.tsx";
+import { useListingSourceHistoryFigures } from "@/features/admin/common/components/AdminHistoryFigures.tsx";
+import {
+    type AdminHistoryPageProps,
+    adminHistoryControls,
+    useAdminHistoryView,
+} from "@/features/admin/common/lib/useAdminHistoryView.ts";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminSectionViews } from "@/features/admin/common/components/AdminSectionViews.tsx";
 import {
@@ -36,7 +43,6 @@ import {
     AdminStatPanel,
     type SplitSegment,
     type StatisticsFormat,
-    statisticsQueryState,
     shareOf,
     useCalculationAge,
     useStatisticsFormat,
@@ -657,18 +663,35 @@ function StatisticsSkeleton() {
 }
 
 /** Listing sources · Statistics (board "Admin · Listing sources — statistics"). */
-export function AdminListingSourceStatisticsPage({ language }: { readonly language: string }) {
+export function AdminListingSourceStatisticsPage({
+    language,
+    historySearch,
+    onHistorySearchChange,
+}: AdminHistoryPageProps) {
     const { t } = useTranslation();
-    const query = useAdminListingSourceOverview();
+    const controls = adminHistoryControls(historySearch, onHistorySearchChange);
+    const query = useAdminListingSourceOverview(controls.range);
     const format = useStatisticsFormat(language);
+    const historyFigures = useListingSourceHistoryFigures();
 
     let content: ReactNode;
-    const state = statisticsQueryState(query);
+    const state = useAdminHistoryView(query, controls.range);
     if (state.data) {
         content = (
             <div className="flex flex-col gap-14 md:gap-[72px]">
                 <SourcesBlock sources={state.data.sources} language={language} format={format} />
                 <ListingsBlock overview={state.data} language={language} format={format} />
+                <AdminHistoryBlock
+                    history={state.data.history}
+                    figures={historyFigures}
+                    range={state.historyRange}
+                    group={controls.group}
+                    onRangeChange={controls.onRangeChange}
+                    onGroupChange={controls.onGroupChange}
+                    state={state.historyState}
+                    language={language}
+                    format={format}
+                />
             </div>
         );
     } else if (state.error) {

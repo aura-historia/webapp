@@ -3376,6 +3376,9 @@ export const getAdminOverviewQueryKey = (options?: Options<GetAdminOverviewData>
  * and needs no `content-notices:read` scope. Responses contain no PII, secrets, or
  * embedded collections and always use `Cache-Control: no-store`.
  *
+ * `trends` holds headline figures of the last 30 closed UTC days, recorded like the
+ * drill-downs' `history` and with the same meaning there; see `getAdminUserOverview`.
+ *
  */
 export const getAdminOverviewOptions = (options?: Options<GetAdminOverviewData>) => queryOptions<GetAdminOverviewResponse, GetAdminOverviewError, GetAdminOverviewResponse, ReturnType<typeof getAdminOverviewQueryKey>>({
   queryFn: async ({ queryKey, signal }) => {
@@ -3412,6 +3415,13 @@ export const getAdminListingSourceOverviewQueryKey = (options?: Options<GetAdmin
  * after this endpoint is deployed. Its groups use each source's current type, and
  * `presence.withoutListings` counts the current sources that had no listing at `asOf`, so
  * a source created since counts there until the next calculation.
+ *
+ * `history` holds the figures recorded for each closed UTC day of the last `historyDays`
+ * days (default 30, at most 365), oldest first: `from` to `to`, where `to` is the day
+ * before the read's UTC day. Each day is recorded once, shortly after it ended, and is
+ * never recalculated; `asOf` is when. A day that was not recorded, such as every day before
+ * recording started, is missing from `days` rather than reported as zero. Weekly and
+ * monthly views are aggregated by the client.
  *
  */
 export const getAdminListingSourceOverviewOptions = (options?: Options<GetAdminListingSourceOverviewData>) => queryOptions<GetAdminListingSourceOverviewResponse, GetAdminListingSourceOverviewError, GetAdminListingSourceOverviewResponse, ReturnType<typeof getAdminListingSourceOverviewQueryKey>>({
@@ -3461,6 +3471,13 @@ export const getAdminProductListingOverviewQueryKey = (options?: Options<GetAdmi
  * limit, or before the table was first analyzed, every active listing is measured and
  * `measurement` is `EXACT`.
  *
+ * `history` holds the figures recorded for each closed UTC day of the last `historyDays`
+ * days (default 30, at most 365), oldest first: `from` to `to`, where `to` is the day
+ * before the read's UTC day. Each day is recorded once, shortly after it ended, and is
+ * never recalculated; `asOf` is when. A day that was not recorded, such as every day before
+ * recording started, is missing from `days` rather than reported as zero. Weekly and
+ * monthly views are aggregated by the client.
+ *
  */
 export const getAdminProductListingOverviewOptions = (options?: Options<GetAdminProductListingOverviewData>) => queryOptions<GetAdminProductListingOverviewResponse, GetAdminProductListingOverviewError, GetAdminProductListingOverviewResponse, ReturnType<typeof getAdminProductListingOverviewQueryKey>>({
   queryFn: async ({ queryKey, signal }) => {
@@ -3482,14 +3499,21 @@ export const getAdminUserOverviewQueryKey = (options?: Options<GetAdminUserOverv
  *
  * Delegated Aura access tokens require `admin-overview:read`; missing scope returns `403 FORBIDDEN`.
  * Returns counts of the current Users for authenticated administrators. `schemaVersion` is
- * required so clients can select a compatible response decoder. Every figure is **live and
- * exact**, read from one PostgreSQL snapshot on every request. Responses contain no PII or
+ * required so clients can select a compatible response decoder. Every figure except
+ * `history` is **live and exact**, read from one PostgreSQL snapshot on every request. Responses contain no PII or
  * secrets and always use `Cache-Control: no-store`.
  *
  * Windows count the 24, 168 and 720 hours before the read; `activity` counts UTC days
  * instead, since only the last active day is stored. Email-only newsletter
  * subscribers are no Users and are not counted. Deleted accounts are no longer Users;
  * `deletions` counts them from their identity-provider deletion records.
+ *
+ * `history` holds the figures recorded for each closed UTC day of the last `historyDays`
+ * days (default 30, at most 365), oldest first: `from` to `to`, where `to` is the day
+ * before the read's UTC day. Each day is recorded once, shortly after it ended, and is
+ * never recalculated; `asOf` is when. A day that was not recorded, such as every day before
+ * recording started, is missing from `days` rather than reported as zero. Weekly and
+ * monthly views are aggregated by the client.
  *
  */
 export const getAdminUserOverviewOptions = (options?: Options<GetAdminUserOverviewData>) => queryOptions<GetAdminUserOverviewResponse, GetAdminUserOverviewError, GetAdminUserOverviewResponse, ReturnType<typeof getAdminUserOverviewQueryKey>>({
@@ -3524,6 +3548,13 @@ export const getAdminSearchFilterOverviewQueryKey = (options?: Options<GetAdminS
  * `matchStatistics` is omitted until the first calculation is stored. Windows count the 24,
  * 168 and 720 hours before the read, or before `asOf` in `matchStatistics`.
  *
+ * `history` holds the figures recorded for each closed UTC day of the last `historyDays`
+ * days (default 30, at most 365), oldest first: `from` to `to`, where `to` is the day
+ * before the read's UTC day. Each day is recorded once, shortly after it ended, and is
+ * never recalculated; `asOf` is when. A day that was not recorded, such as every day before
+ * recording started, is missing from `days` rather than reported as zero. Weekly and
+ * monthly views are aggregated by the client.
+ *
  */
 export const getAdminSearchFilterOverviewOptions = (options?: Options<GetAdminSearchFilterOverviewData>) => queryOptions<GetAdminSearchFilterOverviewResponse, GetAdminSearchFilterOverviewError, GetAdminSearchFilterOverviewResponse, ReturnType<typeof getAdminSearchFilterOverviewQueryKey>>({
   queryFn: async ({ queryKey, signal }) => {
@@ -3556,6 +3587,13 @@ export const getAdminWatchlistOverviewQueryKey = (options?: Options<GetAdminWatc
  *
  * `alerts` is omitted until the first calculation is stored. Windows count the 24, 168 and
  * 720 hours before the read, or before `asOf` in `alerts`.
+ *
+ * `history` holds the figures recorded for each closed UTC day of the last `historyDays`
+ * days (default 30, at most 365), oldest first: `from` to `to`, where `to` is the day
+ * before the read's UTC day. Each day is recorded once, shortly after it ended, and is
+ * never recalculated; `asOf` is when. A day that was not recorded, such as every day before
+ * recording started, is missing from `days` rather than reported as zero. Weekly and
+ * monthly views are aggregated by the client.
  *
  */
 export const getAdminWatchlistOverviewOptions = (options?: Options<GetAdminWatchlistOverviewData>) => queryOptions<GetAdminWatchlistOverviewResponse, GetAdminWatchlistOverviewError, GetAdminWatchlistOverviewResponse, ReturnType<typeof getAdminWatchlistOverviewQueryKey>>({

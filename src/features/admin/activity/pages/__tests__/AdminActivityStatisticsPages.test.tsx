@@ -34,16 +34,33 @@ function queryResult(state: QueryState) {
 
 function renderSearchFilters(state: QueryState) {
     api.useAdminSearchFilterOverview.mockReturnValue(queryResult(state));
-    return render(<AdminSearchFilterStatisticsPage language="en" />);
+    return render(
+        <AdminSearchFilterStatisticsPage
+            language="en"
+            historySearch={{}}
+            onHistorySearchChange={vi.fn()}
+        />,
+    );
 }
 
 function renderWatchlist(state: QueryState) {
     api.useAdminWatchlistOverview.mockReturnValue(queryResult(state));
-    return render(<AdminWatchlistStatisticsPage language="en" />);
+    return render(
+        <AdminWatchlistStatisticsPage
+            language="en"
+            historySearch={{}}
+            onHistorySearchChange={vi.fn()}
+        />,
+    );
 }
 
 function region(titleKey: string) {
-    return screen.getByRole("region", { name: t(titleKey) });
+    // The History block shares a name with the matching runs' history panel; skip the block.
+    const regions = screen
+        .getAllByRole("region", { name: t(titleKey) })
+        .filter((element) => element.id !== "history");
+    expect(regions).toHaveLength(1);
+    return regions[0];
 }
 
 function rowText(container: HTMLElement, label: string) {

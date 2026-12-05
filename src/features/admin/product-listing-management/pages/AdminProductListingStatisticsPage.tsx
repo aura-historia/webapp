@@ -14,6 +14,13 @@ import {
     type AdminProductListingOverview,
 } from "@/data/internal/admin/AdminProductListingOverview.ts";
 import type { AdminStatisticsScope } from "@/data/internal/admin/AdminStatistics.ts";
+import { AdminHistoryBlock } from "@/features/admin/common/components/AdminHistoryBlock.tsx";
+import { useProductListingHistoryFigures } from "@/features/admin/common/components/AdminHistoryFigures.tsx";
+import {
+    type AdminHistoryPageProps,
+    adminHistoryControls,
+    useAdminHistoryView,
+} from "@/features/admin/common/lib/useAdminHistoryView.ts";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminSectionViews } from "@/features/admin/common/components/AdminSectionViews.tsx";
 import {
@@ -32,7 +39,6 @@ import {
     type SplitSegment,
     type StatisticsFormat,
     shareOf,
-    statisticsQueryState,
     useStatisticsFormat,
 } from "@/features/admin/common/components/AdminStatistics.tsx";
 import { ADMIN_PANEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
@@ -321,13 +327,19 @@ function StatisticsSkeleton() {
 }
 
 /** Product listings · Statistics (board "Admin · Product listings — statistics"). */
-export function AdminProductListingStatisticsPage({ language }: { readonly language: string }) {
+export function AdminProductListingStatisticsPage({
+    language,
+    historySearch,
+    onHistorySearchChange,
+}: AdminHistoryPageProps) {
     const { t } = useTranslation();
-    const query = useAdminProductListingOverview();
+    const controls = adminHistoryControls(historySearch, onHistorySearchChange);
+    const query = useAdminProductListingOverview(controls.range);
     const format = useStatisticsFormat(language);
+    const historyFigures = useProductListingHistoryFigures();
 
     let content: ReactNode;
-    const state = statisticsQueryState(query);
+    const state = useAdminHistoryView(query, controls.range);
     if (state.data) {
         content = (
             <div className="flex flex-col gap-14 md:gap-[72px]">
@@ -337,6 +349,17 @@ export function AdminProductListingStatisticsPage({ language }: { readonly langu
                     format={format}
                 />
                 <ContentBlock overview={state.data} format={format} />
+                <AdminHistoryBlock
+                    history={state.data.history}
+                    figures={historyFigures}
+                    range={state.historyRange}
+                    group={controls.group}
+                    onRangeChange={controls.onRangeChange}
+                    onGroupChange={controls.onGroupChange}
+                    state={state.historyState}
+                    language={language}
+                    format={format}
+                />
             </div>
         );
     } else if (state.error) {

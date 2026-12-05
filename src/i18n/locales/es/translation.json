@@ -2890,6 +2890,24 @@
     },
     "watchlist": {
       "title": "Lista de seguimiento"
+    },
+    "trends": {
+      "title": "Últimos 30 días",
+      "tag": "Diario · UTC · {{from}} – {{to}}",
+      "emptyNote": "Cada día UTC se registra poco después de terminar. Los totales de arriba son en directo.",
+      "key": "Cada día UTC se registra poco después de terminar; hoy está en los totales. Abre una sección para 90 días o un año.",
+      "leadingGap": "No hay nada registrado antes del {{day}}. Los días no se completan.",
+      "levelDetail": "{{first}} el {{from}} → {{last}} el {{to}}",
+      "levelSingle": "el {{day}} · un día registrado",
+      "figures": {
+        "users": "Usuarios",
+        "signups": "Registros",
+        "activeUsers": "Usuarios activos",
+        "activeSearchFilters": "Búsquedas activas",
+        "activeWatchlistEntries": "Entradas activas de la lista",
+        "activeProductListings": "Anuncios de productos activos",
+        "productListingsCreated": "Anuncios de productos creados"
+      }
     }
   },
   "adminNavigation": {
@@ -7934,6 +7952,209 @@
       "change": "Cambio",
       "priceChanged": "Precio modificado",
       "availabilityChanged": "Disponibilidad modificada"
+    },
+    "history": {
+      "title": "Historial",
+      "tag": "Diario · UTC",
+      "tagHint": "Se registra una vez, poco después de terminar cada día UTC; nunca se recalcula",
+      "range": "Periodo",
+      "groupBy": "Agrupar por",
+      "ranges": {
+        "30": "30 días",
+        "90": "90 días",
+        "365": "1 año"
+      },
+      "groups": {
+        "day": "Días",
+        "week": "Semanas",
+        "month": "Meses"
+      },
+      "unavailable": {
+        "day": "Solo hasta 90 días",
+        "month": "Solo desde 90 días"
+      },
+      "empty": "Aún no hay días registrados",
+      "emptyNote": "Cada día UTC se registra poco después de terminar. Los días anteriores no se completan.",
+      "recordedDays_one": "{{recorded}} de {{count}} día registrado",
+      "recordedDays_other": "{{recorded}} de {{count}} días registrados",
+      "loadingRange_one": "Cargando {{count}} día…",
+      "loadingRange_other": "Cargando {{count}} días…",
+      "rangeFailed_one": "No se pudo cargar {{count}} día. Se muestran {{shown}} días.",
+      "rangeFailed_other": "No se pudieron cargar {{count}} días. Se muestran {{shown}} días.",
+      "leadingGap": "No hay nada registrado antes del {{day}} en este periodo.",
+      "leadingGapNote": "Los días se registran desde el lanzamiento y nunca se completan después.",
+      "figures": "Cifras",
+      "table": {
+        "toggle": "Tabla",
+        "period": {
+          "day": "Día",
+          "week": "Semana",
+          "month": "Mes"
+        },
+        "value": {
+          "value": "Valor",
+          "sum": "Suma",
+          "average": "Media diaria"
+        },
+        "recorded": "Registrado",
+        "label": "{{figure}} — tabla"
+      },
+      "notRecorded": "No registrado",
+      "nothingRecorded": "Ningún día de este periodo registrado",
+      "onDay": "el {{day}}",
+      "averagePerDay": "al día de media",
+      "recordedOf_one": "{{recorded}} de {{count}} día registrado",
+      "recordedOf_other": "{{recorded}} de {{count}} días registrados",
+      "recordedLate": "Registrado el {{time}}, más tarde de lo habitual; los niveles incluyen cambios hasta entonces",
+      "recordedLateShort": "{{time}}, más tarde de lo habitual",
+      "toDate": "{{period}} (hasta la fecha)",
+      "chartLabel": "{{figure}} por periodo",
+      "gapKey": "No registrado: un hueco, no cero",
+      "partialKey": "Contorneado: algunos días del periodo sin registrar",
+      "runs": {
+        "label": "Ejecución",
+        "COMPLETED": "Completada",
+        "RUNNING": "En curso al registrar",
+        "INTERRUPTED": "Interrumpida",
+        "NONE": "Sin ejecución ese día",
+        "summary": "{{completed}} de {{days}}",
+        "detail": "días con una ejecución completada",
+        "detailInterrupted_one": "días con una ejecución completada · {{interrupted}} interrumpida",
+        "detailInterrupted_other": "días con una ejecución completada · {{interrupted}} interrumpidas",
+        "nonePeriod": "Sin ejecuciones en este periodo"
+      },
+      "points": "{{value}} pts",
+      "changeSince": "{{change}} desde el {{day}}",
+      "recordedSince": "Registrado desde el {{day}}",
+      "flowDetail_one": "en {{days}} día registrado · {{average}} al día",
+      "flowDetail_other": "en {{days}} días registrados · {{average}} al día",
+      "dailyDetail": "al día de media · {{last}} el {{day}}",
+      "inRange_one": "{{value}} en {{count}} día",
+      "inRange_other": "{{value}} en {{count}} días",
+      "lastPeriod": {
+        "day": "Último día",
+        "week": "Última semana",
+        "month": "Último mes"
+      },
+      "meta": {
+        "level": {
+          "day": "Al registrar cada día",
+          "week": "Al final de cada semana",
+          "month": "Al final de cada mes"
+        },
+        "flow": {
+          "day": "Por día",
+          "week": "Suma por semana",
+          "month": "Suma por mes"
+        },
+        "daily": {
+          "day": "Por día",
+          "week": "Media diaria, por semana",
+          "month": "Media diaria, por mes"
+        }
+      },
+      "estimated": "Estimado",
+      "estimatedHint": "Estimado con estadísticas del planificador a partir de unos 100.000 anuncios, como las cifras en directo",
+      "sampleHint": "Medido en una muestra estable de unos 10.000 anuncios activos",
+      "exactHint": "Se mide cada anuncio activo",
+      "measurement": {
+        "EXACT": "Exacto",
+        "SAMPLE": "Muestra"
+      },
+      "users": {
+        "users": "Usuarios",
+        "usersTitle": "Usuarios",
+        "byTier": "Por plan",
+        "signups": "Registros",
+        "signupsTitle": "Registros",
+        "active": "Usuarios activos",
+        "activeTitle": "Usuarios activos ese día",
+        "activeNote": "Usuarios activos ese día, contados al registrarlo; la actividad del día siguiente hasta entonces también cuenta. Semanas y meses muestran la media diaria.",
+        "deletions": "Eliminaciones",
+        "deletionsTitle": "Cuentas eliminadas",
+        "suspended": "Suspendidos",
+        "suspendedTitle": "Cuentas suspendidas",
+        "consent": "Consentimiento al boletín",
+        "consentTitle": "Usuarios con consentimiento al boletín",
+        "consentChanges": "Cambios",
+        "granted": "Otorgados",
+        "withdrawn": "Retirados",
+        "consentNote": "Usuarios con consentimiento al registrar el día. Otorgados y retirados cuentan a quienes cambiaron su consentimiento por última vez ese día.",
+        "withSearchFilter": "Con búsqueda guardada",
+        "withSearchFilterTitle": "Usuarios con una búsqueda guardada activa",
+        "withWatchlist": "Con lista de seguimiento",
+        "withWatchlistTitle": "Usuarios con una entrada activa en la lista de seguimiento",
+        "withIntegration": "Con app conectada",
+        "withIntegrationTitle": "Usuarios con una app conectada",
+        "ofThem": "De ellos",
+        "usedLast7Days": "Usada en 7 días",
+        "withIntegrationNote": "«Usada en 7 días» cuenta una app usada en las 168 horas antes del fin del día, o después."
+      },
+      "searchFilters": {
+        "total": "Búsquedas guardadas",
+        "totalTitle": "Búsquedas guardadas",
+        "byState": "Por estado",
+        "notifying": "Activas · con avisos",
+        "notifyingTitle": "Activas con notificaciones",
+        "created": "Creadas",
+        "createdTitle": "Búsquedas guardadas creadas",
+        "matches": "Coincidencias",
+        "matchesTitle": "Coincidencias creadas",
+        "policy": "Por evidencia",
+        "policyTitle": "Activas por evidencia de coincidencia",
+        "policyParts": "Evidencia de coincidencia",
+        "feedback": "Valoraciones · 30 días",
+        "feedbackTitle": "Valoraciones de coincidencias, últimos 30 días",
+        "feedbackParts": "Valoraciones",
+        "feedbackNote": "Valoraciones de las coincidencias creadas en las 720 horas antes del fin de cada día: una ventana móvil, así que semanas y meses muestran su valor al final.",
+        "runs": "Ejecuciones",
+        "runsTitle": "Búsquedas guardadas en cada ejecución",
+        "runsNote": "La última ejecución cuya ventana terminó ese día, con su estado al registrarlo. Las barras cuentan las búsquedas procesadas; semanas y meses muestran la media diaria."
+      },
+      "watchlist": {
+        "total": "Entradas",
+        "totalTitle": "Entradas de la lista de seguimiento",
+        "byState": "Por estado",
+        "notifying": "Activas · con avisos",
+        "notifyingTitle": "Activas con notificaciones",
+        "created": "Creadas",
+        "createdTitle": "Entradas creadas",
+        "watched": "Anuncios seguidos",
+        "watchedTitle": "Anuncios seguidos",
+        "soldOrUnavailable": "Vendidos o no disponibles",
+        "soldOrUnavailableTitle": "Anuncios seguidos vendidos o no disponibles",
+        "soldOrUnavailableNote": "Anuncios activos seguidos que están agotados, no disponibles o sin existencias.",
+        "price": "Avisos de precio",
+        "priceTitle": "Avisos de precio",
+        "availability": "Avisos de disponibilidad",
+        "availabilityTitle": "Avisos de disponibilidad"
+      },
+      "listingSources": {
+        "total": "Fuentes de anuncios",
+        "totalTitle": "Fuentes de anuncios",
+        "byType": "Por tipo",
+        "withNewListings": "Con anuncios nuevos",
+        "withNewListingsTitle": "Fuentes con anuncios nuevos",
+        "withNewListingsNote": "Fuentes con un anuncio creado ese día. Una fuente cuenta cada día que añadió uno, por eso semanas y meses muestran la media diaria, nunca una suma."
+      },
+      "productListings": {
+        "total": "Anuncios de productos",
+        "totalTitle": "Anuncios de productos",
+        "byLifecycle": "Por ciclo de vida",
+        "estimatedNote": "Estimado a partir de unos 100.000 anuncios, como las cifras en directo.",
+        "active": "Activos",
+        "activeTitle": "Anuncios de productos activos",
+        "created": "Creados",
+        "createdTitle": "Anuncios de productos creados",
+        "images": "Con imágenes",
+        "imagesTitle": "Anuncios activos con imágenes",
+        "availability": "Con disponibilidad",
+        "availabilityTitle": "Anuncios activos con disponibilidad",
+        "embedding": "Con embedding",
+        "embeddingTitle": "Anuncios activos con un embedding de búsqueda",
+        "coverageNote": "Proporciones de los anuncios activos. A partir de unos 100.000 anuncios, cada día se mide en una muestra de unos 10.000; la tabla indica la medición de cada día."
+      },
+      "noValue": "Sin valor ese día"
     }
   },
   "partnerLocations": {

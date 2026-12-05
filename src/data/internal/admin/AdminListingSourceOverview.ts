@@ -3,6 +3,11 @@ import type {
     AdminListingSourceGroupStatisticsData,
     AdminListingSourceOverviewData,
 } from "@/client";
+import {
+    type AdminDailyListingSourceStatistics,
+    mapListingSourceHistory,
+} from "./AdminDailyStatistics.ts";
+import type { AdminHistory } from "./AdminHistory.ts";
 import { ADMIN_INGESTION_METHOD_KEYS, type AdminIngestionMethodKey } from "./AdminOverview.ts";
 import {
     ADMIN_SOURCE_TYPE_KEYS,
@@ -98,6 +103,8 @@ export type AdminListingSourceOverview = {
         readonly asOf: Date;
         readonly groups: Readonly<Record<AdminStatisticsScope, AdminListingSourceGroupStatistics>>;
     };
+    /** Figures recorded once per closed UTC day (`history`); a missing day was not recorded. */
+    readonly history: AdminHistory<AdminDailyListingSourceStatistics>;
 };
 
 function distribution(data: AdminListingCountDistributionData): AdminListingCountDistribution {
@@ -132,6 +139,7 @@ export function mapToAdminListingSourceOverview(
     checkSchemaVersion(data.schemaVersion, "listing source overview");
     const { sources, listingStatistics } = data;
     return {
+        history: mapListingSourceHistory(data.history),
         sources: {
             total: count(sources.total),
             byType: Object.fromEntries(

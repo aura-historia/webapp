@@ -3,6 +3,11 @@ import type {
     AdminUserOverviewData,
     AdminWatchlistOverviewData,
 } from "@/client";
+import {
+    searchFilterHistoryFixture,
+    userHistoryFixture,
+    watchlistHistoryFixture,
+} from "./adminHistoryFixtures.ts";
 
 const windows = (last24Hours: number, last7Days: number, last30Days: number) => ({
     last24Hours,
@@ -12,6 +17,7 @@ const windows = (last24Hours: number, last7Days: number, last30Days: number) => 
 
 export const userOverviewFixture: AdminUserOverviewData = {
     schemaVersion: 1,
+    history: userHistoryFixture,
     accounts: {
         total: 12480,
         byTier: { free: 11902, pro: 486, ultimate: 92 },
@@ -101,6 +107,7 @@ export const userOverviewFixture: AdminUserOverviewData = {
 
 export const searchFilterOverviewFixture: AdminSearchFilterOverviewData = {
     schemaVersion: 1,
+    history: searchFilterHistoryFixture,
     filters: {
         total: 5604,
         byState: { active: 4812, inactiveByUser: 474, inactiveByRestrictedPlan: 318 },
@@ -163,6 +170,7 @@ export const searchFilterOverviewFixture: AdminSearchFilterOverviewData = {
 
 export const watchlistOverviewFixture: AdminWatchlistOverviewData = {
     schemaVersion: 1,
+    history: watchlistHistoryFixture,
     entries: {
         total: 21904,
         byState: { active: 19210, inactiveByUser: 1902, inactiveByRestrictedPlan: 792 },

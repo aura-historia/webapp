@@ -3897,6 +3897,24 @@
     },
     "watchlist": {
       "title": "Watchlist"
+    },
+    "trends": {
+      "title": "Last 30 days",
+      "tag": "Daily · UTC · {{from}} – {{to}}",
+      "emptyNote": "Each UTC day is recorded shortly after it ends. The totals above are live.",
+      "key": "Each UTC day is recorded shortly after it ends; today is in the totals. Open a section for 90 days or a year.",
+      "leadingGap": "Nothing recorded before {{day}}. Days are not filled in.",
+      "levelDetail": "{{first}} on {{from}} → {{last}} on {{to}}",
+      "levelSingle": "on {{day}} · one day recorded",
+      "figures": {
+        "users": "Users",
+        "signups": "Sign-ups",
+        "activeUsers": "Active users",
+        "activeSearchFilters": "Active saved searches",
+        "activeWatchlistEntries": "Active watchlist entries",
+        "activeProductListings": "Active product listings",
+        "productListingsCreated": "Product listings created"
+      }
     }
   },
   "adminNavigation": {
@@ -7934,6 +7952,209 @@
       "change": "Change",
       "priceChanged": "Price changed",
       "availabilityChanged": "Availability changed"
+    },
+    "history": {
+      "title": "History",
+      "tag": "Daily · UTC",
+      "tagHint": "Recorded once, shortly after each UTC day ends; never recalculated",
+      "range": "Range",
+      "groupBy": "Group by",
+      "ranges": {
+        "30": "30 days",
+        "90": "90 days",
+        "365": "1 year"
+      },
+      "groups": {
+        "day": "Days",
+        "week": "Weeks",
+        "month": "Months"
+      },
+      "unavailable": {
+        "day": "Only for ranges up to 90 days",
+        "month": "Only for ranges from 90 days"
+      },
+      "empty": "No days recorded yet",
+      "emptyNote": "Each UTC day is recorded shortly after it ends. Earlier days are not filled in.",
+      "recordedDays_one": "{{recorded}} of {{count}} day recorded",
+      "recordedDays_other": "{{recorded}} of {{count}} days recorded",
+      "loadingRange_one": "Loading {{count}} day…",
+      "loadingRange_other": "Loading {{count}} days…",
+      "rangeFailed_one": "Could not load {{count}} day. Showing {{shown}} days.",
+      "rangeFailed_other": "Could not load {{count}} days. Showing {{shown}} days.",
+      "leadingGap": "Nothing recorded before {{day}} in this range.",
+      "leadingGapNote": "Days are recorded from the release on and never filled in afterwards.",
+      "figures": "Figures",
+      "table": {
+        "toggle": "Table",
+        "period": {
+          "day": "Day",
+          "week": "Week",
+          "month": "Month"
+        },
+        "value": {
+          "value": "Value",
+          "sum": "Sum",
+          "average": "Daily average"
+        },
+        "recorded": "Recorded",
+        "label": "{{figure}} — table"
+      },
+      "notRecorded": "Not recorded",
+      "nothingRecorded": "No day of this period recorded",
+      "onDay": "on {{day}}",
+      "averagePerDay": "a day on average",
+      "recordedOf_one": "{{recorded}} of {{count}} day recorded",
+      "recordedOf_other": "{{recorded}} of {{count}} days recorded",
+      "recordedLate": "Recorded {{time}}, later than usual; levels include changes up to then",
+      "recordedLateShort": "{{time}}, later than usual",
+      "toDate": "{{period}} (to date)",
+      "chartLabel": "{{figure}} by period",
+      "gapKey": "Not recorded: a gap, not zero",
+      "partialKey": "Outlined: some days of the period not recorded",
+      "runs": {
+        "label": "Run",
+        "COMPLETED": "Completed",
+        "RUNNING": "Running at recording",
+        "INTERRUPTED": "Interrupted",
+        "NONE": "No run that day",
+        "summary": "{{completed}} of {{days}}",
+        "detail": "days with a completed run",
+        "detailInterrupted_one": "days with a completed run · {{interrupted}} interrupted",
+        "detailInterrupted_other": "days with a completed run · {{interrupted}} interrupted",
+        "nonePeriod": "No run in this period"
+      },
+      "points": "{{value}} pts",
+      "changeSince": "{{change}} since {{day}}",
+      "recordedSince": "Recorded since {{day}}",
+      "flowDetail_one": "in {{days}} recorded day · {{average}} a day",
+      "flowDetail_other": "in {{days}} recorded days · {{average}} a day",
+      "dailyDetail": "a day on average · {{last}} on {{day}}",
+      "inRange_one": "{{value}} in {{count}} day",
+      "inRange_other": "{{value}} in {{count}} days",
+      "lastPeriod": {
+        "day": "Last day",
+        "week": "Last week",
+        "month": "Last month"
+      },
+      "meta": {
+        "level": {
+          "day": "At each day’s recording",
+          "week": "At the end of each week",
+          "month": "At the end of each month"
+        },
+        "flow": {
+          "day": "Per day",
+          "week": "Sum per week",
+          "month": "Sum per month"
+        },
+        "daily": {
+          "day": "Per day",
+          "week": "Average a day, per week",
+          "month": "Average a day, per month"
+        }
+      },
+      "estimated": "Estimated",
+      "estimatedHint": "Estimated from planner statistics from about 100,000 listings on, like the live counts",
+      "sampleHint": "Measured on a stable sample of about 10,000 active listings",
+      "exactHint": "Every active listing measured",
+      "measurement": {
+        "EXACT": "Exact",
+        "SAMPLE": "Sample"
+      },
+      "users": {
+        "users": "Users",
+        "usersTitle": "Users",
+        "byTier": "By tier",
+        "signups": "Sign-ups",
+        "signupsTitle": "Sign-ups",
+        "active": "Active users",
+        "activeTitle": "Users active on the day",
+        "activeNote": "Users active on the day, counted when it was recorded; activity on the next day before then counts too. Weeks and months show the average a day.",
+        "deletions": "Deletions",
+        "deletionsTitle": "Deleted accounts",
+        "suspended": "Suspended",
+        "suspendedTitle": "Suspended accounts",
+        "consent": "Newsletter consent",
+        "consentTitle": "Users with newsletter consent",
+        "consentChanges": "Changes",
+        "granted": "Granted",
+        "withdrawn": "Withdrawn",
+        "consentNote": "Users with consent when the day was recorded. Granted and withdrawn count the users whose consent last changed that day.",
+        "withSearchFilter": "With a saved search",
+        "withSearchFilterTitle": "Users with an active saved search",
+        "withWatchlist": "With a watchlist",
+        "withWatchlistTitle": "Users with an active watchlist entry",
+        "withIntegration": "With a connected app",
+        "withIntegrationTitle": "Users with a connected app",
+        "ofThem": "Of them",
+        "usedLast7Days": "Used one in 7 days",
+        "withIntegrationNote": "Used in 7 days counts an app used in the 168 hours before the day ended, or since."
+      },
+      "searchFilters": {
+        "total": "Saved searches",
+        "totalTitle": "Saved searches",
+        "byState": "By state",
+        "notifying": "Active · notifying",
+        "notifyingTitle": "Active with notifications",
+        "created": "Created",
+        "createdTitle": "Saved searches created",
+        "matches": "Matches",
+        "matchesTitle": "Matches created",
+        "policy": "By evidence policy",
+        "policyTitle": "Active by matching evidence",
+        "policyParts": "Matching evidence",
+        "feedback": "Feedback · 30 days",
+        "feedbackTitle": "Match feedback, last 30 days",
+        "feedbackParts": "Feedback",
+        "feedbackNote": "Feedback on the matches created in the 720 hours before each day ended: a rolling window, so weeks and months show its value at their end.",
+        "runs": "Matching runs",
+        "runsTitle": "Saved searches in each matching run",
+        "runsNote": "The latest run whose window ended within the day, with its status when the day was recorded. Bars count the saved searches the run matched; weeks and months show the average a day."
+      },
+      "watchlist": {
+        "total": "Entries",
+        "totalTitle": "Watchlist entries",
+        "byState": "By state",
+        "notifying": "Active · notifying",
+        "notifyingTitle": "Active with notifications",
+        "created": "Created",
+        "createdTitle": "Entries created",
+        "watched": "Watched listings",
+        "watchedTitle": "Watched listings",
+        "soldOrUnavailable": "Sold or unavailable",
+        "soldOrUnavailableTitle": "Watched listings sold or unavailable",
+        "soldOrUnavailableNote": "Watched active listings that are sold out, unavailable or out of stock.",
+        "price": "Price alerts",
+        "priceTitle": "Price alerts",
+        "availability": "Availability alerts",
+        "availabilityTitle": "Availability alerts"
+      },
+      "listingSources": {
+        "total": "Listing sources",
+        "totalTitle": "Listing sources",
+        "byType": "By type",
+        "withNewListings": "With new listings",
+        "withNewListingsTitle": "Sources with new listings",
+        "withNewListingsNote": "Sources with a listing created that day. A source counts on each day it added one, so weeks and months show the average a day, never a sum."
+      },
+      "productListings": {
+        "total": "Product listings",
+        "totalTitle": "Product listings",
+        "byLifecycle": "By lifecycle",
+        "estimatedNote": "Estimated from about 100,000 listings on, like the live counts.",
+        "active": "Active",
+        "activeTitle": "Active product listings",
+        "created": "Created",
+        "createdTitle": "Product listings created",
+        "images": "With images",
+        "imagesTitle": "Active listings with images",
+        "availability": "With availability",
+        "availabilityTitle": "Active listings with availability",
+        "embedding": "With embedding",
+        "embeddingTitle": "Active listings with a search embedding",
+        "coverageNote": "Shares of the active listings. From about 100,000 listings on, each day is measured on a sample of about 10,000; the table names each day’s measurement."
+      },
+      "noValue": "No figure that day"
     }
   },
   "partnerLocations": {

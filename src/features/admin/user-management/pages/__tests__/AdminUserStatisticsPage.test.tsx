@@ -40,7 +40,13 @@ function renderWith(state: { data?: unknown; error?: unknown; refetch?: () => vo
         refetch: vi.fn(),
         ...state,
     });
-    return render(<AdminUserStatisticsPage language="en" />);
+    return render(
+        <AdminUserStatisticsPage
+            language="en"
+            historySearch={{}}
+            onHistorySearchChange={vi.fn()}
+        />,
+    );
 }
 
 function region(titleKey: string) {
@@ -329,5 +335,14 @@ describe("AdminUserStatisticsPage", () => {
         });
         await user.click(screen.getByRole("button", { name: t("adminCommon.retry") }));
         expect(refetch).toHaveBeenCalledTimes(1);
+    });
+
+    it("ends with the daily history, after the live blocks", () => {
+        renderWith({ data: overview });
+        const history = region("adminStatistics.history.title");
+        const deletions = region("adminStatistics.users.deletions");
+
+        expect(history.id).toBe("history");
+        expect(deletions.compareDocumentPosition(history)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     });
 });

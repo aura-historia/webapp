@@ -11,6 +11,13 @@ import type {
     AdminUserOverview,
 } from "@/data/internal/admin/AdminUserOverview.ts";
 import { formatCountryName, parseCountryCode } from "@/data/internal/geography/GeographicCodes.ts";
+import { AdminHistoryBlock } from "@/features/admin/common/components/AdminHistoryBlock.tsx";
+import { useUserHistoryFigures } from "@/features/admin/common/components/AdminHistoryFigures.tsx";
+import {
+    type AdminHistoryPageProps,
+    adminHistoryControls,
+    useAdminHistoryView,
+} from "@/features/admin/common/lib/useAdminHistoryView.ts";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 import { AdminSectionViews } from "@/features/admin/common/components/AdminSectionViews.tsx";
 import {
@@ -24,7 +31,6 @@ import {
     type SplitSegment,
     type StatisticsFormat,
     shareOf,
-    statisticsQueryState,
     useStatisticsFormat,
 } from "@/features/admin/common/components/AdminStatistics.tsx";
 import {
@@ -883,13 +889,19 @@ function StatisticsSkeleton() {
 }
 
 /** Users · Statistics (board "Admin · Users — statistics"). */
-export function AdminUserStatisticsPage({ language }: { readonly language: string }) {
+export function AdminUserStatisticsPage({
+    language,
+    historySearch,
+    onHistorySearchChange,
+}: AdminHistoryPageProps) {
     const { t } = useTranslation();
-    const query = useAdminUserOverview();
+    const controls = adminHistoryControls(historySearch, onHistorySearchChange);
+    const query = useAdminUserOverview(controls.range);
     const format = useStatisticsFormat(language);
+    const historyFigures = useUserHistoryFigures();
 
     let content: ReactNode;
-    const state = statisticsQueryState(query);
+    const state = useAdminHistoryView(query, controls.range);
     if (state.data) {
         content = (
             <div className="flex flex-col gap-14 md:gap-[72px]">
@@ -900,6 +912,17 @@ export function AdminUserStatisticsPage({ language }: { readonly language: strin
                 <IntegrationsBlock integrations={state.data.integrations} format={format} />
                 <PreferencesBlock overview={state.data} language={language} format={format} />
                 <DeletionsBlock deletions={state.data.deletions} format={format} />
+                <AdminHistoryBlock
+                    history={state.data.history}
+                    figures={historyFigures}
+                    range={state.historyRange}
+                    group={controls.group}
+                    onRangeChange={controls.onRangeChange}
+                    onGroupChange={controls.onGroupChange}
+                    state={state.historyState}
+                    language={language}
+                    format={format}
+                />
             </div>
         );
     } else if (state.error) {

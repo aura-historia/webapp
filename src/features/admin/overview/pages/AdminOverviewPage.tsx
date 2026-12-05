@@ -22,6 +22,7 @@ import {
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { cn } from "@/lib/utils.ts";
 import { useAdminOverview } from "../api/useAdminOverview.ts";
+import { AdminOverviewTrends } from "../components/AdminOverviewTrends.tsx";
 import { AdminServiceStatusPanel } from "../components/AdminServiceStatusPanel.tsx";
 import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -372,6 +373,8 @@ function OverviewContent({
                     ))}
                 </ul>
             </section>
+
+            <AdminOverviewTrends trends={overview.trends} language={language} />
 
             <section
                 aria-labelledby="admin-overview-breakdown-title"

@@ -1,4 +1,5 @@
-import type { AdminOverviewData } from "@/client";
+import type { AdminDailyTrendsData, AdminOverviewData } from "@/client";
+import { type AdminHistory, mapHistory } from "./AdminHistory.ts";
 
 export const SUPPORTED_ADMIN_OVERVIEW_SCHEMA_VERSION = 1;
 
@@ -62,6 +63,22 @@ export type AdminOverview = {
         readonly activeAvailability: AdminOverviewBreakdown<AdminListingAvailabilityKey>;
         readonly activeWithoutAvailability: number;
     };
+    /** Headline figures of the last 30 closed UTC days. */
+    readonly trends: AdminHistory<AdminDailyTrends>;
+};
+
+/** Headline figures of one day; each is the same as in its drill-down's history. */
+export type AdminDailyTrends = {
+    readonly users: number;
+    /** Flow: users created within the day. */
+    readonly signups: number;
+    /** Users active on the day. */
+    readonly activeUsers: number;
+    readonly activeSearchFilters: number;
+    readonly activeWatchlistEntries: number;
+    readonly activeProductListings: number;
+    /** Flow: listings created within the day. */
+    readonly productListingsCreated: number;
 };
 
 /** The response does not match the counter semantics this client understands. */
@@ -159,5 +176,22 @@ export function mapToAdminOverview(data: AdminOverviewData): AdminOverview {
             ),
             activeWithoutAvailability: count(data.productListings.activeWithoutAvailability),
         },
+        trends: mapHistory(
+            data.trends,
+            dailyTrends,
+            (message) => new InvalidAdminOverviewError(message),
+        ),
+    };
+}
+
+function dailyTrends(data: AdminDailyTrendsData): AdminDailyTrends {
+    return {
+        users: count(data.users),
+        signups: count(data.signups),
+        activeUsers: count(data.activeUsers),
+        activeSearchFilters: count(data.activeSearchFilters),
+        activeWatchlistEntries: count(data.activeWatchlistEntries),
+        activeProductListings: count(data.activeProductListings),
+        productListingsCreated: count(data.productListingsCreated),
     };
 }

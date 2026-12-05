@@ -10,13 +10,13 @@ admin workflows in [admin workflows](admin-workflows.md).
   (`public/partner-products.openapi.json`) from the same pinned contract, `openapi/swagger.yaml`.
   Generation never fetches a moving contract. Never hand-edit either output.
 - The pinned capture is the complete backend `docs/swagger.yaml` at `develop`
-  `21d23513f2cc62bba04094587e9939c4d3bfba27` (2026-12-02; its last contract change is
-  [backend#3224](https://github.com/aura-historia/backend/pull/3224)). Git blob
-  `05c7dedd91fd8d0860800cacf27a73ce85a5adef`; file SHA-256
-  `b49da4f28439d05a149ad0826324b5e65c766f5f2f27e4794f7aeed8c8bfc4c6`; canonical parsed-JSON
+  `b8e2e9031d6f6696b1ca2aea66e2f6b625da9e35` (2026-12-04; its last contract change is
+  [backend#3258](https://github.com/aura-historia/backend/pull/3258)). Git blob
+  `7a2038d9513e0af02d8ca07bb30912787b0d63f6`; file SHA-256
+  `3149b207fafa92c19a844c8f9341468ee8c5e44d1b4a665599124d5b876c52df`; canonical parsed-JSON
   SHA-256 (recorded as `x-source-contract-sha256` in the partner reference):
-  `b030459c23e72335e788c85f4da709019533f1ee156f313a9afbf09f806e615d`. It replaces the
-  `dd5d9465` capture (2026-11-29).
+  `f6d09a566516c2ea1b4685bf7e3cfc608cb68c26f6695b4c5049d4ecdc4fa17e`. It replaces the
+  `21d23513` capture (2026-12-02).
 - Every REST operation lives under `/v1/...` on `https://api.aura-historia.com` (production) and
   `https://api.stage.aura-historia.com`; `/api/v1/...` is gone without aliases
   ([backend#2216](https://github.com/aura-historia/backend/issues/2216)). The generated client and
@@ -41,7 +41,40 @@ admin workflows in [admin workflows](admin-workflows.md).
   Treat the sentence as stale until the backend corrects it. A duplicate Shopify domain answers
   with the same `409 CONFLICT` as a concurrent edit, so the form cannot tell them apart and
   reports both as "changed elsewhere".
-- Changes against the previous pin (`dd5d9465`, 2026-11-29), with their decisions:
+- Changes against the previous pin (`21d23513`, 2026-12-02), with their decisions:
+  - **Daily history in the admin overviews**
+    ([backend#3257](https://github.com/aura-historia/backend/issues/3257),
+    [#1449](https://github.com/aura-historia/webapp/issues/1449)): the five section overviews
+    (`getAdminUserOverview`, `getAdminSearchFilterOverview`, `getAdminWatchlistOverview`,
+    `getAdminListingSourceOverview`, `getAdminProductListingOverview`) gain a required `history`
+    and accept `historyDays` (1–365, default 30; anything else is `400
+    BAD_QUERY_PARAMETER_VALUE`); `getAdminOverview` gains a required `trends` of the last 30
+    days. Each is a range (`from`, `to`: closed UTC days, `to` the day before the read) and the
+    recorded `days`, oldest first, each with `day` and `asOf`. Levels are counted at `asOf`, flows
+    count what was created within the day and still existed then. Nothing is backfilled, and a
+    day that was not recorded is missing, not zero. Additive; `schemaVersion` stays `1`.
+    Decisions: `mapHistory` (`src/data/internal/admin/AdminHistory.ts`) and the daily mappers
+    (`AdminDailyStatistics.ts`, the trends in `AdminOverview.ts`) fail closed, like the live parts,
+    on a day that is no calendar day, days out of order, repeated or outside the range, `from`
+    after `to`, an unreadable `asOf`, negative or non-integer counts, shares outside 0–1, an
+    unknown run status or measurement, and parts that do not add up to their total (tiers,
+    states, types, lifecycle, active users per tier in every window) where the contract says they
+    do. `activeByMatchingEvidencePolicy` is not checked against the active total, since the
+    contract does not say it adds up. A response without `history` (or `trends`) fails like any unreadable response. An empty `days` is valid and shown as "No days recorded
+    yet". The Statistics views request `historyDays` 30, 90 or 365 from the URL (`?historyDays=`,
+    with the grouping in `?group=week|month`; defaults are left out) and key their query by it,
+    keeping the previous range on screen while another loads (not after a `401`/`403`); a range change on the same page does not wait for the read in the loader. Weeks (Monday to Sunday) and
+    calendar months are grouped in the browser: flows are summed, levels take the period's last
+    recorded day, and per-day counts that cannot be added up across days (active users that day,
+    sources with new listings, the day's matching run) are averaged per recorded day. A day
+    recorded more than an hour after it ended is marked as late. Product listing totals are
+    labelled estimated once a recorded total reaches 100,000, as the live counts are; coverage
+    shares carry each day's `measurement`. Release this webapp with or after a backend that
+    serves this capture: an older one sends no `history` or `trends`, and the pages then show
+    their errors.
+- The MCP tool snapshot of the `b8e2e903` commit is unchanged (`--check` passed), so it was not
+  re-synced.
+- Changes adopted with the `21d23513` capture (against `dd5d9465`, 2026-11-29), with their decisions:
   - **Active users in the admin user overview**
     ([backend#3196](https://github.com/aura-historia/backend/issues/3196),
     [#1440](https://github.com/aura-historia/webapp/issues/1440)): `getAdminUserOverview` gains a
