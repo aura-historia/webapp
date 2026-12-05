@@ -30,7 +30,21 @@ describe("serviceStatusQueryOptions", () => {
 
     afterEach(() => {
         vi.useRealTimers();
+        vi.restoreAllMocks();
+        vi.unstubAllGlobals();
     });
+
+    function hangUntilAborted() {
+        const seen: { signal?: AbortSignal } = {};
+        api.health.mockImplementation(({ signal }: { signal: AbortSignal }) => {
+            seen.signal = signal;
+            return new Promise((resolve) =>
+                signal.addEventListener("abort", () => resolve(noResponse)),
+            );
+        });
+        api.ready.mockResolvedValue(respond(204));
+        return seen;
+    }
 
     it("probes liveness and readiness without browser caching", async () => {
         api.health.mockResolvedValue(respond(200));
@@ -79,23 +93,34 @@ describe("serviceStatusQueryOptions", () => {
     });
 
     it("aborts a probe that exceeds the timeout and records no response", async () => {
+        const timeout = new AbortController();
+        const timeoutSpy = vi.spyOn(AbortSignal, "timeout").mockReturnValue(timeout.signal);
+        const seen = hangUntilAborted();
+
+        const result = failedCheck();
+        await vi.waitFor(() => expect(seen.signal).toBeDefined());
+        expect(timeoutSpy).toHaveBeenCalledWith(SERVICE_PROBE_TIMEOUT_MS);
+        expect(seen.signal?.aborted).toBe(false);
+        timeout.abort();
+        const snapshot = await result;
+
+        expect(seen.signal?.aborted).toBe(true);
+        expect(snapshot.liveness.httpStatus).toBeNull();
+        expect(snapshot.readiness.httpStatus).toBe(204);
+    });
+
+    it("times a probe out by hand where AbortSignal.any is missing", async () => {
         vi.useFakeTimers();
-        let probeSignal: AbortSignal | undefined;
-        api.health.mockImplementation(({ signal }: { signal: AbortSignal }) => {
-            probeSignal = signal;
-            return new Promise((resolve) =>
-                signal.addEventListener("abort", () => resolve(noResponse)),
-            );
-        });
-        api.ready.mockResolvedValue(respond(204));
+        vi.stubGlobal("AbortSignal", Object.assign(Object.create(AbortSignal), { any: undefined }));
+        const seen = hangUntilAborted();
 
         const result = failedCheck();
         await vi.advanceTimersByTimeAsync(SERVICE_PROBE_TIMEOUT_MS - 1);
-        expect(probeSignal?.aborted).toBe(false);
+        expect(seen.signal?.aborted).toBe(false);
         await vi.advanceTimersByTimeAsync(1);
         const snapshot = await result;
 
-        expect(probeSignal?.aborted).toBe(true);
+        expect(seen.signal?.aborted).toBe(true);
         expect(snapshot.liveness.httpStatus).toBeNull();
         expect(snapshot.readiness.httpStatus).toBe(204);
     });

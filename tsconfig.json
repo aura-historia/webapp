@@ -7,8 +7,13 @@
         "target": "ES2022",
         "jsx": "react-jsx",
         "module": "ESNext",
+        /*
+         * Built-ins the browser floor supports (docs/web-platform-guidelines.md, "Browser
+         * support"). Vite never polyfills them, so raise this only together with the floor,
+         * after a deliberate evaluation; newer built-ins need feature detection.
+         */
         "lib": [
-            "ES2022",
+            "ES2023",
             "DOM",
             "DOM.Iterable"
         ],

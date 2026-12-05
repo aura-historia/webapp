@@ -41,14 +41,40 @@ pnpm web-guidance retrieve light-dismiss-a-dialog
 
 ## Browser support
 
-- **Baseline Widely available:** use freely, no fallback.
+Compatibility matters to our audience, so the floor is pinned rather than following a tool default:
+
+| Browser | Minimum |
+|---|---|
+| Chrome, Edge (and other Chromium browsers) | 111 |
+| Firefox | 128 |
+| Safari, iOS Safari | 16.4 |
+
+It is set as `BROWSER_FLOOR` (`build.target` and `build.cssTarget` of the client build) in
+`vite.config.ts`. The versions are Tailwind v4's minimum, which the styles already depend on;
+Firefox is higher than the Chrome 111 era (spring 2023) for that reason. iPhone 8 and iPhone X
+stop at iOS 16, so Safari 16.4 keeps them supported. The Worker build keeps the Cloudflare plugin's target, since it runs on the current
+`workerd` runtime.
+
+- Vite lowers syntax to the floor but never polyfills built-ins or Web APIs. A built-in or API the
+  floor lacks needs feature detection and a fallback, as `AbortSignal.any` in
+  `src/features/service-status/api/serviceStatusQuery.ts` shows. This includes DOM APIs, which
+  `lib` does not limit.
+- Raise the floor only after a deliberate evaluation: visitor analytics for the browsers left
+  behind, the devices that cannot update past them, and Tailwind's own floor. Change
+  `BROWSER_FLOOR`, `lib` in `tsconfig.json` and this table in the same change.
+
+The Baseline tiers below apply within the floor:
+
+- **Baseline Widely available and in every floor browser:** use freely, no fallback. Widely available
+  alone is not enough: the tier moves forward every month, the floor does not.
 - **Baseline Newly available:** allowed when it is a progressive enhancement (browsers without it keep
   today's behaviour) or when the guide's fallback is implemented.
 - **Limited availability:** only as a progressive enhancement behind feature detection.
 - Do not add a polyfill dependency without discussing it first; prefer a small local fallback or a
   different design.
-- TypeScript's `lib` in `tsconfig.json` is the limit for JavaScript built-ins. A newer built-in needs
-  the `lib` bump in the same change.
+- TypeScript's `lib` in `tsconfig.json` (`ES2023`) is the limit for JavaScript built-ins and
+  matches the floor. `Object.groupBy`, `Map.groupBy` and `Promise.withResolvers` (ES2024) need
+  Safari 17.4, so they stay out until the floor moves.
 
 ## Auditing existing code
 

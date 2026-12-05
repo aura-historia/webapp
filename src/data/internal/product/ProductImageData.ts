@@ -37,7 +37,7 @@ export function sortImagesRestrictedLast(
     images: readonly ProductImage[],
     showUnassessedOrSensitiveContent: boolean,
 ): readonly ProductImage[] {
-    return [...images].sort((a, b) => {
+    return images.toSorted((a, b) => {
         const aRestricted = isRestrictedImage(a, showUnassessedOrSensitiveContent) ? 1 : 0;
         const bRestricted = isRestrictedImage(b, showUnassessedOrSensitiveContent) ? 1 : 0;
         return aRestricted - bRestricted;
