@@ -295,7 +295,7 @@ code {
    Sizes are in rem so text follows the reader's browser and OS font size (1rem = 16px by default; the root size is never set).
    Fluid sizes mix rem and vw in the middle term so they still grow with zoom; keep the maximum within 2.5x the minimum. */
 @theme {
-    --text-display-hero: clamp(3rem, 1rem + 6.5vw, 7.375rem);
+    --text-display-hero: clamp(3rem, 1rem + 5.2vw, 6rem);
     --text-display-hero--line-height: 0.98;
     --text-display-hero--letter-spacing: -0.025em;
     --text-display-hero--font-weight: 400;

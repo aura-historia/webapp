@@ -66,7 +66,7 @@ export default function HeroSection() {
             <div className="relative mx-auto flex max-w-content flex-col gap-5 px-(--page-gutter) pt-[calc(60px+48px)] pb-16 sm:items-center sm:gap-7 sm:text-center lg:pt-[calc(88px+clamp(56px,8vw,104px))] lg:pb-[clamp(72px,9vw,128px)]">
                 <h1
                     id="hero-title"
-                    className="max-w-[1100px] font-serif text-[46px] leading-none font-normal tracking-[-0.025em] text-balance sm:text-display-hero [&_em]:text-brass-light [&_em]:italic"
+                    className="max-w-[1100px] font-serif text-[2.625rem] leading-none font-normal tracking-[-0.025em] text-balance sm:text-display-hero [&_em]:text-brass-light [&_em]:italic"
                 >
                     <Trans i18nKey="landingPage.hero.title" components={HEADLINE_COMPONENTS} />
                 </h1>
