@@ -242,7 +242,7 @@ export function AdminScopeSwitch({
                             {counts && (
                                 <span
                                     className={cn(
-                                        "font-mono text-[10px] tracking-[0.06em] tabular-nums",
+                                        "font-mono text-tag tabular-nums",
                                         pressed ? "text-surface" : "text-ink-muted",
                                     )}
                                 >
@@ -304,7 +304,7 @@ export function AdminStatPanel({
             )}
         >
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h3 id={titleId} className="font-serif text-[22px] leading-[1.2] font-normal">
+                <h3 id={titleId} className="font-serif text-question font-normal">
                     {title}
                 </h3>
                 {meta && (
@@ -319,7 +319,7 @@ export function AdminStatPanel({
                 )}
             </div>
             {children}
-            {note && <p className="text-xs leading-normal text-ink-muted">{note}</p>}
+            {note && <p className="text-meta text-ink-muted">{note}</p>}
         </section>
     );
 }
@@ -350,28 +350,21 @@ export function AdminShareRowContent({
     return (
         <>
             <span className="flex items-baseline justify-between gap-3">
-                <span className="inline-flex min-w-0 items-baseline gap-2 text-sm">
-                    <span
-                        className={cn(
-                            "min-w-0 break-words",
-                            mono && "font-mono text-xs tracking-[0.06em]",
-                        )}
-                    >
+                <span className="inline-flex min-w-0 items-baseline gap-2 text-body-sm">
+                    <span className={cn("min-w-0 break-words", mono && "font-mono text-eyebrow")}>
                         {label}
                     </span>
-                    {code && (
-                        <span className="font-mono text-[10px] tracking-[0.1em] text-ink-muted">
-                            {code}
-                        </span>
-                    )}
+                    {code && <span className="font-mono text-tag text-ink-muted">{code}</span>}
                 </span>
                 <span className="inline-flex shrink-0 items-baseline gap-2">
                     {percent && (
-                        <span className="font-mono text-[11px] text-ink-muted tabular-nums">
+                        <span className="font-mono text-meta text-ink-muted tabular-nums">
                             {percent}
                         </span>
                     )}
-                    <span className="font-serif text-lg tabular-nums lining-nums">{value}</span>
+                    <span className="font-serif text-object-title tabular-nums lining-nums">
+                        {value}
+                    </span>
                     {trailing}
                 </span>
             </span>
@@ -439,7 +432,7 @@ export function AdminSplitBar({ segments }: { readonly segments: readonly SplitS
                         key={segment.id}
                         className="flex items-baseline justify-between gap-3 border-b border-line-subtle pt-2.5 pb-[9px]"
                     >
-                        <dt className="inline-flex items-center gap-2 text-sm">
+                        <dt className="inline-flex items-center gap-2 text-body-sm">
                             <span
                                 aria-hidden="true"
                                 className={cn(
@@ -451,11 +444,11 @@ export function AdminSplitBar({ segments }: { readonly segments: readonly SplitS
                         </dt>
                         <dd className="inline-flex items-baseline gap-2.5">
                             {segment.percent && (
-                                <span className="font-mono text-[11px] text-ink-muted tabular-nums">
+                                <span className="font-mono text-meta text-ink-muted tabular-nums">
                                     {segment.percent}
                                 </span>
                             )}
-                            <span className="font-serif text-lg tabular-nums lining-nums">
+                            <span className="font-serif text-object-title tabular-nums lining-nums">
                                 {segment.value}
                             </span>
                         </dd>
@@ -604,14 +597,14 @@ export function AdminDistributionTable({
                                     <th
                                         scope="row"
                                         className={cn(
-                                            "py-3 text-left text-sm font-normal",
+                                            "py-3 text-left text-body-sm font-normal",
                                             row.sub ? "pl-5 text-ink-secondary" : "text-ink",
                                         )}
                                     >
                                         <span className="flex flex-col gap-0.5">
                                             {row.label}
                                             {row.unit && (
-                                                <span className="text-xs text-ink-muted">
+                                                <span className="text-meta text-ink-muted">
                                                     {row.unit}
                                                 </span>
                                             )}
@@ -626,7 +619,7 @@ export function AdminDistributionTable({
                                     {row.cells.map((cell, index) => (
                                         <td
                                             key={columns[index]}
-                                            className="py-3 text-right font-serif text-lg tabular-nums lining-nums"
+                                            className="py-3 text-right font-serif text-object-title tabular-nums lining-nums"
                                         >
                                             {cell}
                                         </td>
@@ -649,13 +642,15 @@ export function AdminDistributionTable({
                         <span className="flex items-baseline justify-between gap-2">
                             <span
                                 className={cn(
-                                    "text-sm",
+                                    "text-body-sm",
                                     row.sub ? "text-ink-secondary" : "text-ink",
                                 )}
                             >
                                 {row.label}
                             </span>
-                            {row.unit && <span className="text-xs text-ink-muted">{row.unit}</span>}
+                            {row.unit && (
+                                <span className="text-meta text-ink-muted">{row.unit}</span>
+                            )}
                         </span>
                         {row.glyph && <Glyph glyph={row.glyph} />}
                         <dl className="grid grid-cols-4 gap-2">
@@ -664,7 +659,7 @@ export function AdminDistributionTable({
                                     <dt className="font-mono text-legend text-ink-muted uppercase">
                                         {columns[index]}
                                     </dt>
-                                    <dd className="font-serif text-base tabular-nums lining-nums">
+                                    <dd className="font-serif text-object-title-sm tabular-nums lining-nums">
                                         {cell}
                                     </dd>
                                 </div>
@@ -693,8 +688,8 @@ export function AdminStatisticsNotice({
         <output className={cn(ADMIN_PANEL_CLASS, "flex items-start gap-4 px-5 py-[22px] md:p-7")}>
             <StatusDot tone={tone} className="mt-1.5 size-3" />
             <span className="flex flex-col gap-1.5">
-                <span className="font-serif text-[22px] leading-[1.2]">{title}</span>
-                <span className="text-sm leading-normal text-ink-secondary">{children}</span>
+                <span className="font-serif text-question">{title}</span>
+                <span className="text-body-sm text-ink-secondary">{children}</span>
             </span>
         </output>
     );
@@ -706,7 +701,7 @@ export function AdminStatisticsOutOfDate() {
     return (
         <p
             role="alert"
-            className="mb-8 flex gap-2.5 rounded-md px-3.5 py-3 text-sm leading-normal shadow-[inset_0_0_0_1.5px_var(--brass)]"
+            className="mb-8 flex gap-2.5 rounded-md px-3.5 py-3 text-body-sm shadow-[inset_0_0_0_1.5px_var(--brass)]"
         >
             <StatusDot tone="brass" className="mt-1.5" />
             {t("adminStatistics.errors.outOfDate")}

@@ -59,7 +59,7 @@ export function SavedAddressRow({
     return (
         <li className="flex flex-col gap-4 border-t border-line-subtle py-6 sm:flex-row sm:items-start sm:gap-6">
             <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-                <h3 className="font-serif text-[21px] leading-[1.2] font-normal wrap-anywhere">
+                <h3 className="font-serif text-question font-normal wrap-anywhere">
                     {address.label}
                 </h3>
                 {geography.addressText && (
@@ -67,7 +67,7 @@ export function SavedAddressRow({
                         {geography.addressText}
                     </p>
                 )}
-                <dl className="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-3.5 gap-y-1.5 text-[13px] leading-normal">
+                <dl className="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-3.5 gap-y-1.5 text-meta">
                     {asserted && (
                         <>
                             <dt
@@ -157,7 +157,7 @@ function SearchLocationSwitch({ checked, disabled, pending, onToggle }: SearchLo
             disabled={disabled}
             onClick={onToggle}
             className={cn(
-                "group -my-1.5 -ml-[5px] inline-flex min-h-11 cursor-pointer items-center gap-2.5 pr-2 text-sm font-medium text-ink focus-visible:outline-none disabled:cursor-not-allowed",
+                "group -my-1.5 -ml-[5px] inline-flex min-h-11 cursor-pointer items-center gap-2.5 pr-2 text-body-sm font-medium text-ink focus-visible:outline-none disabled:cursor-not-allowed",
                 disabled && !pending && "opacity-55",
             )}
         >

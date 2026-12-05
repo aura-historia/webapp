@@ -138,13 +138,13 @@ function NoLocations() {
     const { t } = useTranslation();
     return (
         <div className="flex flex-col items-center gap-3 rounded-panel px-8 py-10 text-center shadow-ring">
-            <h3 className="font-serif text-[26px] leading-[1.15] font-normal [&_em]:italic">
+            <h3 className="font-serif text-title-md font-normal [&_em]:italic">
                 <Trans
                     i18nKey="partnerLocations.noLocationsHeading"
                     components={HEADLINE_COMPONENTS}
                 />
             </h3>
-            <p className="max-w-[420px] text-sm leading-relaxed text-ink-secondary">
+            <p className="max-w-[420px] text-body-sm text-ink-secondary">
                 {t("partnerLocations.noLocationsDescription")}
             </p>
         </div>

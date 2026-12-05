@@ -30,7 +30,7 @@ export function McpAddress({ variant }: McpAddressProps) {
                 ref={addressRef}
                 className={cn(
                     "min-w-0 flex-1 font-mono leading-normal [overflow-wrap:anywhere] text-ink",
-                    isHero ? "text-sm sm:text-[17px]" : "text-[13px]",
+                    isHero ? "text-body-sm sm:text-body-lg" : "text-meta",
                 )}
             >
                 {MCP_SERVER_URL}

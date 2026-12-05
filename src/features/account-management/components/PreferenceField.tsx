@@ -17,7 +17,7 @@ const UNIT_DETAILS: Record<UnitSystem, string> = {
 };
 
 const PICKER_TRIGGER_CLASS = cn(
-    "flex min-h-12 w-full min-w-0 items-center gap-2 rounded-md py-2 pr-3 pl-3.5 text-left text-[15px] text-ink shadow-field data-[state=open]:shadow-[inset_0_0_0_1.5px_var(--ink)]",
+    "flex min-h-12 w-full min-w-0 items-center gap-2 rounded-md py-2 pr-3 pl-3.5 text-left text-body text-ink shadow-field data-[state=open]:shadow-[inset_0_0_0_1.5px_var(--ink)]",
     "focus-ring",
 );
 
@@ -131,7 +131,7 @@ export function PreferenceField({
                         {selected?.description ? (
                             <span className="flex min-w-0 flex-1 flex-col gap-px">
                                 <span className="truncate">{selected.label}</span>
-                                <span className="truncate text-xs text-ink-muted">
+                                <span className="truncate text-meta text-ink-muted">
                                     {selected.description}
                                 </span>
                             </span>

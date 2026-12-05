@@ -57,10 +57,7 @@ const TimelineTitle = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
     <h3
         ref={ref}
-        className={cn(
-            "text-body leading-[1.4] font-medium text-ink group-first:font-semibold",
-            className,
-        )}
+        className={cn("text-body font-medium text-ink group-first:font-semibold", className)}
         {...props}
     >
         {children}
@@ -72,7 +69,7 @@ TimelineTitle.displayName = "TimelineTitle";
 const TimelineTime = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => (
     <span
         className={cn(
-            "order-last flex shrink-0 gap-1 font-mono text-legend leading-[1.3] text-ink-muted uppercase sm:absolute sm:top-5 sm:left-0 sm:w-[84px] sm:flex-col sm:gap-[3px] [&>:first-child]:text-ink",
+            "order-last flex shrink-0 gap-1 font-mono text-legend text-ink-muted uppercase sm:absolute sm:top-5 sm:left-0 sm:w-[84px] sm:flex-col sm:gap-[3px] [&>:first-child]:text-ink",
             className,
         )}
         {...props}
@@ -83,11 +80,7 @@ const TimelineDescription = React.forwardRef<
     HTMLParagraphElement,
     React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-    <p
-        ref={ref}
-        className={cn("text-body-sm leading-[1.5] text-ink-secondary", className)}
-        {...props}
-    />
+    <p ref={ref} className={cn("text-body-sm text-ink-secondary", className)} {...props} />
 ));
 TimelineDescription.displayName = "TimelineDescription";
 

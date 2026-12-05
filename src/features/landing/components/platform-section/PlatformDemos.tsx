@@ -73,7 +73,7 @@ export function AgentDemo() {
             className="mt-auto flex flex-col gap-3.5 rounded-lg border border-line bg-surface-sunken p-4 sm:gap-4 sm:p-[18px]"
         >
             {/* Every brief is laid out invisibly in the same cell, so the card keeps the height of the longest. */}
-            <div className="grid font-serif text-[17px] leading-[1.45] text-ink italic sm:text-lg [&>p]:col-start-1 [&>p]:row-start-1">
+            <div className="grid font-serif text-object-title-sm text-ink italic sm:text-object-title [&>p]:col-start-1 [&>p]:row-start-1">
                 {briefs.map((brief) => (
                     <p key={brief} aria-hidden="true" className="invisible">
                         {brief}
@@ -88,7 +88,7 @@ export function AgentDemo() {
                     />
                 </p>
             </div>
-            <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-ink-secondary sm:gap-2 sm:text-[11px]">
+            <div className="flex flex-wrap gap-1.5 font-mono text-meta text-ink-secondary sm:gap-2">
                 {AGENT_CHIPS.map((chip) => (
                     <span key={chip} className={MONO_PILL}>
                         {t(`landingPage.platform.agent.examples.${example}.chips.${chip}`)}
@@ -134,7 +134,7 @@ export function LanguagesDemo() {
                     className="flex justify-between gap-2 rounded-md px-3 py-2 shadow-field"
                 >
                     <span>{match.text}</span>
-                    <span className="font-mono text-[11px] text-ink-muted">{match.code}</span>
+                    <span className="font-mono text-meta text-ink-muted">{match.code}</span>
                 </div>
             ))}
         </div>
@@ -157,7 +157,7 @@ export function AlertsDemo() {
                     <span className="absolute top-[3px] right-[3px] size-3.5 rounded-full bg-surface-raised" />
                 </span>
             </div>
-            <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-ink-secondary sm:text-[11px]">
+            <div className="flex flex-wrap gap-1.5 font-mono text-meta text-ink-secondary">
                 {tags.map((tag) => (
                     <span key={tag} className={QUIET_TAG}>
                         {t(`landingPage.platform.alerts.tags.${tag}`)}

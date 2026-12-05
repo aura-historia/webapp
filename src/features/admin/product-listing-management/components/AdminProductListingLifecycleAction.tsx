@@ -123,14 +123,14 @@ export function AdminProductListingLifecycleAction({
                                     )}
                                 </AlertDialogTitle>
                                 <AlertDialogDescription asChild>
-                                    <div className="flex flex-col gap-2 text-sm leading-normal text-ink-secondary">
+                                    <div className="flex flex-col gap-2 text-body-sm text-ink-secondary">
                                         <p>
                                             {t(
                                                 `adminProductListings.lifecycle.${confirmation.action}Consequence`,
                                             )}
                                         </p>
                                         <p>{t("adminProductListings.lifecycle.convergence")}</p>
-                                        <p className="font-mono text-xs text-ink-muted">
+                                        <p className="font-mono text-meta text-ink-muted">
                                             {t("adminProductListings.lifecycle.version", {
                                                 version: confirmation.expectedVersion,
                                             })}

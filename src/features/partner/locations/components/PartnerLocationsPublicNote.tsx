@@ -51,7 +51,7 @@ function NoteList({
                 <Icon aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
                 {title}
             </h3>
-            <ul className="flex flex-col gap-1.5 text-sm leading-normal">
+            <ul className="flex flex-col gap-1.5 text-body-sm">
                 {items.map((item) => (
                     <li key={item} className="flex gap-2.5">
                         <span

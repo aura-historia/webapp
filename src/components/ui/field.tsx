@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 
 /** Text fields: 44px (`md`, dashboards and dialogs) or 48px (`lg`, page forms), on either ground. */
 const inputVariants = cva(
-    "w-full min-w-0 rounded-md border-0 text-[15px] text-ink shadow-field placeholder:text-ink-placeholder focus-ring aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:opacity-35 pointer-coarse:text-base",
+    "w-full min-w-0 rounded-md border-0 text-body text-ink shadow-field placeholder:text-ink-placeholder focus-ring aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:opacity-35 pointer-coarse:text-field",
     {
         variants: {
             size: {
@@ -39,7 +39,7 @@ const inputVariants = cva(
 );
 
 const textareaVariants = cva(
-    "min-h-[120px] w-full min-w-0 resize-y rounded-md border-0 py-3 text-[15px] leading-[1.55] text-ink shadow-field placeholder:text-ink-placeholder focus-ring aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:opacity-35 pointer-coarse:text-base",
+    "min-h-[120px] w-full min-w-0 resize-y rounded-md border-0 py-3 text-body text-ink shadow-field placeholder:text-ink-placeholder focus-ring aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] disabled:cursor-not-allowed disabled:opacity-35 pointer-coarse:text-field",
     {
         variants: {
             size: { md: "px-3", lg: "px-3.5" },
@@ -53,7 +53,7 @@ const textareaVariants = cva(
 const FIELD_LABEL_CLASS = "text-meta font-medium text-ink data-[error=true]:text-oxblood";
 
 /** An error message under a field. Prefer `FieldError`, which adds the alert icon. */
-const FIELD_ERROR_CLASS = "flex items-start gap-1.5 text-meta leading-[1.4] text-oxblood";
+const FIELD_ERROR_CLASS = "flex items-start gap-1.5 text-meta text-oxblood";
 
 type FieldContextValue = {
     readonly id: string;
@@ -128,7 +128,7 @@ function Field({
                 {children}
             </FieldContext.Provider>
             {hint && (
-                <p id={hintId} className="text-meta leading-[1.4] text-ink-muted">
+                <p id={hintId} className="text-meta text-ink-muted">
                     {hint}
                 </p>
             )}

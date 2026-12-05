@@ -154,7 +154,7 @@ function WorkspaceContent({
                 role="alert"
                 className="flex flex-wrap items-center justify-between gap-3 rounded-panel p-5 shadow-ring"
             >
-                <p className="text-sm text-oxblood">{query.error.message}</p>
+                <p className="text-body-sm text-oxblood">{query.error.message}</p>
                 <Button onClick={() => query.refetch()} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("partyLocations.actions.retry")}</span>
                 </Button>
@@ -174,7 +174,7 @@ function WorkspaceContent({
     if (locations.length === 0) {
         return (
             empty ?? (
-                <p className="rounded-panel px-5 py-8 text-center text-sm text-ink-secondary shadow-ring">
+                <p className="rounded-panel px-5 py-8 text-center text-body-sm text-ink-secondary shadow-ring">
                     {t("partyLocations.list.empty")}
                 </p>
             )

@@ -189,7 +189,7 @@ function IngestionMethodsField({
                 {INGESTION_METHODS.map((method) => (
                     <label
                         key={method}
-                        className={cn(OPTION_CARD_CLASS, "min-h-12 items-center py-0 text-sm")}
+                        className={cn(OPTION_CARD_CLASS, "min-h-12 items-center py-0 text-body-sm")}
                     >
                         <Checkbox
                             disabled={disabled}
@@ -292,7 +292,7 @@ export function PartnerApplicationCreateDialog({
                 showCloseButton={!mutation.isPending}
             >
                 <div className="flex flex-col gap-1.5 border-b border-line-subtle px-7 pt-7 pb-5 pr-14">
-                    <DialogTitle className={cn(DIALOG_TITLE_CLASS, "text-[28px]")}>
+                    <DialogTitle className={cn(DIALOG_TITLE_CLASS, "text-title-md")}>
                         {t("partnerApplications.create.open")}
                     </DialogTitle>
                     <DialogDescription className={DIALOG_DESCRIPTION_CLASS}>
@@ -327,7 +327,7 @@ export function PartnerApplicationCreateDialog({
                                         <span className="flex flex-col gap-1">
                                             <span
                                                 id={`application-kind-${kind.type}-title`}
-                                                className="text-sm font-medium"
+                                                className="text-body-sm font-medium"
                                             >
                                                 {t(kind.title)}
                                             </span>

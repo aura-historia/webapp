@@ -63,14 +63,14 @@ export function HeroSearch({ className }: { readonly className?: string }) {
                         setValue(event.target.value);
                         setQuery(event.target.value);
                     }}
-                    className="h-13 min-w-0 flex-1 basis-60 border-0 bg-transparent px-3 text-[17px] text-ink outline-none placeholder:text-ink-placeholder sm:h-14 [&::-webkit-search-cancel-button]:hidden"
+                    className="h-13 min-w-0 flex-1 basis-60 border-0 bg-transparent px-3 text-body-lg text-ink outline-none placeholder:text-ink-placeholder sm:h-14 [&::-webkit-search-cancel-button]:hidden"
                 />
                 <button
                     type="submit"
                     disabled={isPending}
                     aria-label={t("landingPage.hero.searchSubmit")}
                     className={cn(
-                        "inline-flex size-13 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-[9px] bg-oxblood text-[15px] font-medium text-on-oxblood transition-opacity hover:opacity-90 disabled:opacity-35 sm:h-14 sm:w-auto sm:px-[26px]",
+                        "inline-flex size-13 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-[9px] bg-oxblood text-body font-medium text-on-oxblood transition-opacity hover:opacity-90 disabled:opacity-35 sm:h-14 sm:w-auto sm:px-[26px]",
                         "focus-ring",
                     )}
                 >

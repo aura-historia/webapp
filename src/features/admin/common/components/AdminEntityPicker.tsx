@@ -56,7 +56,7 @@ export function PickerState({
         <div
             role={error ? "alert" : "status"}
             className={cn(
-                "flex min-h-12 flex-wrap items-center justify-between gap-3 rounded-md bg-surface px-3.5 py-2.5 text-sm shadow-ring",
+                "flex min-h-12 flex-wrap items-center justify-between gap-3 rounded-md bg-surface px-3.5 py-2.5 text-body-sm shadow-ring",
                 error ? "text-oxblood" : "text-ink-secondary",
             )}
         >
@@ -244,8 +244,8 @@ export function EntityDescription({
 }) {
     return (
         <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="text-sm font-medium break-words">{name}</span>
-            {meta && <span className="text-xs break-all text-ink-secondary">{meta}</span>}
+            <span className="text-body-sm font-medium break-words">{name}</span>
+            {meta && <span className="text-meta break-all text-ink-secondary">{meta}</span>}
         </span>
     );
 }

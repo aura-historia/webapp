@@ -34,12 +34,15 @@ export function FaqItem({
                     aria-controls={answerId}
                     onClick={onToggle}
                     className={cn(
-                        "flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 text-left font-serif text-[19px] leading-[1.3] text-ink sm:min-h-11 sm:text-question",
+                        "flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 text-left font-serif text-object-title text-ink sm:min-h-11 sm:text-question",
                         "focus-ring",
                     )}
                 >
                     {question}
-                    <span aria-hidden="true" className="shrink-0 font-sans text-[22px] font-light">
+                    <span
+                        aria-hidden="true"
+                        className="shrink-0 font-sans text-question font-light"
+                    >
                         {isOpen ? "−" : "+"}
                     </span>
                 </button>
@@ -47,7 +50,7 @@ export function FaqItem({
             <p
                 id={answerId}
                 hidden={!isOpen}
-                className="mt-2.5 max-w-[620px] text-[15px] leading-[1.65] text-ink-secondary sm:mt-3.5 sm:text-base"
+                className="mt-2.5 max-w-[620px] text-body text-ink-secondary sm:mt-3.5"
             >
                 {answer}
             </p>

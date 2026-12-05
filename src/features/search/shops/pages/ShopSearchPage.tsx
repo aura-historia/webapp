@@ -8,7 +8,7 @@ import { SearchTypeTabs } from "@/features/search/common/components/SearchTypeTa
 import { ShopSearchResults } from "@/features/search/shops/components/ShopSearchResults.tsx";
 
 const TEXT_LINK_CLASS =
-    "inline-flex min-h-11 items-center self-start text-sm font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink focus-ring";
+    "inline-flex min-h-11 items-center self-start text-body-sm font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink focus-ring";
 
 type ShopSearchPageProps = {
     readonly searchArgs: ShopSearchFilterArguments;
@@ -34,12 +34,12 @@ export function ShopSearchPage({ searchArgs }: ShopSearchPageProps) {
                 >
                     <h2
                         id="provider-search-filters"
-                        className="pb-4 font-serif text-[26px] leading-[1.15] font-normal"
+                        className="pb-4 font-serif text-title-md font-normal"
                     >
                         {t("search.filters")}
                     </h2>
                     <div className="flex flex-col gap-4 border-t border-line pt-5">
-                        <p className="text-sm leading-[1.6] text-ink-secondary">
+                        <p className="text-body-sm text-ink-secondary">
                             {t("search.providers.filterNote")}
                         </p>
                         <Link
@@ -63,7 +63,7 @@ export function ShopSearchPage({ searchArgs }: ShopSearchPageProps) {
                         <p className="font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow">
                             {t("search.eyebrow")}
                         </p>
-                        <h1 className="font-serif text-[32px] leading-[1.08] font-normal tracking-[-0.02em] wrap-break-word sm:text-[clamp(34px,3.4vw,48px)] sm:leading-[1.06] [&_em]:italic">
+                        <h1 className="font-serif text-title-lg font-normal wrap-break-word [&_em]:italic">
                             <Trans
                                 i18nKey={
                                     query ? "search.resultsForQuery" : "search.providers.resultsAll"

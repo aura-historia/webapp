@@ -90,7 +90,7 @@ export function ProductCarouselProgress({ total }: { readonly total: number }) {
                     }}
                 />
             </div>
-            <span className="font-mono text-label tracking-[0.14em] text-ink-muted">
+            <span className="font-mono text-label text-ink-muted">
                 <span aria-hidden="true">
                     {label} / {pad(total)}
                 </span>

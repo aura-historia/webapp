@@ -52,7 +52,7 @@ export function GlanceTile({
             )}
             {state === "error" && (
                 <>
-                    <p className="font-serif text-[44px] leading-none text-ink-muted sm:text-[56px]">
+                    <p className="font-serif text-title-lg text-ink-muted sm:text-display-rail">
                         <span aria-hidden="true">—</span>
                     </p>
                     <p
@@ -77,10 +77,10 @@ export function GlanceTile({
             {state === "ready" && (
                 <>
                     <p className="flex items-baseline gap-3">
-                        <span className="font-serif text-[44px] leading-none tracking-[-0.02em] tabular-nums sm:text-[56px]">
+                        <span className="font-serif text-display-section tabular-nums sm:text-display-rail">
                             {figure}
                         </span>
-                        <span className="text-[15px] text-ink-secondary">{unit}</span>
+                        <span className="text-body text-ink-secondary">{unit}</span>
                     </p>
                     <p className="flex min-h-5 items-center gap-2 text-meta text-ink-secondary">
                         {flagged && (

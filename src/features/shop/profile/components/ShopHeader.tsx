@@ -47,7 +47,7 @@ export function ShopHeader({ shop }: ShopHeaderProps) {
                     <span
                         aria-hidden="true"
                         data-testid="shop-header-initial"
-                        className="font-serif text-[40px] leading-none text-ink-muted md:text-[76px]"
+                        className="font-serif text-title-lg text-ink-muted md:text-display-figure"
                     >
                         {initialOf(shop.name)}
                     </span>
@@ -55,13 +55,13 @@ export function ShopHeader({ shop }: ShopHeaderProps) {
             </div>
 
             <div className="col-start-2 row-start-1 flex flex-wrap items-center gap-x-3 gap-y-2 self-center md:self-end">
-                <span className="font-mono text-kicker leading-[1.4] text-brass-ink uppercase md:text-xs">
+                <span className="font-mono text-kicker text-brass-ink uppercase md:text-eyebrow">
                     {t("shop.header.eyebrow")}
                 </span>
                 {shop.partner && <PartnerBadge size="lg" />}
             </div>
 
-            <h1 className="col-span-2 font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] wrap-anywhere md:col-span-1 md:col-start-2 md:row-start-2 md:max-w-[820px] md:text-display-section md:text-balance">
+            <h1 className="col-span-2 font-serif text-display-section font-normal wrap-anywhere md:col-span-1 md:col-start-2 md:row-start-2 md:max-w-[820px] md:text-balance">
                 {shop.name}
             </h1>
 
@@ -70,7 +70,7 @@ export function ShopHeader({ shop }: ShopHeaderProps) {
             </p>
 
             {shop.partner ? (
-                <p className="col-span-2 text-meta leading-[1.6] text-ink-muted md:col-span-1 md:col-start-2 md:row-start-4 md:max-w-[560px] md:text-body-sm">
+                <p className="col-span-2 text-meta text-ink-muted md:col-span-1 md:col-start-2 md:row-start-4 md:max-w-[560px] md:text-body-sm">
                     {t("shop.header.note")}
                 </p>
             ) : (
@@ -114,7 +114,7 @@ export function ShopHeader({ shop }: ShopHeaderProps) {
                 >
                     <p
                         className={cn(
-                            "text-meta leading-normal text-ink-muted md:text-right",
+                            "text-meta text-ink-muted md:text-right",
                             websiteUrl && "text-center",
                         )}
                     >

@@ -24,17 +24,15 @@ export function BrokerRecipientPanel({
         >
             <p
                 id="broker-recipient-label"
-                className="font-mono text-label leading-[1.4] text-ink-muted uppercase"
+                className="font-mono text-label text-ink-muted uppercase"
             >
                 {t("oauth.authorize.broker.recipient.label")}
             </p>
-            <p className="font-serif text-xl leading-[1.25] break-all text-ink sm:text-[22px]">
+            <p className="font-serif text-object-title break-all text-ink sm:text-question">
                 {formatMerchantSiteAddress(recipient)}
             </p>
-            <p className="font-mono text-xs leading-normal break-all text-ink-muted">
-                {merchantRedirectUri}
-            </p>
-            <p className="mt-2 border-t border-line pt-3 text-sm leading-[1.6] text-ink-secondary">
+            <p className="font-mono text-meta break-all text-ink-muted">{merchantRedirectUri}</p>
+            <p className="mt-2 border-t border-line pt-3 text-body-sm text-ink-secondary">
                 {t("oauth.authorize.broker.recipient.description")}
             </p>
         </section>

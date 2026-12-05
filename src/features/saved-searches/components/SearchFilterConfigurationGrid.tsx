@@ -47,7 +47,7 @@ export function SearchFilterConfigurationGrid({
                                     key={term}
                                     className={cn(
                                         CHIP_CLASS,
-                                        "bg-surface-sunken font-serif text-[15px] italic",
+                                        "bg-surface-sunken font-serif text-object-title-sm italic",
                                     )}
                                 >
                                     “{term}”
@@ -86,7 +86,7 @@ export function SearchFilterConfigurationGrid({
                             ))}
                         </dd>
                         {criterion.note && (
-                            <p className="text-xs leading-[1.5] text-ink-muted">{criterion.note}</p>
+                            <p className="text-meta text-ink-muted">{criterion.note}</p>
                         )}
                     </div>
                 ))}

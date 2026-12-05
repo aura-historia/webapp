@@ -69,7 +69,7 @@ export function AdminOAuthClientDetailDialog({
                 role="alert"
                 className="flex flex-wrap items-center justify-between gap-3.5 rounded-md bg-surface p-4 shadow-ring"
             >
-                <span className="flex gap-2.5 text-sm text-oxblood">
+                <span className="flex gap-2.5 text-body-sm text-oxblood">
                     <TriangleAlert
                         aria-hidden="true"
                         className="mt-0.5 size-4 shrink-0"
@@ -158,7 +158,7 @@ export function AdminOAuthClientDetailDialog({
                     <ul className="border-t border-line-subtle">
                         {client.redirectUris.map((uri) => (
                             <li key={uri} className="border-b border-line-subtle py-2">
-                                <code className="font-mono text-xs break-all">{uri}</code>
+                                <code className="font-mono text-meta break-all">{uri}</code>
                             </li>
                         ))}
                     </ul>
@@ -204,7 +204,7 @@ export function AdminOAuthClientDetailDialog({
                 }
                 subtitle={
                     client ? (
-                        <code className="font-mono text-xs break-all">
+                        <code className="font-mono text-meta break-all">
                             {t("adminOAuthClients.detail.idIssued", {
                                 clientId: client.clientId,
                                 date: formatAdminDateTime(
@@ -223,12 +223,12 @@ export function AdminOAuthClientDetailDialog({
             <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
                 <AlertDialogContent className="gap-5 p-7 data-[size=default]:sm:max-w-[520px]">
                     <div className="flex flex-col gap-2">
-                        <AlertDialogTitle className="font-serif text-[26px] leading-[1.15] font-normal">
+                        <AlertDialogTitle className="font-serif text-title-md font-normal">
                             {t("adminOAuthClients.delete.titleNamed", {
                                 name: client?.clientName ?? "",
                             })}
                         </AlertDialogTitle>
-                        <AlertDialogDescription className="text-sm leading-normal text-ink-secondary">
+                        <AlertDialogDescription className="text-body-sm text-ink-secondary">
                             {t("adminOAuthClients.delete.consequence")}
                         </AlertDialogDescription>
                     </div>

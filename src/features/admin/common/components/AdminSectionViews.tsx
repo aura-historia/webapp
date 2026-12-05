@@ -71,7 +71,7 @@ export function AdminSectionViews({
                                 params={{ lng: language }}
                                 aria-current={active ? "page" : undefined}
                                 className={cn(
-                                    "flex h-11 items-center justify-center gap-2 rounded-pill px-4 text-sm sm:h-10",
+                                    "flex h-11 items-center justify-center gap-2 rounded-pill px-4 text-body-sm sm:h-10",
                                     active
                                         ? "bg-surface-raised font-medium text-ink shadow-ring"
                                         : "text-ink-secondary hover:text-ink",

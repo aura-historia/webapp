@@ -83,7 +83,7 @@ function InDevelopmentTag() {
     const { t } = useTranslation();
 
     return (
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-dashed border-line-strong px-[7px] py-1 font-mono text-legend whitespace-nowrap text-ink-secondary uppercase sm:gap-2 sm:px-2 sm:tracking-[0.12em]">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-dashed border-line-strong px-[7px] py-1 font-mono text-legend whitespace-nowrap text-ink-secondary uppercase sm:gap-2 sm:px-2">
             <StatusDot tone="hollow" size="sm" />
             {t("partnerProgram.discovery.apps.status")}
         </span>
@@ -100,7 +100,7 @@ function ShiftFigures() {
                 <p className="font-mono text-kicker text-ink-muted uppercase">
                     {t("partnerProgram.discovery.shift.label")}
                 </p>
-                <p className="font-serif text-[24px] leading-[1.2] text-balance sm:text-[clamp(26px,2.6vw,36px)] sm:leading-[1.15] [&_em]:text-brass-light [&_em]:italic">
+                <p className="font-serif text-title-lg text-balance [&_em]:text-brass-light [&_em]:italic">
                     <Trans
                         i18nKey="partnerProgram.discovery.shift.title"
                         components={HEADLINE_COMPONENTS}
@@ -118,7 +118,7 @@ function ShiftFigures() {
                     >
                         <span
                             className={cn(
-                                "font-serif text-[40px] leading-none sm:order-2 sm:text-[clamp(44px,4.4vw,60px)]",
+                                "font-serif text-display-section sm:order-2",
                                 "lead" in figure && "text-brass-light",
                             )}
                         >
@@ -154,7 +154,7 @@ function ShiftFigures() {
             </ol>
             <ol
                 aria-label={t("partnerProgram.discovery.shift.notesLabel")}
-                className="grid grid-cols-1 gap-x-7 gap-y-1.5 text-xs leading-normal text-ink-muted md:grid-cols-2"
+                className="grid grid-cols-1 gap-x-7 gap-y-1.5 text-meta text-ink-muted md:grid-cols-2"
             >
                 {SHIFT_NOTES.map((note) => (
                     <li
@@ -189,11 +189,11 @@ function DiscoveryRoutes() {
                     >
                         <span
                             aria-hidden="true"
-                            className="col-start-1 row-start-1 pt-1.5 font-mono text-xs tracking-[0.14em] text-brass-ink sm:pt-2"
+                            className="col-start-1 row-start-1 pt-1.5 font-mono text-eyebrow text-brass-ink sm:pt-2"
                         >
                             {String(index + 1).padStart(2, "0")}
                         </span>
-                        <h3 className="col-start-2 font-serif text-[22px] leading-[1.2] font-normal sm:text-title-md">
+                        <h3 className="col-start-2 font-serif text-question font-normal sm:text-title-md">
                             {t(`partnerProgram.discovery.routes.items.${route}.title`)}
                         </h3>
                         <AvailableTag className="col-start-2 sm:col-start-3 sm:row-start-1 sm:mt-1" />
@@ -208,15 +208,12 @@ function DiscoveryRoutes() {
                                     aria-controls={detailId}
                                     onClick={() => setDetailOpen((open) => !open)}
                                     className={cn(
-                                        "inline-flex min-h-11 items-center gap-2 self-start text-sm font-medium text-ink transition-colors hover:text-brass",
+                                        "inline-flex min-h-11 items-center gap-2 self-start text-body-sm font-medium text-ink transition-colors hover:text-brass",
                                         "focus-ring",
                                     )}
                                 >
                                     {t("partnerProgram.discovery.routes.detailToggle")}
-                                    <span
-                                        aria-hidden="true"
-                                        className="text-lg leading-none font-light"
-                                    >
+                                    <span aria-hidden="true" className="text-body-lg font-light">
                                         {detailOpen ? "−" : "+"}
                                     </span>
                                 </button>
@@ -262,7 +259,7 @@ function AssistantApps() {
                         className="flex items-center justify-between gap-3 border-b border-line py-4 sm:gap-4 sm:py-[18px]"
                     >
                         <span className="flex min-w-0 flex-col gap-1">
-                            <span className="font-serif text-[21px] leading-[1.15] sm:text-[24px]">
+                            <span className="font-serif text-question sm:text-title-sm">
                                 {app.name ?? t("partnerProgram.discovery.apps.google")}
                             </span>
                             <span className="font-mono text-label text-ink-muted uppercase">
@@ -304,7 +301,7 @@ export default function PartnerDiscoverySection() {
                         />
                     }
                 />
-                <p className="max-w-[540px] text-base leading-relaxed text-pretty text-ink-secondary sm:text-body-lg">
+                <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {t("partnerProgram.discovery.subtitle")}
                 </p>
             </div>
@@ -316,19 +313,19 @@ export default function PartnerDiscoverySection() {
                 <AssistantApps />
             </div>
 
-            <p className="max-w-[880px] text-meta leading-[1.55] text-ink-muted">
+            <p className="max-w-[880px] text-meta text-ink-muted">
                 {t("partnerProgram.discovery.disclaimer")}
             </p>
 
             <div className="flex flex-col gap-3.5 border-t border-line pt-7 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-7 sm:pt-9">
                 <div className="flex max-w-[640px] flex-col gap-2.5">
-                    <h3 className="font-serif text-[26px] leading-[1.15] font-normal sm:text-[clamp(26px,2.4vw,34px)] [&_em]:text-brass-light [&_em]:italic">
+                    <h3 className="font-serif text-title-lg font-normal [&_em]:text-brass-light [&_em]:italic">
                         <Trans
                             i18nKey="partnerProgram.discovery.closing.title"
                             components={HEADLINE_COMPONENTS}
                         />
                     </h3>
-                    <p className="text-[15px] leading-relaxed text-ink-secondary sm:text-base">
+                    <p className="text-body text-ink-secondary">
                         {t("partnerProgram.discovery.closing.body")}
                     </p>
                 </div>
@@ -337,7 +334,7 @@ export default function PartnerDiscoverySection() {
                         href={`#${PARTNER_PROGRAM_FRAGMENTS.apply}`}
                         data-theme="light"
                         className={cn(
-                            "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-[15px] font-medium text-ink transition-opacity hover:opacity-90",
+                            "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-body font-medium text-ink transition-opacity hover:opacity-90",
                             "focus-ring",
                         )}
                     >
@@ -347,7 +344,7 @@ export default function PartnerDiscoverySection() {
                     <a
                         href={`#${PARTNER_PROGRAM_FRAGMENTS.integrations}`}
                         className={cn(
-                            "inline-flex h-[50px] items-center justify-center rounded-pill px-6 text-[15px] text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
+                            "inline-flex h-[50px] items-center justify-center rounded-pill px-6 text-body text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
                             "focus-ring",
                         )}
                     >

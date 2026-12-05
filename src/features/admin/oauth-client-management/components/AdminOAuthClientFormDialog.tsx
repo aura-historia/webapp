@@ -326,10 +326,10 @@ export function AdminOAuthClientFormDialog({
                             {...form.register("redirectUrisText")}
                             className={cn(
                                 inputVariants(),
-                                "h-auto min-h-24 resize-y py-2.5 font-mono text-[13px] leading-relaxed",
+                                "h-auto min-h-24 resize-y py-2.5 font-mono text-meta",
                             )}
                         />
-                        <p id={`${redirectId}-hint`} className="text-xs text-ink-muted">
+                        <p id={`${redirectId}-hint`} className="text-meta text-ink-muted">
                             {t("adminOAuthClients.fields.redirectUrisHint")}
                         </p>
                         {redirectError && (
@@ -408,7 +408,7 @@ function TextField({
                 type={type}
                 autoComplete={autoComplete}
                 {...registration}
-                className={cn(type === "url" && "text-sm")}
+                className={cn(type === "url" && "text-body-sm")}
             />
         </Field>
     );
@@ -425,7 +425,7 @@ function ScopeCheckbox({
     return (
         <label className="flex cursor-pointer items-start gap-2.5 border-b border-line-subtle py-2.5 last:border-b-0">
             <Checkbox value={scope} {...registration} className="mt-0.5" />
-            <span className="text-sm font-medium">
+            <span className="text-body-sm font-medium">
                 {t(ACCESS_TOKEN_SCOPE_METADATA[scope].label)}
             </span>
         </label>
@@ -452,7 +452,7 @@ function SecretField({ label, value }: { readonly label: string; readonly value:
                     value={value}
                     spellCheck={false}
                     onFocus={(event) => event.currentTarget.select()}
-                    className="h-11 min-w-0 flex-1 rounded-sm border-0 bg-surface-raised px-3 font-mono text-[13px] text-ink outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    className="h-11 min-w-0 flex-1 rounded-sm border-0 bg-surface-raised px-3 font-mono text-meta text-ink outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-brass"
                 />
                 <Button
                     onClick={() => void copy()}

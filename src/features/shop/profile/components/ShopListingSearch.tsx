@@ -102,7 +102,7 @@ export function ShopListingSearch({
                     onChange={(event) => setValue(event.target.value)}
                     placeholder={t("shop.search.placeholder")}
                     aria-controls={resultsId}
-                    className="h-full min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-placeholder md:text-sm [&::-webkit-search-cancel-button]:hidden"
+                    className="h-full min-w-0 flex-1 bg-transparent text-body text-ink outline-none placeholder:text-ink-placeholder md:text-body-sm [&::-webkit-search-cancel-button]:hidden"
                 />
                 {value.length > 0 && (
                     <button
@@ -121,7 +121,7 @@ export function ShopListingSearch({
                     type="submit"
                     aria-label={t("shop.search.submit")}
                     className={cn(
-                        "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-ink text-sm font-medium text-surface md:w-auto md:px-4",
+                        "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-ink text-body-sm font-medium text-surface md:w-auto md:px-4",
                         "focus-ring",
                     )}
                 >

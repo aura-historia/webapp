@@ -77,7 +77,7 @@ function SearchStatusLine({
                 className={
                     loading
                         ? "flex items-center gap-2.5 text-body-sm text-ink-muted"
-                        : "min-w-0 text-meta leading-normal text-ink-secondary sm:text-body-sm"
+                        : "min-w-0 text-meta text-ink-secondary sm:text-body-sm"
                 }
             >
                 {text}
@@ -250,14 +250,14 @@ export function ShopListings({ source, query, onQueryChange }: ShopListingsProps
                 <div className="flex flex-col gap-2 sm:gap-2.5">
                     <h2
                         id={HEADING_ID}
-                        className="font-serif text-[30px] leading-[1.1] font-normal tracking-[-0.01em] sm:text-[32px] [&_em]:italic"
+                        className="font-serif text-title-md font-normal sm:text-stat [&_em]:italic"
                     >
                         <Trans i18nKey="shop.listings.heading" components={HEADLINE_COMPONENTS} />
                     </h2>
                     <span
                         className={monoLabelVariants({
                             size: "legend",
-                            className: "leading-[1.4] text-ink-muted sm:text-label",
+                            className: "text-ink-muted sm:text-label",
                         })}
                     >
                         {searching

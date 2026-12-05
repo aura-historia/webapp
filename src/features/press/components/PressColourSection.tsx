@@ -27,12 +27,12 @@ function ColourSwatch({ colour }: { readonly colour: BrandColour }) {
             <div className="flex flex-col gap-3 px-6 py-5">
                 <div className="flex flex-col gap-1">
                     <h3 className={PRESS_CARD_TITLE_CLASS}>{name}</h3>
-                    <p className="text-body-sm leading-normal text-ink-secondary">
+                    <p className="text-body-sm text-ink-secondary">
                         {t(`pressPage.colour.swatches.${colour.id}.role`)}
                     </p>
                 </div>
                 <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
-                    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 font-mono text-xs tracking-[0.06em]">
+                    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 font-mono text-eyebrow">
                         <dt className="text-ink-muted">{t("pressPage.colour.hex")}</dt>
                         <dd ref={hexRef}>{colour.hex}</dd>
                         <dt className="text-ink-muted">{t("pressPage.colour.rgb")}</dt>

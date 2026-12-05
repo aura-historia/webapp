@@ -114,8 +114,8 @@ export function ProductActionBar({ product }: { readonly product: ProductListing
                     className={cn(
                         "font-serif text-ink",
                         product.price?.type === "RANGE"
-                            ? "text-[17px] leading-[1.15] text-balance"
-                            : "truncate text-[22px] leading-[1.1]",
+                            ? "text-body-lg text-balance"
+                            : "truncate text-question",
                     )}
                 >
                     {price.primary}

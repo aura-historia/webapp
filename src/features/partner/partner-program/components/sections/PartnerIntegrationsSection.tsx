@@ -56,14 +56,14 @@ function IntegrationCard({
                     {t(`partnerProgram.integrations.${integration}.badge`)}
                 </span>
             </div>
-            <h3 className="font-serif text-[28px] leading-[1.1] font-normal sm:text-title-lg">
+            <h3 className="font-serif text-title-lg font-normal">
                 {t(`partnerProgram.integrations.${integration}.title`)}
             </h3>
             <p className="text-body text-ink-secondary">
                 {t(`partnerProgram.integrations.${integration}.description`)}
             </p>
             {children}
-            <span className="mt-auto inline-flex min-h-11 items-center gap-2.5 text-[15px] font-medium transition-colors group-hover:text-brass">
+            <span className="mt-auto inline-flex min-h-11 items-center gap-2.5 text-body font-medium transition-colors group-hover:text-brass">
                 {t(`partnerProgram.integrations.${integration}.cta`)}
                 <CtaIcon aria-hidden="true" className="size-4" strokeWidth={1.8} />
                 {external && (
@@ -85,7 +85,7 @@ function BatchExample() {
                 <span>{t("partnerProgram.integrations.customApi.exampleLabel")}</span>
                 <span>1 / 100</span>
             </figcaption>
-            <pre className="hidden overflow-x-auto p-4 font-mono text-xs leading-[1.7] text-ink-secondary sm:block">
+            <pre className="hidden overflow-x-auto p-4 font-mono text-meta text-ink-secondary sm:block">
                 <code>
                     {"[{\n"}
                     {EXAMPLE_FIELDS.map((field, index) => (
@@ -99,7 +99,7 @@ function BatchExample() {
                     {"}]"}
                 </code>
             </pre>
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 px-4 py-3 font-mono text-xs text-ink sm:border-t sm:border-line sm:py-2.5">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 px-4 py-3 font-mono text-meta text-ink sm:border-t sm:border-line sm:py-2.5">
                 <span aria-hidden="true" className="size-2 rounded-full bg-signal-live" />
                 HTTP 200 · []
                 <span className="text-ink-muted">
@@ -137,7 +137,7 @@ export default function PartnerIntegrationsSection() {
                         />
                     }
                 />
-                <p className="max-w-[540px] text-base leading-relaxed text-pretty text-ink-secondary sm:text-body-lg">
+                <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {t("partnerProgram.integrations.subtitle")}
                 </p>
             </div>
@@ -183,7 +183,7 @@ export default function PartnerIntegrationsSection() {
                     </IntegrationCard>
                 </Link>
             </div>
-            <p className="text-xs leading-normal text-ink-muted">
+            <p className="text-meta text-ink-muted">
                 {t("partnerProgram.integrations.trademarks")}
             </p>
         </LandingSection>

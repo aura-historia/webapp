@@ -35,11 +35,11 @@ export default function HowItWorksSection() {
                     >
                         <span
                             aria-hidden="true"
-                            className="row-span-2 font-serif text-[40px] leading-none text-oxblood sm:text-display-rail sm:leading-none"
+                            className="row-span-2 font-serif text-title-lg text-oxblood sm:text-display-rail"
                         >
                             {step.numeral}
                         </span>
-                        <h3 className="font-serif text-[22px] font-medium sm:text-title-sm">
+                        <h3 className="font-serif text-question font-medium sm:text-title-sm">
                             {t(step.titleKey)}
                         </h3>
                         <p className="text-body text-ink-secondary">{t(step.descKey)}</p>

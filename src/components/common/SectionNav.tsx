@@ -66,7 +66,7 @@ export function SectionNavRailLink({
             aria-current={active ? "page" : undefined}
             activeProps={{}}
             className={cn(
-                "flex min-h-11 items-center gap-3 rounded-md px-3 text-sm",
+                "flex min-h-11 items-center gap-3 rounded-md px-3 text-body-sm",
                 "focus-ring",
                 active
                     ? "bg-surface-raised font-medium text-ink shadow-ring"
@@ -119,7 +119,7 @@ export function SectionNavMenu({
                         <span className="font-mono text-legend text-brass-ink uppercase">
                             {eyebrow}
                         </span>
-                        <span className="flex min-w-0 items-center gap-2 text-[15px] font-medium text-ink">
+                        <span className="flex min-w-0 items-center gap-2 text-body font-medium text-ink">
                             <ActiveIcon
                                 aria-hidden="true"
                                 className="size-[17px] shrink-0 text-oxblood"
@@ -169,7 +169,7 @@ export function SectionNavMenuLink({
                 aria-current={active ? "page" : undefined}
                 activeProps={{}}
                 className={cn(
-                    "flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-3 text-[15px] focus:bg-surface-sunken data-highlighted:bg-surface-sunken",
+                    "flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-3 text-body focus:bg-surface-sunken data-highlighted:bg-surface-sunken",
                     active ? "bg-surface-sunken font-medium text-ink" : "text-ink-secondary",
                     className,
                 )}

@@ -45,7 +45,7 @@ export default function PartnerOwnershipSection() {
                         <dt className="font-mono text-label text-ink-muted uppercase">
                             {t(`partnerProgram.ownership.items.${item}.label`)}
                         </dt>
-                        <dd className="font-serif text-[24px] leading-[1.15] sm:text-title-md">
+                        <dd className="font-serif text-title-sm sm:text-title-md">
                             {t(`partnerProgram.ownership.items.${item}.value`)}
                         </dd>
                         <dd className="max-w-[560px] text-body text-ink-secondary sm:col-start-2 lg:col-start-3">

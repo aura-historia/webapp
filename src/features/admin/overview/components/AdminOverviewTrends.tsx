@@ -188,7 +188,7 @@ export function AdminOverviewTrends({
                                                 strokeWidth={1.8}
                                             />
                                         </span>
-                                        <span className="font-serif text-[26px] leading-none tracking-[-0.02em] tabular-nums lining-nums md:text-[34px]">
+                                        <span className="font-serif text-title-md tabular-nums lining-nums md:text-stat">
                                             {value}
                                         </span>
                                         <span aria-hidden="true" className="relative block">
@@ -211,19 +211,19 @@ export function AdminOverviewTrends({
                                         </span>
                                         <span
                                             aria-hidden="true"
-                                            className="-mt-1 flex justify-between font-mono text-[9px] tracking-[0.1em] text-ink-muted uppercase"
+                                            className="-mt-1 flex justify-between font-mono text-tag text-ink-muted uppercase"
                                         >
                                             <span>{day(trends.from)}</span>
                                             <span>{day(trends.to)}</span>
                                         </span>
-                                        <span className="text-meta leading-normal text-ink-secondary">
+                                        <span className="text-meta text-ink-secondary">
                                             {detail}
                                         </span>
                                     </Link>
                                 </li>
                             );
                         })}
-                        <li className="col-span-2 flex min-w-0 flex-col justify-end gap-2.5 border-b border-line px-3.5 py-4 text-xs leading-normal text-ink-secondary md:col-span-1 md:px-[22px] md:pt-[22px] md:pb-5 md:shadow-[inset_1px_0_0_var(--line)]">
+                        <li className="col-span-2 flex min-w-0 flex-col justify-end gap-2.5 border-b border-line px-3.5 py-4 text-meta text-ink-secondary md:col-span-1 md:px-[22px] md:pt-[22px] md:pb-5 md:shadow-[inset_1px_0_0_var(--line)]">
                             <span className="flex items-center gap-2">
                                 <span
                                     aria-hidden="true"

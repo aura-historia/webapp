@@ -91,7 +91,7 @@ export function AdminUserDetailDialog({
                     role="alert"
                     className="flex flex-wrap items-center justify-between gap-3.5 rounded-md bg-surface px-5 py-[18px] shadow-ring"
                 >
-                    <span className="flex gap-2.5 text-sm leading-normal text-oxblood">
+                    <span className="flex gap-2.5 text-body-sm text-oxblood">
                         <CircleAlert
                             aria-hidden="true"
                             className="mt-0.5 size-4 shrink-0"
@@ -216,7 +216,7 @@ function AdminUserDetails({
                             aria-current={current ? "location" : undefined}
                             onClick={goTo(key)}
                             className={cn(
-                                "inline-flex min-h-12 shrink-0 items-center text-sm whitespace-nowrap hover:text-ink",
+                                "inline-flex min-h-12 shrink-0 items-center text-body-sm whitespace-nowrap hover:text-ink",
                                 current
                                     ? "font-medium text-ink shadow-[inset_0_-2px_0_var(--oxblood)]"
                                     : "text-ink-secondary",
@@ -313,7 +313,7 @@ function AccountMeta({ account }: { readonly account: AdminUserAccount }) {
                 >
                     {t("adminUsers.fields.userId")}
                 </span>
-                <code className="font-mono text-xs break-all text-ink-secondary">
+                <code className="font-mono text-meta break-all text-ink-secondary">
                     {account.userId}
                 </code>
                 <button

@@ -100,7 +100,7 @@ function DialogTitle({ className, ...props }: React.ComponentProps<typeof Dialog
     return (
         <DialogPrimitive.Title
             data-slot="dialog-title"
-            className={cn("font-serif text-[26px] font-normal", className)}
+            className={cn("font-serif text-title-md font-normal", className)}
             {...props}
         />
     );
@@ -116,7 +116,7 @@ function DialogLoadingState({ className, children, ...props }: React.ComponentPr
         <output
             data-slot="dialog-loading-state"
             className={cn(
-                "flex flex-1 flex-col items-center justify-center gap-3 py-12 text-sm text-ink-muted",
+                "flex flex-1 flex-col items-center justify-center gap-3 py-12 text-body-sm text-ink-muted",
                 className,
             )}
             {...props}
@@ -134,7 +134,7 @@ function DialogDescription({
     return (
         <DialogPrimitive.Description
             data-slot="dialog-description"
-            className={cn("text-sm text-ink-secondary", className)}
+            className={cn("text-body-sm text-ink-secondary", className)}
             {...props}
         />
     );

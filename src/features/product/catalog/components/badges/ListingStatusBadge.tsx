@@ -48,7 +48,7 @@ export function ListingStatusBadge({
         <Badge
             variant="outline"
             className={cn(
-                "rounded-none border border-outline-variant/20 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em]",
+                "rounded-none border border-outline-variant/20 px-2.5 py-1 text-meta font-semibold uppercase",
                 className,
             )}
         >

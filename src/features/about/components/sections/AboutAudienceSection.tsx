@@ -47,7 +47,7 @@ export function AboutAudienceSection() {
                             {group.items.map((item) => (
                                 <li
                                     key={item}
-                                    className="grid grid-cols-[14px_minmax(0,1fr)] items-baseline gap-2.5 border-t border-line py-3.5 text-body leading-[1.55] sm:gap-3 sm:py-4"
+                                    className="grid grid-cols-[14px_minmax(0,1fr)] items-baseline gap-2.5 border-t border-line py-3.5 text-body sm:gap-3 sm:py-4"
                                 >
                                     <span
                                         aria-hidden="true"

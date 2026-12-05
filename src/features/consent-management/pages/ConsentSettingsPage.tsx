@@ -59,10 +59,10 @@ export function ConsentSettingsPage() {
                 <p className="font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow">
                     {t("legal.eyebrow")}
                 </p>
-                <h1 className="font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] text-ink sm:text-display-section">
+                <h1 className="font-serif text-display-section font-normal text-ink">
                     {t("consentSettings.title")}
                 </h1>
-                <p className="max-w-[760px] font-sans text-[17px] leading-[1.55] text-ink-secondary sm:text-lead">
+                <p className="max-w-[760px] font-sans text-lead text-ink-secondary">
                     <Trans
                         i18nKey="consentSettings.description"
                         components={{

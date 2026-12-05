@@ -44,9 +44,7 @@ export function AdminStatePanel({
             >
                 <Icon className="size-[22px]" strokeWidth={1.7} />
             </span>
-            <h2 className="font-serif text-[26px] leading-[1.15] font-normal sm:text-[30px]">
-                {title}
-            </h2>
+            <h2 className="font-serif text-title-md font-normal">{title}</h2>
             {children && (
                 <div className="mt-1 flex flex-wrap justify-center gap-2.5">{children}</div>
             )}

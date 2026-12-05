@@ -23,8 +23,7 @@ const CELL_CLASS = "flex flex-col gap-1.5 border-t border-ink pt-5 pb-6";
 const LABEL_HEIGHT_CLASS = "min-h-[30.8px]";
 /** The date line wraps to up to three lines on phones and keeps to one from 640px. */
 const DATE_HEIGHT_CLASS = "min-h-[46.2px] sm:min-h-[15.4px]";
-const FIGURE_CLASS =
-    "font-serif text-[30px] leading-none tracking-[-0.01em] sm:text-[clamp(40px,4vw,56px)]";
+const FIGURE_CLASS = "font-serif text-title-md sm:text-display-section";
 
 /** Holds the strip's height while the figures load after mount. */
 export function PressCatalogueFiguresSkeleton() {

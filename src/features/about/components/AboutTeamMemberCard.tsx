@@ -39,7 +39,7 @@ export function AboutTeamMemberCard({ member }: AboutTeamMemberCardProps) {
                     />
                 ) : (
                     <div
-                        className="flex size-16 shrink-0 items-center justify-center rounded-full bg-oxblood font-serif text-2xl tracking-[0.02em] text-on-oxblood"
+                        className="flex size-16 shrink-0 items-center justify-center rounded-full bg-oxblood font-serif text-title-sm text-on-oxblood"
                         aria-label={t("aboutPage.team.initialsFallback", {
                             name: member.name,
                         })}

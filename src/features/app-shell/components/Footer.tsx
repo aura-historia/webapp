@@ -79,7 +79,7 @@ function FooterLinkGroup({
                 )}
             >
                 {title}
-                <span aria-hidden="true" className="font-sans text-xl font-light tracking-normal">
+                <span aria-hidden="true" className="font-sans text-object-title font-light">
                     {isOpen ? "−" : "+"}
                 </span>
             </button>
@@ -92,7 +92,7 @@ function FooterLinkGroup({
             <ul
                 id={panelId}
                 className={cn(
-                    "grid-cols-2 gap-x-4 gap-y-1 pb-[18px] text-[15px] md:mt-3 md:flex md:flex-col md:gap-3 md:pb-0 md:text-body-sm",
+                    "grid-cols-2 gap-x-4 gap-y-1 pb-[18px] text-body md:mt-3 md:flex md:flex-col md:gap-3 md:pb-0 md:text-body-sm",
                     isOpen ? "grid" : "hidden",
                 )}
             >

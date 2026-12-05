@@ -22,7 +22,7 @@ export function ContentNoticeTargetGone({ kind }: { readonly kind: ContentNotice
             <span aria-hidden="true" className={ICON_CLASS}>
                 <Trash2 className="size-[22px]" strokeWidth={1.6} />
             </span>
-            <h2 className="font-serif text-[30px] leading-[1.15] font-normal tracking-[-0.01em] [&_em]:italic">
+            <h2 className="font-serif text-title-md font-normal [&_em]:italic">
                 <Trans
                     i18nKey={`contentNotice.notFound.${kind}Title`}
                     components={HEADLINE_COMPONENTS}
@@ -37,7 +37,7 @@ export function ContentNoticeTargetGone({ kind }: { readonly kind: ContentNotice
                 from="/$lng"
                 className={cn(
                     buttonVariants({ variant: "secondary", size: "lg" }),
-                    "h-11 px-[22px] text-sm",
+                    "h-11 px-[22px] text-body-sm",
                 )}
             >
                 {t("contentNotice.notFound.search")}
@@ -54,7 +54,7 @@ export function ContentNoticeMissingTarget() {
             <span aria-hidden="true" className={ICON_CLASS}>
                 <Link2 className="size-[22px]" strokeWidth={1.6} />
             </span>
-            <h2 className="font-serif text-[30px] leading-[1.15] font-normal tracking-[-0.01em] [&_em]:italic">
+            <h2 className="font-serif text-title-md font-normal [&_em]:italic">
                 <Trans i18nKey="contentNotice.missing.title" components={HEADLINE_COMPONENTS} />
             </h2>
             <p className="max-w-[460px] text-body text-ink-secondary">
@@ -65,7 +65,7 @@ export function ContentNoticeMissingTarget() {
                     to="/$lng/search"
                     params={true}
                     from="/$lng"
-                    className={cn(PRIMARY_BUTTON_CLASS, "h-11 w-auto px-[22px] text-sm")}
+                    className={cn(PRIMARY_BUTTON_CLASS, "h-11 w-auto px-[22px] text-body-sm")}
                 >
                     {t("contentNotice.missing.searchListings")}
                 </Link>
@@ -76,7 +76,7 @@ export function ContentNoticeMissingTarget() {
                     from="/$lng"
                     className={cn(
                         buttonVariants({ variant: "secondary", size: "lg" }),
-                        "h-11 px-[22px] text-sm",
+                        "h-11 px-[22px] text-body-sm",
                     )}
                 >
                     {t("contentNotice.missing.searchProviders")}

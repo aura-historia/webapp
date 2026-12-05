@@ -183,7 +183,7 @@ function WatchedListingsBlock({
             title={t("adminStatistics.watchlist.watched")}
             tags={<AdminLiveTag />}
         >
-            <p className="-mt-1 text-meta leading-normal text-ink-secondary">
+            <p className="-mt-1 text-meta text-ink-secondary">
                 {t("adminStatistics.watchlist.watchedLead")}
             </p>
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">

@@ -53,10 +53,10 @@ function ProbeRow({
     return (
         <div className={cn("flex min-w-0 flex-col gap-2", className)}>
             <dt className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <span className="text-[15px] font-medium">{label}</span>
-                <code className="font-mono text-[11px] text-ink-muted">{endpoint}</code>
+                <span className="text-body font-medium">{label}</span>
+                <code className="font-mono text-meta text-ink-muted">{endpoint}</code>
             </dt>
-            <dd className="flex items-center gap-2 text-sm">
+            <dd className="flex items-center gap-2 text-body-sm">
                 <span aria-hidden="true" className={cn("size-2 rounded-pill", DOT_CLASS[state])} />
                 {t(`adminOverview.serviceStatus.probeStates.${state}`)}
             </dd>
@@ -101,13 +101,13 @@ export function AdminServiceStatusPanel({ language }: { readonly language: strin
                                             "animate-pulse motion-reduce:animate-none",
                                     )}
                                 />
-                                <span className="font-serif text-[30px] leading-[1.05] tracking-[-0.01em] sm:text-[40px]">
+                                <span className="font-serif text-title-lg">
                                     {t(
                                         `adminOverview.serviceStatus.availability.${result.availability}`,
                                     )}
                                 </span>
                             </p>
-                            <p className="text-sm leading-normal text-ink-secondary">
+                            <p className="text-body-sm text-ink-secondary">
                                 {t(
                                     `adminOverview.serviceStatus.visitorNotice.${result.availability}`,
                                 )}
@@ -129,7 +129,7 @@ export function AdminServiceStatusPanel({ language }: { readonly language: strin
                         onClick={check}
                         disabled={isChecking}
                         className={cn(
-                            "inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-pill px-[18px] text-sm font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:enabled:bg-surface-sunken disabled:cursor-not-allowed disabled:opacity-60",
+                            "inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-pill px-[18px] text-body-sm font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:enabled:bg-surface-sunken disabled:cursor-not-allowed disabled:opacity-60",
                             "focus-ring",
                         )}
                     >

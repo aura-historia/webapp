@@ -62,7 +62,7 @@ export function SearchFilterActionsMenu({
                     {t("searchFilters.duplicate")}
                 </DropdownMenuItem>
                 {!canDuplicate && (
-                    <p className="pr-3 pb-2 pl-[38px] text-xs leading-[1.45] text-ink-muted">
+                    <p className="pr-3 pb-2 pl-[38px] text-meta text-ink-muted">
                         {duplicateBlockedHint ?? t("searchFilters.createUpgradeTooltip")}
                     </p>
                 )}

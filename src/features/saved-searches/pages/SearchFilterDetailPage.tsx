@@ -106,10 +106,10 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                     {stateLabel}
                                 </span>
                             </div>
-                            <h1 className="font-serif text-[36px] leading-[1.04] font-normal tracking-[-0.02em] break-words sm:text-[clamp(40px,4.6vw,64px)]">
+                            <h1 className="font-serif text-display-section font-normal break-words">
                                 {filter.name}
                             </h1>
-                            <p className="min-h-[1lh] text-sm text-ink-muted">
+                            <p className="min-h-[1lh] text-body-sm text-ink-muted">
                                 {now &&
                                     t("searchFilters.detail.meta", {
                                         created: formatAgo(filter.created, now),
@@ -218,10 +218,7 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                             <div className="flex max-w-[340px] flex-[1_1_260px] flex-col gap-3">
                                 <h2
                                     id="search-filter-criteria"
-                                    className={cn(
-                                        SECTION_HEADING_CLASS,
-                                        "text-[26px] sm:text-[30px]",
-                                    )}
+                                    className={cn(SECTION_HEADING_CLASS, "text-title-md")}
                                 >
                                     {t("searchFilters.detail.configurationTitle")}
                                 </h2>

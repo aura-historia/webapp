@@ -17,17 +17,13 @@ export function OAuthScopeItem({ scope }: { readonly scope: string }) {
         <li className="flex flex-col gap-0.5 border-t border-line py-3 last:border-b">
             <span className="flex flex-col items-start gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
                 {metadata && (
-                    <span className="text-sm leading-normal font-medium text-ink">
-                        {t(metadata.label)}
-                    </span>
+                    <span className="text-body-sm font-medium text-ink">{t(metadata.label)}</span>
                 )}
-                <code className="shrink-0 rounded-sm bg-surface-sunken px-1.5 py-[3px] font-mono text-[10px] leading-[1.2] tracking-[0.08em] text-ink-secondary">
+                <code className="shrink-0 rounded-sm bg-surface-sunken px-1.5 py-[3px] font-mono text-tag text-ink-secondary">
                     {scope}
                 </code>
             </span>
-            {!!description && (
-                <span className="text-meta leading-normal text-ink-muted">{description}</span>
-            )}
+            {!!description && <span className="text-meta text-ink-muted">{description}</span>}
         </li>
     );
 }

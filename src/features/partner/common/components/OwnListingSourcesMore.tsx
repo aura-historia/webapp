@@ -16,7 +16,7 @@ interface OwnListingSourcesMoreProps {
 export function OwnListingSourcesMore({
     listingSources,
     className,
-    textClassName = "text-sm text-muted-foreground",
+    textClassName = "text-body-sm text-muted-foreground",
     buttonClassName = buttonVariants({ variant: "secondary", size: "sm" }),
 }: OwnListingSourcesMoreProps) {
     const { t } = useTranslation();

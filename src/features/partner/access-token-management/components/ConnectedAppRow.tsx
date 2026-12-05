@@ -115,7 +115,7 @@ export function ConnectedAppRow({
                             <AccessTokenExpiry
                                 expiresAt={expiry.expiresAt}
                                 state={expiry.state}
-                                className="text-[11px] tracking-[0.1em]"
+                                className="text-meta"
                             />
                         </dd>
                     </div>
@@ -144,10 +144,7 @@ export function ConnectedAppRow({
             </span>
             <div className="flex min-w-0 flex-col gap-2">
                 <div className="flex min-w-0 flex-col gap-1">
-                    <h3
-                        className="truncate text-base leading-[1.35] font-medium text-ink"
-                        title={displayName}
-                    >
+                    <h3 className="truncate text-body font-medium text-ink" title={displayName}>
                         {displayName}
                     </h3>
                     <p className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -157,7 +154,7 @@ export function ConnectedAppRow({
                         <span aria-hidden="true" className="text-line-strong">
                             ·
                         </span>
-                        <span className="min-w-0 truncate font-mono text-xs text-ink-secondary">
+                        <span className="min-w-0 truncate font-mono text-meta text-ink-secondary">
                             {app.client.host}
                         </span>
                     </p>
@@ -170,13 +167,13 @@ export function ConnectedAppRow({
                     {shown.map((scope) => (
                         <li
                             key={scope}
-                            className="rounded-sm bg-surface-sunken px-2 py-[3px] text-xs leading-[1.5] text-ink-secondary"
+                            className="rounded-sm bg-surface-sunken px-2 py-[3px] text-meta text-ink-secondary"
                         >
                             {t(ACCESS_TOKEN_SCOPE_METADATA[scope].label)}
                         </li>
                     ))}
                     {scopes.length === 0 && (
-                        <li className="rounded-sm px-2 py-[3px] text-xs leading-[1.5] text-ink-muted shadow-[inset_0_0_0_1px_var(--line)]">
+                        <li className="rounded-sm px-2 py-[3px] text-meta text-ink-muted shadow-[inset_0_0_0_1px_var(--line)]">
                             {t("partnerAccessTokens.noScopes")}
                         </li>
                     )}
@@ -187,7 +184,7 @@ export function ConnectedAppRow({
                                 aria-expanded={showAll}
                                 onClick={() => setShowAll((value) => !value)}
                                 className={cn(
-                                    "cursor-pointer rounded-sm px-2 py-[3px] text-xs leading-[1.5] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
+                                    "cursor-pointer rounded-sm px-2 py-[3px] text-meta font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
                                     "focus-ring",
                                 )}
                             >
@@ -233,7 +230,7 @@ export function ConnectedAppRow({
                     tabIndex={-1}
                     className="col-span-full m-0 flex min-w-0 flex-wrap items-center justify-between gap-x-5 gap-y-3 rounded-md border-0 bg-surface-sunken px-[18px] py-4 outline-none xl:ml-[60px]"
                 >
-                    <p id={promptId} className="min-w-0 flex-[1_1_320px] text-sm leading-[1.55]">
+                    <p id={promptId} className="min-w-0 flex-[1_1_320px] text-body-sm">
                         <strong className="font-medium text-ink">
                             {t("partnerAccessTokens.connectedApps.disconnect.confirmTitle", {
                                 name: displayName,

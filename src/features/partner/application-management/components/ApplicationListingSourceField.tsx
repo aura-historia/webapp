@@ -80,8 +80,8 @@ export function ApplicationListingSourceField({
                                     setSearch("");
                                 }}
                             >
-                                <span className="text-sm font-medium">{source.name}</span>
-                                <span className="text-xs text-ink-muted">
+                                <span className="text-body-sm font-medium">{source.name}</span>
+                                <span className="text-meta text-ink-muted">
                                     {t("partnerApplications.search.operatedBy", {
                                         name: source.operatorName,
                                     })}
@@ -107,11 +107,11 @@ export function ApplicationListingSourceField({
                 <div className="flex items-center gap-3.5 rounded-md bg-surface px-4 py-3.5 shadow-[inset_0_0_0_1.5px_var(--oxblood)]">
                     <ApplicationTile
                         initial={value.name.trim().charAt(0).toUpperCase()}
-                        className="size-10 text-lg"
+                        className="size-10 text-body-lg"
                     />
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                        <span className="truncate text-[15px] font-medium">{value.name}</span>
-                        <span className="truncate text-xs text-ink-muted">
+                        <span className="truncate text-body font-medium">{value.name}</span>
+                        <span className="truncate text-meta text-ink-muted">
                             {t("partnerApplications.search.operatedBy", {
                                 name: value.operatorName,
                             })}
@@ -154,7 +154,7 @@ export function ApplicationListingSourceField({
                                     ? "application-source-hint application-source-error"
                                     : "application-source-hint"
                             }
-                            className="min-w-0 flex-1 border-0 bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-placeholder pointer-coarse:text-base"
+                            className="min-w-0 flex-1 border-0 bg-transparent text-body text-ink outline-none placeholder:text-ink-placeholder pointer-coarse:text-field"
                         />
                     </div>
                     {results}
@@ -165,7 +165,7 @@ export function ApplicationListingSourceField({
                     {error}
                 </p>
             )}
-            <p id="application-source-hint" className="text-xs text-ink-muted">
+            <p id="application-source-hint" className="text-meta text-ink-muted">
                 {t("partnerApplications.proposals.selectionHint")}
             </p>
         </div>

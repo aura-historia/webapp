@@ -37,7 +37,7 @@ export function AboutServicesSection() {
                         />
                     }
                 />
-                <p className="max-w-[540px] text-base leading-relaxed text-pretty text-ink-secondary sm:text-body-lg">
+                <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {t("aboutPage.services.description")}
                 </p>
             </div>
@@ -49,11 +49,11 @@ export function AboutServicesSection() {
                     >
                         <span
                             aria-hidden="true"
-                            className="font-mono text-[11px] tracking-[0.14em] text-brass-ink sm:text-xs"
+                            className="font-mono text-label text-brass-ink sm:text-eyebrow"
                         >
                             {String(index + 1).padStart(2, "0")}
                         </span>
-                        <h3 className="font-serif text-2xl leading-[1.15] font-normal sm:text-title-md">
+                        <h3 className="font-serif text-title-sm font-normal sm:text-title-md">
                             {t(`aboutPage.services.items.${service.id}.title`)}
                         </h3>
                         <p className="text-body text-ink-secondary">

@@ -42,7 +42,7 @@ function InlineAlert({
             data-slot="inline-alert"
             role={danger ? "alert" : "status"}
             className={cn(
-                "flex items-start gap-2.5 rounded-md p-3.5 text-body-sm leading-normal text-ink",
+                "flex items-start gap-2.5 rounded-md p-3.5 text-body-sm text-ink",
                 ground === "raised" ? "bg-surface-raised" : "bg-surface",
                 danger ? "shadow-[inset_0_0_0_1.5px_var(--oxblood)]" : "shadow-ring",
                 className,

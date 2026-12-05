@@ -27,7 +27,7 @@ export function AboutTeamSection() {
                         <Trans i18nKey="aboutPage.team.title" components={HEADLINE_COMPONENTS} />
                     }
                 />
-                <div className="flex flex-col gap-4 text-base leading-relaxed text-pretty text-ink-secondary sm:gap-5 sm:text-body-lg min-[1080px]:pt-2">
+                <div className="flex flex-col gap-4 text-body text-pretty text-ink-secondary sm:gap-5 sm:text-body-lg min-[1080px]:pt-2">
                     <p>{t("aboutPage.team.story.origin")}</p>
                     <p>{t("aboutPage.team.story.today")}</p>
                 </div>

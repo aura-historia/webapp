@@ -175,7 +175,7 @@ function CurrentDefault({
                                 <li
                                     key={key}
                                     className={cn(
-                                        "inline-flex items-center gap-1.5 rounded-sm px-2.5 py-0.5 text-xs",
+                                        "inline-flex items-center gap-1.5 rounded-sm px-2.5 py-0.5 text-meta",
                                         stated
                                             ? "bg-surface-sunken text-ink"
                                             : "text-ink-muted shadow-[inset_0_0_0_1px_var(--line)]",
@@ -206,7 +206,7 @@ function CurrentDefault({
                                 name: providerName,
                             })}
                             className={cn(
-                                "min-h-8 cursor-pointer px-1.5 text-xs font-medium text-ink-secondary underline decoration-line-strong underline-offset-3 hover:text-ink",
+                                "min-h-8 cursor-pointer px-1.5 text-meta font-medium text-ink-secondary underline decoration-line-strong underline-offset-3 hover:text-ink",
                                 "focus-ring",
                             )}
                         >
@@ -217,7 +217,7 @@ function CurrentDefault({
             )}
             <p
                 className={cn(
-                    "text-xs leading-normal",
+                    "text-meta",
                     effect === "retired"
                         ? "rounded-sm px-3 py-2.5 text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]"
                         : "text-ink-muted",
@@ -259,7 +259,7 @@ function LocationPicker({
     let value: ReactNode;
     if (!assignment) {
         value = (
-            <span className="truncate text-sm text-ink-secondary">
+            <span className="truncate text-body-sm text-ink-secondary">
                 {t("partnerListingSources.defaultLocation.choose")}
             </span>
         );
@@ -268,7 +268,7 @@ function LocationPicker({
             <>
                 <span
                     className={cn(
-                        "truncate text-sm font-medium",
+                        "truncate text-body-sm font-medium",
                         retired ? "text-ink-secondary" : "text-ink",
                     )}
                 >
@@ -278,7 +278,7 @@ function LocationPicker({
                           })
                         : referenced.label}
                 </span>
-                <span className="truncate text-xs text-ink-secondary">
+                <span className="truncate text-meta text-ink-secondary">
                     {formatPartyLocationPlace(referenced, i18n.language, t)}
                 </span>
             </>
@@ -286,10 +286,10 @@ function LocationPicker({
     } else {
         value = (
             <>
-                <span className="truncate text-sm text-ink-secondary">
+                <span className="truncate text-body-sm text-ink-secondary">
                     {t("partnerListingSources.defaultLocation.locationUnavailable")}
                 </span>
-                <code className="truncate font-mono text-xs text-ink-secondary">
+                <code className="truncate font-mono text-meta text-ink-secondary">
                     {assignment.partyLocationId}
                 </code>
             </>
@@ -448,7 +448,7 @@ function LocationMenu({
     if (failed) {
         options = (
             <div role="alert" className="flex flex-col items-start gap-2 px-2.5 py-1">
-                <p className="text-sm text-oxblood">
+                <p className="text-body-sm text-oxblood">
                     {t("partnerListingSources.defaultLocation.locationsError")}
                 </p>
                 <Button onClick={() => void query.refetch()} variant="secondary" size="sm">
@@ -466,7 +466,7 @@ function LocationMenu({
         );
     } else if (active.length === 0 && !query.hasNextPage) {
         options = (
-            <p className="px-2.5 py-2 text-sm text-ink-secondary">
+            <p className="px-2.5 py-2 text-body-sm text-ink-secondary">
                 {t("partyLocations.selector.empty")}
             </p>
         );
@@ -486,13 +486,13 @@ function LocationMenu({
                                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                                     <span
                                         className={cn(
-                                            "text-sm break-words",
+                                            "text-body-sm break-words",
                                             isCurrent && "font-medium",
                                         )}
                                     >
                                         {location.label}
                                     </span>
-                                    <span className="text-xs break-words text-ink-secondary">
+                                    <span className="text-meta break-words text-ink-secondary">
                                         {formatPartyLocationPlace(location, i18n.language, t)}
                                     </span>
                                 </span>
@@ -514,7 +514,7 @@ function LocationMenu({
                             disabled={query.isFetchingNextPage}
                             onClick={() => void query.fetchNextPage()}
                             className={cn(
-                                "min-h-11 cursor-pointer text-left text-sm font-medium underline underline-offset-3 disabled:cursor-wait disabled:opacity-60",
+                                "min-h-11 cursor-pointer text-left text-body-sm font-medium underline underline-offset-3 disabled:cursor-wait disabled:opacity-60",
                                 "focus-ring",
                             )}
                         >
@@ -536,7 +536,7 @@ function LocationMenu({
                     type="button"
                     onClick={onClear}
                     className={cn(
-                        "mt-1 flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-md border-t border-line-subtle px-2.5 text-left text-sm text-ink-secondary hover:bg-surface-sunken",
+                        "mt-1 flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-md border-t border-line-subtle px-2.5 text-left text-body-sm text-ink-secondary hover:bg-surface-sunken",
                         "focus-ring",
                     )}
                 >

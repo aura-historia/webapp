@@ -88,7 +88,7 @@ function RailHeader({
                     params={true}
                     from="/$lng"
                     className={cn(
-                        "mr-2.5 inline-flex min-h-11 items-center px-1.5 text-[15px] underline underline-offset-4 transition-colors hover:text-brass-ink",
+                        "mr-2.5 inline-flex min-h-11 items-center px-1.5 text-body underline underline-offset-4 transition-colors hover:text-brass-ink",
                         "focus-ring",
                     )}
                 >
@@ -136,7 +136,7 @@ function ViewAllButton() {
             params={true}
             from="/$lng"
             className={cn(
-                "flex h-13 items-center justify-center gap-2.5 rounded-pill text-base text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] md:hidden",
+                "flex h-13 items-center justify-center gap-2.5 rounded-pill text-body text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] md:hidden",
                 "focus-ring",
             )}
         >
@@ -255,7 +255,7 @@ function LatestAcquisitionsRail({ products }: { readonly products: readonly Prod
                         style={{ left: `${rail.progressLeft}%`, width: `${rail.progressWidth}%` }}
                     />
                 </div>
-                <span className="font-mono text-[11px] tracking-[0.12em] whitespace-nowrap text-ink-secondary">
+                <span className="font-mono text-label whitespace-nowrap text-ink-secondary">
                     {t("landingPage.latest.counter", {
                         range: `${pad(rail.first)}–${pad(rail.last)}`,
                         total: pad(total),

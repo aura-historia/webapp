@@ -61,10 +61,10 @@ export function ComparisonSection({
 
 const HEADING_SIZE_CLASS = {
     /** The quieter chapters set at the section display size. */
-    lg: "text-[38px] leading-[1.04] sm:text-display-section",
-    md: "text-[36px] leading-[1.05] sm:text-[clamp(40px,4.6vw,64px)] sm:leading-[1.04]",
-    sm: "text-[34px] leading-[1.06] sm:text-[clamp(40px,4.4vw,60px)] sm:leading-[1.04]",
-    verdict: "text-[34px] leading-[1.06] sm:text-[clamp(36px,4.2vw,60px)] sm:leading-[1.05]",
+    lg: "text-display-section",
+    md: "text-display-section",
+    sm: "text-stat sm:text-display-section",
+    verdict: "text-stat sm:text-display-section",
 } as const;
 
 interface ComparisonHeadingProps {
@@ -120,7 +120,7 @@ export function WinnerBadge({
         <span
             data-winner={winner}
             className={cn(
-                "inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1.5 font-mono text-[10.5px] leading-none tracking-[0.1em] whitespace-nowrap uppercase",
+                "inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1.5 font-mono text-tag whitespace-nowrap uppercase",
                 WINNER_BADGE_CLASS[winner],
             )}
         >
@@ -151,7 +151,7 @@ export function SearchMarketLink({
             from="/$lng"
             data-theme="light"
             className={cn(
-                "inline-flex items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-[15px] font-medium text-ink transition-opacity hover:opacity-92",
+                "inline-flex items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-body font-medium text-ink transition-opacity hover:opacity-92",
                 "focus-ring",
                 className,
             )}

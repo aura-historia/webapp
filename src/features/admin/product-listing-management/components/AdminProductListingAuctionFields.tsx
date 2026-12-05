@@ -99,7 +99,7 @@ export function AdminProductListingAuctionFields({
                                     aria-describedby={errors[name] ? `${id}-error` : undefined}
                                     className={cn(
                                         inputVariants({ ground: "raised" }),
-                                        "flex-1 px-2.5 text-sm tabular-nums",
+                                        "flex-1 px-2.5 text-body-sm tabular-nums",
                                     )}
                                     {...form.register(name)}
                                 />
@@ -153,7 +153,7 @@ function AuctionMembership({
                 {current ? (
                     <AssignedAuction auctionId={current} language={language} />
                 ) : (
-                    <p className="text-sm text-ink-muted italic">
+                    <p className="text-body-sm text-ink-muted italic">
                         {t("adminProductListings.edit.noAuction")}
                     </p>
                 )}
@@ -214,13 +214,13 @@ function AssignedAuction({
             <Link
                 to="/$lng/admin/auctions/$auctionId"
                 params={{ lng: language, auctionId }}
-                className={cn(TEXT_LINK_CLASS, "min-h-0 self-start text-sm break-words")}
+                className={cn(TEXT_LINK_CLASS, "min-h-0 self-start text-body-sm break-words")}
             >
                 {auction?.name && <span lang={auction.name.language}>{auction.name.text}</span>}
                 {auction && !auction.name && t("adminProductListings.auctionSearch.noName")}
                 {!auction && t("adminProductListings.actions.openAuction")}
             </Link>
-            <code className="font-mono text-[11px] break-all text-ink-secondary">
+            <code className="font-mono text-meta break-all text-ink-secondary">
                 {auction ? `${auction.sourceAuctionId} · ${auctionId}` : auctionId}
             </code>
         </span>
@@ -277,16 +277,16 @@ function AuctionPicker({
                         {auction.name ? (
                             <span
                                 lang={auction.name.language}
-                                className="text-sm font-medium break-words"
+                                className="text-body-sm font-medium break-words"
                             >
                                 {auction.name.text}
                             </span>
                         ) : (
-                            <span className="text-sm text-ink-muted italic">
+                            <span className="text-body-sm text-ink-muted italic">
                                 {t("adminProductListings.auctionSearch.noName")}
                             </span>
                         )}
-                        <span className="font-mono text-[11px] break-all text-ink-secondary">
+                        <span className="font-mono text-meta break-all text-ink-secondary">
                             {auction.sourceAuctionId} · {auction.auctionId}
                         </span>
                     </span>

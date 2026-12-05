@@ -17,7 +17,7 @@ export function GeographyAttribution({
     className,
 }: GeographyAttributionProps) {
     return (
-        <p className={cn("text-xs text-muted-foreground", className)}>
+        <p className={cn("text-meta text-muted-foreground", className)}>
             <Trans
                 i18nKey="geography.attribution"
                 values={{ provider: attribution.provider }}

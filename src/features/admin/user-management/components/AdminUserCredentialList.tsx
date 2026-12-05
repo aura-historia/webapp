@@ -166,7 +166,7 @@ export function AdminUserCredentialList({
                                 }
                             >
                                 {app.connection && (
-                                    <p className="text-xs leading-normal text-ink-muted">
+                                    <p className="text-meta text-ink-muted">
                                         {t("adminUsers.security.tokens.connectionNote")}
                                     </p>
                                 )}
@@ -198,7 +198,7 @@ export function AdminUserCredentialList({
                                                             />
                                                             {expiryLabel(token.expiresAt)}
                                                         </span>
-                                                        <code className="font-mono text-[11px] [overflow-wrap:anywhere] text-ink-muted">
+                                                        <code className="font-mono text-meta [overflow-wrap:anywhere] text-ink-muted">
                                                             {token.id}
                                                         </code>
                                                     </span>
@@ -308,7 +308,7 @@ function CredentialRow({
                 <Icon className="size-[17px]" strokeWidth={1.7} />
             </span>
             <div className="flex min-w-0 flex-col gap-1.5">
-                <p className="text-[15px] font-medium break-words">{title}</p>
+                <p className="text-body font-medium break-words">{title}</p>
                 <p className="font-mono text-legend [overflow-wrap:anywhere] text-ink-secondary uppercase">
                     {/* Strings need no key; the only element (the mono ID) carries its own. */}
                     {meta.flatMap((part, index) => (index === 0 ? [part] : [" · ", part]))}

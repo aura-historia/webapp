@@ -49,7 +49,7 @@ export function PartnerOrganizationBar({
             <div className="flex min-w-0 flex-[1_1_320px] items-center gap-4">
                 <span
                     aria-hidden="true"
-                    className="inline-flex size-13 shrink-0 items-center justify-center rounded-thumb bg-image-ground font-serif text-2xl text-ink-secondary shadow-ring"
+                    className="inline-flex size-13 shrink-0 items-center justify-center rounded-thumb bg-image-ground font-serif text-title-sm text-ink-secondary shadow-ring"
                 >
                     {party ? (
                         party.name.trim().charAt(0).toUpperCase()
@@ -62,15 +62,15 @@ export function PartnerOrganizationBar({
                         {t("partnerLocations.organization")}
                     </span>
                     {party ? (
-                        <h2 className="font-serif text-2xl leading-[1.15] font-normal break-words sm:text-[28px]">
+                        <h2 className="font-serif text-title-sm font-normal break-words sm:text-title-md">
                             {party.name}
                         </h2>
                     ) : (
                         <>
-                            <h2 className="font-serif text-2xl leading-[1.15] font-normal text-ink-secondary italic">
+                            <h2 className="font-serif text-title-sm font-normal text-ink-secondary italic">
                                 {t("partnerLocations.nameUnavailable")}
                             </h2>
-                            <code className="font-mono text-xs break-all text-ink-secondary">
+                            <code className="font-mono text-meta break-all text-ink-secondary">
                                 {partyId}
                             </code>
                         </>
@@ -83,7 +83,7 @@ export function PartnerOrganizationBar({
                             {party.access.map((access) => (
                                 <li
                                     key={access}
-                                    className="inline-flex items-center gap-1.5 rounded-sm bg-surface-sunken px-2.5 py-0.5 text-xs text-ink"
+                                    className="inline-flex items-center gap-1.5 rounded-sm bg-surface-sunken px-2.5 py-0.5 text-meta text-ink"
                                 >
                                     <StatusDot tone={ACCESS_MARK[access]} size="sm" />
                                     {t(`partnerLocations.access.${access}`)}
@@ -233,7 +233,7 @@ function OrganizationList({
                     onClick={managed.loadMore}
                     disabled={managed.isLoadingMore}
                     className={cn(
-                        "min-h-11 cursor-pointer text-left text-sm font-medium underline underline-offset-3 disabled:cursor-wait disabled:opacity-60",
+                        "min-h-11 cursor-pointer text-left text-body-sm font-medium underline underline-offset-3 disabled:cursor-wait disabled:opacity-60",
                         "focus-ring",
                     )}
                 >
@@ -268,13 +268,13 @@ function OrganizationList({
                             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                                 <span
                                     className={cn(
-                                        "text-[15px] break-words",
+                                        "text-body break-words",
                                         current && "font-medium",
                                     )}
                                 >
                                     {party.name}
                                 </span>
-                                <span className="text-xs text-ink-secondary">
+                                <span className="text-meta text-ink-secondary">
                                     {party.access
                                         .map((access) => t(`partnerLocations.access.${access}`))
                                         .join(" · ")}
