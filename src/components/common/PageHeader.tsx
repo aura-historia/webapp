@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils.ts";
 
 /** The serif page title of an app page: 40px on phones, fluid up to 68px. */
 export const PAGE_TITLE_CLASS =
-    "font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] sm:text-[clamp(40px,4.6vw,68px)] sm:leading-[1.02] [&_em]:italic";
+    "font-serif text-display-section leading-[1.04] sm:leading-[1.02] [&_em]:italic";
 
 /** The quiet "back" link above a page's header (an arrow and where it goes). */
 export const BACK_LINK_CLASS = cn(

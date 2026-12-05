@@ -27,7 +27,7 @@ export function AccountPage() {
                 <p className="font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow">
                     {t("account.eyebrow")}
                 </p>
-                <h1 className="font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] sm:text-[clamp(40px,4.6vw,68px)] sm:leading-[1.02] [&_em]:italic">
+                <h1 className="font-serif text-display-section leading-[1.04] sm:leading-[1.02] [&_em]:italic">
                     <Trans i18nKey="account.heading" components={HEADLINE_COMPONENTS} />
                 </h1>
                 {userAccount?.email && (

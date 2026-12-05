@@ -291,110 +291,112 @@ code {
     --container-content: 1280px;
 }
 
-/* Type styles: `text-<style>` sets size, line height, weight and tracking; pair with `font-serif`, `font-sans` or `font-mono`. */
+/* Type styles: `text-<style>` sets size, line height, weight and tracking; pair with `font-serif`, `font-sans` or `font-mono`.
+   Sizes are in rem so text follows the reader's browser and OS font size (1rem = 16px by default; the root size is never set).
+   Fluid sizes mix rem and vw in the middle term so they still grow with zoom; keep the maximum within 2.5x the minimum. */
 @theme {
-    --text-display-hero: clamp(48px, 7.6vw, 118px);
+    --text-display-hero: clamp(3rem, 1rem + 6.5vw, 7.375rem);
     --text-display-hero--line-height: 0.98;
     --text-display-hero--letter-spacing: -0.025em;
     --text-display-hero--font-weight: 400;
 
-    --text-display-section: clamp(40px, 4.6vw, 68px);
+    --text-display-section: clamp(2.5rem, 1rem + 3.5vw, 4.25rem);
     --text-display-section--line-height: 1.02;
     --text-display-section--letter-spacing: -0.02em;
     --text-display-section--font-weight: 400;
 
-    --text-display-figure: clamp(56px, 6vw, 84px);
+    --text-display-figure: clamp(3.5rem, 1rem + 4.85vw, 5.25rem);
     --text-display-figure--line-height: 1;
     --text-display-figure--font-weight: 400;
 
-    --text-display-rail: 56px;
+    --text-display-rail: 3.5rem;
     --text-display-rail--line-height: 1.04;
     --text-display-rail--letter-spacing: -0.02em;
     --text-display-rail--font-weight: 400;
 
-    --text-title-lg: clamp(28px, 2.6vw, 38px);
+    --text-title-lg: clamp(1.75rem, 0.5rem + 2.05vw, 2.375rem);
     --text-title-lg--line-height: 1.1;
     --text-title-lg--font-weight: 400;
 
-    --text-stat: 34px;
+    --text-stat: 2.125rem;
     --text-stat--line-height: 1.1;
     --text-stat--font-weight: 400;
 
-    --text-title-md: 26px;
+    --text-title-md: 1.625rem;
     --text-title-md--line-height: 1.15;
     --text-title-md--font-weight: 400;
 
-    --text-title-sm: 24px;
+    --text-title-sm: 1.5rem;
     --text-title-sm--line-height: 1.2;
     --text-title-sm--font-weight: 500;
 
-    --text-question: 22px;
+    --text-question: 1.375rem;
     --text-question--line-height: 1.3;
     --text-question--font-weight: 400;
 
-    --text-object-title: 19px;
+    --text-object-title: 1.1875rem;
     --text-object-title--line-height: 1.25;
     --text-object-title--font-weight: 400;
 
-    --text-object-title-sm: 16px;
+    --text-object-title-sm: 1rem;
     --text-object-title-sm--line-height: 1.25;
     --text-object-title-sm--font-weight: 400;
 
-    --text-wordmark: 19px;
+    --text-wordmark: 1.1875rem;
     --text-wordmark--line-height: 1;
     --text-wordmark--letter-spacing: 0.22em;
     --text-wordmark--font-weight: 400;
 
-    --text-lead: clamp(17px, 1.5vw, 20px);
+    --text-lead: clamp(1.0625rem, 0.5rem + 0.9vw, 1.25rem);
     --text-lead--line-height: 1.55;
     --text-lead--font-weight: 400;
 
-    --text-body-lg: 18px;
+    --text-body-lg: 1.125rem;
     --text-body-lg--line-height: 1.6;
     --text-body-lg--font-weight: 400;
 
-    --text-body: 15px;
+    --text-body: 0.9375rem;
     --text-body--line-height: 1.6;
     --text-body--font-weight: 400;
 
-    --text-body-sm: 14px;
+    --text-body-sm: 0.875rem;
     --text-body-sm--line-height: 1.6;
     --text-body-sm--font-weight: 400;
 
-    --text-meta: 13px;
+    --text-meta: 0.8125rem;
     --text-meta--line-height: 1.4;
     --text-meta--font-weight: 400;
 
-    --text-button: 15px;
+    --text-button: 0.9375rem;
     --text-button--line-height: 1;
     --text-button--font-weight: 500;
 
-    --text-price: 15px;
+    --text-price: 0.9375rem;
     --text-price--line-height: 1.2;
     --text-price--font-weight: 600;
 
-    --text-eyebrow: 12px;
+    --text-eyebrow: 0.75rem;
     --text-eyebrow--line-height: 1.4;
     --text-eyebrow--letter-spacing: 0.2em;
     --text-eyebrow--font-weight: 400;
 
-    --text-kicker: 11px;
+    --text-kicker: 0.6875rem;
     --text-kicker--line-height: 1.4;
     --text-kicker--letter-spacing: 0.16em;
     --text-kicker--font-weight: 400;
 
-    --text-label: 11px;
+    --text-label: 0.6875rem;
     --text-label--line-height: 1.4;
     --text-label--letter-spacing: 0.14em;
     --text-label--font-weight: 400;
 
     /* Ledger column heads, form legends, metadata labels and filter headings. */
-    --text-legend: 10px;
+    --text-legend: 0.625rem;
     --text-legend--line-height: 1.4;
     --text-legend--letter-spacing: 0.14em;
     --text-legend--font-weight: 400;
 
-    --text-tag: 10px;
+    --text-tag: 0.625rem;
     --text-tag--line-height: 1.2;
     --text-tag--letter-spacing: 0.08em;
     --text-tag--font-weight: 400;

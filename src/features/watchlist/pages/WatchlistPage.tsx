@@ -115,7 +115,7 @@ export function WatchlistPage() {
     return (
         <div className={cn(PAGE_COLUMN_CLASS, "pt-8 pb-24 sm:pt-14 sm:pb-36")}>
             <header className="mb-6 flex flex-col gap-3 border-b border-line-subtle pb-6 sm:mb-9 sm:gap-4 sm:pb-9">
-                <h1 className="font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] sm:text-[clamp(40px,4.6vw,68px)] sm:leading-[1.02] [&_em]:italic">
+                <h1 className="font-serif text-display-section leading-[1.04] sm:leading-[1.02] [&_em]:italic">
                     <Trans i18nKey="watchlist.heading" components={HEADLINE_COMPONENTS} />
                 </h1>
                 <p className="max-w-[720px] text-body text-ink-secondary">{t("watchlist.lead")}</p>

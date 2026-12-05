@@ -37,7 +37,7 @@ export function ContentNoticePage({ data }: { readonly data: ContentNoticeLoader
                 <span className="font-mono text-eyebrow text-brass-ink uppercase">
                     {t("contentNotice.eyebrow")}
                 </span>
-                <h1 className="font-serif text-[40px] leading-[1.02] font-normal tracking-[-0.02em] text-balance sm:text-[clamp(40px,4.6vw,68px)] [&_em]:italic">
+                <h1 className="font-serif text-display-section text-balance [&_em]:italic">
                     <Trans i18nKey="contentNotice.title" components={HEADLINE_COMPONENTS} />
                 </h1>
                 <p className="max-w-[720px] text-base leading-[1.55] text-pretty text-ink-secondary sm:text-[clamp(17px,1.5vw,20px)]">

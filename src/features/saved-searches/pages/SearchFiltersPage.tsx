@@ -278,7 +278,7 @@ export function SearchFiltersPage() {
                 )}
             >
                 <div className="flex min-w-0 max-w-[720px] flex-col gap-3 sm:gap-4">
-                    <h1 className="font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] sm:text-[clamp(40px,4.6vw,68px)] sm:leading-[1.02] [&_em]:italic">
+                    <h1 className="font-serif text-display-section leading-[1.04] sm:leading-[1.02] [&_em]:italic">
                         <Trans i18nKey="searchFilters.heading" components={HEADLINE_COMPONENTS} />
                     </h1>
                     <p className="text-body-sm text-ink-secondary sm:text-body">

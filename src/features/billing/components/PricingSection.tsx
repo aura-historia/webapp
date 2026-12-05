@@ -304,8 +304,8 @@ export default function PricingSection() {
                                             className={cn(
                                                 "font-serif leading-none",
                                                 hasLongPrice
-                                                    ? "text-[clamp(34px,11vw,40px)] sm:text-[48px] lg:text-[clamp(36px,3.4vw,48px)]"
-                                                    : "text-[min(52px,16vw)] sm:text-[clamp(48px,4.6vw,64px)]",
+                                                    ? "text-[clamp(2.125rem,11vw,2.5rem)] sm:text-[3rem] lg:text-[clamp(2.25rem,0.5rem_+_2.85vw,3rem)]"
+                                                    : "text-[clamp(2.25rem,16vw,3.25rem)] sm:text-[clamp(3rem,1rem_+_3.45vw,4rem)]",
                                             )}
                                         >
                                             {price.current}
