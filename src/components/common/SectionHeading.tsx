@@ -52,7 +52,7 @@ export function SectionHeading({
                 id={id}
                 className={cn(
                     "font-serif font-normal text-balance [&_em]:italic",
-                    size === "section" ? "text-display-section" : "text-display-section",
+                    size === "section" ? "text-display-section" : "text-stat sm:text-display-rail",
                     onInk && "[&_em]:text-brass-light",
                 )}
             >

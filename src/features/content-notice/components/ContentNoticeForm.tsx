@@ -734,13 +734,7 @@ function OptionCard({
                 >
                     {label}
                 </span>
-                <span
-                    id={descriptionId}
-                    className={cn(
-                        "leading-normal text-ink-muted",
-                        large ? "text-meta" : "text-meta",
-                    )}
-                >
+                <span id={descriptionId} className="text-meta text-ink-muted">
                     {description}
                 </span>
             </span>
