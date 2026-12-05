@@ -1096,19 +1096,19 @@
       "title": "Von der Neugier zum <em>wohlüberlegten Erwerb.</em>",
       "step1": {
         "title": "Wunsch beschreiben",
-        "description": "Suchen Sie nach Epoche, Stil, Kategorie, Künstler, Region oder einfach nach einer Idee – in der Sprache, die Ihnen liegt."
+        "description": "Suchen Sie nach Epoche, Stil, Kategorie, Künstler, Region oder einfach nach einer Idee – in Ihrer Sprache."
       },
       "step2": {
-        "title": "Markt sichten",
-        "description": "Vergleichen Sie aktuelle Angebote von Händlern, Auktionshäusern und Marktplätzen in einer ruhigen, kuratierten Ansicht."
+        "title": "Markt durchsuchen",
+        "description": "Vergleichen Sie Angebote von Händlern, Auktionshäusern und Marktplätzen in einer übersichtlichen Ansicht."
       },
       "step3": {
-        "title": "Stücke merken",
+        "title": "Objekte beobachten & Suche speichern",
         "description": "Legen Sie relevante Objekte auf Ihre private Merkliste und richten Sie Suchaufträge für künftige Treffer ein."
       },
       "step4": {
         "title": "Im richtigen Moment handeln",
-        "description": "Wir zeigen Preis- und Statusänderungen sowie neue passende Objekte – Sie öffnen die Originalquelle und entscheiden dort über Kauf, Gebot oder Anfrage."
+        "description": "Wir zeigen Preis- und Statusänderungen sowie neue passende Objekte – Sie öffnen die Produkte beim Verkäufer und entscheiden dort über Kauf oder Gebot."
       },
       "eyebrow": "IV — So funktioniert's"
     },
@@ -1136,7 +1136,7 @@
         },
         "directPurchase": {
           "question": "Kann ich direkt über Aura Historia kaufen?",
-          "answer": "Der Kauf findet beim jeweiligen Anbieter statt. Aura Historia führt Sie zum Originalangebot, damit Sie Preis, Verfügbarkeit, Versand, Zustand und Zahlungsbedingungen direkt an der Quelle prüfen können."
+          "answer": "Der Kauf findet beim jeweiligen Anbieter statt. Aura Historia führt Sie zum Originalangebot, damit Sie Preis, Verfügbarkeit, Versand, Zustand und Zahlungsbedingungen direkt beim Verkäufer prüfen können."
         },
         "priceAlerts": {
           "question": "Was kann Aura Historia für mich beobachten?",
@@ -1172,7 +1172,7 @@
     },
     "pricing": {
       "title": "Wählen Sie Ihren <em>Zugang.</em>",
-      "subtitle": "Starten Sie kostenlos. Wechseln Sie, sobald Merklisten, Suchaufträge und Marktbeobachtung zu Ihrer regelmäßigen Recherche gehören.",
+      "subtitle": "Starten Sie kostenlos und wechseln Sie, sobald Merkliste, Suchaufträge und Marktbeobachtung zu Ihrer regelmäßigen Recherche gehören.",
       "mostPopular": "Am beliebtesten",
       "free": {
         "name": "Kostenlos",
@@ -1205,7 +1205,7 @@
           "searchAlerts": "20 aktive Suchaufträge",
           "alertCriteria": "Suchaufträge auch nach Anbieter, Auktion, Datum, Standort und Versand",
           "matching": "Treffer werden zusätzlich mit den Fotos des Angebots abgeglichen",
-          "searchInstructions": "Detaillierte Suchanweisungen für den Abgleich per KI-Agent"
+          "searchInstructions": "Detaillierte Suchaufträge für den Abgleich per KI-Agent"
         }
       },
       "alertTiming": "Suchaufträge werden einmal täglich geprüft. Beobachtete Objekte werden aktualisiert, sobald sich etwas ändert.",
@@ -1226,7 +1226,7 @@
     },
     "hero": {
       "title": "Der weltweite Kunst- und Antiquitätenmarkt, <em>in einer einzigen Suche.</em>",
-      "lead": "Aura Historia erfasst Händler, Auktionshäuser und spezialisierte Anbieter weltweit – damit Sammler, Einrichter und der Handel das richtige Stück finden, bevor es in einem weiteren Silo verschwindet.",
+      "lead": "Aura Historia erfasst und kooperiert mit Händlern, Auktionshäusern und spezialisierten Anbietern weltweit, damit Sie das richtige Stück finden, bevor es ein anderer kauft.",
       "searchLabel": "Den weltweiten Markt durchsuchen",
       "searchSubmit": "Markt durchsuchen",
       "stats": {
@@ -1258,7 +1258,7 @@
     "opportunity": {
       "eyebrow": "II — Die Chance",
       "title": "Ein Markt von 59,6 Mrd. $ – noch immer <em>Website für Website durchsucht.</em>",
-      "body": "Kunst und Antiquitäten sind online gegangen. Die Suche danach nicht. Das Angebot verteilt sich auf Händler-Websites, Auktionskalender, Marktplätze und lokale Geschäfte – jedes mit eigener Sprache, eigenen Begriffen und kurzem Zeitfenster. Aura Historia fügt dieses verstreute Angebot zu einer ruhigen, klaren Übersicht zusammen.",
+      "body": "Kunst und Antiquitäten sind nicht mehr nur lokal, sondern vor allem auch online zu finden. Aber wie verhält sich die Suche in diesem Online-Markt? Das Angebot verteilt sich auf Händler-Websites, Auktionskataloge und Marktplätze. Alle haben ihre eigene Sprache und Begriffe und meist nur ein kurzes Zeitfenster, in dem ein Objekt verfügbar ist. Aura Historia fügt dieses verstreute Angebot in einer klaren Übersicht zusammen.",
       "cta": "Markt durchsuchen",
       "market": {
         "label": "Weltweite Kunst- & Antiquitätenumsätze · 2025",
@@ -1291,14 +1291,14 @@
     "platform": {
       "eyebrow": "III — Die Plattform",
       "title": "Gemacht für alle, die <em>genauer hinsehen.</em>",
-      "intro": "Ein disziplinierter Arbeitsplatz für Sammler, Einrichter und den Handel – für einen Markt, der zu groß, zu lokal und zu zersplittert ist, um ihn aus Gewohnheit zu verfolgen.",
+      "intro": "Ein Platz für Sammler, Dekorateure und Händler – für einen Markt, der zu groß, zu lokal und zu zersplittert ist, um ihn aus Gewohnheit zu verfolgen.",
       "moreTools": "Weitere Werkzeuge · {{count}}",
       "moreToolsLabel": "Weitere Werkzeuge der Plattform",
       "agent": {
-        "kicker": "Suchanweisungen",
-        "title": "Einmal beschreiben. Ihr Suchauftrag bleibt aufmerksam.",
-        "body": "Mit Ultimate ergänzen Sie einen Suchauftrag um Anweisungen in Ihren eigenen Worten – Epoche, Form, Maßstab, Zustand, Budget, Verwendungszweck. Neue Angebote werden anhand ihres Textes und ihrer Fotos abgeglichen, und wir benachrichtigen Sie über Treffer.",
-        "demoLabel": "Beispiel für Suchanweisungen in einem Suchauftrag und seine zwei neuesten Treffer",
+        "kicker": "Suchaufträge",
+        "title": "Sie beschreiben einmal, was Sie suchen und wir beobachten den Markt für Sie.",
+        "body": "Ergänzen Sie einen Suchauftrag um Anweisungen für unseren KI-Agenten in Ihren eigenen Worten: Epoche, Form, Maßstab, Zustand, Verwendungszweck. Alle Angebote werden anhand ihres Textes und ihrer Fotos abgeglichen und wir benachrichtigen Sie über Treffer.",
+        "demoLabel": "Beispiel für Suchaufträge in einem Suchauftrag und seine zwei neuesten Treffer",
         "review": "Ansehen",
         "examples": {
           "gustavian": {
@@ -1343,7 +1343,7 @@
       "alerts": {
         "kicker": "Suchaufträge",
         "title": "Sehen, wenn es auftaucht.",
-        "body": "Beschreiben Sie einmal, was Sie suchen. Wir beobachten neu erfasste und aktualisierte Angebote und bringen die passenden Objekte zurück in den Blick.",
+        "body": "Beschreiben Sie einmal, was Sie suchen. Wir beobachten neu erfasste und aktualisierte Angebote und bringen die passenden Objekte in Ihren Blick.",
         "demoLabel": "Ein aktiver Suchauftrag für Gemälde Alter Meister zwischen 5.000 € und 15.000 €",
         "name": "Gemälde Alter Meister",
         "tags": {
@@ -1355,8 +1355,8 @@
       },
       "watchlist": {
         "kicker": "Private Merkliste",
-        "title": "Keinen Fund aus den Augen verlieren.",
-        "body": "Diskret speichern. Zurückkehren, wenn Preis, Status oder Verfügbarkeit einen zweiten Blick lohnen.",
+        "title": "Nichts aus den Augen verlieren.",
+        "body": "Speichern Sie einzelne Objekte auf Ihrer Merkliste und kehren Sie zurück, wenn sich ein zweiter Blick lohnt. Wir benachrichtigen Sie über Änderungen zu Preis und Verfügbarkeit.",
         "demoLabel": "Drei gemerkte Objekte mit aktuellen Änderungen: Preis gesenkt, wieder eingestellt und verkauft",
         "items": {
           "vanity": "Französische Frisierkommode, um 1800",
@@ -1372,7 +1372,7 @@
       "timeline": {
         "kicker": "Objektverlauf",
         "title": "Das ganze kommerzielle Leben eines Objekts.",
-        "body": "Erfasst, versteigert, verkauft, entfernt, wieder eingestellt, neu bepreist – jedes Marktereignis bleibt nach der ersten Entdeckung sichtbar.",
+        "body": "Erfasst, versteigert, verkauft, entfernt, wieder eingestellt, neu bepreist – jedes Marktereignis bleibt nach der ersten Entdeckung sichtbar. Das hilft Ihnen besonders bei der Einschätzung eines Preises.",
         "demoLabel": "Ein Angebotsverlauf: erfasst, bei einer Auktion angeboten und nicht verkauft, von einem Händler wieder eingestellt",
         "events": {
           "indexed": {
@@ -1391,8 +1391,8 @@
       },
       "marketWatch": {
         "kicker": "Marktbeobachtung",
-        "title": "Sehen Sie den Markt, nicht nur das Angebot.",
-        "body": "Neue Objekte, Preisbewegungen und Änderungen der Verfügbarkeit werden laufend verfolgt – damit relevante Gelegenheiten leichter zu erkennen und rechtzeitig zu nutzen sind.",
+        "title": "Sie überblicken den ganzen Markt, nicht nur ein Angebot.",
+        "body": "Neue Objekte, Preisbewegungen und Änderungen der Verfügbarkeit werden laufend verfolgt – damit relevante Angebote für Sie leichter zu erkennen sind.",
         "demoLabel": "Preisverlauf: Der mittlere Angebotspreis sinkt über zwölf Monate leicht",
         "measure": "Mittlerer Angebotspreis",
         "period": "12 Mon."
@@ -1401,7 +1401,7 @@
     "dealers": {
       "eyebrow": "VI — Für Händler & Auktionshäuser",
       "title": "Bringen Sie Ihr Angebot dorthin, wo Sammler weltweit <em>bereits suchen.</em>",
-      "body": "Aura Historia ersetzt Ihren Shop nicht – es schickt qualifizierte Käufer zu Ihnen. Einmal verbinden, und Ihre Objekte erscheinen bei Sammlern, die in ihrer eigenen Sprache suchen.",
+      "body": "Aura Historia ersetzt Ihren Shop nicht – wir schicken qualifizierte Käufer zu Ihnen. Werden Sie Partner, verbinden Sie Ihren Shop und Ihre Objekte erscheinen bei all denen, die bereits danach suchen.",
       "apply": "Aufnahme beantragen",
       "overview": "Partnerübersicht",
       "newTab": "(öffnet in neuem Tab)",
@@ -1415,7 +1415,7 @@
           "description": "Angebote aus Ihrem WooCommerce-Shop auf WordPress synchronisieren."
         },
         "custom": {
-          "title": "Eigene Integration",
+          "title": "Eigene Integration per REST API",
           "description": "Für Auktionshäuser und größere Kataloge."
         },
         "dashboard": {
