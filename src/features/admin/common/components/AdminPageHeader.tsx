@@ -47,7 +47,7 @@ export function AdminRecordHeader({
                         <p
                             className={cn(
                                 monoLabelVariants({ size: "legend", className: "text-brass-ink" }),
-                                "flex items-center gap-2 text-[11px]",
+                                "flex items-center gap-2 text-meta",
                             )}
                         >
                             {eyebrow}

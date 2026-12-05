@@ -63,7 +63,7 @@ export function ProductStateFilter() {
                             return (
                                 <label
                                     className={cn(
-                                        "flex min-h-11 cursor-pointer items-center gap-2.5 text-body-sm leading-snug lg:min-h-9",
+                                        "flex min-h-11 cursor-pointer items-center gap-2.5 text-body-sm lg:min-h-9",
                                         isChecked ? "text-ink" : "text-ink-muted",
                                     )}
                                 >

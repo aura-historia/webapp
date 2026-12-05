@@ -176,13 +176,13 @@ export function AddressEditorDialog({
                     >
                         {t("account.addresses.editor.eyebrow")}
                     </span>
-                    <DialogTitle className="text-[28px] leading-[1.12]">
+                    <DialogTitle className="text-title-md">
                         {isEdit
                             ? t("account.addresses.editor.editTitle")
                             : t("account.addresses.editor.createTitle")}
                     </DialogTitle>
                     {isEdit && address.preferred && !update.missing ? (
-                        <DialogDescription className="flex items-center gap-2 text-[13px]">
+                        <DialogDescription className="flex items-center gap-2 text-meta">
                             <Navigation
                                 aria-hidden="true"
                                 className="size-3 shrink-0"
@@ -242,7 +242,7 @@ export function AddressEditorDialog({
 
                         <GeographyDisclosure
                             kind="privateAddress"
-                            className="text-xs leading-relaxed text-ink-muted"
+                            className="text-meta text-ink-muted"
                         />
 
                         <div className="flex flex-col-reverse gap-3 border-t border-line-subtle pt-5 sm:flex-row sm:items-center sm:justify-between">
@@ -394,7 +394,7 @@ function LocationPanel({ address }: { readonly address: UserAddress }) {
                 id="address-location-heading"
                 className={cn(
                     monoLabelVariants({ size: "legend", className: "text-ink-muted" }),
-                    "text-[11px] font-normal",
+                    "text-meta font-normal",
                 )}
             >
                 {t("account.addresses.location")}
@@ -402,7 +402,7 @@ function LocationPanel({ address }: { readonly address: UserAddress }) {
             {display === "located" ? (
                 <>
                     {rows.length > 0 ? (
-                        <dl className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 text-sm">
+                        <dl className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 text-body-sm">
                             {rows.map((row) => (
                                 <div key={row.key} className="contents">
                                     <dt
@@ -423,22 +423,22 @@ function LocationPanel({ address }: { readonly address: UserAddress }) {
                             ))}
                         </dl>
                     ) : (
-                        <p className="text-sm">{t("account.addresses.located")}</p>
+                        <p className="text-body-sm">{t("account.addresses.located")}</p>
                     )}
                     <GeographyAttribution attribution={attribution} className="text-ink-muted" />
                 </>
             ) : (
                 <>
-                    <p className="inline-flex items-center gap-2 text-sm font-medium">
+                    <p className="inline-flex items-center gap-2 text-body-sm font-medium">
                         <NotLocatedMark />
                         {t("account.addresses.notLocated.label")}
                     </p>
-                    <p className="text-[13px] leading-[1.55] text-ink-secondary">
+                    <p className="text-meta text-ink-secondary">
                         {t("account.addresses.notLocated.note")}
                     </p>
                 </>
             )}
-            <p className="border-t border-line-subtle pt-2.5 text-xs leading-[1.55] text-ink-muted">
+            <p className="border-t border-line-subtle pt-2.5 text-meta text-ink-muted">
                 {t("account.addresses.locationNote")}
             </p>
         </section>
@@ -466,7 +466,7 @@ function ConflictNotice({ current }: { readonly current: UserAddress }) {
                         {current.geography.addressText}
                     </span>
                 )}
-                {facts && <span className="text-[13px] text-ink-muted">{facts}</span>}
+                {facts && <span className="text-meta text-ink-muted">{facts}</span>}
             </span>
         </InlineAlert>
     );

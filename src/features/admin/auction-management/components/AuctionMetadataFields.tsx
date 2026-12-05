@@ -113,7 +113,7 @@ function ReportedDetails({ form }: { readonly form: AuctionForm }) {
                     aria-describedby={
                         errors.catalogueUrl ? "auction-catalogue-url-error" : undefined
                     }
-                    className={cn(inputVariants({ ground: "raised" }), "text-sm")}
+                    className={cn(inputVariants({ ground: "raised" }), "text-body-sm")}
                     {...form.register("catalogueUrl")}
                 />
             </FormField>
@@ -201,7 +201,7 @@ function Schedule({ form }: { readonly form: AuctionForm }) {
                             />
                             <label
                                 htmlFor={id}
-                                className="col-span-2 text-sm sm:col-span-1"
+                                className="col-span-2 text-body-sm sm:col-span-1"
                                 data-error={error ? "true" : undefined}
                             >
                                 {label}
@@ -214,7 +214,7 @@ function Schedule({ form }: { readonly form: AuctionForm }) {
                                 aria-describedby={error ? `${id}-error` : undefined}
                                 className={cn(
                                     inputVariants({ ground: "raised" }),
-                                    "col-start-2 text-sm tabular-nums sm:col-start-auto",
+                                    "col-start-2 text-body-sm tabular-nums sm:col-start-auto",
                                 )}
                                 {...form.register(name)}
                             />

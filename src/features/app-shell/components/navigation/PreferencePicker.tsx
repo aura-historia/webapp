@@ -217,7 +217,7 @@ export function PreferencePicker({
                 className={cn(
                     "min-w-0 flex-1 border-0 bg-transparent text-ink outline-none placeholder:text-ink-placeholder [&::-webkit-search-cancel-button]:hidden",
                     // 16px keeps iOS Safari from zooming into the field when it is tapped.
-                    sheet ? "h-10 text-base" : "h-9 text-sm",
+                    sheet ? "h-10 text-body" : "h-9 text-body-sm",
                 )}
             />
         </div>
@@ -397,7 +397,7 @@ function PreferenceList({
                         className={cn(
                             "flex shrink-0 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-ink select-none",
                             option.disabled && "cursor-default text-ink-muted",
-                            sheet ? "min-h-12 text-[15px]" : "min-h-11 text-sm",
+                            sheet ? "min-h-12 text-body" : "min-h-11 text-body-sm",
                             option.description && "items-start py-2",
                             isSelected && "font-medium",
                             index === highlighted && "bg-surface-sunken",
@@ -416,7 +416,7 @@ function PreferenceList({
                             <span aria-hidden="true" className="w-4 shrink-0" />
                         )}
                         {option.code && (
-                            <span className="w-[34px] shrink-0 font-mono text-[11px] font-normal tracking-[0.08em] text-ink-muted">
+                            <span className="w-[34px] shrink-0 font-mono text-label font-normal text-ink-muted">
                                 {option.code}
                             </span>
                         )}
@@ -426,7 +426,7 @@ function PreferenceList({
                                     {option.labelMark}
                                     {option.label}
                                 </span>
-                                <span className="text-xs leading-[1.45] font-normal wrap-anywhere text-ink-muted">
+                                <span className="text-meta font-normal wrap-anywhere text-ink-muted">
                                     {option.description}
                                 </span>
                             </span>

@@ -25,7 +25,7 @@ export function GeographyDisclosure({ kind, id, className }: GeographyDisclosure
     const { t } = useTranslation();
 
     return (
-        <p id={id} className={cn("text-xs leading-relaxed text-muted-foreground", className)}>
+        <p id={id} className={cn("text-meta text-muted-foreground", className)}>
             {t(`geography.disclosure.${kind}`)}{" "}
             <Trans
                 i18nKey="geography.disclosure.privacy"

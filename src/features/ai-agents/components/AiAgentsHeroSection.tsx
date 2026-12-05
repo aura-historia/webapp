@@ -27,11 +27,11 @@ export function AiAgentsHeroSection() {
                 </p>
                 <h1
                     id="ai-agents-title"
-                    className="max-w-[980px] font-serif text-[44px] leading-[1.02] font-normal tracking-[-0.025em] text-balance sm:text-[clamp(48px,6.4vw,96px)] sm:leading-none [&_em]:text-brass-light [&_em]:italic"
+                    className="max-w-[980px] font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
                 >
                     <Trans i18nKey="aiAgentsPage.hero.title" components={HEADLINE_COMPONENTS} />
                 </h1>
-                <p className="max-w-[720px] text-base leading-[1.55] text-pretty text-ink-secondary sm:text-lead">
+                <p className="max-w-[720px] text-lead text-pretty text-ink-secondary">
                     {t("aiAgentsPage.hero.subtitle")}
                 </p>
 
@@ -40,7 +40,7 @@ export function AiAgentsHeroSection() {
                         {t("aiAgentsPage.hero.addressLabel")}
                     </p>
                     <McpAddress variant="hero" />
-                    <p className="text-body-sm leading-[1.55] text-ink-muted">
+                    <p className="text-body-sm text-ink-muted">
                         {t("aiAgentsPage.hero.noAccount")}
                     </p>
                 </div>

@@ -113,15 +113,13 @@ export function AdminStatTiles({
                         <span
                             className={cn(
                                 "font-serif leading-none tracking-[-0.02em] tabular-nums lining-nums",
-                                lead ? "text-[34px] md:text-[40px]" : "text-[28px] md:text-[32px]",
+                                lead ? "text-stat md:text-title-lg" : "text-title-md md:text-stat",
                             )}
                         >
                             {tile.value}
                         </span>
                         {tile.detail && (
-                            <span className="text-meta leading-normal text-ink-secondary">
-                                {tile.detail}
-                            </span>
+                            <span className="text-meta text-ink-secondary">{tile.detail}</span>
                         )}
                     </li>
                 );
@@ -165,13 +163,13 @@ export function AdminFigureGrid({
                         cellEdge(index, columns),
                     )}
                 >
-                    <dt className="flex items-center gap-2 text-meta leading-[1.45] text-ink-secondary">
+                    <dt className="flex items-center gap-2 text-meta text-ink-secondary">
                         {figure.flag && <StatusDot tone="brass" className="size-2" />}
                         {figure.label}
                     </dt>
                     <dd
                         className={cn(
-                            "font-serif text-[28px] leading-none tracking-[-0.02em] tabular-nums lining-nums md:text-[32px]",
+                            "font-serif text-title-md tabular-nums lining-nums md:text-stat",
                             figure.muted && "text-ink-muted",
                         )}
                     >
@@ -244,13 +242,13 @@ export function AdminWindowTable<Key extends string>({
             <tbody>
                 {rows.map((row) => (
                     <tr key={row.id} className="border-b border-line-subtle">
-                        <th scope="row" className="py-3 text-left text-sm font-normal">
+                        <th scope="row" className="py-3 text-left text-body-sm font-normal">
                             {row.label}
                         </th>
                         {columns.map((column) => (
                             <td
                                 key={column.key}
-                                className="py-3 text-right font-serif text-lg tabular-nums lining-nums"
+                                className="py-3 text-right font-serif text-object-title tabular-nums lining-nums"
                             >
                                 {format.count(row.windows[column.key])}
                             </td>
@@ -381,11 +379,13 @@ export function AdminFactList({ facts }: { readonly facts: readonly StatFact[] }
                     key={fact.id}
                     className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 border-b border-line-subtle pt-3 pb-[11px]"
                 >
-                    <dt className="text-sm text-ink-secondary">{fact.label}</dt>
+                    <dt className="text-body-sm text-ink-secondary">{fact.label}</dt>
                     <dd
                         className={cn(
                             "inline-flex items-center gap-2",
-                            fact.figure ? "font-serif text-lg tabular-nums lining-nums" : "text-sm",
+                            fact.figure
+                                ? "font-serif text-object-title tabular-nums lining-nums"
+                                : "text-body-sm",
                         )}
                     >
                         {fact.mark && <StatusDot tone={fact.mark} />}
@@ -454,8 +454,8 @@ export function AdminStackRows({
                             className="flex flex-col gap-2 border-b border-line-subtle pt-3 pb-[11px]"
                         >
                             <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                                <span className="text-sm">{row.label}</span>
-                                <span className="font-mono text-[11px] tracking-[0.04em] text-ink-secondary tabular-nums">
+                                <span className="text-body-sm">{row.label}</span>
+                                <span className="font-mono text-meta text-ink-secondary tabular-nums">
                                     {[
                                         ...parts.map(
                                             (part, index) =>
@@ -503,8 +503,8 @@ export function AdminStatCallout({
         <div className="flex items-start gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
             <StatusDot tone={attention ? "brass" : "hollow"} className="mt-1.5" />
             <span className="flex flex-col gap-1">
-                <span className="text-sm">{children}</span>
-                {note && <span className="text-xs leading-normal text-ink-muted">{note}</span>}
+                <span className="text-body-sm">{children}</span>
+                {note && <span className="text-meta text-ink-muted">{note}</span>}
             </span>
         </div>
     );
@@ -580,9 +580,9 @@ function CalculatedContent({
                 </AdminStatisticsTag>
             }
         >
-            {lead && <p className="-mt-1 text-meta leading-normal text-ink-secondary">{lead}</p>}
+            {lead && <p className="-mt-1 text-meta text-ink-secondary">{lead}</p>}
             {age.stale && (
-                <output className="flex items-center gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-sm">
+                <output className="flex items-center gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-body-sm">
                     <StatusDot tone="brass" />
                     {t("adminStatistics.stale")}
                 </output>

@@ -18,7 +18,7 @@ import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth
 import { cn } from "@/lib/utils.ts";
 
 const DIALOG_BUTTON_CLASS = cn(
-    "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-pill text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60",
+    "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-pill text-body-sm font-medium disabled:cursor-not-allowed disabled:opacity-60",
     "focus-ring",
 );
 
@@ -53,7 +53,7 @@ export function DeleteAccountForm() {
                     <TriangleAlert className="size-[18px]" strokeWidth={1.8} />
                 </span>
                 <div className="flex min-w-0 flex-col gap-1.5">
-                    <p className="font-serif text-[20px] leading-[1.3]">
+                    <p className="font-serif text-object-title">
                         {t("account.deleteAccount.warningTitle")}
                     </p>
                     <p className="text-body-sm text-ink-secondary">

@@ -2,8 +2,7 @@ import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 
 /** Class names shared by the consent pages (design board "Partner · WooCommerce connection consent"). */
-export const CONSENT_TITLE_CLASS =
-    "font-serif text-[32px] leading-[1.1] font-normal tracking-[-0.01em] text-ink sm:text-[38px]";
+export const CONSENT_TITLE_CLASS = "font-serif text-title-lg font-normal text-ink";
 
 export const CONSENT_CARD_CLASS =
     "flex flex-col gap-[22px] rounded-card bg-surface-raised p-5 text-ink shadow-ring sm:gap-6 sm:p-8";
@@ -11,11 +10,11 @@ export const CONSENT_CARD_CLASS =
 /** An inset panel on the page ground inside the card: recipient, notices, the no-provider panel. */
 export const CONSENT_PANEL_CLASS = "flex flex-col rounded-lg bg-surface shadow-field";
 
-export const CONSENT_COPY_CLASS = "text-[15px] leading-[1.6] text-ink-secondary";
+export const CONSENT_COPY_CLASS = "text-body text-ink-secondary";
 
-export const CONSENT_HEADING_CLASS = "text-sm leading-normal font-medium text-ink";
+export const CONSENT_HEADING_CLASS = "text-body-sm font-medium text-ink";
 
-export const CONSENT_NOTE_CLASS = "text-meta leading-[1.6] text-ink-secondary";
+export const CONSENT_NOTE_CLASS = "text-meta text-ink-secondary";
 
 export const CONSENT_ACTIONS_CLASS =
     "flex flex-col gap-3 border-t border-line-subtle pt-6 sm:flex-row-reverse sm:justify-start";

@@ -32,7 +32,7 @@ export function CodeInput(props: CodeInputProps) {
                         key={index}
                         index={index}
                         aria-invalid={props["aria-invalid"]}
-                        className="h-14 w-full rounded-md border-0 bg-surface-raised font-serif text-2xl leading-none text-ink shadow-(--shadow-field) [font-variant-numeric:lining-nums_tabular-nums] first:rounded-md first:border-0 last:rounded-md aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] data-[active=true]:shadow-[inset_0_0_0_1.5px_var(--ink)] data-[active=true]:ring-0 sm:h-16 sm:text-[28px]"
+                        className="h-14 w-full rounded-md border-0 bg-surface-raised font-serif text-title-sm text-ink shadow-(--shadow-field) [font-variant-numeric:lining-nums_tabular-nums] first:rounded-md first:border-0 last:rounded-md aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] data-[active=true]:shadow-[inset_0_0_0_1.5px_var(--ink)] data-[active=true]:ring-0 sm:h-16 sm:text-title-md"
                     />
                 ))}
             </InputOTPGroup>

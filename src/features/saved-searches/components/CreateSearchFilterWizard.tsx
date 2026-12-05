@@ -181,8 +181,8 @@ function storedOriginPoint(geography: GeographicSearch | UnsupportedGeography | 
         : undefined;
 }
 
-const HINT_CLASS = "text-xs leading-[1.5] text-ink-muted";
-const MESSAGE_CLASS = "text-xs text-oxblood";
+const HINT_CLASS = "text-meta text-ink-muted";
+const MESSAGE_CLASS = "text-meta text-oxblood";
 const OPTIONAL_TAG_CLASS =
     "rounded-sm bg-surface-sunken px-1.5 py-0.5 font-mono text-legend text-ink-muted uppercase";
 
@@ -205,9 +205,7 @@ function StepHeader({ step, title, description, optional = false, onClose }: Ste
                         <span className={OPTIONAL_TAG_CLASS}>{t("searchFilter.optional")}</span>
                     )}
                 </span>
-                <h3 className="font-serif text-[26px] leading-[1.12] font-normal tracking-[-0.01em] lg:text-[30px]">
-                    {title}
-                </h3>
+                <h3 className="font-serif text-title-md font-normal">{title}</h3>
                 <DialogDescription className="text-body-sm text-ink-secondary">
                     {description}
                 </DialogDescription>
@@ -272,7 +270,7 @@ function LockedStepNotice() {
                 params={true}
                 from="/$lng"
                 className={cn(
-                    "inline-flex min-h-11 items-center gap-1.5 rounded-xs text-sm font-medium text-oxblood",
+                    "inline-flex min-h-11 items-center gap-1.5 rounded-xs text-body-sm font-medium text-oxblood",
                     "focus-ring",
                 )}
             >
@@ -589,7 +587,7 @@ export function CreateSearchFilterWizard({
                                             )}
                                             className={cn(
                                                 inputVariants(),
-                                                "h-12 text-base lg:h-11 lg:text-[15px]",
+                                                "h-12 text-body lg:h-11",
                                             )}
                                         />
                                     </FormControl>
@@ -674,11 +672,11 @@ export function CreateSearchFilterWizard({
                                             maxLength={1000}
                                             className={cn(
                                                 inputVariants(),
-                                                "h-auto min-h-28 resize-y py-2.5 text-base leading-[1.5] lg:text-sm",
+                                                "h-auto min-h-28 resize-y py-2.5 text-body lg:text-body-sm",
                                             )}
                                         />
                                     </FormControl>
-                                    <div className="flex justify-between gap-2 text-xs text-ink-muted">
+                                    <div className="flex justify-between gap-2 text-meta text-ink-muted">
                                         <FormDescription className={HINT_CLASS}>
                                             {isUltimate ? (
                                                 t("searchFilter.saveDialog.aiDescriptionHint")
@@ -804,7 +802,7 @@ export function CreateSearchFilterWizard({
                             </span>
                             <span
                                 aria-hidden="true"
-                                className="font-serif text-[30px] leading-[1.1] font-normal tracking-[-0.01em]"
+                                className="font-serif text-title-md font-normal"
                             >
                                 {wizardTitle}
                             </span>
@@ -843,7 +841,7 @@ export function CreateSearchFilterWizard({
                                             <span
                                                 aria-hidden="true"
                                                 className={cn(
-                                                    "inline-flex size-7 shrink-0 items-center justify-center rounded-pill font-mono text-[11px]",
+                                                    "inline-flex size-7 shrink-0 items-center justify-center rounded-pill font-mono text-meta",
                                                     done && "bg-oxblood text-on-oxblood",
                                                     current && "bg-ink text-surface",
                                                     !done &&
@@ -863,7 +861,7 @@ export function CreateSearchFilterWizard({
                                             <span className="flex flex-col gap-1 pt-1">
                                                 <span
                                                     className={cn(
-                                                        "text-sm leading-[1.3] group-hover:text-ink",
+                                                        "text-body-sm group-hover:text-ink",
                                                         current ? "font-semibold" : "font-normal",
                                                         current || done
                                                             ? "text-ink"
@@ -901,7 +899,7 @@ export function CreateSearchFilterWizard({
                             <div className="flex items-center justify-between gap-3">
                                 <span
                                     aria-hidden="true"
-                                    className="font-serif text-[22px] leading-[1.15] font-normal"
+                                    className="font-serif text-question font-normal"
                                 >
                                     {wizardTitle}
                                 </span>

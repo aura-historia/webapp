@@ -33,12 +33,10 @@ function ConsentPurposeRow({
     return (
         <div className="flex items-start justify-between gap-4 border-t border-line-subtle py-3.5 md:gap-5 md:border-t-0 md:border-b md:py-4">
             <div className="flex min-w-0 flex-col gap-1">
-                <h3 id={id} className="font-sans text-[14px] leading-[1.4] font-medium text-ink">
+                <h3 id={id} className="font-sans text-body-sm font-medium text-ink">
                     {label}
                 </h3>
-                <p className="font-sans text-[13px] leading-[1.55] text-ink-secondary">
-                    {description}
-                </p>
+                <p className="font-sans text-meta text-ink-secondary">{description}</p>
             </div>
             <ConsentToggle
                 checked={checked}
@@ -129,16 +127,13 @@ export function ConsentBanner() {
             >
                 <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(360px,0.95fr)] md:items-start md:gap-12">
                     <div className="flex min-w-0 flex-col gap-2.5 md:gap-3">
-                        <p className="font-mono text-kicker leading-[1.4] text-brass-ink uppercase">
+                        <p className="font-mono text-kicker text-brass-ink uppercase">
                             {t("consent.eyebrow")}
                         </p>
-                        <h2
-                            id={titleId}
-                            className="font-serif text-[26px] leading-[1.1] font-normal tracking-[-0.01em] text-ink md:text-[30px]"
-                        >
+                        <h2 id={titleId} className="font-serif text-title-md font-normal text-ink">
                             <Trans i18nKey="consent.heading" components={HEADLINE_COMPONENTS} />
                         </h2>
-                        <p className="font-sans text-[14px] leading-[1.55] text-ink-secondary md:leading-[1.6]">
+                        <p className="font-sans text-body-sm text-ink-secondary">
                             <Trans
                                 i18nKey="consent.description"
                                 components={{
@@ -153,7 +148,7 @@ export function ConsentBanner() {
                                 }}
                             />
                         </p>
-                        <CookieSettingsNote className="hidden text-[13px] md:block" />
+                        <CookieSettingsNote className="hidden text-meta md:block" />
                     </div>
 
                     <div className="flex flex-col border-y border-line-subtle md:border-b-0">
@@ -162,7 +157,7 @@ export function ConsentBanner() {
                             aria-expanded={purposesOpen}
                             aria-controls={purposesId}
                             onClick={() => setPurposesOpen((open) => !open)}
-                            className="flex min-h-12 cursor-pointer items-center justify-between gap-3 text-left font-sans text-[14px] font-medium text-ink focus-ring md:hidden"
+                            className="flex min-h-12 cursor-pointer items-center justify-between gap-3 text-left font-sans text-body-sm font-medium text-ink focus-ring md:hidden"
                         >
                             {purposesOpen ? t("consent.hidePurposes") : t("consent.choosePurposes")}
                             <ChevronDown
@@ -222,7 +217,7 @@ export function ConsentBanner() {
                     </div>
                 </div>
 
-                <CookieSettingsNote className="text-center text-[12px] md:hidden" />
+                <CookieSettingsNote className="text-center text-meta md:hidden" />
             </section>
         </div>
     );

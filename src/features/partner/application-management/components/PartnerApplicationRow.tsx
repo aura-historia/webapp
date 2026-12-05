@@ -135,10 +135,10 @@ export function PartnerApplicationRow({
             <ApplicationTile
                 initial={labels.initial}
                 image={labels.image}
-                className="size-11 self-start text-xl sm:size-[52px] sm:self-center sm:text-[22px]"
+                className="size-11 self-start text-object-title sm:size-[52px] sm:self-center sm:text-question"
             />
             <span className="flex min-w-0 flex-col gap-1">
-                <span className="truncate font-serif text-[17px] leading-[1.25] sm:text-xl">
+                <span className="truncate font-serif text-object-title-sm sm:text-object-title">
                     {labels.title}
                 </span>
                 <span className="truncate font-mono text-legend text-ink-muted uppercase">
@@ -176,12 +176,10 @@ export function PartnerApplicationCompactRow({ application, providerNames }: Row
             <ApplicationTile
                 initial={labels.initial}
                 image={labels.image}
-                className="size-10 text-lg"
+                className="size-10 text-body-lg"
             />
             <span className="flex min-w-0 flex-col gap-1">
-                <span className="truncate font-serif text-[17px] leading-[1.25]">
-                    {labels.title}
-                </span>
+                <span className="truncate font-serif text-object-title-sm">{labels.title}</span>
                 <span className="truncate font-mono text-legend text-ink-muted uppercase">
                     {labels.meta}
                 </span>

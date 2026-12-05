@@ -261,7 +261,7 @@ function SuggestionOption({
             }}
             onMouseEnter={onHover}
             className={cn(
-                "flex min-h-12 cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm leading-snug",
+                "flex min-h-12 cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-1.5 text-body-sm",
                 active && "bg-surface-sunken",
             )}
         >
@@ -311,7 +311,7 @@ function SuggestionAttribution({
     readonly url: string;
 }) {
     return (
-        <p className="border-t border-line-subtle px-2.5 pt-2 pb-1 text-xs text-ink-muted">
+        <p className="border-t border-line-subtle px-2.5 pt-2 pb-1 text-meta text-ink-muted">
             <Trans
                 i18nKey="account.addresses.search.attribution"
                 values={{ provider }}

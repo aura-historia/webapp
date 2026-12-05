@@ -45,11 +45,11 @@ function SetupSteps({ assistant }: { readonly assistant: AssistantSetup }) {
                 >
                     <span
                         aria-hidden="true"
-                        className="row-span-3 font-serif text-[26px] leading-none text-oxblood"
+                        className="row-span-3 font-serif text-title-md text-oxblood"
                     >
                         {NUMERALS[index]}
                     </span>
-                    <p className="text-base leading-[1.4] font-medium">
+                    <p className="text-body font-medium">
                         {t(`aiAgentsPage.connect.assistants.${assistant.id}.steps.${step}.title`)}
                     </p>
                     <p className="text-body text-ink-secondary">
@@ -75,7 +75,7 @@ function ComingSoon({
     return (
         <div className="flex flex-col gap-5 border-t border-ink pt-7">
             <DevelopmentTag labelKey="aiAgentsPage.connect.soon.status" />
-            <p className="font-serif text-[26px] leading-[1.2] [&_em]:italic">
+            <p className="font-serif text-title-md [&_em]:italic">
                 <Trans
                     i18nKey="aiAgentsPage.connect.soon.title"
                     values={{ name: assistant.name }}
@@ -185,7 +185,7 @@ export function AiAgentsConnectTabs() {
                             onClick={() => select(assistant.id)}
                             onKeyDown={onKeyDown}
                             className={cn(
-                                "relative inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-pill px-[18px] text-sm font-medium whitespace-nowrap transition-shadow",
+                                "relative inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-pill px-[18px] text-body-sm font-medium whitespace-nowrap transition-shadow",
                                 // The selected mark is a border under the pill, so it survives
                                 // forced colours, which drop the ink fill and the outline shadow.
                                 "after:absolute after:inset-x-2.5 after:-bottom-1.5 after:border-b-2 after:border-transparent aria-selected:after:border-ink",
@@ -231,16 +231,14 @@ export function AiAgentsConnectTabs() {
                             <p className="font-mono text-label text-ink-muted uppercase">
                                 {t(`aiAgentsPage.connect.assistants.${assistant.id}.kind`)}
                             </p>
-                            <h3 className="font-serif text-[34px] leading-[1.08] font-normal tracking-[-0.01em]">
-                                {assistant.name}
-                            </h3>
+                            <h3 className="font-serif text-stat font-normal">{assistant.name}</h3>
                             <p className="text-body text-ink-secondary">
                                 {t(`aiAgentsPage.connect.assistants.${assistant.id}.intro`)}
                             </p>
                             {!isSoon && (
                                 <div className="mt-2 flex flex-col gap-2 rounded-lg px-4 py-3.5 shadow-field">
                                     <DevelopmentTag labelKey="aiAgentsPage.connect.appNote.status" />
-                                    <p className="text-body-sm leading-[1.55] text-ink-secondary">
+                                    <p className="text-body-sm text-ink-secondary">
                                         {t(
                                             `aiAgentsPage.connect.assistants.${assistant.id}.appNote`,
                                         )}

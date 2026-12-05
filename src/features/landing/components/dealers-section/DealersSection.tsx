@@ -50,14 +50,14 @@ function RowContent({
 
     return (
         <>
-            <span className="w-[22px] shrink-0 font-mono text-[11px] text-ink-muted sm:w-7 sm:text-xs">
+            <span className="w-[22px] shrink-0 font-mono text-meta text-ink-muted sm:w-7">
                 {String(index + 1).padStart(2, "0")}
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="font-serif text-[22px] leading-[1.15] text-balance sm:text-title-md">
+                <span className="font-serif text-question text-balance sm:text-title-md">
                     {t(`landingPage.dealers.links.${item}.title`)}
                 </span>
-                <span className="text-body-sm leading-snug text-ink-muted">
+                <span className="text-body-sm text-ink-muted">
                     {t(`landingPage.dealers.links.${item}.description`)}
                 </span>
             </span>
@@ -109,7 +109,7 @@ export function DealersSection() {
                         from="/$lng"
                         data-theme="light"
                         className={cn(
-                            "inline-flex h-13 items-center justify-center rounded-pill bg-surface px-6 text-base font-medium text-ink transition-opacity hover:opacity-90 sm:h-[50px] sm:text-[15px]",
+                            "inline-flex h-13 items-center justify-center rounded-pill bg-surface px-6 text-body font-medium text-ink transition-opacity hover:opacity-90 sm:h-[50px]",
                             "focus-ring",
                         )}
                     >
@@ -120,7 +120,7 @@ export function DealersSection() {
                         params={true}
                         from="/$lng"
                         className={cn(
-                            "inline-flex h-13 items-center justify-center rounded-pill px-6 text-base text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-colors hover:text-brass sm:h-[50px] sm:text-[15px]",
+                            "inline-flex h-13 items-center justify-center rounded-pill px-6 text-body text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-colors hover:text-brass sm:h-[50px]",
                             "focus-ring",
                         )}
                     >
@@ -172,7 +172,7 @@ export function DealersSection() {
                         </Link>
                     </li>
                 </ul>
-                <p className="text-xs leading-normal text-ink-muted">
+                <p className="text-meta text-ink-muted">
                     {t("partnerProgram.integrations.trademarks")}
                 </p>
             </div>

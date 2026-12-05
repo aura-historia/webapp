@@ -40,7 +40,7 @@ export function ContentNoticePage({ data }: { readonly data: ContentNoticeLoader
                 <h1 className="font-serif text-display-section text-balance [&_em]:italic">
                     <Trans i18nKey="contentNotice.title" components={HEADLINE_COMPONENTS} />
                 </h1>
-                <p className="max-w-[720px] text-base leading-[1.55] text-pretty text-ink-secondary sm:text-[clamp(17px,1.5vw,20px)]">
+                <p className="max-w-[720px] text-lead text-pretty text-ink-secondary">
                     {t("contentNotice.lead")}
                 </p>
             </header>

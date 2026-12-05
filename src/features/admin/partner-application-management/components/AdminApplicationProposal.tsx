@@ -81,8 +81,8 @@ export function AdminApplicationProposal({ proposal }: { readonly proposal: Part
                         <dt className="text-meta text-ink-secondary">{row.label}</dt>
                         <dd
                             className={cn(
-                                "text-sm [overflow-wrap:anywhere]",
-                                row.mono && "font-mono text-xs",
+                                "text-body-sm [overflow-wrap:anywhere]",
+                                row.mono && "font-mono text-meta",
                                 row.value ? "text-ink" : "text-ink-muted",
                             )}
                         >

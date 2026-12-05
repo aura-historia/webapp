@@ -63,7 +63,12 @@ type StatusMarkProps = StatusDotProps & {
 /** The dot and its label in one line: 14px text by default, set the size and colour with `className`. */
 function StatusMark({ tone, size, label, className }: StatusMarkProps) {
     return (
-        <span className={cn("inline-flex items-center gap-2 text-sm whitespace-nowrap", className)}>
+        <span
+            className={cn(
+                "inline-flex items-center gap-2 text-body-sm whitespace-nowrap",
+                className,
+            )}
+        >
             <StatusDot tone={tone} size={size} />
             {label}
         </span>

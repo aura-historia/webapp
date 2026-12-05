@@ -35,7 +35,7 @@ export type PartyLocationEditorIntent =
     | { readonly kind: "create" }
     | { readonly kind: "correct" | "relocate"; readonly location: PartyLocation };
 
-const NOTE_CLASS = "rounded-md bg-surface-sunken px-3.5 py-3 text-meta leading-normal";
+const NOTE_CLASS = "rounded-md bg-surface-sunken px-3.5 py-3 text-meta";
 const ALERT_BOX_CLASS =
     "flex flex-col gap-3 rounded-md bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--oxblood)]";
 const DISCLOSURE_ID = "party-location-public-disclosure";
@@ -233,7 +233,7 @@ export function PartyLocationEditorDialog({
                 />
                 {stale && (
                     <div role="alert" className={ALERT_BOX_CLASS}>
-                        <p className="text-sm">
+                        <p className="text-body-sm">
                             {t(
                                 inactive
                                     ? "partyLocations.editor.staleInactive"
@@ -270,7 +270,9 @@ export function PartyLocationEditorDialog({
                 {notice && <output className="text-meta text-ink-secondary">{notice}</output>}
                 {pendingRelocation ? (
                     <div className={ALERT_BOX_CLASS}>
-                        <p className="text-sm">{t("partyLocations.editor.confirmRelocation")}</p>
+                        <p className="text-body-sm">
+                            {t("partyLocations.editor.confirmRelocation")}
+                        </p>
                         <div className="flex flex-wrap justify-end gap-2">
                             <Button
                                 disabled={pending}

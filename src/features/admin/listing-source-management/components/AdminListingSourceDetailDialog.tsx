@@ -79,7 +79,7 @@ export function AdminListingSourceDetailDialog({
                 role="alert"
                 className="flex flex-wrap items-center justify-between gap-3.5 rounded-md bg-surface p-4 shadow-ring"
             >
-                <span className="flex gap-2.5 text-sm text-oxblood">
+                <span className="flex gap-2.5 text-body-sm text-oxblood">
                     <TriangleAlert
                         aria-hidden="true"
                         className="mt-0.5 size-4 shrink-0"

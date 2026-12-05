@@ -307,7 +307,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                             className="flex flex-wrap gap-1.5"
                         >
                             {searchArgs.q && (
-                                <li className="rounded-sm bg-surface-sunken px-2 py-1 text-xs">
+                                <li className="rounded-sm bg-surface-sunken px-2 py-1 text-meta">
                                     {t("searchFilter.saveDialog.queryCriterion", {
                                         query: searchArgs.q,
                                     })}
@@ -318,7 +318,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                                 return (
                                     <li
                                         key={filter.id}
-                                        className="rounded-sm bg-surface-sunken px-2 py-1 text-xs"
+                                        className="rounded-sm bg-surface-sunken px-2 py-1 text-meta"
                                     >
                                         {key} {value}
                                     </li>
@@ -326,7 +326,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                             })}
                         </ul>
                         {distanceSearch && includeLocation && (
-                            <p className="flex gap-2.5 rounded-md bg-surface-sunken px-3.5 py-3 text-meta leading-[1.55] text-ink-secondary">
+                            <p className="flex gap-2.5 rounded-md bg-surface-sunken px-3.5 py-3 text-meta text-ink-secondary">
                                 <LockKeyhole
                                     aria-hidden="true"
                                     className="mt-0.5 size-4 shrink-0 text-ink-muted"
@@ -403,11 +403,11 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                                                     )}
                                                     className={cn(
                                                         textareaVariants(),
-                                                        "min-h-24 resize-y py-2.5 text-sm leading-normal",
+                                                        "min-h-24 resize-y py-2.5 text-body-sm",
                                                     )}
                                                 />
                                             </FormControl>
-                                            <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
+                                            <div className="flex items-center justify-between gap-2 text-meta text-ink-muted">
                                                 {aiDescriptionDisabled ? (
                                                     <span>
                                                         {t("searchFilter.saveDialog.ultimateOnly")}

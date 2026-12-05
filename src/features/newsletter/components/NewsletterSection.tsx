@@ -87,7 +87,7 @@ export default function NewsletterSection() {
     const isBusy = isPending || form.formState.isSubmitting;
 
     const fieldClass =
-        "h-[54px] min-w-0 rounded-lg border-0 bg-[rgba(23,13,14,0.35)] px-4 text-base text-ink shadow-field outline-none placeholder:text-on-oxblood-placeholder focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-brass aria-invalid:shadow-[inset_0_0_0_1px_var(--brass-light)]";
+        "h-[54px] min-w-0 rounded-lg border-0 bg-[rgba(23,13,14,0.35)] px-4 text-body text-ink shadow-field outline-none placeholder:text-on-oxblood-placeholder focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-brass aria-invalid:shadow-[inset_0_0_0_1px_var(--brass-light)]";
 
     const labelClass =
         "font-mono text-legend font-normal text-on-oxblood-muted uppercase data-[error=true]:text-brass-light";
@@ -136,7 +136,7 @@ export default function NewsletterSection() {
                     <p className="text-body-sm text-on-oxblood-muted">
                         {t("landingPage.newsletter.successEmailSent", { email: requestedEmail })}
                     </p>
-                    <p className="text-xs text-on-oxblood-muted">
+                    <p className="text-meta text-on-oxblood-muted">
                         {t("landingPage.newsletter.successTiming")}
                     </p>
                 </div>
@@ -215,7 +215,7 @@ export default function NewsletterSection() {
                                             disabled={isBusy}
                                             aria-busy={isBusy}
                                             className={cn(
-                                                "inline-flex h-[54px] cursor-pointer items-center justify-center gap-2 rounded-pill bg-surface px-7 text-base font-medium text-ink transition-opacity hover:opacity-90 disabled:opacity-35 sm:rounded-lg sm:text-[15px]",
+                                                "inline-flex h-[54px] cursor-pointer items-center justify-center gap-2 rounded-pill bg-surface px-7 text-body font-medium text-ink transition-opacity hover:opacity-90 disabled:opacity-35 sm:rounded-lg",
                                                 "focus-ring",
                                             )}
                                         >
@@ -231,16 +231,14 @@ export default function NewsletterSection() {
                         {form.formState.errors.root && (
                             <p
                                 role="alert"
-                                className="rounded-md bg-[rgba(23,13,14,0.35)] px-3 py-2 text-sm text-brass-light"
+                                className="rounded-md bg-[rgba(23,13,14,0.35)] px-3 py-2 text-body-sm text-brass-light"
                             >
                                 {form.formState.errors.root.message}
                             </p>
                         )}
 
-                        <p className="text-xs leading-relaxed text-on-oxblood-muted">
-                            {t("newsletter.purpose")}
-                        </p>
-                        <p className="text-xs leading-relaxed text-on-oxblood-muted">
+                        <p className="text-meta text-on-oxblood-muted">{t("newsletter.purpose")}</p>
+                        <p className="text-meta text-on-oxblood-muted">
                             <Trans
                                 i18nKey="landingPage.newsletter.privacy"
                                 components={{

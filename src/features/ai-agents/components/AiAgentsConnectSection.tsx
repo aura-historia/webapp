@@ -35,7 +35,7 @@ export function AiAgentsConnectSection() {
                 <p className={AI_AGENTS_INTRO_CLASS}>{t("aiAgentsPage.connect.description")}</p>
             </div>
             <AiAgentsConnectTabs />
-            <p className="max-w-[880px] text-meta leading-[1.55] text-ink-muted">
+            <p className="max-w-[880px] text-meta text-ink-muted">
                 {t("aiAgentsPage.connect.disclaimer")}
             </p>
         </LandingSection>

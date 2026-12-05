@@ -73,7 +73,7 @@ export function NonPartnerNotice({
                     <path d="M10 19v-5h4v5" />
                 </svg>
             </span>
-            <p className="min-w-0 flex-1 pt-[5px] text-meta leading-[1.55] text-pretty text-ink-secondary sm:text-body-sm sm:leading-[1.55]">
+            <p className="min-w-0 flex-1 pt-[5px] text-meta text-pretty text-ink-secondary sm:text-body-sm">
                 <strong className="font-semibold text-ink">
                     {t("providerStatus.notice.lead")}
                 </strong>{" "}

@@ -188,7 +188,7 @@ function ActivityBlock({
             title={t("adminStatistics.users.active.title")}
             tags={<AdminLiveTag />}
         >
-            <p className="-mt-1 text-meta leading-normal text-ink-secondary">
+            <p className="-mt-1 text-meta text-ink-secondary">
                 {t("adminStatistics.users.active.lead")}
             </p>
             <AdminStatTiles
@@ -493,7 +493,7 @@ function IntegrationTable({
                                     </th>
                                     <td className="py-3 text-right">
                                         <span className="inline-flex flex-col items-end gap-1.5">
-                                            <span className="font-serif text-lg tabular-nums lining-nums">
+                                            <span className="font-serif text-object-title tabular-nums lining-nums">
                                                 {values.users}
                                             </span>
                                             <span
@@ -509,10 +509,10 @@ function IntegrationTable({
                                             </span>
                                         </span>
                                     </td>
-                                    <td className="py-3 text-right font-serif text-lg tabular-nums lining-nums">
+                                    <td className="py-3 text-right font-serif text-object-title tabular-nums lining-nums">
                                         {values.used}
                                     </td>
-                                    <td className="py-3 text-right font-serif text-lg tabular-nums lining-nums">
+                                    <td className="py-3 text-right font-serif text-object-title tabular-nums lining-nums">
                                         {values.signedUp}
                                     </td>
                                 </tr>
@@ -539,7 +539,7 @@ function IntegrationTable({
                                         <dt className="font-mono text-legend text-ink-muted uppercase">
                                             {label}
                                         </dt>
-                                        <dd className="font-serif text-base tabular-nums lining-nums">
+                                        <dd className="font-serif text-object-title-sm tabular-nums lining-nums">
                                             {values[id]}
                                         </dd>
                                     </div>
@@ -586,7 +586,7 @@ function IntegrationsBlock({
             title={t("adminStatistics.users.apps.heading")}
             tags={<AdminLiveTag />}
         >
-            <p className="-mt-1 text-meta leading-normal text-ink-secondary">
+            <p className="-mt-1 text-meta text-ink-secondary">
                 {t("adminStatistics.users.apps.lead")}
             </p>
             <AdminStatPanel id="apps-summary" title={t("adminStatistics.users.apps.summary")}>

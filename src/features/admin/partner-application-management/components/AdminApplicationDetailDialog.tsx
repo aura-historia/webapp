@@ -71,7 +71,7 @@ export function AdminApplicationDetailDialog({
     } else if (error) {
         content = (
             <div className="flex flex-wrap items-center justify-between gap-3.5">
-                <AdminErrorLine message={error.message} className="text-sm" />
+                <AdminErrorLine message={error.message} className="text-body-sm" />
                 <Button onClick={() => refetch()} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </Button>
@@ -109,7 +109,11 @@ export function AdminApplicationDetailDialog({
             }
             title={
                 shown ? (
-                    <span className={cn(existing && "font-mono text-xl break-all sm:text-2xl")}>
+                    <span
+                        className={cn(
+                            existing && "font-mono text-object-title break-all sm:text-title-sm",
+                        )}
+                    >
                         {adminApplicationName(shown)}
                     </span>
                 ) : (
@@ -190,7 +194,7 @@ function ApplicationBody({
             <section aria-labelledby="admin-application-proposal" className="flex flex-col gap-3">
                 <h3
                     id="admin-application-proposal"
-                    className={cn(ADMIN_SECTION_TITLE_CLASS, "text-[22px]")}
+                    className={cn(ADMIN_SECTION_TITLE_CLASS, "text-question")}
                 >
                     {t("adminApplications.proposal.title")}
                 </h3>

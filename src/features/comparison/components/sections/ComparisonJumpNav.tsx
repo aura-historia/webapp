@@ -36,14 +36,14 @@ export function ComparisonJumpNav({ definition }: { readonly definition: Compari
                             <a
                                 href={`#${item.id}`}
                                 className={cn(
-                                    "flex min-h-11 items-center justify-between gap-4 text-[15px] transition-colors hover:text-ink sm:min-h-[52px] sm:text-body-sm sm:text-ink-secondary sm:hover:shadow-[inset_0_-1px_0_var(--ink)]",
+                                    "flex min-h-11 items-center justify-between gap-4 text-body transition-colors hover:text-ink sm:min-h-[52px] sm:text-body-sm sm:text-ink-secondary sm:hover:shadow-[inset_0_-1px_0_var(--ink)]",
                                     "focus-ring",
                                 )}
                             >
                                 {t(item.labelKey)}
                                 <span
                                     aria-hidden="true"
-                                    className="font-mono text-[11px] text-ink-muted sm:hidden"
+                                    className="font-mono text-meta text-ink-muted sm:hidden"
                                 >
                                     {item.marker}
                                 </span>

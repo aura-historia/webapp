@@ -81,15 +81,15 @@ const BATCH_OUTCOMES: Record<BatchMode, readonly BatchOutcome[]> = {
 
 const MODE_ROWS = ["response", "failures", "retry", "afterwards"] as const;
 const SUMMARY_ITEMS = ["accessToken", "listingSourceId", "listingBatch", "idempotencyKey"] as const;
-const CODE_COMPONENTS = { code: <code className="font-mono text-[13px] text-ink" /> };
+const CODE_COMPONENTS = { code: <code className="font-mono text-meta text-ink" /> };
 
 const MONO_LABEL_CLASS = "font-mono text-label text-ink-muted uppercase";
 const INK_BUTTON_CLASS = cn(
-    "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-pill bg-ink px-[22px] py-2.5 text-center text-[15px] font-medium text-surface transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-muted disabled:opacity-100",
+    "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-pill bg-ink px-[22px] py-2.5 text-center text-body font-medium text-surface transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-muted disabled:opacity-100",
     "focus-ring",
 );
 const OUTLINE_BUTTON_CLASS = cn(
-    "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-pill px-5 text-sm text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
+    "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-pill px-5 text-body-sm text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
     "focus-ring",
 );
 const FIELD_PANEL_CLASS = "rounded-lg bg-surface-raised p-4 shadow-field sm:p-5";
@@ -173,7 +173,7 @@ export default function PartnerCustomIntegrationPage() {
                     <div className="flex flex-col gap-5 sm:gap-7">
                         <nav aria-label={t("common.breadcrumb")}>
                             {/* The slash is drawn by CSS with empty alt text, so it is not read out. */}
-                            <ol className="flex flex-wrap items-center gap-2.5 font-mono text-kicker uppercase sm:text-eyebrow sm:tracking-[0.2em]">
+                            <ol className="flex flex-wrap items-center gap-2.5 font-mono text-kicker uppercase sm:text-eyebrow">
                                 <li>
                                     <Link
                                         to="/$lng/partner-program"
@@ -205,14 +205,14 @@ export default function PartnerCustomIntegrationPage() {
                         </nav>
                         <h1
                             id="custom-integration-title"
-                            className="font-serif text-[44px] leading-[1.02] font-normal tracking-[-0.025em] text-balance sm:text-[clamp(46px,5.6vw,84px)] sm:leading-none [&_em]:text-brass-light [&_em]:italic"
+                            className="font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
                         >
                             <Trans
                                 i18nKey="partnerProgram.customIntegrationPage.hero.title"
                                 components={HEADLINE_COMPONENTS}
                             />
                         </h1>
-                        <p className="max-w-[580px] text-base leading-[1.55] text-pretty text-ink-secondary sm:text-lead">
+                        <p className="max-w-[580px] text-lead text-pretty text-ink-secondary">
                             {t("partnerProgram.customIntegrationPage.hero.subtitle")}
                         </p>
                         <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
@@ -222,7 +222,7 @@ export default function PartnerCustomIntegrationPage() {
                                 from="/$lng"
                                 data-theme="light"
                                 className={cn(
-                                    "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-[15px] font-medium text-ink transition-opacity hover:opacity-90",
+                                    "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-body font-medium text-ink transition-opacity hover:opacity-90",
                                     "focus-ring",
                                 )}
                             >
@@ -238,7 +238,7 @@ export default function PartnerCustomIntegrationPage() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={cn(
-                                    "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill px-6 text-[15px] text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
+                                    "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill px-6 text-body text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
                                     "focus-ring",
                                 )}
                             >
@@ -318,7 +318,7 @@ export default function PartnerCustomIntegrationPage() {
                                 <div className="flex items-baseline gap-3 md:flex-col md:gap-2">
                                     <span
                                         aria-hidden="true"
-                                        className="font-serif text-[36px] leading-none text-oxblood md:order-2 md:text-display-rail md:leading-none"
+                                        className="font-serif text-stat text-oxblood md:order-2 md:text-display-rail"
                                     >
                                         {step.numeral}
                                     </span>
@@ -329,10 +329,10 @@ export default function PartnerCustomIntegrationPage() {
                                     </span>
                                 </div>
                                 <div className="flex flex-col gap-3.5 md:gap-4">
-                                    <h3 className="font-serif text-[26px] leading-[1.15] font-normal sm:text-title-lg">
+                                    <h3 className="font-serif text-title-lg font-normal">
                                         {t(`${translationBase}.title`)}
                                     </h3>
-                                    <p className="text-body text-ink-secondary sm:text-base">
+                                    <p className="text-body text-ink-secondary">
                                         {t(`${translationBase}.description`)}
                                     </p>
                                     <p className="flex flex-col gap-1 border-t border-line pt-3 text-body-sm text-ink-secondary sm:gap-1.5 sm:pt-3.5">
@@ -381,13 +381,13 @@ export default function PartnerCustomIntegrationPage() {
                                 <code className="rounded-sm bg-surface-sunken px-[7px] py-[3px] font-mono text-tag text-ink uppercase">
                                     {topic.tag}
                                 </code>
-                                <h3 className="font-serif text-[21px] leading-[1.2] font-normal sm:text-title-sm sm:font-normal">
+                                <h3 className="font-serif text-question font-normal sm:text-title-sm sm:font-normal">
                                     {t(
                                         `partnerProgram.customIntegrationPage.contract.${topic.key}.title`,
                                     )}
                                 </h3>
                             </div>
-                            <p className="text-body-sm leading-[1.65] wrap-anywhere text-ink-secondary">
+                            <p className="text-body-sm wrap-anywhere text-ink-secondary">
                                 {t(
                                     `partnerProgram.customIntegrationPage.contract.${topic.key}.description`,
                                 )}
@@ -485,7 +485,7 @@ function FlowForkRow({ number, cells }: { number: string; cells: readonly FlowFo
 
     return (
         <li className="grid grid-cols-[28px_minmax(0,1fr)] gap-x-2.5 border-b border-line-subtle px-4 py-3.5 last:border-b-0 sm:grid-cols-[40px_minmax(0,1fr)] sm:gap-x-4 sm:p-5">
-            <span className="pt-[3px] font-mono text-xs text-brass-ink sm:pt-0.5">{number}</span>
+            <span className="pt-[3px] font-mono text-meta text-brass-ink sm:pt-0.5">{number}</span>
             <div className="grid sm:grid-cols-2">
                 {cells.map((cell, index) => (
                     <div
@@ -512,9 +512,7 @@ function FlowForkRow({ number, cells }: { number: string; cells: readonly FlowFo
                                 <RecommendedBadge />
                             )}
                         </span>
-                        <span className="font-serif text-lg leading-[1.3] sm:text-object-title">
-                            {cell.title}
-                        </span>
+                        <span className="font-serif text-object-title">{cell.title}</span>
                         {cell.code}
                     </div>
                 ))}
@@ -527,13 +525,13 @@ function FlowForkRow({ number, cells }: { number: string; cells: readonly FlowFo
 function FlowPanel() {
     const { t } = useTranslation();
     const statusCode = (mode: BatchMode) => (
-        <code className="inline-flex items-center gap-1.5 font-mono text-xs text-ink sm:gap-2">
+        <code className="inline-flex items-center gap-1.5 font-mono text-meta text-ink sm:gap-2">
             <ModeDot mode={mode} />
             HTTP {BATCH_STATUS[mode]}
         </code>
     );
     const noteCode = (text: string) => (
-        <code className="font-mono text-xs text-ink-secondary">{text}</code>
+        <code className="font-mono text-meta text-ink-secondary">{text}</code>
     );
 
     return (
@@ -548,11 +546,11 @@ function FlowPanel() {
             </figcaption>
             <ol>
                 <li className="grid grid-cols-[28px_minmax(0,1fr)] items-center gap-x-2.5 gap-y-1.5 border-b border-line-subtle px-4 py-3.5 sm:grid-cols-[40px_minmax(0,1fr)_auto] sm:gap-4 sm:p-5">
-                    <span className="font-mono text-xs text-brass-ink">01</span>
-                    <span className="font-serif text-lg leading-[1.3] sm:text-[21px] sm:leading-[1.25]">
+                    <span className="font-mono text-meta text-brass-ink">01</span>
+                    <span className="font-serif text-object-title sm:text-question">
                         {t(`partnerProgram.customIntegrationPage.concept.flow.send`)}
                     </span>
-                    <code className="col-start-2 justify-self-start rounded-sm px-2 py-1 font-mono text-[10px] tracking-[0.08em] text-ink-secondary shadow-[inset_0_0_0_1px_var(--line-strong)] sm:col-start-auto sm:justify-self-end sm:text-[11px]">
+                    <code className="col-start-2 justify-self-start rounded-sm px-2 py-1 font-mono text-tag text-ink-secondary shadow-[inset_0_0_0_1px_var(--line-strong)] sm:col-start-auto sm:justify-self-end sm:text-label">
                         POST · PATCH · PUT · DELETE
                     </code>
                 </li>
@@ -619,7 +617,7 @@ function BatchModeChoice() {
                             <a
                                 href={`#batch-mode-${mode}`}
                                 className={cn(
-                                    "font-serif text-[21px] leading-[1.2] font-medium hover:underline hover:underline-offset-4 sm:text-[22px]",
+                                    "font-serif text-question font-medium hover:underline hover:underline-offset-4",
                                     "focus-ring",
                                 )}
                             >
@@ -654,7 +652,7 @@ function FirstBatchChecklist() {
             </p>
             <h3
                 id="custom-integration-summary-heading"
-                className="font-serif text-[26px] leading-[1.15] font-normal sm:text-[30px] sm:leading-[1.1]"
+                className="font-serif text-title-md font-normal"
             >
                 {t(`partnerProgram.customIntegrationPage.summary.title`)}
             </h3>
@@ -673,7 +671,7 @@ function FirstBatchChecklist() {
                             strokeWidth={2}
                         />
                         <div className="flex flex-col gap-1 sm:gap-1.5">
-                            <span className="flex flex-wrap items-center gap-2 text-[15px] font-medium">
+                            <span className="flex flex-wrap items-center gap-2 text-body font-medium">
                                 {t(
                                     `partnerProgram.customIntegrationPage.summary.items.${item}.title`,
                                 )}
@@ -738,7 +736,7 @@ function BatchModeCard({ mode }: { mode: BatchMode }) {
                     </span>
                     {isRecommended && <RecommendedBadge />}
                 </p>
-                <span className="inline-flex h-[26px] items-center gap-2 rounded-pill px-2.5 font-mono text-tag text-ink uppercase shadow-[inset_0_0_0_1px_var(--line-strong)] sm:h-7 sm:px-3 sm:text-label sm:tracking-[0.08em]">
+                <span className="inline-flex h-[26px] items-center gap-2 rounded-pill px-2.5 font-mono text-tag text-ink uppercase shadow-[inset_0_0_0_1px_var(--line-strong)] sm:h-7 sm:px-3 sm:text-label">
                     <ModeDot mode={mode} onParchment={!isRecommended} />
                     HTTP {BATCH_STATUS[mode]} ·{" "}
                     {t(`partnerProgram.customIntegrationPage.modes.${mode}.status`)}
@@ -747,7 +745,7 @@ function BatchModeCard({ mode }: { mode: BatchMode }) {
             <h3
                 id={titleId}
                 className={cn(
-                    "font-serif text-[28px] leading-[1.12] font-normal sm:text-title-lg sm:font-normal [&_em]:italic",
+                    "font-serif text-title-lg font-normal sm:font-normal [&_em]:italic",
                     isRecommended && "[&_em]:text-brass-light",
                 )}
             >
@@ -760,7 +758,7 @@ function BatchModeCard({ mode }: { mode: BatchMode }) {
                 <span className={MONO_LABEL_CLASS}>
                     {t(`partnerProgram.customIntegrationPage.modes.endpoint`)}
                 </span>
-                <code className="font-mono text-xs wrap-anywhere text-ink sm:text-[13px]">
+                <code className="font-mono text-meta wrap-anywhere text-ink">
                     {BATCH_ENDPOINTS[mode]}
                 </code>
             </div>
@@ -792,7 +790,7 @@ function TokenSummary({ providerName }: { readonly providerName: string | undefi
         {
             key: "name",
             value: (
-                <span className="text-sm">
+                <span className="text-body-sm">
                     {t(
                         "partnerProgram.customIntegrationPage.guide.steps.requestKey.defaultTokenName",
                     )}
@@ -801,12 +799,12 @@ function TokenSummary({ providerName }: { readonly providerName: string | undefi
         },
         {
             key: "scope",
-            value: <code className="font-mono text-[13px]">product-listings:write</code>,
+            value: <code className="font-mono text-meta">product-listings:write</code>,
         },
         {
             key: "provider",
             value: (
-                <span className={cn("text-sm", !providerName && "text-ink-muted")}>
+                <span className={cn("text-body-sm", !providerName && "text-ink-muted")}>
                     {providerName ??
                         t(
                             "partnerProgram.customIntegrationPage.guide.steps.requestKey.summary.none",
@@ -996,10 +994,10 @@ function ListingSourceRequirement({
                             aria-labelledby={labelId}
                         />
                         <span className="flex min-w-0 flex-col gap-0.5">
-                            <span id={labelId} className="text-[15px] font-medium">
+                            <span id={labelId} className="text-body font-medium">
                                 {source.name}
                             </span>
-                            <code className="font-mono text-xs wrap-anywhere text-ink-muted">
+                            <code className="font-mono text-meta wrap-anywhere text-ink-muted">
                                 {source.listingSourceId}
                             </code>
                         </span>
@@ -1109,7 +1107,7 @@ function ProductRequestExample({
                             onClick={() => selectMode(tabMode)}
                             onKeyDown={onTabKeyDown}
                             className={cn(
-                                "relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 text-sm font-medium transition-colors sm:min-h-10 sm:gap-2 sm:px-3",
+                                "relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 text-body-sm font-medium transition-colors sm:min-h-10 sm:gap-2 sm:px-3",
                                 // The selected mark is a border, so it survives forced colours,
                                 // which drop the raised fill and its inset line.
                                 "after:absolute after:inset-x-3 after:-bottom-1 after:border-b-2 after:border-transparent aria-selected:after:border-ink",
@@ -1120,7 +1118,7 @@ function ProductRequestExample({
                             )}
                         >
                             {t(`partnerProgram.customIntegrationPage.modes.${tabMode}.label`)}
-                            <code className="font-mono text-tag font-normal text-ink-muted sm:text-[11px]">
+                            <code className="font-mono text-tag font-normal text-ink-muted sm:text-meta">
                                 {BATCH_STATUS[tabMode]}
                             </code>
                         </button>
@@ -1130,7 +1128,7 @@ function ProductRequestExample({
             <div role="tabpanel" id={panelId} aria-labelledby={`${tabsId}-${mode}`}>
                 <pre
                     data-testid="partner-product-code-example"
-                    className="max-w-full overflow-x-auto p-3.5 font-mono text-[11px] leading-[1.7] text-ink-secondary sm:px-4 sm:py-[18px] sm:text-xs"
+                    className="max-w-full overflow-x-auto p-3.5 font-mono text-meta text-ink-secondary sm:px-4 sm:py-[18px]"
                 >
                     <code>
                         {
@@ -1157,7 +1155,7 @@ function ProductRequestExample({
                         {"'"}
                     </code>
                 </pre>
-                <p className="flex items-start gap-2 border-t border-line px-3.5 py-2.5 font-mono text-legend leading-normal text-ink-muted uppercase sm:items-center sm:px-4 sm:text-label sm:tracking-[0.14em]">
+                <p className="flex items-start gap-2 border-t border-line px-3.5 py-2.5 font-mono text-legend text-ink-muted uppercase sm:items-center sm:px-4 sm:text-label">
                     <span className="mt-[3px] flex sm:mt-0">
                         <ModeDot mode={mode} />
                     </span>
@@ -1186,7 +1184,7 @@ function BatchResult() {
                         className="flex flex-col gap-0.5 sm:grid sm:grid-cols-[56px_minmax(0,1fr)] sm:items-baseline sm:gap-2.5"
                     >
                         <span className="font-mono text-tag text-ink-muted uppercase">{mode}</span>
-                        <code className="font-mono text-xs wrap-anywhere sm:text-[13px]">
+                        <code className="font-mono text-meta wrap-anywhere">
                             {BATCH_ENDPOINTS[mode]}
                         </code>
                     </div>
@@ -1214,7 +1212,7 @@ function BatchResult() {
                                         `partnerProgram.customIntegrationPage.guide.steps.verifyResults.outcomes.${outcome.key}`,
                                     )}
                                 </dt>
-                                <dd className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-[13px]">
+                                <dd className="inline-flex items-center gap-1.5 font-mono text-meta">
                                     {outcome.marked && <ModeDot mode={mode} />}
                                     {outcome.code}
                                     {outcome.suffix &&

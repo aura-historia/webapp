@@ -32,9 +32,7 @@ export function SubscriptionPlanSection() {
                 >
                     {t("account.subscription.currentPlanLabel")}
                 </span>
-                <span className="font-serif text-title-lg font-normal tracking-[-0.01em]">
-                    {planName}
-                </span>
+                <span className="font-serif text-title-lg font-normal">{planName}</span>
             </div>
             <button
                 type="button"

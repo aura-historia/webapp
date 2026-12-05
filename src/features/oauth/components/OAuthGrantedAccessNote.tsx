@@ -15,7 +15,7 @@ export function OAuthGrantedAccessNote({
             role="status"
             className={cn(
                 CONSENT_PANEL_CLASS,
-                "flex-row items-start gap-2.5 px-4 py-3.5 text-sm leading-[1.55] text-ink-secondary",
+                "flex-row items-start gap-2.5 px-4 py-3.5 text-body-sm text-ink-secondary",
             )}
         >
             <span aria-hidden="true" className="mt-1.5 size-2.5 shrink-0 rounded-pill bg-ink" />

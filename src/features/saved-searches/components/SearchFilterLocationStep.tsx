@@ -143,7 +143,7 @@ export function SearchFilterLocationStep({
                     />
                 )}
                 {distance && (
-                    <p className="flex max-w-[620px] gap-2.5 rounded-md bg-surface-sunken px-3.5 py-3 text-meta leading-[1.55] text-ink-secondary">
+                    <p className="flex max-w-[620px] gap-2.5 rounded-md bg-surface-sunken px-3.5 py-3 text-meta text-ink-secondary">
                         <LockKeyhole
                             aria-hidden="true"
                             className="mt-0.5 size-4 shrink-0 text-ink-muted"

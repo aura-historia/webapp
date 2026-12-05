@@ -192,7 +192,7 @@ function AddressStepContent({
                         />
                         <label
                             htmlFor={switchId}
-                            className="cursor-pointer text-sm font-medium text-ink"
+                            className="cursor-pointer text-body-sm font-medium text-ink"
                         >
                             {t("account.addresses.searchLocationSwitch")}
                         </label>
@@ -216,10 +216,7 @@ function AddressStepContent({
                     />
                 )}
 
-                <GeographyDisclosure
-                    kind="privateAddress"
-                    className="text-xs leading-relaxed text-ink-muted"
-                />
+                <GeographyDisclosure kind="privateAddress" className="text-meta text-ink-muted" />
 
                 <div className="flex flex-col gap-2 border-t border-line-subtle pt-5">
                     <Button

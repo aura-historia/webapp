@@ -60,7 +60,7 @@ const MAX_PLACE_SUGGESTIONS = 8;
 const MAX_RADIUS_MILES = 12_400;
 
 const LABEL_CLASS = "text-meta text-ink-secondary";
-const MESSAGE_CLASS = "flex items-start gap-2 text-meta leading-normal";
+const MESSAGE_CLASS = "flex items-start gap-2 text-meta";
 const OUTLINE_BUTTON_CLASS = cn(
     "inline-flex min-h-9 cursor-pointer items-center rounded-pill px-3.5 text-meta font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
     "focus-ring",
@@ -445,7 +445,7 @@ export function RegionPlaces({
                         onBlur={() => setTimeout(() => setQuery(""), 150)}
                         className={cn(
                             "min-w-0 flex-1 border-0 bg-transparent text-ink outline-none placeholder:text-ink-placeholder [&::-webkit-search-cancel-button]:hidden",
-                            sheet ? "text-base" : "text-sm",
+                            sheet ? "text-body" : "text-body-sm",
                         )}
                     />
                 </div>
@@ -484,7 +484,7 @@ export function RegionPlaces({
                                         index === highlighted && "bg-surface-sunken",
                                     )}
                                 >
-                                    <span className="text-sm text-ink">{suggestion.name}</span>
+                                    <span className="text-body-sm text-ink">{suggestion.name}</span>
                                     <span className="font-mono text-tag text-ink-muted uppercase">
                                         {suggestion.detail}
                                     </span>
@@ -510,7 +510,7 @@ export function RegionPlaces({
                             )}
                         >
                             <span className="text-box-cap">{chip.name}</span>
-                            <span className="text-box-cap font-mono text-[10px] tracking-[0.08em] opacity-70">
+                            <span className="text-box-cap font-mono text-tag opacity-70">
                                 {chip.code}
                             </span>
                             <button
@@ -773,14 +773,14 @@ function NearField({
                         }}
                         className={cn(
                             "flex shrink-0 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-left text-ink hover:bg-surface-sunken",
-                            sheet ? "min-h-12 text-[15px]" : "min-h-11 text-sm",
+                            sheet ? "min-h-12 text-body" : "min-h-11 text-body-sm",
                             "focus-ring",
                         )}
                     >
                         <Crosshair aria-hidden="true" className="size-4" strokeWidth={1.8} />
                         {t("search.location.useCurrentLocation")}
                     </button>
-                    <p className="mb-1.5 ml-[38px] mr-2.5 text-xs leading-[1.45] text-ink-muted">
+                    <p className="mb-1.5 ml-[38px] mr-2.5 text-meta text-ink-muted">
                         {t("geography.disclosure.browserLocation")}
                     </p>
                 </>
@@ -826,7 +826,7 @@ function NearField({
                                 <span
                                     className={cn(
                                         "truncate",
-                                        sheet ? "text-base" : "text-sm",
+                                        sheet ? "text-body" : "text-body-sm",
                                         display.muted ? "text-ink-placeholder" : "text-ink",
                                     )}
                                 >
@@ -1095,7 +1095,7 @@ function RadiusField({
                         }}
                         className={cn(
                             "w-full border-0 bg-transparent text-ink tabular-nums outline-none",
-                            sheet ? "text-base" : "text-sm",
+                            sheet ? "text-body" : "text-body-sm",
                         )}
                     />
                 </span>
@@ -1114,7 +1114,7 @@ function RadiusField({
                         }}
                         className={cn(
                             "h-full w-full cursor-pointer appearance-none border-0 bg-transparent pr-8 pl-3 text-ink outline-none",
-                            sheet ? "text-base" : "text-sm",
+                            sheet ? "text-body" : "text-body-sm",
                         )}
                     >
                         {units.map((unit) => (

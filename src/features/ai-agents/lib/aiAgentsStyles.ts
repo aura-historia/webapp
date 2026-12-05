@@ -6,7 +6,7 @@ export const AI_AGENTS_SPLIT_CLASS =
 
 /** The intro paragraph beside a chapter heading. */
 export const AI_AGENTS_INTRO_CLASS =
-    "max-w-[540px] text-base leading-relaxed text-pretty text-ink-secondary sm:text-[17px]";
+    "max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg";
 
 /** The quiet text link that closes a chapter, with an arrow. */
 export const AI_AGENTS_TEXT_LINK_CLASS = cn(

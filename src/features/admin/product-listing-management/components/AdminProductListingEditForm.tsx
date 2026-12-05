@@ -158,7 +158,7 @@ export function AdminProductListingEditForm({
                 {t("adminProductListings.edit.title")}
             </h2>
             {!editable && (
-                <output className="mb-6 flex gap-2.5 rounded-md px-4 py-3.5 text-sm leading-normal shadow-[inset_0_0_0_1px_var(--line-strong)]">
+                <output className="mb-6 flex gap-2.5 rounded-md px-4 py-3.5 text-body-sm shadow-[inset_0_0_0_1px_var(--line-strong)]">
                     <Lock
                         aria-hidden="true"
                         className="mt-0.5 size-4 shrink-0 text-ink-secondary"
@@ -176,7 +176,7 @@ export function AdminProductListingEditForm({
                     role="alert"
                     className="mb-6 flex flex-col gap-3 rounded-md bg-surface-raised p-4 shadow-[inset_0_0_0_1.5px_var(--oxblood)]"
                 >
-                    <p className="text-sm leading-normal">
+                    <p className="text-body-sm">
                         {t("adminProductListings.edit.staleShort", {
                             version: listing.expectedVersion,
                         })}
@@ -408,7 +408,7 @@ function TextFields({
                     className="mt-0.5"
                     {...form.register("clearDescription")}
                 />
-                <span className="text-sm font-medium">
+                <span className="text-body-sm font-medium">
                     {t("adminProductListings.edit.clearDescription")}
                 </span>
             </label>
@@ -601,7 +601,7 @@ function MoneyField({
                     aria-invalid={amountError ? true : undefined}
                     aria-describedby={amountError ? `${amountId}-error` : undefined}
                     className={cn(
-                        "h-11 min-w-0 rounded-l-md border-0 bg-transparent px-3 text-[15px] text-ink tabular-nums placeholder:text-ink-placeholder disabled:cursor-not-allowed pointer-coarse:text-base",
+                        "h-11 min-w-0 rounded-l-md border-0 bg-transparent px-3 text-body text-ink tabular-nums placeholder:text-ink-placeholder disabled:cursor-not-allowed pointer-coarse:text-field",
                         "focus-ring",
                     )}
                     // The upper bound is checked against the lower one, so a new lower bound
@@ -618,7 +618,7 @@ function MoneyField({
                     ariaLabel={t("adminProductListings.edit.currencyOf", { field: label })}
                     invalid={Boolean(currencyError)}
                     describedBy={currencyError ? `${currencyId}-error` : undefined}
-                    className="rounded-l-none rounded-r-md bg-transparent px-2 font-mono text-xs shadow-[inset_1px_0_0_var(--line)] dark:bg-transparent"
+                    className="rounded-l-none rounded-r-md bg-transparent px-2 font-mono text-meta shadow-[inset_1px_0_0_var(--line)] dark:bg-transparent"
                     options={[
                         { value: "", label: t("adminCommon.none") },
                         ...CURRENCIES.map((code) => ({ value: code, label: code })),
@@ -688,7 +688,7 @@ function AvailabilityFields({
                     spellCheck={false}
                     aria-invalid={errors.url ? true : undefined}
                     aria-describedby={errors.url ? "admin-product-listing-url-error" : undefined}
-                    className={cn(inputVariants({ ground: "raised" }), "text-sm")}
+                    className={cn(inputVariants({ ground: "raised" }), "text-body-sm")}
                     {...form.register("url")}
                 />
             </FormField>

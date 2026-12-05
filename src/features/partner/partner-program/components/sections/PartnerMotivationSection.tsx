@@ -35,7 +35,7 @@ export default function PartnerMotivationSection() {
                         />
                     }
                 />
-                <p className="max-w-[540px] text-base leading-relaxed text-pretty text-ink-secondary sm:text-body-lg">
+                <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {t("partnerProgram.motivation.subtitle")}
                 </p>
             </div>
@@ -47,11 +47,11 @@ export default function PartnerMotivationSection() {
                     >
                         <span
                             aria-hidden="true"
-                            className="row-span-2 pt-1.5 font-mono text-xs tracking-[0.14em] text-brass-ink sm:pt-0"
+                            className="row-span-2 pt-1.5 font-mono text-eyebrow text-brass-ink sm:pt-0"
                         >
                             {String(index + 1).padStart(2, "0")}
                         </span>
-                        <h3 className="font-serif text-[22px] leading-[1.2] font-normal sm:text-title-md">
+                        <h3 className="font-serif text-question font-normal sm:text-title-md">
                             {t(`partnerProgram.motivation.items.${item}.title`)}
                         </h3>
                         <p className="max-w-[380px] text-body text-ink-secondary">

@@ -19,7 +19,7 @@ export function ServiceStatusBanner() {
             {notice && (
                 <div
                     className={cn(
-                        "border-b px-4 py-2.5 text-sm xl:px-8",
+                        "border-b px-4 py-2.5 text-body-sm xl:px-8",
                         notice === "maintenance"
                             ? "border-border bg-secondary-container text-on-secondary-container"
                             : "border-primary bg-primary text-primary-foreground",

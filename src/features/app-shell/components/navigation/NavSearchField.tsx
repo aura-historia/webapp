@@ -113,7 +113,7 @@ export function NavSearchField({ variant, onSubmitted, className }: NavSearchFie
                 placeholder={placeholder}
                 className={cn(
                     "h-10 min-w-0 flex-1 border-0 bg-transparent text-ink outline-none placeholder:text-ink-placeholder [&::-webkit-search-cancel-button]:hidden",
-                    variant === "compact" ? "text-sm" : "text-base",
+                    variant === "compact" ? "text-body-sm" : "text-body",
                 )}
             />
             {isMenu ? (

@@ -59,9 +59,7 @@ export function StatePanel({
                     <Icon className="size-[22px]" strokeWidth={error ? 1.8 : 1.7} />
                 </span>
             )}
-            <h2 className="font-serif text-[30px] leading-[1.15] font-normal [&_em]:italic">
-                {title}
-            </h2>
+            <h2 className="font-serif text-title-md font-normal [&_em]:italic">{title}</h2>
             <p className="max-w-[400px] text-body text-ink-secondary">{description}</p>
             {children && (
                 <div className="mt-2 flex flex-wrap justify-center gap-2.5">{children}</div>

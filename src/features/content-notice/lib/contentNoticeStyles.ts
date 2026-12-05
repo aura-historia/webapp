@@ -3,12 +3,11 @@ import { buttonVariants } from "@/components/ui/button.tsx";
 import { textareaVariants } from "@/components/ui/field.tsx";
 
 /** Class names of the content notice form (Redesign, Legal page, "Content notice" rows). */
-export const SECTION_NUMBER_CLASS = "font-mono text-xs tracking-[0.14em] text-brass-ink";
+export const SECTION_NUMBER_CLASS = "font-mono text-eyebrow text-brass-ink";
 
-export const SECTION_TITLE_CLASS =
-    "font-serif text-2xl leading-[1.15] font-normal tracking-[-0.01em] sm:text-[28px]";
+export const SECTION_TITLE_CLASS = "font-serif text-title-sm font-normal sm:text-title-md";
 
-export const HINT_CLASS = "text-xs leading-normal text-ink-muted";
+export const HINT_CLASS = "text-meta text-ink-muted";
 
 /** The notice's description: a taller textarea than the default. */
 export const TEXTAREA_CLASS = cn(

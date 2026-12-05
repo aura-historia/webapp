@@ -1,7 +1,6 @@
 export const MENU_CONTENT_CLASS = "w-60 p-1";
 
 export const MENU_ITEM_CLASS =
-    "flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md px-3 text-sm text-ink focus:bg-surface-sunken focus:text-ink data-highlighted:bg-surface-sunken [&_svg]:text-ink-muted";
+    "flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md px-3 text-body-sm text-ink focus:bg-surface-sunken focus:text-ink data-highlighted:bg-surface-sunken [&_svg]:text-ink-muted";
 
-export const SECTION_HEADING_CLASS =
-    "font-serif text-[30px] leading-[1.12] font-normal [&_em]:italic";
+export const SECTION_HEADING_CLASS = "font-serif text-title-md font-normal [&_em]:italic";

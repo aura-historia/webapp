@@ -18,6 +18,7 @@ const TYPE_STYLES = [
     "wordmark",
     "lead",
     "body-lg",
+    "field",
     "body",
     "body-sm",
     "meta",

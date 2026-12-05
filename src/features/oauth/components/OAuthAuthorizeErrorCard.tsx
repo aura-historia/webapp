@@ -17,10 +17,8 @@ export function OAuthAuthorizeErrorCard({ title, description }: OAuthAuthorizeEr
                 >
                     <TriangleAlert className="size-[18px]" strokeWidth={1.8} />
                 </span>
-                <h1 className="font-serif text-[22px] leading-[1.3] font-normal text-ink">
-                    {title}
-                </h1>
-                <p className="text-sm leading-[1.6] text-ink-secondary">{description}</p>
+                <h1 className="font-serif text-question font-normal text-ink">{title}</h1>
+                <p className="text-body-sm text-ink-secondary">{description}</p>
             </article>
         </OAuthAuthorizePageContainer>
     );

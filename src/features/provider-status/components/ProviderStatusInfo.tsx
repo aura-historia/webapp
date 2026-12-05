@@ -13,7 +13,7 @@ const LINK_CLASS = cn(
     "text-ink underline decoration-line-strong underline-offset-3 transition-colors hover:text-oxblood hover:decoration-oxblood",
     "focus-ring",
 );
-const EYEBROW_CLASS = "font-mono text-label leading-[1.4] text-ink-muted uppercase";
+const EYEBROW_CLASS = "font-mono text-label text-ink-muted uppercase";
 
 type ProviderStatusInfoProps = {
     readonly scope: ProviderStatusScope;
@@ -170,7 +170,7 @@ export function ProviderStatusInfo(props: ProviderStatusInfoProps) {
                                 </span>
                                 <h2
                                     id="provider-status-info-title"
-                                    className="font-serif text-[22px] leading-[1.2] font-normal tracking-[-0.01em]"
+                                    className="font-serif text-question font-normal"
                                 >
                                     {heading}
                                 </h2>
@@ -188,7 +188,7 @@ export function ProviderStatusInfo(props: ProviderStatusInfoProps) {
                             </button>
                         </div>
                         <ProviderStatusFacts {...props} mobile={false} />
-                        <p className="text-meta leading-[1.6] text-ink-muted">
+                        <p className="text-meta text-ink-muted">
                             {t("providerStatus.info.providerQuestion")}{" "}
                             <Link
                                 to="/$lng/content-notice"
@@ -217,7 +217,7 @@ export function ProviderStatusInfo(props: ProviderStatusInfoProps) {
                                 <span className={EYEBROW_CLASS}>
                                     {t("providerStatus.info.eyebrow")}
                                 </span>
-                                <DrawerTitle className="font-serif text-[24px] leading-[1.2] font-normal tracking-[-0.01em] text-ink">
+                                <DrawerTitle className="font-serif text-title-sm font-normal text-ink">
                                     {heading}
                                 </DrawerTitle>
                                 <DrawerDescription className="sr-only">

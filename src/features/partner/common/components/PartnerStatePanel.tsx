@@ -45,7 +45,7 @@ export function PartnerListHeading({
 }) {
     return (
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-            <h2 id={id} className="font-serif text-2xl leading-[1.12] font-normal sm:text-[30px]">
+            <h2 id={id} className="font-serif text-title-sm font-normal sm:text-title-md">
                 {title}
             </h2>
             <span className="font-mono text-label text-ink-muted uppercase">{count}</span>

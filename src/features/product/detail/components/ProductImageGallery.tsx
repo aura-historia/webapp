@@ -403,7 +403,7 @@ export function ProductImageGallery({
                             <span
                                 aria-hidden="true"
                                 data-testid="gallery-counter"
-                                className="absolute bottom-4 left-4 rounded-sm bg-chip-on-image px-2 py-[5px] font-mono text-tag tracking-[0.14em] text-[#170D0E]"
+                                className="absolute bottom-4 left-4 rounded-sm bg-chip-on-image px-2 py-[5px] font-mono text-tag text-[#170D0E]"
                             >
                                 {pad(currentImageIndex + 1)} / {pad(images.length)}
                             </span>
@@ -479,7 +479,7 @@ export function ProductImageGallery({
                                             )}
                                         <span
                                             aria-hidden="true"
-                                            className="absolute inset-0 flex items-center justify-center bg-[rgba(23,13,14,0.62)] font-serif text-[22px] text-[#F4EEE3]"
+                                            className="absolute inset-0 flex items-center justify-center bg-[rgba(23,13,14,0.62)] font-serif text-question text-[#F4EEE3]"
                                         >
                                             +{images.length - lastTileIndex}
                                         </span>

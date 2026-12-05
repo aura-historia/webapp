@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
 const checkboxVariants = cva("checkbox focus-ring", {
     variants: {
         size: {
-            sm: "size-3.5 rounded-[3px] text-[14px]",
-            md: "size-[18px] text-[18px]",
+            sm: "size-3.5 rounded-[3px] text-body-sm",
+            md: "size-[18px] text-body-lg",
         },
     },
     defaultVariants: { size: "md" },
@@ -120,10 +120,7 @@ function CheckboxCard({
                     {label}
                 </span>
                 {description !== undefined && (
-                    <span
-                        id={descriptionId}
-                        className="text-meta leading-[1.55] text-ink-secondary wrap-anywhere"
-                    >
+                    <span id={descriptionId} className="text-meta text-ink-secondary wrap-anywhere">
                         {description}
                     </span>
                 )}

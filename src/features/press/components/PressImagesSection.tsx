@@ -44,7 +44,7 @@ export function PressImagesSection() {
                 >
                     <Image className="size-6" strokeWidth={1.6} />
                 </span>
-                <h3 className="font-serif text-[30px] leading-[1.15] font-normal [&_em]:italic">
+                <h3 className="font-serif text-title-md font-normal [&_em]:italic">
                     <Trans i18nKey="pressPage.images.emptyTitle" components={HEADLINE_COMPONENTS} />
                 </h3>
                 <p className="max-w-[520px] text-body text-ink-secondary">

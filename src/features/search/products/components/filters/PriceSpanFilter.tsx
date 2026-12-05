@@ -61,7 +61,7 @@ export function PriceSpanFilter({ currency }: { readonly currency?: Currency } =
                     value={value === undefined || value === null ? "" : String(value)}
                     onChange={(event) => handleNumericChange(event.target.value, fieldName)}
                     onBlur={sortInputFields}
-                    className="min-w-0 flex-1 bg-transparent text-base text-ink tabular-nums outline-none placeholder:text-ink-placeholder lg:text-sm"
+                    className="min-w-0 flex-1 bg-transparent text-body text-ink tabular-nums outline-none placeholder:text-ink-placeholder lg:text-body-sm"
                 />
             </span>
         </label>

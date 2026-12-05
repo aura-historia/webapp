@@ -52,7 +52,7 @@ export function ComparisonSourcesSection({
                             key={key}
                             className="flex items-center justify-between gap-4 border-b border-line py-3 sm:py-3.5"
                         >
-                            <span className="font-serif text-[19px] leading-[1.2] sm:text-[20px]">
+                            <span className="font-serif text-object-title">
                                 {t(`${ns}.downstream.sources.${key}`)}
                             </span>
                             <span
@@ -75,7 +75,7 @@ export function ComparisonSourcesSection({
                             <span className="flex size-11 items-center justify-center rounded-full bg-surface-sunken text-oxblood">
                                 <Icon className="size-5" strokeWidth={1.6} aria-hidden="true" />
                             </span>
-                            <h3 className="font-serif text-[22px] leading-[1.2] font-normal sm:text-[24px]">
+                            <h3 className="font-serif text-question font-normal sm:text-title-sm">
                                 {t(`${ns}.downstream.cards.${key}.title`)}
                             </h3>
                             <p className="text-body-sm text-ink-secondary">
@@ -122,7 +122,7 @@ export function ComparisonNarrativeSection({
             <ComparisonHeading id={headingId}>
                 <Trans i18nKey={`${ns}.${chapter}.title`} components={HEADLINE_COMPONENTS} />
             </ComparisonHeading>
-            <div className="flex flex-col gap-4 border-t border-ink pt-5 text-base leading-[1.65] sm:gap-5 sm:pt-7 sm:text-body-lg sm:leading-[1.65]">
+            <div className="flex flex-col gap-4 border-t border-ink pt-5 text-body sm:gap-5 sm:pt-7 sm:text-body-lg">
                 <p className="text-ink-secondary">{t(`${ns}.${chapter}.paragraph1`)}</p>
                 <p>{t(`${ns}.${chapter}.paragraph2`)}</p>
             </div>
@@ -161,14 +161,14 @@ export function ComparisonFaqSection({
                     >
                         <span
                             aria-hidden="true"
-                            className="font-mono text-label text-brass-ink sm:row-span-2 sm:pt-1.5 sm:text-eyebrow sm:tracking-[0.14em]"
+                            className="font-mono text-label text-brass-ink sm:row-span-2 sm:pt-1.5 sm:text-eyebrow"
                         >
                             {toNumber(index)}
                         </span>
-                        <h3 className="font-serif text-[21px] leading-[1.28] font-normal sm:text-[24px] sm:leading-[1.25]">
+                        <h3 className="font-serif text-question font-normal sm:text-title-sm">
                             {t(item.questionKey)}
                         </h3>
-                        <p className="max-w-[680px] text-[15px] leading-[1.65] text-ink-secondary sm:text-base">
+                        <p className="max-w-[680px] text-body text-ink-secondary">
                             {t(item.answerKey)}
                         </p>
                     </li>
@@ -199,7 +199,7 @@ export function ComparisonVerdictSection({
                 <ComparisonHeading id="comparison-verdict-heading" size="verdict" onDark>
                     <Trans i18nKey={`${ns}.finalCta.title`} components={HEADLINE_COMPONENTS} />
                 </ComparisonHeading>
-                <p className="max-w-[520px] text-base leading-[1.6] text-on-oxblood-muted sm:text-[17px]">
+                <p className="max-w-[520px] text-body text-on-oxblood-muted sm:text-body-lg">
                     {t(`${ns}.finalCta.description`)}
                 </p>
             </div>

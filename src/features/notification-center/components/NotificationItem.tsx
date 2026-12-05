@@ -47,10 +47,10 @@ export function NotificationItem({
                     <span className="sr-only">{t("notifications.unread")}</span>
                 </span>
             )}
-            <NotificationThumbnail payload={payload} className="size-14 text-[20px]" />
+            <NotificationThumbnail payload={payload} className="size-14 text-object-title" />
 
             <div className="flex min-w-0 flex-col gap-[3px]">
-                <div className="flex min-h-[18px] items-center gap-2 font-mono text-tag leading-[1.2]">
+                <div className="flex min-h-[18px] items-center gap-2 font-mono text-tag">
                     <span
                         className={cn(
                             "min-w-0 flex-1 truncate tracking-[0.14em] uppercase",
@@ -75,7 +75,7 @@ export function NotificationItem({
                         productListingTitleSlugId={payload.productListingTitleSlugId}
                         onClick={open}
                         className={cn(
-                            "line-clamp-2 font-serif text-base leading-[1.25] hover:underline hover:underline-offset-3",
+                            "line-clamp-2 font-serif text-object-title-sm hover:underline hover:underline-offset-3",
                             seen ? "text-ink-secondary" : "font-medium text-ink",
                         )}
                     >
@@ -84,7 +84,7 @@ export function NotificationItem({
                 ) : (
                     <span
                         className={cn(
-                            "line-clamp-2 font-serif text-base leading-[1.25]",
+                            "line-clamp-2 font-serif text-object-title-sm",
                             seen ? "text-ink-secondary" : "font-medium text-ink",
                         )}
                     >

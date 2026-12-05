@@ -137,11 +137,11 @@ export function AdminProductListingDetailPage({
                     </>
                 }
             >
-                <p className="-mt-2 text-sm text-ink-secondary">
+                <p className="-mt-2 text-body-sm text-ink-secondary">
                     {listing.source.name} ·{" "}
-                    <code className="font-mono text-xs break-all">{listing.sourceListingId}</code>
+                    <code className="font-mono text-meta break-all">{listing.sourceListingId}</code>
                 </p>
-                <p className="flex gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-meta leading-normal text-ink-secondary">
+                <p className="flex gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-meta text-ink-secondary">
                     <StatusDot tone="brass" className="mt-[5px] size-2" />
                     {t("adminProductListings.detail.correctionsNote")}
                 </p>
@@ -205,7 +205,7 @@ function AdminProductListingRecordPanel({
             value: (
                 <>
                     {listing.source.name}
-                    <span className="block font-mono text-[11px] break-all text-ink-secondary">
+                    <span className="block font-mono text-meta break-all text-ink-secondary">
                         {listing.source.listingSourceId} · {listing.source.slugId}
                     </span>
                 </>
@@ -224,7 +224,7 @@ function AdminProductListingRecordPanel({
             value: listing.saleObservation ? (
                 <>
                     <UtcDateTime value={listing.saleObservation.observedAt} />
-                    <span className="block font-mono text-[11px] break-all text-ink-secondary">
+                    <span className="block font-mono text-meta break-all text-ink-secondary">
                         {listing.saleObservation.fxRateId}
                     </span>
                 </>

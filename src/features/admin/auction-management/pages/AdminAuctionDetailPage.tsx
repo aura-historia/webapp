@@ -162,9 +162,7 @@ function AdminAuctionUpdateForm({
                         role="alert"
                         className="flex flex-col gap-3 rounded-md bg-surface-raised p-4 shadow-[inset_0_0_0_1.5px_var(--oxblood)]"
                     >
-                        <p className="text-sm leading-normal">
-                            {t("adminAuctions.errors.changedElsewhere")}
-                        </p>
+                        <p className="text-body-sm">{t("adminAuctions.errors.changedElsewhere")}</p>
                         <Button
                             onClick={() => void reloadLatest()}
                             variant="secondary"

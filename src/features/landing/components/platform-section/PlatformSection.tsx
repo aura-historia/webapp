@@ -39,7 +39,7 @@ function FeatureCard({ feature, demo, className }: FeatureCardProps) {
                 <span className="font-mono text-legend text-brass-ink uppercase sm:text-kicker">
                     {t(`landingPage.platform.${feature}.kicker`)}
                 </span>
-                <h3 className="font-serif text-2xl leading-[1.15] font-normal sm:text-title-md">
+                <h3 className="font-serif text-title-sm font-normal sm:text-title-md">
                     {t(`landingPage.platform.${feature}.title`)}
                 </h3>
                 <p className="text-body-sm text-ink-secondary">
@@ -83,7 +83,7 @@ export function PlatformSection() {
                         />
                     }
                 />
-                <p className="max-w-[420px] text-base leading-relaxed text-ink-secondary sm:text-[17px]">
+                <p className="max-w-[420px] text-body text-ink-secondary sm:text-body-lg">
                     {t("landingPage.platform.intro")}
                 </p>
             </div>
@@ -98,7 +98,7 @@ export function PlatformSection() {
                         <span className="font-mono text-legend text-brass uppercase sm:text-kicker">
                             {t("landingPage.platform.agent.kicker")}
                         </span>
-                        <h3 className="font-serif text-[28px] leading-[1.12] font-normal sm:text-title-lg">
+                        <h3 className="font-serif text-title-lg font-normal">
                             {t("landingPage.platform.agent.title")}
                         </h3>
                         <p className="text-body text-ink-secondary">
@@ -130,7 +130,7 @@ export function PlatformSection() {
                         <span className="font-mono text-legend text-brass-ink uppercase sm:text-kicker">
                             {t("landingPage.platform.marketWatch.kicker")}
                         </span>
-                        <h3 className="font-serif text-[28px] leading-[1.12] font-normal sm:text-title-lg">
+                        <h3 className="font-serif text-title-lg font-normal">
                             {t("landingPage.platform.marketWatch.title")}
                         </h3>
                         <p className="max-w-[460px] text-body text-ink-secondary">

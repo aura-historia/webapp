@@ -80,13 +80,13 @@ export function AdminUserPicker({
                     }}
                 >
                     <span className="flex min-w-0 flex-col gap-0.5">
-                        <span className="text-sm font-medium break-words">{name}</span>
+                        <span className="text-body-sm font-medium break-words">{name}</span>
                         {name !== selected.email && (
-                            <span className="text-xs break-all text-ink-secondary">
+                            <span className="text-meta break-all text-ink-secondary">
                                 {selected.email}
                             </span>
                         )}
-                        <code className="font-mono text-[11px] break-all text-ink-secondary">
+                        <code className="font-mono text-meta break-all text-ink-secondary">
                             {selected.userId}
                         </code>
                     </span>

@@ -112,14 +112,17 @@ export function AdminAuctionCreatePage({ language }: { readonly language: string
                                 setSourceAuctionId(event.currentTarget.value);
                                 setSourceAuctionIdError(undefined);
                             }}
-                            className={cn(inputVariants({ ground: "raised" }), "font-mono text-sm")}
+                            className={cn(
+                                inputVariants({ ground: "raised" }),
+                                "font-mono text-body-sm",
+                            )}
                         />
                     </FormField>
                     {conflictingKey && (
                         <p
                             id="auction-duplicate"
                             role="alert"
-                            className="flex flex-wrap items-center gap-2 text-sm leading-normal text-oxblood"
+                            className="flex flex-wrap items-center gap-2 text-body-sm text-oxblood"
                         >
                             <CircleAlert
                                 aria-hidden="true"

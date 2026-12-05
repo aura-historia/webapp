@@ -10,12 +10,11 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils.ts";
 
 /** The serif page title of an app page: 40px on phones, fluid up to 68px. */
-export const PAGE_TITLE_CLASS =
-    "font-serif text-display-section leading-[1.04] sm:leading-[1.02] [&_em]:italic";
+export const PAGE_TITLE_CLASS = "font-serif text-display-section [&_em]:italic";
 
 /** The quiet "back" link above a page's header (an arrow and where it goes). */
 export const BACK_LINK_CLASS = cn(
-    "inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-xs text-sm text-ink-secondary transition-colors hover:text-ink",
+    "inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-xs text-body-sm text-ink-secondary transition-colors hover:text-ink",
     "focus-ring",
 );
 

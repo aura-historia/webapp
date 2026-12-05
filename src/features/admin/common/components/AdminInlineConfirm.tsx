@@ -46,7 +46,7 @@ export function AdminInlineConfirm({
                 className,
             )}
         >
-            <p className="text-sm leading-normal">{message}</p>
+            <p className="text-body-sm">{message}</p>
             {error && (
                 <p role="alert" className="text-meta text-oxblood">
                     {error}

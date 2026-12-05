@@ -40,11 +40,11 @@ export function LegalMarkdownPage({ titleKey, localeMap }: MarkdownPageProps) {
                 <p className="font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow">
                     {t("legal.eyebrow")}
                 </p>
-                <h1 className="font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] text-ink sm:text-display-section">
+                <h1 className="font-serif text-display-section font-normal text-ink">
                     {t(titleKey)}
                 </h1>
                 {intro && (
-                    <div className="max-w-[760px] font-sans text-[17px] leading-[1.55] text-ink-secondary sm:text-lead [&_a]:underline [&_a]:decoration-line-strong [&_a]:underline-offset-3">
+                    <div className="max-w-[760px] font-sans text-lead text-ink-secondary [&_a]:underline [&_a]:decoration-line-strong [&_a]:underline-offset-3">
                         <Markdown>{intro}</Markdown>
                     </div>
                 )}
@@ -88,7 +88,7 @@ export function LegalMarkdownPage({ titleKey, localeMap }: MarkdownPageProps) {
                     className={cn(
                         "flex max-w-[720px] min-w-0 flex-col gap-4 font-sans text-body text-ink-secondary lg:col-start-2",
                         // The closing italic paragraph of every document is its status date.
-                        "[&>p:last-child]:border-t [&>p:last-child]:border-line-subtle [&>p:last-child]:pt-4 [&>p:last-child]:font-mono [&>p:last-child]:text-kicker [&>p:last-child]:tracking-[0.14em] [&>p:last-child]:text-ink-muted [&>p:last-child]:uppercase [&>p:last-child_em]:not-italic",
+                        "[&>p:last-child]:border-t [&>p:last-child]:border-line-subtle [&>p:last-child]:pt-4 [&>p:last-child]:font-mono [&>p:last-child]:text-kicker [&>p:last-child]:text-ink-muted [&>p:last-child]:uppercase [&>p:last-child_em]:not-italic",
                         "[&>hr+p:last-child]:border-t-0 [&>hr+p:last-child]:pt-0",
                     )}
                 >
@@ -101,7 +101,7 @@ export function LegalMarkdownPage({ titleKey, localeMap }: MarkdownPageProps) {
 
 function HeadingNumber({ children }: { readonly children: ReactNode }) {
     return (
-        <span className="flex-none font-mono text-[11px] tracking-[0.14em] text-brass-ink sm:text-[12px]">
+        <span className="flex-none font-mono text-label text-brass-ink sm:text-eyebrow">
             {children}
         </span>
     );
@@ -122,7 +122,7 @@ const MARKDOWN_COMPONENTS: Components = {
                 {...props}
                 id={anchor.id}
                 className={cn(
-                    "mb-1 flex scroll-mt-24 items-baseline gap-3 font-serif text-title-md text-ink sm:mb-2 sm:text-title-lg sm:tracking-[-0.01em]",
+                    "mb-1 flex scroll-mt-24 items-baseline gap-3 font-serif text-title-lg text-ink sm:mb-2",
                     className,
                 )}
             >
@@ -137,7 +137,7 @@ const MARKDOWN_COMPONENTS: Components = {
             <h3
                 {...props}
                 className={cn(
-                    "mt-2 flex items-baseline gap-3 font-serif text-[22px] leading-[1.2] font-normal text-ink",
+                    "mt-2 flex items-baseline gap-3 font-serif text-question font-normal text-ink",
                     className,
                 )}
             >
@@ -180,7 +180,7 @@ const MARKDOWN_COMPONENTS: Components = {
         <blockquote
             {...props}
             className={cn(
-                "rounded-panel bg-surface-raised p-5 text-body-sm leading-[1.7] text-ink shadow-ring sm:p-6",
+                "rounded-panel bg-surface-raised p-5 text-body-sm text-ink shadow-ring sm:p-6",
                 className,
             )}
         />

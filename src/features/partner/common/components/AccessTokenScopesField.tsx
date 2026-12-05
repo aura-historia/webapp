@@ -73,10 +73,10 @@ export function AccessTokenScopesField({
 
     return (
         <fieldset className="group/scopes grid min-w-0 gap-3" disabled={disabled}>
-            <legend className="mb-1.5 text-sm font-medium">
+            <legend className="mb-1.5 text-body-sm font-medium">
                 {t("partnerAccessTokens.create.fields.scopes")}
             </legend>
-            <p className="text-sm text-ink-muted">
+            <p className="text-body-sm text-ink-muted">
                 {t("partnerAccessTokens.create.fields.scopesHint")}
             </p>
 
@@ -91,7 +91,7 @@ export function AccessTokenScopesField({
                     />
                     <label
                         htmlFor={masterId}
-                        className="min-w-0 flex-1 cursor-pointer text-sm font-medium group-disabled/scopes:cursor-not-allowed"
+                        className="min-w-0 flex-1 cursor-pointer text-body-sm font-medium group-disabled/scopes:cursor-not-allowed"
                     >
                         {t("partnerAccessTokens.scopeSelection.selectAll")}
                     </label>
@@ -180,13 +180,13 @@ export function AccessTokenScopesField({
                                         <div className="grid min-w-0 gap-1">
                                             <label
                                                 htmlFor={inputId}
-                                                className="cursor-pointer text-sm font-medium leading-snug group-disabled/scopes:cursor-not-allowed"
+                                                className="cursor-pointer text-body-sm font-medium group-disabled/scopes:cursor-not-allowed"
                                             >
                                                 {t(ACCESS_TOKEN_SCOPE_METADATA[scope].label)}
                                             </label>
                                             <p
                                                 id={descriptionId}
-                                                className="text-xs text-ink-muted"
+                                                className="text-meta text-ink-muted"
                                             >
                                                 {t(ACCESS_TOKEN_SCOPE_METADATA[scope].description)}
                                             </p>

@@ -59,7 +59,7 @@ export function SaveSearchButton({
                 isFloating
                     ? "size-12 rounded-pill shadow-menu"
                     : cn(
-                          "gap-2 rounded-pill px-4 text-sm font-medium",
+                          "gap-2 rounded-pill px-4 text-body-sm font-medium",
                           size === "sm" ? "h-10" : "h-11 px-5",
                       ),
                 "focus-ring",

@@ -134,10 +134,10 @@ function ListingSourceDescription({ source }: { readonly source: AdminListingSou
     const { t } = useTranslation();
     return (
         <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="text-sm font-medium break-words">{source.name}</span>
-            <span className="text-xs text-ink-secondary">
+            <span className="text-body-sm font-medium break-words">{source.name}</span>
+            <span className="text-meta text-ink-secondary">
                 {t("adminAuctions.sourceSearch.operatedBy", { name: source.operator.name })} ·{" "}
-                <code className="font-mono text-[11px] break-all">
+                <code className="font-mono text-meta break-all">
                     {source.listingSourceId} · {source.listingSourceSlugId}
                 </code>
             </span>

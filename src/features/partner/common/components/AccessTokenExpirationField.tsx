@@ -172,11 +172,11 @@ export function AccessTokenExpirationField({
                     </Button>
                 )}
             </div>
-            <p id={hintId} className="text-sm text-muted-foreground">
+            <p id={hintId} className="text-body-sm text-muted-foreground">
                 {t("partnerAccessTokens.create.fields.expirationHint")}
             </p>
             {fieldState.error && (
-                <p id={errorId} className="text-sm text-destructive">
+                <p id={errorId} className="text-body-sm text-destructive">
                     {fieldState.error.message}
                 </p>
             )}

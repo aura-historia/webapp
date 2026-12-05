@@ -115,7 +115,7 @@ function MisusePanel() {
                                 <X className="size-[11px]" strokeWidth={2.6} />
                             </span>
                         </div>
-                        <p className="text-body-sm leading-normal text-ink-secondary">
+                        <p className="text-body-sm text-ink-secondary">
                             {t(`pressPage.logo.misuse.${misuse}`)}
                         </p>
                     </li>

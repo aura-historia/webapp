@@ -52,16 +52,14 @@ export function SectionHeading({
                 id={id}
                 className={cn(
                     "font-serif font-normal text-balance [&_em]:italic",
-                    size === "section"
-                        ? "text-[38px] leading-[1.04] tracking-[-0.02em] sm:text-display-section"
-                        : "text-[36px] leading-[1.04] tracking-[-0.02em] sm:text-[clamp(36px,3.8vw,56px)]",
+                    size === "section" ? "text-display-section" : "text-display-section",
                     onInk && "[&_em]:text-brass-light",
                 )}
             >
                 {title}
             </h2>
             {intro && (
-                <p className="max-w-[540px] text-base leading-relaxed text-pretty text-ink-secondary sm:text-body-lg">
+                <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {intro}
                 </p>
             )}

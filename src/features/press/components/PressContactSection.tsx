@@ -35,7 +35,7 @@ export function PressContactSection() {
                     </p>
                     <h2
                         id="press-contact-heading"
-                        className="font-serif text-[38px] leading-[1.04] font-normal tracking-[-0.02em] text-balance sm:text-display-section [&_em]:text-brass-light [&_em]:italic"
+                        className="font-serif text-display-section font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
                     >
                         <Trans i18nKey="pressPage.contact.title" components={HEADLINE_COMPONENTS} />
                     </h2>
@@ -47,7 +47,7 @@ export function PressContactSection() {
                             ref={emailRef}
                             href={`mailto:${CONTACT_EMAIL}`}
                             className={cn(
-                                "inline-flex min-h-11 min-w-0 flex-1 items-center font-serif text-xl [overflow-wrap:anywhere] underline-offset-4 hover:underline sm:text-[26px]",
+                                "inline-flex min-h-11 min-w-0 flex-1 items-center font-serif text-object-title [overflow-wrap:anywhere] underline-offset-4 hover:underline sm:text-title-md",
                                 "focus-ring",
                             )}
                         >

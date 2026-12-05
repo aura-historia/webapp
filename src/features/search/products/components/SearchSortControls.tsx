@@ -83,11 +83,11 @@ export function SearchSortControls({
                         PILL_CLASS,
                         "focus-ring",
                         isCompact
-                            ? "min-w-0 flex-1 text-base data-[size=default]:h-11"
-                            : "text-sm data-[size=default]:h-10",
+                            ? "min-w-0 flex-1 text-body data-[size=default]:h-11"
+                            : "text-body-sm data-[size=default]:h-10",
                     )}
                 >
-                    <span className="shrink-0 pt-px font-mono text-legend leading-none font-normal whitespace-nowrap text-ink-muted uppercase">
+                    <span className="shrink-0 pt-px font-mono text-legend font-normal whitespace-nowrap text-ink-muted uppercase">
                         {t("search.sortMode.sortBy")}
                     </span>
                     <span className="min-w-0 flex-1 truncate text-left leading-none">
@@ -104,7 +104,7 @@ export function SearchSortControls({
                         <SelectItem
                             key={field}
                             value={field}
-                            className="min-h-11 cursor-pointer rounded-md px-2.5 pr-9 text-sm text-ink focus:bg-surface-sunken focus:text-ink data-[state=checked]:font-medium [&_svg:not([class*='text-'])]:text-oxblood"
+                            className="min-h-11 cursor-pointer rounded-md px-2.5 pr-9 text-body-sm text-ink focus:bg-surface-sunken focus:text-ink data-[state=checked]:font-medium [&_svg:not([class*='text-'])]:text-oxblood"
                         >
                             {t(getSortModeFieldLabel(field))}
                         </SelectItem>
@@ -113,7 +113,7 @@ export function SearchSortControls({
                         <SelectItem
                             value="DISTANCE"
                             disabled={!distance.enabled}
-                            className="min-h-11 cursor-pointer rounded-md px-2.5 pr-9 text-sm text-ink focus:bg-surface-sunken focus:text-ink data-[state=checked]:font-medium [&_svg:not([class*='text-'])]:text-oxblood"
+                            className="min-h-11 cursor-pointer rounded-md px-2.5 pr-9 text-body-sm text-ink focus:bg-surface-sunken focus:text-ink data-[state=checked]:font-medium [&_svg:not([class*='text-'])]:text-oxblood"
                         >
                             {t("search.sortMode.distance")}
                         </SelectItem>
@@ -125,7 +125,7 @@ export function SearchSortControls({
                 onClick={() => onChange({ ...sortMode, order: isDescending ? "ASC" : "DESC" })}
                 aria-label={switchLabel}
                 className={cn(
-                    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 text-sm font-medium text-ink",
+                    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 text-body-sm font-medium text-ink",
                     PILL_CLASS,
                     isCompact ? "size-11" : "h-10 px-3.5",
                     "focus-ring",

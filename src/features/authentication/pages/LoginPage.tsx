@@ -30,7 +30,7 @@ export function LoginPage({ step, onStepChange, onComplete, locale, redirect }: 
                     <p className="font-mono text-kicker text-brass-ink uppercase">
                         {t("auth.page.eyebrow")}
                     </p>
-                    <p className="font-serif text-[26px] leading-[1.15] tracking-[-0.01em] [&_em]:text-brass-light [&_em]:italic">
+                    <p className="font-serif text-title-md [&_em]:text-brass-light [&_em]:italic">
                         <Trans i18nKey="auth.page.heading" components={HEADLINE_COMPONENTS} />
                     </p>
                 </div>
@@ -42,12 +42,10 @@ export function LoginPage({ step, onStepChange, onComplete, locale, redirect }: 
                         <p className="font-mono text-eyebrow text-brass-ink uppercase">
                             {t("auth.page.eyebrow")}
                         </p>
-                        <p className="font-serif text-[clamp(40px,3.9vw,56px)] leading-[1.04] tracking-[-0.02em] text-ink [&_em]:italic">
+                        <p className="font-serif text-display-section text-ink [&_em]:italic">
                             <Trans i18nKey="auth.page.heading" components={HEADLINE_COMPONENTS} />
                         </p>
-                        <p className="text-[17px] leading-[1.6] text-ink-secondary">
-                            {t("auth.page.lead")}
-                        </p>
+                        <p className="text-body-lg text-ink-secondary">{t("auth.page.lead")}</p>
                     </div>
                 </aside>
 

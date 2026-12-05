@@ -104,7 +104,7 @@ export function MultiSelect({
                         onBlur={() => setOpen(false)}
                         onFocus={() => setOpen(true)}
                         placeholder={placeholder}
-                        className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-placeholder lg:text-sm"
+                        className="min-w-0 flex-1 bg-transparent text-body text-ink outline-none placeholder:text-ink-placeholder lg:text-body-sm"
                     />
                 </PopoverPrimitive.Anchor>
                 {/* Portalled so scroll areas (the wizard step, the filter sidebar) cannot clip it

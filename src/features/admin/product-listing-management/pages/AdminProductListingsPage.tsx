@@ -457,7 +457,7 @@ function AdminProductListingRow({
                     })}
                 />
                 <AdminCell head={t("adminProductListings.fields.sourceListingId")}>
-                    <code className="truncate font-mono text-xs text-ink-secondary">
+                    <code className="truncate font-mono text-meta text-ink-secondary">
                         {listing.sourceListingId}
                     </code>
                 </AdminCell>

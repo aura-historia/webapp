@@ -37,10 +37,10 @@ export function OAuthListingSourceSelection({
                 {t("oauth.authorize.listingSources.title")}
             </legend>
             <div className="mt-1.5 flex flex-col gap-1">
-                <p className="text-meta leading-[1.6] text-ink-secondary">
+                <p className="text-meta text-ink-secondary">
                     {t("oauth.authorize.listingSources.description")}
                 </p>
-                {hint && <p className="text-meta leading-[1.6] font-medium text-ink">{hint}</p>}
+                {hint && <p className="text-meta font-medium text-ink">{hint}</p>}
             </div>
             <div className="flex flex-col gap-2">
                 {listingSources.map((shop) => {
@@ -64,13 +64,10 @@ export function OAuthListingSourceSelection({
                                 aria-labelledby={labelId}
                             />
                             <span className="flex min-w-0 flex-col gap-0.5">
-                                <span
-                                    id={labelId}
-                                    className="text-[15px] leading-[1.4] font-medium text-ink"
-                                >
+                                <span id={labelId} className="text-body font-medium text-ink">
                                     {shop.name}
                                 </span>
-                                <code className="font-mono text-xs leading-[1.4] break-all text-ink-muted">
+                                <code className="font-mono text-meta break-all text-ink-muted">
                                     {shop.listingSourceId}
                                 </code>
                             </span>

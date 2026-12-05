@@ -15,7 +15,7 @@ import { MemberAvatar } from "./MemberAvatar.tsx";
 import type { NavigationViewer } from "./useNavigationViewer.ts";
 
 const ITEM_CLASS =
-    "flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 text-sm text-ink focus:bg-surface-sunken focus:text-ink data-highlighted:bg-surface-sunken";
+    "flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 text-body-sm text-ink focus:bg-surface-sunken focus:text-ink data-highlighted:bg-surface-sunken";
 
 interface AccountMenuProps {
     readonly viewer: NavigationViewer;
@@ -65,7 +65,7 @@ export function AccountMenu({ viewer, size }: AccountMenuProps) {
                 <MemberAvatar
                     initials={viewer.initials}
                     ring={size === "lg"}
-                    className={size === "lg" ? "size-9 text-xs" : undefined}
+                    className={size === "lg" ? "size-9 text-meta" : undefined}
                 />
                 <ChevronDown aria-hidden="true" className="size-3.5" strokeWidth={2} />
             </DropdownMenuTrigger>
@@ -76,10 +76,12 @@ export function AccountMenu({ viewer, size }: AccountMenuProps) {
                 className="w-72 p-2"
             >
                 <div className="mb-1.5 flex items-center gap-3 border-b border-line-subtle px-2.5 pt-3 pb-3.5">
-                    <MemberAvatar initials={viewer.initials} className="size-10 text-[13px]" />
+                    <MemberAvatar initials={viewer.initials} className="size-10 text-meta" />
                     <div className="flex min-w-0 flex-col gap-0.5">
                         {viewer.name && (
-                            <span className="truncate text-sm font-semibold">{viewer.name}</span>
+                            <span className="truncate text-body-sm font-semibold">
+                                {viewer.name}
+                            </span>
                         )}
                         {viewer.email && (
                             <span className="truncate text-meta text-ink-muted">

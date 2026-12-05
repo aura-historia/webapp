@@ -39,7 +39,7 @@ const buttonStyles = cva(
             size: {
                 xs: "h-9 px-3.5 text-meta",
                 sm: "h-10 px-4 text-meta",
-                md: "h-11 px-5 text-sm",
+                md: "h-11 px-5 text-body-sm",
                 lg: "h-12 px-6 text-button",
                 xl: "h-[50px] px-6 text-button",
             },

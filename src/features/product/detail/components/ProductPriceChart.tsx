@@ -20,8 +20,20 @@ import Chart from "react-apexcharts";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const HEADING_ID = "product-price-history-title";
+/**
+ * ApexCharts draws its axis labels as SVG text and needs a concrete size, so the labels read the
+ * `tag` type style from the stylesheet. The chart renders on the client only.
+ */
+function tagTypeSize(): string {
+    if (typeof document === "undefined") return "0.625rem";
+    const size = getComputedStyle(document.documentElement).getPropertyValue("--text-tag").trim();
+    return size || "0.625rem";
+}
+
 const AXIS_FONT = {
-    fontSize: "10px",
+    get fontSize() {
+        return tagTypeSize();
+    },
     fontWeight: 400,
     fontFamily: '"Geist Mono Variable", "Geist Mono", ui-monospace, monospace',
 };
@@ -102,7 +114,7 @@ function ChartNotes({
     return (
         <div
             className={cn(
-                "flex max-w-[760px] flex-col gap-2 border-t border-line-subtle pt-4 text-meta leading-[1.5] text-ink-muted",
+                "flex max-w-[760px] flex-col gap-2 border-t border-line-subtle pt-4 text-meta text-ink-muted",
                 className,
             )}
         >
@@ -508,7 +520,7 @@ export function ProductPriceChart({
                                     aria-pressed={selected}
                                     onClick={() => handleZoom(timeRange.days)}
                                     className={cn(
-                                        "h-9 min-w-0 flex-1 cursor-pointer rounded-pill px-2.5 font-mono text-label tracking-[0.06em] sm:h-8 sm:min-w-10 sm:flex-none sm:tracking-[0.08em]",
+                                        "h-9 min-w-0 flex-1 cursor-pointer rounded-pill px-2.5 font-mono text-label sm:h-8 sm:min-w-10 sm:flex-none",
                                         "focus-ring",
                                         selected
                                             ? "bg-oxblood text-on-oxblood"

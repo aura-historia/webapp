@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils.ts";
 import { Spinner } from "@/components/ui/spinner.tsx";
 
 const CTA_BASE = cn(
-    "mt-auto flex h-13 w-full cursor-pointer items-center justify-center rounded-pill text-base transition-opacity disabled:cursor-default disabled:opacity-35 sm:h-12 sm:text-[15px]",
+    "mt-auto flex h-13 w-full cursor-pointer items-center justify-center rounded-pill text-body transition-opacity disabled:cursor-default disabled:opacity-35 sm:h-12",
     "focus-ring",
 );
 const CTA_PRIMARY = "bg-surface font-medium text-ink hover:opacity-90";
@@ -136,7 +136,7 @@ interface IntervalToggleProps {
 function IntervalToggle({ value, onChange }: IntervalToggleProps) {
     const { t } = useTranslation();
     const optionClass = cn(
-        "inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-pill px-[18px] text-sm transition-colors sm:flex-none",
+        "inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-pill px-[18px] text-body-sm transition-colors sm:flex-none",
         "focus-ring",
     );
 
@@ -304,14 +304,14 @@ export default function PricingSection() {
                                             className={cn(
                                                 "font-serif leading-none",
                                                 hasLongPrice
-                                                    ? "text-[clamp(2.125rem,11vw,2.5rem)] sm:text-[3rem] lg:text-[clamp(2.25rem,0.5rem_+_2.85vw,3rem)]"
-                                                    : "text-[clamp(2.25rem,16vw,3.25rem)] sm:text-[clamp(3rem,1rem_+_3.45vw,4rem)]",
+                                                    ? "text-title-lg"
+                                                    : "text-display-section",
                                             )}
                                         >
                                             {price.current}
                                         </span>
                                         {price.regular && (
-                                            <s className="font-serif text-[22px] text-ink-muted">
+                                            <s className="font-serif text-question text-ink-muted">
                                                 <span className="sr-only">
                                                     {t("landingPage.pricing.regularPrice")}{" "}
                                                 </span>
@@ -324,7 +324,7 @@ export default function PricingSection() {
                                     </span>
                                 </div>
 
-                                <ul className="flex flex-col gap-3 text-body-sm leading-[1.45] text-ink-secondary">
+                                <ul className="flex flex-col gap-3 text-body-sm text-ink-secondary">
                                     {tier.features.map((feature) => (
                                         <li
                                             key={feature.key}

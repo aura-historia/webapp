@@ -43,7 +43,7 @@ export function AdminProductListingImagesField({
     return (
         <>
             {images.fields.length === 0 ? (
-                <p className="text-sm text-ink-muted italic">
+                <p className="text-body-sm text-ink-muted italic">
                     {t("adminProductListings.edit.noImages")}
                 </p>
             ) : (
@@ -63,7 +63,7 @@ export function AdminProductListingImagesField({
                             >
                                 <span
                                     aria-hidden="true"
-                                    className="text-center font-serif text-base text-brass-ink"
+                                    className="text-center font-serif text-object-title-sm text-brass-ink"
                                 >
                                     {position}
                                 </span>
@@ -116,7 +116,7 @@ export function AdminProductListingImagesField({
                                     aria-describedby={error ? errorId : undefined}
                                     className={cn(
                                         inputVariants({ ground: "raised" }),
-                                        "h-10 px-2.5 font-mono text-xs",
+                                        "h-10 px-2.5 font-mono text-meta",
                                     )}
                                     {...form.register(`images.${index}.url`)}
                                 />

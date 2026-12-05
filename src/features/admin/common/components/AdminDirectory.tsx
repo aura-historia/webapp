@@ -40,7 +40,7 @@ import { LoadMoreButton } from "@/components/common/LoadMoreButton.tsx";
  */
 
 const PILL_TRIGGER_CLASS = cn(
-    "inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-pill px-4 text-sm whitespace-nowrap hover:shadow-[inset_0_0_0_1px_var(--ink)]",
+    "inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-pill px-4 text-body-sm whitespace-nowrap hover:shadow-[inset_0_0_0_1px_var(--ink)]",
     "focus-ring",
 );
 
@@ -115,7 +115,7 @@ export function AdminToolbar({
                             placeholder={search.label}
                             onChange={(event) => search.onChange(event.target.value)}
                             className={cn(
-                                "h-11 w-full min-w-0 rounded-pill border-0 bg-surface-raised pr-3.5 pl-[42px] text-[15px] text-ink shadow-field placeholder:text-ink-placeholder pointer-coarse:text-base",
+                                "h-11 w-full min-w-0 rounded-pill border-0 bg-surface-raised pr-3.5 pl-[42px] text-body text-ink shadow-field placeholder:text-ink-placeholder pointer-coarse:text-field",
                                 "focus-ring",
                             )}
                         />
@@ -146,7 +146,7 @@ export function AdminToolbar({
                                     : "adminCommon.filters.title",
                             )}
                         {panelCount > 0 && (
-                            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-pill bg-oxblood px-1.5 text-[11px] text-on-oxblood tabular-nums">
+                            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-pill bg-oxblood px-1.5 text-meta text-on-oxblood tabular-nums">
                                 {panelCount}
                             </span>
                         )}
@@ -283,7 +283,7 @@ export function AdminQuickMulti({
 
 const MENU_CLASS = "min-w-52 rounded-lg p-1.5";
 const MENU_ITEM_CLASS =
-    "min-h-10 cursor-pointer rounded-md text-sm focus:bg-surface-sunken data-highlighted:bg-surface-sunken [&_svg]:text-oxblood";
+    "min-h-10 cursor-pointer rounded-md text-body-sm focus:bg-surface-sunken data-highlighted:bg-surface-sunken [&_svg]:text-oxblood";
 
 // ─── Filter panel and fields ────────────────────────────────────────────────
 
@@ -368,7 +368,7 @@ export function AdminTextField({
                 inputMode={inputMode}
                 maxLength={maxLength}
                 onChange={(event) => onChange(event.target.value)}
-                className={cn(mono && "font-mono text-[13px]")}
+                className={cn(mono && "font-mono text-meta")}
             />
         </Field>
     );
@@ -420,7 +420,7 @@ const fromItemValue = (value: string) => (value === EMPTY_VALUE ? "" : value);
 /** Styled menu shared by every admin select (design-system popover: raised, menu shadow). */
 export const ADMIN_SELECT_CONTENT_CLASS = "z-[70] max-h-80 min-w-48 p-1";
 export const ADMIN_SELECT_ITEM_CLASS =
-    "min-h-11 cursor-pointer rounded-md px-2.5 pr-9 text-sm text-ink focus:bg-surface-sunken focus:text-ink data-[state=checked]:font-medium [&_svg:not([class*='text-'])]:text-oxblood";
+    "min-h-11 cursor-pointer rounded-md px-2.5 pr-9 text-body-sm text-ink focus:bg-surface-sunken focus:text-ink data-[state=checked]:font-medium [&_svg:not([class*='text-'])]:text-oxblood";
 
 /** The bare styled select (field look), for custom labels. Options may use "" for "none". */
 export function AdminSelect({
@@ -458,7 +458,7 @@ export function AdminSelect({
                 aria-invalid={invalid ? true : undefined}
                 aria-describedby={describedBy}
                 className={cn(
-                    "h-11 w-full min-w-0 cursor-pointer rounded-md border-0 bg-surface px-3 text-[15px] text-ink shadow-field pointer-coarse:text-base focus-visible:ring-0 aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] data-[size=default]:h-11 dark:bg-surface [&_svg:not([class*='text-'])]:text-ink-muted",
+                    "h-11 w-full min-w-0 cursor-pointer rounded-md border-0 bg-surface px-3 text-body text-ink shadow-field pointer-coarse:text-field focus-visible:ring-0 aria-invalid:shadow-[inset_0_0_0_1.5px_var(--oxblood)] data-[size=default]:h-11 dark:bg-surface [&_svg:not([class*='text-'])]:text-ink-muted",
                     "focus-ring",
                     raised && "bg-surface-raised dark:bg-surface-raised",
                     className,
@@ -520,7 +520,7 @@ export function AdminDateRangeField({
                     aria-invalid={error ? true : undefined}
                     aria-describedby={error ? errorId : undefined}
                     onChange={(event) => onFromChange(event.target.value)}
-                    className={cn(inputVariants(), "px-2.5 text-sm tabular-nums")}
+                    className={cn(inputVariants(), "px-2.5 text-body-sm tabular-nums")}
                 />
                 <input
                     type="date"
@@ -529,7 +529,7 @@ export function AdminDateRangeField({
                     aria-invalid={error ? true : undefined}
                     aria-describedby={error ? errorId : undefined}
                     onChange={(event) => onUntilChange(event.target.value)}
-                    className={cn(inputVariants(), "px-2.5 text-sm tabular-nums")}
+                    className={cn(inputVariants(), "px-2.5 text-body-sm tabular-nums")}
                 />
             </div>
             {error && (
@@ -806,7 +806,7 @@ export function AdminPrimaryCell({
                 <span
                     className={cn(
                         "truncate font-medium",
-                        titleMono ? "font-mono text-sm" : "text-[15px]",
+                        titleMono ? "font-mono text-body-sm" : "text-body",
                         titleMuted && "font-normal text-ink-muted italic",
                     )}
                 >
@@ -816,7 +816,7 @@ export function AdminPrimaryCell({
                     <span
                         className={cn(
                             "truncate text-ink-secondary",
-                            subMono ? "font-mono text-[11px]" : "text-meta",
+                            subMono ? "font-mono text-meta" : "text-meta",
                         )}
                     >
                         {sub}
@@ -838,7 +838,7 @@ export function AdminCell({
     readonly className?: string;
 }) {
     return (
-        <span className={cn("flex min-w-0 items-center gap-2 text-sm", className)}>
+        <span className={cn("flex min-w-0 items-center gap-2 text-body-sm", className)}>
             <span className="font-mono text-legend text-ink-muted uppercase lg:sr-only">
                 {head}
             </span>
@@ -925,7 +925,7 @@ export function AdminLoadMore({
                 />
             )}
             {!failed && !more && (
-                <output className="flex items-center gap-2.5 text-sm text-ink-secondary">
+                <output className="flex items-center gap-2.5 text-body-sm text-ink-secondary">
                     <span
                         aria-hidden="true"
                         className="inline-flex size-[22px] items-center justify-center rounded-pill bg-oxblood text-on-oxblood"

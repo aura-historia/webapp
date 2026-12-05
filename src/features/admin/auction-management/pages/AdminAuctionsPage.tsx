@@ -414,7 +414,7 @@ function AdminAuctionRow({
                     subMono
                 />
                 <AdminCell head={t("adminAuctions.fields.source")}>
-                    <code className="truncate font-mono text-xs text-ink-secondary">
+                    <code className="truncate font-mono text-meta text-ink-secondary">
                         {auction.listingSourceId}
                     </code>
                 </AdminCell>

@@ -40,7 +40,7 @@ type PendingAction = "suspend" | "unsuspend" | "sessions" | "revoke-all" | `revo
 type Block = "suspension" | "sessions" | "tokens";
 
 const BLOCK_CLASS = "flex flex-col gap-3 border-t border-line-subtle pt-5";
-const BLOCK_TITLE_CLASS = "text-[15px] font-semibold";
+const BLOCK_TITLE_CLASS = "text-body font-semibold";
 
 /**
  * The security part of the account dialog (board "Admin · User account"): suspension with its
@@ -255,7 +255,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                     />
                     <span
                         id={`${reasonId}-hint`}
-                        className="flex justify-between gap-3 text-xs leading-[1.45] text-ink-muted"
+                        className="flex justify-between gap-3 text-meta text-ink-muted"
                     >
                         <span>{t("adminUsers.security.suspension.reasonHint")}</span>
                         <span className="shrink-0 tabular-nums">
@@ -382,7 +382,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                         role="alert"
                         className="flex flex-wrap items-center justify-between gap-3.5 rounded-md bg-surface px-4 py-3.5 shadow-ring"
                     >
-                        <span className="flex gap-2.5 text-sm leading-normal text-oxblood">
+                        <span className="flex gap-2.5 text-body-sm text-oxblood">
                             <CircleAlert
                                 aria-hidden="true"
                                 className="mt-0.5 size-4 shrink-0"
@@ -400,7 +400,7 @@ export function AdminUserSecurityControls({ userId }: { readonly userId: string 
                     </div>
                 )}
                 {tokenPages.data && credentialCount === 0 && (
-                    <p className="text-sm text-ink-secondary">
+                    <p className="text-body-sm text-ink-secondary">
                         {t("adminUsers.security.tokens.none")}
                     </p>
                 )}

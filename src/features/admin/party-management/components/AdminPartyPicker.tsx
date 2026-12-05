@@ -56,7 +56,7 @@ export function AdminPartyPicker({
                     <EntityDescription
                         name={selected.name}
                         meta={
-                            <code className="font-mono text-[11px]">
+                            <code className="font-mono text-meta">
                                 {selected.partyId} · {selected.partySlugId}
                             </code>
                         }

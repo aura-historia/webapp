@@ -95,7 +95,7 @@ export function AdminPartnershipDetailDialog({
             )}
             {partnershipId && !detailQuery.data && detailQuery.error && (
                 <div className="flex flex-wrap items-center justify-between gap-3.5">
-                    <AdminErrorLine message={detailQuery.error.message} className="text-sm" />
+                    <AdminErrorLine message={detailQuery.error.message} className="text-body-sm" />
                     <Button onClick={() => detailQuery.refetch()} variant="secondary" size="sm">
                         <span className="text-box-cap">{t("adminCommon.retry")}</span>
                     </Button>
@@ -208,7 +208,7 @@ function InsetHeader({
     const { t, i18n } = useTranslation();
     return (
         <div className="flex flex-col gap-1">
-            <h3 id={id} className={cn(ADMIN_SECTION_TITLE_CLASS, "text-[22px]")}>
+            <h3 id={id} className={cn(ADMIN_SECTION_TITLE_CLASS, "text-question")}>
                 {title}
             </h3>
             <p className="font-mono text-legend text-ink-muted uppercase">
@@ -279,7 +279,7 @@ function ReferenceRows({
                         />
                     ) : (
                         <>
-                            <code className="min-w-0 truncate font-mono text-xs text-ink-secondary">
+                            <code className="min-w-0 truncate font-mono text-meta text-ink-secondary">
                                 {id}
                             </code>
                             <Button
@@ -394,7 +394,7 @@ function IdField({
                     onChange={(event) => onChange(event.target.value)}
                     className={cn(
                         inputVariants({ ground: "raised" }),
-                        "w-auto min-w-[10rem] flex-1 font-mono text-[13px]",
+                        "w-auto min-w-[10rem] flex-1 font-mono text-meta",
                     )}
                 />
                 {children}
@@ -569,7 +569,7 @@ function SourcesInset({ partnership }: { readonly partnership: AdminPartnershipD
     } else if (source && matches) {
         checkResult = (
             <div className="flex flex-col gap-2.5 rounded-md bg-surface-raised px-3.5 py-3 shadow-ring">
-                <output className="flex gap-2 text-meta leading-normal">
+                <output className="flex gap-2 text-meta">
                     <span
                         aria-hidden="true"
                         className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-pill bg-ink text-surface"
@@ -606,10 +606,7 @@ function SourcesInset({ partnership }: { readonly partnership: AdminPartnershipD
         );
     } else if (source) {
         checkResult = (
-            <p
-                role="alert"
-                className="flex items-start gap-2 text-meta leading-normal text-oxblood"
-            >
+            <p role="alert" className="flex items-start gap-2 text-meta text-oxblood">
                 <CircleAlert
                     aria-hidden="true"
                     className="mt-0.5 size-[15px] shrink-0"
@@ -699,7 +696,7 @@ function DissolveBlock({
         );
     return (
         <div className="flex flex-wrap items-center justify-between gap-3.5 rounded-md p-5 shadow-[inset_0_0_0_1px_var(--oxblood)]">
-            <h3 className={cn(ADMIN_SECTION_TITLE_CLASS, "text-[22px] text-oxblood")}>
+            <h3 className={cn(ADMIN_SECTION_TITLE_CLASS, "text-question text-oxblood")}>
                 {t("adminPartnerships.dissolution.title")}
             </h3>
             <Button

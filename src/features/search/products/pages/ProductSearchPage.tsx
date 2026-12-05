@@ -123,7 +123,7 @@ export function ProductSearchPage({ searchArgs }: ProductSearchPageProps) {
                                     />
                                 </div>
                             </div>
-                            <h1 className="font-serif text-[32px] leading-[1.08] font-normal tracking-[-0.02em] wrap-break-word sm:text-[clamp(34px,3.4vw,48px)] sm:leading-[1.06] [&_em]:italic">
+                            <h1 className="font-serif text-title-lg font-normal wrap-break-word [&_em]:italic">
                                 <Trans
                                     i18nKey={
                                         searchArgs.q
@@ -172,7 +172,7 @@ export function ProductSearchPage({ searchArgs }: ProductSearchPageProps) {
                                 aria-expanded={filtersOpen}
                                 aria-controls={drawerId}
                                 className={cn(
-                                    "inline-flex h-10 cursor-pointer items-center gap-2 rounded-pill px-4 text-sm font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] lg:hidden",
+                                    "inline-flex h-10 cursor-pointer items-center gap-2 rounded-pill px-4 text-body-sm font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] lg:hidden",
                                     "focus-ring",
                                 )}
                             >
@@ -183,7 +183,7 @@ export function ProductSearchPage({ searchArgs }: ProductSearchPageProps) {
                                 />
                                 {t("search.filters")}
                                 {filterCount > 0 && (
-                                    <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-pill bg-oxblood px-[5px] font-mono text-[10px] text-on-oxblood">
+                                    <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-pill bg-oxblood px-[5px] font-mono text-meta text-on-oxblood">
                                         {filterCount}
                                     </span>
                                 )}

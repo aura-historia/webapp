@@ -11,14 +11,11 @@ export function ProductSectionHeading({
     return (
         <div className="flex min-w-0 flex-col gap-2.5 sm:gap-3">
             {eyebrow && (
-                <span className="font-mono text-kicker leading-[1.4] text-brass-ink uppercase sm:text-eyebrow">
+                <span className="font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow">
                     {eyebrow}
                 </span>
             )}
-            <h2
-                id={id}
-                className="font-serif text-title-md font-normal sm:text-[32px] sm:leading-[1.1] sm:tracking-[-0.01em]"
-            >
+            <h2 id={id} className="font-serif text-title-md font-normal sm:text-stat">
                 {title}
             </h2>
         </div>

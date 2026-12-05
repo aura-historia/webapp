@@ -107,7 +107,7 @@ export function TagInput({
                         }
                     }}
                     placeholder={placeholder}
-                    className="h-8 min-w-[180px] flex-1 border-0 bg-transparent px-1.5 text-[15px] text-ink outline-none placeholder:text-ink-placeholder pointer-coarse:text-base"
+                    className="h-8 min-w-[180px] flex-1 border-0 bg-transparent px-1.5 text-body text-ink outline-none placeholder:text-ink-placeholder pointer-coarse:text-field"
                 />
             </div>
             {/* Always mounted, so the message is announced when it appears while focus stays in the field. */}

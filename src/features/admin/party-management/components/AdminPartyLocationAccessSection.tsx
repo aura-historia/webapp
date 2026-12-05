@@ -91,7 +91,7 @@ export function AdminPartyLocationAccessSection({ party }: { readonly party: Par
             </h2>
             {setGrant.error && !confirming && <AdminErrorLine message={setGrant.error.message} />}
             {result && (
-                <output className="block text-sm text-ink-secondary">
+                <output className="block text-body-sm text-ink-secondary">
                     {t(
                         result.granted
                             ? "adminParties.locationAccess.granted"
@@ -110,7 +110,7 @@ export function AdminPartyLocationAccessSection({ party }: { readonly party: Par
             />
 
             <div className={cn(ADMIN_PANEL_CLASS, "flex flex-col gap-4 p-5 sm:p-[22px]")}>
-                <h3 className="text-[15px] font-semibold">
+                <h3 className="text-body font-semibold">
                     {t("adminParties.locationAccess.cardTitle")}
                 </h3>
                 <AdminUserPicker
@@ -154,7 +154,7 @@ export function AdminPartyLocationAccessSection({ party }: { readonly party: Par
                 onConfirm={submit}
             >
                 {action && (
-                    <p className="font-mono text-xs break-all text-ink-muted">
+                    <p className="font-mono text-meta break-all text-ink-muted">
                         {action.user.userId}
                     </p>
                 )}
@@ -187,7 +187,7 @@ function PartyLocationManagerList({
     } else if (managersQuery.error) {
         content = (
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3.5">
-                <AdminErrorLine message={managersQuery.error.message} className="text-sm" />
+                <AdminErrorLine message={managersQuery.error.message} className="text-body-sm" />
                 <Button onClick={() => managersQuery.refetch()} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </Button>
@@ -195,7 +195,7 @@ function PartyLocationManagerList({
         );
     } else if (managers.length === 0) {
         content = (
-            <p className="border-t border-line pt-3.5 text-sm text-ink-muted">
+            <p className="border-t border-line pt-3.5 text-body-sm text-ink-muted">
                 {t("adminParties.locationAccess.empty")}
             </p>
         );
@@ -245,11 +245,11 @@ function PartyLocationManagerItem({
     return (
         <li className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-line-subtle py-3.5">
             <div className="flex min-w-0 flex-col gap-1">
-                <p className="text-[15px] font-medium break-words">{name}</p>
+                <p className="text-body font-medium break-words">{name}</p>
                 {name !== manager.email && (
                     <p className="text-meta break-all text-ink-secondary">{manager.email}</p>
                 )}
-                <code className="font-mono text-[11px] break-all text-ink-muted">
+                <code className="font-mono text-meta break-all text-ink-muted">
                     {manager.userId}
                 </code>
             </div>
@@ -299,7 +299,7 @@ function SelectedUserAccess({
 
     if (accessQuery.isPending) {
         return (
-            <output className="block text-sm text-ink-secondary">
+            <output className="block text-body-sm text-ink-secondary">
                 {t("adminParties.locationAccess.state.checking")}
             </output>
         );
@@ -307,7 +307,7 @@ function SelectedUserAccess({
     if (accessQuery.error) {
         return (
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <AdminErrorLine message={accessQuery.error.message} className="text-sm" />
+                <AdminErrorLine message={accessQuery.error.message} className="text-body-sm" />
                 <Button onClick={() => accessQuery.refetch()} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </Button>
@@ -325,7 +325,7 @@ function SelectedUserAccess({
 
     return (
         <>
-            <output className="block text-sm leading-normal text-ink-secondary">
+            <output className="block text-body-sm text-ink-secondary">
                 {t(`adminParties.locationAccess.status.${statusKey}`)}
             </output>
             {hasExplicitGrant ? (

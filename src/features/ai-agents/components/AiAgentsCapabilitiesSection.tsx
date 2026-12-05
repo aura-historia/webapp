@@ -56,7 +56,7 @@ export function AiAgentsCapabilitiesSection() {
                                 {group.items.map((item) => (
                                     <li
                                         key={item}
-                                        className="grid grid-cols-[14px_minmax(0,1fr)] items-baseline gap-2.5 border-t border-line py-[13px] text-body leading-[1.55]"
+                                        className="grid grid-cols-[14px_minmax(0,1fr)] items-baseline gap-2.5 border-t border-line py-[13px] text-body"
                                     >
                                         <span
                                             aria-hidden="true"
@@ -90,7 +90,7 @@ export function AiAgentsCapabilitiesSection() {
                             key={request.id}
                             className="flex min-h-[168px] flex-col justify-between gap-5 rounded-card bg-surface-raised p-6 shadow-ring"
                         >
-                            <p className="font-serif text-[21px] leading-[1.3]">
+                            <p className="font-serif text-question">
                                 {t("aiAgentsPage.capabilities.examples.quoted", {
                                     text: t(
                                         `aiAgentsPage.capabilities.examples.items.${request.id}`,

@@ -14,7 +14,7 @@ export function MemberAvatar({ initials, ring = false, className }: MemberAvatar
         <span
             aria-hidden="true"
             className={cn(
-                "inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-oxblood text-[11px] text-on-oxblood select-none",
+                "inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-oxblood text-meta text-on-oxblood select-none",
                 ring && "shadow-[0_0_0_1px_rgba(184,147,90,0.6)]",
                 className,
             )}

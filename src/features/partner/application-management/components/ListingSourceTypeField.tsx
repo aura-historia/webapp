@@ -39,7 +39,7 @@ export function ListingSourceTypeField({
         <fieldset className="grid min-w-0 gap-2">
             <legend
                 data-error={Boolean(error)}
-                className="mb-2 text-sm font-medium leading-none text-ink data-[error=true]:text-oxblood"
+                className="mb-2 text-body-sm font-medium text-ink data-[error=true]:text-oxblood"
             >
                 {t("partnerApplications.proposals.listingSourceType")}
             </legend>
@@ -72,16 +72,10 @@ export function ListingSourceTypeField({
                                 className="mt-px"
                             />
                             <span className="grid min-w-0 flex-1 gap-1">
-                                <span
-                                    id={titleId}
-                                    className="text-sm font-medium leading-snug text-ink"
-                                >
+                                <span id={titleId} className="text-body-sm font-medium text-ink">
                                     {t(`listingSourceTypes.${sourceType}`)}
                                 </span>
-                                <span
-                                    id={descriptionId}
-                                    className="text-xs leading-normal text-ink-muted"
-                                >
+                                <span id={descriptionId} className="text-meta text-ink-muted">
                                     {t(`listingSourceTypes.descriptions.${sourceType}`)}
                                 </span>
                             </span>

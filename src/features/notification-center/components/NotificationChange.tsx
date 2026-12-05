@@ -70,7 +70,7 @@ export function NotificationChange({
                 <p
                     className={cn(
                         "text-ink-secondary [&_em]:font-serif [&_em]:text-ink",
-                        large ? "text-body-sm [&_em]:text-base" : "text-meta [&_em]:text-sm",
+                        large ? "text-body-sm [&_em]:text-body" : "text-meta [&_em]:text-body-sm",
                     )}
                 >
                     <Trans
@@ -135,7 +135,7 @@ export function NotificationChange({
                 <s
                     className={cn(
                         "text-ink-muted decoration-1",
-                        large && "font-serif text-[17px] leading-[1.1] sm:text-[20px]",
+                        large && "font-serif text-object-title-sm sm:text-object-title",
                     )}
                 >
                     {parts.from}
@@ -144,15 +144,13 @@ export function NotificationChange({
                 <span
                     className={cn(
                         "text-ink",
-                        large
-                            ? "font-serif text-[22px] leading-[1.1] sm:text-[28px]"
-                            : "font-semibold",
+                        large ? "font-serif text-question sm:text-title-md" : "font-semibold",
                     )}
                 >
                     {parts.to}
                 </span>
                 {delta && (
-                    <span className="rounded-pill bg-surface-sunken px-2 py-1 font-mono text-[11px] leading-none tracking-[0.06em] text-ink-secondary">
+                    <span className="rounded-pill bg-surface-sunken px-2 py-1 font-mono text-label text-ink-secondary">
                         {delta}
                     </span>
                 )}

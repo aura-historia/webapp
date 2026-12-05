@@ -258,7 +258,7 @@ function SearchResultCardComponent({
                 >
                     <h3
                         id={titleId}
-                        className="line-clamp-2 font-serif text-[15px] leading-[1.25] font-normal group-hover:underline group-hover:underline-offset-3 sm:text-[17px]"
+                        className="line-clamp-2 font-serif text-object-title-sm font-normal group-hover:underline group-hover:underline-offset-3"
                     >
                         {title}
                     </h3>
@@ -283,7 +283,7 @@ function SearchResultCardComponent({
                         {/* A range may wrap after its dash rather than overflow a narrow card. */}
                         <strong
                             className={cn(
-                                "text-sm leading-[1.2] font-semibold sm:text-price",
+                                "text-body-sm font-semibold sm:text-price",
                                 product.price?.type === "RANGE"
                                     ? "text-balance sm:text-right"
                                     : "whitespace-nowrap",
