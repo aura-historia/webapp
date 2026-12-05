@@ -172,10 +172,11 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
             ],
         };
     },
-    beforeLoad: async ({ location }) => {
-        // `/$lng` sets the router's i18n instance to the URL's language; every page lives under it.
-        if (!getLanguageFromPathname(location.pathname) && isLocalizedAppPath(location.pathname)) {
-            const locale = await getPreferredLocale();
+    beforeLoad: async ({ location, context: { i18n } }) => {
+        let locale = getLanguageFromPathname(location.pathname);
+
+        if (!locale && isLocalizedAppPath(location.pathname)) {
+            locale = await getPreferredLocale();
             throw redirect({
                 href: localizeHref(location.href, locale),
                 replace: true,
@@ -183,6 +184,11 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
             });
         }
 
+        // Before the server calls below, so an error page still renders in the URL's language.
+        // `i18n` is this request's instance on the server (#1410).
+        if (locale && i18n.language !== locale) {
+            await i18n.changeLanguage(locale);
+        }
         const serverPreferences = await getServerPreferences();
         const initialPreferences: Partial<UserPreferences> = {
             ...serverPreferences,
