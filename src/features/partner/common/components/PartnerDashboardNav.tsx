@@ -65,7 +65,7 @@ function useActiveSection(): Section {
     const pathname = useRouterState({ select: (state) => state.location.pathname });
     const lng = pathname.split("/")[1] ?? "";
     const normalized = pathname.replace(/\/$/, "");
-    const active = [...SECTIONS].reverse().find((section) => {
+    const active = SECTIONS.findLast((section) => {
         const path = section.to.replace("$lng", lng);
         return section.exact
             ? normalized === path

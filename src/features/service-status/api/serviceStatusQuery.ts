@@ -29,22 +29,42 @@ type ProbeRequest = (options: {
     cache: RequestCache;
 }) => Promise<{ response?: Response }>;
 
-async function probe(request: ProbeRequest, signal: AbortSignal): Promise<ServiceProbe> {
+/**
+ * Aborts when the query is cancelled or the probe times out. `AbortSignal.any` needs Safari 17.4,
+ * above the browser floor in docs/web-platform-guidelines.md, so older browsers wire it by hand.
+ */
+function probeSignal(signal: AbortSignal): { signal: AbortSignal; release: () => void } {
+    if (typeof AbortSignal.any === "function") {
+        return {
+            signal: AbortSignal.any([signal, AbortSignal.timeout(SERVICE_PROBE_TIMEOUT_MS)]),
+            release: () => {},
+        };
+    }
     const controller = new AbortController();
     const abort = () => controller.abort();
     const timeout = setTimeout(abort, SERVICE_PROBE_TIMEOUT_MS);
     signal.addEventListener("abort", abort);
+    return {
+        signal: controller.signal,
+        release: () => {
+            clearTimeout(timeout);
+            signal.removeEventListener("abort", abort);
+        },
+    };
+}
+
+async function probe(request: ProbeRequest, signal: AbortSignal): Promise<ServiceProbe> {
+    const abort = probeSignal(signal);
     const startedAt = performance.now();
     try {
         // The generated client resolves network failures and aborts with no response.
-        const { response } = await request({ signal: controller.signal, cache: "no-store" });
+        const { response } = await request({ signal: abort.signal, cache: "no-store" });
         return {
             httpStatus: response?.status ?? null,
             latencyMs: Math.round(performance.now() - startedAt),
         };
     } finally {
-        clearTimeout(timeout);
-        signal.removeEventListener("abort", abort);
+        abort.release();
     }
 }
 

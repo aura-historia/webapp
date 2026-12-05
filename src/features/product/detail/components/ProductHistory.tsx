@@ -120,17 +120,14 @@ export function ProductHistory({ history, displayCurrency }: ProductHistoryProps
                 emptyState(t("product.history.noEvents"))
             ) : (
                 <Timeline className="max-h-[500px] overflow-y-auto [scrollbar-width:thin]">
-                    {filteredEvents
-                        .slice()
-                        .reverse()
-                        .map((event) => (
-                            <ProductEventHistory
-                                key={event.eventId}
-                                event={event}
-                                filter={activeFilter}
-                                displayCurrency={displayCurrency}
-                            />
-                        ))}
+                    {filteredEvents.toReversed().map((event) => (
+                        <ProductEventHistory
+                            key={event.eventId}
+                            event={event}
+                            filter={activeFilter}
+                            displayCurrency={displayCurrency}
+                        />
+                    ))}
                 </Timeline>
             )}
         </section>

@@ -82,7 +82,9 @@ export function groupNotificationsByDay(
         let group: NotificationDayGroup = "earlier";
         if (day === today) group = "today";
         else if (day >= weekStart) group = "thisWeek";
-        groups.set(group, [...(groups.get(group) ?? []), notification]);
+        const bucket = groups.get(group);
+        if (bucket) bucket.push(notification);
+        else groups.set(group, [notification]);
     }
 
     return (["today", "thisWeek", "earlier"] as const)

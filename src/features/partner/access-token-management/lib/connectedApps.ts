@@ -50,7 +50,7 @@ export function sortConnectedApps(
     displayName: (app: ConnectedApp) => string,
     locale: string,
 ): ConnectedApp[] {
-    return [...apps].sort((first, second) =>
+    return apps.toSorted((first, second) =>
         displayName(first).localeCompare(displayName(second), locale),
     );
 }
