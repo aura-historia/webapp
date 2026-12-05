@@ -7,20 +7,18 @@ import type { AdminHistoryDayData, AdminHistoryRangeData } from "@/client";
  * A day missing from `days` was not recorded. It is a gap, never zero: nothing is backfilled.
  */
 
-/** A UTC calendar day, `YYYY-MM-DD`. */
-export type AdminCalendarDay = string;
-
 export type AdminHistoryDay<Figures> = Figures & {
-    readonly day: AdminCalendarDay;
+    /** UTC calendar day, `YYYY-MM-DD`. */
+    readonly day: string;
     /** When the day was recorded; levels include changes up to then. */
     readonly asOf: Date;
 };
 
 export type AdminHistory<Figures> = {
-    /** First day of the range. */
-    readonly from: AdminCalendarDay;
-    /** Last day of the range: the day before the read's UTC day. */
-    readonly to: AdminCalendarDay;
+    /** First day of the range, `YYYY-MM-DD` (UTC). */
+    readonly from: string;
+    /** Last day of the range, `YYYY-MM-DD`: the day before the read's UTC day. */
+    readonly to: string;
     /** The recorded days among them, oldest first. */
     readonly days: readonly AdminHistoryDay<Figures>[];
 };
@@ -29,7 +27,7 @@ const DAY_MS = 86_400_000;
 const CALENDAR_DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /** Milliseconds of the start of a UTC calendar day, or `NaN` for anything else. */
-export function dayStart(day: AdminCalendarDay): number {
+export function dayStart(day: string): number {
     const match = CALENDAR_DAY.exec(day);
     if (!match) return Number.NaN;
     const time = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
@@ -37,12 +35,12 @@ export function dayStart(day: AdminCalendarDay): number {
     return new Date(time).toISOString().slice(0, 10) === day ? time : Number.NaN;
 }
 
-export function dayAfter(day: AdminCalendarDay, offset = 1): AdminCalendarDay {
+export function dayAfter(day: string, offset = 1): string {
     return new Date(dayStart(day) + offset * DAY_MS).toISOString().slice(0, 10);
 }
 
 /** Days from `from` to `to`, both included. */
-export function daysBetween(from: AdminCalendarDay, to: AdminCalendarDay): number {
+export function daysBetween(from: string, to: string): number {
     return Math.round((dayStart(to) - dayStart(from)) / DAY_MS) + 1;
 }
 

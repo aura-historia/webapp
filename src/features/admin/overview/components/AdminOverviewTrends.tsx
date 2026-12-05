@@ -76,7 +76,7 @@ export function AdminOverviewTrends({
     periods.forEach((period, index) => {
         if (period.days.length) return;
         const previous = gaps.at(-1);
-        if (previous && previous.end === index - 1) previous.end = index;
+        if (previous?.end === index - 1) previous.end = index;
         else gaps.push({ start: index, end: index });
     });
 
@@ -115,15 +115,16 @@ export function AdminOverviewTrends({
                             });
                             const known = days.map((entry) => entry[trend.id]);
                             const firstValue = known[0];
-                            const lastValue = known[known.length - 1];
+                            const lastValue = known.at(-1) ?? firstValue;
                             const sum = known.reduce((total, value) => total + value, 0);
                             let value: string;
                             let detail: string;
                             if (trend.kind === "level") {
                                 const delta = lastValue - firstValue;
+                                const sign = delta >= 0 ? "+" : "−";
                                 value =
                                     known.length > 1
-                                        ? `${delta >= 0 ? "+" : "−"}${format.count(Math.abs(delta))}`
+                                        ? `${sign}${format.count(Math.abs(delta))}`
                                         : format.count(lastValue);
                                 detail =
                                     known.length > 1

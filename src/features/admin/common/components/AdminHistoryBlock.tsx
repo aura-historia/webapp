@@ -10,7 +10,6 @@ import {
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import {
-    type AdminCalendarDay,
     type AdminHistory,
     type AdminHistoryDay,
     dayAfter,
@@ -96,10 +95,10 @@ export type AdminHistoryFigure<Figures> = {
 type HistoryFormat = {
     readonly value: (kind: AdminHistoryKind, value: number | undefined) => string;
     readonly axis: (kind: AdminHistoryKind, value: number, step: number) => string;
-    readonly day: (day: AdminCalendarDay) => string;
-    readonly dayLong: (day: AdminCalendarDay) => string;
-    readonly month: (day: AdminCalendarDay) => string;
-    readonly monthShort: (day: AdminCalendarDay) => string;
+    readonly day: (day: string) => string;
+    readonly dayLong: (day: string) => string;
+    readonly month: (day: string) => string;
+    readonly monthShort: (day: string) => string;
     readonly recordedAt: (asOf: Date) => string;
 };
 
@@ -122,7 +121,7 @@ function useHistoryFormat(language: string, format: StatisticsFormat): HistoryFo
             notation: "compact",
             maximumFractionDigits: 1,
         });
-        const at = (value: AdminCalendarDay) => new Date(dayStart(value));
+        const at = (value: string) => new Date(dayStart(value));
         return {
             value: (kind, value) => {
                 if (value === undefined) return "—";
@@ -280,10 +279,9 @@ function Segmented<Value extends string | number>({
     readonly onChange: (value: Value) => void;
 }) {
     return (
-        <div
-            role="group"
+        <fieldset
             aria-label={label}
-            className="flex w-full gap-[3px] rounded-pill bg-surface-sunken p-[3px] md:w-auto"
+            className="flex w-full min-w-0 gap-[3px] rounded-pill bg-surface-sunken p-[3px] md:w-auto"
         >
             {options.map((option) => {
                 const pressed = option.value === value;
@@ -316,7 +314,7 @@ function Segmented<Value extends string | number>({
                     </button>
                 );
             })}
-        </div>
+        </fieldset>
     );
 }
 
@@ -336,49 +334,70 @@ function readout(
 ): { readonly value: string; readonly note: string; readonly late: boolean } {
     const { period, point } = entry;
     if (point.value === undefined) {
-        let missing: string;
-        if (period.days.length === 0) {
-            missing =
-                group === "day"
-                    ? t("adminStatistics.history.notRecorded")
-                    : t("adminStatistics.history.nothingRecorded");
-        } else if (figure.runStatus) {
-            missing =
-                group === "day"
-                    ? t("adminStatistics.history.runs.NONE")
-                    : t("adminStatistics.history.runs.nonePeriod");
-        } else {
-            missing = t("adminStatistics.history.noValue");
-        }
-        return { value: "—", note: missing, late: false };
-    }
-    const notes: string[] = [];
-    const level = figure.kind === "level" || figure.kind === "share";
-    if (group !== "day" && level && point.day) {
-        notes.push(t("adminStatistics.history.onDay", { day: f.day(point.day.day) }));
-    }
-    if (group !== "day" && figure.kind === "daily") {
-        notes.push(t("adminStatistics.history.averagePerDay"));
+        return { value: "—", note: missingNote(period, figure, group, t), late: false };
     }
     if (group !== "day") {
-        notes.push(
-            t("adminStatistics.history.recordedOf", {
-                count: period.length,
-                recorded: point.recorded,
-            }),
-        );
+        return {
+            value: f.value(figure.kind, point.value),
+            note: periodNote(entry, figure, f, t),
+            late: false,
+        };
     }
-    if (group === "day" && figure.runStatus && point.day) {
-        const status = figure.runStatus(point.day as never);
+    const notes: string[] = [];
+    const day = point.day;
+    if (figure.runStatus && day) {
+        const status = figure.runStatus(day as never);
         notes.push(t(`adminStatistics.history.runs.${status ?? "NONE"}`));
     }
-    const late = group === "day" && Boolean(point.day && isAdminHistoryDayLate(point.day));
-    if (late && point.day) {
-        notes.push(
-            t("adminStatistics.history.recordedLate", { time: f.recordedAt(point.day.asOf) }),
-        );
+    const late = Boolean(day && isAdminHistoryDayLate(day));
+    if (late && day) {
+        notes.push(t("adminStatistics.history.recordedLate", { time: f.recordedAt(day.asOf) }));
     }
     return { value: f.value(figure.kind, point.value), note: notes.join(" · "), late };
+}
+
+/** Why a period has no value: not recorded at all, no run, or no figure. */
+function missingNote(
+    period: AdminHistoryPeriod<unknown>,
+    figure: AdminHistoryFigure<never>,
+    group: AdminHistoryGroup,
+    t: TFunction,
+): string {
+    if (period.days.length === 0) {
+        return group === "day"
+            ? t("adminStatistics.history.notRecorded")
+            : t("adminStatistics.history.nothingRecorded");
+    }
+    if (figure.runStatus) {
+        return group === "day"
+            ? t("adminStatistics.history.runs.NONE")
+            : t("adminStatistics.history.runs.nonePeriod");
+    }
+    return t("adminStatistics.history.noValue");
+}
+
+/** The note of a week or month that has a value. */
+function periodNote(
+    { period, point }: ChartPoint,
+    figure: AdminHistoryFigure<never>,
+    f: HistoryFormat,
+    t: TFunction,
+): string {
+    const notes: string[] = [];
+    const level = figure.kind === "level" || figure.kind === "share";
+    if (level && point.day) {
+        notes.push(t("adminStatistics.history.onDay", { day: f.day(point.day.day) }));
+    }
+    if (figure.kind === "daily") {
+        notes.push(t("adminStatistics.history.averagePerDay"));
+    }
+    notes.push(
+        t("adminStatistics.history.recordedOf", {
+            count: period.length,
+            recorded: point.recorded,
+        }),
+    );
+    return notes.join(" · ");
 }
 
 /** Each status differs in shape as well as colour: an interrupted run is a half-height cell. */
@@ -399,12 +418,14 @@ function RunStrip<Figures>({
 }) {
     const { t } = useTranslation();
     const recorded = new Map(history.days.map((day) => [day.day, day]));
-    const cells: { day: AdminCalendarDay; tone: keyof typeof RUN_TONES }[] = [];
+    const cells: { day: string; tone: keyof typeof RUN_TONES }[] = [];
     for (let day = history.from; dayStart(day) <= dayStart(history.to); day = dayAfter(day)) {
         const entry = recorded.get(day);
         cells.push({ day, tone: entry ? (status(entry) ?? "NONE") : "MISSING" });
     }
-    const gap = cells.length > 90 ? "gap-0" : cells.length > 30 ? "gap-px" : "gap-0.5";
+    let gap = "gap-0.5";
+    if (cells.length > 90) gap = "gap-0";
+    else if (cells.length > 30) gap = "gap-px";
     return (
         <div className="flex flex-col gap-2 pt-1.5">
             <span aria-hidden="true" className={cn("flex h-3.5 items-end", gap)}>
@@ -483,7 +504,7 @@ function HistoryChart<Figures>({
         // Only days that were not recorded; a recorded day can lack a figure (no run that day).
         if (entry.period.days.length > 0) return;
         const previous = gaps.at(-1);
-        if (previous && previous.end === index - 1) previous.end = index;
+        if (previous?.end === index - 1) previous.end = index;
         else gaps.push({ start: index, end: index });
     });
 
@@ -572,7 +593,9 @@ function HistoryChart<Figures>({
                     aria-valuemin={0}
                     aria-valuemax={count - 1}
                     aria-valuenow={cursor}
-                    aria-valuetext={`${period}: ${text.value}${text.note ? `, ${text.note}` : ""}`}
+                    aria-valuetext={[`${period}: ${text.value}`, text.note]
+                        .filter(Boolean)
+                        .join(", ")}
                     onKeyDown={onKeyDown}
                     onPointerMove={onPointer}
                     onPointerDown={onPointer}
@@ -682,11 +705,7 @@ function HistoryChart<Figures>({
                             key={index}
                             className={cn(
                                 "absolute top-2 font-mono text-[10px] tracking-[0.08em] whitespace-nowrap text-ink-muted uppercase",
-                                position === 0
-                                    ? "-translate-x-[20%]"
-                                    : position === labels.length - 1
-                                      ? "-translate-x-[80%]"
-                                      : "-translate-x-1/2",
+                                axisLabelShift(position, labels.length),
                                 // Phones keep the first, middle and last label.
                                 position !== 0 &&
                                     position !== labels.length - 1 &&
@@ -733,6 +752,21 @@ function HistoryChart<Figures>({
     );
 }
 
+/** The value column's heading: weeks and months sum flows and average daily figures. */
+function valueHeading(kind: AdminHistoryFigure<never>["kind"], group: AdminHistoryGroup) {
+    if (group === "day") return "value";
+    if (kind === "flow") return "sum";
+    if (kind === "daily") return "average";
+    return "value";
+}
+
+/** Keeps the first and last axis label inside the chart. */
+function axisLabelShift(position: number, count: number): string {
+    if (position === 0) return "-translate-x-[20%]";
+    if (position === count - 1) return "-translate-x-[80%]";
+    return "-translate-x-1/2";
+}
+
 function HistoryTable<Figures>({
     figure,
     entries,
@@ -748,11 +782,10 @@ function HistoryTable<Figures>({
     const captionId = useId();
     const rows = [...entries].reverse();
     return (
-        <div
-            role="region"
+        <section
             aria-label={t("adminStatistics.history.table.label", { figure: figure.title })}
             // biome-ignore lint/a11y/noNoninteractiveTabindex: the scrolling table must be reachable by keyboard.
-            tabIndex={0}
+            tabIndex={0} // NOSONAR: the scrolling table must be reachable by keyboard.
             className="max-h-[420px] overflow-auto border-t border-line focus-ring"
         >
             <table className="w-full border-separate border-spacing-0">
@@ -764,7 +797,7 @@ function HistoryTable<Figures>({
                         {[
                             t(`adminStatistics.history.table.period.${group}`),
                             t(
-                                `adminStatistics.history.table.value.${figure.kind === "flow" && group !== "day" ? "sum" : figure.kind === "daily" && group !== "day" ? "average" : "value"}`,
+                                `adminStatistics.history.table.value.${valueHeading(figure.kind, group)}`,
                             ),
                             t("adminStatistics.history.table.recorded"),
                         ].map((heading, index) => (
@@ -833,7 +866,7 @@ function HistoryTable<Figures>({
                     })}
                 </tbody>
             </table>
-        </div>
+        </section>
     );
 }
 
@@ -974,7 +1007,7 @@ export function AdminHistoryBlock<Figures>({
             ({ value, detail } = entry.summary(days));
         } else if (values.length) {
             const firstValue = values[0];
-            const lastValue = values[values.length - 1];
+            const lastValue = values.at(-1) ?? firstValue;
             const sum = values.reduce((total, item) => total + item.value, 0);
             if (entry.kind === "level" || entry.kind === "share") {
                 value = f.value(entry.kind, lastValue.value);
@@ -1032,22 +1065,25 @@ export function AdminHistoryBlock<Figures>({
         } else if (known.length > 1 && last !== undefined) {
             change = changeText(kind, known[0], last, format, t);
         }
+        let share = "";
+        if (figure.parts?.ofTotal && last !== undefined && totalNow) {
+            share = format.percent(last / totalNow);
+        } else if (kind === "flow") {
+            share = t(`adminStatistics.history.lastPeriod.${group}`);
+        }
         return {
             part,
             kind,
             points,
             value: f.value(kind, last),
-            share:
-                figure.parts?.ofTotal && last !== undefined && totalNow
-                    ? format.percent(last / totalNow)
-                    : kind === "flow"
-                      ? t(`adminStatistics.history.lastPeriod.${group}`)
-                      : "",
+            share,
             change,
         };
     });
 
-    const meta = `${t(`adminStatistics.history.meta.${figure.kind === "share" ? "level" : figure.kind}.${group}`)} · ${f.day(history.from)} – ${f.day(history.to)}`;
+    const metaKind = figure.kind === "share" ? "level" : figure.kind;
+    const metaLabel = t(`adminStatistics.history.meta.${metaKind}.${group}`);
+    const meta = `${metaLabel} · ${f.day(history.from)} – ${f.day(history.to)}`;
     const recordedInRange = days.length;
     const totalDays = periods.reduce((total, period) => total + period.length, 0);
 
@@ -1059,10 +1095,7 @@ export function AdminHistoryBlock<Figures>({
             className="flex min-w-0 scroll-mt-28 flex-col gap-5"
         >
             {header}
-            <p
-                role="status"
-                className="-mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] tracking-[0.1em] text-ink-muted uppercase"
-            >
+            <output className="-mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] tracking-[0.1em] text-ink-muted uppercase">
                 <span>
                     {f.day(history.from)} – {f.day(history.to)}
                 </span>
@@ -1081,7 +1114,7 @@ export function AdminHistoryBlock<Figures>({
                         {t("adminStatistics.history.loadingRange", { count: state.range })}
                     </span>
                 )}
-            </p>
+            </output>
             {state.kind === "failed" && (
                 <div
                     role="alert"
