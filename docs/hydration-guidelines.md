@@ -19,6 +19,7 @@ Use route loaders, server helpers, context, props, or `useEffect` after mount in
 Prefer these existing sources:
 
 - Locale: the real `/$lng` route segment. SSR sets the locale before render; the client initializes from the server-rendered `<html lang>` before hydration and keeps it synchronized through the locale route. For unprefixed URLs, `getPreferredLocale()` prefers an explicit `aura-language` cookie and otherwise uses `Accept-Language`.
+- Translations on the server: one Worker isolate renders many requests at once, so each router gets its own i18next instance (`createRouterI18n()`, on the router context as `context.i18n` and passed to `I18nextProvider`); the browser keeps the global instance. Never read the language or `t` from the global `@/i18n/i18n.ts` instance in a loader, `head()` or server render: it may hold another request's language. Use `useTranslation()` in components, `context.i18n` in route options, and `i18n.getFixedT(params.lng)` with `params.lng` for URLs in heads (`generatePageHeadMeta({ language: params.lng, … })`).
 - Preferences: `getServerPreferences()` and `UserPreferencesProvider` initial state are safe for request-time SSR when they use the same request cookie on the server and first client render. They are not safe for static prerendering.
 - Timezone: `getServerTimezone()` through route context.
 - Auth: `getServerUser()` in root route context and existing auth hooks/guards.

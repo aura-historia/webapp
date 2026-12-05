@@ -5,6 +5,6 @@ import { buildComparisonHead } from "@/features/comparison/lib/comparisonHead.ts
 import { ComparisonPage } from "@/features/comparison/pages/ComparisonPage.tsx";
 
 export const Route = createFileRoute("/$lng/compare/vinted")({
-    head: () => buildComparisonHead(VINTED_COMPARISON),
+    head: ({ params }) => buildComparisonHead(VINTED_COMPARISON, params.lng),
     component: () => <ComparisonPage definition={VINTED_COMPARISON} />,
 });

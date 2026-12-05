@@ -4,9 +4,10 @@ import { generatePageHeadMeta } from "@/lib/seo/pageHeadMeta.ts";
 import { env } from "@/env";
 
 export const Route = createFileRoute("/$lng/terms-and-conditions")({
-    head: () =>
+    head: ({ params }) =>
         generatePageHeadMeta({
             pageKey: "terms",
+            language: params.lng,
             url: `${env.VITE_APP_URL}/terms-and-conditions`,
             noIndex: true,
         }),

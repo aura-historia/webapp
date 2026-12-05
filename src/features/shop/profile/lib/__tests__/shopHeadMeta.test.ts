@@ -12,6 +12,7 @@ describe("generateShopHeadMeta", () => {
 
     it("titles the page with the source and the brand only", () => {
         const head = generateShopHeadMeta(makePublicListingSource(), {
+            lng: "de",
             shopSlugId: "antique-store",
         });
 
@@ -22,8 +23,28 @@ describe("generateShopHeadMeta", () => {
         });
     });
 
+    it("follows the URL's language, not the shared instance's (#1410)", async () => {
+        // On the server the shared instance may hold another request's language.
+        await i18n.changeLanguage("fr");
+        try {
+            const head = generateShopHeadMeta(makePublicListingSource(), {
+                lng: "de",
+                shopSlugId: "antique-store",
+            });
+
+            expect(head.links[0]).toEqual({
+                rel: "canonical",
+                href: "https://aura-historia.com/de/shops/antique-store",
+            });
+            expect(JSON.parse(head.scripts[0].children)).toMatchObject({ inLanguage: "de" });
+        } finally {
+            await i18n.changeLanguage("de");
+        }
+    });
+
     it("describes the page with the source name, unescaped", () => {
         const head = generateShopHeadMeta(makePublicListingSource({ name: "Smith & Sons" }), {
+            lng: "de",
             shopSlugId: "smith-sons",
         });
         const description = head.meta.find(
@@ -37,7 +58,7 @@ describe("generateShopHeadMeta", () => {
 
     it("publishes a CollectionPage about the source with only public fields", () => {
         const source = makePublicListingSource({ image: "https://example.com/logo.png" });
-        const head = generateShopHeadMeta(source, { shopSlugId: "antique-store" });
+        const head = generateShopHeadMeta(source, { lng: "de", shopSlugId: "antique-store" });
         const jsonLd = JSON.parse(head.scripts[0].children);
 
         expect(jsonLd).toMatchObject({
@@ -66,7 +87,7 @@ describe("generateShopHeadMeta", () => {
             image: "https://example.com/logo.png",
             partner: true,
         });
-        const head = generateShopHeadMeta(source, { shopSlugId: "antique-store" });
+        const head = generateShopHeadMeta(source, { lng: "de", shopSlugId: "antique-store" });
 
         expect(head.meta).toContainEqual({
             property: "og:image",
@@ -81,6 +102,7 @@ describe("generateShopHeadMeta", () => {
 
     it("leaves the banner's image tags to the root when the source has no image", () => {
         const head = generateShopHeadMeta(makePublicListingSource({ image: undefined }), {
+            lng: "de",
             shopSlugId: "antique-store",
         });
         const names = head.meta.map((tag) =>
@@ -92,8 +114,8 @@ describe("generateShopHeadMeta", () => {
     });
 
     it("emits no structured data before the source has loaded", () => {
-        expect(generateShopHeadMeta(undefined, { shopSlugId: "antique-store" }).scripts).toEqual(
-            [],
-        );
+        expect(
+            generateShopHeadMeta(undefined, { lng: "de", shopSlugId: "antique-store" }).scripts,
+        ).toEqual([]);
     });
 });

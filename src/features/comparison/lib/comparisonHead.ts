@@ -8,21 +8,21 @@ import { jsonLdScript } from "@/lib/seo/jsonLd.ts";
 
 /**
  * A comparison route's head: title, description, canonical and hreflang from `meta.<metaKey>`, and
- * the page's Article and FAQPage JSON-LD in the current language.
+ * the page's Article and FAQPage JSON-LD in `language`, the URL's language (`params.lng`).
  */
-export function buildComparisonHead(definition: ComparisonDefinition) {
+export function buildComparisonHead(definition: ComparisonDefinition, language: string) {
     const canonicalUrl = `${env.VITE_APP_URL}/compare/${definition.slug}`;
-    const language = i18n.resolvedLanguage ?? i18n.language;
 
     return {
         ...generatePageHeadMeta({
             pageKey: definition.metaKey,
+            language,
             url: canonicalUrl,
             type: "article",
         }),
         scripts: buildComparisonStructuredData({
             definition,
-            t: i18n.t.bind(i18n),
+            t: i18n.getFixedT(language),
             siteUrl: env.VITE_APP_URL,
             pageUrl: localizeUrl(canonicalUrl, language),
             language,

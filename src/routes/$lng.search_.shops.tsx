@@ -4,12 +4,13 @@ import { validateShopSearchParams } from "@/features/search/shops/lib/shopSearch
 import { generatePageHeadMeta } from "@/lib/seo/pageHeadMeta.ts";
 
 export const Route = createFileRoute("/$lng/search_/shops")({
-    head: () =>
+    head: ({ params }) =>
         // Result pages are endless filter combinations: keep them out of the index, but let
         // crawlers follow their links to listings and sources. No canonical: the bare path
         // redirects to its default search parameters.
         generatePageHeadMeta({
             pageKey: "searchShops",
+            language: params.lng,
             noIndex: true,
             followLinks: true,
         }),

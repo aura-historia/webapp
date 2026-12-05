@@ -16,9 +16,10 @@ export const Route = createFileRoute("/$lng/content-notice")({
         "Cache-Control": "no-store",
         "X-Robots-Tag": "noindex, nofollow",
     }),
-    head: () =>
+    head: ({ params }) =>
         generatePageHeadMeta({
             pageKey: "contentNotice",
+            language: params.lng,
             url: `${env.VITE_APP_URL}/content-notice`,
             noIndex: true,
         }),

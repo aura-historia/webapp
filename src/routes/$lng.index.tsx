@@ -10,16 +10,15 @@ import { env } from "@/env";
 const CANONICAL_URL = `${env.VITE_APP_URL}/`;
 
 export const Route = createFileRoute("/$lng/")({
-    head: () => {
-        const language = i18n.resolvedLanguage ?? i18n.language;
-
+    head: ({ params: { lng: language } }) => {
         return {
             ...generatePageHeadMeta({
                 pageKey: "home",
+                language,
                 url: CANONICAL_URL,
             }),
             scripts: buildLandingStructuredData({
-                t: i18n.t.bind(i18n),
+                t: i18n.getFixedT(language),
                 siteUrl: env.VITE_APP_URL,
                 pageUrl: localizeUrl(CANONICAL_URL, language),
                 language,
