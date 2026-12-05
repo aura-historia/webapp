@@ -307,6 +307,28 @@ describe("AdminOverviewPage", () => {
         expect(within(trends).getByText(t("adminStatistics.history.gapKey"))).toBeTruthy();
     });
 
+    it("signs a level that fell over the recorded days", () => {
+        const days = adminOverviewFixture.trends.days;
+        api.useAdminOverview.mockReturnValue({
+            data: mapToAdminOverview({
+                ...adminOverviewFixture,
+                trends: {
+                    ...adminOverviewFixture.trends,
+                    days: days.map((entry, index) => ({ ...entry, users: 12500 - index * 10 })),
+                },
+            }),
+            error: null,
+            isPending: false,
+        });
+        render(<AdminOverviewPage language="de" />);
+
+        const trends = screen.getByRole("list", { name: t("adminOverview.trends.title") });
+        const users = within(trends)
+            .getByText(t("adminOverview.trends.figures.users"))
+            .closest("a") as HTMLElement;
+        expect(users).toHaveTextContent(`−${(days.length - 1) * 10}`);
+    });
+
     it("says when no day has been recorded yet", () => {
         api.useAdminOverview.mockReturnValue({
             data: mapToAdminOverview({

@@ -1,5 +1,4 @@
 import {
-    type AdminCalendarDay,
     type AdminHistory,
     type AdminHistoryDay,
     dayAfter,
@@ -71,8 +70,8 @@ export type AdminHistoryKind = "level" | "share" | "flow" | "daily";
 
 export type AdminHistoryPeriod<Figures> = {
     /** First and last day of the period inside the range. */
-    readonly start: AdminCalendarDay;
-    readonly end: AdminCalendarDay;
+    readonly start: string;
+    readonly end: string;
     /** Days of the period inside the range. */
     readonly length: number;
     /** Days of the whole calendar period (1, 7, or the month's days). */
@@ -83,17 +82,17 @@ export type AdminHistoryPeriod<Figures> = {
     readonly days: readonly AdminHistoryDay<Figures>[];
 };
 
-function weekStart(day: AdminCalendarDay): AdminCalendarDay {
+function weekStart(day: string): string {
     const weekday = new Date(dayStart(day)).getUTCDay();
     // Weeks run Monday to Sunday (ISO).
     return dayAfter(day, -((weekday + 6) % 7));
 }
 
-function monthStart(day: AdminCalendarDay): AdminCalendarDay {
+function monthStart(day: string): string {
     return `${day.slice(0, 7)}-01`;
 }
 
-function monthLength(day: AdminCalendarDay): number {
+function monthLength(day: string): number {
     const date = new Date(dayStart(day));
     return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
 }
@@ -108,7 +107,7 @@ export function adminHistoryPeriods<Figures>(
     let day = history.from;
     const last = dayStart(history.to);
     while (dayStart(day) <= last) {
-        let start: AdminCalendarDay;
+        let start: string;
         let calendarLength: number;
         if (group === "day") {
             start = day;

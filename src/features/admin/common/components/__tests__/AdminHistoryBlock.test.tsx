@@ -9,9 +9,13 @@ import {
     userOverviewFixture,
 } from "@/data/internal/admin/__tests__/adminActivityFixtures.ts";
 import type { AdminDailyUserStatistics } from "@/data/internal/admin/AdminDailyStatistics.ts";
-import type { AdminHistory } from "@/data/internal/admin/AdminHistory.ts";
+import type { AdminHistory, AdminHistoryDay } from "@/data/internal/admin/AdminHistory.ts";
 import { useStatisticsFormat } from "../AdminStatistics.tsx";
-import { AdminHistoryBlock, type AdminHistoryBlockProps } from "../AdminHistoryBlock.tsx";
+import {
+    AdminHistoryBlock,
+    type AdminHistoryBlockProps,
+    type AdminHistoryFigure,
+} from "../AdminHistoryBlock.tsx";
 import { useSearchFilterHistoryFigures, useUserHistoryFigures } from "../AdminHistoryFigures.tsx";
 
 const t = testI18n.t.bind(testI18n);
@@ -153,6 +157,82 @@ describe("AdminHistoryBlock", () => {
         expect(text).toContain(t("adminStatistics.history.recordedOf", { count: 4, recorded: 3 }));
     });
 
+    it("heads weekly tables with the sum, the daily average or the value", async () => {
+        const user = userEvent.setup();
+        render(<UserHistory group="week" />);
+        const figure = (name: string) =>
+            screen.getByRole("button", {
+                name: new RegExp(`^${t(`adminStatistics.history.users.${name}`)}`),
+            });
+        const tableToggle = () =>
+            screen.getByRole("button", { name: t("adminStatistics.history.table.toggle") });
+
+        await user.click(figure("signups"));
+        await user.click(tableToggle());
+        expect(
+            screen.getByRole("columnheader", {
+                name: t("adminStatistics.history.table.value.sum"),
+            }),
+        ).toBeTruthy();
+
+        await user.click(figure("active"));
+        expect(
+            screen.getByRole("columnheader", {
+                name: t("adminStatistics.history.table.value.average"),
+            }),
+        ).toBeTruthy();
+
+        await user.click(figure("users"));
+        expect(
+            screen.getByRole("columnheader", {
+                name: t("adminStatistics.history.table.value.value"),
+            }),
+        ).toBeTruthy();
+
+        await user.click(figure("active"));
+        await user.click(tableToggle());
+        expect(chart().getAttribute("aria-valuetext")).toContain(
+            t("adminStatistics.history.averagePerDay"),
+        );
+    });
+
+    it("names the last week beside the parts that flow", async () => {
+        const user = userEvent.setup();
+        render(<UserHistory group="week" />);
+        await user.click(
+            screen.getByRole("button", {
+                name: new RegExp(`^${t("adminStatistics.history.users.consent")}`),
+            }),
+        );
+        expect(
+            screen.getAllByText(t("adminStatistics.history.lastPeriod.week")).length,
+        ).toBeGreaterThan(0);
+    });
+
+    it("says a recorded day has no figure", async () => {
+        const user = userEvent.setup();
+        const lastDay = history.days.at(-1)?.day;
+        const figures: readonly AdminHistoryFigure<AdminDailyUserStatistics>[] = [
+            {
+                id: "share",
+                label: "Share",
+                title: "Share title",
+                kind: "share",
+                value: (day) =>
+                    (day as AdminHistoryDay<AdminDailyUserStatistics>).day === lastDay
+                        ? undefined
+                        : 0.5,
+            },
+        ];
+        render(<UserHistory figures={figures} />);
+        chart().focus();
+        await user.keyboard("{End}");
+
+        expect(chart().getAttribute("aria-valuetext")).toContain(
+            t("adminStatistics.history.noValue"),
+        );
+    });
+
     it("says nothing is recorded yet, without controls", () => {
         const empty: AdminHistory<AdminDailyUserStatistics> = { ...history, days: [] };
         render(<UserHistory history={empty} />);
@@ -227,5 +307,36 @@ describe("AdminHistoryBlock", () => {
         const rows = within(screen.getByRole("table")).getAllByRole("row");
         expect(rows[3]).toHaveTextContent(t("adminStatistics.history.runs.INTERRUPTED"));
         expect(rows[5]).toHaveTextContent(t("adminStatistics.history.runs.NONE"));
+    });
+
+    it("draws the run strip of longer ranges", async () => {
+        const user = userEvent.setup();
+        const searches = mapToAdminSearchFilterOverview(searchFilterOverviewFixture).history;
+        const { result } = renderHook(() => useStatisticsFormat("en"));
+        function SearchHistory({ from }: { readonly from: string }) {
+            const figures = useSearchFilterHistoryFigures(result.current);
+            return (
+                <AdminHistoryBlock
+                    history={{ ...searches, from }}
+                    figures={figures}
+                    range={365}
+                    group="day"
+                    onRangeChange={vi.fn()}
+                    onGroupChange={vi.fn()}
+                    language="en"
+                    format={result.current}
+                />
+            );
+        }
+        const { rerender } = render(<SearchHistory from="2026-10-15" />);
+        await user.click(
+            screen.getByRole("button", {
+                name: new RegExp(t("adminStatistics.history.searchFilters.runs")),
+            }),
+        );
+        expect(screen.getByText(t("adminStatistics.history.runs.label"))).toBeTruthy();
+
+        rerender(<SearchHistory from="2026-08-01" />);
+        expect(screen.getByText(t("adminStatistics.history.runs.label"))).toBeTruthy();
     });
 });
