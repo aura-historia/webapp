@@ -5930,7 +5930,8 @@
     },
     "detail": {
       "title": "Compte utilisateur",
-      "copyId": "Copier l’ID utilisateur"
+      "copyId": "Copier l’ID utilisateur",
+      "savedSearches": "Recherches enregistrées"
     },
     "delete": {
       "title": "Supprimer le compte",
@@ -7259,6 +7260,78 @@
       "failedNote_other": "{{count}} tentatives. Il n’y aura pas de nouvel essai ; répondez depuis la boîte de contact.",
       "none": "Aucun",
       "noneNote": "Pas d’adresse e-mail, donc aucun accusé de réception envoyé."
+    }
+  },
+  "adminSearchFilters": {
+    "loading": "Chargement des recherches enregistrées…",
+    "loadingDetail": "Chargement de la recherche enregistrée…",
+    "empty": "Aucune recherche enregistrée pour l’instant.",
+    "noMatches": "Aucune recherche enregistrée ne correspond.",
+    "errors": {
+      "filterRejected": "Cet ID utilisateur n’a pas été accepté.",
+      "forbidden": "Vous n’êtes pas autorisé à consulter les recherches enregistrées.",
+      "missing": "Cette recherche enregistrée n’existe plus.",
+      "requestFailed": "Les recherches enregistrées n’ont pas pu être chargées.",
+      "detailFailed": "La recherche enregistrée n’a pas pu être chargée."
+    },
+    "filters": {
+      "title": "Filtrer les recherches enregistrées",
+      "state": "État",
+      "owner": "Propriétaire",
+      "byOwner": "Filtrer par propriétaire",
+      "ownerUserId": "ID utilisateur du propriétaire"
+    },
+    "sort": {
+      "updatedNewest": "Modifiées récemment",
+      "updatedOldest": "Modifiées il y a le plus longtemps",
+      "createdNewest": "Plus récentes d’abord",
+      "createdOldest": "Plus anciennes d’abord"
+    },
+    "states": {
+      "active": "Active",
+      "pausedByUser": "Mise en pause par l’utilisateur",
+      "lockedByPlan": "Bloquée par la formule"
+    },
+    "columns": {
+      "searchFilter": "Recherche enregistrée",
+      "state": "État",
+      "owner": "Propriétaire",
+      "updated": "Modifiée"
+    },
+    "list": {
+      "label": "Recherches enregistrées",
+      "open": "Ouvrir la recherche enregistrée {{name}}",
+      "loadMore": "Charger plus de recherches enregistrées",
+      "end": "Toutes les recherches enregistrées sont chargées",
+      "noTerms": "Aucun terme de recherche"
+    },
+    "detail": {
+      "eyebrow": "Recherche enregistrée · lecture seule",
+      "fallbackTitle": "Recherche enregistrée",
+      "notificationsOn": "Notifications activées",
+      "notificationsOff": "Notifications désactivées",
+      "back": "Retour aux recherches enregistrées",
+      "readOnly": "Lecture seule. Seul le propriétaire peut modifier, mettre en pause ou supprimer une recherche enregistrée."
+    },
+    "fields": {
+      "id": "ID de la recherche enregistrée",
+      "notifications": "Notifications par e-mail",
+      "on": "Activées",
+      "off": "Désactivées",
+      "created": "Créée",
+      "updated": "Dernière modification"
+    },
+    "owner": {
+      "title": "Propriétaire",
+      "account": "Compte",
+      "userId": "ID utilisateur",
+      "loading": "Chargement du propriétaire…",
+      "unavailable": "Le compte n’a pas pu être chargé.",
+      "openAccount": "Ouvrir le compte",
+      "allOfUser": "Toutes les recherches enregistrées de cet utilisateur"
+    },
+    "criteria": {
+      "title": "Critères"
     }
   },
   "pressPage": {

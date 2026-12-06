@@ -14213,6 +14213,86 @@ paths:
           $ref: "#/components/responses/AdminOverviewInternalError"
         "503":
           $ref: "#/components/responses/AdminOverviewTemporarilyUnavailable"
+  /v1/admin/search-filters:
+    get:
+      summary: Search every user's search filters for administration
+      operationId: adminSearchSearchFilters
+      description: >-
+        Read-only. Administrator authority is required; delegated Aura tokens additionally require `search-filters:read`. Success and all errors use `Cache-Control: no-store`. Administrators cannot create, change or delete another user's search filters.
+        Lists the saved search filters of all users in the representation of `GET /v1/me/search-filters/{userSearchFilterId}`; `userId` names each filter's owner.
+        Results use keyset pagination: `updated` descending by default, the filter ID breaking timestamp ties in the same direction. No total count is returned. The opaque `searchAfter` cursor continues after the last returned filter and is omitted on the final page; send it back unchanged with the same filters, sort and order, as a cursor from another scope is rejected.
+      tags: [Search Filters]
+      security:
+        - BearerAuth: []
+        - AccessTokenAuth: []
+      parameters:
+        - { name: userId, in: query, schema: { type: string }, description: Only filters owned by this User TypeID., example: usr_5pvhvpxyhve6ts31n9x8c2y513 }
+        - { name: state, in: query, schema: { $ref: "#/components/schemas/ResourceStateData" }, description: Only filters in this state. }
+        - { name: sort, in: query, schema: { type: string, enum: [created, updated], default: updated } }
+        - { name: order, in: query, schema: { type: string, enum: [asc, desc], default: desc } }
+        - { name: size, in: query, schema: { type: integer, default: 21 }, description: Clamped to 1–100. }
+        - { name: searchAfter, in: query, schema: { type: string }, description: Opaque cursor returned for the same filters, sort and order. }
+      responses:
+        "200":
+          description: One page of search filters; Cache-Control is no-store.
+          content: { application/json: { schema: { $ref: "#/components/schemas/AdminSearchFilterPage" } } }
+        "400":
+          description: Invalid `userId` (`INVALID_OBJECT_ID`), unknown parameter, filter value, sort, order or cursor, or a cursor of another scope (`BAD_QUERY_PARAMETER_VALUE`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/ApiError" } } }
+        "401":
+          description: Missing/invalid credential (`INVALID_CREDENTIALS`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/ApiError" } } }
+        "403":
+          description: Persisted administrator authority or delegated `search-filters:read` missing (`FORBIDDEN`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/ApiError" } } }
+        "500":
+          description: Unexpected failure or invalid persisted state (`SEARCH_FILTER_INTERNAL_ERROR`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/ApiError" } } }
+        "503":
+          description: Temporary authorization or read dependency failure (`SEARCH_FILTER_TEMPORARILY_UNAVAILABLE`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/ApiError" } } }
+  /v1/admin/search-filters/{userSearchFilterId}:
+    get:
+      summary: Get any user's search filter for administration
+      operationId: adminGetSearchFilter
+      description: >-
+        Read-only. Administrator authority is required; delegated Aura tokens additionally require `search-filters:read`. Success and all errors use `Cache-Control: no-store`.
+        Returns the search filter in the representation of `GET /v1/me/search-filters/{userSearchFilterId}`, whoever owns it.
+      tags: [Search Filters]
+      security:
+        - BearerAuth: []
+        - AccessTokenAuth: []
+      parameters:
+        - { name: userSearchFilterId, in: path, required: true, schema: { type: string }, example: sf_4hyqf0gyxveazss7nby5hve5x2 }
+      responses:
+        "200":
+          description: The search filter; Cache-Control is no-store.
+          headers:
+            Content-Language:
+              description: The language of the saved search.
+              schema: { $ref: "#/components/schemas/LanguageData" }
+            Last-Modified:
+              description: When the search filter was last updated.
+              schema: { type: string, format: http-date }
+          content: { application/json: { schema: { $ref: "#/components/schemas/UserSearchFilterData" } } }
+        "400":
+          description: Invalid search filter ID (`INVALID_OBJECT_ID`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/ApiError" } } }
+        "401":
+          description: Missing/invalid credential (`INVALID_CREDENTIALS`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/ApiError" } } }
+        "403":
+          description: Persisted administrator authority or delegated `search-filters:read` missing (`FORBIDDEN`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/ApiError" } } }
+        "404":
+          description: No search filter has this ID (`SEARCH_FILTER_NOT_FOUND`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/ApiError" } } }
+        "500":
+          description: Unexpected failure or invalid persisted state (`SEARCH_FILTER_INTERNAL_ERROR`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/ApiError" } } }
+        "503":
+          description: Temporary authorization or read dependency failure (`SEARCH_FILTER_TEMPORARILY_UNAVAILABLE`).
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/ApiError" } } }
   /v1/admin/search-filters/overview:
     get:
       summary: Get the administrator saved-search overview
@@ -23156,6 +23236,13 @@ components:
             biddingOpens: { type: string, format: date-time }
             scheduledCloses: { type: string, format: date-time }
             reportedClosedAt: { type: string, format: date-time }
+    AdminSearchFilterPage:
+      type: object
+      required: [items, size]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/UserSearchFilterData" } }
+        size: { type: integer, minimum: 0, maximum: 100 }
+        searchAfter: { type: string, description: Omitted on the final page. }
     AdminProductListingPage:
       type: object
       required: [items, size]

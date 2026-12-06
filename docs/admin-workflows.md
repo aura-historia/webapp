@@ -63,6 +63,34 @@ Route: `/$lng/admin/partnerships`.
   Dissolution requires explicit confirmation; it removes memberships and grants but keeps history,
   party, users, sources, listings and applications.
 
+## Saved-search directory
+
+Route: `/$lng/admin/saved-searches` (#1460), with Statistics at `/statistics` behind the section's
+Directory | Statistics switch. Read-only: the API has no write path for other users' saved searches,
+so the page offers no edit, pause or delete.
+
+- `adminSearchSearchFilters` and `adminGetSearchFilter` return the owner's own representation
+  (`UserSearchFilterData`), so `src/data/internal/admin/AdminSearchFilter.ts` maps items with the
+  same `mapToInternalUserSearchFilter` as the owner's reads, and the record dialog shows the criteria
+  with the owner's `SearchFilterConfigurationGrid`. `mapToAdminSearchFilterPage` keeps the items and
+  the opaque `searchAfter`; the response `size` is the returned count, never a total. A state the
+  client does not know reads as active, as on the owner's pages.
+- Filters live in URL search params: `userId` (one exact owner, at most 128 characters; the backend
+  validates the TypeID), `state` (one of `ACTIVE`, `INACTIVE_BY_USER`, `INACTIVE_BY_RESTRICTED_PLAN`)
+  and the sort as `sort=created` and/or `order=asc`; the default `updated desc` is left out of the
+  URL but always sent. The list query key holds every filter and the sort, so a changed scope starts
+  without a cursor, and `searchAfter` is resent unchanged with the same scope and never put into the
+  URL. Page size 21. The open dialog is the `searchFilter` param, never part of the list query.
+- The owner is named only by user ID. The dialog resolves the account with the existing admin user
+  read (`useAdminUser`, `no-store`, not cached) and shows the name, else the e-mail, or only the ID
+  when the read fails. It links to the owner's account (`/admin/users?userId=`) and to this
+  directory filtered by the owner; the user account dialog links here with the same filter.
+- Every request is `no-store`, forwards the query signal and keeps the result for a minute after the
+  page stops using it (`gcTime`); `4xx` answers are not retried. Errors use fixed, status-based copy:
+  `400` (a malformed `userId`; cursors are only resent with their scope) says the user ID was not
+  accepted with Reset filters, `401`/`403` says access is missing, `404` in the dialog says the saved
+  search no longer exists, `503` and `500` say the list could not be loaded with Try again.
+
 ## Auction directory
 
 Routes: `/$lng/admin/auctions` (directory), `/new` (create) and `/$auctionId` (record).
