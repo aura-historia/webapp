@@ -102,13 +102,13 @@ describe("useTypewriter", () => {
             act(() => vi.advanceTimersByTime(10));
         }
 
-        expect(result.current).toEqual({ text: "cde", index: 1, active: false });
+        expect(result.current).toEqual({ text: "cde", index: 1, active: false, finished: true });
 
         for (let step = 0; step < 100; step += 1) {
             act(() => vi.advanceTimersByTime(100));
         }
 
-        expect(result.current).toEqual({ text: "cde", index: 1, active: false });
+        expect(result.current).toEqual({ text: "cde", index: 1, active: false, finished: true });
     });
 
     it("holds still for visitors who ask for reduced motion", () => {
@@ -129,7 +129,12 @@ describe("useTypewriter", () => {
                 act(() => vi.advanceTimersByTime(100));
             }
 
-            expect(result.current).toEqual({ text: "ab", index: 0, active: false });
+            expect(result.current).toEqual({
+                text: "ab",
+                index: 0,
+                active: false,
+                finished: false,
+            });
         } finally {
             window.matchMedia = original;
         }

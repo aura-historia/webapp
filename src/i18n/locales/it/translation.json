@@ -1332,7 +1332,11 @@
             },
             "watching": "In osservazione · <strong>1 nuovo risultato</strong> oggi"
           }
-        }
+        },
+        "pause": "Pausa",
+        "play": "Riproduci",
+        "pauseLabel": "Pausa la demo",
+        "playLabel": "Riproduci la demo"
       },
       "languages": {
         "kicker": "Ogni lingua",

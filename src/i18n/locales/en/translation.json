@@ -1332,7 +1332,11 @@
             },
             "watching": "Watching · <strong>1 new match</strong> today"
           }
-        }
+        },
+        "pause": "Pause",
+        "play": "Play",
+        "pauseLabel": "Pause demo",
+        "playLabel": "Play demo"
       },
       "languages": {
         "kicker": "Any language",

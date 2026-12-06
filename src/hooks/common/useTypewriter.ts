@@ -29,6 +29,8 @@ export interface TypewriterState {
      * example is typed. Show the whole example (and no blinking caret) while it is false.
      */
     readonly active: boolean;
+    /** Whether it has played through every example and rests on the last. */
+    readonly finished: boolean;
 }
 
 /**
@@ -120,5 +122,6 @@ export function useTypewriter({
         text: currentText,
         index: Math.min(currentIndex, Math.max(lastIndex, 0)),
         active,
+        finished,
     };
 }

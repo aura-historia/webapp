@@ -8,6 +8,7 @@ import { SubscriptionPlanSection } from "@/features/account-management/component
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
+import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 
 const SECTIONS = [
     { id: "personal-data", titleKey: "account.personalData.title" },
@@ -43,7 +44,8 @@ export function AccountPage() {
 
             <nav
                 aria-label={t("account.sectionsNav")}
-                className="-mx-(--page-gutter) mb-2 flex gap-2 overflow-x-auto overscroll-x-contain px-(--page-gutter) pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-7 sm:gap-y-2 sm:overflow-visible sm:px-0 sm:pb-0 sm:shadow-[inset_0_-1px_0_var(--line-subtle)] [&::-webkit-scrollbar]:hidden"
+                ref={observeScrollFade}
+                className="-mx-(--page-gutter) mb-2 flex gap-2 overflow-x-auto overscroll-x-contain px-(--page-gutter) pb-1 [scrollbar-width:none] max-sm:scroll-fade-x sm:mx-0 sm:flex-wrap sm:gap-x-7 sm:gap-y-2 sm:overflow-visible sm:px-0 sm:pb-0 sm:shadow-[inset_0_-1px_0_var(--line-subtle)] [&::-webkit-scrollbar]:hidden"
             >
                 {SECTIONS.map((section, index) => (
                     <a

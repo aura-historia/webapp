@@ -15,6 +15,7 @@ import {
 } from "@/features/landing/hooks/useRecentlyAddedProducts.ts";
 import { cn } from "@/lib/utils.ts";
 import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
+import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 
 const CARD_CLASS =
     "shrink-0 snap-start basis-[72%] max-w-[280px] md:max-w-none md:basis-[calc((100%-40px)/3)] xl:basis-[calc((100%-60px)/4)]";
@@ -201,6 +202,16 @@ function LatestAcquisitionsRail({ products }: { readonly products: readonly Prod
     const [rail, setRail] = useState<RailState>(INITIAL_RAIL);
     const total = products.length;
 
+    // Below 768px, where the paging buttons are hidden, the rail fades at the ends with more cards.
+    const trackRefWithFade = useCallback((element: HTMLDivElement | null) => {
+        trackRef.current = element;
+        const stopObserving = observeScrollFade(element);
+        return () => {
+            stopObserving?.();
+            trackRef.current = null;
+        };
+    }, []);
+
     const update = useCallback(() => {
         if (trackRef.current) {
             setRail(measureRail(trackRef.current, total));
@@ -225,7 +236,7 @@ function LatestAcquisitionsRail({ products }: { readonly products: readonly Prod
 
             <div
                 id={trackId}
-                ref={trackRef}
+                ref={trackRefWithFade}
                 role="region"
                 aria-label={t("landingPage.latest.region", { count: total })}
                 // biome-ignore lint/a11y/noNoninteractiveTabindex: the scrollable rail must be reachable by keyboard.
@@ -234,7 +245,7 @@ function LatestAcquisitionsRail({ products }: { readonly products: readonly Prod
                 // The scroller clips its cards, so 6px of padding (offset by negative margins)
                 // keeps their focus outlines (2px at a 3px offset) visible.
                 className={cn(
-                    "-mx-(--page-gutter) flex snap-x snap-mandatory scroll-px-(--page-gutter) gap-3 overflow-x-auto overscroll-x-contain px-(--page-gutter) -mt-1 pt-1.5 pb-1.5 [scrollbar-width:none] md:-mx-1.5 md:scroll-px-1.5 md:gap-5 md:px-1.5 [&::-webkit-scrollbar]:hidden",
+                    "-mx-(--page-gutter) flex snap-x snap-mandatory max-md:scroll-fade-x max-md:[--fade-size:var(--page-gutter)] gap-3 overflow-x-auto overscroll-x-contain px-(--page-gutter) -mt-1 pt-1.5 pb-1.5 [scrollbar-width:none] md:-mx-1.5 md:scroll-px-1.5 md:gap-5 md:px-1.5 [&::-webkit-scrollbar]:hidden",
                     "focus-ring",
                 )}
             >

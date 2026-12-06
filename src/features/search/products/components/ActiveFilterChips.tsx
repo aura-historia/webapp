@@ -7,6 +7,7 @@ import {
     removeActiveFilter,
 } from "@/features/search/products/lib/activeFilters.ts";
 import { cn } from "@/lib/utils.ts";
+import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 
 type ActiveFilterChipsProps = {
     readonly searchArgs: SearchFilterArguments;
@@ -41,12 +42,13 @@ export function ActiveFilterChips({
 
     return (
         <div
+            ref={isScroll ? observeScrollFade : undefined}
             role="group"
             aria-label={t("search.activeFilters")}
             className={cn(
                 "flex items-center gap-2",
                 isScroll
-                    ? "-mx-5 overflow-x-auto overscroll-x-contain px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    ? "-mx-5 scroll-fade-x overflow-x-auto overscroll-x-contain px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                     : "flex-wrap border-y border-line-subtle py-4",
                 className,
             )}

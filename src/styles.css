@@ -649,6 +649,59 @@ html {
     text-box: trim-both cap alphabetic;
 }
 
+/*
+ * Scroll hint for a row that scrolls sideways and hides its scrollbar (Redesign: "Shared · Scroll
+ * hints"): each end that has more content fades out over `--fade-size`, driven by the row's own
+ * scroll position, and the fade is gone at that end. Focused items scroll clear of the fades
+ * (`scroll-padding-inline`); a snap rail sets `--fade-size` to its page gutter so snapping keeps
+ * its alignment. Browsers without scroll-driven animations get `data-scroll-more` from
+ * `observeScrollFade` (src/lib/ui/scrollFade.ts) instead.
+ */
+@utility scroll-fade-x {
+    --fade-size: 2.5rem;
+    --fade-dir: right;
+    --fade-start-pos: 0;
+    --fade-end-pos: 100%;
+    scroll-padding-inline: var(--fade-size);
+    mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 /
+        var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 /
+        var(--fade-end) 100% no-repeat no-clip;
+
+    &:dir(rtl) {
+        --fade-dir: left;
+        --fade-start-pos: 100%;
+        --fade-end-pos: 0;
+    }
+
+    @supports (animation-timeline: scroll()) {
+        animation:
+            scroll-fade-start linear both,
+            scroll-fade-end linear both;
+        /* The build expands the shorthand with `0s`, which would jump to the end of the range. */
+        animation-duration: auto;
+        animation-timeline: scroll(self inline);
+        animation-range:
+            0 var(--fade-size),
+            calc(100% - var(--fade-size)) 100%;
+    }
+
+    @supports not (animation-timeline: scroll()) {
+        transition:
+            --fade-start 0.2s,
+            --fade-end 0.2s;
+
+        &[data-scroll-more~="start"] {
+            --fade-start: var(--fade-size);
+        }
+        &[data-scroll-more~="end"] {
+            --fade-end: var(--fade-size);
+        }
+    }
+}
+
 @utility shadow-field {
     box-shadow: var(--shadow-field);
 
@@ -971,5 +1024,30 @@ html {
     ::view-transition-old(*),
     ::view-transition-new(*) {
         animation: none;
+    }
+}
+
+/* Registered so the scroll hint's fades interpolate (see `scroll-fade-x`). */
+@property --fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --fade-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@keyframes scroll-fade-start {
+    to {
+        --fade-start: var(--fade-size);
+    }
+}
+
+@keyframes scroll-fade-end {
+    from {
+        --fade-end: var(--fade-size);
     }
 }

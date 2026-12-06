@@ -1332,7 +1332,11 @@
             },
             "watching": "Vigilando · <strong>1 coincidencia nueva</strong> hoy"
           }
-        }
+        },
+        "pause": "Pausa",
+        "play": "Reproducir",
+        "pauseLabel": "Pausa la demostración",
+        "playLabel": "Reproducir la demostración"
       },
       "languages": {
         "kicker": "Cualquier idioma",

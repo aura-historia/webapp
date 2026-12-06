@@ -1332,7 +1332,11 @@
             },
             "watching": "Beobachtet · <strong>1 neuer Treffer</strong> heute"
           }
-        }
+        },
+        "pause": "Anhalten",
+        "play": "Abspielen",
+        "pauseLabel": "Demo anhalten",
+        "playLabel": "Demo abspielen"
       },
       "languages": {
         "kicker": "Jede Sprache",

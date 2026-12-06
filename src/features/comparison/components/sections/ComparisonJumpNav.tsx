@@ -5,6 +5,7 @@ import {
     getComparisonNav,
 } from "@/features/comparison/config/comparisonDefinition.ts";
 import { cn } from "@/lib/utils.ts";
+import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 
 /**
  * "On this page": crawlable anchors, one per chapter h2, derived from the definition. Phones get a
@@ -20,7 +21,10 @@ export function ComparisonJumpNav({ definition }: { readonly definition: Compari
             aria-label={label}
             className="border-b border-line-subtle bg-surface-raised px-5 py-7 text-ink sm:sticky sm:top-16 sm:z-40 sm:border-b-0 sm:bg-surface sm:px-(--page-gutter) sm:py-0 sm:shadow-[inset_0_-1px_0_var(--line)]"
         >
-            <div className="mx-auto flex w-full max-w-content flex-col gap-3 sm:flex-row sm:items-center sm:gap-7 sm:overflow-x-auto sm:overscroll-x-contain sm:whitespace-nowrap sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden">
+            <div
+                ref={observeScrollFade}
+                className="mx-auto flex w-full max-w-content flex-col gap-3 sm:flex-row sm:items-center sm:gap-7 sm:overflow-x-auto sm:overscroll-x-contain sm:scroll-fade-x sm:whitespace-nowrap sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden"
+            >
                 <span
                     aria-hidden="true"
                     className="shrink-0 font-mono text-kicker text-brass-ink uppercase"

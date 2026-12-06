@@ -18,6 +18,7 @@ import { isRestrictedImage, type ProductImage } from "@/data/internal/product/Pr
 import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
 import { useListingImage } from "@/features/product/catalog/components/ListingImage.tsx";
+import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 
 /** Thumbnails shown in the grid; with more images the last tile opens the lightbox. */
 const MAX_THUMBNAILS = 6;
@@ -434,7 +435,8 @@ export function ProductImageGallery({
                         <div
                             role="group"
                             aria-label={t("product.gallery.chooseImage")}
-                            className="-mx-(--page-gutter) flex gap-2 overflow-x-auto overscroll-x-contain px-(--page-gutter) pt-1 pb-1 [scrollbar-width:none] sm:hidden"
+                            ref={observeScrollFade}
+                            className="-mx-(--page-gutter) flex scroll-fade-x gap-2 overflow-x-auto overscroll-x-contain px-(--page-gutter) pt-1 pb-1 [scrollbar-width:none] sm:hidden"
                         >
                             {images.map((img, idx) => (
                                 <Thumbnail
