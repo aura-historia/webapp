@@ -71,14 +71,6 @@ code {
     --shadow-field: inset 0 0 0 1px rgba(23, 13, 14, 0.1);
 }
 
-/*
- * The page draws its own grounds, so the root opts out of browsers' automatic dark mode. `only`
- * must be on the root's computed value: a `color-scheme` set here overrides the meta tag.
- */
-:root {
-    color-scheme: only light;
-}
-
 /* Colour · Ink (dark) */
 .dark,
 [data-theme="dark"] {
@@ -122,6 +114,13 @@ code {
 
 /* Spacing and layout */
 :root {
+    /*
+     * The page draws its own grounds, so the root opts out of browsers' automatic dark mode.
+     * `only` must be on the root's computed value: a `color-scheme` set in CSS overrides the meta
+     * tag. (This rule comes after the Parchment block, so it wins on the root alone.)
+     */
+    color-scheme: only light;
+
     --space-4: 4px;
     --space-6: 6px;
     --space-8: 8px;
@@ -643,16 +642,6 @@ html {
 /* Tailwind inlines @theme shadow values, so the theme-dependent shadows read their variable here. */
 @utility shadow-ring {
     box-shadow: var(--shadow-ring);
-
-    /*
-     * Forced colours drop box shadows, so the hairline comes back as an outline. It gives way to
-     * the focus ring; `:not(:focus-visible)` also outranks `focus-ring`'s `outline-none`.
-     */
-    @media (forced-colors: active) {
-        &:not(:focus-visible) {
-            outline: 1px solid CanvasText;
-        }
-    }
 }
 
 /*
@@ -683,53 +672,10 @@ html {
         var(--fade-start) 100% no-repeat no-clip,
         linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 /
         var(--fade-end) 100% no-repeat no-clip;
-
-    &:dir(rtl) {
-        --fade-dir: left;
-        --fade-start-pos: 100%;
-        --fade-end-pos: 0;
-    }
-
-    @supports (animation-timeline: scroll()) {
-        animation:
-            scroll-fade-start linear both,
-            scroll-fade-end linear both;
-        /* The build expands the shorthand with `0s`, which would jump to the end of the range. */
-        animation-duration: auto;
-        animation-timeline: scroll(self inline);
-        animation-range:
-            0 var(--fade-size),
-            calc(100% - var(--fade-size)) 100%;
-    }
-
-    @supports not (animation-timeline: scroll()) {
-        transition:
-            --fade-start 0.2s,
-            --fade-end 0.2s;
-
-        &[data-scroll-more~="start"] {
-            --fade-start: var(--fade-size);
-        }
-        &[data-scroll-more~="end"] {
-            --fade-end: var(--fade-size);
-        }
-    }
 }
 
 @utility shadow-field {
     box-shadow: var(--shadow-field);
-
-    /* As `shadow-ring`, inset; an invalid field's ring doubles, since its oxblood is gone too. */
-    @media (forced-colors: active) {
-        &:not(:focus-visible) {
-            outline: 1px solid CanvasText;
-            outline-offset: -1px;
-        }
-        &[aria-invalid="true"]:not(:focus-visible) {
-            outline-width: 2px;
-            outline-offset: -2px;
-        }
-    }
 }
 
 /*
@@ -1065,5 +1011,63 @@ html {
 @keyframes scroll-fade-end {
     from {
         --fade-end: var(--fade-size);
+    }
+}
+
+/*
+ * The parts of `scroll-fade-x` that need their own selectors, kept out of the `@utility` block so
+ * every breakpoint variant (`max-sm:scroll-fade-x`, …) shares them. They only move the fade
+ * variables, which draw nothing where the variant's mask does not apply.
+ */
+:where([class*="scroll-fade-x"]):dir(rtl) {
+    --fade-dir: left;
+    --fade-start-pos: 100%;
+    --fade-end-pos: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+    :where([class*="scroll-fade-x"]) {
+        animation:
+            scroll-fade-start linear both,
+            scroll-fade-end linear both;
+        /* The build expands the shorthand with `0s`, which would jump to the end of the range. */
+        animation-duration: auto;
+        animation-timeline: scroll(self inline);
+        animation-range:
+            0 var(--fade-size),
+            calc(100% - var(--fade-size)) 100%;
+    }
+}
+
+@supports not (animation-timeline: scroll()) {
+    :where([class*="scroll-fade-x"]) {
+        transition:
+            --fade-start 0.2s,
+            --fade-end 0.2s;
+    }
+    :where([class*="scroll-fade-x"])[data-scroll-more~="start"] {
+        --fade-start: var(--fade-size);
+    }
+    :where([class*="scroll-fade-x"])[data-scroll-more~="end"] {
+        --fade-end: var(--fade-size);
+    }
+}
+
+/*
+ * Forced colours drop box shadows, so the hairlines of `shadow-ring` and `shadow-field` come back
+ * as outlines (an invalid field's doubles, since its oxblood is gone too). They give way to the
+ * focus ring, and being unlayered they win over `focus-ring`'s resting `outline-none`.
+ */
+@media (forced-colors: active) {
+    .shadow-ring:not(:focus-visible) {
+        outline: 1px solid CanvasText;
+    }
+    .shadow-field:not(:focus-visible) {
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
+    }
+    .shadow-field[aria-invalid="true"]:not(:focus-visible) {
+        outline-width: 2px;
+        outline-offset: -2px;
     }
 }
