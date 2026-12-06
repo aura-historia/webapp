@@ -527,35 +527,6 @@ html {
     --animate-check-draw: check-draw 0.32s ease-out 0.14s both;
     /* "Watching now" dot: a soft signal-live ring that spreads and fades. */
     --animate-live-pulse: live-pulse 2.4s ease-out infinite;
-    /*
-     * Collapsible reveal that clips only while it plays, so an open panel lets dropdowns
-     * (e.g. the provider search) overflow its bottom edge.
-     */
-    --animate-reveal-down: reveal-down 0.2s ease-out;
-    --animate-reveal-up: reveal-up 0.2s ease-out;
-
-    @keyframes reveal-down {
-        from {
-            height: 0;
-            overflow: hidden;
-        }
-        to {
-            height: var(--radix-collapsible-content-height);
-            overflow: hidden;
-        }
-    }
-
-    @keyframes reveal-up {
-        from {
-            height: var(--radix-collapsible-content-height);
-            overflow: hidden;
-        }
-        to {
-            height: 0;
-            overflow: hidden;
-        }
-    }
-
     @keyframes live-pulse {
         0% {
             box-shadow: 0 0 0 0 rgb(155 197 157 / 0.55);
@@ -630,6 +601,41 @@ html {
         }
         50% {
             transform: scale(1.3);
+        }
+    }
+}
+
+/*
+ * Not `inline`: the utilities read `var(--animate-reveal-*)`, so the reduced-motion override in
+ * `@layer base` can swap the reveal for a fade.
+ */
+@theme {
+    /*
+     * Collapsible reveal that clips only while it plays, so an open panel lets dropdowns
+     * (e.g. the provider search) overflow its bottom edge.
+     */
+    --animate-reveal-down: reveal-down 0.2s ease-out;
+    --animate-reveal-up: reveal-up 0.2s ease-out;
+
+    @keyframes reveal-down {
+        from {
+            height: 0;
+            overflow: hidden;
+        }
+        to {
+            height: var(--radix-collapsible-content-height);
+            overflow: hidden;
+        }
+    }
+
+    @keyframes reveal-up {
+        from {
+            height: var(--radix-collapsible-content-height);
+            overflow: hidden;
+        }
+        to {
+            height: 0;
+            overflow: hidden;
         }
     }
 }
@@ -790,13 +796,15 @@ html {
         }
     }
     @media (forced-colors: active) {
+        /*
+         * A border, not an outline: `focus-ring` (a later layer) sets `outline-style: none` at
+         * rest, which would win over an outline here. The box sizes with `border-box`.
+         */
         .checkbox {
-            outline: 1px solid CanvasText;
-            outline-offset: -1px;
+            border: 1px solid CanvasText;
         }
         .checkbox[aria-invalid="true"]:not(:checked) {
-            outline-width: 2px;
-            outline-offset: -2px;
+            border-width: 2px;
         }
         .checkbox::before {
             background-color: CanvasText;

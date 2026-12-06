@@ -60,8 +60,8 @@ Errors are not live regions: after a failed submit, focus moves to the first inv
 
 | Name | Where | Use |
 | --- | --- | --- |
-| `Spinner` | `src/components/ui/spinner.tsx` | A 16px turning circle in the text colour. Decorative by default, beside words that say what is happening (a pending `Button` adds it itself); `label` makes it a polite status when nothing visible does. Still under reduced motion. |
-| `Skeleton` | `src/components/ui/skeleton.tsx` | A pulsing placeholder block shaped like the content it stands in for: `tone="sunken"` (default, text, figures, panels) or `tone="image"` (a photo's place); size and radius through `className` (`bg-line-subtle` on the ink ground). Hidden from screen readers: mark the region `aria-busy` once. A whole placeholder card may instead pulse as one around static blocks. |
+| `Spinner` | `src/components/ui/spinner.tsx` | A 16px turning circle in the text colour. Decorative by default, beside words that say what is happening (a pending `Button` adds it itself); `label` makes it a polite status when nothing visible does. Turns more slowly under reduced motion. |
+| `Skeleton` | `src/components/ui/skeleton.tsx` | A pulsing placeholder block shaped like the content it stands in for: `tone="sunken"` (default, text, figures, panels) or `tone="image"` (a photo's place); size and radius through `className` (`bg-line-subtle` on the ink ground). Hidden from screen readers: mark the region `aria-busy` once. A whole placeholder card may instead pulse as one around static blocks. Pulses more slowly under reduced motion. |
 
 ## Status and feedback
 

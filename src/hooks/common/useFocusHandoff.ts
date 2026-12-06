@@ -1,4 +1,6 @@
-import { type FocusEvent, useCallback, useLayoutEffect, useRef } from "react";
+import { type FocusEvent, useCallback, useLayoutEffect, useMemo, useRef } from "react";
+
+type Side = "previous" | "next";
 
 type HandoffButtonProps = {
     readonly ref: (element: HTMLButtonElement | null) => void;
@@ -18,44 +20,47 @@ export function useFocusHandoff({
     readonly previousDisabled: boolean;
     readonly nextDisabled: boolean;
 }): { readonly previous: HandoffButtonProps; readonly next: HandoffButtonProps } {
-    const previousRef = useRef<HTMLButtonElement | null>(null);
-    const nextRef = useRef<HTMLButtonElement | null>(null);
+    const buttons = useRef<Record<Side, HTMLButtonElement | null>>({ previous: null, next: null });
     // Which button has focus. A blur caused by the button being disabled keeps the mark, so the
-    // hand-off can follow; any other blur (focus moved on, a click on the page) clears it.
-    const focusedRef = useRef<"previous" | "next" | null>(null);
+    // hand-off can follow; any other blur (focus moved on, a click on the page) clears it, and so
+    // does every hand-off attempt, so a mark never outlives the moment it was kept for.
+    const focusedRef = useRef<Side | null>(null);
 
-    const handoff = useCallback((from: "previous" | "next", to: HTMLButtonElement | null) => {
+    const handoff = useCallback((from: Side, to: Side) => {
+        if (focusedRef.current !== from) return;
+        focusedRef.current = null;
+        const source = buttons.current[from];
+        const target = buttons.current[to];
         const active = document.activeElement;
-        const source = from === "previous" ? previousRef.current : nextRef.current;
         const lostFocus = active === source || active === document.body || active === null;
-        if (focusedRef.current !== from || !lostFocus || !to || to.disabled) return;
-        to.focus();
+        if (!lostFocus || !target || target.disabled) return;
+        target.focus();
     }, []);
 
     useLayoutEffect(() => {
-        if (previousDisabled) handoff("previous", nextRef.current);
+        if (previousDisabled) handoff("previous", "next");
     }, [previousDisabled, handoff]);
 
     useLayoutEffect(() => {
-        if (nextDisabled) handoff("next", previousRef.current);
+        if (nextDisabled) handoff("next", "previous");
     }, [nextDisabled, handoff]);
 
-    const props = (
-        which: "previous" | "next",
-        ref: { current: HTMLButtonElement | null },
-    ): HandoffButtonProps => ({
-        ref: (element) => {
-            ref.current = element;
-        },
-        onFocus: () => {
-            focusedRef.current = which;
-        },
-        onBlur: (event) => {
-            if (!event.currentTarget.disabled && focusedRef.current === which) {
-                focusedRef.current = null;
-            }
-        },
-    });
-
-    return { previous: props("previous", previousRef), next: props("next", nextRef) };
+    return useMemo(() => {
+        const props = (which: Side): HandoffButtonProps => ({
+            ref: (element) => {
+                buttons.current[which] = element;
+                // Unmounted while marked (no blur fires): forget it.
+                if (!element && focusedRef.current === which) focusedRef.current = null;
+            },
+            onFocus: () => {
+                focusedRef.current = which;
+            },
+            onBlur: (event) => {
+                if (!event.currentTarget.disabled && focusedRef.current === which) {
+                    focusedRef.current = null;
+                }
+            },
+        });
+        return { previous: props("previous"), next: props("next") };
+    }, []);
 }

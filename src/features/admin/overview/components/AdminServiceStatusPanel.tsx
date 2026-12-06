@@ -97,7 +97,9 @@ export function AdminServiceStatusPanel({ language }: { readonly language: strin
                                     className={cn(
                                         "size-2.5 shrink-0 rounded-pill",
                                         DOT_CLASS[result.availability],
-                                        result.availability === "operational" && "animate-pulse",
+                                        // An ambient, endless pulse: none under reduced motion (unlike loading pulses).
+                                        result.availability === "operational" &&
+                                            "motion-safe:animate-pulse",
                                     )}
                                 />
                                 <span className="font-serif text-title-lg">

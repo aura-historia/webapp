@@ -1333,9 +1333,9 @@
             "watching": "Vigilando · <strong>1 coincidencia nueva</strong> hoy"
           }
         },
-        "pause": "Pausa",
+        "pause": "Pausar",
         "play": "Reproducir",
-        "pauseLabel": "Pausa la demostración",
+        "pauseLabel": "Pausar la demostración",
         "playLabel": "Reproducir la demostración"
       },
       "languages": {

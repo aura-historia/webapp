@@ -18,6 +18,14 @@ function advance(ms: number) {
     }
 }
 
+/** The text of the animated brief (the invisible sizer paragraphs before it are aria-hidden). */
+function liveBrief(): string {
+    const live = screen
+        .getByRole("img", { name: /Suchanweisungen/ })
+        .querySelector('p:not([aria-hidden="true"])');
+    return live?.textContent ?? "";
+}
+
 function demo() {
     return within(screen.getByRole("img", { name: /Suchanweisungen/ }));
 }
@@ -116,6 +124,9 @@ describe("AgentDemo", () => {
         fireEvent.click(screen.getByRole("button", { name: "Demo abspielen" }));
         advance(100);
 
+        // Back to the first brief: its criteria return and the text types again from the start.
+        expect(demo().getByText("Schweden · um 1780–1810")).toBeInTheDocument();
+        expect(liveBrief().length).toBeLessThan(10);
         expect(screen.getByRole("button", { name: "Demo anhalten" })).toBeInTheDocument();
     });
 
@@ -129,20 +140,16 @@ describe("AgentDemo", () => {
     it("keeps the brief where it stopped while paused", () => {
         render(<AgentDemo />);
         showOnScreen();
+        const fullBrief = liveBrief();
         // Hold the first brief (3.6s), then delete part of it.
         advance(4_000);
 
         fireEvent.click(screen.getByRole("button", { name: "Demo anhalten" }));
-        const shown =
-            demo()
-                .getAllByText(/Ein Paar|„/)[0]
-                .closest("p")?.textContent ?? "";
+        const shown = liveBrief();
+        expect(shown).not.toBe("");
+        expect(shown.length).toBeLessThan(fullBrief.length);
         advance(5_000);
 
-        expect(
-            demo()
-                .getAllByText(/Ein Paar|„/)[0]
-                .closest("p")?.textContent,
-        ).toBe(shown);
+        expect(liveBrief()).toBe(shown);
     });
 });

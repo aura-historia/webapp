@@ -206,7 +206,7 @@ function DiscoveryRoutes() {
                             {t(`partnerProgram.discovery.routes.items.${route}.description`)}
                         </p>
                         {route === "assistants" && (
-                            <div className="col-start-2 flex flex-col gap-2.5">
+                            <div className="col-start-2 flex flex-col">
                                 <button
                                     type="button"
                                     aria-expanded={detailOpen}
@@ -222,7 +222,7 @@ function DiscoveryRoutes() {
                                         {detailOpen ? "−" : "+"}
                                     </span>
                                 </button>
-                                {/* The unstyled wrapper hides, so a collapsed panel draws no padding or ring. */}
+                                {/* The unstyled wrapper hides, so a collapsed panel draws no gap, padding or ring. */}
                                 <div
                                     ref={detailRef}
                                     id={detailId}
@@ -230,7 +230,7 @@ function DiscoveryRoutes() {
                                     aria-label={t("partnerProgram.discovery.routes.detailLabel")}
                                     hidden={!detailOpen}
                                 >
-                                    <div className="flex max-w-[560px] flex-col gap-1.5 rounded-lg px-4 py-3.5 shadow-field">
+                                    <div className="mt-2.5 flex max-w-[560px] flex-col gap-1.5 rounded-lg px-4 py-3.5 shadow-field">
                                         <p className="font-mono text-label text-ink-muted uppercase">
                                             {t("partnerProgram.discovery.routes.detailLabel")}
                                         </p>

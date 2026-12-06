@@ -1,106 +1,102 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { observeScrollFade } from "../scrollFade.ts";
 
-type Entry = {
-    target: Element;
-    intersectionRatio: number;
-    boundingClientRect?: DOMRectReadOnly;
-    rootBounds?: DOMRectReadOnly | null;
-};
-let report: ((entries: Entry[]) => void) | undefined;
-const observed: Element[] = [];
+let resize: (() => void) | undefined;
 
 function stubBrowser({ scrollTimelines }: { scrollTimelines: boolean }) {
     vi.stubGlobal("CSS", { supports: () => scrollTimelines });
     vi.stubGlobal(
-        "IntersectionObserver",
+        "ResizeObserver",
         class {
-            constructor(callback: (entries: Entry[]) => void) {
-                report = callback;
+            constructor(callback: () => void) {
+                resize = callback;
             }
-            observe(target: Element) {
-                observed.push(target);
-            }
-            disconnect() {
-                observed.length = 0;
-            }
+            observe() {}
+            disconnect() {}
         },
     );
 }
 
-function row() {
-    const scroller = document.createElement("div");
-    scroller.innerHTML = "<span>First</span><span>Middle</span><span>Last</span>";
-    document.body.append(scroller);
-    return scroller;
+/** A scroller with fixed geometry: jsdom does no layout. */
+function scroller({ scrollWidth = 600, clientWidth = 300 } = {}) {
+    const element = document.createElement("div");
+    element.innerHTML = "<span>Only, and wide</span>";
+    Object.defineProperty(element, "scrollWidth", { configurable: true, get: () => scrollWidth });
+    Object.defineProperty(element, "clientWidth", { configurable: true, get: () => clientWidth });
+    document.body.append(element);
+    return element;
+}
+
+function scrollTo(element: HTMLElement, left: number) {
+    element.scrollLeft = left;
+    element.dispatchEvent(new Event("scroll"));
 }
 
 describe("observeScrollFade", () => {
+    beforeEach(() => {
+        resize = undefined;
+    });
+
     afterEach(() => {
         vi.unstubAllGlobals();
-        report = undefined;
-        observed.length = 0;
         document.body.innerHTML = "";
     });
 
     it("does nothing where scroll-driven animations draw the fades", () => {
         stubBrowser({ scrollTimelines: true });
+        const element = scroller();
 
-        expect(observeScrollFade(row())).toBeUndefined();
-        expect(observed).toHaveLength(0);
+        expect(observeScrollFade(element)).toBeUndefined();
+        expect(element.dataset.scrollMore).toBeUndefined();
     });
 
-    it("marks the ends whose edge child is cut off, and clears the mark on cleanup", () => {
+    it("follows the scroll position, a single wide child included", () => {
         stubBrowser({ scrollTimelines: false });
-        const scroller = row();
-        const stop = observeScrollFade(scroller);
-        const [first, , last] = scroller.children;
+        const element = scroller();
+        observeScrollFade(element);
 
-        expect(observed).toEqual([first, last]);
+        expect(element.dataset.scrollMore).toBe("end");
 
-        report?.([
-            { target: first, intersectionRatio: 1 },
-            { target: last, intersectionRatio: 0.4 },
-        ]);
-        expect(scroller.dataset.scrollMore).toBe("end");
+        scrollTo(element, 150);
+        expect(element.dataset.scrollMore).toBe("start end");
 
-        report?.([
-            { target: first, intersectionRatio: 0.2 },
-            { target: last, intersectionRatio: 0.9 },
-        ]);
-        expect(scroller.dataset.scrollMore).toBe("end start");
+        scrollTo(element, 300);
+        expect(element.dataset.scrollMore).toBe("start");
+
+        scrollTo(element, 0);
+        expect(element.dataset.scrollMore).toBe("end");
+    });
+
+    it("reads right-to-left offsets from the start", () => {
+        stubBrowser({ scrollTimelines: false });
+        const element = scroller();
+        observeScrollFade(element);
+
+        scrollTo(element, -300);
+
+        expect(element.dataset.scrollMore).toBe("start");
+    });
+
+    it("clears the mark when nothing overflows any more, and on cleanup", async () => {
+        stubBrowser({ scrollTimelines: false });
+        let width = 600;
+        const element = scroller();
+        Object.defineProperty(element, "scrollWidth", { configurable: true, get: () => width });
+        const stop = observeScrollFade(element);
+        expect(element.dataset.scrollMore).toBe("end");
+
+        // The children go away: the row fits.
+        width = 300;
+        element.replaceChildren();
+        await Promise.resolve();
+        expect(element.dataset.scrollMore).toBeUndefined();
+
+        // A resize brings the overflow back.
+        width = 900;
+        resize?.();
+        expect(element.dataset.scrollMore).toBe("end");
 
         stop?.();
-        expect(scroller.dataset.scrollMore).toBeUndefined();
-    });
-
-    it("marks either end of a single child from where it is cut", () => {
-        stubBrowser({ scrollTimelines: false });
-        const scroller = document.createElement("div");
-        scroller.innerHTML = "<span>Only</span>";
-        document.body.append(scroller);
-        observeScrollFade(scroller);
-        const only = scroller.children[0];
-        const rootBounds = { left: 0, right: 300 } as DOMRectReadOnly;
-
-        report?.([
-            {
-                target: only,
-                intersectionRatio: 0.5,
-                boundingClientRect: { left: 0, right: 600 } as DOMRectReadOnly,
-                rootBounds,
-            },
-        ]);
-        expect(scroller.dataset.scrollMore).toBe("end");
-
-        report?.([
-            {
-                target: only,
-                intersectionRatio: 0.5,
-                boundingClientRect: { left: -300, right: 300 } as DOMRectReadOnly,
-                rootBounds,
-            },
-        ]);
-        expect(scroller.dataset.scrollMore).toBe("start");
+        expect(element.dataset.scrollMore).toBeUndefined();
     });
 });

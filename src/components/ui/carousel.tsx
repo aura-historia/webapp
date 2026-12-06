@@ -105,6 +105,8 @@ function Carousel({
     const handleKeyDown = React.useCallback(
         (event: React.KeyboardEvent<HTMLDivElement>) => {
             if (event.defaultPrevented || ownsArrowKeys(event.target)) return;
+            // Modified arrows belong to the browser and system (Alt+← is Back, ⌘← line start).
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
             if (event.key === "ArrowLeft") {
                 event.preventDefault();
                 scrollPrev();

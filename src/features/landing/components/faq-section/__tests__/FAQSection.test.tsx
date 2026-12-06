@@ -59,6 +59,11 @@ describe("FAQSection", () => {
         expect(second).toHaveAttribute("aria-expanded", "true");
         expect(first).toHaveAttribute("aria-expanded", "false");
         expect(screen.getByText(/Aura Historia ist eine globale Plattform/)).not.toBeVisible();
+        // Closed again, the answer stays findable by find-in-page.
+        expect(document.getElementById(first.getAttribute("aria-controls") ?? "")).toHaveAttribute(
+            "hidden",
+            "until-found",
+        );
     });
 
     it("closes an open answer when clicked again", async () => {

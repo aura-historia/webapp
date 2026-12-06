@@ -107,9 +107,11 @@ function FooterLinkGroup({
                 id={panelId}
                 className={cn(
                     "grid-cols-2 gap-x-4 gap-y-1 text-body md:mt-3 md:flex md:flex-col md:gap-3 md:text-body-sm",
-                    // Closed, it sets no display of its own: `hidden="until-found"` (or plain
-                    // `hidden` in browsers without it) does the hiding once the script runs.
-                    isOpen ? "grid pb-[18px] md:pb-0" : "max-md:not-[[hidden=until-found]]:hidden",
+                    // Closed on a phone, `hidden="until-found"` (plain `hidden` in browsers
+                    // without it) does the hiding once the script has measured the screen, so
+                    // when find-in-page removes the attribute no class hides the list again.
+                    // Until then (server markup, first render) a phone-only class hides it.
+                    isOpen ? "grid pb-[18px] md:pb-0" : !isNarrow && "max-md:hidden",
                 )}
             >
                 {group.links.map((link) => (

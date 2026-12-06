@@ -1,14 +1,15 @@
 /**
  * The `scroll-fade-x` fallback for browsers without scroll-driven animations: marks which ends of
- * a sideways scroller have more content (`data-scroll-more="start end"`) by watching whether its
- * first and last children are fully in view. Use it as the scroller's ref callback (React runs
- * the returned cleanup on unmount); where the browser drives the fades itself it does nothing.
- * It adds no nodes, so React keeps sole charge of the children; a change to them re-observes.
+ * a sideways scroller have more content (`data-scroll-more="start end"`, removed when nothing
+ * overflows). It reads the scroller's own geometry on scroll, on resize and when its children
+ * change, so a single wide child and right-to-left rows work too. Use it as the scroller's ref
+ * callback (React runs the returned cleanup on unmount); where the browser drives the fades
+ * itself it does nothing. It adds no nodes, so React keeps sole charge of the children.
  */
 export function observeScrollFade(scroller: HTMLElement | null): (() => void) | undefined {
     if (
         !scroller ||
-        typeof IntersectionObserver === "undefined" ||
+        typeof ResizeObserver === "undefined" ||
         typeof MutationObserver === "undefined" ||
         typeof CSS === "undefined" ||
         CSS.supports("animation-timeline", "scroll()")
@@ -16,43 +17,27 @@ export function observeScrollFade(scroller: HTMLElement | null): (() => void) | 
         return undefined;
     }
 
-    const more = new Set<"start" | "end">();
-    const toggle = (side: "start" | "end", cut: boolean) => {
-        if (cut) more.add(side);
-        else more.delete(side);
+    const update = () => {
+        // Right-to-left rows scroll to negative offsets; the distance from the start is the same.
+        const fromStart = Math.abs(scroller.scrollLeft);
+        const more: string[] = [];
+        if (fromStart > 1) more.push("start");
+        if (fromStart + scroller.clientWidth < scroller.scrollWidth - 1) more.push("end");
+        if (more.length > 0) scroller.dataset.scrollMore = more.join(" ");
+        else delete scroller.dataset.scrollMore;
     };
-    // rootMargin: sub-pixel widths can leave an edge child a fraction of a pixel short of full.
-    const intersections = new IntersectionObserver(
-        (entries) => {
-            for (const { target, intersectionRatio, boundingClientRect, rootBounds } of entries) {
-                const isFirst = target === scroller.firstElementChild;
-                const isLast = target === scroller.lastElementChild;
-                if (isFirst && isLast && rootBounds) {
-                    // One child: which edge it is cut at decides the side (physical, as in LTR).
-                    toggle("start", boundingClientRect.left < rootBounds.left - 1);
-                    toggle("end", boundingClientRect.right > rootBounds.right + 1);
-                } else {
-                    toggle(isFirst ? "start" : "end", intersectionRatio < 1);
-                }
-            }
-            scroller.dataset.scrollMore = [...more].join(" ");
-        },
-        { root: scroller, threshold: 1, rootMargin: "1px" },
-    );
-    const observeEnds = () => {
-        intersections.disconnect();
-        more.clear();
-        const { firstElementChild: first, lastElementChild: last } = scroller;
-        if (first) intersections.observe(first);
-        if (last && last !== first) intersections.observe(last);
-    };
-    const children = new MutationObserver(observeEnds);
-    children.observe(scroller, { childList: true });
-    observeEnds();
+
+    const resizes = new ResizeObserver(update);
+    resizes.observe(scroller);
+    const children = new MutationObserver(update);
+    children.observe(scroller, { childList: true, subtree: true });
+    scroller.addEventListener("scroll", update, { passive: true });
+    update();
 
     return () => {
+        scroller.removeEventListener("scroll", update);
         children.disconnect();
-        intersections.disconnect();
+        resizes.disconnect();
         delete scroller.dataset.scrollMore;
     };
 }

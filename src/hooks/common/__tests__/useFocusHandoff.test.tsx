@@ -70,4 +70,47 @@ describe("useFocusHandoff", () => {
 
         expect(screen.getByRole("button", { name: "Previous" })).not.toHaveFocus();
     });
+
+    it("forgets the mark when both buttons end up disabled", () => {
+        function Both({ disabled }: { readonly disabled: { prev: boolean; next: boolean } }) {
+            const handoff = useFocusHandoff({
+                previousDisabled: disabled.prev,
+                nextDisabled: disabled.next,
+            });
+            return (
+                <>
+                    <button {...handoff.previous} type="button" disabled={disabled.prev}>
+                        Previous
+                    </button>
+                    <button {...handoff.next} type="button" disabled={disabled.next}>
+                        Next
+                    </button>
+                </>
+            );
+        }
+        const { rerender } = render(<Both disabled={{ prev: true, next: false }} />);
+        act(() => screen.getByRole("button", { name: "Next" }).focus());
+
+        // A single page: both disable at once, so nothing can take focus.
+        rerender(<Both disabled={{ prev: true, next: true }} />);
+        act(() => (document.activeElement as HTMLElement | null)?.blur());
+        expect(document.activeElement).toBe(document.body);
+
+        // More pages later: both enable, then Next disables again while the page has focus.
+        rerender(<Both disabled={{ prev: false, next: false }} />);
+        rerender(<Both disabled={{ prev: false, next: true }} />);
+
+        expect(screen.getByRole("button", { name: "Previous" })).not.toHaveFocus();
+        expect(document.activeElement).toBe(document.body);
+    });
+
+    it("hands focus over when the disabled button lost focus to the page", () => {
+        const { rerender } = render(<Pair index={1} last={2} />);
+        const next = screen.getByRole("button", { name: "Next" });
+        act(() => next.focus());
+
+        rerender(<Pair index={2} last={2} />);
+
+        expect(screen.getByRole("button", { name: "Previous" })).toHaveFocus();
+    });
 });

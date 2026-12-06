@@ -213,34 +213,46 @@ describe("Footer", () => {
         expect(new Set(keys).size).toBe(keys.length);
     });
 
+    it("shows every link group as a column on wider screens", async () => {
+        await renderFooter();
+
+        for (const name of ["Entdecken", "Partner", "Vergleiche"]) {
+            const toggle = group(name).getByRole("button", { name: new RegExp(name) });
+            const panel = document.getElementById(toggle.getAttribute("aria-controls") ?? "");
+            expect(panel).not.toHaveAttribute("hidden");
+            // Only the phone-only class hides it, which does not apply from 768px.
+            expect(panel).toHaveClass("max-md:hidden");
+        }
+    });
+
     it("opens one link group at a time on phones", async () => {
+        stubMatchMedia((query) => query.includes("width <"));
         const user = userEvent.setup();
         await renderFooter();
+        const panelOf = (toggle: HTMLElement) =>
+            document.getElementById(toggle.getAttribute("aria-controls") ?? "");
 
         const discoverToggle = group("Entdecken").getByRole("button", { name: /Entdecken/ });
         const partnersToggle = group("Partner").getByRole("button", { name: /Partner/ });
         const comparisonsToggle = group("Vergleiche").getByRole("button", { name: /Vergleiche/ });
         expect(discoverToggle).toHaveAttribute("aria-expanded", "false");
-        expect(
-            document.getElementById(discoverToggle.getAttribute("aria-controls") ?? ""),
-        ).toHaveClass("max-md:not-[[hidden=until-found]]:hidden");
+        expect(panelOf(discoverToggle)).toHaveAttribute("hidden", "until-found");
+        expect(panelOf(discoverToggle)).not.toHaveClass("max-md:hidden");
 
         await user.click(discoverToggle);
         expect(discoverToggle).toHaveAttribute("aria-expanded", "true");
-        expect(
-            document.getElementById(discoverToggle.getAttribute("aria-controls") ?? ""),
-        ).toHaveClass("grid");
+        expect(panelOf(discoverToggle)).not.toHaveAttribute("hidden");
+        expect(panelOf(discoverToggle)).toHaveClass("grid");
 
         await user.click(partnersToggle);
         expect(partnersToggle).toHaveAttribute("aria-expanded", "true");
         expect(discoverToggle).toHaveAttribute("aria-expanded", "false");
+        expect(panelOf(discoverToggle)).toHaveAttribute("hidden", "until-found");
 
         await user.click(comparisonsToggle);
         expect(comparisonsToggle).toHaveAttribute("aria-expanded", "true");
         expect(partnersToggle).toHaveAttribute("aria-expanded", "false");
-        expect(
-            document.getElementById(comparisonsToggle.getAttribute("aria-controls") ?? ""),
-        ).toHaveClass("grid");
+        expect(panelOf(comparisonsToggle)).toHaveClass("grid");
     });
 
     it("links the social profiles in a new tab", async () => {

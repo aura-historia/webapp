@@ -14,7 +14,7 @@ type SpinnerProps = Omit<ComponentProps<"svg">, "children"> & {
 /**
  * The design system's Spinner: a 16px open circle at the 1.8 stroke, in the text colour, turning
  * while work runs. Decorative by default; with `label` it becomes a polite status message. Under
- * reduced motion it holds still, so the words beside it carry the state.
+ * reduced motion it turns more slowly (`--animate-spin` in src/styles.css) instead of stopping.
  */
 function Spinner({ label, className, ...props }: SpinnerProps) {
     const icon = (

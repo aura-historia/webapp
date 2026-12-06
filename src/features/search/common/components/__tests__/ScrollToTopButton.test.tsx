@@ -15,6 +15,7 @@ describe("ScrollToTopButton", () => {
     });
 
     afterEach(() => {
+        vi.restoreAllMocks();
         vi.unstubAllGlobals();
         document.body.innerHTML = "";
     });
@@ -67,10 +68,13 @@ describe("ScrollToTopButton", () => {
         render(<ScrollToTopButton />);
 
         fireEvent.scroll(window);
+        const focus = vi.spyOn(main, "focus");
         const button = screen.getByRole("button");
         button.focus();
         fireEvent.click(button);
 
         expect(main).toHaveFocus();
+        // Focus must not scroll the page itself; the scroll is the button's own.
+        expect(focus).toHaveBeenCalledWith({ preventScroll: true });
     });
 });
