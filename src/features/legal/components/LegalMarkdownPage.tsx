@@ -122,7 +122,7 @@ const MARKDOWN_COMPONENTS: Components = {
                 {...props}
                 id={anchor.id}
                 className={cn(
-                    "mb-1 flex scroll-mt-24 items-baseline gap-3 font-serif text-title-lg text-ink sm:mb-2",
+                    "mb-1 flex items-baseline gap-3 font-serif text-title-lg text-ink sm:mb-2",
                     className,
                 )}
             >

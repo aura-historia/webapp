@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { useHiddenUntilFound } from "@/hooks/common/useHiddenUntilFound.ts";
+import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -65,6 +67,17 @@ function FooterLinkGroup({
     const { t } = useTranslation();
     const panelId = useId();
     const title = t(group.titleKey);
+    // On phones a closed group stays reachable by find-in-page, which opens it. The attribute is
+    // only set in the browser and below 768px (`useMediaQuery` is false until it has measured, so
+    // the desktop columns are never hidden): the server markup hides the list with a phone-only
+    // class instead.
+    const isNarrow = useMediaQuery("(width < 48rem)");
+    const panelRef = useHiddenUntilFound<HTMLUListElement>({
+        collapsed: !isOpen && isNarrow,
+        onFound: () => {
+            if (!isOpen) onToggle();
+        },
+    });
 
     return (
         <nav aria-label={title} className="border-b border-line md:border-0">
@@ -90,10 +103,15 @@ function FooterLinkGroup({
                 {title}
             </span>
             <ul
+                ref={panelRef}
                 id={panelId}
                 className={cn(
-                    "grid-cols-2 gap-x-4 gap-y-1 pb-[18px] text-body md:mt-3 md:flex md:flex-col md:gap-3 md:pb-0 md:text-body-sm",
-                    isOpen ? "grid" : "hidden",
+                    "grid-cols-2 gap-x-4 gap-y-1 text-body md:mt-3 md:flex md:flex-col md:gap-3 md:text-body-sm",
+                    // Closed on a phone, `hidden="until-found"` (plain `hidden` in browsers
+                    // without it) does the hiding once the script has measured the screen, so
+                    // when find-in-page removes the attribute no class hides the list again.
+                    // Until then (server markup, first render) a phone-only class hides it.
+                    isOpen ? "grid pb-[18px] md:pb-0" : !isNarrow && "max-md:hidden",
                 )}
             >
                 {group.links.map((link) => (

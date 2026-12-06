@@ -115,7 +115,7 @@ export function ShopResultCardSkeleton() {
         <div
             aria-hidden="true"
             data-testid="shop-result-skeleton"
-            className="flex animate-pulse flex-col gap-3 motion-reduce:animate-none"
+            className="flex animate-pulse flex-col gap-3"
         >
             <div className="aspect-square rounded-md bg-image-ground" />
             <div className="h-4 w-[78%] rounded-xs bg-surface-sunken" />

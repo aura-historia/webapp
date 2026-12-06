@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import {
     getSwipeDots,
     ProductImageGallery,
@@ -91,6 +91,49 @@ describe("ProductImageGallery", () => {
         rerender(<ProductImageGallery images={multipleImages} productId="2" />);
         expect(screen.getByTestId("gallery-counter")).toHaveTextContent("01 / 03");
     });
+    it("pages with the arrow keys while nothing on the page has focus", () => {
+        render(<ProductImageGallery images={multipleImages} productId="1" />);
+
+        fireEvent.keyDown(document.body, { key: "ArrowRight" });
+
+        expect(screen.getByTestId("gallery-counter")).toHaveTextContent("02 / 03");
+    });
+
+    it("leaves the arrow keys to a focused field elsewhere on the page", () => {
+        render(
+            <>
+                <input aria-label="Suche" />
+                <ProductImageGallery images={multipleImages} productId="1" />
+            </>,
+        );
+        const field = screen.getByRole("textbox", { name: "Suche" });
+        field.focus();
+
+        fireEvent.keyDown(field, { key: "ArrowRight" });
+
+        expect(screen.getByTestId("gallery-counter")).toHaveTextContent("01 / 03");
+    });
+
+    it("leaves modified arrow keys to the browser", () => {
+        render(<ProductImageGallery images={multipleImages} productId="1" />);
+
+        fireEvent.keyDown(document.body, { key: "ArrowRight", altKey: true });
+        fireEvent.keyDown(document.body, { key: "ArrowRight", metaKey: true });
+
+        expect(screen.getByTestId("gallery-counter")).toHaveTextContent("01 / 03");
+    });
+
+    it("leaves the arrow keys to the lightbox while it is open", async () => {
+        render(<ProductImageGallery images={multipleImages} productId="1" />);
+        await userEvent.click(screen.getByRole("button", { name: "Bilder im Vollbild ansehen" }));
+        const counterBefore = screen.getByTestId("gallery-counter").textContent;
+
+        (document.activeElement as HTMLElement | null)?.blur();
+        fireEvent.keyDown(document.body, { key: "ArrowRight" });
+
+        expect(screen.getByTestId("gallery-counter").textContent).toBe(counterBefore);
+    });
+
     it("should show swipe dots for multiple images only", () => {
         const { rerender } = render(<ProductImageGallery images={singleImage} productId="1" />);
         expect(screen.queryByTestId("gallery-swipe-dots")).not.toBeInTheDocument();

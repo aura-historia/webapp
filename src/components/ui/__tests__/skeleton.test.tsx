@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 describe("Skeleton", () => {
-    it("is a hidden sunken block that pulses, and holds still under reduced motion", () => {
+    it("is a hidden sunken block that pulses (slower under reduced motion, see styles.css)", () => {
         const { container } = render(<Skeleton className="h-3 w-24" />);
         const block = container.firstElementChild;
 
@@ -13,10 +13,10 @@ describe("Skeleton", () => {
             "bg-surface-sunken",
             "rounded-xs",
             "animate-pulse",
-            "motion-reduce:animate-none",
             "h-3",
             "w-24",
         );
+        expect(block).not.toHaveClass("motion-reduce:animate-none");
     });
 
     it("takes the image ground in a photo's place, and the caller's radius", () => {

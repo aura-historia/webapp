@@ -40,7 +40,7 @@ export function ProductRailState({
                     className={cn(
                         "size-5",
                         spinning &&
-                            "animate-[spin_1.2s_linear_infinite] motion-reduce:animate-none",
+                            "animate-spin motion-safe:[--animate-spin:spin_1.2s_linear_infinite]",
                     )}
                     strokeWidth={1.8}
                 />

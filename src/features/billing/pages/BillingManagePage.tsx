@@ -20,7 +20,7 @@ export function BillingManagePage({ plan, cycle }: BillingManagePageProps) {
     }, [handleSubscribe, plan, cycle]);
 
     return (
-        <div className="flex min-h-screen items-center justify-center">
+        <div className="flex min-h-dvh items-center justify-center">
             {isLoading && (
                 <div className="h-12 w-12 animate-spin rounded-full border-4 border-t-primary" />
             )}

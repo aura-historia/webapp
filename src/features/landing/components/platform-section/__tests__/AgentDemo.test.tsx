@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AgentDemo } from "../PlatformDemos.tsx";
 
@@ -16,6 +16,14 @@ function advance(ms: number) {
     for (let elapsed = 0; elapsed < ms; elapsed += 50) {
         act(() => vi.advanceTimersByTime(50));
     }
+}
+
+/** The text of the animated brief (the invisible sizer paragraphs before it are aria-hidden). */
+function liveBrief(): string {
+    const live = screen
+        .getByRole("img", { name: /Suchanweisungen/ })
+        .querySelector('p:not([aria-hidden="true"])');
+    return live?.textContent ?? "";
 }
 
 function demo() {
@@ -87,5 +95,61 @@ describe("AgentDemo", () => {
         advance(20_000);
 
         expect(demo().getByText("Schweden · um 1780–1810")).toBeInTheDocument();
+    });
+
+    it("pauses and plays again from the button below the demo", () => {
+        render(<AgentDemo />);
+        showOnScreen();
+
+        fireEvent.click(screen.getByRole("button", { name: "Demo anhalten" }));
+        advance(20_000);
+
+        // Paused on the first brief, shown in full.
+        expect(demo().getByText("Schweden · um 1780–1810")).toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole("button", { name: "Demo abspielen" }));
+        advance(20_000);
+
+        expect(demo().queryByText("Schweden · um 1780–1810")).not.toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Demo anhalten" })).toBeInTheDocument();
+    });
+
+    it("rests on the last brief, then plays the briefs again", () => {
+        render(<AgentDemo />);
+        showOnScreen();
+
+        advance(60_000);
+
+        expect(demo().getByText("Frankreich · Belgien · 1920–1935")).toBeInTheDocument();
+        fireEvent.click(screen.getByRole("button", { name: "Demo abspielen" }));
+        advance(100);
+
+        // Back to the first brief: its criteria return and the text types again from the start.
+        expect(demo().getByText("Schweden · um 1780–1810")).toBeInTheDocument();
+        expect(liveBrief().length).toBeLessThan(10);
+        expect(screen.getByRole("button", { name: "Demo anhalten" })).toBeInTheDocument();
+    });
+
+    it("shows no playback control with reduced motion", () => {
+        reduceMotion = true;
+        render(<AgentDemo />);
+
+        expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+
+    it("keeps the brief where it stopped while paused", () => {
+        render(<AgentDemo />);
+        showOnScreen();
+        const fullBrief = liveBrief();
+        // Hold the first brief (3.6s), then delete part of it.
+        advance(4_000);
+
+        fireEvent.click(screen.getByRole("button", { name: "Demo anhalten" }));
+        const shown = liveBrief();
+        expect(shown).not.toBe("");
+        expect(shown.length).toBeLessThan(fullBrief.length);
+        advance(5_000);
+
+        expect(liveBrief()).toBe(shown);
     });
 });

@@ -24,10 +24,7 @@ export function PressContactSection() {
         >
             <div
                 id={PRESS_SECTION_IDS.contact}
-                className={cn(
-                    PRESS_SPLIT_CLASS,
-                    "mx-auto w-full max-w-content scroll-mt-(--anchor-offset) gap-8",
-                )}
+                className={cn(PRESS_SPLIT_CLASS, "mx-auto w-full max-w-content gap-8")}
             >
                 <div className="flex flex-col gap-4 sm:gap-5">
                     <p className="font-mono text-kicker text-brass-light uppercase sm:text-eyebrow">

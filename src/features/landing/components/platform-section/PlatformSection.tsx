@@ -13,6 +13,7 @@ import {
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { cn } from "@/lib/utils.ts";
+import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 
 /** Width from which the platform cards form the bento grid (matches `min-[920px]`). */
 const BENTO_QUERY = "(min-width: 920px)";
@@ -92,7 +93,7 @@ export function PlatformSection() {
                 <article
                     id={LANDING_PAGE_FRAGMENTS.agent}
                     data-theme="dark"
-                    className="flex scroll-mt-(--anchor-offset) flex-col gap-[22px] rounded-card bg-surface-raised p-[22px] text-ink sm:gap-7 sm:p-[clamp(24px,3vw,40px)] min-[920px]:col-span-4 min-[920px]:min-h-[440px]"
+                    className="flex flex-col gap-[22px] rounded-card bg-surface-raised p-[22px] text-ink sm:gap-7 sm:p-[clamp(24px,3vw,40px)] min-[920px]:col-span-4 min-[920px]:min-h-[440px]"
                 >
                     <div className="flex max-w-[520px] flex-col gap-2.5 sm:gap-3">
                         <span className="font-mono text-legend text-brass uppercase sm:text-kicker">
@@ -114,8 +115,10 @@ export function PlatformSection() {
                 {/* A scrollable, focusable region on phones; from 920px its cards join the bento grid. */}
                 <div
                     {...rowProps}
+                    ref={observeScrollFade}
+                    // The fade is as wide as the gutter, so a snapped card starts clear of it.
                     className={cn(
-                        "-mx-(--page-gutter) flex snap-x snap-mandatory scroll-px-(--page-gutter) gap-3 overflow-x-auto px-(--page-gutter) pb-1 [scrollbar-width:none] min-[920px]:contents [&::-webkit-scrollbar]:hidden [&>article]:w-[290px] [&>article]:shrink-0 [&>article]:snap-start min-[920px]:[&>article]:col-span-2 min-[920px]:[&>article]:w-auto",
+                        "-mx-(--page-gutter) flex snap-x snap-mandatory scroll-fade-x [--fade-size:var(--page-gutter)] gap-3 overflow-x-auto overscroll-x-contain px-(--page-gutter) pb-1 [scrollbar-width:none] min-[920px]:contents [&::-webkit-scrollbar]:hidden [&>article]:w-[290px] [&>article]:shrink-0 [&>article]:snap-start min-[920px]:[&>article]:col-span-2 min-[920px]:[&>article]:w-auto",
                         "focus-ring",
                     )}
                 >

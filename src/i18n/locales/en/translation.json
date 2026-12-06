@@ -1061,6 +1061,7 @@
     },
     "withdrawnHint": "This listing was withdrawn by its source.",
     "gallery": {
+      "label": "Images",
       "openImage": "Open image {{index}} of {{count}} in full screen",
       "imageAlt": "{{title}}, image {{index}}",
       "showImage": "Show image {{index}}",
@@ -1331,7 +1332,11 @@
             },
             "watching": "Watching · <strong>1 new match</strong> today"
           }
-        }
+        },
+        "pause": "Pause",
+        "play": "Play",
+        "pauseLabel": "Pause demo",
+        "playLabel": "Play demo"
       },
       "languages": {
         "kicker": "Any language",

@@ -4,7 +4,7 @@ export function SearchResultCardSkeleton() {
         <div
             aria-hidden="true"
             data-testid="search-result-skeleton"
-            className="flex animate-pulse flex-col gap-3 motion-reduce:animate-none"
+            className="flex animate-pulse flex-col gap-3"
         >
             <div className="aspect-square rounded-md bg-image-ground" />
             <div className="h-2.5 w-[45%] rounded-xs bg-surface-sunken" />

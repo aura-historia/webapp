@@ -1061,6 +1061,7 @@
     },
     "withdrawnHint": "Questo annuncio è stato ritirato dalla sua fonte.",
     "gallery": {
+      "label": "Immagini",
       "openImage": "Apri l’immagine {{index}} di {{count}} a schermo intero",
       "imageAlt": "{{title}}, immagine {{index}}",
       "showImage": "Mostra l’immagine {{index}}",
@@ -1331,7 +1332,11 @@
             },
             "watching": "In osservazione · <strong>1 nuovo risultato</strong> oggi"
           }
-        }
+        },
+        "pause": "Pausa",
+        "play": "Riproduci",
+        "pauseLabel": "Metti in pausa la demo",
+        "playLabel": "Riproduci la demo"
       },
       "languages": {
         "kicker": "Ogni lingua",
