@@ -7266,7 +7266,8 @@
       "filterRejected": "Cet ID utilisateur n’a pas été accepté.",
       "forbidden": "Vous n’êtes pas autorisé à consulter les recherches enregistrées.",
       "missing": "Cette recherche enregistrée n’existe plus.",
-      "requestFailed": "Les recherches enregistrées n’ont pas pu être chargées."
+      "requestFailed": "Les recherches enregistrées n’ont pas pu être chargées.",
+      "detailFailed": "La recherche enregistrée n’a pas pu être chargée."
     },
     "filters": {
       "title": "Filtrer les recherches enregistrées",

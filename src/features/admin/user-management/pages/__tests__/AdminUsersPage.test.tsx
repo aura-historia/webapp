@@ -14,7 +14,7 @@ vi.mock("../../components/AdminUserDetailDialog.tsx", () => ({
 vi.mock("../../components/AdminUserSecurityControls.tsx", () => ({
     AdminUserSecurityControls: () => null,
 }));
-// The switch's links need a router; its own tests cover them.
+// The switch needs a router; AdminSectionViews.test.tsx covers its links.
 vi.mock("@/features/admin/common/components/AdminSectionViews.tsx", () => ({
     AdminSectionViews: ({ section, current }: { section: string; current: string }) => (
         <nav aria-label="section views" data-section={section} data-current={current} />

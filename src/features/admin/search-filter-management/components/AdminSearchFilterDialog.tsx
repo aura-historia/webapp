@@ -133,12 +133,21 @@ function DialogBody({
         );
     }
     if (error) {
+        // Lost access stays lost; only other failures are worth another try.
+        const denied =
+            error instanceof AdminSearchFilterRequestError &&
+            (error.status === 401 || error.status === 403);
         return (
             <div className="flex flex-wrap items-center justify-between gap-3.5">
-                <AdminErrorLine message={error.message} className="text-body-sm" />
-                <Button onClick={onRetry} variant="secondary" size="sm">
-                    <span className="text-box-cap">{t("adminCommon.retry")}</span>
-                </Button>
+                <AdminErrorLine
+                    message={denied ? error.message : t("adminSearchFilters.errors.detailFailed")}
+                    className="text-body-sm"
+                />
+                {!denied && (
+                    <Button onClick={onRetry} variant="secondary" size="sm">
+                        <span className="text-box-cap">{t("adminCommon.retry")}</span>
+                    </Button>
+                )}
             </div>
         );
     }

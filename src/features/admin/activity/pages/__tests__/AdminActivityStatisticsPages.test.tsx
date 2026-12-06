@@ -16,7 +16,7 @@ const api = vi.hoisted(() => ({
     useAdminSearchFilterOverview: vi.fn(),
     useAdminWatchlistOverview: vi.fn(),
 }));
-// The switch's links need a router; its own tests cover them.
+// The switch needs a router; AdminSectionViews.test.tsx covers its links.
 vi.mock("@/features/admin/common/components/AdminSectionViews.tsx", () => ({
     AdminSectionViews: ({ section, current }: { section: string; current: string }) => (
         <nav aria-label="section views" data-section={section} data-current={current} />

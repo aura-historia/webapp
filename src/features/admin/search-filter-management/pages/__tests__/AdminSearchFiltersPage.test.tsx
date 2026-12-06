@@ -18,7 +18,7 @@ vi.mock("../../components/AdminSearchFilterDialog.tsx", () => ({
         return null;
     },
 }));
-// The switch's links need a router; its own tests cover them.
+// The switch needs a router; AdminSectionViews.test.tsx covers its links.
 vi.mock("@/features/admin/common/components/AdminSectionViews.tsx", () => ({
     AdminSectionViews: ({ section, current }: { section: string; current: string }) => (
         <nav aria-label="section views" data-section={section} data-current={current} />
@@ -57,6 +57,7 @@ function listResult(overrides: Record<string, unknown> = {}) {
         hasNextPage: false,
         fetchNextPage: vi.fn(),
         isFetchingNextPage: false,
+        isFetchNextPageError: false,
         ...overrides,
     };
 }
@@ -260,6 +261,40 @@ describe("AdminSearchFiltersPage", () => {
         );
         await userEvent.click(screen.getByRole("button", { name: t("adminCommon.retry") }));
         expect(refetch).toHaveBeenCalled();
+    });
+
+    it("keeps the loaded rows when the next page fails", async () => {
+        const fetchNextPage = vi.fn();
+        mocks.list.mockReturnValue(
+            listResult({
+                hasNextPage: true,
+                fetchNextPage,
+                error: new AdminSearchFilterRequestError("Bad", 400),
+                isFetchNextPageError: true,
+            }),
+        );
+        renderPage();
+        expect(screen.getByText("Biedermeier secretaries")).toBeInTheDocument();
+        expect(screen.getByRole("alert")).toHaveTextContent(t("adminCommon.loadMoreFailed"));
+        await userEvent.click(screen.getByRole("button", { name: t("adminCommon.retry") }));
+        expect(fetchNextPage).toHaveBeenCalled();
+    });
+
+    it("does not blame a user ID that was not sent", () => {
+        mocks.list.mockReturnValue(
+            listResult({
+                data: undefined,
+                error: new AdminSearchFilterRequestError(
+                    t("adminSearchFilters.errors.filterRejected"),
+                    400,
+                ),
+            }),
+        );
+        renderPage({ state: "ACTIVE" });
+        expect(screen.getByRole("alert")).toHaveTextContent(
+            t("adminSearchFilters.errors.requestFailed"),
+        );
+        expect(screen.getByRole("button", { name: t("adminCommon.retry") })).toBeInTheDocument();
     });
 
     it("explains a rejected user ID and resets the filters", async () => {

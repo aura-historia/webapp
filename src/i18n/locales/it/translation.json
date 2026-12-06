@@ -7266,7 +7266,8 @@
       "filterRejected": "Questo ID utente non è stato accettato.",
       "forbidden": "Non hai l’autorizzazione per consultare le ricerche salvate.",
       "missing": "Questa ricerca salvata non esiste più.",
-      "requestFailed": "Impossibile caricare le ricerche salvate."
+      "requestFailed": "Impossibile caricare le ricerche salvate.",
+      "detailFailed": "Impossibile caricare la ricerca salvata."
     },
     "filters": {
       "title": "Filtra le ricerche salvate",

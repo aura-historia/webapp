@@ -7266,7 +7266,8 @@
       "filterRejected": "Diese Benutzer-ID wurde nicht angenommen.",
       "forbidden": "Sie haben keine Berechtigung, Suchaufträge zu lesen.",
       "missing": "Diesen Suchauftrag gibt es nicht mehr.",
-      "requestFailed": "Suchaufträge konnten nicht geladen werden."
+      "requestFailed": "Suchaufträge konnten nicht geladen werden.",
+      "detailFailed": "Der Suchauftrag konnte nicht geladen werden."
     },
     "filters": {
       "title": "Suchaufträge filtern",

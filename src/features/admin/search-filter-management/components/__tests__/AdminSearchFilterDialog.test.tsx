@@ -174,8 +174,24 @@ describe("AdminSearchFilterDialog", () => {
             }),
         );
         renderDialog();
+        expect(screen.getByText(t("adminSearchFilters.errors.detailFailed"))).toBeInTheDocument();
         await userEvent.click(screen.getByRole("button", { name: t("adminCommon.retry") }));
         expect(refetch).toHaveBeenCalled();
+    });
+
+    it("offers no Try again when access is missing", () => {
+        mocks.detail.mockReturnValue(
+            detail({
+                data: undefined,
+                error: new AdminSearchFilterRequestError(
+                    t("adminSearchFilters.errors.forbidden"),
+                    403,
+                ),
+            }),
+        );
+        renderDialog();
+        expect(screen.getByText(t("adminSearchFilters.errors.forbidden"))).toBeInTheDocument();
+        expect(screen.queryByRole("button", { name: t("adminCommon.retry") })).toBeNull();
     });
 
     it("stays closed without an ID", () => {

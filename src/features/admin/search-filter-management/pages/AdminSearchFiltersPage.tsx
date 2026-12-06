@@ -76,8 +76,16 @@ export function AdminSearchFiltersPage({
 }) {
     const { t, i18n } = useTranslation();
     const filters = adminSearchFilterFiltersOf(search);
-    const { data, isPending, error, refetch, hasNextPage, fetchNextPage, isFetchingNextPage } =
-        useAdminSearchFilters(filters);
+    const {
+        data,
+        isPending,
+        error,
+        refetch,
+        hasNextPage,
+        fetchNextPage,
+        isFetchingNextPage,
+        isFetchNextPageError,
+    } = useAdminSearchFilters(filters);
     const items = data?.pages.flatMap((page) => page.items) ?? [];
     const selected = items.find((item) => item.id === search.searchFilter);
 
@@ -114,7 +122,11 @@ export function AdminSearchFiltersPage({
             : []),
     ];
     const hasFilters = chips.length > 0;
-    const filterRejected = error instanceof AdminSearchFilterRequestError && error.status === 400;
+    // Only the owner ID is free text; state and sort come from fixed choices.
+    const filterRejected =
+        Boolean(filters.userId) &&
+        error instanceof AdminSearchFilterRequestError &&
+        error.status === 400;
 
     let content: ReactNode;
     if (error && items.length === 0) {
@@ -125,7 +137,15 @@ export function AdminSearchFiltersPage({
                 </Button>
             </AdminStatePanel>
         ) : (
-            <AdminStatePanel tone="error" title={error.message}>
+            <AdminStatePanel
+                tone="error"
+                title={
+                    // A 400 without an owner ID names no filter the admin could fix.
+                    error instanceof AdminSearchFilterRequestError && error.status === 400
+                        ? t("adminSearchFilters.errors.requestFailed")
+                        : error.message
+                }
+            >
                 <Button onClick={() => refetch()} variant="secondary">
                     {t("adminCommon.retry")}
                 </Button>
@@ -172,7 +192,7 @@ export function AdminSearchFiltersPage({
                 <AdminLoadMore
                     hasNextPage={hasNextPage}
                     isFetchingNextPage={isFetchingNextPage}
-                    isError={Boolean(error)}
+                    isError={isFetchNextPageError}
                     onLoadMore={() => fetchNextPage()}
                     label={t("adminSearchFilters.list.loadMore")}
                     endLabel={t("adminSearchFilters.list.end")}
@@ -277,7 +297,10 @@ function SearchFilterRow({
                 <StatusMark tone={state.tone} label={t(state.key)} />
             </AdminCell>
             <AdminCell head={t("adminSearchFilters.columns.owner")}>
-                <code className="truncate font-mono text-meta text-ink-secondary">
+                <code
+                    title={filter.userId}
+                    className="truncate font-mono text-meta text-ink-secondary"
+                >
                     {filter.userId}
                 </code>
             </AdminCell>

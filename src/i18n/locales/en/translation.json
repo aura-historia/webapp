@@ -7266,7 +7266,8 @@
       "filterRejected": "This user ID was not accepted.",
       "forbidden": "You do not have permission to read saved searches.",
       "missing": "This saved search no longer exists.",
-      "requestFailed": "Saved searches could not be loaded."
+      "requestFailed": "Saved searches could not be loaded.",
+      "detailFailed": "The saved search could not be loaded."
     },
     "filters": {
       "title": "Filter saved searches",

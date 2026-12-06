@@ -7266,7 +7266,8 @@
       "filterRejected": "Este ID de usuario no se aceptó.",
       "forbidden": "No tiene permiso para consultar búsquedas guardadas.",
       "missing": "Esta búsqueda guardada ya no existe.",
-      "requestFailed": "No se pudieron cargar las búsquedas guardadas."
+      "requestFailed": "No se pudieron cargar las búsquedas guardadas.",
+      "detailFailed": "No se pudo cargar la búsqueda guardada."
     },
     "filters": {
       "title": "Filtrar búsquedas guardadas",
