@@ -10,7 +10,7 @@ export function SearchFilterDetailHeaderSkeleton() {
         <div
             aria-hidden="true"
             data-testid="search-filter-detail-skeleton"
-            className="animate-pulse motion-reduce:animate-none"
+            className="animate-pulse"
         >
             <div
                 className={cn(

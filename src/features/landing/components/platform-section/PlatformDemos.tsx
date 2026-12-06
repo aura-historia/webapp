@@ -17,18 +17,9 @@ const AGENT_EXAMPLES = ["gustavian", "meissen", "artDeco"] as const;
 const AGENT_CHIPS = ["region", "form", "budget", "languages"] as const;
 const CARET_CLASS = "ml-0.5 inline-block h-[1.05em] w-px translate-y-[0.18em]";
 
-/** True while the element is on screen and the visitor has not asked for reduced motion. */
-function useAnimateWhenVisible(ref: RefObject<HTMLElement | null>): boolean {
+/** True while the element is on screen. */
+function useIsOnScreen(ref: RefObject<HTMLElement | null>): boolean {
     const [isVisible, setIsVisible] = useState(false);
-    const [reduceMotion, setReduceMotion] = useState(true);
-
-    useEffect(() => {
-        const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const updateMotion = () => setReduceMotion(media.matches);
-        updateMotion();
-        media.addEventListener("change", updateMotion);
-        return () => media.removeEventListener("change", updateMotion);
-    }, []);
 
     useEffect(() => {
         const element = ref.current;
@@ -39,25 +30,25 @@ function useAnimateWhenVisible(ref: RefObject<HTMLElement | null>): boolean {
         return () => observer.disconnect();
     }, [ref]);
 
-    return isVisible && !reduceMotion;
+    return isVisible;
 }
 
 /**
  * Example search instructions for an Ultimate search alert, typed out like a visitor writing
- * them, with illustrative tags for what they describe and the alert's latest matches. It cycles
- * through a few briefs.
+ * them, with illustrative tags for what they describe and the alert's latest matches. It plays
+ * through a few briefs once while on screen (not at all under reduced motion) and rests on the last.
  */
 export function AgentDemo() {
     const { t } = useTranslation();
     const ref = useRef<HTMLDivElement>(null);
-    const isAnimating = useAnimateWhenVisible(ref);
+    const isOnScreen = useIsOnScreen(ref);
     const briefs = useMemo(
         () => AGENT_EXAMPLES.map((id) => t(`landingPage.platform.agent.examples.${id}.brief`)),
         [t],
     );
-    const { text, index } = useTypewriter({
+    const { text, index, active } = useTypewriter({
         examples: briefs,
-        enabled: isAnimating,
+        enabled: isOnScreen,
         startTyped: true,
         typingSpeed: 38,
         deletingSpeed: 14,
@@ -81,10 +72,14 @@ export function AgentDemo() {
                     </p>
                 ))}
                 <p>
-                    {isAnimating ? text : briefs[index]}
+                    {active ? text : briefs[index]}
                     <span
                         aria-hidden="true"
-                        className={cn(CARET_CLASS, "bg-brass motion-safe:animate-pulse")}
+                        className={cn(
+                            CARET_CLASS,
+                            "bg-brass",
+                            active && "motion-safe:animate-pulse",
+                        )}
                     />
                 </p>
             </div>

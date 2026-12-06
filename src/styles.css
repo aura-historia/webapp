@@ -62,6 +62,8 @@ code {
     --line: rgba(23, 13, 14, 0.14);
     --line-subtle: rgba(23, 13, 14, 0.08);
     --line-strong: rgba(23, 13, 14, 0.25);
+    /* The slim scrollbar thumb in floating surfaces: 3:1 or more on surface-raised. */
+    --scrollbar-thumb: rgba(23, 13, 14, 0.5);
     --chip-on-image: rgba(251, 248, 242, 0.94);
 
     /* Theme-dependent shadows (`shadow-ring`, `shadow-field` utilities below) */
@@ -102,6 +104,7 @@ code {
     --line: rgba(244, 238, 227, 0.14);
     --line-subtle: rgba(244, 238, 227, 0.1);
     --line-strong: rgba(244, 238, 227, 0.3);
+    --scrollbar-thumb: rgba(244, 238, 227, 0.5);
     --chip-on-image: rgba(251, 248, 242, 0.94);
 
     /* Theme-dependent shadows */
@@ -134,12 +137,28 @@ code {
     /* The sticky header (60px on phones, 64px app bar) and the air a fragment target keeps below it. */
     --sticky-header-height: 4rem;
     --anchor-offset: calc(var(--sticky-header-height) + 1.5rem);
+    /* The listing page's sticky ProductActionBar below 1024px (12px + 48px button + 20px). */
+    --sticky-action-bar-height: calc(5rem + env(safe-area-inset-bottom));
 }
 
 /* The landing header scrolls away from `lg` up, so nothing covers a fragment target there. */
 @media (width >= 64rem) {
     :root:has(header[data-scrolls-away-from="lg"]) {
         --sticky-header-height: 0px;
+    }
+}
+
+/*
+ * Fragment targets, focused controls and find-in-page matches scroll clear of the sticky header
+ * (and of the listing page's action bar), so no target needs its own scroll margin for them.
+ */
+html {
+    scroll-padding-top: var(--anchor-offset);
+}
+
+@media (width < 64rem) {
+    :root:has([data-sticky-action-bar]) {
+        scroll-padding-bottom: var(--sticky-action-bar-height);
     }
 }
 
@@ -610,6 +629,16 @@ code {
 /* Tailwind inlines @theme shadow values, so the theme-dependent shadows read their variable here. */
 @utility shadow-ring {
     box-shadow: var(--shadow-ring);
+
+    /*
+     * Forced colours drop box shadows, so the hairline comes back as an outline. It gives way to
+     * the focus ring; `:not(:focus-visible)` also outranks `focus-ring`'s `outline-none`.
+     */
+    @media (forced-colors: active) {
+        &:not(:focus-visible) {
+            outline: 1px solid CanvasText;
+        }
+    }
 }
 
 /*
@@ -622,6 +651,18 @@ code {
 
 @utility shadow-field {
     box-shadow: var(--shadow-field);
+
+    /* As `shadow-ring`, inset; an invalid field's ring doubles, since its oxblood is gone too. */
+    @media (forced-colors: active) {
+        &:not(:focus-visible) {
+            outline: 1px solid CanvasText;
+            outline-offset: -1px;
+        }
+        &[aria-invalid="true"]:not(:focus-visible) {
+            outline-width: 2px;
+            outline-offset: -2px;
+        }
+    }
 }
 
 /*
@@ -688,6 +729,14 @@ code {
         }
     }
     @media (forced-colors: active) {
+        .checkbox {
+            outline: 1px solid CanvasText;
+            outline-offset: -1px;
+        }
+        .checkbox[aria-invalid="true"]:not(:checked) {
+            outline-width: 2px;
+            outline-offset: -2px;
+        }
         .checkbox::before {
             background-color: CanvasText;
         }
@@ -731,6 +780,24 @@ code {
 @layer base {
     * {
         @apply border-border outline-ring/50;
+    }
+    /* Headings break into lines of even length; a component can still opt out with `text-wrap-*`. */
+    :where(h1, h2, h3) {
+        text-wrap: balance;
+    }
+
+    /*
+     * Reduced motion keeps every animation's timing (Radix and vaul wait for `animationend`) but
+     * takes the movement out of it: overlays only fade, a collapsible fades instead of growing,
+     * spinners and loading pulses slow down instead of stopping.
+     */
+    @media (prefers-reduced-motion: reduce) {
+        :root {
+            --animate-spin: spin 3s linear infinite;
+            --animate-pulse: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            --animate-reveal-down: fade-in 0.2s ease-out;
+            --animate-reveal-up: fade-out 0.2s ease-out;
+        }
     }
     body {
         @apply text-foreground;
@@ -802,7 +869,7 @@ code {
         *::-webkit-scrollbar-thumb {
         border: 4px solid transparent;
         border-radius: 999px;
-        background-color: var(--line-strong);
+        background-color: var(--scrollbar-thumb);
         background-clip: padding-box;
     }
     :is(
@@ -844,7 +911,7 @@ code {
             )
             * {
             scrollbar-width: thin;
-            scrollbar-color: var(--line-strong) transparent;
+            scrollbar-color: var(--scrollbar-thumb) transparent;
         }
     }
 }
@@ -855,5 +922,54 @@ code {
         .hero-section-safari-offset {
             padding-top: calc(3.75rem + env(safe-area-inset-top));
         }
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+/*
+ * Reduced motion, continued. These rules are unlayered: they beat the `tw-animate-css` utilities
+ * (which sit in a layer) and, by one more attribute, the styles vaul injects at runtime.
+ */
+@media (prefers-reduced-motion: reduce) {
+    /*
+     * `tw-animate-css` overlays (dialog, popover, tooltip, menus, select): no zoom or slide. Most
+     * apply the animation through a variant (`data-[state=open]:animate-in`), hence the match on
+     * part of the class name.
+     */
+    :is([class*="animate-in"], [class*="animate-out"]) {
+        --tw-enter-scale: 1;
+        --tw-exit-scale: 1;
+        --tw-enter-rotate: 0;
+        --tw-exit-rotate: 0;
+        --tw-enter-translate-x: 0;
+        --tw-enter-translate-y: 0;
+        --tw-exit-translate-x: 0;
+        --tw-exit-translate-y: 0;
+    }
+
+    /* A bottom sheet fades in and out in place, with vaul's own duration, instead of sliding. */
+    [data-slot="drawer-content"][data-vaul-drawer][data-vaul-snap-points][data-vaul-drawer-direction][data-state="open"] {
+        animation-name: fade-in;
+    }
+    [data-slot="drawer-content"][data-vaul-drawer][data-vaul-snap-points][data-vaul-drawer-direction][data-state="closed"] {
+        animation-name: fade-out;
+    }
+
+    /* Route changes with `viewTransition` (e.g. leaving the login page) switch without a crossfade. */
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none;
     }
 }

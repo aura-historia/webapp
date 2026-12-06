@@ -165,7 +165,7 @@ export function AiAgentsConnectTabs() {
                 aria-label={t("aiAgentsPage.connect.tabsLabel")}
                 // One row that scrolls at every width; the padding keeps the focus ring and the
                 // selected mark inside the scroller, which clips both axes.
-                className="-mx-(--page-gutter) -mt-1.5 flex scroll-mt-24 gap-2 overflow-x-auto px-(--page-gutter) pt-1.5 pb-2.5 [scrollbar-width:none] sm:-mx-1.5 sm:px-1.5 [&::-webkit-scrollbar]:hidden"
+                className="-mx-(--page-gutter) -mt-1.5 flex gap-2 overflow-x-auto overscroll-x-contain px-(--page-gutter) pt-1.5 pb-2.5 [scrollbar-width:none] sm:-mx-1.5 sm:px-1.5 [&::-webkit-scrollbar]:hidden"
             >
                 {ASSISTANT_SETUPS.map((assistant) => {
                     const isSelected = assistant.id === selected;
@@ -225,7 +225,7 @@ export function AiAgentsConnectTabs() {
                         id={assistantPanelAnchor(assistant.id)}
                         aria-labelledby={`${baseId}-tab-${assistant.id}`}
                         hidden={assistant.id !== selected}
-                        className="grid scroll-mt-24 items-start gap-7 rounded-card bg-surface-raised px-5 py-6 shadow-ring sm:p-[clamp(28px,3.2vw,44px)] min-[1080px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] min-[1080px]:gap-[clamp(32px,5vw,72px)]"
+                        className="grid items-start gap-7 rounded-card bg-surface-raised px-5 py-6 shadow-ring sm:p-[clamp(28px,3.2vw,44px)] min-[1080px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] min-[1080px]:gap-[clamp(32px,5vw,72px)]"
                     >
                         <div className="flex flex-col gap-3">
                             <p className="font-mono text-label text-ink-muted uppercase">

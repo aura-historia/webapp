@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { prefersReducedMotion } from "@/lib/ui/reducedMotion.ts";
 
 type CarouselApi = UseEmblaCarouselType[1];
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
@@ -27,6 +28,33 @@ type CarouselContextProps = {
 } & CarouselProps;
 
 const CarouselContext = React.createContext<CarouselContextProps | null>(null);
+
+const ARROW_KEY_ROLES = new Set([
+    "combobox",
+    "grid",
+    "listbox",
+    "menu",
+    "menubar",
+    "radiogroup",
+    "slider",
+    "spinbutton",
+    "tablist",
+    "tree",
+    "treegrid",
+]);
+
+/** Whether the element (a field, editable text or an arrow-key widget) handles arrows itself. */
+function ownsArrowKeys(target: EventTarget | null): boolean {
+    if (!(target instanceof HTMLElement)) return false;
+    if (target.isContentEditable) return true;
+    if (target.closest("input, textarea, select")) return true;
+    for (let el: HTMLElement | null = target; el; el = el.parentElement) {
+        if (el.dataset.slot === "carousel") return false;
+        const role = el.getAttribute("role");
+        if (role && ARROW_KEY_ROLES.has(role)) return true;
+    }
+    return false;
+}
 
 function useCarousel() {
     const context = React.useContext(CarouselContext);
@@ -63,16 +91,20 @@ function Carousel({
         setCanScrollNext(api.canScrollNext());
     }, []);
 
+    // Under reduced motion the buttons and arrow keys jump to the slide instead of gliding.
     const scrollPrev = React.useCallback(() => {
-        api?.scrollPrev();
+        api?.scrollPrev(prefersReducedMotion());
     }, [api]);
 
     const scrollNext = React.useCallback(() => {
-        api?.scrollNext();
+        api?.scrollNext(prefersReducedMotion());
     }, [api]);
 
+    // Arrow keys page the carousel from its slides (cards, links, the viewport), but never from
+    // a field, an editable element or a widget that uses the arrow keys itself.
     const handleKeyDown = React.useCallback(
         (event: React.KeyboardEvent<HTMLDivElement>) => {
+            if (event.defaultPrevented || ownsArrowKeys(event.target)) return;
             if (event.key === "ArrowLeft") {
                 event.preventDefault();
                 scrollPrev();
@@ -114,7 +146,7 @@ function Carousel({
             }}
         >
             <div
-                onKeyDownCapture={handleKeyDown}
+                onKeyDown={handleKeyDown}
                 className={cn("relative", className)}
                 role="region"
                 aria-roledescription="carousel"

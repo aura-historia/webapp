@@ -33,7 +33,7 @@ function NotificationItemSkeleton() {
     return (
         <div
             aria-hidden="true"
-            className="grid animate-pulse grid-cols-[56px_minmax(0,1fr)] gap-3.5 border-b border-line-subtle py-3.5 pr-5 pl-7 motion-reduce:animate-none"
+            className="grid animate-pulse grid-cols-[56px_minmax(0,1fr)] gap-3.5 border-b border-line-subtle py-3.5 pr-5 pl-7"
         >
             <div className="size-14 rounded-md bg-image-ground" />
             <div className="flex flex-col gap-2 pt-0.5">

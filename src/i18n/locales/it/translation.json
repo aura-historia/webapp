@@ -1061,6 +1061,7 @@
     },
     "withdrawnHint": "Questo annuncio è stato ritirato dalla sua fonte.",
     "gallery": {
+      "label": "Immagini",
       "openImage": "Apri l’immagine {{index}} di {{count}} a schermo intero",
       "imageAlt": "{{title}}, immagine {{index}}",
       "showImage": "Mostra l’immagine {{index}}",

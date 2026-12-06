@@ -223,7 +223,7 @@ describe("Footer", () => {
         expect(discoverToggle).toHaveAttribute("aria-expanded", "false");
         expect(
             document.getElementById(discoverToggle.getAttribute("aria-controls") ?? ""),
-        ).toHaveClass("hidden");
+        ).toHaveClass("max-md:not-[[hidden=until-found]]:hidden");
 
         await user.click(discoverToggle);
         expect(discoverToggle).toHaveAttribute("aria-expanded", "true");
@@ -353,6 +353,22 @@ describe("Footer", () => {
         beforeEach(() => {
             // Below 768px on a touch screen: the pickers open as bottom sheets.
             stubMatchMedia(() => false);
+        });
+
+        it("keeps a closed link group findable and opens it when find-in-page reaches it", async () => {
+            await renderFooter();
+
+            const toggle = screen.getByRole("button", { name: /Entdecken/ });
+            const panel = document.getElementById(toggle.getAttribute("aria-controls") ?? "");
+            expect(panel).toHaveAttribute("hidden", "until-found");
+
+            act(() => {
+                panel?.removeAttribute("hidden");
+                panel?.dispatchEvent(new Event("beforematch", { bubbles: true }));
+            });
+
+            expect(toggle).toHaveAttribute("aria-expanded", "true");
+            expect(panel).not.toHaveAttribute("hidden");
         });
 
         it("opens the currency picker as a sheet without focusing its search field", async () => {

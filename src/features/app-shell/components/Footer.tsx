@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
+import { useHiddenUntilFound } from "@/hooks/common/useHiddenUntilFound.ts";
+import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -65,6 +67,17 @@ function FooterLinkGroup({
     const { t } = useTranslation();
     const panelId = useId();
     const title = t(group.titleKey);
+    // On phones a closed group stays reachable by find-in-page, which opens it. The attribute is
+    // only set in the browser and below 768px: the server markup hides the list with a phone-only
+    // class instead, so the desktop columns never depend on script.
+    const hydrated = useHydrated();
+    const isWide = useMediaQuery("(width >= 48rem)");
+    const panelRef = useHiddenUntilFound<HTMLUListElement>({
+        collapsed: !isOpen && hydrated && !isWide,
+        onFound: () => {
+            if (!isOpen) onToggle();
+        },
+    });
 
     return (
         <nav aria-label={title} className="border-b border-line md:border-0">
@@ -90,10 +103,13 @@ function FooterLinkGroup({
                 {title}
             </span>
             <ul
+                ref={panelRef}
                 id={panelId}
                 className={cn(
-                    "grid-cols-2 gap-x-4 gap-y-1 pb-[18px] text-body md:mt-3 md:flex md:flex-col md:gap-3 md:pb-0 md:text-body-sm",
-                    isOpen ? "grid" : "hidden",
+                    "grid-cols-2 gap-x-4 gap-y-1 text-body md:mt-3 md:flex md:flex-col md:gap-3 md:text-body-sm",
+                    // Closed, it sets no display of its own: `hidden="until-found"` (or plain
+                    // `hidden` in browsers without it) does the hiding once the script runs.
+                    isOpen ? "grid pb-[18px] md:pb-0" : "max-md:not-[[hidden=until-found]]:hidden",
                 )}
             >
                 {group.links.map((link) => (

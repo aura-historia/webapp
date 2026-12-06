@@ -366,7 +366,7 @@ const SKELETON_BAR = "rounded-xs bg-surface-sunken";
 function RowsSkeleton() {
     const { t } = useTranslation();
     return (
-        <div aria-busy="true" className="flex animate-pulse flex-col motion-reduce:animate-none">
+        <div aria-busy="true" className="flex animate-pulse flex-col">
             <span className="sr-only">{t("account.addresses.loading")}</span>
             {[0, 1, 2].map((row) => (
                 <div

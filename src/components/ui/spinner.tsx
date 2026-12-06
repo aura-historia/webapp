@@ -22,7 +22,7 @@ function Spinner({ label, className, ...props }: SpinnerProps) {
             data-slot="spinner"
             aria-hidden="true"
             strokeWidth={1.8}
-            className={cn("size-4 shrink-0 animate-spin motion-reduce:animate-none", className)}
+            className={cn("size-4 shrink-0 animate-spin", className)}
             {...props}
         />
     );

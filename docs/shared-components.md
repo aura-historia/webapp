@@ -104,7 +104,9 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet: `
 | `useApiError` | Maps an API error to a translated message. |
 | `useCopyToClipboard` | Copies a text: `copied` for two seconds (`resetAfterMs`, `null` to keep it until unmount); on refusal selects the text and toasts. `CopyTextButton` is built on it. |
 | `useInfiniteScroll` | The sentinel ref that loads the next page on scroll; after a failed page it waits until the sentinel leaves the view and returns. |
-| `useTypewriter` | Types and deletes example queries in turn. |
+| `useTypewriter` | Types and deletes example queries in turn, once, then rests on the last; `active` is false while paused, finished or under reduced motion (show the whole example then). |
+| `useFocusHandoff({ previousDisabled, nextDisabled })` | Spread `previous` and `next` onto a previous/next pair: when the focused one becomes disabled at an end, focus moves to the other. |
+| `useHiddenUntilFound({ collapsed, onFound })` | The ref for a collapsed panel: sets `hidden="until-found"` so find-in-page can reach it and calls `onFound` to open it. Keep `hidden={collapsed}` for the server markup. |
 
 ## Helpers (`src/lib`)
 
@@ -115,6 +117,7 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet: `
 | `parseHttpUrl` | `src/lib/httpUrl.ts` | Parse a provider or other third-party URL in a DTO mapper before it can reach an `href` or `src`; any scheme but `http:`/`https:` becomes `undefined`. |
 | `isImeConfirm` | `src/lib/ui/imeComposition.ts` | Return early from an Enter handler while it confirms an IME composition. |
 | `keepTouchKeyboardClosed`, `hasFinePointer` | `src/lib/ui/touchKeyboard.ts` | `onOpenAutoFocus` for dialogs whose first field is a text input. |
+| `prefersReducedMotion`, `scrollBehavior` | `src/lib/ui/reducedMotion.ts` | In handlers and effects: whether reduced motion is asked for, and the matching `behavior` for `scrollTo`/`scrollBy` (`auto` then, else `smooth`). |
 | `ApiRequestError`, `isIndefiniteStatus`, `apiErrorCode`, `apiErrorField` | `src/lib/api/apiRequestError.ts` | The error a mutation hook throws: a translated message, the status and code, never the API body. |
 | `requestError` | `src/lib/api/requestError.ts` | `throw requestError(getErrorMessage, result.error)` in query hooks: an `Error` with the translated message only. |
 | `formatNumber` | `src/lib/utils.ts` | A count in the reader's language. |

@@ -49,7 +49,7 @@ export function AiAgentsHeroSection() {
                     aria-label={navLabel}
                     className="mt-4 sm:mt-5 sm:border-t sm:border-line sm:pt-3"
                 >
-                    <ul className="-mx-(--page-gutter) flex gap-2 overflow-x-auto px-(--page-gutter) [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-7 sm:gap-y-0 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+                    <ul className="-mx-(--page-gutter) flex gap-2 overflow-x-auto overscroll-x-contain px-(--page-gutter) [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-7 sm:gap-y-0 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
                         {JUMP_LINKS.map((sectionId) => (
                             <li key={sectionId} className="shrink-0">
                                 <a

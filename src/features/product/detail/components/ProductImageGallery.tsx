@@ -1,3 +1,5 @@
+import { useFocusHandoff } from "@/hooks/common/useFocusHandoff.ts";
+import { prefersReducedMotion } from "@/lib/ui/reducedMotion.ts";
 import { ArrowLeft, ArrowRight, ImageIcon, ImageOff, Maximize, ShieldAlert } from "lucide-react";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -236,6 +238,10 @@ export function ProductImageGallery({
     );
 
     const handleSelect = useCallback((index: number) => setCurrentImageIndex(index), []);
+    const handoff = useFocusHandoff({
+        previousDisabled: currentImageIndex === 0,
+        nextDisabled: currentImageIndex === images.length - 1,
+    });
 
     /** Reset index when product changes */
     useEffect(() => {
@@ -247,7 +253,10 @@ export function ProductImageGallery({
         const lightboxJustClosed = prevLightboxOpen.current && !isLightboxOpen;
         prevLightboxOpen.current = isLightboxOpen;
         if (!isLightboxOpen || lightboxJustClosed) {
-            requestAnimationFrame(() => mainCarouselApi?.scrollTo(currentImageIndex));
+            // Under reduced motion the image changes in place instead of sliding.
+            requestAnimationFrame(() =>
+                mainCarouselApi?.scrollTo(currentImageIndex, prefersReducedMotion()),
+            );
         }
     }, [currentImageIndex, isLightboxOpen, mainCarouselApi]);
 
@@ -263,19 +272,6 @@ export function ProductImageGallery({
             mainCarouselApi.off("select", onSelect);
         };
     }, [mainCarouselApi]);
-
-    /** Arrow keys page through images while the lightbox is closed */
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (isLightboxOpen || images.length <= 1) return;
-            if (e.key === "ArrowLeft") setCurrentImageIndex((i) => Math.max(0, i - 1));
-            else if (e.key === "ArrowRight") {
-                setCurrentImageIndex((i) => Math.min(images.length - 1, i + 1));
-            }
-        };
-        globalThis.addEventListener("keydown", handleKeyDown);
-        return () => globalThis.removeEventListener("keydown", handleKeyDown);
-    }, [images.length, isLightboxOpen]);
 
     if (images.length === 0) {
         return (
@@ -340,9 +336,11 @@ export function ProductImageGallery({
         <>
             <div className="flex min-w-0 flex-col gap-3">
                 <div className="group relative aspect-[4/5] overflow-hidden bg-image-ground max-sm:-mx-(--page-gutter) sm:rounded-figure">
+                    {/* Arrow keys page the images while focus is in the carousel (Carousel handles them). */}
                     <Carousel
                         setApi={setMainCarouselApi}
                         opts={{ loop: false }}
+                        aria-label={t("product.gallery.label")}
                         className="size-full"
                     >
                         <CarouselContent className="ml-0 h-full" viewportClassName="m-0 p-0">
@@ -367,6 +365,7 @@ export function ProductImageGallery({
                     {hasMany && (
                         <>
                             <button
+                                {...handoff.previous}
                                 type="button"
                                 aria-label={t("product.previousImage")}
                                 disabled={currentImageIndex === 0}
@@ -383,6 +382,7 @@ export function ProductImageGallery({
                                 />
                             </button>
                             <button
+                                {...handoff.next}
                                 type="button"
                                 aria-label={t("product.nextImage")}
                                 disabled={currentImageIndex === images.length - 1}
@@ -434,7 +434,7 @@ export function ProductImageGallery({
                         <div
                             role="group"
                             aria-label={t("product.gallery.chooseImage")}
-                            className="-mx-(--page-gutter) flex gap-2 overflow-x-auto px-(--page-gutter) pt-1 pb-1 [scrollbar-width:none] sm:hidden"
+                            className="-mx-(--page-gutter) flex gap-2 overflow-x-auto overscroll-x-contain px-(--page-gutter) pt-1 pb-1 [scrollbar-width:none] sm:hidden"
                         >
                             {images.map((img, idx) => (
                                 <Thumbnail

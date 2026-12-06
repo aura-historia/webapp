@@ -36,14 +36,7 @@ export function ProductRailState({
                     tone === "muted" && "text-ink-muted",
                 )}
             >
-                <Icon
-                    className={cn(
-                        "size-5",
-                        spinning &&
-                            "animate-[spin_1.2s_linear_infinite] motion-reduce:animate-none",
-                    )}
-                    strokeWidth={1.8}
-                />
+                <Icon className={cn("size-5", spinning && "animate-spin")} strokeWidth={1.8} />
             </span>
             <h3 className="font-serif text-title-md font-normal">{title}</h3>
             <p className="max-w-[280px] text-body-sm text-ink-secondary">{description}</p>

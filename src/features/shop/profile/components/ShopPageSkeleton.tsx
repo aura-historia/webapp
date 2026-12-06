@@ -16,7 +16,7 @@ export function ShopPageSkeleton() {
             <div
                 aria-hidden="true"
                 data-testid="shop-header-skeleton"
-                className="grid animate-pulse grid-cols-[88px_minmax(0,1fr)] items-center gap-4 border-b border-line-subtle pb-6 motion-reduce:animate-none md:grid-cols-[184px_minmax(0,1fr)_auto] md:items-end md:gap-x-12 md:pb-9"
+                className="grid animate-pulse grid-cols-[88px_minmax(0,1fr)] items-center gap-4 border-b border-line-subtle pb-6 md:grid-cols-[184px_minmax(0,1fr)_auto] md:items-end md:gap-x-12 md:pb-9"
             >
                 <div className="size-22 rounded-panel bg-image-ground md:size-46 md:rounded-figure" />
                 <div className="flex flex-col gap-4">
@@ -35,7 +35,7 @@ export function ShopPageSkeleton() {
 
             <div
                 aria-hidden="true"
-                className="mt-9 mb-10 flex animate-pulse flex-col gap-4 motion-reduce:animate-none sm:mt-14 md:flex-row md:items-end md:justify-between"
+                className="mt-9 mb-10 flex animate-pulse flex-col gap-4 sm:mt-14 md:flex-row md:items-end md:justify-between"
             >
                 <div className="flex flex-col gap-2.5">
                     <div className="h-8 w-64 rounded-sm bg-surface-sunken" />

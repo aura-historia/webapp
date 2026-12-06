@@ -76,6 +76,12 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
                     content: "width=device-width, initial-scale=1, viewport-fit=cover",
                 },
                 {
+                    // The page draws its own grounds (parchment, and ink sections with their own
+                    // `color-scheme: dark`); browsers must not recolour it with an automatic dark mode.
+                    name: "color-scheme",
+                    content: "only light",
+                },
+                {
                     title: i18n.t("common.auraHistoria"),
                 },
                 {
@@ -252,7 +258,7 @@ function RootDocument({ children }: { readonly children: React.ReactNode }) {
                     >
                         {t("common.skipToContent")}
                     </a>
-                    <div className={"min-h-screen flex flex-col"}>
+                    <div className={"min-h-dvh flex flex-col"}>
                         {/* Above the header so the landing hero still tucks under the header bar. */}
                         <ServiceStatusBanner />
                         <Header />
@@ -260,7 +266,7 @@ function RootDocument({ children }: { readonly children: React.ReactNode }) {
                             id="main-content"
                             tabIndex={-1}
                             className={cn(
-                                "flex-1 scroll-mt-16 outline-none",
+                                "flex-1 outline-none",
                                 isLandingPage && "-mt-15 lg:-mt-22",
                             )}
                         >

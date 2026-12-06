@@ -1061,6 +1061,7 @@
     },
     "withdrawnHint": "Dieses Angebot wurde von seiner Quelle zurückgezogen.",
     "gallery": {
+      "label": "Bilder",
       "openImage": "Bild {{index}} von {{count}} im Vollbild öffnen",
       "imageAlt": "{{title}}, Bild {{index}}",
       "showImage": "Bild {{index}} anzeigen",

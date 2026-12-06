@@ -97,8 +97,7 @@ export function AdminServiceStatusPanel({ language }: { readonly language: strin
                                     className={cn(
                                         "size-2.5 shrink-0 rounded-pill",
                                         DOT_CLASS[result.availability],
-                                        result.availability === "operational" &&
-                                            "animate-pulse motion-reduce:animate-none",
+                                        result.availability === "operational" && "animate-pulse",
                                     )}
                                 />
                                 <span className="font-serif text-title-lg">
@@ -135,10 +134,7 @@ export function AdminServiceStatusPanel({ language }: { readonly language: strin
                     >
                         <RefreshCw
                             aria-hidden="true"
-                            className={cn(
-                                "size-[15px]",
-                                isChecking && "animate-spin motion-reduce:animate-none",
-                            )}
+                            className={cn("size-[15px]", isChecking && "animate-spin")}
                             strokeWidth={1.9}
                         />
                         {isChecking

@@ -76,7 +76,7 @@ export function MobileMenu({
                             searchInput.focus();
                         }
                     }}
-                    className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-surface font-sans text-ink"
+                    className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-y-contain bg-surface font-sans text-ink"
                 >
                     <DialogPrimitive.Title className="sr-only">
                         {t("header.menu")}

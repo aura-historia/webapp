@@ -1,4 +1,6 @@
 import { ClientOnly, Link } from "@tanstack/react-router";
+import { useFocusHandoff } from "@/hooks/common/useFocusHandoff.ts";
+import { scrollBehavior } from "@/lib/ui/reducedMotion.ts";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -70,6 +72,9 @@ function RailHeader({
     readonly onPage?: (direction: -1 | 1) => void;
 }) {
     const { t } = useTranslation();
+    const previousDisabled = !onPage || Boolean(rail?.atStart);
+    const nextDisabled = !onPage || Boolean(rail?.atEnd);
+    const handoff = useFocusHandoff({ previousDisabled, nextDisabled });
 
     return (
         <div className="flex flex-wrap items-end justify-between gap-6">
@@ -95,10 +100,11 @@ function RailHeader({
                     {t("landingPage.latest.viewAll")}
                 </Link>
                 <button
+                    {...handoff.previous}
                     type="button"
                     aria-label={t("landingPage.latest.previous")}
                     aria-controls={trackId}
-                    disabled={!onPage || rail?.atStart}
+                    disabled={previousDisabled}
                     onClick={() => onPage?.(-1)}
                     className={cn(
                         "inline-flex size-12 cursor-pointer items-center justify-center rounded-full text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-opacity disabled:cursor-default disabled:opacity-35",
@@ -108,11 +114,12 @@ function RailHeader({
                     <ArrowLeft aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
                 </button>
                 <button
+                    {...handoff.next}
                     type="button"
                     data-theme="dark"
                     aria-label={t("landingPage.latest.next")}
                     aria-controls={trackId}
-                    disabled={!onPage || rail?.atEnd}
+                    disabled={nextDisabled}
                     onClick={() => onPage?.(1)}
                     className={cn(
                         "inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-surface text-ink transition-opacity disabled:cursor-default disabled:opacity-35",
@@ -209,11 +216,7 @@ function LatestAcquisitionsRail({ products }: { readonly products: readonly Prod
     const page = (direction: -1 | 1) => {
         const track = trackRef.current;
         if (!track) return;
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        track.scrollBy({
-            left: direction * track.clientWidth,
-            behavior: reduceMotion ? "auto" : "smooth",
-        });
+        track.scrollBy({ left: direction * track.clientWidth, behavior: scrollBehavior() });
     };
 
     return (
@@ -231,7 +234,7 @@ function LatestAcquisitionsRail({ products }: { readonly products: readonly Prod
                 // The scroller clips its cards, so 6px of padding (offset by negative margins)
                 // keeps their focus outlines (2px at a 3px offset) visible.
                 className={cn(
-                    "-mx-(--page-gutter) flex snap-x snap-mandatory scroll-px-(--page-gutter) gap-3 overflow-x-auto px-(--page-gutter) -mt-1 pt-1.5 pb-1.5 [scrollbar-width:none] md:-mx-1.5 md:scroll-px-1.5 md:gap-5 md:px-1.5 [&::-webkit-scrollbar]:hidden",
+                    "-mx-(--page-gutter) flex snap-x snap-mandatory scroll-px-(--page-gutter) gap-3 overflow-x-auto overscroll-x-contain px-(--page-gutter) -mt-1 pt-1.5 pb-1.5 [scrollbar-width:none] md:-mx-1.5 md:scroll-px-1.5 md:gap-5 md:px-1.5 [&::-webkit-scrollbar]:hidden",
                     "focus-ring",
                 )}
             >

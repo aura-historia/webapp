@@ -43,7 +43,7 @@ export function AccountPage() {
 
             <nav
                 aria-label={t("account.sectionsNav")}
-                className="-mx-(--page-gutter) mb-2 flex gap-2 overflow-x-auto px-(--page-gutter) pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-7 sm:gap-y-2 sm:overflow-visible sm:px-0 sm:pb-0 sm:shadow-[inset_0_-1px_0_var(--line-subtle)] [&::-webkit-scrollbar]:hidden"
+                className="-mx-(--page-gutter) mb-2 flex gap-2 overflow-x-auto overscroll-x-contain px-(--page-gutter) pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-7 sm:gap-y-2 sm:overflow-visible sm:px-0 sm:pb-0 sm:shadow-[inset_0_-1px_0_var(--line-subtle)] [&::-webkit-scrollbar]:hidden"
             >
                 {SECTIONS.map((section, index) => (
                     <a

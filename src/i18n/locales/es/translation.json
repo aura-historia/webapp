@@ -1061,6 +1061,7 @@
     },
     "withdrawnHint": "Su fuente ha retirado este anuncio.",
     "gallery": {
+      "label": "Imágenes",
       "openImage": "Abrir la imagen {{index}} de {{count}} a pantalla completa",
       "imageAlt": "{{title}}, imagen {{index}}",
       "showImage": "Mostrar la imagen {{index}}",

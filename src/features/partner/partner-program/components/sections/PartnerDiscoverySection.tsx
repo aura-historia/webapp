@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useId, useState } from "react";
+import { useHiddenUntilFound } from "@/hooks/common/useHiddenUntilFound.ts";
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
@@ -175,6 +176,10 @@ function DiscoveryRoutes() {
     const { t } = useTranslation();
     const detailId = useId();
     const [detailOpen, setDetailOpen] = useState(false);
+    const detailRef = useHiddenUntilFound<HTMLDivElement>({
+        collapsed: !detailOpen,
+        onFound: () => setDetailOpen(true),
+    });
 
     return (
         <div className="flex flex-col gap-4 sm:gap-5">
@@ -217,19 +222,22 @@ function DiscoveryRoutes() {
                                         {detailOpen ? "−" : "+"}
                                     </span>
                                 </button>
+                                {/* The unstyled wrapper hides, so a collapsed panel draws no padding or ring. */}
                                 <div
+                                    ref={detailRef}
                                     id={detailId}
                                     role="region"
                                     aria-label={t("partnerProgram.discovery.routes.detailLabel")}
                                     hidden={!detailOpen}
-                                    className="flex max-w-[560px] flex-col gap-1.5 rounded-lg px-4 py-3.5 shadow-field"
                                 >
-                                    <p className="font-mono text-label text-ink-muted uppercase">
-                                        {t("partnerProgram.discovery.routes.detailLabel")}
-                                    </p>
-                                    <p className="text-body-sm text-ink-secondary">
-                                        {t("partnerProgram.discovery.routes.detail")}
-                                    </p>
+                                    <div className="flex max-w-[560px] flex-col gap-1.5 rounded-lg px-4 py-3.5 shadow-field">
+                                        <p className="font-mono text-label text-ink-muted uppercase">
+                                            {t("partnerProgram.discovery.routes.detailLabel")}
+                                        </p>
+                                        <p className="text-body-sm text-ink-secondary">
+                                            {t("partnerProgram.discovery.routes.detail")}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         )}

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * gently while it loads (still under reduced motion). Hidden from screen readers: announce the
  * loading state once for the region (`aria-busy`, or a labelled `Spinner`), not per block.
  */
-const skeletonVariants = cva("block animate-pulse motion-reduce:animate-none", {
+const skeletonVariants = cva("block animate-pulse", {
     variants: {
         /** `sunken` for text, figures and panels; `image` for a photo's place (the image ground). */
         tone: {

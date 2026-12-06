@@ -46,7 +46,7 @@ export function ActiveFilterChips({
             className={cn(
                 "flex items-center gap-2",
                 isScroll
-                    ? "-mx-5 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    ? "-mx-5 overflow-x-auto overscroll-x-contain px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                     : "flex-wrap border-y border-line-subtle py-4",
                 className,
             )}

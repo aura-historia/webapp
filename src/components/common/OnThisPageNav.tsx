@@ -28,7 +28,7 @@ export function OnThisPageNav({ label, links }: OnThisPageNavProps) {
             >
                 {label}
             </span>
-            <ul className="-mx-(--page-gutter) flex gap-2 overflow-x-auto px-(--page-gutter) [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-7 sm:gap-y-0 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+            <ul className="-mx-(--page-gutter) flex gap-2 overflow-x-auto overscroll-x-contain px-(--page-gutter) [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-7 sm:gap-y-0 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
                 {links.map((link) => (
                     <li key={link.id} className="shrink-0">
                         <a

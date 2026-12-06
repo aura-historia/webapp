@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 
 export interface UseTypewriterOptions {
     /** The strings to cycle through. */
@@ -23,9 +24,18 @@ export interface TypewriterState {
     readonly text: string;
     /** Index of the example being typed or deleted. */
     readonly index: number;
+    /**
+     * Whether the text is moving: false while disabled, under reduced motion and once the last
+     * example is typed. Show the whole example (and no blinking caret) while it is false.
+     */
+    readonly active: boolean;
 }
 
-/** Types and deletes each example in turn, like someone trying out queries. */
+/**
+ * Types and deletes each example in turn, like someone trying out queries. It plays through the
+ * examples once and stops on the last one, so the motion ends by itself (WCAG 2.2.2), and it does
+ * not move at all for visitors who ask for reduced motion.
+ */
 export function useTypewriter({
     examples,
     typingSpeed = 100,
@@ -39,6 +49,14 @@ export function useTypewriter({
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isDeleting, setIsDeleting] = useState(false);
     const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+    const lastIndex = examples.length - 1;
+    const finished =
+        examples.length > 0 &&
+        currentIndex >= lastIndex &&
+        !isDeleting &&
+        currentText === examples[lastIndex];
+    const active = enabled && !reduceMotion && !finished && examples.length > 0;
 
     useEffect(() => {
         if (resetKey === undefined) return;
@@ -48,7 +66,8 @@ export function useTypewriter({
     }, [resetKey]);
 
     useEffect(() => {
-        if (!enabled || examples.length === 0) {
+        if (finished) return;
+        if (!active) {
             if (!startTyped) {
                 setCurrentText("");
             }
@@ -62,7 +81,7 @@ export function useTypewriter({
                 if (currentText.length < currentExample.length) {
                     setCurrentText(currentExample.slice(0, currentText.length + 1));
                     timeoutRef.current = setTimeout(animate, typingSpeed);
-                } else {
+                } else if (currentIndex < lastIndex) {
                     timeoutRef.current = setTimeout(() => {
                         setIsDeleting(true);
                     }, delayBetweenExamples);
@@ -72,7 +91,7 @@ export function useTypewriter({
                 timeoutRef.current = setTimeout(animate, deletingSpeed);
             } else {
                 setIsDeleting(false);
-                setCurrentIndex((prevIndex) => (prevIndex + 1) % examples.length);
+                setCurrentIndex((prevIndex) => Math.min(prevIndex + 1, lastIndex));
             }
         };
 
@@ -91,9 +110,15 @@ export function useTypewriter({
         typingSpeed,
         deletingSpeed,
         delayBetweenExamples,
-        enabled,
+        active,
+        finished,
+        lastIndex,
         startTyped,
     ]);
 
-    return { text: currentText, index: currentIndex % Math.max(examples.length, 1) };
+    return {
+        text: currentText,
+        index: Math.min(currentIndex, Math.max(lastIndex, 0)),
+        active,
+    };
 }

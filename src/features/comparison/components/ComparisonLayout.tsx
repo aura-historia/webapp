@@ -6,8 +6,11 @@ import type { ComparisonWinner } from "@/features/comparison/config/comparisonDe
 import { HERO_SEARCH_ID } from "@/features/landing/components/hero-section/HeroSearch.tsx";
 import { cn } from "@/lib/utils.ts";
 
-/** Anchored chapters clear the sticky header (60px phones) and, from 640px, the jump-link bar. */
-export const COMPARISON_SCROLL_MARGIN_CLASS = "scroll-mt-[72px] sm:scroll-mt-[136px]";
+/**
+ * From 640px anchored chapters also clear the sticky jump-link bar; the page's `scroll-padding-top`
+ * (src/styles.css) already keeps them clear of the sticky header.
+ */
+export const COMPARISON_SCROLL_MARGIN_CLASS = "sm:scroll-mt-12";
 
 /** A chapter opener split in two from 1080px: the heading on the left, its companion on the right. */
 export const COMPARISON_SPLIT_CLASS =

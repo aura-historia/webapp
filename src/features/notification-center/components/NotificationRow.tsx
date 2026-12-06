@@ -161,7 +161,7 @@ export function NotificationRowSkeleton({ className }: { readonly className?: st
             aria-hidden="true"
             data-testid="notification-row-skeleton"
             className={cn(
-                "grid animate-pulse grid-cols-[72px_minmax(0,1fr)] gap-3.5 bg-surface-raised pt-5 pr-4 pb-5 pl-7 motion-reduce:animate-none sm:grid-cols-[112px_minmax(0,1fr)_120px] sm:gap-6 sm:py-7 sm:pr-7 sm:pl-11",
+                "grid animate-pulse grid-cols-[72px_minmax(0,1fr)] gap-3.5 bg-surface-raised pt-5 pr-4 pb-5 pl-7 sm:grid-cols-[112px_minmax(0,1fr)_120px] sm:gap-6 sm:py-7 sm:pr-7 sm:pl-11",
                 className,
             )}
         >

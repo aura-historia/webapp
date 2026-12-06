@@ -982,7 +982,7 @@ export function AdminHistoryBlock<Figures>({
             <section
                 id="history"
                 aria-labelledby={titleId}
-                className="flex min-w-0 scroll-mt-28 flex-col gap-5"
+                className="flex min-w-0 scroll-mt-6 flex-col gap-5"
             >
                 {header}
                 <AdminStatisticsNotice tone="dashed" title={t("adminStatistics.history.empty")}>
@@ -1092,7 +1092,7 @@ export function AdminHistoryBlock<Figures>({
             id="history"
             aria-labelledby={titleId}
             aria-busy={state.kind === "loading"}
-            className="flex min-w-0 scroll-mt-28 flex-col gap-5"
+            className="flex min-w-0 scroll-mt-6 flex-col gap-5"
         >
             {header}
             <output className="-mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-label text-ink-muted uppercase">
@@ -1107,10 +1107,7 @@ export function AdminHistoryBlock<Figures>({
                 </span>
                 {state.kind === "loading" && (
                     <span className="inline-flex items-center gap-2 text-ink-secondary">
-                        <LoaderCircle
-                            aria-hidden="true"
-                            className="size-3 animate-spin motion-reduce:animate-none"
-                        />
+                        <LoaderCircle aria-hidden="true" className="size-3 animate-spin" />
                         {t("adminStatistics.history.loadingRange", { count: state.range })}
                     </span>
                 )}

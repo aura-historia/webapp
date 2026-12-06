@@ -13,7 +13,6 @@ describe("Skeleton", () => {
             "bg-surface-sunken",
             "rounded-xs",
             "animate-pulse",
-            "motion-reduce:animate-none",
             "h-3",
             "w-24",
         );
