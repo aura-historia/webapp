@@ -31,19 +31,19 @@ export class AdminSearchFilterRequestError extends ApiRequestError {
 
 /** Fixed, status-based copy: problem details can name other users' data and are never shown. */
 export function createAdminSearchFilterErrorFactory(t: TFunction) {
-    return (status: number | undefined) => {
-        const safeStatus = status ?? 500;
+    // No response at all counts as a server failure.
+    return (status = 500) => {
         let key: string;
-        if (safeStatus === 400) {
+        if (status === 400) {
             key = "adminSearchFilters.errors.filterRejected";
-        } else if (safeStatus === 401 || safeStatus === 403) {
+        } else if (status === 401 || status === 403) {
             key = "adminSearchFilters.errors.forbidden";
-        } else if (safeStatus === 404) {
+        } else if (status === 404) {
             key = "adminSearchFilters.errors.missing";
         } else {
             key = "adminSearchFilters.errors.requestFailed";
         }
-        return new AdminSearchFilterRequestError(t(key), safeStatus);
+        return new AdminSearchFilterRequestError(t(key), status);
     };
 }
 

@@ -101,55 +101,17 @@ export function AdminSearchFiltersPage({
         value: state,
         label: t(ADMIN_SEARCH_FILTER_STATE[state].key),
     }));
-    const chips: AdminChip[] = [
-        ...(filters.userId
-            ? [
-                  {
-                      key: "owner",
-                      label: `${t("adminSearchFilters.filters.owner")}: ${filters.userId}`,
-                      onRemove: () => update({ userId: undefined }),
-                  },
-              ]
-            : []),
-        ...(filters.state
-            ? [
-                  {
-                      key: "state",
-                      label: `${t("adminSearchFilters.filters.state")}: ${t(ADMIN_SEARCH_FILTER_STATE[filters.state].key)}`,
-                      onRemove: () => update({ state: undefined }),
-                  },
-              ]
-            : []),
-    ];
+    const chips = filterChips(filters, t, update);
     const hasFilters = chips.length > 0;
-    // Only the owner ID is free text; state and sort come from fixed choices.
-    const filterRejected =
-        Boolean(filters.userId) &&
-        error instanceof AdminSearchFilterRequestError &&
-        error.status === 400;
-
     let content: ReactNode;
     if (error && items.length === 0) {
-        content = filterRejected ? (
-            <AdminStatePanel tone="error" title={t("adminSearchFilters.errors.filterRejected")}>
-                <Button onClick={resetFilters} variant="secondary">
-                    {t("adminCommon.filters.clearSearch")}
-                </Button>
-            </AdminStatePanel>
-        ) : (
-            <AdminStatePanel
-                tone="error"
-                title={
-                    // A 400 without an owner ID names no filter the admin could fix.
-                    error instanceof AdminSearchFilterRequestError && error.status === 400
-                        ? t("adminSearchFilters.errors.requestFailed")
-                        : error.message
-                }
-            >
-                <Button onClick={() => refetch()} variant="secondary">
-                    {t("adminCommon.retry")}
-                </Button>
-            </AdminStatePanel>
+        content = (
+            <ListError
+                error={error}
+                ownerFiltered={Boolean(filters.userId)}
+                onReset={resetFilters}
+                onRetry={() => refetch()}
+            />
         );
     } else if (isPending) {
         content = <AdminLedgerSkeleton label={t("adminSearchFilters.loading")} />;
@@ -264,6 +226,70 @@ export function AdminSearchFiltersPage({
                 onClose={() => openSearchFilter()}
             />
         </>
+    );
+}
+
+type Translate = ReturnType<typeof useTranslation>["t"];
+
+/** One removable chip per active filter. */
+function filterChips(
+    filters: AdminSearchFilterFilters,
+    t: Translate,
+    update: (patch: Partial<AdminSearchFilterFilters>) => void,
+): AdminChip[] {
+    const chips: AdminChip[] = [];
+    if (filters.userId) {
+        chips.push({
+            key: "owner",
+            label: `${t("adminSearchFilters.filters.owner")}: ${filters.userId}`,
+            onRemove: () => update({ userId: undefined }),
+        });
+    }
+    if (filters.state) {
+        chips.push({
+            key: "state",
+            label: `${t("adminSearchFilters.filters.state")}: ${t(ADMIN_SEARCH_FILTER_STATE[filters.state].key)}`,
+            onRemove: () => update({ state: undefined }),
+        });
+    }
+    return chips;
+}
+
+/**
+ * The first page failed. Only the owner ID is free text, so a 400 with an owner filter blames it
+ * and offers Reset filters; a 400 without one names no filter the admin could fix.
+ */
+function ListError({
+    error,
+    ownerFiltered,
+    onReset,
+    onRetry,
+}: {
+    readonly error: Error;
+    readonly ownerFiltered: boolean;
+    readonly onReset: () => void;
+    readonly onRetry: () => void;
+}) {
+    const { t } = useTranslation();
+    const rejected = error instanceof AdminSearchFilterRequestError && error.status === 400;
+    if (rejected && ownerFiltered) {
+        return (
+            <AdminStatePanel tone="error" title={t("adminSearchFilters.errors.filterRejected")}>
+                <Button onClick={onReset} variant="secondary">
+                    {t("adminCommon.filters.clearSearch")}
+                </Button>
+            </AdminStatePanel>
+        );
+    }
+    return (
+        <AdminStatePanel
+            tone="error"
+            title={rejected ? t("adminSearchFilters.errors.requestFailed") : error.message}
+        >
+            <Button onClick={onRetry} variant="secondary">
+                {t("adminCommon.retry")}
+            </Button>
+        </AdminStatePanel>
     );
 }
 
