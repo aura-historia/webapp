@@ -17,6 +17,7 @@ import {
     useAdminHistoryView,
 } from "@/features/admin/common/lib/useAdminHistoryView.ts";
 import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
+import { AdminSectionViews } from "@/features/admin/common/components/AdminSectionViews.tsx";
 import {
     AdminDistributionLegend,
     AdminDistributionTable,
@@ -574,7 +575,16 @@ export function AdminSearchFilterStatisticsPage({
 
     return (
         <>
-            <AdminPageHeader title={t("adminNavigation.items.savedSearches")} />
+            <AdminPageHeader
+                title={t("adminNavigation.items.savedSearches")}
+                views={
+                    <AdminSectionViews
+                        section="saved-searches"
+                        current="statistics"
+                        language={language}
+                    />
+                }
+            />
             {state.outOfDate && <AdminStatisticsOutOfDate />}
             {content}
         </>

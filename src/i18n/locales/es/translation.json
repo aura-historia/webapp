@@ -5925,7 +5925,8 @@
     },
     "detail": {
       "title": "Cuenta de usuario",
-      "copyId": "Copiar ID de usuario"
+      "copyId": "Copiar ID de usuario",
+      "savedSearches": "Búsquedas guardadas"
     },
     "delete": {
       "title": "Eliminar cuenta",
@@ -7254,6 +7255,77 @@
       "failedNote_other": "{{count}} intentos. No se reintenta; responda desde el buzón de contacto.",
       "none": "Ninguno",
       "noneNote": "Sin dirección de correo electrónico, no se envió acuse de recibo."
+    }
+  },
+  "adminSearchFilters": {
+    "loading": "Cargando búsquedas guardadas…",
+    "loadingDetail": "Cargando la búsqueda guardada…",
+    "empty": "Aún no hay búsquedas guardadas.",
+    "noMatches": "Ninguna búsqueda guardada coincide.",
+    "errors": {
+      "filterRejected": "Este ID de usuario no se aceptó.",
+      "forbidden": "No tiene permiso para consultar búsquedas guardadas.",
+      "missing": "Esta búsqueda guardada ya no existe.",
+      "requestFailed": "No se pudieron cargar las búsquedas guardadas."
+    },
+    "filters": {
+      "title": "Filtrar búsquedas guardadas",
+      "state": "Estado",
+      "owner": "Propietario",
+      "byOwner": "Filtrar por propietario",
+      "ownerUserId": "ID de usuario del propietario"
+    },
+    "sort": {
+      "updatedNewest": "Modificadas recientemente",
+      "updatedOldest": "Modificadas hace más tiempo",
+      "createdNewest": "Más recientes primero",
+      "createdOldest": "Más antiguas primero"
+    },
+    "states": {
+      "active": "Activa",
+      "pausedByUser": "Pausada por el usuario",
+      "lockedByPlan": "Bloqueada por el plan"
+    },
+    "columns": {
+      "searchFilter": "Búsqueda guardada",
+      "state": "Estado",
+      "owner": "Propietario",
+      "updated": "Modificada"
+    },
+    "list": {
+      "label": "Búsquedas guardadas",
+      "open": "Abrir la búsqueda guardada {{name}}",
+      "loadMore": "Cargar más búsquedas guardadas",
+      "end": "Todas las búsquedas guardadas cargadas",
+      "noTerms": "Sin términos de búsqueda"
+    },
+    "detail": {
+      "eyebrow": "Búsqueda guardada · solo lectura",
+      "fallbackTitle": "Búsqueda guardada",
+      "notificationsOn": "Notificaciones activadas",
+      "notificationsOff": "Notificaciones desactivadas",
+      "back": "Volver a las búsquedas guardadas",
+      "readOnly": "Solo lectura. Solo el propietario puede modificar, pausar o eliminar una búsqueda guardada."
+    },
+    "fields": {
+      "id": "ID de la búsqueda guardada",
+      "notifications": "Notificaciones por correo",
+      "on": "Activadas",
+      "off": "Desactivadas",
+      "created": "Creada",
+      "updated": "Última modificación"
+    },
+    "owner": {
+      "title": "Propietario",
+      "account": "Cuenta",
+      "userId": "ID de usuario",
+      "loading": "Cargando el propietario…",
+      "unavailable": "No se pudo cargar la cuenta.",
+      "openAccount": "Abrir cuenta",
+      "allOfUser": "Todas las búsquedas guardadas de este usuario"
+    },
+    "criteria": {
+      "title": "Criterios"
     }
   },
   "pressPage": {

@@ -1137,6 +1137,15 @@ export type AdminProductListingAuction = {
   };
 };
 
+export type AdminSearchFilterPage = {
+  items: Array<UserSearchFilterData>;
+  size: number;
+  /**
+   * Omitted on the final page.
+   */
+  searchAfter?: string;
+};
+
 export type AdminProductListingPage = {
   items: Array<AdminProductListingSummary>;
   size: number;
@@ -6846,6 +6855,15 @@ export type AdminProductListingDetailsWritable = AdminProductListingSummaryWrita
    */
   images: Array<string>;
   auction?: AdminProductListingAuction;
+};
+
+export type AdminSearchFilterPageWritable = {
+  items: Array<UserSearchFilterDataWritable>;
+  size: number;
+  /**
+   * Omitted on the final page.
+   */
+  searchAfter?: string;
 };
 
 export type AdminProductListingPageWritable = {
@@ -13501,6 +13519,113 @@ export type GetAdminUserOverviewResponses = {
 };
 
 export type GetAdminUserOverviewResponse = GetAdminUserOverviewResponses[keyof GetAdminUserOverviewResponses];
+
+export type AdminSearchSearchFiltersData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Only filters owned by this User TypeID.
+     */
+    userId?: string;
+    /**
+     * Only filters in this state.
+     */
+    state?: ResourceStateData;
+    sort?: 'created' | 'updated';
+    order?: 'asc' | 'desc';
+    /**
+     * Clamped to 1–100.
+     */
+    size?: number;
+    /**
+     * Opaque cursor returned for the same filters
+     */
+    searchAfter?: string;
+  };
+  url: '/v1/admin/search-filters';
+};
+
+export type AdminSearchSearchFiltersErrors = {
+  /**
+   * Invalid `userId` (`INVALID_OBJECT_ID`), unknown parameter, filter value, sort, order or cursor, or a cursor of another scope (`BAD_QUERY_PARAMETER_VALUE`).
+   */
+  400: ApiError;
+  /**
+   * Missing/invalid credential (`INVALID_CREDENTIALS`).
+   */
+  401: ApiError;
+  /**
+   * Persisted administrator authority or delegated `search-filters:read` missing (`FORBIDDEN`).
+   */
+  403: ApiError;
+  /**
+   * Unexpected failure or invalid persisted state (`SEARCH_FILTER_INTERNAL_ERROR`).
+   */
+  500: ApiError;
+  /**
+   * Temporary authorization or read dependency failure (`SEARCH_FILTER_TEMPORARILY_UNAVAILABLE`).
+   */
+  503: ApiError;
+};
+
+export type AdminSearchSearchFiltersError = AdminSearchSearchFiltersErrors[keyof AdminSearchSearchFiltersErrors];
+
+export type AdminSearchSearchFiltersResponses = {
+  /**
+   * One page of search filters; Cache-Control is no-store.
+   */
+  200: AdminSearchFilterPage;
+};
+
+export type AdminSearchSearchFiltersResponse = AdminSearchSearchFiltersResponses[keyof AdminSearchSearchFiltersResponses];
+
+export type AdminGetSearchFilterData = {
+  body?: never;
+  path: {
+    userSearchFilterId: string;
+  };
+  query?: never;
+  url: '/v1/admin/search-filters/{userSearchFilterId}';
+};
+
+export type AdminGetSearchFilterErrors = {
+  /**
+   * Invalid search filter ID (`INVALID_OBJECT_ID`).
+   */
+  400: ApiError;
+  /**
+   * Missing/invalid credential (`INVALID_CREDENTIALS`).
+   */
+  401: ApiError;
+  /**
+   * Persisted administrator authority or delegated `search-filters:read` missing (`FORBIDDEN`).
+   */
+  403: ApiError;
+  /**
+   * No search filter has this ID (`SEARCH_FILTER_NOT_FOUND`).
+   */
+  404: ApiError;
+  /**
+   * Unexpected failure or invalid persisted state (`SEARCH_FILTER_INTERNAL_ERROR`).
+   */
+  500: ApiError;
+  /**
+   * Temporary authorization or read dependency failure (`SEARCH_FILTER_TEMPORARILY_UNAVAILABLE`).
+   */
+  503: ApiError;
+};
+
+export type AdminGetSearchFilterError = AdminGetSearchFilterErrors[keyof AdminGetSearchFilterErrors];
+
+export type AdminGetSearchFilterResponses = {
+  /**
+   * The search filter; Cache-Control is no-store.
+   */
+  200: UserSearchFilterData;
+};
+
+export type AdminGetSearchFilterResponse = AdminGetSearchFilterResponses[keyof AdminGetSearchFilterResponses];
 
 export type GetAdminSearchFilterOverviewData = {
   body?: never;

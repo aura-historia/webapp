@@ -13,6 +13,9 @@ import { Route as WatchlistStatistics } from "@/routes/$lng._auth.admin.watchlis
 vi.mock("../AdminSearchFilterStatisticsPage.tsx", () => ({
     AdminSearchFilterStatisticsPage: () => null,
 }));
+vi.mock("@/features/admin/search-filter-management/pages/AdminSearchFiltersPage.tsx", () => ({
+    AdminSearchFiltersPage: () => null,
+}));
 vi.mock("../AdminWatchlistStatisticsPage.tsx", () => ({
     AdminWatchlistStatisticsPage: () => null,
 }));
@@ -54,12 +57,18 @@ describe("admin activity and user statistics routes", () => {
         }
     });
 
-    it("sends the bare saved-search and watchlist paths to their statistics", () => {
-        expect(redirectOf(SavedSearchesIndex)).toMatchObject({
-            to: "/$lng/admin/saved-searches/statistics",
-            params: { lng: "en" },
-            replace: true,
+    it("serves the saved-search directory at the bare path (#1460)", () => {
+        expect(SavedSearchesIndex.options.beforeLoad).toBeUndefined();
+        const validate = SavedSearchesIndex.options.validateSearch as (
+            search: Record<string, unknown>,
+        ) => unknown;
+        expect(validate({ userId: "usr_1", state: "ACTIVE", searchAfter: "cursor" })).toEqual({
+            userId: "usr_1",
+            state: "ACTIVE",
         });
+    });
+
+    it("sends the bare watchlist path to its statistics", () => {
         expect(redirectOf(WatchlistIndex)).toMatchObject({
             to: "/$lng/admin/watchlist/statistics",
             params: { lng: "en" },

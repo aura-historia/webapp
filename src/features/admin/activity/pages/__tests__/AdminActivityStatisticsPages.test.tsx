@@ -16,6 +16,12 @@ const api = vi.hoisted(() => ({
     useAdminSearchFilterOverview: vi.fn(),
     useAdminWatchlistOverview: vi.fn(),
 }));
+// The switch's links need a router; its own tests cover them.
+vi.mock("@/features/admin/common/components/AdminSectionViews.tsx", () => ({
+    AdminSectionViews: ({ section, current }: { section: string; current: string }) => (
+        <nav aria-label="section views" data-section={section} data-current={current} />
+    ),
+}));
 vi.mock("../../api/useAdminActivityOverviews.ts", () => ({
     useAdminSearchFilterOverview: api.useAdminSearchFilterOverview,
     useAdminWatchlistOverview: api.useAdminWatchlistOverview,
@@ -77,7 +83,7 @@ afterEach(() => {
 });
 
 describe("AdminSearchFilterStatisticsPage", () => {
-    it("titles the section without a directory switch", () => {
+    it("titles the section with its Directory | Statistics switch", () => {
         renderSearchFilters({ data: searchFilters });
 
         expect(
@@ -86,7 +92,9 @@ describe("AdminSearchFilterStatisticsPage", () => {
                 name: t("adminNavigation.items.savedSearches"),
             }),
         ).toBeTruthy();
-        expect(screen.queryByText(t("adminStatistics.views.directory"))).toBeNull();
+        const views = screen.getByRole("navigation", { name: "section views" });
+        expect(views.getAttribute("data-section")).toBe("saved-searches");
+        expect(views.getAttribute("data-current")).toBe("statistics");
     });
 
     it("shows the live counts by state, evidence and criteria", () => {

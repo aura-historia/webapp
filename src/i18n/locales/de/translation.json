@@ -5925,7 +5925,8 @@
     },
     "detail": {
       "title": "Benutzerkonto",
-      "copyId": "Benutzer-ID kopieren"
+      "copyId": "Benutzer-ID kopieren",
+      "savedSearches": "Suchaufträge"
     },
     "delete": {
       "title": "Konto löschen",
@@ -7254,6 +7255,77 @@
       "failedNote_other": "{{count}} Versuche. Es gibt keinen weiteren Versuch; bitte aus dem Kontaktpostfach antworten.",
       "none": "Keine",
       "noneNote": "Keine E-Mail-Adresse, daher wurde keine Bestätigung verschickt."
+    }
+  },
+  "adminSearchFilters": {
+    "loading": "Suchaufträge werden geladen…",
+    "loadingDetail": "Suchauftrag wird geladen…",
+    "empty": "Noch keine Suchaufträge.",
+    "noMatches": "Keine Suchaufträge gefunden.",
+    "errors": {
+      "filterRejected": "Diese Benutzer-ID wurde nicht angenommen.",
+      "forbidden": "Sie haben keine Berechtigung, Suchaufträge zu lesen.",
+      "missing": "Diesen Suchauftrag gibt es nicht mehr.",
+      "requestFailed": "Suchaufträge konnten nicht geladen werden."
+    },
+    "filters": {
+      "title": "Suchaufträge filtern",
+      "state": "Status",
+      "owner": "Inhaber",
+      "byOwner": "Nach Inhaber filtern",
+      "ownerUserId": "Benutzer-ID des Inhabers"
+    },
+    "sort": {
+      "updatedNewest": "Zuletzt geändert",
+      "updatedOldest": "Am längsten unverändert",
+      "createdNewest": "Neueste zuerst",
+      "createdOldest": "Älteste zuerst"
+    },
+    "states": {
+      "active": "Aktiv",
+      "pausedByUser": "Vom Nutzer pausiert",
+      "lockedByPlan": "Durch Tarif gesperrt"
+    },
+    "columns": {
+      "searchFilter": "Suchauftrag",
+      "state": "Status",
+      "owner": "Inhaber",
+      "updated": "Geändert"
+    },
+    "list": {
+      "label": "Suchaufträge",
+      "open": "Suchauftrag {{name}} öffnen",
+      "loadMore": "Weitere Suchaufträge laden",
+      "end": "Alle Suchaufträge geladen",
+      "noTerms": "Keine Suchbegriffe"
+    },
+    "detail": {
+      "eyebrow": "Suchauftrag · nur lesen",
+      "fallbackTitle": "Suchauftrag",
+      "notificationsOn": "Benachrichtigungen an",
+      "notificationsOff": "Benachrichtigungen aus",
+      "back": "Zurück zu den Suchaufträgen",
+      "readOnly": "Nur lesen. Nur der Inhaber kann einen Suchauftrag ändern, pausieren oder löschen."
+    },
+    "fields": {
+      "id": "Suchauftrags-ID",
+      "notifications": "E-Mail-Benachrichtigungen",
+      "on": "An",
+      "off": "Aus",
+      "created": "Erstellt",
+      "updated": "Zuletzt geändert"
+    },
+    "owner": {
+      "title": "Inhaber",
+      "account": "Konto",
+      "userId": "Benutzer-ID",
+      "loading": "Inhaber wird geladen…",
+      "unavailable": "Das Konto konnte nicht geladen werden.",
+      "openAccount": "Konto öffnen",
+      "allOfUser": "Alle Suchaufträge dieses Nutzers"
+    },
+    "criteria": {
+      "title": "Kriterien"
     }
   },
   "pressPage": {
