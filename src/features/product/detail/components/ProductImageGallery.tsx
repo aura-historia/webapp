@@ -274,6 +274,27 @@ export function ProductImageGallery({
         };
     }, [mainCarouselApi]);
 
+    /**
+     * Arrow keys also page the images while nothing on the page has focus (the reader has not
+     * tabbed anywhere yet). Focus in a field, the header search or any control keeps its keys;
+     * inside the carousel the Carousel handles them itself.
+     */
+    useEffect(() => {
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (isLightboxOpen || images.length <= 1 || event.defaultPrevented) return;
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            const active = document.activeElement;
+            if (active && active !== document.body && active !== document.documentElement) return;
+            if (event.key === "ArrowLeft") {
+                setCurrentImageIndex((i) => Math.max(0, i - 1));
+            } else if (event.key === "ArrowRight") {
+                setCurrentImageIndex((i) => Math.min(images.length - 1, i + 1));
+            }
+        };
+        document.addEventListener("keydown", handleKeyDown);
+        return () => document.removeEventListener("keydown", handleKeyDown);
+    }, [images.length, isLightboxOpen]);
+
     if (images.length === 0) {
         return (
             <div

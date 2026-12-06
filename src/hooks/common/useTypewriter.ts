@@ -50,14 +50,12 @@ export function useTypewriter({
     const [currentText, setCurrentText] = useState(() => (startTyped ? (examples[0] ?? "") : ""));
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isDeleting, setIsDeleting] = useState(false);
+    // Set once the last example is fully typed. Kept as state, not derived from the text, so
+    // translated examples arriving afterwards cannot restart a pass that has nothing left to do.
+    const [finished, setFinished] = useState(false);
     const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
     const lastIndex = examples.length - 1;
-    const finished =
-        examples.length > 0 &&
-        currentIndex >= lastIndex &&
-        !isDeleting &&
-        currentText === examples[lastIndex];
     const active = enabled && !reduceMotion && !finished && examples.length > 0;
 
     useEffect(() => {
@@ -65,6 +63,7 @@ export function useTypewriter({
         setCurrentText("");
         setCurrentIndex(0);
         setIsDeleting(false);
+        setFinished(false);
     }, [resetKey]);
 
     useEffect(() => {
@@ -87,6 +86,8 @@ export function useTypewriter({
                     timeoutRef.current = setTimeout(() => {
                         setIsDeleting(true);
                     }, delayBetweenExamples);
+                } else {
+                    setFinished(true);
                 }
             } else if (currentText.length > 0) {
                 setCurrentText(currentText.slice(0, -1));

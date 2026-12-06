@@ -58,4 +58,16 @@ describe("useFocusHandoff", () => {
 
         expect(field).toHaveFocus();
     });
+
+    it("leaves focus alone once the reader has moved away from the button", () => {
+        const { rerender } = render(<Pair index={1} last={2} />);
+        const next = screen.getByRole("button", { name: "Next" });
+        act(() => next.focus());
+        // A click on the page blurs the button without a new focus target.
+        act(() => next.blur());
+
+        rerender(<Pair index={2} last={2} />);
+
+        expect(screen.getByRole("button", { name: "Previous" })).not.toHaveFocus();
+    });
 });

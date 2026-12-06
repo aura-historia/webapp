@@ -1,7 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { observeScrollFade } from "../scrollFade.ts";
 
-type Entry = { target: Element; intersectionRatio: number };
+type Entry = {
+    target: Element;
+    intersectionRatio: number;
+    boundingClientRect?: DOMRectReadOnly;
+    rootBounds?: DOMRectReadOnly | null;
+};
 let report: ((entries: Entry[]) => void) | undefined;
 const observed: Element[] = [];
 
@@ -67,5 +72,35 @@ describe("observeScrollFade", () => {
 
         stop?.();
         expect(scroller.dataset.scrollMore).toBeUndefined();
+    });
+
+    it("marks either end of a single child from where it is cut", () => {
+        stubBrowser({ scrollTimelines: false });
+        const scroller = document.createElement("div");
+        scroller.innerHTML = "<span>Only</span>";
+        document.body.append(scroller);
+        observeScrollFade(scroller);
+        const only = scroller.children[0];
+        const rootBounds = { left: 0, right: 300 } as DOMRectReadOnly;
+
+        report?.([
+            {
+                target: only,
+                intersectionRatio: 0.5,
+                boundingClientRect: { left: 0, right: 600 } as DOMRectReadOnly,
+                rootBounds,
+            },
+        ]);
+        expect(scroller.dataset.scrollMore).toBe("end");
+
+        report?.([
+            {
+                target: only,
+                intersectionRatio: 0.5,
+                boundingClientRect: { left: -300, right: 300 } as DOMRectReadOnly,
+                rootBounds,
+            },
+        ]);
+        expect(scroller.dataset.scrollMore).toBe("start");
     });
 });

@@ -71,6 +71,14 @@ code {
     --shadow-field: inset 0 0 0 1px rgba(23, 13, 14, 0.1);
 }
 
+/*
+ * The page draws its own grounds, so the root opts out of browsers' automatic dark mode. `only`
+ * must be on the root's computed value: a `color-scheme` set here overrides the meta tag.
+ */
+:root {
+    color-scheme: only light;
+}
+
 /* Colour · Ink (dark) */
 .dark,
 [data-theme="dark"] {

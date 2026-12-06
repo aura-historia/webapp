@@ -78,6 +78,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
                 {
                     // The page draws its own grounds (parchment, and ink sections with their own
                     // `color-scheme: dark`); browsers must not recolour it with an automatic dark mode.
+                    // `:root` in src/styles.css says the same, which is what counts once CSS loads.
                     name: "color-scheme",
                     content: "only light",
                 },

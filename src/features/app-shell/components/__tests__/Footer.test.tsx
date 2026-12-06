@@ -75,8 +75,8 @@ describe("Footer", () => {
         localStorage.clear();
         changeLanguageMock.mockClear();
         persistLanguagePreferenceMock.mockClear();
-        // From 768px with a mouse: the pickers open as popovers.
-        stubMatchMedia(() => true);
+        // From 768px with a mouse: the pickers open as popovers, the link groups show as columns.
+        stubMatchMedia((query) => !query.includes("width <"));
     });
     afterEach(() => {
         vi.unstubAllGlobals();
@@ -352,7 +352,7 @@ describe("Footer", () => {
     describe("on phones", () => {
         beforeEach(() => {
             // Below 768px on a touch screen: the pickers open as bottom sheets.
-            stubMatchMedia(() => false);
+            stubMatchMedia((query) => query.includes("width <"));
         });
 
         it("keeps a closed link group findable and opens it when find-in-page reaches it", async () => {

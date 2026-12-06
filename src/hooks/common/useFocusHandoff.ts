@@ -20,8 +20,8 @@ export function useFocusHandoff({
 }): { readonly previous: HandoffButtonProps; readonly next: HandoffButtonProps } {
     const previousRef = useRef<HTMLButtonElement | null>(null);
     const nextRef = useRef<HTMLButtonElement | null>(null);
-    // Which button has focus. Disabling a button blurs it with no new target, so keep the mark
-    // until focus really goes somewhere else.
+    // Which button has focus. A blur caused by the button being disabled keeps the mark, so the
+    // hand-off can follow; any other blur (focus moved on, a click on the page) clears it.
     const focusedRef = useRef<"previous" | "next" | null>(null);
 
     const handoff = useCallback((from: "previous" | "next", to: HTMLButtonElement | null) => {
@@ -51,7 +51,9 @@ export function useFocusHandoff({
             focusedRef.current = which;
         },
         onBlur: (event) => {
-            if (event.relatedTarget && focusedRef.current === which) focusedRef.current = null;
+            if (!event.currentTarget.disabled && focusedRef.current === which) {
+                focusedRef.current = null;
+            }
         },
     });
 

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import {
     getSwipeDots,
     ProductImageGallery,
@@ -91,6 +91,26 @@ describe("ProductImageGallery", () => {
         rerender(<ProductImageGallery images={multipleImages} productId="2" />);
         expect(screen.getByTestId("gallery-counter")).toHaveTextContent("01 / 03");
     });
+    it("pages with the arrow keys while nothing on the page has focus", () => {
+        render(<ProductImageGallery images={multipleImages} productId="1" />);
+
+        fireEvent.keyDown(document.body, { key: "ArrowRight" });
+
+        expect(screen.getByTestId("gallery-counter")).toHaveTextContent("02 / 03");
+    });
+
+    it("leaves the arrow keys to a focused field elsewhere on the page", () => {
+        const field = document.createElement("input");
+        document.body.append(field);
+        render(<ProductImageGallery images={multipleImages} productId="1" />);
+        field.focus();
+
+        fireEvent.keyDown(field, { key: "ArrowRight" });
+
+        expect(screen.getByTestId("gallery-counter")).toHaveTextContent("01 / 03");
+        field.remove();
+    });
+
     it("should show swipe dots for multiple images only", () => {
         const { rerender } = render(<ProductImageGallery images={singleImage} productId="1" />);
         expect(screen.queryByTestId("gallery-swipe-dots")).not.toBeInTheDocument();

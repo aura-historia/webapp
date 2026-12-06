@@ -125,4 +125,24 @@ describe("AgentDemo", () => {
 
         expect(screen.queryByRole("button")).not.toBeInTheDocument();
     });
+
+    it("keeps the brief where it stopped while paused", () => {
+        render(<AgentDemo />);
+        showOnScreen();
+        // Hold the first brief (3.6s), then delete part of it.
+        advance(4_000);
+
+        fireEvent.click(screen.getByRole("button", { name: "Demo anhalten" }));
+        const shown =
+            demo()
+                .getAllByText(/Ein Paar|„/)[0]
+                .closest("p")?.textContent ?? "";
+        advance(5_000);
+
+        expect(
+            demo()
+                .getAllByText(/Ein Paar|„/)[0]
+                .closest("p")?.textContent,
+        ).toBe(shown);
+    });
 });

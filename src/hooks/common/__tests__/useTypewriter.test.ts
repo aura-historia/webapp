@@ -139,4 +139,29 @@ describe("useTypewriter", () => {
             window.matchMedia = original;
         }
     });
+
+    it("stays finished when translated examples arrive afterwards", () => {
+        const { result, rerender } = renderHook(
+            ({ examples }: { examples: string[] }) =>
+                useTypewriter({
+                    examples,
+                    startTyped: true,
+                    typingSpeed: 10,
+                    deletingSpeed: 5,
+                    delayBetweenExamples: 100,
+                }),
+            { initialProps: { examples: EXAMPLES } },
+        );
+        for (let step = 0; step < 100; step += 1) {
+            act(() => vi.advanceTimersByTime(10));
+        }
+        expect(result.current).toMatchObject({ index: 1, finished: true });
+
+        rerender({ examples: ["xy", "zzz"] });
+        for (let step = 0; step < 20; step += 1) {
+            act(() => vi.advanceTimersByTime(100));
+        }
+
+        expect(result.current).toMatchObject({ index: 1, active: false, finished: true });
+    });
 });

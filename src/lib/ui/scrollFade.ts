@@ -17,13 +17,23 @@ export function observeScrollFade(scroller: HTMLElement | null): (() => void) | 
     }
 
     const more = new Set<"start" | "end">();
+    const toggle = (side: "start" | "end", cut: boolean) => {
+        if (cut) more.add(side);
+        else more.delete(side);
+    };
     // rootMargin: sub-pixel widths can leave an edge child a fraction of a pixel short of full.
     const intersections = new IntersectionObserver(
         (entries) => {
-            for (const { target, intersectionRatio } of entries) {
-                const side = target === scroller.firstElementChild ? "start" : "end";
-                if (intersectionRatio < 1) more.add(side);
-                else more.delete(side);
+            for (const { target, intersectionRatio, boundingClientRect, rootBounds } of entries) {
+                const isFirst = target === scroller.firstElementChild;
+                const isLast = target === scroller.lastElementChild;
+                if (isFirst && isLast && rootBounds) {
+                    // One child: which edge it is cut at decides the side (physical, as in LTR).
+                    toggle("start", boundingClientRect.left < rootBounds.left - 1);
+                    toggle("end", boundingClientRect.right > rootBounds.right + 1);
+                } else {
+                    toggle(isFirst ? "start" : "end", intersectionRatio < 1);
+                }
             }
             scroller.dataset.scrollMore = [...more].join(" ");
         },

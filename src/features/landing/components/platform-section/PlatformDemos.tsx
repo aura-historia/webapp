@@ -91,7 +91,7 @@ export function AgentDemo() {
                         </p>
                     ))}
                     <p>
-                        {active ? text : briefs[index]}
+                        {active || (paused && !finished) ? text : briefs[index]}
                         <span
                             aria-hidden="true"
                             className={cn(

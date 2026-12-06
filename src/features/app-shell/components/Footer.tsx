@@ -1,4 +1,4 @@
-import { Link, useHydrated } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useHiddenUntilFound } from "@/hooks/common/useHiddenUntilFound.ts";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { useId, useState } from "react";
@@ -68,12 +68,12 @@ function FooterLinkGroup({
     const panelId = useId();
     const title = t(group.titleKey);
     // On phones a closed group stays reachable by find-in-page, which opens it. The attribute is
-    // only set in the browser and below 768px: the server markup hides the list with a phone-only
-    // class instead, so the desktop columns never depend on script.
-    const hydrated = useHydrated();
-    const isWide = useMediaQuery("(width >= 48rem)");
+    // only set in the browser and below 768px (`useMediaQuery` is false until it has measured, so
+    // the desktop columns are never hidden): the server markup hides the list with a phone-only
+    // class instead.
+    const isNarrow = useMediaQuery("(width < 48rem)");
     const panelRef = useHiddenUntilFound<HTMLUListElement>({
-        collapsed: !isOpen && hydrated && !isWide,
+        collapsed: !isOpen && isNarrow,
         onFound: () => {
             if (!isOpen) onToggle();
         },
