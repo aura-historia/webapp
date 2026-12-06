@@ -11,6 +11,7 @@ const mockToast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 
 vi.mock("motion/react", () => ({
     AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+    MotionConfig: ({ children }: { children: React.ReactNode }) => <>{children}</>,
     motion: {
         div: ({ children, className }: React.HTMLAttributes<HTMLDivElement>) => (
             <div className={className}>{children}</div>

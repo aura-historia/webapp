@@ -718,7 +718,7 @@ function BatchModeCard({ mode }: { mode: BatchMode }) {
             aria-labelledby={titleId}
             data-theme={isRecommended ? "dark" : undefined}
             className={cn(
-                "flex min-w-0 scroll-mt-24 flex-col gap-4 rounded-card p-[22px] text-ink sm:gap-5 sm:p-[clamp(24px,3vw,36px)]",
+                "flex min-w-0 flex-col gap-4 rounded-card p-[22px] text-ink sm:gap-5 sm:p-[clamp(24px,3vw,36px)]",
                 isRecommended
                     ? "bg-surface shadow-[0_0_0_1px_rgba(184,147,90,0.45)]"
                     : "bg-surface-raised shadow-ring",

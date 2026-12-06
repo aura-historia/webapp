@@ -46,13 +46,7 @@ export function LandingSection({
                 className,
             )}
         >
-            <div
-                id={id}
-                className={cn(
-                    "mx-auto w-full max-w-content scroll-mt-(--anchor-offset)",
-                    containerClassName,
-                )}
-            >
+            <div id={id} className={cn("mx-auto w-full max-w-content", containerClassName)}>
                 {children}
             </div>
         </section>

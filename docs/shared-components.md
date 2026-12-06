@@ -15,6 +15,7 @@ together with the design system.
 | Name | Where | Use |
 | --- | --- | --- |
 | `focus-ring` | Tailwind utility, `src/styles.css` | The brass keyboard focus ring (2px solid `brass`, 3px offset, on `:focus-visible`). Put it on every interactive element. Do not restate the outline utilities or define a `FOCUS_CLASS` constant. |
+| `scroll-fade-x` | Tailwind utility, `src/styles.css` | Edge fades on a row that scrolls sideways with its scrollbar hidden; pair with `ref={observeScrollFade}`. `[--fade-size:var(--page-gutter)]` on a snap rail. |
 | `PAGE_COLUMN_CLASS` | `src/lib/ui/layoutClasses.ts` | The page column: content width plus the page gutter. Add the page's own padding with `cn(PAGE_COLUMN_CLASS, "pt-8 pb-24")`. |
 | `HATCHED_PLACEHOLDER_CLASS` | `src/lib/ui/layoutClasses.ts` | The hatched ground behind a missing or hidden object photo. |
 | `cn` | `src/lib/utils.ts` | Class composition; knows the design-system type styles, radii and shadows, so overrides win. |
@@ -59,8 +60,8 @@ Errors are not live regions: after a failed submit, focus moves to the first inv
 
 | Name | Where | Use |
 | --- | --- | --- |
-| `Spinner` | `src/components/ui/spinner.tsx` | A 16px turning circle in the text colour. Decorative by default, beside words that say what is happening (a pending `Button` adds it itself); `label` makes it a polite status when nothing visible does. Still under reduced motion. |
-| `Skeleton` | `src/components/ui/skeleton.tsx` | A pulsing placeholder block shaped like the content it stands in for: `tone="sunken"` (default, text, figures, panels) or `tone="image"` (a photo's place); size and radius through `className` (`bg-line-subtle` on the ink ground). Hidden from screen readers: mark the region `aria-busy` once. A whole placeholder card may instead pulse as one around static blocks. |
+| `Spinner` | `src/components/ui/spinner.tsx` | A 16px turning circle in the text colour. Decorative by default, beside words that say what is happening (a pending `Button` adds it itself); `label` makes it a polite status when nothing visible does. Turns more slowly under reduced motion. |
+| `Skeleton` | `src/components/ui/skeleton.tsx` | A pulsing placeholder block shaped like the content it stands in for: `tone="sunken"` (default, text, figures, panels) or `tone="image"` (a photo's place); size and radius through `className` (`bg-line-subtle` on the ink ground). Hidden from screen readers: mark the region `aria-busy` once. A whole placeholder card may instead pulse as one around static blocks. Pulses more slowly under reduced motion. |
 
 ## Status and feedback
 
@@ -104,7 +105,9 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet: `
 | `useApiError` | Maps an API error to a translated message. |
 | `useCopyToClipboard` | Copies a text: `copied` for two seconds (`resetAfterMs`, `null` to keep it until unmount); on refusal selects the text and toasts. `CopyTextButton` is built on it. |
 | `useInfiniteScroll` | The sentinel ref that loads the next page on scroll; after a failed page it waits until the sentinel leaves the view and returns. |
-| `useTypewriter` | Types and deletes example queries in turn. |
+| `useTypewriter` | Types and deletes example queries in turn, once, then rests on the last; `active` is false while paused, finished or under reduced motion (show the whole example then). |
+| `useFocusHandoff({ previousDisabled, nextDisabled })` | Spread `previous` and `next` onto a previous/next pair: when the focused one becomes disabled at an end, focus moves to the other. |
+| `useHiddenUntilFound({ collapsed, onFound })` | The ref for a collapsed panel: sets `hidden="until-found"` so find-in-page can reach it and calls `onFound` to open it. Keep `hidden={collapsed}` for the server markup. |
 
 ## Helpers (`src/lib`)
 
@@ -115,6 +118,8 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet: `
 | `parseHttpUrl` | `src/lib/httpUrl.ts` | Parse a provider or other third-party URL in a DTO mapper before it can reach an `href` or `src`; any scheme but `http:`/`https:` becomes `undefined`. |
 | `isImeConfirm` | `src/lib/ui/imeComposition.ts` | Return early from an Enter handler while it confirms an IME composition. |
 | `keepTouchKeyboardClosed`, `hasFinePointer` | `src/lib/ui/touchKeyboard.ts` | `onOpenAutoFocus` for dialogs whose first field is a text input. |
+| `observeScrollFade` | `src/lib/ui/scrollFade.ts` | The ref callback for a `scroll-fade-x` row: the fades' fallback where scroll-driven animations are missing. |
+| `prefersReducedMotion`, `scrollBehavior` | `src/lib/ui/reducedMotion.ts` | In handlers and effects: whether reduced motion is asked for, and the matching `behavior` for `scrollTo`/`scrollBy` (`auto` then, else `smooth`). |
 | `ApiRequestError`, `isIndefiniteStatus`, `apiErrorCode`, `apiErrorField` | `src/lib/api/apiRequestError.ts` | The error a mutation hook throws: a translated message, the status and code, never the API body. |
 | `requestError` | `src/lib/api/requestError.ts` | `throw requestError(getErrorMessage, result.error)` in query hooks: an `Error` with the translated message only. |
 | `formatNumber` | `src/lib/utils.ts` | A count in the reader's language. |

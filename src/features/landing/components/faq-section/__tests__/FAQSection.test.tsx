@@ -59,6 +59,11 @@ describe("FAQSection", () => {
         expect(second).toHaveAttribute("aria-expanded", "true");
         expect(first).toHaveAttribute("aria-expanded", "false");
         expect(screen.getByText(/Aura Historia ist eine globale Plattform/)).not.toBeVisible();
+        // Closed again, the answer stays findable by find-in-page.
+        expect(document.getElementById(first.getAttribute("aria-controls") ?? "")).toHaveAttribute(
+            "hidden",
+            "until-found",
+        );
     });
 
     it("closes an open answer when clicked again", async () => {
@@ -68,5 +73,23 @@ describe("FAQSection", () => {
         await user.click(first);
 
         expect(first).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("keeps closed answers findable and opens one when find-in-page reaches it", () => {
+        const second = screen.getByRole("button", {
+            name: /Kann ich direkt über Aura Historia kaufen\?/,
+        });
+        const answer = document.getElementById(second.getAttribute("aria-controls") ?? "");
+
+        expect(answer).toHaveAttribute("hidden", "until-found");
+
+        // The browser removes `hidden` and fires `beforematch` on the element it reveals.
+        act(() => {
+            answer?.removeAttribute("hidden");
+            answer?.dispatchEvent(new Event("beforematch", { bubbles: true }));
+        });
+
+        expect(second).toHaveAttribute("aria-expanded", "true");
+        expect(answer).not.toHaveAttribute("hidden");
     });
 });

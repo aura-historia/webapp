@@ -4,6 +4,7 @@ import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { FAQ_DATA } from "@/features/landing/components/faq-section/FAQSection.data.ts";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
+import { useHiddenUntilFound } from "@/hooks/common/useHiddenUntilFound.ts";
 import { cn } from "@/lib/utils.ts";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
@@ -19,6 +20,13 @@ export function FaqItem({
     readonly onToggle: () => void;
 }) {
     const answerId = useId();
+    // A collapsed answer stays reachable by find-in-page, which opens it.
+    const answerRef = useHiddenUntilFound<HTMLParagraphElement>({
+        collapsed: !isOpen,
+        onFound: () => {
+            if (!isOpen) onToggle();
+        },
+    });
 
     return (
         <div
@@ -48,9 +56,13 @@ export function FaqItem({
                 </button>
             </h3>
             <p
+                ref={answerRef}
                 id={answerId}
                 hidden={!isOpen}
-                className="mt-2.5 max-w-[620px] text-body text-ink-secondary sm:mt-3.5"
+                className={cn(
+                    "max-w-[620px] text-body text-ink-secondary",
+                    isOpen && "mt-2.5 sm:mt-3.5",
+                )}
             >
                 {answer}
             </p>

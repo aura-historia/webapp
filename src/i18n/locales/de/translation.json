@@ -1061,6 +1061,7 @@
     },
     "withdrawnHint": "Dieses Angebot wurde von seiner Quelle zurückgezogen.",
     "gallery": {
+      "label": "Bilder",
       "openImage": "Bild {{index}} von {{count}} im Vollbild öffnen",
       "imageAlt": "{{title}}, Bild {{index}}",
       "showImage": "Bild {{index}} anzeigen",
@@ -1331,7 +1332,11 @@
             },
             "watching": "Beobachtet · <strong>1 neuer Treffer</strong> heute"
           }
-        }
+        },
+        "pause": "Anhalten",
+        "play": "Abspielen",
+        "pauseLabel": "Demo anhalten",
+        "playLabel": "Demo abspielen"
       },
       "languages": {
         "kicker": "Jede Sprache",

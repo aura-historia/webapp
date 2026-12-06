@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, Lock, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog.tsx";
@@ -963,19 +963,22 @@ export function CreateSearchFilterWizard({
                                 tabIndex={-1}
                                 className="min-h-0 flex-1 overflow-y-auto outline-none"
                             >
-                                <AnimatePresence mode="wait" custom={direction}>
-                                    <motion.div
-                                        key={step}
-                                        custom={direction}
-                                        variants={variants}
-                                        initial="initial"
-                                        animate="animate"
-                                        exit="exit"
-                                        className="px-5 pt-1 pb-7 lg:px-9 lg:pb-8"
-                                    >
-                                        {renderStepContent()}
-                                    </motion.div>
-                                </AnimatePresence>
+                                {/* Under reduced motion the step only fades: `user` drops the slide. */}
+                                <MotionConfig reducedMotion="user">
+                                    <AnimatePresence mode="wait" custom={direction}>
+                                        <motion.div
+                                            key={step}
+                                            custom={direction}
+                                            variants={variants}
+                                            initial="initial"
+                                            animate="animate"
+                                            exit="exit"
+                                            className="px-5 pt-1 pb-7 lg:px-9 lg:pb-8"
+                                        >
+                                            {renderStepContent()}
+                                        </motion.div>
+                                    </AnimatePresence>
+                                </MotionConfig>
                             </div>
                         </SearchFilterFormProvider>
 

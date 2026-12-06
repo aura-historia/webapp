@@ -4,7 +4,7 @@ export function SearchFilterCardSkeleton() {
         <div
             aria-hidden="true"
             data-testid="search-filter-card-skeleton"
-            className="flex animate-pulse flex-col gap-4 rounded-card bg-surface-raised p-7 shadow-ring motion-reduce:animate-none"
+            className="flex animate-pulse flex-col gap-4 rounded-card bg-surface-raised p-7 shadow-ring"
         >
             <div className="flex justify-between">
                 <div className="h-2.5 w-12 rounded-xs bg-surface-sunken" />
@@ -27,7 +27,7 @@ export function SearchFilterRowSkeleton() {
         <div
             aria-hidden="true"
             data-testid="search-filter-row-skeleton"
-            className="grid animate-pulse grid-cols-1 gap-3 border-b border-line py-[18px] motion-reduce:animate-none lg:grid-cols-[170px_minmax(0,1fr)_minmax(0,1fr)_160px] lg:items-center lg:gap-6"
+            className="grid animate-pulse grid-cols-1 gap-3 border-b border-line py-[18px] lg:grid-cols-[170px_minmax(0,1fr)_minmax(0,1fr)_160px] lg:items-center lg:gap-6"
         >
             <div className="h-2.5 w-[110px] rounded-xs bg-surface-sunken" />
             <div className="flex flex-col gap-2">

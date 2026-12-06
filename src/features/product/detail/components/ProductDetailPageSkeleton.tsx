@@ -18,7 +18,7 @@ export function ProductDetailPageSkeleton() {
             data-testid="product-detail-skeleton"
             className={cn(PAGE_COLUMN_CLASS, "pt-0 pb-16 sm:pt-10 sm:pb-28")}
         >
-            <div aria-hidden="true" className="animate-pulse motion-reduce:animate-none">
+            <div aria-hidden="true" className="animate-pulse">
                 <section className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
                     <div className="flex flex-col gap-3">
                         <div className="aspect-[4/5] bg-image-ground max-sm:-mx-(--page-gutter) sm:rounded-figure" />

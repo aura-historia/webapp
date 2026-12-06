@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
+import { type KeyboardEvent, useCallback, useEffect, useId, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { McpAddress } from "@/features/ai-agents/components/McpAddress.tsx";
@@ -16,6 +16,7 @@ import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { StatusDot } from "@/components/ui/status-mark.tsx";
+import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI"] as const;
 
@@ -120,6 +121,15 @@ export function AiAgentsConnectTabs() {
     const [selected, setSelected] = useState<AssistantId>(DEFAULT_ASSISTANT);
     const tabRefs = useRef<Partial<Record<AssistantId, HTMLButtonElement | null>>>({});
     const tabsRef = useRef<HTMLDivElement>(null);
+    // The tab row scrolls sideways with its scrollbar hidden, so its ends fade (`scroll-fade-x`).
+    const tabsRefWithFade = useCallback((element: HTMLDivElement | null) => {
+        tabsRef.current = element;
+        const stopObserving = observeScrollFade(element);
+        return () => {
+            stopObserving?.();
+            tabsRef.current = null;
+        };
+    }, []);
     const baseId = useId();
 
     useEffect(() => {
@@ -160,12 +170,12 @@ export function AiAgentsConnectTabs() {
     return (
         <div className="flex flex-col gap-6">
             <div
-                ref={tabsRef}
+                ref={tabsRefWithFade}
                 role="tablist"
                 aria-label={t("aiAgentsPage.connect.tabsLabel")}
                 // One row that scrolls at every width; the padding keeps the focus ring and the
                 // selected mark inside the scroller, which clips both axes.
-                className="-mx-(--page-gutter) -mt-1.5 flex scroll-mt-24 gap-2 overflow-x-auto px-(--page-gutter) pt-1.5 pb-2.5 [scrollbar-width:none] sm:-mx-1.5 sm:px-1.5 [&::-webkit-scrollbar]:hidden"
+                className="-mx-(--page-gutter) -mt-1.5 flex gap-2 overflow-x-auto overscroll-x-contain px-(--page-gutter) pt-1.5 pb-2.5 [scrollbar-width:none] scroll-fade-x sm:-mx-1.5 sm:px-1.5 [&::-webkit-scrollbar]:hidden"
             >
                 {ASSISTANT_SETUPS.map((assistant) => {
                     const isSelected = assistant.id === selected;
@@ -225,7 +235,7 @@ export function AiAgentsConnectTabs() {
                         id={assistantPanelAnchor(assistant.id)}
                         aria-labelledby={`${baseId}-tab-${assistant.id}`}
                         hidden={assistant.id !== selected}
-                        className="grid scroll-mt-24 items-start gap-7 rounded-card bg-surface-raised px-5 py-6 shadow-ring sm:p-[clamp(28px,3.2vw,44px)] min-[1080px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] min-[1080px]:gap-[clamp(32px,5vw,72px)]"
+                        className="grid items-start gap-7 rounded-card bg-surface-raised px-5 py-6 shadow-ring sm:p-[clamp(28px,3.2vw,44px)] min-[1080px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] min-[1080px]:gap-[clamp(32px,5vw,72px)]"
                     >
                         <div className="flex flex-col gap-3">
                             <p className="font-mono text-label text-ink-muted uppercase">

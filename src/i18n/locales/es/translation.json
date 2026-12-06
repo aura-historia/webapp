@@ -1061,6 +1061,7 @@
     },
     "withdrawnHint": "Su fuente ha retirado este anuncio.",
     "gallery": {
+      "label": "Imágenes",
       "openImage": "Abrir la imagen {{index}} de {{count}} a pantalla completa",
       "imageAlt": "{{title}}, imagen {{index}}",
       "showImage": "Mostrar la imagen {{index}}",
@@ -1331,7 +1332,11 @@
             },
             "watching": "Vigilando · <strong>1 coincidencia nueva</strong> hoy"
           }
-        }
+        },
+        "pause": "Pausar",
+        "play": "Reproducir",
+        "pauseLabel": "Pausar la demostración",
+        "playLabel": "Reproducir la demostración"
       },
       "languages": {
         "kicker": "Cualquier idioma",

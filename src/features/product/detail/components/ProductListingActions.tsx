@@ -107,7 +107,10 @@ export function ProductActionBar({ product }: { readonly product: ProductListing
     const watch = useWatchToggle(product);
 
     return (
-        <div className="sticky bottom-0 z-30 flex items-center gap-3 bg-surface-bar px-5 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] shadow-[inset_0_1px_0_var(--color-line-subtle)] lg:hidden">
+        <div
+            data-sticky-action-bar
+            className="sticky bottom-0 z-30 flex items-center gap-3 bg-surface-bar px-5 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] shadow-[inset_0_1px_0_var(--color-line-subtle)] lg:hidden"
+        >
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 {/* A range is too long to truncate; it steps down a size and may wrap after its dash. */}
                 <span

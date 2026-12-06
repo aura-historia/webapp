@@ -128,7 +128,11 @@ export function ProductSimilar({ productListingId, created, loadedAt }: ProductS
 
     return (
         <SimilarSection>
-            <Carousel opts={{ align: "start" }} className="w-full min-w-0">
+            <Carousel
+                opts={{ align: "start" }}
+                aria-labelledby={HEADING_ID}
+                className="w-full min-w-0"
+            >
                 <div className="mb-5 flex items-center justify-between gap-4 sm:mb-6">
                     {heading}
                     <div className="max-sm:hidden">
