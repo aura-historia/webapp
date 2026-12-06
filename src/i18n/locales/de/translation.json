@@ -336,7 +336,7 @@
           "title": "Der Verkauf bleibt beim Anbieter",
           "figure": "0 %",
           "figureLabel": "Provision auf Partnerverkäufe",
-          "description": "Käufe finden auf der Website des Anbieters statt; wir wickeln keinen Verkauf ab. Partner-Shops zahlen keine Einrichtungs-, Listing- oder Verkaufsgebühren, während ein Marktplatz wie Catawiki Verkäufern eine Erfolgsprovision von 12,5 % zuzüglich eines Festbetrags pro Verkauf berechnet.",
+          "description": "Käufe finden auf der Website des Anbieters statt; wir wickeln keinen Verkauf ab. Partner zahlen keine Einrichtungs-, Listing- oder Verkaufsgebühren, während ein Marktplatz wie Catawiki Verkäufern eine Erfolgsprovision von 12,5 % zuzüglich eines Festbetrags pro Verkauf berechnet.",
           "source": "Quelle: Catawiki-Hilfecenter für Verkäufer"
         }
       }
@@ -361,7 +361,7 @@
             "dealers": "Kunst- und Antiquitätenhändler sowie Galerien, die Ware einkaufen und Angebotspreise verfolgen",
             "auctionHouses": "Experten und Katalogisierer von Auktionshäusern, die vergleichbare Angebote prüfen",
             "researchers": "Marktforscher und Analysten, die Preise und Verfügbarkeit über die Zeit verfolgen",
-            "partners": "Händler und Auktionshäuser, die ihr Angebot als Partner-Shops einstellen"
+            "partners": "Händler und Auktionshäuser, die ihr Angebot als Partner einstellen"
           }
         }
       }
@@ -1456,14 +1456,14 @@
   "partnerProgram": {
     "hero": {
       "title": "Ein ausgewählter Kreis von Händlern und <em>Auktionshäusern.</em>",
-      "subtitle": "Partner von Aura Historia werden nach Prüfung aufgenommen, nicht per Anmeldung. Wir lesen jede Bewerbung selbst und nehmen die spezialisierten Händler und Auktionshäuser auf, neben denen wir gern stehen. Nach der Aufnahme binden Sie Ihren Shop in wenigen Minuten an, und Käufer kaufen weiterhin auf Ihrer eigenen Webseite.",
+      "subtitle": "Partner von Aura Historia werden erst nach sorgfältiger Prüfung aufgenommen. Wir lesen jede Bewerbung und nehmen all die spezialisierten Händler und Auktionshäuser auf, die unsere Plattform bereichern. Nach der Aufnahme binden Sie Ihren Shop in wenigen Minuten durch fertige Integrationen oder unsere REST API an, während Kunden weiterhin auf Ihrer eigenen Webseite kaufen.",
       "primaryCta": "Aufnahme beantragen",
       "secondaryCta": "So funktioniert die Aufnahme",
       "eyebrow": "Partnerprogramm · Aufnahme nach Prüfung",
       "preview": {
-        "caption": "So erscheinen Ihre Stücke",
+        "caption": "So erscheinen Ihre Objekte",
         "sample": "Beispiel",
-        "badge": "Partner-Shop",
+        "badge": "Partner",
         "title": "Hafenszene, Öl auf Leinwand",
         "seller": "Ihr Shop",
         "cta": "Zu Ihrem Shop"
@@ -1484,13 +1484,13 @@
         },
         "review": {
           "value": "Nach Prüfung",
-          "label": "Jede Bewerbung, von unserem Team gelesen"
+          "label": "Jede Bewerbung wird von unserem Team überprüft"
         }
       }
     },
     "motivation": {
       "title": "Sammler suchen bereits. <em>Gehören Sie zu denen, die gefunden werden.</em>",
-      "subtitle": "Partner sind ein ausgewählter Kreis von Händlern und Auktionshäusern. Sammler finden ihre Stücke in unserer Suche und gelangen weiter in ihre Shops, und wir nehmen keine Provision auf ihre Käufe.",
+      "subtitle": "Partner sind als besonders vertrauenswürdig hervorgehoben markiert. Das hilft beim Vertrauensaufbau Ihrer potentiellen neuen Kunden.",
       "items": {
         "audience": {
           "title": "Globale Sammler-Community",
@@ -1522,10 +1522,10 @@
     "discovery": {
       "eyebrow": "Die Suche verändert sich",
       "title": "Auffindbar bleiben, wenn sich die Suche <em>wandelt.</em>",
-      "subtitle": "Immer mehr Menschen entdecken Produkte über KI-Antworten und Assistenten, nicht nur über eine Liste von Links. Aura Historia bereitet sich mit strukturierten Katalogdaten und offenem Zugang für KI-Werkzeuge auf diese neuen Wege vor, damit die Stücke, die Sie bei uns listen, auf mehr Wegen gefunden werden.",
+      "subtitle": "Immer mehr Menschen entdecken Produkte über KI-Antworten und Assistenten, nicht mehr über eine klassiche Suche. Aura Historia bereitet sich mit strukturierten Katalogdaten und offenem Zugang für KI-Werkzeuge auf diese neuen Wege vor, damit die Stücke, die Sie bei uns listen, auf mehr Wegen gefunden werden könen.",
       "shift": {
         "label": "Von der Suche zu Agenten · Der Wandel in Zahlen",
-        "title": "Die Entdeckung wandert von Ergebnislisten zu KI-Antworten und Assistenten, <em>auch bei hochwertigen Stücken.</em>",
+        "title": "Suche und Discovery wandern von klassichen Suchergebnissen zu KI-Antworten und Assistenten, <em>auch bei hochwertigen Stücken.</em>",
         "items": {
           "search": {
             "stage": "Suche",
@@ -1572,11 +1572,11 @@
         "items": {
           "aura": {
             "title": "Die Suche von Aura Historia",
-            "description": "Sammler durchsuchen Händler und Auktionshäuser in vielen Ländern zugleich, in ihrer eigenen Sprache, und werden benachrichtigt, wenn ein neues Stück passt."
+            "description": "Sammler durchsuchen Händler und Auktionshäuser in ihrer eigenen Sprache und werden benachrichtigt, wenn ein neues Stück zu dem passt, was sie suchen."
           },
           "engines": {
             "title": "Suchmaschinen",
-            "description": "Jedes Angebot erhält eine eigene öffentliche Seite mit strukturierten Produktdaten, offen für Suchmaschinen und ihre KI-Funktionen."
+            "description": "Jedes Angebot erhält eine eigene Seite mit strukturierten Produktdaten, offen für Suchmaschinen und ihre KI-Funktionen."
           },
           "assistants": {
             "title": "KI-Assistenten und Agenten",
@@ -1596,31 +1596,31 @@
       "disclaimer": "Wir bestimmen nicht, was Suchmaschinen oder KI-Assistenten anzeigen: Ob und wie sie Ihre Angebote zeigen, entscheiden sie selbst. Apps in Entwicklung sind noch nicht verfügbar und hängen jeweils von der Prüfung durch den Anbieter ab. Aura Historia ist mit OpenAI, Anthropic, Google, xAI und Meta weder verbunden noch wird es von ihnen unterstützt; Produktnamen sind Marken ihrer jeweiligen Inhaber.",
       "closing": {
         "title": "Keine KI-Einrichtung <em>auf Ihrer Seite.</em>",
-        "body": "Einmal über Shopify, WooCommerce oder unsere API anbinden. Wie auch immer Käufer Ihre Stücke finden: Gekauft wird in Ihrem eigenen Shop.",
+        "body": "Einmal über Shopify, WooCommerce oder unsere API anbinden. Wie auch immer Käufer Ihre Objekte finden: Gekauft wird in Ihrem eigenen Shop.",
         "apply": "Aufnahme beantragen",
         "connect": "So funktioniert die Anbindung"
       }
     },
     "integrations": {
       "title": "Ihren Bestand <em>anbinden.</em>",
-      "subtitle": "Nutzen Sie die App oder das Plugin für das Shopsystem, das Sie bereits betreiben, oder bauen Sie eine eigene Integration mit gezieltem Zugriff auf Ihren Anbieter.",
+      "subtitle": "Nutzen Sie die App oder das Plugin für das Shopsystem, das Sie bereits betreiben oder bauen Sie eine eigene Integration mit gezieltem Zugriff auf Ihren Anbieter.",
       "woocommerce": {
         "title": "Partner Connect für WooCommerce®",
-        "description": "Installieren Sie unsere Erweiterung direkt über das WordPress-Plugin-Verzeichnis. Sie übernimmt die Synchronisation für Sie.",
+        "description": "Installieren Sie unsere Erweiterung direkt über das WordPress-Plugin-Verzeichnis. Diese übernimmt die Synchronisation für Sie.",
         "cta": "Zum WordPress-Plugin",
         "badge": "Ohne Code",
         "kicker": "Plugin · WordPress-Verzeichnis"
       },
       "shopify": {
         "title": "Partner Connect für Shopify",
-        "description": "Installieren Sie unsere App aus dem Shopify App Store, und Ihre Angebote werden aus Ihrem Shop synchronisiert.",
+        "description": "Installieren Sie unsere App aus dem Shopify App Store und Ihre Angebote werden aus Ihrem Shop synchronisiert.",
         "cta": "Zum Shopify App Store",
         "badge": "Ohne Code",
         "kicker": "App · Shopify App Store"
       },
       "customApi": {
         "title": "Eigene API-Integration",
-        "description": "Synchronisieren Sie Angebote mit einem Zugriffstoken und synchronen Batches mit bis zu 100 Einträgen.",
+        "description": "Synchronisieren Sie Angebote mit einem Zugriffstoken in Batches mit bis zu 100 Einträgen.",
         "cta": "API-Dokumentation ansehen",
         "badge": "Für Entwickler",
         "kicker": "REST-API · Zugriffstoken",
@@ -1632,20 +1632,20 @@
       "trademarks": "Shopify ist eine Marke von Shopify Inc. WooCommerce® und die zugehörigen Designs sind Marken von Automattic Inc. WordPress ist eine Marke der WordPress Foundation."
     },
     "howEasy": {
-      "title": "Die Aufnahme ist selektiv. <em>Die Anbindung nicht.</em>",
-      "subtitle": "Wir nehmen Händler und Auktionshäuser einzeln auf, Bewerbung für Bewerbung, nach den unten genannten Maßstäben. Nach der Aufnahme binden Sie einen Shopify- oder WooCommerce-Shop ohne Code an.",
+      "title": "Jeder kann sich bewerben. <em>Nicht jeder kommt rein.</em>",
+      "subtitle": "Wir nehmen Händler und Auktionshäuser erst nach sorgfältiger Prüfung nach den unten genannten Maßstäben auf. Nach der Aufnahme binden Sie Ihren Shop entweder per Shopify- oder WooCommerce-Integration ohne Code oder via REST API an.",
       "steps": {
         "connect": {
           "title": "Anbinden",
-          "description": "Nach der Aufnahme beanspruchen Sie Ihren Shop im Partner-Dashboard und binden Shopify, WooCommerce oder unsere API an. Danach erscheinen Ihre Stücke in unserer Suche."
+          "description": "Nach der Aufnahme beanspruchen Sie Ihren Shop im Partner-Dashboard und binden Shopify, WooCommerce oder unsere API an. Danach erscheinen Ihre Objekte in unserer Suche."
         },
         "review": {
           "title": "Prüfung",
-          "description": "Ein Mitglied unseres Teams prüft Ihre Bewerbung anhand dieser Maßstäbe und teilt Ihnen die Entscheidung mit, meist innerhalb weniger Tage. Nicht jede Bewerbung wird angenommen."
+          "description": "Ein Mitglied unseres Teams prüft Ihre Bewerbung anhand dieser Maßstäbe und teilt Ihnen unsere Entscheidung mit, meist innerhalb weniger Tage. Nicht jede Bewerbung wird angenommen."
         },
         "submit": {
           "title": "Bewerben",
-          "description": "Erzählen Sie uns von Ihrem Unternehmen und dem Shop, über den Sie verkaufen. Das dauert wenige Minuten."
+          "description": "Erzählen Sie uns von Ihrem Unternehmen und dem Shop über den Sie verkaufen. Das dauert wenige Minuten."
         }
       },
       "eyebrow": "Aufnahme",
@@ -1661,7 +1661,7 @@
           },
           "descriptions": {
             "title": "Sorgfältige Beschreibungen",
-            "description": "Zuschreibung, Datierung und Zustand sind sorgfältig beschrieben, damit Sammler ein Stück beurteilen können, bevor sie anfragen."
+            "description": "Zuschreibung, Datierung und Zustand sind sorgfältig beschrieben, damit Sammler ein Stück beurteilen können."
           },
           "business": {
             "title": "Ein eigenes Geschäft",
@@ -1687,15 +1687,15 @@
         },
         "technical": {
           "question": "Brauche ich technisches Wissen?",
-          "answer": "Nein. Für WooCommerce und Shopify reicht ein Klick zum Installieren. Den Rest übernimmt unsere Erweiterung. Nur für die individuelle API-Integration ist Entwicklungs-Know-how hilfreich."
+          "answer": "Nein. Für WooCommerce und Shopify reicht ein Klick zum Installieren. Den Rest übernimmt unsere Integration. Nur für die individuelle API-Integration ist Entwicklungs-Know-how hilfreich."
         },
         "exclusivity": {
           "question": "Muss ich meinen Shop exklusiv über Aura Historia anbieten?",
-          "answer": "Nein. Sie verkaufen weiterhin auf Ihrer eigenen Webseite und auf allen anderen Plattformen, auf denen Sie schon vertreten sind. Wir bringen Ihnen zusätzlichen Traffic – wir ersetzen nichts."
+          "answer": "Nein. Sie verkaufen weiterhin auf Ihrer eigenen Webseite und auf allen anderen Plattformen, auf denen Sie schon vertreten sind. Wir bringen Ihnen zusätzlichen Traffic – ersetzen aber nichts."
         },
         "data": {
           "question": "Was passiert mit meinen Produktdaten?",
-          "answer": "Wir synchronisieren ausschließlich öffentlich sichtbare Produktinformationen, um sie über unsere Suche auffindbar zu machen. Käufe finden direkt auf Ihrer Webseite statt. Sie behalten die volle Datenhoheit."
+          "answer": "Wir synchronisieren ausschließlich öffentlich sichtbare Produktinformationen, um sie über unsere Suche auffindbar zu machen. Käufe finden direkt auf Ihrer Webseite statt, sodass Sie die volle Datenhoheit behalten."
         },
         "transactions": {
           "question": "Werden Verkäufe über Aura Historia abgewickelt?",
@@ -1707,11 +1707,11 @@
         },
         "admission": {
           "question": "Wer wird aufgenommen?",
-          "answer": "Händler, Auktionshäuser und Plattformen, die Kunst, Antiquitäten, Designobjekte oder Sammlerstücke von historischem Interesse anbieten, ihre Stücke sorgfältig beschreiben und über ihre eigene Webseite verkaufen. Ein Mitglied unseres Teams prüft jede Bewerbung einzeln, und nicht jede Bewerbung wird angenommen."
+          "answer": "Händler, Auktionshäuser und Plattformen, die Kunst, Antiquitäten, Designobjekte oder Sammlerstücke von historischem Interesse anbieten, ihre Objekte sorgfältig beschreiben und über ihre eigene Webseite verkaufen."
         },
         "review": {
           "question": "Wie lange dauert die Prüfung?",
-          "answer": "Meist wenige Tage. Wir lesen jede Bewerbung selbst und teilen Ihnen die Entscheidung mit."
+          "answer": "Meist wenige Tage. Wir lesen jede Bewerbung selbst und teilen Ihnen unsere Entscheidung mit."
         }
       },
       "eyebrow": "Fragen",
@@ -1907,8 +1907,8 @@
       }
     },
     "finalCta": {
-      "title": "Ihre Stücke, in <em>ausgewählter Gesellschaft.</em>",
-      "subtitle": "Erzählen Sie uns von Ihrem Unternehmen. Ein Mitglied unseres Teams prüft jede Bewerbung und teilt Ihnen die Entscheidung mit. Kostenlos, ohne Vertrag und jederzeit beendbar.",
+      "title": "Ihre Objekte, in <em>ausgewählter Gesellschaft.</em>",
+      "subtitle": "Erzählen Sie uns von Ihrem Unternehmen. Ein Mitglied unseres Teams prüft jede Bewerbung und teilt Ihnen unsere Entscheidung mit. Kostenlos, ohne Vertrag und jederzeit beendbar.",
       "primary": "Aufnahme beantragen",
       "secondary": "E-Mail an Partner-Team",
       "eyebrow": "Aufnahme nach Bewerbung"
@@ -1916,12 +1916,12 @@
     "ownership": {
       "eyebrow": "Was bei Ihnen bleibt",
       "title": "Wir bringen die Sammler. <em>Ihr Shop bleibt Ihrer.</em>",
-      "subtitle": "Aura Historia sorgt für Auffindbarkeit und Besucher. Wir stehen nicht zwischen Ihnen und Ihren Käufern.",
+      "subtitle": "Aura Historia hilft Ihnen mit Auffindbarkeit und potentiellen Käufern. Wir stehen dabei nicht zwischen Ihnen und Ihren Käufern.",
       "items": {
         "customers": {
           "label": "Kundenbeziehung",
           "value": "Bei Ihnen",
-          "detail": "Käufer werden für den Abschluss direkt zu Ihrem Shop weitergeleitet."
+          "detail": "Käufer werden für den Kauf direkt zu Ihrem Shop weitergeleitet."
         },
         "checkout": {
           "label": "Zahlung & Checkout",
@@ -1941,12 +1941,12 @@
         "data": {
           "label": "Produktdaten",
           "value": "Nur öffentliche Angaben",
-          "detail": "Wir synchronisieren öffentlich sichtbare Produktinformationen, um sie auffindbar zu machen. Sie behalten die volle Kontrolle."
+          "detail": "Wir synchronisieren öffentlich sichtbare Produktinformationen, um sie besser auffindbar zu machen. Sie können diese jederzeit entfernen."
         },
         "partnership": {
           "label": "Partnerschaft",
           "value": "Jederzeit beendbar",
-          "detail": "Ohne Frist und ohne Begründung. Auf Wunsch entfernen wir Ihre Produkte umgehend."
+          "detail": "Ohne Frist und ohne Begründung. Auf Wunsch entfernen wir all Ihre Produkte umgehend."
         }
       }
     }
