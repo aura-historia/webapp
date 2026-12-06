@@ -11,7 +11,8 @@ Workflows: OAuth client management, partnership application review and partnersh
 membership/source-grant management, Party business locations and Party-location management
 grants (see
 [admin workflows](admin-workflows.md)), Party management, listing-source management, user
-management with security controls, auction management, product listing administration (see
+management with security controls, read-only saved searches of every user (see
+[admin workflows](admin-workflows.md#saved-search-directory)), auction management, product listing administration (see
 [admin workflows](admin-workflows.md#product-listing-administration)), and the admin overview. The
 overview reads only the `getAdminOverview` aggregate with a `no-store` request under the
 private `["admin", "overview"]` query key; it never derives totals from paginated

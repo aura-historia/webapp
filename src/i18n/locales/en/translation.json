@@ -5925,7 +5925,8 @@
     },
     "detail": {
       "title": "User account",
-      "copyId": "Copy user ID"
+      "copyId": "Copy user ID",
+      "savedSearches": "Saved searches"
     },
     "delete": {
       "title": "Delete account",
@@ -7254,6 +7255,78 @@
       "failedNote_other": "{{count}} attempts. It is not retried; answer from the contact mailbox.",
       "none": "None",
       "noneNote": "No e-mail address, so no receipt was sent."
+    }
+  },
+  "adminSearchFilters": {
+    "loading": "Loading saved searches…",
+    "loadingDetail": "Loading the saved search…",
+    "empty": "No saved searches yet.",
+    "noMatches": "No saved searches match.",
+    "errors": {
+      "filterRejected": "This user ID was not accepted.",
+      "forbidden": "You do not have permission to read saved searches.",
+      "missing": "This saved search no longer exists.",
+      "requestFailed": "Saved searches could not be loaded.",
+      "detailFailed": "The saved search could not be loaded."
+    },
+    "filters": {
+      "title": "Filter saved searches",
+      "state": "State",
+      "owner": "Owner",
+      "byOwner": "Filter by owner",
+      "ownerUserId": "Owner user ID"
+    },
+    "sort": {
+      "updatedNewest": "Recently updated",
+      "updatedOldest": "Least recently updated",
+      "createdNewest": "Newest first",
+      "createdOldest": "Oldest first"
+    },
+    "states": {
+      "active": "Active",
+      "pausedByUser": "Paused by user",
+      "lockedByPlan": "Locked by plan"
+    },
+    "columns": {
+      "searchFilter": "Saved search",
+      "state": "State",
+      "owner": "Owner",
+      "updated": "Updated"
+    },
+    "list": {
+      "label": "Saved searches",
+      "open": "Open saved search {{name}}",
+      "loadMore": "Load more saved searches",
+      "end": "All saved searches loaded",
+      "noTerms": "No search terms"
+    },
+    "detail": {
+      "eyebrow": "Saved search · read-only",
+      "fallbackTitle": "Saved search",
+      "notificationsOn": "Notifications on",
+      "notificationsOff": "Notifications off",
+      "back": "Back to saved searches",
+      "readOnly": "Read-only. Only the owner can change, pause or delete a saved search."
+    },
+    "fields": {
+      "id": "Saved search ID",
+      "notifications": "E-mail notifications",
+      "on": "On",
+      "off": "Off",
+      "created": "Created",
+      "updated": "Last updated"
+    },
+    "owner": {
+      "title": "Owner",
+      "account": "Account",
+      "userId": "User ID",
+      "loading": "Loading the owner…",
+      "unavailable": "The account could not be loaded.",
+      "openAccount": "Open account",
+      "allOfUser": "All saved searches of this user"
+    },
+    "criteria": {
+      "title": "Criteria"
     }
   },
   "pressPage": {

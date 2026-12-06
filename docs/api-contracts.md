@@ -10,13 +10,13 @@ admin workflows in [admin workflows](admin-workflows.md).
   (`public/partner-products.openapi.json`) from the same pinned contract, `openapi/swagger.yaml`.
   Generation never fetches a moving contract. Never hand-edit either output.
 - The pinned capture is the complete backend `docs/swagger.yaml` at `develop`
-  `b8e2e9031d6f6696b1ca2aea66e2f6b625da9e35` (2026-12-04; its last contract change is
-  [backend#3258](https://github.com/aura-historia/backend/pull/3258)). Git blob
-  `7a2038d9513e0af02d8ca07bb30912787b0d63f6`; file SHA-256
-  `3149b207fafa92c19a844c8f9341468ee8c5e44d1b4a665599124d5b876c52df`; canonical parsed-JSON
+  `be4bd0a188577c0621b252044240c8bf0f5566ec` (2026-12-06; its last contract change is
+  [backend#3265](https://github.com/aura-historia/backend/pull/3265)). Git blob
+  `e6ed0a3216e87d117b35c2e1160a18337030ad38`; file SHA-256
+  `4f6965e31e34bef781a2c0bf0c739f41bd5639e2f2953aa7c640230ec5e53c03`; canonical parsed-JSON
   SHA-256 (recorded as `x-source-contract-sha256` in the partner reference):
-  `f6d09a566516c2ea1b4685bf7e3cfc608cb68c26f6695b4c5049d4ecdc4fa17e`. It replaces the
-  `21d23513` capture (2026-12-02).
+  `d9debb38eef49479f7fb82be4d9ccf349f963d5df58644853220baf51eb443fe`. It replaces the
+  `b8e2e903` capture (2026-12-04).
 - Every REST operation lives under `/v1/...` on `https://api.aura-historia.com` (production) and
   `https://api.stage.aura-historia.com`; `/api/v1/...` is gone without aliases
   ([backend#2216](https://github.com/aura-historia/backend/issues/2216)). The generated client and
@@ -41,7 +41,22 @@ admin workflows in [admin workflows](admin-workflows.md).
   Treat the sentence as stale until the backend corrects it. A duplicate Shopify domain answers
   with the same `409 CONFLICT` as a concurrent edit, so the form cannot tell them apart and
   reports both as "changed elsewhere".
-- Changes against the previous pin (`21d23513`, 2026-12-02), with their decisions:
+- Changes against the previous pin (`b8e2e903`, 2026-12-04), with their decisions:
+  - **Administrator read access to every user's search filters**
+    ([backend#3263](https://github.com/aura-historia/backend/issues/3263),
+    [#1460](https://github.com/aura-historia/webapp/issues/1460)): new
+    `GET /v1/admin/search-filters` (`adminSearchSearchFilters`, schema `AdminSearchFilterPage`) and
+    `GET /v1/admin/search-filters/{userSearchFilterId}` (`adminGetSearchFilter`), both read-only,
+    administrator only (delegated tokens also need `search-filters:read`) and `no-store`. The list
+    takes `userId`, `state`, `sort` (`created`, `updated`), `order`, `size` (1–100, default 21) and
+    the opaque `searchAfter`, which is bound to the filters, sort and order; there is no total.
+    Items are `UserSearchFilterData`. Additive. Decisions: consumed by the saved-search directory
+    (see [admin workflows](admin-workflows.md#saved-search-directory)); items map through
+    `mapToInternalUserSearchFilter`. The detail's `Content-Language` and `Last-Modified` headers are
+    not read: the body already carries `updated`, and the saved search's language is not shown.
+- The MCP tool snapshot of the `be4bd0a1` commit is unchanged (`--check` passed), so it was not
+  re-synced.
+- Changes adopted with the `b8e2e903` capture (against `21d23513`, 2026-12-02), with their decisions:
   - **Daily history in the admin overviews**
     ([backend#3257](https://github.com/aura-historia/backend/issues/3257),
     [#1449](https://github.com/aura-historia/webapp/issues/1449)): the five section overviews

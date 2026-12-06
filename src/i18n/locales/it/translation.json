@@ -5925,7 +5925,8 @@
     },
     "detail": {
       "title": "Account utente",
-      "copyId": "Copia ID utente"
+      "copyId": "Copia ID utente",
+      "savedSearches": "Ricerche salvate"
     },
     "delete": {
       "title": "Elimina account",
@@ -7254,6 +7255,78 @@
       "failedNote_other": "{{count}} tentativi. Non verrà ritentata; rispondi dalla casella di contatto.",
       "none": "Nessuna",
       "noneNote": "Nessun indirizzo e-mail, quindi nessuna conferma inviata."
+    }
+  },
+  "adminSearchFilters": {
+    "loading": "Caricamento delle ricerche salvate…",
+    "loadingDetail": "Caricamento della ricerca salvata…",
+    "empty": "Ancora nessuna ricerca salvata.",
+    "noMatches": "Nessuna ricerca salvata corrisponde.",
+    "errors": {
+      "filterRejected": "Questo ID utente non è stato accettato.",
+      "forbidden": "Non hai l’autorizzazione per consultare le ricerche salvate.",
+      "missing": "Questa ricerca salvata non esiste più.",
+      "requestFailed": "Impossibile caricare le ricerche salvate.",
+      "detailFailed": "Impossibile caricare la ricerca salvata."
+    },
+    "filters": {
+      "title": "Filtra le ricerche salvate",
+      "state": "Stato",
+      "owner": "Proprietario",
+      "byOwner": "Filtra per proprietario",
+      "ownerUserId": "ID utente del proprietario"
+    },
+    "sort": {
+      "updatedNewest": "Modificate di recente",
+      "updatedOldest": "Modificate da più tempo",
+      "createdNewest": "Più recenti prima",
+      "createdOldest": "Meno recenti prima"
+    },
+    "states": {
+      "active": "Attiva",
+      "pausedByUser": "Messa in pausa dall’utente",
+      "lockedByPlan": "Bloccata dal piano"
+    },
+    "columns": {
+      "searchFilter": "Ricerca salvata",
+      "state": "Stato",
+      "owner": "Proprietario",
+      "updated": "Modificata"
+    },
+    "list": {
+      "label": "Ricerche salvate",
+      "open": "Apri la ricerca salvata {{name}}",
+      "loadMore": "Carica altre ricerche salvate",
+      "end": "Tutte le ricerche salvate caricate",
+      "noTerms": "Nessun termine di ricerca"
+    },
+    "detail": {
+      "eyebrow": "Ricerca salvata · sola lettura",
+      "fallbackTitle": "Ricerca salvata",
+      "notificationsOn": "Notifiche attive",
+      "notificationsOff": "Notifiche disattivate",
+      "back": "Torna alle ricerche salvate",
+      "readOnly": "Sola lettura. Solo il proprietario può modificare, mettere in pausa o eliminare una ricerca salvata."
+    },
+    "fields": {
+      "id": "ID della ricerca salvata",
+      "notifications": "Notifiche via e-mail",
+      "on": "Attive",
+      "off": "Disattivate",
+      "created": "Creata",
+      "updated": "Ultima modifica"
+    },
+    "owner": {
+      "title": "Proprietario",
+      "account": "Account",
+      "userId": "ID utente",
+      "loading": "Caricamento del proprietario…",
+      "unavailable": "Impossibile caricare l’account.",
+      "openAccount": "Apri account",
+      "allOfUser": "Tutte le ricerche salvate di questo utente"
+    },
+    "criteria": {
+      "title": "Criteri"
     }
   },
   "pressPage": {
