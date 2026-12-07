@@ -108,6 +108,7 @@
         "typescript": "^7.0.2",
         "vite": "^8.4.0",
         "vitest": "^5.1.2",
+        "webmcp-types": "0.2.1",
         "wrangler": "^4.168.0"
     }
 }

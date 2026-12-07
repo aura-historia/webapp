@@ -15,19 +15,17 @@ describe("getModelContext", () => {
         expect(getModelContext()).toBeUndefined();
     });
 
-    it("prefers document.modelContext", () => {
+    it("returns document.modelContext", () => {
         const current = { registerTool: () => Promise.resolve() };
         setModelContext(document, current);
-        setModelContext(navigator, { registerTool: () => undefined });
 
         expect(getModelContext()).toBe(current);
     });
 
-    it("falls back to navigator.modelContext of older Chrome builds", () => {
-        const legacy = { registerTool: () => undefined };
-        setModelContext(navigator, legacy);
+    it("ignores navigator.modelContext, which the spec no longer has", () => {
+        setModelContext(navigator, { registerTool: () => Promise.resolve() });
 
-        expect(getModelContext()).toBe(legacy);
+        expect(getModelContext()).toBeUndefined();
     });
 
     it("ignores an object without registerTool", () => {
