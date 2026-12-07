@@ -6766,11 +6766,11 @@
           "steps": {
             "directory": {
               "title": "Öffnen Sie Aura Historia in Claudes Verzeichnis.",
-              "body": "Folgen Sie dem Link oder öffnen Sie in Claude „Anpassen“, dann „Konnektoren“, und durchsuchen Sie das Verzeichnis."
+              "body": "Nutzen Sie den Link zum Eintrag oder öffnen Sie in Claude „Anpassen“, dann „Konnektoren“, und durchsuchen Sie das Verzeichnis."
             },
             "signIn": {
-              "title": "Wählen Sie „Verbinden“ und melden Sie sich an.",
-              "body": "Nur nötig für Ihre Merkliste, Suchaufträge und Benachrichtigungen. Suchen funktioniert auch ohne."
+              "title": "Wählen Sie „Verbinden“ und melden Sie sich an, wenn Sie gefragt werden.",
+              "body": "Bestätigen Sie auf unserer Seite. Mit der Anmeldung kann Ihr Assistent Ihre Merkliste, Suchaufträge und Benachrichtigungen nutzen."
             },
             "ask": {
               "title": "Fragen Sie in einem Chat.",
@@ -6780,21 +6780,21 @@
         },
         "chatgpt": {
           "kind": "OpenAI · Web, Desktop und Smartphone",
-          "intro": "Fügen Sie unsere App einmal aus dem Plugin-Verzeichnis von ChatGPT hinzu, im Web, auf dem Desktop oder auf dem Smartphone. Welche Plugins angeboten werden, kann von Ihrem Tarif und Land abhängen.",
+          "intro": "Fügen Sie unsere App einmal aus dem Plugin-Verzeichnis von ChatGPT hinzu, im Web, auf dem Desktop oder auf dem Smartphone.",
           "appNote": "Unsere App ist im Plugin-Verzeichnis von ChatGPT veröffentlicht. Sie müssen keine Adresse kopieren.",
           "directoryLink": "Im Plugin-Verzeichnis von ChatGPT ansehen",
           "steps": {
             "directory": {
               "title": "Öffnen Sie Aura Historia im Plugin-Verzeichnis von ChatGPT.",
-              "body": "Folgen Sie dem Link oder öffnen Sie in ChatGPT „Plugins“ und suchen Sie nach Aura Historia."
+              "body": "Nutzen Sie den Link zum Eintrag oder öffnen Sie in ChatGPT „Plugins“ und suchen Sie nach Aura Historia."
             },
             "signIn": {
-              "title": "Fügen Sie die App hinzu und melden Sie sich an.",
-              "body": "Wählen Sie „Verbinden“, wenn ChatGPT fragt, und bestätigen Sie auf unserer Seite. Suchen funktioniert auch ohne Anmeldung."
+              "title": "Fügen Sie die App hinzu und melden Sie sich an, wenn Sie gefragt werden.",
+              "body": "Wählen Sie „Verbinden“, falls ChatGPT fragt, und bestätigen Sie auf unserer Seite. Mit der Anmeldung kann Ihr Assistent Ihre Merkliste, Suchaufträge und Benachrichtigungen nutzen."
             },
             "ask": {
               "title": "Fragen Sie in einem Chat.",
-              "body": "Tippen Sie @ und wählen Sie Aura Historia oder wählen Sie es im +-Menü, dann fragen Sie in Ihren eigenen Worten."
+              "body": "Tippen Sie @ und wählen Sie Aura Historia oder nehmen Sie es aus dem +-Menü, dann fragen Sie in Ihren eigenen Worten."
             }
           }
         },
@@ -6809,11 +6809,11 @@
             },
             "signIn": {
               "title": "Wählen Sie „Weiter“ und melden Sie sich an.",
-              "body": "Bestätigen Sie auf unserer Seite. Suchen funktioniert auch ohne Anmeldung."
+              "body": "Bestätigen Sie auf unserer Seite. Mit der Anmeldung kann Muse Ihre Merkliste, Suchaufträge und Benachrichtigungen nutzen."
             },
             "ask": {
               "title": "Fragen Sie in einem Chat.",
-              "body": "Fragen Sie in Ihren eigenen Worten und nennen Sie Aura Historia, wenn Muse damit suchen soll."
+              "body": "Fragen Sie in Ihren eigenen Worten."
             }
           }
         },

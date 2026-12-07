@@ -6766,11 +6766,11 @@
           "steps": {
             "directory": {
               "title": "Open Aura Historia in Claude’s directory.",
-              "body": "Follow the link, or in Claude open Customize, then Connectors, and browse the directory."
+              "body": "Use the listing link, or in Claude open Customize, then Connectors, and browse the directory."
             },
             "signIn": {
-              "title": "Choose Connect and sign in.",
-              "body": "Only needed for your watchlist, search alerts and notifications. Searching works without it."
+              "title": "Choose Connect and sign in when asked.",
+              "body": "Approve on our page. Signing in lets your assistant use your watchlist, search alerts and notifications."
             },
             "ask": {
               "title": "Ask in a chat.",
@@ -6780,17 +6780,17 @@
         },
         "chatgpt": {
           "kind": "OpenAI · web, desktop and phone",
-          "intro": "Add our app once from ChatGPT’s plugin directory, on the web, on your desktop or on your phone. Which plugins are offered can depend on your plan and country.",
+          "intro": "Add our app once from ChatGPT’s plugin directory, on the web, on your desktop or on your phone.",
           "appNote": "Our app is published in ChatGPT’s plugin directory, so there is no address to copy.",
           "directoryLink": "View in ChatGPT’s plugin directory",
           "steps": {
             "directory": {
               "title": "Open Aura Historia in ChatGPT’s plugin directory.",
-              "body": "Follow the link, or open Plugins in ChatGPT and search for Aura Historia."
+              "body": "Use the listing link, or open Plugins in ChatGPT and search for Aura Historia."
             },
             "signIn": {
-              "title": "Add it and sign in.",
-              "body": "Choose Connect when ChatGPT asks and approve on our page. Searching works without signing in."
+              "title": "Add it and sign in when asked.",
+              "body": "Choose Connect if ChatGPT asks and approve on our page. Signing in lets your assistant use your watchlist, search alerts and notifications."
             },
             "ask": {
               "title": "Ask in a chat.",
@@ -6809,11 +6809,11 @@
             },
             "signIn": {
               "title": "Choose Continue and sign in.",
-              "body": "Approve on our page. Searching works without signing in."
+              "body": "Approve on our page. Signing in lets Muse use your watchlist, search alerts and notifications."
             },
             "ask": {
               "title": "Ask in a chat.",
-              "body": "Ask in your own words, and name Aura Historia when you want Muse to search with it."
+              "body": "Ask in your own words."
             }
           }
         },

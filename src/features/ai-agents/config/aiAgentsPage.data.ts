@@ -49,9 +49,9 @@ export interface AssistantSetup {
 }
 
 /**
- * The connect tabs: assistants whose directory lists our app first, then those for which our app is
- * still in development, each group in the order of the partner program page's list. An assistant
- * without steps shows the "on its way" panel. Each panel has the anchor `connect-<id>` so a directory
+ * The connect tabs: assistants whose directory lists our app first, with Claude as the default tab,
+ * then those for which our app is still in development. An assistant without steps shows the
+ * "on its way" panel. Each panel has the anchor `connect-<id>` so a directory
  * listing can link it.
  */
 export const ASSISTANT_SETUPS: readonly AssistantSetup[] = [

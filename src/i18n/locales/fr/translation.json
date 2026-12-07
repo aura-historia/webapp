@@ -6766,11 +6766,11 @@
           "steps": {
             "directory": {
               "title": "Ouvrez Aura Historia dans l’annuaire de Claude.",
-              "body": "Suivez le lien, ou dans Claude ouvrez « Personnaliser », puis « Connecteurs », et parcourez l’annuaire."
+              "body": "Utilisez le lien vers la fiche, ou dans Claude ouvrez « Personnaliser », puis « Connecteurs », et parcourez l’annuaire."
             },
             "signIn": {
-              "title": "Choisissez « Connecter » et connectez-vous.",
-              "body": "Nécessaire seulement pour votre liste de surveillance, vos alertes de recherche et vos notifications. La recherche fonctionne sans."
+              "title": "Choisissez « Connecter » et connectez-vous si on vous le demande.",
+              "body": "Validez sur notre page. La connexion permet à votre assistant d’utiliser votre liste de surveillance, vos alertes de recherche et vos notifications."
             },
             "ask": {
               "title": "Posez votre question dans une conversation.",
@@ -6780,17 +6780,17 @@
         },
         "chatgpt": {
           "kind": "OpenAI · web, ordinateur et mobile",
-          "intro": "Ajoutez notre application une seule fois depuis l’annuaire des plugins de ChatGPT, sur le web, sur ordinateur ou sur votre téléphone. Les plugins proposés peuvent dépendre de votre forfait et de votre pays.",
+          "intro": "Ajoutez notre application une seule fois depuis l’annuaire des plugins de ChatGPT, sur le web, sur ordinateur ou sur votre téléphone.",
           "appNote": "Notre application est publiée dans l’annuaire des plugins de ChatGPT : aucune adresse à copier.",
           "directoryLink": "Voir dans l’annuaire des plugins de ChatGPT",
           "steps": {
             "directory": {
               "title": "Ouvrez Aura Historia dans l’annuaire des plugins de ChatGPT.",
-              "body": "Suivez le lien, ou ouvrez « Plugins » dans ChatGPT et cherchez Aura Historia."
+              "body": "Utilisez le lien vers la fiche, ou ouvrez « Plugins » dans ChatGPT et cherchez Aura Historia."
             },
             "signIn": {
-              "title": "Ajoutez-la et connectez-vous.",
-              "body": "Choisissez « Connecter » quand ChatGPT le demande et validez sur notre page. La recherche fonctionne sans connexion."
+              "title": "Ajoutez-la et connectez-vous si on vous le demande.",
+              "body": "Choisissez « Connecter » si ChatGPT le demande et validez sur notre page. La connexion permet à votre assistant d’utiliser votre liste de surveillance, vos alertes de recherche et vos notifications."
             },
             "ask": {
               "title": "Posez votre question dans une conversation.",
@@ -6809,11 +6809,11 @@
             },
             "signIn": {
               "title": "Choisissez « Continuer » et connectez-vous.",
-              "body": "Validez sur notre page. La recherche fonctionne sans connexion."
+              "body": "Validez sur notre page. La connexion permet à Muse d’utiliser votre liste de surveillance, vos alertes de recherche et vos notifications."
             },
             "ask": {
               "title": "Posez votre question dans une conversation.",
-              "body": "Demandez avec vos propres mots, et citez Aura Historia quand vous voulez que Muse cherche avec elle."
+              "body": "Demandez avec vos propres mots."
             }
           }
         },

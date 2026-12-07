@@ -6766,11 +6766,11 @@
           "steps": {
             "directory": {
               "title": "Aprite Aura Historia nella directory di Claude.",
-              "body": "Seguite il link, oppure in Claude aprite «Personalizza», poi «Connettori», e sfogliate la directory."
+              "body": "Usate il link alla scheda, oppure in Claude aprite «Personalizza», poi «Connettori», e sfogliate la directory."
             },
             "signIn": {
-              "title": "Scegliete «Connetti» e accedete.",
-              "body": "Serve solo per la vostra lista, gli avvisi di ricerca e le notifiche. La ricerca funziona anche senza."
+              "title": "Scegliete «Connetti» e accedete quando richiesto.",
+              "body": "Approvate sulla nostra pagina. Con l’accesso il vostro assistente può usare la vostra lista, gli avvisi di ricerca e le notifiche."
             },
             "ask": {
               "title": "Chiedete in una chat.",
@@ -6780,17 +6780,17 @@
         },
         "chatgpt": {
           "kind": "OpenAI · web, desktop e smartphone",
-          "intro": "Aggiungete la nostra app una sola volta dalla directory dei plugin di ChatGPT, sul web, sul desktop o sullo smartphone. I plugin disponibili possono dipendere dal vostro piano e dal vostro paese.",
+          "intro": "Aggiungete la nostra app una sola volta dalla directory dei plugin di ChatGPT, sul web, sul desktop o sullo smartphone.",
           "appNote": "La nostra app è pubblicata nella directory dei plugin di ChatGPT, quindi non c’è nessun indirizzo da copiare.",
           "directoryLink": "Vedi nella directory dei plugin di ChatGPT",
           "steps": {
             "directory": {
               "title": "Aprite Aura Historia nella directory dei plugin di ChatGPT.",
-              "body": "Seguite il link, oppure aprite «Plugin» in ChatGPT e cercate Aura Historia."
+              "body": "Usate il link alla scheda, oppure aprite «Plugin» in ChatGPT e cercate Aura Historia."
             },
             "signIn": {
-              "title": "Aggiungetela e accedete.",
-              "body": "Scegliete «Connetti» quando ChatGPT lo chiede e approvate sulla nostra pagina. La ricerca funziona anche senza accesso."
+              "title": "Aggiungetela e accedete quando richiesto.",
+              "body": "Scegliete «Connetti» se ChatGPT lo chiede e approvate sulla nostra pagina. Con l’accesso il vostro assistente può usare la vostra lista, gli avvisi di ricerca e le notifiche."
             },
             "ask": {
               "title": "Chiedete in una chat.",
@@ -6809,11 +6809,11 @@
             },
             "signIn": {
               "title": "Scegliete «Continua» e accedete.",
-              "body": "Approvate sulla nostra pagina. La ricerca funziona anche senza accesso."
+              "body": "Approvate sulla nostra pagina. Con l’accesso Muse può usare la vostra lista, gli avvisi di ricerca e le notifiche."
             },
             "ask": {
               "title": "Chiedete in una chat.",
-              "body": "Chiedete con parole vostre e nominate Aura Historia quando volete che Muse cerchi con essa."
+              "body": "Chiedete con parole vostre."
             }
           }
         },

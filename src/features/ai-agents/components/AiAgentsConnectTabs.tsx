@@ -41,7 +41,8 @@ function AppNote({ assistant }: { readonly assistant: AssistantSetup }) {
     return (
         <div className="mt-2 flex flex-col gap-2 rounded-lg px-4 py-3.5 shadow-field">
             <span className={AI_AGENTS_AVAILABLE_TAG_CLASS}>
-                <StatusDot tone="live" size="sm" />
+                {/* `live` is for the ink ground; on the raised parchment panel the active state is ink. */}
+                <StatusDot tone="ink" size="sm" />
                 {t("aiAgentsPage.connect.appNote.status")}
             </span>
             <p className="text-body-sm text-ink-secondary">
