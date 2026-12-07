@@ -141,8 +141,8 @@
       "title": "Partner-Dashboard | Aura Historia"
     },
     "aiAgents": {
-      "title": "Aura Historia in Claude, ChatGPT & anderen KI-Assistenten",
-      "description": "Verbinden Sie Aura Historia mit Claude oder ChatGPT und suchen Sie Kunst und Antiquitäten in Ihren eigenen Worten, mit oder ohne Konto. Apps für Gemini, Grok und Muse sind in Arbeit."
+      "title": "Aura Historia in Claude, ChatGPT, Muse & anderen KI-Assistenten",
+      "description": "Fügen Sie Aura Historia zu Claude, ChatGPT oder Muse hinzu und suchen Sie Kunst und Antiquitäten in Ihren eigenen Worten, mit oder ohne Konto. Apps für Gemini und Grok sind in Arbeit."
     },
     "contentNotice": {
       "title": "Entfernung beantragen oder Inhalt melden",
@@ -1593,8 +1593,9 @@
         "detail": "Wir betreiben einen öffentlichen MCP-Server (Model Context Protocol, ein offener Standard, mit dem KI-Werkzeuge Daten lesen) und eine REST-API. Sie müssen nichts installieren oder betreiben."
       },
       "apps": {
-        "label": "In Entwicklung · Unsere Apps für KI-Assistenten",
-        "intro": "Wir entwickeln Apps von Aura Historia für diese Assistenten, damit Menschen den Katalog, Ihre Angebote eingeschlossen, direkt dort durchsuchen können, wo sie fragen.",
+        "label": "Unsere Apps für KI-Assistenten",
+        "intro": "Mit unseren Apps von Aura Historia durchsuchen Menschen den Katalog, Ihre Angebote eingeschlossen, direkt in dem Assistenten, den sie fragen. Jede App erscheint im Verzeichnis des jeweiligen Assistenten, sobald das Unternehmen dahinter sie geprüft hat.",
+        "available": "Jetzt verfügbar",
         "status": "In Entwicklung",
         "google": "Google Suche & Gemini"
       },
@@ -6686,8 +6687,8 @@
     "hero": {
       "eyebrow": "KI-Assistenten",
       "title": "Den Markt durchsuchen, <em>mit Ihrem KI-Assistenten.</em>",
-      "subtitle": "Verbinden Sie Aura Historia mit Claude oder ChatGPT und fragen Sie in Ihren eigenen Worten. Ihr Assistent durchsucht Händler und Auktionshäuser für Sie und zeigt, was gerade angeboten wird.",
-      "addressLabel": "Adresse zum Einfügen in Ihren Assistenten",
+      "subtitle": "Fügen Sie Aura Historia zu Claude, ChatGPT oder Muse hinzu und fragen Sie in Ihren eigenen Worten. Ihr Assistent durchsucht Händler und Auktionshäuser für Sie und zeigt, was gerade angeboten wird.",
+      "addressLabel": "Serveradresse für andere Assistenten",
       "noAccount": "Zum Suchen brauchen Sie kein Konto. Melden Sie sich nur an, wenn Ihr Assistent Ihre Merkliste, Suchaufträge oder Benachrichtigungen nutzen soll.",
       "navLabel": "Auf dieser Seite",
       "nav": {
@@ -6741,12 +6742,13 @@
     "connect": {
       "eyebrow": "Verbinden",
       "title": "In wenigen Schritten <em>verbunden.</em>",
-      "description": "Wählen Sie Ihren Assistenten. Claude und ChatGPT funktionieren schon heute mit der Adresse oben, in etwa zwei Minuten. Unsere Apps für Gemini, Grok und Muse sind in Arbeit.",
+      "description": "Wählen Sie Ihren Assistenten. Unsere App ist für Claude, ChatGPT und Muse veröffentlicht: Sie fügen sie in etwa zwei Minuten aus dem jeweiligen Verzeichnis hinzu. Unsere Apps für Gemini und Grok sind in Arbeit.",
       "tabsLabel": "Assistenten wählen",
       "stepsLabel": "Schritte für {{name}}",
+      "newTab": "(öffnet in neuem Tab)",
       "disclaimer": "Apps in Entwicklung sind noch nicht verfügbar und hängen jeweils von der Prüfung durch den Anbieter ab. Aura Historia ist nicht mit OpenAI, Anthropic, Google, xAI oder Meta verbunden und wird von ihnen nicht unterstützt; Produktnamen sind Marken ihrer jeweiligen Inhaber.",
       "appNote": {
-        "status": "App in Entwicklung"
+        "status": "Jetzt verfügbar"
       },
       "soon": {
         "status": "In Entwicklung",
@@ -6758,20 +6760,17 @@
       "assistants": {
         "claude": {
           "kind": "Anthropic · Web, Desktop und Smartphone",
-          "intro": "Fügen Sie Aura Historia einmal auf der Claude-Website oder in der Desktop-App hinzu. Danach steht es in jedem Chat bereit, auch auf Ihrem Smartphone.",
-          "appNote": "Unsere App für Claude ist in Arbeit. Sobald sie veröffentlicht ist, fügen Sie sie aus Claudes Liste der Konnektoren hinzu, ohne die Adresse zu kopieren.",
+          "intro": "Fügen Sie unsere App einmal aus Claudes Konnektor-Verzeichnis hinzu, auf der Website, in der Desktop-App oder auf dem Smartphone. Danach steht sie in jedem Chat bereit.",
+          "appNote": "Unsere App ist in Claudes Konnektor-Verzeichnis veröffentlicht. Sie müssen keine Adresse kopieren.",
+          "directoryLink": "In Claudes Verzeichnis ansehen",
           "steps": {
-            "settings": {
-              "title": "Öffnen Sie Einstellungen und dann Konnektoren.",
-              "body": "Wählen Sie „Benutzerdefinierten Konnektor hinzufügen“."
-            },
-            "paste": {
-              "title": "Fügen Sie die Adresse ein.",
-              "body": "Nennen Sie ihn Aura Historia, fügen Sie die Adresse ein und wählen Sie „Hinzufügen“."
+            "directory": {
+              "title": "Öffnen Sie Aura Historia in Claudes Verzeichnis.",
+              "body": "Nutzen Sie den Link zum Eintrag oder öffnen Sie in Claude „Anpassen“, dann „Konnektoren“, und durchsuchen Sie das Verzeichnis."
             },
             "signIn": {
-              "title": "Wählen Sie „Verbinden“ und melden Sie sich an.",
-              "body": "Nur nötig für Ihre Merkliste, Suchaufträge und Benachrichtigungen. Suchen funktioniert auch ohne."
+              "title": "Wählen Sie „Verbinden“ und melden Sie sich an, wenn Sie gefragt werden.",
+              "body": "Bestätigen Sie auf unserer Seite. Mit der Anmeldung kann Ihr Assistent Ihre Merkliste, Suchaufträge und Benachrichtigungen nutzen."
             },
             "ask": {
               "title": "Fragen Sie in einem Chat.",
@@ -6781,24 +6780,40 @@
         },
         "chatgpt": {
           "kind": "OpenAI · Web, Desktop und Smartphone",
-          "intro": "Bis unsere App veröffentlicht ist, fügen Sie Aura Historia selbst in den Einstellungen von ChatGPT hinzu. Ob das möglich ist, hängt von Ihrem ChatGPT-Tarif ab.",
-          "appNote": "Unsere App für ChatGPT ist in Arbeit. Sobald sie veröffentlicht ist, fügen Sie sie mit wenigen Klicks aus dem App-Verzeichnis von ChatGPT hinzu.",
+          "intro": "Fügen Sie unsere App einmal aus dem Plugin-Verzeichnis von ChatGPT hinzu, im Web, auf dem Desktop oder auf dem Smartphone.",
+          "appNote": "Unsere App ist im Plugin-Verzeichnis von ChatGPT veröffentlicht. Sie müssen keine Adresse kopieren.",
+          "directoryLink": "Im Plugin-Verzeichnis von ChatGPT ansehen",
           "steps": {
-            "developerMode": {
-              "title": "Erlauben Sie eigene Apps.",
-              "body": "Öffnen Sie in den Einstellungen „Apps“, dann „Erweiterte Einstellungen“, und schalten Sie den Entwicklermodus ein."
-            },
-            "paste": {
-              "title": "Fügen Sie die Adresse ein.",
-              "body": "Wählen Sie „App erstellen“, nennen Sie sie Aura Historia, fügen Sie die Adresse ein und wählen Sie „Erstellen“."
+            "directory": {
+              "title": "Öffnen Sie Aura Historia im Plugin-Verzeichnis von ChatGPT.",
+              "body": "Nutzen Sie den Link zum Eintrag oder öffnen Sie in ChatGPT „Plugins“ und suchen Sie nach Aura Historia."
             },
             "signIn": {
-              "title": "Melden Sie sich an, wenn ChatGPT fragt.",
-              "body": "Bestätigen Sie auf unserer Seite. Suchen funktioniert auch ohne Anmeldung."
+              "title": "Fügen Sie die App hinzu und melden Sie sich an, wenn Sie gefragt werden.",
+              "body": "Wählen Sie „Verbinden“, falls ChatGPT fragt, und bestätigen Sie auf unserer Seite. Mit der Anmeldung kann Ihr Assistent Ihre Merkliste, Suchaufträge und Benachrichtigungen nutzen."
             },
             "ask": {
               "title": "Fragen Sie in einem Chat.",
-              "body": "Wählen Sie Aura Historia im +-Menü eines Chats und fragen Sie in Ihren eigenen Worten."
+              "body": "Tippen Sie @ und wählen Sie Aura Historia oder nehmen Sie es aus dem +-Menü, dann fragen Sie in Ihren eigenen Worten."
+            }
+          }
+        },
+        "muse": {
+          "kind": "Meta · Muse-App",
+          "intro": "Fügen Sie unsere App einmal über die Konnektoren in der Muse-App hinzu. Sie müssen nichts kopieren oder einrichten.",
+          "appNote": "Unsere App ist unter den Konnektoren von Muse aufgeführt. Meta zeigt diese Liste nur in der Muse-App.",
+          "steps": {
+            "settings": {
+              "title": "Öffnen Sie Einstellungen und dann Konnektoren.",
+              "body": "Wählen Sie in der Muse-App „Verbinden“ neben Aura Historia. Sie können Muse auch bitten, Aura Historia zu verbinden."
+            },
+            "signIn": {
+              "title": "Wählen Sie „Weiter“ und melden Sie sich an.",
+              "body": "Bestätigen Sie auf unserer Seite. Mit der Anmeldung kann Muse Ihre Merkliste, Suchaufträge und Benachrichtigungen nutzen."
+            },
+            "ask": {
+              "title": "Fragen Sie in einem Chat.",
+              "body": "Fragen Sie in Ihren eigenen Worten."
             }
           }
         },
@@ -6811,11 +6826,6 @@
           "kind": "xAI",
           "intro": "Wir entwickeln eine Aura-Historia-App für Grok.",
           "soon": "Sobald xAI sie geprüft und veröffentlicht hat, fügen Sie Aura Historia in Grok hinzu und melden sich einmal an. Sie müssen nichts kopieren oder einrichten."
-        },
-        "muse": {
-          "kind": "Meta",
-          "intro": "Wir entwickeln eine Aura-Historia-App für Muse.",
-          "soon": "Sobald Meta sie geprüft und veröffentlicht hat, fügen Sie Aura Historia in Muse hinzu und melden sich einmal an. Sie müssen nichts kopieren oder einrichten."
         }
       }
     },

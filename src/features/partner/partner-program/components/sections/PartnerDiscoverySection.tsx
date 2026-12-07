@@ -47,17 +47,42 @@ const SHIFT_NOTES = [
 /** Ways a listing can be found today. */
 const ROUTES = ["aura", "engines", "assistants"] as const;
 
+interface AssistantApp {
+    readonly id: string;
+    /** The product name, shown untranslated; `null` for Google, whose product name is localised. */
+    readonly name: string | null;
+    /** The assistant's owner and the directory our app is listed in, shown untranslated. */
+    readonly maker: string;
+    /** Published in the assistant's own directory, rather than still in development. */
+    readonly available: boolean;
+    /** The app's public directory listing; Muse lists connectors only inside its own app. */
+    readonly href?: string;
+}
+
 /**
- * Our own apps for named assistants, all still in development, in alphabetical order. Names only:
- * none of these owners allows its logo without prior approval. Google's product name is localised.
+ * Our own apps for named assistants: those published in the assistant's directory first, then those
+ * still in development, each group in alphabetical order. Names only: none of these owners allows its
+ * logo without prior approval.
  */
-const ASSISTANT_APPS = [
-    { id: "chatgpt", name: "ChatGPT", maker: "OpenAI" },
-    { id: "claude", name: "Claude", maker: "Anthropic" },
-    { id: "google", name: null, maker: "Google · Connected Apps" },
-    { id: "grok", name: "Grok", maker: "xAI" },
-    { id: "muse", name: "Muse", maker: "Meta" },
-] as const;
+const ASSISTANT_APPS: readonly AssistantApp[] = [
+    {
+        id: "chatgpt",
+        name: "ChatGPT",
+        maker: "OpenAI · Plugins",
+        available: true,
+        href: "https://chatgpt.com/plugins/plugin_asdk_app_6af43ac294708191b7a6d11b087f823b",
+    },
+    {
+        id: "claude",
+        name: "Claude",
+        maker: "Anthropic · Connectors",
+        available: true,
+        href: "https://claude.ai/directory/aura-historia",
+    },
+    { id: "muse", name: "Muse", maker: "Meta · Connectors", available: true },
+    { id: "google", name: null, maker: "Google · Connected Apps", available: false },
+    { id: "grok", name: "Grok", maker: "xAI", available: false },
+];
 
 const SOURCE_LINK_CLASS = cn(
     "inline-flex min-h-11 items-center gap-2 self-start font-mono text-label text-ink uppercase transition-colors hover:text-brass",
@@ -80,13 +105,25 @@ function AvailableTag({ className }: { readonly className?: string }) {
     );
 }
 
-function InDevelopmentTag() {
+/** An app's status: a solid frame with a live dot once published, a dashed frame with a hollow one before. */
+function AppStatusTag({ available }: { readonly available: boolean }) {
     const { t } = useTranslation();
 
     return (
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-dashed border-line-strong px-[7px] py-1 font-mono text-legend whitespace-nowrap text-ink-secondary uppercase sm:gap-2 sm:px-2">
-            <StatusDot tone="hollow" size="sm" />
-            {t("partnerProgram.discovery.apps.status")}
+        <span
+            className={cn(
+                "inline-flex shrink-0 items-center gap-1.5 rounded-sm border px-[7px] py-1 font-mono text-legend whitespace-nowrap uppercase sm:gap-2 sm:px-2",
+                available
+                    ? "border-line-strong text-ink"
+                    : "border-dashed border-line-strong text-ink-secondary",
+            )}
+        >
+            <StatusDot tone={available ? "live" : "hollow"} size="sm" />
+            {t(
+                available
+                    ? "partnerProgram.discovery.apps.available"
+                    : "partnerProgram.discovery.apps.status",
+            )}
         </span>
     );
 }
@@ -248,35 +285,62 @@ function DiscoveryRoutes() {
     );
 }
 
-/** What is coming: our own apps inside named assistants, marked in development, names only. */
+/** Our own apps inside named assistants, each marked available or in development, names only. */
 function AssistantApps() {
     const { t } = useTranslation();
+    const labelId = useId();
 
     return (
         <div className="flex flex-col gap-4 sm:gap-5">
-            <p className="font-mono text-kicker text-ink-muted uppercase">
+            <p id={labelId} className="font-mono text-kicker text-ink-muted uppercase">
                 {t("partnerProgram.discovery.apps.label")}
             </p>
             <p className="text-body text-ink-secondary">
                 {t("partnerProgram.discovery.apps.intro")}
             </p>
-            <ul className="border-t border-ink">
-                {ASSISTANT_APPS.map((app) => (
-                    <li
-                        key={app.id}
-                        className="flex items-center justify-between gap-3 border-b border-line py-4 sm:gap-4 sm:py-[18px]"
-                    >
-                        <span className="flex min-w-0 flex-col gap-1">
-                            <span className="font-serif text-question sm:text-title-sm">
-                                {app.name ?? t("partnerProgram.discovery.apps.google")}
+            <ul aria-labelledby={labelId} className="border-t border-ink">
+                {ASSISTANT_APPS.map((app) => {
+                    const name = app.name ?? t("partnerProgram.discovery.apps.google");
+
+                    return (
+                        <li
+                            key={app.id}
+                            className="flex items-center justify-between gap-3 border-b border-line py-4 sm:gap-4 sm:py-[18px]"
+                        >
+                            <span className="flex min-w-0 flex-col gap-1">
+                                {app.href ? (
+                                    <a
+                                        href={app.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={cn(
+                                            "inline-flex items-center gap-2 self-start font-serif text-question text-ink transition-colors hover:text-brass sm:text-title-sm",
+                                            "focus-ring",
+                                        )}
+                                    >
+                                        {name}
+                                        <ArrowUpRight
+                                            aria-hidden="true"
+                                            className="size-[13px] shrink-0"
+                                            strokeWidth={1.8}
+                                        />
+                                        <span className="sr-only">
+                                            {t("partnerProgram.integrations.newTab")}
+                                        </span>
+                                    </a>
+                                ) : (
+                                    <span className="font-serif text-question sm:text-title-sm">
+                                        {name}
+                                    </span>
+                                )}
+                                <span className="font-mono text-label text-ink-muted uppercase">
+                                    {app.maker}
+                                </span>
                             </span>
-                            <span className="font-mono text-label text-ink-muted uppercase">
-                                {app.maker}
-                            </span>
-                        </span>
-                        <InDevelopmentTag />
-                    </li>
-                ))}
+                            <AppStatusTag available={app.available} />
+                        </li>
+                    );
+                })}
             </ul>
         </div>
     );
@@ -284,8 +348,9 @@ function AssistantApps() {
 
 /**
  * II — Search is changing: why being listed matters as discovery moves from result lists to AI answers
- * and assistants. Sourced figures, what works today, what is in development, and the plain caveat that
- * third parties decide what they show. Buyers still buy in the partner's own shop.
+ * and assistants. Sourced figures, what works today, our apps in assistants (published or in
+ * development), and the plain caveat that third parties decide what they show. Buyers still buy in
+ * the partner's own shop.
  */
 export default function PartnerDiscoverySection() {
     const { t } = useTranslation();

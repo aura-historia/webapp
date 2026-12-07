@@ -14,6 +14,11 @@ export const AI_AGENTS_TEXT_LINK_CLASS = cn(
     "focus-ring",
 );
 
+const AI_AGENTS_TAG_CLASS =
+    "inline-flex items-center gap-2 self-start rounded-sm border border-line-strong px-2 py-1 font-mono text-legend whitespace-nowrap uppercase";
+
 /** The dashed "in development" tag with a hollow mark. */
-export const AI_AGENTS_DEV_TAG_CLASS =
-    "inline-flex items-center gap-2 self-start rounded-sm border border-dashed border-line-strong px-2 py-1 font-mono text-legend whitespace-nowrap text-ink-secondary uppercase";
+export const AI_AGENTS_DEV_TAG_CLASS = cn(AI_AGENTS_TAG_CLASS, "border-dashed text-ink-secondary");
+
+/** The solid "available now" tag with a live mark, for an app published in its assistant's directory. */
+export const AI_AGENTS_AVAILABLE_TAG_CLASS = cn(AI_AGENTS_TAG_CLASS, "text-ink");

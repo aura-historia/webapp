@@ -1,8 +1,7 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { type KeyboardEvent, useCallback, useEffect, useId, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
-import { McpAddress } from "@/features/ai-agents/components/McpAddress.tsx";
 import {
     ASSISTANT_SETUPS,
     type AssistantId,
@@ -11,7 +10,11 @@ import {
     assistantPanelAnchor,
     DEFAULT_ASSISTANT,
 } from "@/features/ai-agents/config/aiAgentsPage.data.ts";
-import { AI_AGENTS_DEV_TAG_CLASS } from "@/features/ai-agents/lib/aiAgentsStyles.ts";
+import {
+    AI_AGENTS_AVAILABLE_TAG_CLASS,
+    AI_AGENTS_DEV_TAG_CLASS,
+    AI_AGENTS_TEXT_LINK_CLASS,
+} from "@/features/ai-agents/lib/aiAgentsStyles.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { Button } from "@/components/ui/button.tsx";
@@ -20,14 +23,44 @@ import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI"] as const;
 
-function DevelopmentTag({ labelKey }: { readonly labelKey: string }) {
+function DevelopmentTag() {
     const { t } = useTranslation();
 
     return (
         <span className={AI_AGENTS_DEV_TAG_CLASS}>
             <StatusDot tone="hollow" size="sm" />
-            {t(labelKey)}
+            {t("aiAgentsPage.connect.soon.status")}
         </span>
+    );
+}
+
+/** Where a published app is listed: the live tag, one sentence and, where it has one, the public listing. */
+function AppNote({ assistant }: { readonly assistant: AssistantSetup }) {
+    const { t } = useTranslation();
+
+    return (
+        <div className="mt-2 flex flex-col gap-2 rounded-lg px-4 py-3.5 shadow-field">
+            <span className={AI_AGENTS_AVAILABLE_TAG_CLASS}>
+                {/* `live` is for the ink ground; on the raised parchment panel the active state is ink. */}
+                <StatusDot tone="ink" size="sm" />
+                {t("aiAgentsPage.connect.appNote.status")}
+            </span>
+            <p className="text-body-sm text-ink-secondary">
+                {t(`aiAgentsPage.connect.assistants.${assistant.id}.appNote`)}
+            </p>
+            {assistant.directoryHref && (
+                <a
+                    href={assistant.directoryHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={AI_AGENTS_TEXT_LINK_CLASS}
+                >
+                    {t(`aiAgentsPage.connect.assistants.${assistant.id}.directoryLink`)}
+                    <ArrowUpRight aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
+                    <span className="sr-only"> {t("aiAgentsPage.connect.newTab")}</span>
+                </a>
+            )}
+        </div>
     );
 }
 
@@ -46,7 +79,7 @@ function SetupSteps({ assistant }: { readonly assistant: AssistantSetup }) {
                 >
                     <span
                         aria-hidden="true"
-                        className="row-span-3 font-serif text-title-md text-oxblood"
+                        className="row-span-2 font-serif text-title-md text-oxblood"
                     >
                         {NUMERALS[index]}
                     </span>
@@ -56,7 +89,6 @@ function SetupSteps({ assistant }: { readonly assistant: AssistantSetup }) {
                     <p className="text-body text-ink-secondary">
                         {t(`aiAgentsPage.connect.assistants.${assistant.id}.steps.${step}.body`)}
                     </p>
-                    {assistant.addressStep === step && <McpAddress variant="step" />}
                 </li>
             ))}
         </ol>
@@ -75,7 +107,7 @@ function ComingSoon({
 
     return (
         <div className="flex flex-col gap-5 border-t border-ink pt-7">
-            <DevelopmentTag labelKey="aiAgentsPage.connect.soon.status" />
+            <DevelopmentTag />
             <p className="font-serif text-title-md [&_em]:italic">
                 <Trans
                     i18nKey="aiAgentsPage.connect.soon.title"
@@ -245,16 +277,7 @@ export function AiAgentsConnectTabs() {
                             <p className="text-body text-ink-secondary">
                                 {t(`aiAgentsPage.connect.assistants.${assistant.id}.intro`)}
                             </p>
-                            {!isSoon && (
-                                <div className="mt-2 flex flex-col gap-2 rounded-lg px-4 py-3.5 shadow-field">
-                                    <DevelopmentTag labelKey="aiAgentsPage.connect.appNote.status" />
-                                    <p className="text-body-sm text-ink-secondary">
-                                        {t(
-                                            `aiAgentsPage.connect.assistants.${assistant.id}.appNote`,
-                                        )}
-                                    </p>
-                                </div>
-                            )}
+                            {!isSoon && <AppNote assistant={assistant} />}
                         </div>
                         {isSoon ? (
                             <ComingSoon assistant={assistant} onSelect={(id) => select(id, true)} />
