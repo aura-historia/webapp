@@ -1,5 +1,6 @@
 import type {
     ListingShippingCollectionTerms,
+    ShippingRate,
     ListingShippingDetail,
     ListingShippingSummary,
     PersonalizedShippingDetail,
@@ -33,6 +34,44 @@ function isUndetermined(outcome: ShippingOutcome | undefined): boolean {
     );
 }
 
+/** The card fact from the viewer's own assessment; `undefined` when it settles nothing. */
+function personalCardFact(
+    personal: PersonalizedShippingSummary,
+    collectionOffered: boolean,
+    text: ShippingText,
+): CardDeliveryFact | undefined {
+    const { t } = text;
+    const preview = personal.pricePreview
+        ? formatPriceWithBasis(personal.pricePreview.price, personal.pricePreview.basis, text)
+        : undefined;
+    switch (personal.eligibility) {
+        case "OFFERED":
+            return { kind: "delivery", text: t("product.shipping.card.delivers"), price: preview };
+        case "SUBJECT_TO_CONFIRMATION":
+            return { kind: "delivery", text: t("product.shipping.card.onRequest"), price: preview };
+        case "NOT_OFFERED":
+            return collectionOffered
+                ? { kind: "collection", text: t("product.shipping.card.notToYouCollection") }
+                : { kind: "none", text: t("product.shipping.card.notToYou") };
+        default:
+            return isUndetermined(personal)
+                ? { kind: "unclear", text: t("product.shipping.card.unclear") }
+                : undefined;
+    }
+}
+
+/** One service's advertised rate, or the number of services; never a cheapest one. */
+function optionsPrice(
+    options: readonly { readonly rate?: ShippingRate }[],
+    text: ShippingText,
+): string | undefined {
+    if (options.length > 1) {
+        return text.t("product.shipping.summary.services", { count: options.length });
+    }
+    const rate = options[0]?.rate;
+    return rate ? formatRate(rate, text).price : undefined;
+}
+
 /**
  * The strongest known shipping fact for a card (board "Listing · Delivery line on result
  * cards"). Collection responses never echo the destination, so the personal line says "you",
@@ -57,33 +96,8 @@ export function cardDeliveryFact(
             : { kind: "none", text: t("product.shipping.card.notDelivered") };
     }
 
-    if (personal) {
-        const preview = personal.pricePreview
-            ? formatPriceWithBasis(personal.pricePreview.price, personal.pricePreview.basis, text)
-            : undefined;
-        switch (personal.eligibility) {
-            case "OFFERED":
-                return {
-                    kind: "delivery",
-                    text: t("product.shipping.card.delivers"),
-                    price: preview,
-                };
-            case "SUBJECT_TO_CONFIRMATION":
-                return {
-                    kind: "delivery",
-                    text: t("product.shipping.card.onRequest"),
-                    price: preview,
-                };
-            case "NOT_OFFERED":
-                return collectionOffered
-                    ? { kind: "collection", text: t("product.shipping.card.notToYouCollection") }
-                    : { kind: "none", text: t("product.shipping.card.notToYou") };
-            default:
-                if (isUndetermined(personal)) {
-                    return { kind: "unclear", text: t("product.shipping.card.unclear") };
-                }
-        }
-    }
+    const personalFact = personal && personalCardFact(personal, collectionOffered, text);
+    if (personalFact) return personalFact;
 
     if (publicShipping?.eligibility === "OFFERED") {
         return { kind: "delivery", text: t("product.shipping.card.offered") };
@@ -145,12 +159,7 @@ export function summaryDeliveryRow(
     if (personal) {
         const place = destinationName(personal, text);
         const options = personal.options ?? [];
-        const onlyRate = options.length === 1 ? options[0]?.rate : undefined;
-        const price = onlyRate
-            ? formatRate(onlyRate, text).price
-            : options.length > 1
-              ? t("product.shipping.summary.services", { count: options.length })
-              : undefined;
+        const price = optionsPrice(options, text);
         switch (personal.eligibility) {
             case "OFFERED":
                 return {

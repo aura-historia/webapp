@@ -60,11 +60,13 @@ export function ListingCardFactsLine({
     const delivery = cardDeliveryFact(shipping, personalShipping, text);
     if (!distance && !delivery) return null;
 
-    const deliveryText = delivery
-        ? delivery.price
-            ? t("product.shipping.card.withPrice", { text: delivery.text, price: delivery.price })
-            : delivery.text
-        : undefined;
+    let deliveryText = delivery?.text;
+    if (delivery?.price) {
+        deliveryText = t("product.shipping.card.withPrice", {
+            text: delivery.text,
+            price: delivery.price,
+        });
+    }
     const label = [
         distance && t("search.location.card.distanceOnlyLabel", { distance }),
         deliveryText,

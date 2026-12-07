@@ -26,7 +26,7 @@ describe("ListingShippingRows", () => {
 
         const checking = await screen.findByText("Lieferung an Ihren Suchstandort wird geprüft");
         expect(checking).toHaveClass("sr-only");
-        expect(screen.queryByText("Nicht angegeben")).toBeInTheDocument(); // collection row
+        expect(screen.getByText("Nicht angegeben")).toBeInTheDocument(); // collection row
     });
 
     it("shows the assessed delivery row with its price", async () => {

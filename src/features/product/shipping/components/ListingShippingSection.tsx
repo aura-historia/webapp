@@ -197,7 +197,7 @@ function ForYou({
             );
         case "checking":
             return (
-                <div role="status" className="flex flex-col gap-3">
+                <output className="flex flex-col gap-3">
                     <span className="sr-only">{t("product.shipping.checking")}</span>
                     <span
                         aria-hidden="true"
@@ -211,7 +211,7 @@ function ForYou({
                         aria-hidden="true"
                         className="h-3.5 w-90 max-w-[90%] animate-pulse rounded-sm bg-line-subtle motion-reduce:animate-none"
                     />
-                </div>
+                </output>
             );
         default:
             return (
@@ -310,13 +310,14 @@ function Assessment({
                         values={{ provider: personal.attribution.provider }}
                         components={{
                             providerLink: (
-                                // biome-ignore lint/a11y/useAnchorContent: Trans fills the content.
                                 <a
                                     href={personal.attribution.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="underline decoration-line-strong underline-offset-3 hover:text-brass-ink focus-ring"
-                                />
+                                >
+                                    {personal.attribution.provider}
+                                </a>
                             ),
                         }}
                     />
@@ -538,9 +539,11 @@ function collectionTermsText(
             }),
         );
     }
-    parts.push(t(`product.shipping.terms.dependency.${collection.dependency}`));
-    parts.push(...conditionPhrases(collection.applicability, text));
-    parts.push(t("product.shipping.terms.placeOnArrangement"));
+    parts.push(
+        t(`product.shipping.terms.dependency.${collection.dependency}`),
+        ...conditionPhrases(collection.applicability, text),
+        t("product.shipping.terms.placeOnArrangement"),
+    );
     return parts.join(" ");
 }
 
@@ -571,8 +574,7 @@ function ProviderTerms({
             </h3>
 
             {rows.length > 0 && (
-                <div
-                    role="region"
+                <section
                     // biome-ignore lint/a11y/noNoninteractiveTabindex: the scrolling table must be reachable by keyboard.
                     tabIndex={0} // NOSONAR: the scrolling table must be reachable by keyboard.
                     aria-labelledby="listing-shipping-terms"
@@ -665,7 +667,7 @@ function ProviderTerms({
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </section>
             )}
 
             {notes.map((note) => (
