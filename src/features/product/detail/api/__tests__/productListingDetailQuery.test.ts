@@ -39,7 +39,20 @@ describe("productListingDetailQueryOptions", () => {
         expect(await load()).toEqual({
             item: { productListingId: "pl_01" },
             userState: { watchlist: { watching: true, notifications: false } },
+            privateShippingWithheld: true,
         });
+    });
+
+    it("refetches a hydrated copy without the assessment whenever the page mounts", () => {
+        const options = productListingDetailQueryOptions("slug", {
+            language: "en",
+            currency: "EUR",
+        });
+        const refetchOnMount = options.refetchOnMount as (query: unknown) => unknown;
+        const withheld = { state: { data: { item: {}, privateShippingWithheld: true } } };
+        const complete = { state: { data: { item: {}, userState: { shipping: {} } } } };
+        expect(refetchOnMount(withheld)).toBe("always");
+        expect(refetchOnMount(complete)).toBe(true);
     });
 
     it("keeps the assessment in the browser's own read", async () => {
