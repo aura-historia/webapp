@@ -90,7 +90,7 @@
       "title": "Partneranträge | Aura Historia"
     },
     "partnerAccessTokens": {
-      "title": "Zugriffstoken | Aura Historia"
+      "title": "Access-Token | Aura Historia"
     },
     "partnerListingSources": {
       "title": "Freigegebene Anbieter | Aura Historia"
@@ -1620,10 +1620,10 @@
       },
       "customApi": {
         "title": "Eigene API-Integration",
-        "description": "Synchronisieren Sie Angebote mit einem Zugriffstoken in Batches mit bis zu 100 Einträgen.",
+        "description": "Synchronisieren Sie Angebote mit einem Access-Token in Batches mit bis zu 100 Einträgen.",
         "cta": "API-Dokumentation ansehen",
         "badge": "Für Entwickler",
-        "kicker": "REST-API · Zugriffstoken",
+        "kicker": "REST-API · Access-Token",
         "exampleLabel": "POST · Angebots-Batch",
         "result": "alle Einträge geschrieben"
       },
@@ -1720,8 +1720,8 @@
     "customIntegrationPage": {
       "hero": {
         "title": "Verbinden Sie Ihren Shop mit <em>unserer API.</em>",
-        "subtitle": "Senden Sie Angebots-Batches für einen freigegebenen Anbieter. Asynchrone Batches, der empfohlene Weg, werden sofort angenommen und für Sie verarbeitet; synchrone Batches liefern abgeschlossene Schreibergebnisse.",
-        "primaryCta": "Zugriffstoken verwalten",
+        "subtitle": "Senden Sie Angebots-Batches für Ihren Shop entweder asynchron oder synchron. Wir empfehlen asynchrone Batches, da diese sofort akzeptiert und für Sie bei uns im Hintergrund verarbeitet werden.",
+        "primaryCta": "Access-Token verwalten",
         "secondaryCta": "API-Dokumentation öffnen",
         "breadcrumb": "Partnerprogramm",
         "current": "Eigene API-Integration",
@@ -1729,7 +1729,7 @@
       },
       "concept": {
         "title": "Zwei Wege, <em>einen Batch zu senden.</em>",
-        "description": "Beide Modi nehmen dieselben Angebots-Batches für denselben Anbieter an: bis zu 100 Einträge, POST zum Erstellen, PATCH zum Aktualisieren, PUT für Upserts und DELETE zum Zurücknehmen. Sie unterscheiden sich darin, was die Antwort bestätigt; asynchron ist der empfohlene Standard.",
+        "description": "Beide Modi nehmen dieselben Angebots-Batches für denselben Anbieter an: bis zu 100 Einträge, POST zum Erstellen, PATCH zum Aktualisieren, PUT für Upserts und DELETE zum Entfernen.",
         "flowLabel": "Typischer Ablauf",
         "flow": {
           "send": "Bis zu 100 Einträge senden",
@@ -1743,28 +1743,28 @@
         "eyebrow": "So funktionieren Batches",
         "flowCaption": "Zwei Modi",
         "choose": {
-          "async": "Batch senden und weitermachen: Angenommene Einträge werden für Sie verarbeitet, ohne Abfragen oder Bestätigen.",
+          "async": "Wählen Sie diesen Modus, wenn Ihr System die schnellstmögliche Antwort bevorzugt und die Schreibergebnisse später prüfen möchte.",
           "sync": "Wählen Sie diesen Modus, wenn Ihr System das Schreibergebnis jedes Eintrags braucht, bevor es weiterarbeitet."
         }
       },
       "summary": {
         "title": "Was Sie für den ersten Batch brauchen",
-        "subtitle": "Diese Angaben reichen aus, um in beiden Modi einen ersten, gut prüfbaren Batch zu senden.",
+        "subtitle": "Diese Angaben reichen aus, um in beiden Modi einen ersten Batch zu senden.",
         "items": {
           "accessToken": {
-            "title": "Ein Zugriffstoken mit passender Berechtigung",
-            "description": "Verwenden Sie product-listings:write mit einer aktuellen Freigabe für den Zielanbieter; beide Modi akzeptieren das Token. Bewahren Sie Zugangsdaten in Ihrer Serverumgebung auf."
+            "title": "Access-Token mit notwendigen Berechtigungen",
+            "description": "Verwenden Sie einen Access-Token mit product-listings:write; beide Modi akzeptieren das Token. Bewahren Sie Zugangsdaten sicher in Ihrer Serverumgebung auf."
           },
           "listingSourceId": {
             "title": "Anbieter-ID (listingSourceId)",
-            "description": "Beide Modi verwenden die kanonische Anbieter-ID im Anfragepfad und Ihre eigene sourceListingId für jedes Angebot."
+            "description": "Beide Modi verwenden die kanonische Anbieter-ID listingSourceId (die ID, die wir Ihnen zuweisen) im Path und Ihre eigene sourceListingId (die ID, die ein Angebot in Ihrem Shop auf Ihrer Website hat) für jedes Angebot."
           },
           "listingBatch": {
-            "title": "Ein kleiner Angebots-Batch",
-            "description": "Beginnen Sie mit wenigen Einträgen und prüfen Sie die Antwort. Jede Methode erlaubt in beiden Modi höchstens 100 Einträge sowie []."
+            "title": "Angebots-Batch",
+            "description": "Beginnen Sie mit wenigen Einträgen und prüfen Sie die Antwort. Jede Methode erlaubt in beiden Modi höchstens 100 Einträge."
           },
           "idempotencyKey": {
-            "title": "Ein Idempotenzschlüssel",
+            "title": "Idempotenzschlüssel",
             "tag": "Nur asynchron",
             "description": "Optional, aber senden Sie einen eigenen Idempotency-Key: einen neuen für jeden Batch, wiederverwendet nur, um genau diesen Batch unverändert erneut zu senden."
           }
@@ -1772,29 +1772,29 @@
         "kicker": "Checkliste · beide Modi"
       },
       "guide": {
-        "title": "Vom Zugriffstoken zum <em>ersten Angebots-Batch.</em>",
-        "subtitle": "Ein praktischer Ablauf, um ein eigenes Shopsystem mit Aura Historia zu verbinden, in beiden Modi.",
+        "title": "Vom Access-Token zum <em>ersten Angebots-Batch.</em>",
+        "subtitle": "Wie Sie Ihr eigenes Shopsystem mit Aura Historia in beiden Modi verbinden.",
         "stepLabel": "Schritt {{number}}",
         "endpointLabel": "Relevante Endpunkte",
         "focusLabel": "Worauf Sie achten sollten",
         "steps": {
           "selectSource": {
             "title": "Freigegebenen Anbieter auswählen",
-            "description": "Wählen Sie für diese Integration einen Anbieter aus, auf den Sie derzeit Zugriff haben. Der Zugriff bestätigt weder Eigentum noch die Berechtigung, Anbieterdetails zu bearbeiten.",
-            "focus": "Verwenden Sie die kanonische Anbieter-ID für die Integration; beide Modi verwenden dieselbe.",
+            "description": "Wählen Sie für diese Integration einen Anbieter aus, auf den Sie derzeit Zugriff haben.",
+            "focus": "Verwenden Sie die kanonische Anbieter-ID listingSourceId für die Integration; beide Modi verwenden dieselbe.",
             "signInCta": "Anmelden und Anbieterzugriff prüfen",
             "loadError": "Der Zugriff auf Anbieter konnte nicht geprüft werden.",
             "retryCta": "Erneut versuchen",
             "empty": "Sie haben derzeit keinen Zugriff auf Anbieter. Eine frühere Freigabe wurde möglicherweise widerrufen.",
             "applyCta": "Partner-Aufnahme beantragen",
             "selectionLabel": "Anbieter für diese Integration",
-            "signInHint": "Melden Sie sich an, um die Anbieter zu sehen, auf die Ihr Konto Zugriff hat."
+            "signInHint": "Melden Sie sich an, um die Anbieter zu sehen, auf die Sie Zugriff haben."
           },
           "requestKey": {
-            "title": "Benutzer-Zugriffstoken erstellen",
-            "description": "Erstellen Sie ein Benutzer-Zugriffstoken mit product-listings:write für ein Konto mit aktueller Freigabe für den Zielanbieter. Dasselbe Token funktioniert in beiden Modi.",
-            "focus": "Kopieren Sie das Token sofort, da es nur einmal angezeigt wird. Speichern Sie es sicher und senden Sie es bei jedem API-Request als Bearer-Token.",
-            "cta": "Benutzer-Zugriffstoken erstellen",
+            "title": "Access-Token erstellen",
+            "description": "Erstellen Sie ein Access-Token mit product-listings:write. Dasselbe Token funktioniert in beiden Modi.",
+            "focus": "Kopieren und sichern Sie das Token, da es nur einmal angezeigt wird. Speichern Sie es sicher und senden Sie es bei jedem API-Request als Bearer-Token.",
+            "cta": "Access-Token erstellen",
             "defaultTokenName": "Produktsynchronisation per eigener API",
             "summary": {
               "name": "Name",
@@ -1805,7 +1805,7 @@
           },
           "preparePayload": {
             "title": "Ersten Produkt-Request vorbereiten und senden",
-            "description": "Asynchron ist ausgewählt; wechseln Sie zu synchron, wenn Sie Schreibergebnisse in der Antwort brauchen. Die URL verwendet die ausgewählte listingSourceId des Anbieters. Ersetzen Sie YOUR_USER_ACCESS_TOKEN auf Ihrem Server, bei asynchron zusätzlich YOUR_BATCH_KEY, und senden Sie den Beispiel-Batch per POST.",
+            "description": "Asynchron ist standardmäßig ausgewählt; wechseln Sie zu synchron, wenn Sie die direkte Verarbeitung Ihrer Angebote bevorzugen. Die URL verwendet die ausgewählte listingSourceId des Anbieters. Ersetzen Sie YOUR_USER_ACCESS_TOKEN auf Ihrem Server, bei asynchron zusätzlich YOUR_BATCH_KEY, und senden Sie den Beispiel-Batch per POST.",
             "focus": "Asynchron: Prüfen Sie HTTP 202, acceptedCount und failures; angenommene Einträge werden danach für Sie verarbeitet. Synchron: Prüfen Sie HTTP 200 und das Fehlerarray.",
             "copy": "Kopieren",
             "copied": "Kopiert",
@@ -1817,8 +1817,8 @@
           },
           "verifyResults": {
             "title": "Ergebnis für Ihren Modus lesen",
-            "description": "Asynchron: acceptedCount plus failures ergibt die gesendeten Einträge, jeder Fehler steht an seinem ursprünglichen Index; angenommene Einträge brauchen keine Nachverfolgung. Synchron: [] bedeutet, dass jeder Eintrag abgeschlossen ist; bei Teilerfolg werden nur fehlgeschlagene Einträge genannt; ein vollständig fehlgeschlagener Batch liefert eine Problemantwort.",
-            "focus": "Bewahren Sie Antworten sicher auf. Senden Sie einen unsicheren asynchronen Batch unverändert mit demselben Schlüssel erneut; wiederholen Sie synchron nur korrigierbare Fehler.",
+            "description": "Asynchron: acceptedCount plus failures ergibt die Anzahl gesendeter Einträge, jeder Fehler steht an dem ursprünglichen Index seines Angebots. Synchron: [] bedeutet, dass jeder Eintrag verarbeitet wurde; bei partiellem Erfolg werden nur fehlgeschlagene Einträge genannt; ein vollständig fehlgeschlagener Batch liefert eine Problemantwort.",
+            "focus": "Senden Sie bei Ungewissheit einen asynchronen Batch unverändert mit demselben Schlüssel erneut; wiederholen Sie synchron nur korrigierbare Fehler.",
             "outcomes": {
               "allWritten": "Alle geschrieben",
               "partial": "Teilweise",
@@ -1879,7 +1879,7 @@
       },
       "modes": {
         "recommended": "Empfohlen",
-        "endpoint": "Endpunkt · POST · PATCH · PUT · DELETE",
+        "endpoint": "POST · PATCH · PUT · DELETE",
         "rows": {
           "response": "Die Antwort",
           "failures": "Wenn Einträge fehlschlagen",
@@ -1889,20 +1889,20 @@
         "async": {
           "label": "Asynchron",
           "status": "Angenommen",
-          "title": "Jetzt angenommen, <em>für Sie verarbeitet.</em>",
-          "response": "HTTP 202 liefert einen Annahmebericht: <code>submissionId</code>, <code>acceptedCount</code> und einen Fehler für jeden Eintrag, dessen Annahme nicht bestätigt wurde.",
-          "failures": "Angenommene Einträge werden weiterverarbeitet. Ob ein Angebot existiert, Auktionen und die Anbieterberechtigung werden bei der Verarbeitung geprüft, nicht in der Antwort. Wird nichts angenommen, liefern 400, 413, 500 oder 503 denselben Bericht.",
+          "title": "Direkte Antwort",
+          "response": "HTTP 202 mit Annahmebericht: <code>submissionId</code>, <code>acceptedCount</code> und einen Fehler für jeden Eintrag, dessen Annahme nicht bestätigt wurde.",
+          "failures": "Angenommene Einträge werden im Hintergund asnychron weiterverarbeitet. Entsprechend werden jegliche Invarianten bei der Verarbeitung geprüft und tauchen deshalb nicht in der Antwort auf. Wird mindestens ein Angebot angenommen, wird mit HTTP 202 geantwortet. Wird kein Angebot angenommen, antworten wir mit HTTP 400, 413, 500 oder 503 und selbigem Bericht.",
           "retry": "Senden Sie nach einer verlorenen oder unsicheren Antwort den unveränderten Batch mit demselben Idempotency-Key erneut. Korrigieren Sie ungültige Einträge in einem neuen Batch mit neuem Schlüssel.",
-          "afterwards": "Kein Nachfragen nötig: Ist ein Eintrag angenommen, liegt er bei uns und wird für Sie verarbeitet. Wenn Sie trotzdem nachsehen möchten, lesen Sie Angebote per GET zurück; delegierte Tokens brauchen dafür zusätzlich <code>product-listings:read</code>."
+          "afterwards": "Kein Polling nötig: Ist ein Eintrag angenommen, liegt er bei uns und wird für Sie verarbeitet. Wenn Sie trotzdem nachsehen möchten, lesen Sie Angebote per GET zurück; delegierte Tokens brauchen dafür zusätzlich <code>product-listings:read</code>."
         },
         "sync": {
           "label": "Synchron",
           "status": "Abgeschlossen",
-          "title": "Abgeschlossene Schreibvorgänge, <em>direkt in der Antwort.</em>",
+          "title": "Direkte Verarbeitung",
           "response": "HTTP 200 nennt nur fehlgeschlagene Einträge; [] bedeutet, dass jeder Eintrag abgeschlossen ist, auch bei einem leeren Batch.",
-          "failures": "Jeder Eintrag hat eine eigene Transaktion, abgeschlossene Schreibvorgänge bleiben also gespeichert. Schlagen alle Einträge fehl, kommt stattdessen eine Problemantwort.",
-          "retry": "Korrigieren Sie nur die fehlgeschlagenen Einträge und senden Sie sie erneut.",
-          "afterwards": "Die Sichtbarkeit in der Suche folgt separat; ein abgeschlossener Schreibvorgang ist noch nicht in der Suche sichtbar."
+          "failures": "Jeder Eintrag hat eine eigene Transaktion, abgeschlossene Schreibvorgänge bleiben also gespeichert und Fehler werden partiell in der Antwort aufgelistet. Schlagen alle Einträge fehl, erhalten Sie eine Problemantwort.",
+          "retry": "Korrigieren Sie nur fehlgeschlagene Einträge und senden Sie diese erneut.",
+          "afterwards": "Da Ihre Angebote zunächst im Hintergund geprüft werden, werden jene in der Suche erst etwas zeitverzögert sichtbar. Die einzelnen Angebote sind jedoch direkt verfügbar."
         }
       }
     },
@@ -2633,7 +2633,7 @@
   "partnerDashboard": {
     "nav": {
       "applications": "Partner-Anträge",
-      "accessTokens": "Zugriffstoken",
+      "accessTokens": "Access-Token",
       "overview": "Übersicht",
       "providers": "Anbieter",
       "guides": "Anleitungen",
@@ -2669,7 +2669,7 @@
         "totalNote_one": "{{count}} insgesamt",
         "totalNote_other": "{{count}} insgesamt",
         "noneNote": "Erstellen Sie eines, wenn Sie Ihren Shop verbinden",
-        "cta": "Zugriffstoken ansehen"
+        "cta": "Access-Token ansehen"
       }
     },
     "steps": {
@@ -2687,7 +2687,7 @@
         "status_other": "{{figure}} Anbieter"
       },
       "token": {
-        "title": "Zugriffstoken erstellen",
+        "title": "Access-Token erstellen",
         "copy": "Nur für Ihre eigene API-Integration nötig. Geben Sie ihm nur die Berechtigungen, die es braucht; das Token wird nur einmal angezeigt.",
         "status_one": "{{count}} aktiv",
         "status_other": "{{count}} aktiv"
@@ -2841,16 +2841,16 @@
   },
   "partnerAccessTokens": {
     "create": {
-      "open": "Neues Zugriffstoken",
-      "title": "Zugriffstoken erstellen",
+      "open": "Neues Access-Token",
+      "title": "Access-Token erstellen",
       "description": "Erstellen Sie ein Token für Partnerintegrationen und wählen Sie nur die benötigten Berechtigungen.",
       "submit": "Token erstellen",
       "submitting": "Wird erstellt…",
       "cancel": "Abbrechen",
       "close": "Ich habe das Token gespeichert",
-      "success": "Zugriffstoken wurde erstellt.",
-      "copy": "Zugriffstoken kopieren",
-      "copySuccess": "Zugriffstoken wurde kopiert.",
+      "success": "Access-Token wurde erstellt.",
+      "copy": "Access-Token kopieren",
+      "copySuccess": "Access-Token wurde kopiert.",
       "copyError": "Das Token konnte nicht kopiert werden. Markieren und kopieren Sie es manuell, bevor Sie diesen Dialog schließen.",
       "fields": {
         "name": "Name",
@@ -2865,13 +2865,13 @@
         "clearExpiration": "Ablaufzeitpunkt entfernen",
         "nextMonth": "Nächster Monat",
         "previousMonth": "Vorheriger Monat",
-        "token": "Zugriffstoken"
+        "token": "Access-Token"
       },
       "scopeDescriptions": {
         "usersRead": "Benutzerdaten lesen und Stripe-Checkout- oder Abrechnungsportal-Sitzungen für Ihr Konto erstellen.",
         "usersWrite": "Benutzerdaten aktualisieren und Ihr Konto dauerhaft löschen.",
-        "accessTokensRead": "Details zu Zugriffstoken im Rahmen der Ihrem Konto gewährten Zugriffsrechte lesen.",
-        "accessTokensWrite": "Zugriffstoken im Rahmen der Ihrem Konto gewährten Zugriffsrechte erstellen, aktualisieren oder widerrufen.",
+        "accessTokensRead": "Details zu Access-Token im Rahmen der Ihrem Konto gewährten Zugriffsrechte lesen.",
+        "accessTokensWrite": "Access-Token im Rahmen der Ihrem Konto gewährten Zugriffsrechte erstellen, aktualisieren oder widerrufen.",
         "searchFiltersRead": "Ihre gespeicherten Suchen und deren gespeicherte Treffer lesen.",
         "searchFiltersWrite": "Ihre gespeicherten Suchen erstellen, aktualisieren oder löschen. Umfasst nicht das Lesen.",
         "notificationsRead": "Ihre privaten Benachrichtigungen lesen.",
@@ -2906,37 +2906,37 @@
       "keepSafe": "Bewahren Sie es in einem Passwortmanager oder in den geheimen Einstellungen Ihrer Integration auf. Wer das Token hat, kann mit seinen Berechtigungen handeln."
     },
     "edit": {
-      "openAriaLabel": "Zugriffstoken {{name}} bearbeiten",
-      "title": "Zugriffstoken bearbeiten",
+      "openAriaLabel": "Access-Token {{name}} bearbeiten",
+      "title": "Access-Token bearbeiten",
       "description": "Bearbeiten Sie Name, Berechtigungen und Ablaufzeitpunkt von {{name}}.",
       "submit": "Änderungen speichern",
       "submitting": "Wird gespeichert…",
       "cancel": "Abbrechen",
-      "success": "Zugriffstoken wurde aktualisiert."
+      "success": "Access-Token wurde aktualisiert."
     },
     "delete": {
-      "openAriaLabel": "Zugriffstoken {{name}} löschen",
+      "openAriaLabel": "Access-Token {{name}} löschen",
       "cancel": "Abbrechen",
-      "success": "Zugriffstoken wurde gelöscht.",
+      "success": "Access-Token wurde gelöscht.",
       "heading": "„{{name}}“ löschen?",
       "lead": "Das Token wird endgültig gelöscht und funktioniert ab sofort nicht mehr.",
       "confirmShort": "Token löschen",
       "pending": "Wird gelöscht…"
     },
     "deleteAll": {
-      "success": "Alle persönlichen Zugriffstoken wurden gelöscht.",
-      "heading": "Alle persönlichen Zugriffstoken löschen",
+      "success": "Alle persönlichen Access-Token wurden gelöscht.",
+      "heading": "Alle persönlichen Access-Token löschen",
       "lead": "Jede Integration, die eines davon verwendet, funktioniert ab sofort nicht mehr. Verbundene Apps bleiben verbunden.",
       "openEllipsis": "Alle löschen…",
-      "confirmTitle_one": "{{count}} persönliches Zugriffstoken löschen?",
-      "confirmTitle_other": "Alle {{count}} persönlichen Zugriffstoken löschen?",
+      "confirmTitle_one": "{{count}} persönliches Access-Token löschen?",
+      "confirmTitle_other": "Alle {{count}} persönlichen Access-Token löschen?",
       "confirmDescription_one": "Das Token wird endgültig gelöscht. Jede Integration, die es verwendet, funktioniert ab sofort nicht mehr. Verbundene Apps bleiben verbunden.",
       "confirmDescription_other": "Alle {{count}} Token werden endgültig gelöscht. Jede Integration, die eines davon verwendet, funktioniert ab sofort nicht mehr. Verbundene Apps bleiben verbunden.",
       "confirmAll_one": "{{count}} Token löschen",
       "confirmAll_other": "Alle {{count}} Token löschen"
     },
-    "loading": "Zugriffstoken und verbundene Apps werden geladen…",
-    "empty": "Sie haben noch keine Zugriffstoken gespeichert.",
+    "loading": "Access-Token und verbundene Apps werden geladen…",
+    "empty": "Sie haben noch keine Access-Token gespeichert.",
     "expiresAt": "Läuft ab am {{date}}",
     "expiredAt": "Abgelaufen am {{date}}",
     "noExpiration": "Läuft nicht ab",
@@ -2944,8 +2944,8 @@
     "scopes": {
       "usersRead": "Benutzerdaten lesen",
       "usersWrite": "Benutzerdaten aktualisieren",
-      "accessTokensRead": "Zugriffstoken lesen",
-      "accessTokensWrite": "Zugriffstoken verwalten",
+      "accessTokensRead": "Access-Token lesen",
+      "accessTokensWrite": "Access-Token verwalten",
       "searchFiltersRead": "Gespeicherte Suchen lesen",
       "searchFiltersWrite": "Gespeicherte Suchen verwalten",
       "notificationsRead": "Benachrichtigungen lesen",
@@ -2968,7 +2968,7 @@
       "contentNoticesRead": "Meldungen lesen"
     },
     "scopeGroups": {
-      "account": "Konto und Zugriffstoken",
+      "account": "Konto und Access-Token",
       "collecting": "Gespeicherte Suchen, Benachrichtigungen und Merkliste",
       "partner": "Angebote, Quellen und Anträge",
       "administration": "Administration (nur Administratorkonten)",
@@ -2984,10 +2984,10 @@
       "groupClearLabel": "Alle abwählen: {{group}}",
       "allSelectedNote": "Dieses Token erhält jede Berechtigung, auch Schreibzugriff. Wählen Sie die Berechtigungen ab, die die Integration nicht benötigt."
     },
-    "heading": "Ihre <em>Zugriffstoken.</em>",
+    "heading": "Ihre <em>Access-Token.</em>",
     "lead": "Alles, was für Ihr Konto handeln kann: die Apps und KI-Agenten, die Sie per Anmeldung verbunden haben, und die Token, die Sie für Ihre eigenen Integrationen erstellt haben.",
-    "loadErrorHeading": "Zugriffstoken <em>nicht verfügbar.</em>",
-    "loadErrorDescription": "Ihre Zugriffstoken und verbundenen Apps konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "loadErrorHeading": "Access-Token <em>nicht verfügbar.</em>",
+    "loadErrorDescription": "Ihre Access-Token und verbundenen Apps konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
     "permissions": "Berechtigungen",
     "showMore_one": "+{{count}} weitere",
     "showMore_other": "+{{count}} weitere",
@@ -3027,8 +3027,8 @@
         "confirmTitle": "{{name}} trennen?",
         "agentDescription": "Der Zugriff auf Ihr Konto endet sofort, auch die gespeicherte Anmeldung. Um ihn wieder zu nutzen, verbinden Sie ihn und melden sich erneut an.",
         "browserDescription": "KI-Agenten in diesem Browser verlieren sofort den Zugriff auf Ihr Konto. Beim nächsten Mal bitten sie Sie, sich erneut anzumelden.",
-        "integrationDescription_one": "Ihr Zugriffstoken wird sofort widerrufen, und sie kann nicht mehr für Ihr Konto handeln, bis Sie sie erneut verbinden.",
-        "integrationDescription_other": "Ihre {{count}} Zugriffstoken werden sofort widerrufen, und sie kann nicht mehr für Ihr Konto handeln, bis Sie sie erneut verbinden.",
+        "integrationDescription_one": "Ihr Access-Token wird sofort widerrufen, und sie kann nicht mehr für Ihr Konto handeln, bis Sie sie erneut verbinden.",
+        "integrationDescription_other": "Ihre {{count}} Access-Token werden sofort widerrufen, und sie kann nicht mehr für Ihr Konto handeln, bis Sie sie erneut verbinden.",
         "confirm": "Trennen",
         "pending": "Wird getrennt…",
         "success": "{{name}} wurde getrennt.",
@@ -3036,10 +3036,10 @@
       }
     },
     "personal": {
-      "heading": "Persönliche <em>Zugriffstoken.</em>",
+      "heading": "Persönliche <em>Access-Token.</em>",
       "lead": "Token, die Sie erstellt haben, damit Ihre eigene Integration die Aura Historia API aufrufen kann. Geben Sie jedem nur die Berechtigungen, die es braucht.",
       "empty": {
-        "title": "Keine persönlichen Zugriffstoken.",
+        "title": "Keine persönlichen Access-Token.",
         "description": "Erstellen Sie eines, sobald Ihre eigene Integration die Aura Historia API aufrufen soll."
       }
     }
@@ -5975,20 +5975,20 @@
         "selfRevoked": "Ihre Sitzungen wurden widerrufen. Melden Sie sich erneut an, um fortzufahren.",
         "heading": "Anmeldesitzungen",
         "confirmQuestion": "Alle Anmeldesitzungen widerrufen?",
-        "revokedToast": "Anmeldesitzungen widerrufen. Zugriffstoken und Partnerschaften blieben unverändert."
+        "revokedToast": "Anmeldesitzungen widerrufen. Access-Token und Partnerschaften blieben unverändert."
       },
       "tokens": {
-        "loading": "Zugriffstoken-Metadaten werden geladen…",
+        "loading": "Access-Token-Metadaten werden geladen…",
         "loadMore": "Weitere Token laden",
         "confirmSingle": "„{{name}}“ für diesen Benutzer widerrufen?",
         "revoked": "Das ausgewählte Aura-Historia-Token ist für diesen Benutzer nicht mehr vorhanden.",
-        "allRevoked": "Alle Zugriffstoken sind widerrufen und alle Verbindungen beendet, oder es waren keine vorhanden.",
+        "allRevoked": "Alle Access-Token sind widerrufen und alle Verbindungen beendet, oder es waren keine vorhanden.",
         "groups": {
           "connectedApps": "Verbundene Apps",
-          "personal": "Persönliche Zugriffstoken"
+          "personal": "Persönliche Access-Token"
         },
         "origins": {
-          "User": "Persönliches Zugriffstoken",
+          "User": "Persönliches Access-Token",
           "OAuth": "Registrierte App (OAuth)",
           "OAuthMetadataDocument": "KI-Agent (Client-Metadatendokument)",
           "unknown": "Unbekannte Herkunft"
@@ -7744,7 +7744,7 @@
       "signupsMeta": "Angelegte Konten",
       "active": {
         "title": "Aktive Benutzer",
-        "lead": "Benutzer mit einer authentifizierten Anfrage an einem Kalendertag in UTC: in der Web-App oder über ein Zugriffstoken oder eine verbundene App, die für sie handelt. Jeder Zeitraum endet mit dem heutigen Tag und schließt ihn ein – anders als die Stunden-Zeiträume sonst auf dieser Seite.",
+        "lead": "Benutzer mit einer authentifizierten Anfrage an einem Kalendertag in UTC: in der Web-App oder über ein Access-Token oder eine verbundene App, die für sie handelt. Jeder Zeitraum endet mit dem heutigen Tag und schließt ihn ein – anders als die Stunden-Zeiträume sonst auf dieser Seite.",
         "tiles": {
           "today": "Heute · UTC",
           "last7Days": "Letzte 7 UTC-Tage",
