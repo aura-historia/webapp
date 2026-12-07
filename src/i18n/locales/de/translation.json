@@ -895,9 +895,7 @@
       },
       "card": {
         "approximate": "etwa {{distance}}",
-        "distanceLabel": "{{distance}} bis zum erfassten Standort des Anbieters, {{place}}",
-        "distanceOnlyLabel": "{{distance}} bis zum erfassten Standort des Anbieters",
-        "placeLabel": "Anbieter erfasst in {{place}}"
+        "distanceOnlyLabel": "{{distance}} bis zum erfassten Standort des Anbieters"
       },
       "noResults": {
         "headline": "Nichts im Umkreis von <em>{{distance}}.</em>",
@@ -977,13 +975,13 @@
         "titleChanged": "Titel aktualisiert.",
         "titleRemoved": "Titel entfernt.",
         "descriptionChanged": "Beschreibung aktualisiert.",
-        "deliveryChanged": "Lieferbedingungen aktualisiert.",
         "auctionChanged": "Auktions- oder Losdaten geändert.",
         "withdrawn": "Eintrag zurückgezogen; die Verfügbarkeit war {{previousAvailability}}.",
         "restored": "Eintrag von der Quelle wiederhergestellt.",
         "saleObserved": "Eine Verkaufsbeobachtung wurde für {{observedAt}} erfasst.",
         "saleObservationRetracted": "Die Verkaufsbeobachtung vom {{observedAt}} wurde zurückgenommen.",
-        "unknownChange": "Eintragsdetails geändert."
+        "unknownChange": "Eintragsdetails geändert.",
+        "deliveryTermsChanged": "Lieferbedingungen geändert. Die aktuellen Bedingungen stehen unter Lieferung & Abholung."
       },
       "values": {
         "onRequest": "Preis auf Anfrage",
@@ -1077,7 +1075,207 @@
       "processing": "Dieses Objekt wird noch verarbeitet. Der Text erscheint auf {{language}}, bis die Übersetzung fertig ist.",
       "unavailable": "Auf {{language}} angezeigt, da für dieses Objekt keine Übersetzung vorliegt."
     },
-    "watchlistToggle": "Merkliste"
+    "watchlistToggle": "Merkliste",
+    "shipping": {
+      "yourLocation": "Ihr Suchstandort",
+      "checking": "Lieferung an Ihren Suchstandort wird geprüft",
+      "price": {
+        "from": "Ab {{amount}}",
+        "external": "Berechnet der Anbieter",
+        "onRequest": "Preis auf Anfrage",
+        "withBasis": "{{price}} {{basis}}",
+        "listedAt": "Angegeben: {{price}}",
+        "notStated": "Preis nicht angegeben",
+        "freeOfCharge": "Kostenlos"
+      },
+      "basis": {
+        "PER_ITEM": "pro Objekt",
+        "PER_LOT": "pro Los",
+        "PER_SHIPMENT": "pro Sendung",
+        "PER_SELLER_ORDER": "pro Bestellung"
+      },
+      "scope": {
+        "ITEM": "pro Objekt",
+        "LOT": "pro Los",
+        "SHIPMENT": "pro Sendung",
+        "SELLER_ORDER": "pro Bestellung"
+      },
+      "features": {
+        "TRACKING": "Sendungsverfolgung",
+        "INSURED": "Versichert",
+        "WHITE_GLOVE": "White-Glove-Service",
+        "INSTALLATION": "Aufbau",
+        "PACKING": "Verpackung"
+      },
+      "components": {
+        "included": "Inklusive {{list}}",
+        "excluded": "Exklusive {{list}}",
+        "TRANSPORT": "Transport",
+        "PACKING": "Verpackung",
+        "INSURANCE": "Versicherung",
+        "HANDLING": "Bearbeitung",
+        "INSTALLATION": "Aufbau",
+        "IMPORT_DUTY": "Einfuhrzoll",
+        "TAX": "Steuern"
+      },
+      "time": {
+        "units": {
+          "workingDays_one": "Werktag",
+          "workingDays_other": "Werktage",
+          "hours_one": "Stunde",
+          "hours_other": "Stunden",
+          "days_one": "Tag",
+          "days_other": "Tage",
+          "weeks_one": "Woche",
+          "weeks_other": "Wochen"
+        },
+        "single": "{{count}} {{unit}}",
+        "range": "{{min}}–{{max}} {{unit}}",
+        "withTrigger": "{{duration}} {{trigger}}",
+        "triggers": {
+          "ORDER": "nach der Bestellung",
+          "ORDER_CONFIRMATION": "nach der Auftragsbestätigung",
+          "PAYMENT": "nach Zahlungseingang",
+          "DISPATCH": "nach dem Versand",
+          "READY_FOR_COLLECTION": "nach Abholbereitschaft"
+        },
+        "handling": "Bearbeitungszeit: {{duration}}",
+        "transit": "Laufzeit: {{duration}}",
+        "total": "Gesamtdauer: {{duration}}"
+      },
+      "conditions": {
+        "threshold": "Bestellwert über {{amount}} {{scope}}",
+        "quantity": "für {{min}}–{{max}} Objekte",
+        "restricted": "nur für einige Varianten",
+        "unsupported": "mit einer Bedingung, die wir noch nicht anzeigen können"
+      },
+      "area": {
+        "anywhere": "Überallhin",
+        "domestic": "Im Land des Anbieters",
+        "postalExact": "{{country}}, PLZ {{code}}",
+        "postalPrefix": "{{country}}, PLZ beginnend mit {{prefix}}",
+        "postalRange": "{{country}}, PLZ {{first}}–{{last}}",
+        "unreadable": "Ein Gebiet, das wir noch nicht anzeigen können"
+      },
+      "inputs": {
+        "DESTINATION": "Hängt vom Zielort ab.",
+        "DESTINATION_COUNTRY": "Hängt vom Land ab, das Ihr Suchstandort nicht angibt.",
+        "DESTINATION_SUBDIVISION": "Hängt von der Region ab, die Ihr Suchstandort nicht angibt.",
+        "POSTAL_CODE": "Hängt von der Postleitzahl ab, die Ihr Suchstandort nicht angibt.",
+        "QUANTITY": "Hängt von der bestellten Menge ab.",
+        "LOTS": "Hängt davon ab, wie viele Lose Sie kaufen.",
+        "SHIPMENTS": "Hängt davon ab, wie die Bestellung auf Sendungen verteilt wird.",
+        "SELLER_ORDERS": "Hängt von Ihren weiteren Bestellungen beim Anbieter ab.",
+        "VARIANT": "Hängt von der gewählten Variante ab."
+      },
+      "explanations": {
+        "QUALIFYING_AMOUNT_REQUIRED": "Hängt vom Bestellwert {{scope}} ab, den wir beim Stöbern nicht kennen.",
+        "INCOMPLETE_COVERAGE": "Der Anbieter nennt Liefergebiete, Ihr Suchstandort ist aber weder darunter noch ausgeschlossen.",
+        "UNRESOLVED_TERMS": "Ein Teil der Bedingungen des Anbieters lässt sich nicht verlässlich lesen.",
+        "SHIPPING_UNDETERMINED": "Die Bedingungen des Anbieters klären die Lieferung dorthin nicht.",
+        "NOT_ASSERTED": "Der Anbieter hat für dieses Objekt keine Lieferbedingungen veröffentlicht."
+      },
+      "card": {
+        "offered": "Lieferung angeboten",
+        "onRequestPublic": "Lieferung auf Anfrage",
+        "delivers": "Liefert zu Ihnen",
+        "onRequest": "Lieferung zu Ihnen auf Anfrage",
+        "notToYou": "Keine Lieferung zu Ihnen",
+        "notToYouCollection": "Keine Lieferung zu Ihnen · Abholung möglich",
+        "notDelivered": "Keine Lieferung",
+        "notDeliveredCollection": "Nur Abholung",
+        "collectionPossible": "Abholung möglich",
+        "unclear": "Lieferung zu Ihnen unklar",
+        "withPrice": "{{text}}, {{price}}"
+      },
+      "summary": {
+        "label": "Lieferung und Abholung",
+        "delivery": "Lieferung",
+        "collection": "Abholung",
+        "details": "Details",
+        "notDelivered": "Keine Lieferung",
+        "to": "Möglich: {{place}}",
+        "onRequestTo": "Auf Anfrage: {{place}}",
+        "notTo": "Nicht möglich: {{place}}",
+        "unclearTo": "Unklar: {{place}}",
+        "services_one": "{{count}} Versandart",
+        "services_other": "{{count}} Versandarten",
+        "offered": "Angeboten",
+        "onRequest": "Auf Anfrage",
+        "dependsOnDestination": "Hängt vom Zielort ab",
+        "notStated": "Nicht angegeben",
+        "byAppointment": "Nach Vereinbarung",
+        "contact": "Termin mit dem Anbieter absprechen",
+        "window": "Zeitfenster: {{duration}}",
+        "notOffered": "Nicht angeboten"
+      },
+      "section": {
+        "eyebrow": "Laut Angabe des Anbieters",
+        "title": "Lieferung & Abholung"
+      },
+      "chip": {
+        "label": "Ihr Suchstandort",
+        "withPostalCode": "{{place}}, {{postalCode}}",
+        "change": "Ändern",
+        "changeLabel": "Suchstandort ändern"
+      },
+      "forYou": {
+        "label": "Für Ihren Suchstandort",
+        "signedOut": "Melden Sie sich an und wählen Sie einen Suchstandort, um zu sehen, ob dieser Anbieter zu Ihnen liefert und was er dafür verlangt.",
+        "signIn": "Anmelden",
+        "noLocation": "Wählen Sie eine Ihrer gespeicherten Adressen als Suchstandort, um zu sehen, ob dieser Anbieter dorthin liefert. Wir geben die Adresse nie an den Anbieter weiter.",
+        "chooseLocation": "Suchstandort wählen",
+        "unavailable": "Wir konnten die Lieferung an Ihren Suchstandort nicht prüfen. Die Bedingungen des Anbieters finden Sie unten.",
+        "delivers": "Lieferung möglich: {{place}}",
+        "onRequest": "Lieferung auf Anfrage: {{place}}",
+        "notDelivered": "Keine Lieferung: {{place}}",
+        "unclear": "Lieferung unklar: {{place}}",
+        "confirmationReason": "Der Anbieter bestätigt jede Lieferung vor dem Kauf.",
+        "askProvider": "Fragen Sie vor dem Kauf beim Anbieter nach.",
+        "optionsLabel": "Versandarten für Ihren Suchstandort",
+        "confirmedByProvider": "Bestätigt der Anbieter",
+        "collection": "Abholung: {{collection}}",
+        "attribution": "Der Gebietsabgleich nutzt Daten von <providerLink>{{provider}}</providerLink>"
+      },
+      "terms": {
+        "title": "Bedingungen des Anbieters",
+        "caption": "Liefergebiete und Preise laut Angabe",
+        "columns": {
+          "area": "Gebiet",
+          "service": "Versandart",
+          "times": "Zeiten",
+          "price": "Preis"
+        },
+        "noService": "Keine Versandart angegeben",
+        "timesNotStated": "Nicht angegeben",
+        "subjectToConfirmation": "Vorbehaltlich der Bestätigung des Anbieters",
+        "notOffered": "Nicht angeboten",
+        "condition": "Bedingung: {{condition}}",
+        "complete": "Vollständige Liste: Der Anbieter liefert nur in diese Gebiete.",
+        "partial": "Der Anbieter nennt nur diese Gebiete. Für andere Ziele ist die Lieferung nicht angegeben.",
+        "except": "Ausgenommen: {{areas}}.",
+        "allConditions": "Alle diese Bedingungen gelten nur {{conditions}}.",
+        "noTerms": "Für dieses Objekt sind keine Lieferbedingungen veröffentlicht.",
+        "prohibited": "Der Anbieter versendet dieses Objekt nicht.",
+        "unsupported": "Ein Teil dieser Bedingungen liegt in einer Form vor, die wir noch nicht anzeigen können. Siehe die Seite des Anbieters.",
+        "collectionLabel": "Abholung",
+        "collectionNotStated": "Nicht angegeben.",
+        "collectionNotOffered": "Nicht angeboten.",
+        "collectionOnRequest": "Auf Anfrage.",
+        "byAppointment": "Nach Vereinbarung.",
+        "contact": "Sprechen Sie den Termin mit dem Anbieter ab.",
+        "window": "Zeitfenster: {{duration}}.",
+        "dependency": {
+          "INDEPENDENT": "Unabhängig von der Lieferung angeboten.",
+          "SHIPPING": "Richtet sich nach den Lieferbedingungen."
+        },
+        "placeOnArrangement": "Den Ort nennt Ihnen der Anbieter bei der Absprache."
+      },
+      "footer": {
+        "converted": "Preise zum Kurs vom {{date}} in {{currency}} umgerechnet; der Anbieter rechnet in seiner eigenen Währung ab.",
+        "disclaimer": "Jeder Preis ist der vom Anbieter angegebene Tarif pro Objekt, Los oder Sendung, nicht der Gesamtbetrag, den Sie zahlen. Prüfen Sie Kosten und Lieferung vor dem Kauf auf der Seite des Anbieters."
+      }
+    }
   },
   "listingAvailability": {
     "available": "Verfügbar",

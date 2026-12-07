@@ -7,6 +7,8 @@ import { ProductInfo } from "@/features/product/detail/components/ProductInfo.ts
 import { ProductActionBar } from "@/features/product/detail/components/ProductListingActions.tsx";
 import { ProductSimilar } from "@/features/product/detail/components/similar/ProductSimilar.tsx";
 import { ProductDealerItems } from "@/features/product/detail/components/dealer/ProductDealerItems.tsx";
+import { ListingShippingSection } from "@/features/product/shipping/components/ListingShippingSection.tsx";
+import { useShippingViewer } from "@/features/product/shipping/hooks/useShippingViewer.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
@@ -26,11 +28,27 @@ export function ProductDetailPage({
     const { preferences } = useUserPreferences();
     const historyQuery = useOptionalProductListingHistory(productListingId, preferences.currency);
     const listingHistory = history ?? historyQuery.data;
+    const personalShipping = product.userState?.shipping;
+    const shippingViewer = useShippingViewer(personalShipping !== undefined);
 
     return (
         <div className="text-ink">
             <div className={cn(PAGE_COLUMN_CLASS, "pt-0 pb-16 sm:pt-10 sm:pb-28")}>
-                <ProductInfo product={product} loadedAt={loadedAt} />
+                <ProductInfo
+                    product={product}
+                    loadedAt={loadedAt}
+                    shippingViewer={shippingViewer}
+                />
+
+                {product.lifecycle !== "WITHDRAWN" && (
+                    <div className="mt-14 sm:mt-24">
+                        <ListingShippingSection
+                            shipping={product.shipping}
+                            personal={personalShipping}
+                            viewer={shippingViewer}
+                        />
+                    </div>
+                )}
 
                 <div className="mt-14 sm:mt-24">
                     <ProductPriceChart
