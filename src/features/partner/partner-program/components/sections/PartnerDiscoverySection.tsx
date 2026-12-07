@@ -68,7 +68,7 @@ const ASSISTANT_APPS: readonly AssistantApp[] = [
     {
         id: "chatgpt",
         name: "ChatGPT",
-        maker: "OpenAI · Apps",
+        maker: "OpenAI · Plugins",
         available: true,
         href: "https://chatgpt.com/plugins/plugin_asdk_app_6af43ac294708191b7a6d11b087f823b",
     },

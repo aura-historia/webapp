@@ -40,7 +40,7 @@ export function AiAgentsHeroSection() {
                     <p className="font-mono text-label text-ink-muted uppercase">
                         {t("aiAgentsPage.hero.addressLabel")}
                     </p>
-                    <McpAddress variant="hero" />
+                    <McpAddress />
                     <p className="text-body-sm text-ink-muted">
                         {t("aiAgentsPage.hero.noAccount")}
                     </p>

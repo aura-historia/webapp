@@ -76,19 +76,50 @@ describe("AiAgentsPage", () => {
         expect(tabs.map((tab) => tab.textContent)).toEqual([
             "Claude",
             "ChatGPT",
+            "Muse",
             "GeminiBald, bald verfügbar",
             "GrokBald, bald verfügbar",
-            "MuseBald, bald verfügbar",
         ]);
         expect(tabs[0]).toHaveAttribute("aria-selected", "true");
-        for (const id of ["claude", "chatgpt", "gemini", "grok", "muse"]) {
+        for (const id of ["claude", "chatgpt", "muse", "gemini", "grok"]) {
             expect(document.getElementById(`connect-${id}`)).toBeInTheDocument();
         }
         expect(document.getElementById("connect-claude")).not.toHaveAttribute("hidden");
         expect(document.getElementById("connect-chatgpt")).toHaveAttribute("hidden");
 
         const steps = within(screen.getByRole("list", { name: "Schritte für Claude" }));
-        expect(steps.getAllByRole("listitem")).toHaveLength(4);
+        expect(steps.getAllByRole("listitem")).toHaveLength(3);
+    });
+
+    it("marks a published app as available and links its public directory listing", async () => {
+        await renderPage();
+
+        const claude = within(document.getElementById("connect-claude") as HTMLElement);
+        expect(claude.getByText("Jetzt verfügbar")).toBeInTheDocument();
+        const listing = claude.getByRole("link", {
+            name: /^In Claudes Verzeichnis ansehen\s*\(öffnet in neuem Tab\)$/,
+        });
+        expect(listing).toHaveAttribute("href", "https://claude.ai/directory/aura-historia");
+        expect(listing).toHaveAttribute("target", "_blank");
+        expect(listing).toHaveAttribute("rel", "noopener noreferrer");
+        // No address to copy in the steps: the hero keeps the one address field.
+        expect(screen.getAllByRole("button", { name: "Adresse kopieren" })).toHaveLength(1);
+
+        fireEvent.click(screen.getByRole("tab", { name: "ChatGPT" }));
+        const chatgpt = within(document.getElementById("connect-chatgpt") as HTMLElement);
+        expect(chatgpt.getByRole("link", { name: /Plugin-Verzeichnis/ })).toHaveAttribute(
+            "href",
+            "https://chatgpt.com/plugins/plugin_asdk_app_6af43ac294708191b7a6d11b087f823b",
+        );
+
+        // Muse lists connectors only inside its app: steps, but no link.
+        fireEvent.click(screen.getByRole("tab", { name: "Muse" }));
+        const muse = within(document.getElementById("connect-muse") as HTMLElement);
+        expect(muse.getByText("Jetzt verfügbar")).toBeInTheDocument();
+        expect(muse.queryByRole("link")).not.toBeInTheDocument();
+        expect(
+            within(muse.getByRole("list", { name: "Schritte für Muse" })).getAllByRole("listitem"),
+        ).toHaveLength(3);
     });
 
     it("switches tabs by click and with the arrow keys", async () => {
@@ -102,30 +133,35 @@ describe("AiAgentsPage", () => {
         expect(document.getElementById("connect-chatgpt")).not.toHaveAttribute("hidden");
 
         fireEvent.keyDown(screen.getByRole("tab", { name: "ChatGPT" }), { key: "ArrowRight" });
-        const gemini = screen.getByRole("tab", { name: /^Gemini/ });
-        expect(gemini).toHaveAttribute("aria-selected", "true");
-        expect(gemini).toHaveFocus();
+        const muse = screen.getByRole("tab", { name: "Muse" });
+        expect(muse).toHaveAttribute("aria-selected", "true");
+        expect(muse).toHaveFocus();
 
-        fireEvent.keyDown(gemini, { key: "Home" });
+        fireEvent.keyDown(muse, { key: "Home" });
         expect(screen.getByRole("tab", { name: "Claude" })).toHaveFocus();
 
         fireEvent.keyDown(screen.getByRole("tab", { name: "Claude" }), { key: "End" });
-        expect(screen.getByRole("tab", { name: /^Muse/ })).toHaveAttribute("aria-selected", "true");
+        expect(screen.getByRole("tab", { name: /^Grok/ })).toHaveAttribute("aria-selected", "true");
 
-        fireEvent.keyDown(screen.getByRole("tab", { name: /^Muse/ }), { key: "ArrowRight" });
+        fireEvent.keyDown(screen.getByRole("tab", { name: /^Grok/ }), { key: "ArrowRight" });
         expect(screen.getByRole("tab", { name: "Claude" })).toHaveAttribute(
             "aria-selected",
             "true",
         );
     });
 
-    it("shows an app in development without steps and points to Claude and ChatGPT", async () => {
+    it("shows an app in development without steps and points to the published apps", async () => {
         await renderPage();
 
         fireEvent.click(screen.getByRole("tab", { name: /^Grok/ }));
         const panel = within(document.getElementById("connect-grok") as HTMLElement);
         expect(panel.getByText("Unsere App für Grok ist", { exact: false })).toBeInTheDocument();
         expect(panel.queryByRole("list")).not.toBeInTheDocument();
+        expect(panel.getAllByRole("button").map((button) => button.textContent)).toEqual([
+            "Claude",
+            "ChatGPT",
+            "Muse",
+        ]);
 
         fireEvent.click(panel.getByRole("button", { name: "ChatGPT" }));
         expect(screen.getByRole("tab", { name: "ChatGPT" })).toHaveAttribute(
@@ -151,11 +187,14 @@ describe("AiAgentsPage", () => {
         await renderPage();
 
         await act(async () => {
-            window.location.hash = "#connect-muse";
+            window.location.hash = "#connect-gemini";
             window.dispatchEvent(new HashChangeEvent("hashchange"));
         });
 
-        expect(screen.getByRole("tab", { name: /^Muse/ })).toHaveAttribute("aria-selected", "true");
+        expect(screen.getByRole("tab", { name: /^Gemini/ })).toHaveAttribute(
+            "aria-selected",
+            "true",
+        );
     });
 
     it("shows the error when the browser has no clipboard", async () => {
@@ -180,7 +219,7 @@ describe("AiAgentsPage", () => {
         });
 
         expect(writeText).toHaveBeenCalledWith(MCP_SERVER_URL);
-        expect(screen.getAllByRole("button", { name: "Adresse kopiert" })).toHaveLength(1);
+        expect(screen.getByRole("button", { name: "Adresse kopiert" })).toBeInTheDocument();
         expect(
             screen.getAllByRole("status").filter((region) => region.textContent !== ""),
         ).toHaveLength(1);
