@@ -438,9 +438,6 @@ describe("PartnerCustomIntegrationPage", () => {
         expect(syncCard).toHaveTextContent("HTTP 200");
         expect(screen.getByText("Zur Verarbeitung angenommen")).toBeInTheDocument();
         expect(screen.getByText("Schreibvorgänge abgeschlossen")).toBeInTheDocument();
-        // Both the asynchronous admission and the synchronous outcome topics state the limit.
-        expect(screen.getAllByText(/maxItems 100/, { selector: "p" })).toHaveLength(2);
-        expect(screen.getByText(/auctionId muss/)).toHaveTextContent("desselben Anbieters");
     });
 
     it("keeps WooCommerce webhook content off the guide", () => {
@@ -457,24 +454,10 @@ describe("PartnerCustomIntegrationPage", () => {
         expect(screen.queryByText("Endpunkt separat öffnen")).not.toBeInTheDocument();
     });
 
-    it("exposes every contract topic through level-three heading navigation", () => {
-        const names = [
-            "Annahmeergebnisse",
-            "Idempotenz und Wiederholungen",
-            "Ergebnisse abgeschlossener Schreibvorgänge",
-            "Erstellungsfelder und Preise",
-            "Beibehalten oder löschen",
-            "Upsert-Semantik",
-            "Auktionszuordnung und Loszeiten",
-            "Batch-Rücknahme und Wiederherstellung",
-        ];
-        const headings = names.map((name) => screen.getByRole("heading", { level: 3, name }));
-        // Asynchronous topics lead, in the order listed.
-        for (const [index, heading] of headings.slice(1).entries()) {
-            expect(
-                headings[index].compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING,
-            ).toBeTruthy();
-        }
+    it("leaves the contract details to the embedded reference", () => {
+        expect(
+            screen.queryByRole("heading", { name: "Idempotenz und Wiederholungen" }),
+        ).not.toBeInTheDocument();
         expect(
             screen.queryByRole("heading", { name: "WooCommerce: Server zu Server" }),
         ).not.toBeInTheDocument();
