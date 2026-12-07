@@ -47,10 +47,14 @@ async function createTestRouter(initialPath: string): Promise<AnyRouter> {
     return router as unknown as AnyRouter;
 }
 
-function tool(tools: WebMcpTool[], name: string): WebMcpTool {
+function tool(tools: WebMcpTool[], name: string) {
     const found = tools.find((candidate) => candidate.name === name);
     if (!found) throw new Error(`Missing tool ${name}`);
-    return found;
+    return {
+        ...found,
+        execute: (input: unknown, options = { signal: new AbortController().signal }) =>
+            found.execute(input as Record<string, unknown>, options),
+    };
 }
 
 describe("createNavigationTools", () => {

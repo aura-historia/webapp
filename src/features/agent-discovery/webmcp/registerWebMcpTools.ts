@@ -1,9 +1,18 @@
 import type { AnyRouter } from "@tanstack/react-router";
 import type { ModelContext, WebMcpTool } from "@/features/agent-discovery/webmcp/modelContext.ts";
 import { PUBLIC_MCP_TOOLS } from "@/features/agent-discovery/webmcp/mcpToolSnapshot.ts";
-import { callMcpTool, MCP_ENDPOINT_PATH } from "@/features/agent-discovery/webmcp/mcpToolCall.ts";
+import {
+    callMcpTool,
+    MCP_ENDPOINT_PATH,
+    McpInvalidParamsError,
+    McpToolError,
+    McpTransportError,
+} from "@/features/agent-discovery/webmcp/mcpToolCall.ts";
 import { canCallMcpFromPage } from "@/features/agent-discovery/webmcp/mcpPageOrigins.ts";
-import { createNavigationTools } from "@/features/agent-discovery/webmcp/navigationTools.ts";
+import {
+    createNavigationTools,
+    WebMcpNavigationError,
+} from "@/features/agent-discovery/webmcp/navigationTools.ts";
 
 export interface WebMcpRegistrationOptions {
     readonly modelContext: ModelContext;
@@ -35,29 +44,63 @@ export function createCatalogueTools(mcpOrigin: string): WebMcpTool[] {
     }));
 }
 
-function isPromiseLike(value: unknown): value is PromiseLike<unknown> {
-    return typeof (value as PromiseLike<unknown> | undefined)?.then === "function";
+/** What a tool returns to the agent instead of throwing, so the agent reads why the call failed. */
+export interface WebMcpToolFailure {
+    readonly error: string;
+    /**
+     * `invalid-arguments`, `not-found`, `failed` or `unavailable`, or the backend's own error code
+     * (such as `NOT_FOUND`) when a catalogue tool reported one.
+     */
+    readonly code: string;
+}
+
+export function toToolFailure(error: unknown): WebMcpToolFailure {
+    if (error instanceof WebMcpNavigationError) {
+        return { error: error.message, code: error.reason };
+    }
+    if (error instanceof McpToolError) {
+        return { error: error.message, code: error.toolError };
+    }
+    if (error instanceof McpInvalidParamsError) {
+        return { error: error.message, code: "invalid-arguments" };
+    }
+    if (error instanceof McpTransportError) {
+        return { error: error.message, code: "unavailable" };
+    }
+    if (error instanceof Error && error.message !== "") {
+        return { error: error.message, code: "failed" };
+    }
+    return { error: "The tool failed", code: "failed" };
+}
+
+/**
+ * Returns a failed call's message and code to the agent. A browser turns a rejection into a
+ * generic failure, so only a cancelled call still rejects (with the abort reason).
+ */
+function returningFailures(tool: WebMcpTool): WebMcpTool {
+    return {
+        ...tool,
+        execute: async (input, options) => {
+            try {
+                return await tool.execute(input, options);
+            } catch (error) {
+                if (options.signal.aborted) {
+                    throw error;
+                }
+                return toToolFailure(error);
+            }
+        },
+    };
 }
 
 function registerTool(modelContext: ModelContext, tool: WebMcpTool, signal: AbortSignal): void {
-    let registration: unknown;
     try {
-        registration = modelContext.registerTool(tool, { signal });
-    } catch {
-        return;
-    }
-
-    if (isPromiseLike(registration)) {
         // A rejection (a duplicate name, an abort, a frame without the "tools" permission) only
         // means the tool is not offered.
-        Promise.resolve(registration).catch(() => undefined);
-        return;
+        modelContext.registerTool(returningFailures(tool), { signal }).catch(() => undefined);
+    } catch {
+        // A model context that throws instead of rejecting offers no tool either.
     }
-
-    // Older builds return nothing and may ignore the signal; they unregister by name.
-    signal.addEventListener("abort", () => modelContext.unregisterTool?.(tool.name), {
-        once: true,
-    });
 }
 
 /**

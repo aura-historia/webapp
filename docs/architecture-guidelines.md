@@ -231,13 +231,21 @@ every page. It is the only discovery piece that runs in the browser. The backend
 the catalogue tools, and the webapp copies none of their definitions by hand. The code lives in
 `src/features/agent-discovery/webmcp/`.
 
-- **Registration:** `startWebMcp` looks for `document.modelContext`, then `navigator.modelContext`
-  (older Chrome builds). Without either, and on the server, it does nothing. Otherwise it
-  lazy-loads `registerWebMcpTools.ts` and registers the tools once per document; aborting its
-  `AbortSignal` unregisters them. `getRouter` (`src/router.tsx`) calls it when the client creates
-  the router, before hydration. Agents and scanners look for tools on page load, and hydration
-  finishes after the `load` event, so a root-layout effect would register them too late. Never
-  register tools per route. Nothing is rendered, so server markup does not change.
+- **Registration:** `startWebMcp` looks for `document.modelContext`. Without it, and on the server,
+  it does nothing; the older `navigator.modelContext` and `unregisterTool` are not supported. The
+  API types come from `webmcp-types`, never from hand-written interfaces. Otherwise it lazy-loads
+  `registerWebMcpTools.ts` and registers the tools once per document; aborting its `AbortSignal`
+  unregisters them. `getRouter` (`src/router.tsx`) calls it when the client creates the router,
+  before hydration. Agents and scanners look for tools on page load, and hydration finishes after
+  the `load` event, so a root-layout effect would register them too late. For the same reason the
+  site does not use the `use-webmcp-tool` React hook, which registers in an effect. Never register
+  tools per route: the navigation tools and the catalogue tools work the same on every page, so
+  there is no page context to scope them to. Nothing is rendered, so server markup does not change.
+- **Failures:** `registerWebMcpTools` wraps every tool's `execute` once. A browser turns a rejected
+  call into a generic failure, so a failed call resolves with `{ error, code }` instead: `error` is
+  the message, and `code` is `invalid-arguments`, `not-found`, `failed`, `unavailable` (no valid
+  response from the MCP server), or the backend's own error code, such as `NOT_FOUND`, for an
+  `isError` result. Only a call the agent cancelled still rejects, with the abort reason.
 - **Catalogue tools:** registered from the synced snapshot `mcp/mcp-tools.json` (see
   [API contracts](api-contracts.md#mcp-tool-snapshot)). Every tool whose
   `_meta["aura.historia/access"]` is `public` keeps the server's `name`, `description`,
@@ -255,7 +263,8 @@ the catalogue tools, and the webapp copies none of their definitions by hand. Th
     returns `-32020`.
   - Requests send no cookies or credentials. The agent's cancellation signal aborts the request.
 
-  A call resolves with the result's `structuredContent` and rejects with one of these errors:
+  `callMcpTool` resolves with the result's `structuredContent` and rejects with one of these
+  errors, which the agent receives as a failure (see above):
   - `McpToolError`: an `isError` result, with the tool's error code such as `NOT_FOUND` (the first
     text block) and, for `NOT_FOUND` and `CONFLICT`, the backend's explanation as `detail`.
   - `McpInvalidParamsError`: `-32602`, an unknown tool or invalid arguments, usually a backend
@@ -275,9 +284,10 @@ the catalogue tools, and the webapp copies none of their definitions by hand. Th
   - `openListingSourcePage` (`listingSourceSlugId`)
 
   They navigate with the router and keep the current language. A full page load would destroy the
-  document and the pending call. They resolve with the opened page's absolute URL. They reject when
-  the page is not found or fails to load, when a later navigation replaced it, or when the agent
-  cancels. `registerTool` rejects duplicate names, so their names start with `open`, a prefix the
+  document and the pending call. They resolve with the opened page's absolute URL. They fail
+  (`invalid-arguments`, `not-found` or `failed`) on a blank argument, when the page is not found or
+  fails to load, or when a later navigation replaced it, and reject when the agent cancels. Their
+  descriptions say what the tool does and returns; what an argument is belongs in its schema. `registerTool` rejects duplicate names, so their names start with `open`, a prefix the
   snapshot sync refuses for backend tools.
 - Tool descriptions address agents and are written in English, like the backend's, so they are not
   translated. The tools have no `title`.

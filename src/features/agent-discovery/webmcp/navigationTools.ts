@@ -90,10 +90,10 @@ export function createNavigationTools(router: AnyRouter, pageOrigin: string): We
     const listingPageTool: WebMcpTool = {
         name: `${NAVIGATION_TOOL_PREFIX}ProductListingPage`,
         description:
-            "Open the Aura Historia page of one listing in this browser tab, by its productListingTitleSlugId: the last segment of a listing page URL (/products/{slug}), also returned with every listing. The page keeps its current language. Returns the URL of the opened page; fails when no listing has that slug.",
+            "Open the Aura Historia page of one listing in this browser tab, in the page's current language. Returns the URL of the opened page, or an error with code not-found when no listing has that slug.",
         inputSchema: stringSchema(
             "productListingTitleSlugId",
-            "The listing's title slug ID, such as louis-xvi-commode-1a2b3c.",
+            "The listing's title slug ID, such as louis-xvi-commode-1a2b3c: the last segment of a listing page URL (/products/{slug}), also returned with every listing.",
         ),
         annotations,
         execute: async (input, options) => {
@@ -114,7 +114,8 @@ export function createNavigationTools(router: AnyRouter, pageOrigin: string): We
 
     const searchTool: WebMcpTool = {
         name: `${NAVIGATION_TOOL_PREFIX}ProductListingSearch`,
-        description: `Open Aura Historia's listing search results for a text query in this browser tab, without other filters. The page keeps its current language. Returns the URL of the opened page.`,
+        description:
+            "Open Aura Historia's listing search results for a text query in this browser tab, without other filters, in the page's current language. Returns the URL of the opened page.",
         inputSchema: stringSchema(
             "query",
             "The search text, such as an object, maker, material, style or period.",
@@ -137,8 +138,11 @@ export function createNavigationTools(router: AnyRouter, pageOrigin: string): We
     const providerPageTool: WebMcpTool = {
         name: `${NAVIGATION_TOOL_PREFIX}ListingSourcePage`,
         description:
-            "Open the Aura Historia page of one provider (a dealer, auction house, marketplace or auction platform) in this browser tab, by its listingSourceSlugId, which listings carry as source.slugId. The page shows the provider's public summary and currently indexed listings and keeps its current language. Returns the URL of the opened page; fails when no provider has that slug.",
-        inputSchema: stringSchema("listingSourceSlugId", "The provider's slug ID."),
+            "Open the Aura Historia page of one provider (a dealer, auction house, marketplace or auction platform) in this browser tab, in the page's current language. The page shows the provider's public summary and currently indexed listings. Returns the URL of the opened page, or an error with code not-found when no provider has that slug.",
+        inputSchema: stringSchema(
+            "listingSourceSlugId",
+            "The provider's slug ID, which listings carry as source.slugId.",
+        ),
         annotations,
         execute: async (input, options) => {
             const listingSourceSlugId = readRequiredString(input, "listingSourceSlugId");
