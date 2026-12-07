@@ -81,7 +81,7 @@ For partners:
 1. Present Aura Historia as a professional acquisition and discovery channel, and partnership as admission by review: every application is reviewed by a person against published standards (a specialist offer, careful descriptions, a business of one's own, fair dealing), and not every application is accepted. Keep the technical connection easy (no code for Shopify and WooCommerce); never invent scarcity, quotas or acceptance rates. Where API batch admission is also discussed, say "partner admission" so the two meanings stay apart.
 2. Reduce fear of lock-in: free/commission-free where current product copy says so, easy integrations, API/OAuth options.
 3. Make setup, product sync, and token/OAuth security understandable.
-4. Explain AI-era discovery by what works today (public listing pages with structured data, the public MCP server and API) and label apps for named assistants as in development. Never promise traffic, rankings, AI answers, native integrations or endorsements; third parties decide what they show.
+4. Explain AI-era discovery by what works today (public listing pages with structured data, the public MCP server and API) and label our apps for named assistants by their real state: available once published in that assistant's directory (today ChatGPT, Claude and Muse), in development otherwise. Never promise traffic, rankings, AI answers, native integrations or endorsements; third parties decide what they show.
 5. Present Shopify and WooCommerce as equal options chosen by the partner's shop system, and respect each brand's naming and logo rules (see `docs/design-guidelines.md`, Partner program).
 
 Custom partner integrations use granted listing sources and access tokens with

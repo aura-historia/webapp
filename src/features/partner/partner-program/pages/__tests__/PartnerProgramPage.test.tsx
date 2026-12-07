@@ -178,12 +178,35 @@ describe("PartnerProgramPage", () => {
         ).toHaveTextContent("Umfrage unter 5.119 Erwachsenen in den USA");
     });
 
-    it("marks what works today as available and the assistant apps as in development", () => {
-        expect(screen.getAllByText("Jetzt verfügbar")).toHaveLength(3);
-        expect(screen.getAllByText("In Entwicklung")).toHaveLength(5);
-        for (const name of ["ChatGPT", "Claude", "Google Suche & Gemini", "Grok", "Muse"]) {
-            expect(screen.getByText(name)).toBeInTheDocument();
-        }
+    it("marks the published assistant apps as available and the others as in development", () => {
+        // Three discovery routes plus the ChatGPT, Claude and Muse apps.
+        expect(screen.getAllByText("Jetzt verfügbar")).toHaveLength(6);
+        expect(screen.getAllByText("In Entwicklung")).toHaveLength(2);
+
+        const apps = within(
+            screen.getByText("Unsere Apps für KI-Assistenten").parentElement as HTMLElement,
+        ).getAllByRole("listitem");
+        expect(apps.map((app) => app.textContent)).toEqual([
+            expect.stringMatching(/^ChatGPT.*Jetzt verfügbar$/),
+            expect.stringMatching(/^Claude.*Jetzt verfügbar$/),
+            expect.stringMatching(/^Muse.*Jetzt verfügbar$/),
+            expect.stringMatching(/^Google Suche & Gemini.*In Entwicklung$/),
+            expect.stringMatching(/^Grok.*In Entwicklung$/),
+        ]);
+
+        const chatgpt = screen.getByRole("link", { name: /^ChatGPT/ });
+        expect(chatgpt).toHaveAttribute(
+            "href",
+            "https://chatgpt.com/plugins/plugin_asdk_app_6af43ac294708191b7a6d11b087f823b",
+        );
+        expect(chatgpt).toHaveAttribute("target", "_blank");
+        expect(screen.getByRole("link", { name: /^Claude/ })).toHaveAttribute(
+            "href",
+            "https://claude.ai/directory/aura-historia",
+        );
+        // Muse lists connectors only inside its own app, so there is no page to link.
+        expect(screen.queryByRole("link", { name: /^Muse/ })).not.toBeInTheDocument();
+        expect(within(apps[2]).getByText("Muse")).toBeInTheDocument();
         expect(
             screen.getByText(/mit OpenAI, Anthropic, Google, xAI und Meta weder verbunden/),
         ).toBeInTheDocument();

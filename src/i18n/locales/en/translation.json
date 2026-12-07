@@ -1593,8 +1593,9 @@
         "detail": "We run a public MCP server (Model Context Protocol, an open standard AI tools use to read data) and a REST API. There is nothing for you to install or run."
       },
       "apps": {
-        "label": "In development · Our apps for AI assistants",
-        "intro": "We are building Aura Historia apps for these assistants, so people can search the catalogue, your listings included, right where they ask.",
+        "label": "Our apps for AI assistants",
+        "intro": "With our Aura Historia apps, people search the catalogue, your listings included, right inside the assistant they ask. Each app is listed in the assistant’s own directory once its provider has reviewed it.",
+        "available": "Available now",
         "status": "In development",
         "google": "Google Search & Gemini"
       },
