@@ -179,13 +179,11 @@ describe("PartnerProgramPage", () => {
     });
 
     it("marks the published assistant apps as available and the others as in development", () => {
-        // Three discovery routes plus the ChatGPT, Claude and Muse apps.
-        expect(screen.getAllByText("Jetzt verfügbar")).toHaveLength(6);
-        expect(screen.getAllByText("In Entwicklung")).toHaveLength(2);
+        const appList = screen.getByRole("list", { name: "Unsere Apps für KI-Assistenten" });
+        expect(within(appList).getAllByText("Jetzt verfügbar")).toHaveLength(3);
+        expect(within(appList).getAllByText("In Entwicklung")).toHaveLength(2);
 
-        const apps = within(
-            screen.getByText("Unsere Apps für KI-Assistenten").parentElement as HTMLElement,
-        ).getAllByRole("listitem");
+        const apps = within(appList).getAllByRole("listitem");
         expect(apps.map((app) => app.textContent)).toEqual([
             expect.stringMatching(/^ChatGPT.*Jetzt verfügbar$/),
             expect.stringMatching(/^Claude.*Jetzt verfügbar$/),
@@ -194,12 +192,13 @@ describe("PartnerProgramPage", () => {
             expect.stringMatching(/^Grok.*In Entwicklung$/),
         ]);
 
-        const chatgpt = screen.getByRole("link", { name: /^ChatGPT/ });
+        const chatgpt = screen.getByRole("link", { name: /^ChatGPT\s*\(öffnet in neuem Tab\)$/ });
         expect(chatgpt).toHaveAttribute(
             "href",
             "https://chatgpt.com/plugins/plugin_asdk_app_6af43ac294708191b7a6d11b087f823b",
         );
         expect(chatgpt).toHaveAttribute("target", "_blank");
+        expect(chatgpt).toHaveAttribute("rel", "noopener noreferrer");
         expect(screen.getByRole("link", { name: /^Claude/ })).toHaveAttribute(
             "href",
             "https://claude.ai/directory/aura-historia",

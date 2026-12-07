@@ -1594,7 +1594,7 @@
       },
       "apps": {
         "label": "Our apps for AI assistants",
-        "intro": "With our Aura Historia apps, people search the catalogue, your listings included, right inside the assistant they ask. Each app is listed in the assistant’s own directory once its provider has reviewed it.",
+        "intro": "With our Aura Historia apps, people search the catalogue, your listings included, right inside the assistant they ask. Each app is listed in the assistant’s own directory once the company behind the assistant has reviewed it.",
         "available": "Available now",
         "status": "In development",
         "google": "Google Search & Gemini"

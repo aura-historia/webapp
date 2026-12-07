@@ -1594,7 +1594,7 @@
       },
       "apps": {
         "label": "Nuestras apps para asistentes de IA",
-        "intro": "Con nuestras apps de Aura Historia, la gente busca en el catálogo, incluidos tus anuncios, dentro del mismo asistente al que pregunta. Cada app aparece en el directorio del asistente una vez que su proveedor la ha revisado.",
+        "intro": "Con nuestras apps de Aura Historia, la gente busca en el catálogo, incluidos tus anuncios, dentro del mismo asistente al que pregunta. Cada app aparece en el directorio del asistente una vez que la empresa que lo ofrece la ha revisado.",
         "available": "Disponible ya",
         "status": "En desarrollo",
         "google": "Búsqueda de Google y Gemini"

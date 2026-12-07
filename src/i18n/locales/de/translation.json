@@ -1594,7 +1594,7 @@
       },
       "apps": {
         "label": "Unsere Apps für KI-Assistenten",
-        "intro": "Mit unseren Apps von Aura Historia durchsuchen Menschen den Katalog, Ihre Angebote eingeschlossen, direkt in dem Assistenten, den sie fragen. Jede App erscheint im Verzeichnis des jeweiligen Assistenten, sobald der Anbieter sie geprüft hat.",
+        "intro": "Mit unseren Apps von Aura Historia durchsuchen Menschen den Katalog, Ihre Angebote eingeschlossen, direkt in dem Assistenten, den sie fragen. Jede App erscheint im Verzeichnis des jeweiligen Assistenten, sobald das Unternehmen dahinter sie geprüft hat.",
         "available": "Jetzt verfügbar",
         "status": "In Entwicklung",
         "google": "Google Suche & Gemini"

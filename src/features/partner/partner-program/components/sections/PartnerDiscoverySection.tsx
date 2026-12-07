@@ -288,16 +288,17 @@ function DiscoveryRoutes() {
 /** Our own apps inside named assistants, each marked available or in development, names only. */
 function AssistantApps() {
     const { t } = useTranslation();
+    const labelId = useId();
 
     return (
         <div className="flex flex-col gap-4 sm:gap-5">
-            <p className="font-mono text-kicker text-ink-muted uppercase">
+            <p id={labelId} className="font-mono text-kicker text-ink-muted uppercase">
                 {t("partnerProgram.discovery.apps.label")}
             </p>
             <p className="text-body text-ink-secondary">
                 {t("partnerProgram.discovery.apps.intro")}
             </p>
-            <ul className="border-t border-ink">
+            <ul aria-labelledby={labelId} className="border-t border-ink">
                 {ASSISTANT_APPS.map((app) => {
                     const name = app.name ?? t("partnerProgram.discovery.apps.google");
 
@@ -347,8 +348,9 @@ function AssistantApps() {
 
 /**
  * II — Search is changing: why being listed matters as discovery moves from result lists to AI answers
- * and assistants. Sourced figures, what works today, our apps in assistants (published or in development), and the plain caveat that
- * third parties decide what they show. Buyers still buy in the partner's own shop.
+ * and assistants. Sourced figures, what works today, our apps in assistants (published or in
+ * development), and the plain caveat that third parties decide what they show. Buyers still buy in
+ * the partner's own shop.
  */
 export default function PartnerDiscoverySection() {
     const { t } = useTranslation();
