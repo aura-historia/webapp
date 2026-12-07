@@ -5,6 +5,7 @@ import {
     callMcpTool,
     MCP_ENDPOINT_PATH,
     McpInvalidParamsError,
+    McpProtocolError,
     McpToolError,
     McpTransportError,
 } from "@/features/agent-discovery/webmcp/mcpToolCall.ts";
@@ -54,6 +55,10 @@ export interface WebMcpToolFailure {
     readonly code: string;
 }
 
+/**
+ * Maps the errors the tools throw on purpose to their message and code. Any other error gets a
+ * generic message, so an unexpected internal failure never reaches the agent verbatim.
+ */
 export function toToolFailure(error: unknown): WebMcpToolFailure {
     if (error instanceof WebMcpNavigationError) {
         return { error: error.message, code: error.reason };
@@ -64,11 +69,11 @@ export function toToolFailure(error: unknown): WebMcpToolFailure {
     if (error instanceof McpInvalidParamsError) {
         return { error: error.message, code: "invalid-arguments" };
     }
+    if (error instanceof McpProtocolError) {
+        return { error: error.message, code: "failed" };
+    }
     if (error instanceof McpTransportError) {
         return { error: error.message, code: "unavailable" };
-    }
-    if (error instanceof Error && error.message !== "") {
-        return { error: error.message, code: "failed" };
     }
     return { error: "The tool failed", code: "failed" };
 }
@@ -84,8 +89,10 @@ function returningFailures(tool: WebMcpTool): WebMcpTool {
             try {
                 return await tool.execute(input, options);
             } catch (error) {
-                if (options.signal.aborted) {
-                    throw error;
+                // The spec always passes a signal; a shim might not.
+                const signal = options?.signal as AbortSignal | undefined;
+                if (signal?.aborted) {
+                    throw signal.reason;
                 }
                 return toToolFailure(error);
             }

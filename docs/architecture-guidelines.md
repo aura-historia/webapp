@@ -245,7 +245,9 @@ the catalogue tools, and the webapp copies none of their definitions by hand. Th
   call into a generic failure, so a failed call resolves with `{ error, code }` instead: `error` is
   the message, and `code` is `invalid-arguments`, `not-found`, `failed`, `unavailable` (no valid
   response from the MCP server), or the backend's own error code, such as `NOT_FOUND`, for an
-  `isError` result. Only a call the agent cancelled still rejects, with the abort reason.
+  `isError` result. Any other error gets the generic message "The tool failed" with code `failed`,
+  so internal error text never reaches the agent. Only a call the agent cancelled still rejects,
+  with the abort reason, whatever error the tool threw.
 - **Catalogue tools:** registered from the synced snapshot `mcp/mcp-tools.json` (see
   [API contracts](api-contracts.md#mcp-tool-snapshot)). Every tool whose
   `_meta["aura.historia/access"]` is `public` keeps the server's `name`, `description`,
