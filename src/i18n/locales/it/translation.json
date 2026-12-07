@@ -1147,7 +1147,9 @@
         "threshold": "ordine superiore a {{amount}} {{scope}}",
         "quantity": "per {{min}}–{{max}} oggetti",
         "restricted": "solo per alcune varianti",
-        "unsupported": "con una condizione che non possiamo ancora mostrare"
+        "unsupported": "con una condizione che non possiamo ancora mostrare",
+        "quantityExact_one": "per esattamente {{count}} oggetto",
+        "quantityExact_other": "per esattamente {{count}} oggetti"
       },
       "area": {
         "anywhere": "Ovunque",
@@ -1186,7 +1188,10 @@
         "notDeliveredCollection": "Solo ritiro",
         "collectionPossible": "Ritiro possibile",
         "unclear": "Consegna da voi non chiara",
-        "withPrice": "{{text}}, {{price}}"
+        "withPrice": "{{text}}, {{price}}",
+        "notToYouCollectionOnRequest": "Nessuna consegna da voi · ritiro su richiesta",
+        "notDeliveredCollectionOnRequest": "Nessuna consegna · ritiro su richiesta",
+        "collectionOnRequest": "Ritiro su richiesta"
       },
       "summary": {
         "label": "Consegna e ritiro",
@@ -1207,7 +1212,11 @@
         "byAppointment": "Su appuntamento",
         "contact": "Da concordare con il fornitore",
         "window": "Entro {{duration}}",
-        "notOffered": "Non disponibile"
+        "notOffered": "Non disponibile",
+        "collectionOffered": "Disponibile",
+        "dependsOnOrder": "Dipende dall’ordine",
+        "unresolved": "Vedere la pagina del fornitore",
+        "unclear": "Non chiaro"
       },
       "section": {
         "eyebrow": "Secondo il fornitore",
@@ -1235,7 +1244,9 @@
         "optionsLabel": "Opzioni di consegna per la vostra posizione di ricerca",
         "confirmedByProvider": "Confermato dal fornitore",
         "collection": "Ritiro: {{collection}}",
-        "attribution": "Il confronto delle zone usa dati di <providerLink>{{provider}}</providerLink>"
+        "attribution": "Il confronto delle zone usa dati di <providerLink>{{provider}}</providerLink>",
+        "noTerms": "Il fornitore non ha pubblicato condizioni di consegna per questo annuncio, quindi non possiamo verificare la consegna alla vostra posizione di ricerca. Chiedete al fornitore prima di acquistare.",
+        "charge": "Costo per questo annuncio: {{price}}"
       },
       "terms": {
         "title": "Condizioni del fornitore",
@@ -1254,7 +1265,6 @@
         "complete": "Elenco completo: il fornitore consegna solo in queste zone.",
         "partial": "Il fornitore indica solo queste zone. La consegna altrove non è indicata.",
         "except": "Escluse: {{areas}}.",
-        "allConditions": "Tutte queste condizioni valgono solo {{conditions}}.",
         "noTerms": "Nessuna condizione di consegna pubblicata per questo annuncio.",
         "prohibited": "Il fornitore non spedisce questo oggetto.",
         "unsupported": "Una parte di queste condizioni ha una forma che non possiamo ancora mostrare. Consultate la pagina del fornitore.",
@@ -1269,11 +1279,15 @@
           "INDEPENDENT": "Disponibile indipendentemente dalla consegna.",
           "SHIPPING": "Segue le condizioni di consegna."
         },
-        "placeOnArrangement": "Il fornitore vi indica il luogo quando concordate il ritiro."
+        "placeOnArrangement": "Il fornitore vi indica il luogo quando concordate il ritiro.",
+        "allConditionsFor": "Vale per tutte le condizioni di consegna: {{conditions}}."
       },
       "footer": {
         "converted": "Prezzi convertiti in {{currency}} al cambio del {{date}}; il fornitore addebita nella propria valuta.",
         "disclaimer": "Ogni prezzo è la tariffa indicata dal fornitore per oggetto, lotto o spedizione, non il totale che pagate. Verificate costi e consegna sulla pagina del fornitore prima di acquistare."
+      },
+      "disclosure": {
+        "converted": "I costi di spedizione in {{currency}} sono convertiti ai tassi di cambio del {{date}}."
       }
     }
   },

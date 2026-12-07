@@ -1,9 +1,11 @@
 import { makeProductListingDetail } from "@/test/fixtures.ts";
 import type { ProductListingDetail } from "@/data/internal/product/ProductListingDetail.ts";
-import { screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ProductDetailPage } from "../ProductDetailPage.tsx";
 import { vi } from "vitest";
 import { renderWithQueryClient } from "@/test/utils.tsx";
+import { productListingQueryKeys } from "@/data/internal/product/ProductListingQueryKeys.ts";
 
 vi.mock("@/features/product/detail/components/ProductInfo.tsx", () => ({
     ProductInfo: ({ product }: { product: ProductListingDetail }) => (
@@ -12,6 +14,8 @@ vi.mock("@/features/product/detail/components/ProductInfo.tsx", () => ({
 }));
 
 const mocks = vi.hoisted(() => ({
+    user: undefined as { userId: string } | undefined,
+    getBrowsingDestination: vi.fn(),
     currency: "EUR",
     useOptionalProductListingHistory: vi.fn((_id?: string, _currency?: string) => ({
         data: undefined,
@@ -24,6 +28,19 @@ vi.mock("@/features/preferences/hooks/useUserPreferences.tsx", () => ({
         updatePreferences: vi.fn(),
     }),
 }));
+
+vi.mock("@/features/authentication/hooks/useResolvedAuth.ts", () => ({
+    // Sign-in resolves only with a user, so a signed-out page stays in its link-free checking state.
+    useResolvedAuth: () => ({
+        user: mocks.user,
+        isAuthenticated: !!mocks.user,
+        isLoading: !mocks.user,
+        isResolved: !!mocks.user,
+        signOut: vi.fn(),
+    }),
+}));
+
+vi.mock("@/client", () => ({ getBrowsingDestination: mocks.getBrowsingDestination }));
 
 vi.mock("@/features/product/detail/api/productListingHistoryQuery.ts", () => ({
     useOptionalProductListingHistory: mocks.useOptionalProductListingHistory,
@@ -54,7 +71,70 @@ describe("ProductDetailPage", () => {
 
     beforeEach(() => {
         mocks.currency = "EUR";
+        mocks.user = undefined;
         mocks.useOptionalProductListingHistory.mockClear();
+        mocks.getBrowsingDestination.mockReset();
+        mocks.getBrowsingDestination.mockReturnValue(new Promise(() => {}));
+    });
+
+    function renderPage(product: ProductListingDetail) {
+        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+        const invalidate = vi.spyOn(queryClient, "invalidateQueries");
+        const view = render(
+            <QueryClientProvider client={queryClient}>
+                <ProductDetailPage product={product} />
+            </QueryClientProvider>,
+        );
+        const rerenderPage = (next: ProductListingDetail) =>
+            view.rerender(
+                <QueryClientProvider client={queryClient}>
+                    <ProductDetailPage product={next} />
+                </QueryClientProvider>,
+            );
+        return { ...view, invalidate, rerenderPage };
+    }
+
+    it("renders the delivery section for an active listing", () => {
+        mocks.user = { userId: "user-1" };
+        renderPage(mockProduct);
+
+        expect(screen.getByRole("heading", { name: "Lieferung & Abholung" })).toBeInTheDocument();
+        expect(mocks.getBrowsingDestination).toHaveBeenCalledTimes(1);
+    });
+
+    it("renders no delivery section and reads no search location for a withdrawn listing", () => {
+        mocks.user = { userId: "user-1" };
+        renderPage({ ...mockProduct, lifecycle: "WITHDRAWN" });
+
+        expect(
+            screen.queryByRole("heading", { name: "Lieferung & Abholung" }),
+        ).not.toBeInTheDocument();
+        expect(document.getElementById("delivery")).toBeNull();
+        expect(mocks.getBrowsingDestination).not.toHaveBeenCalled();
+    });
+
+    it("reads the listing again once for a signed-in viewer it has no user state for", () => {
+        mocks.user = { userId: "user-1" };
+        const withoutUserState = { ...mockProduct, userState: undefined };
+        const { invalidate, rerenderPage } = renderPage(withoutUserState);
+
+        expect(invalidate).toHaveBeenCalledTimes(1);
+        expect(invalidate).toHaveBeenCalledWith({
+            queryKey: [...productListingQueryKeys.all, "detail"],
+        });
+        rerenderPage(withoutUserState);
+        rerenderPage(mockProduct);
+        expect(invalidate).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not read the listing again when it has user state or nobody is signed in", () => {
+        mocks.user = { userId: "user-1" };
+        expect(renderPage(mockProduct).invalidate).not.toHaveBeenCalled();
+
+        mocks.user = undefined;
+        expect(
+            renderPage({ ...mockProduct, userState: undefined }).invalidate,
+        ).not.toHaveBeenCalled();
     });
 
     it("requests and displays history in the preferred currency", () => {

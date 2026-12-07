@@ -1,3 +1,4 @@
+import { ListingShippingDisclosure } from "@/components/common/ListingShippingDisclosure.tsx";
 import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
@@ -74,11 +75,14 @@ export function SearchFilterPreviewResults({
         content = <output className={cn(PREVIEW_NOTE_CLASS, "block")}>{message}</output>;
     } else if (preview.data?.items.length) {
         content = (
-            <div className={PREVIEW_GRID_CLASS}>
-                {preview.data.items.map((product) => (
-                    <SearchResultCard key={product.productListingId} product={product} />
-                ))}
-            </div>
+            <>
+                <div className={PREVIEW_GRID_CLASS}>
+                    {preview.data.items.map((product) => (
+                        <SearchResultCard key={product.productListingId} product={product} />
+                    ))}
+                </div>
+                <ListingShippingDisclosure listings={preview.data.items} />
+            </>
         );
     } else {
         content = emptyNote ?? (

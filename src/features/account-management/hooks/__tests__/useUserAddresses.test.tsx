@@ -46,6 +46,18 @@ const failure = (status?: number) => ({
     error: { title: "Problem", detail: "Torstraße 12" },
     response: status === undefined ? undefined : { status },
 });
+const listingKey = productListingQueryKeys.detailBySlug("vase", {
+    language: "en",
+    currency: "EUR",
+});
+function cacheAssessedListing(queryClient: QueryClient) {
+    queryClient.setQueryData(listingKey, {
+        item: { productListingId: "listing-1" },
+        userState: { watchlist: { watching: false }, shipping: { eligibility: "OFFERED" } },
+    });
+}
+const cachedUserState = (queryClient: QueryClient) =>
+    queryClient.getQueryData<{ userState?: Record<string, unknown> }>(listingKey)?.userState;
 const input: UserAddressInput = {
     label: "Home",
     geography: { addressText: "Torstraße 12" },
@@ -224,10 +236,13 @@ describe("saved address API", () => {
         await act(() => remove.result.current.mutateAsync(mapToUserAddress(dto())));
         expect(invalidate).not.toHaveBeenCalledWith({ queryKey: productListingQueryKeys.all });
 
+        cacheAssessedListing(client);
         await act(() =>
             update.result.current.mutateAsync({ addressId: "uaddr_1", input, expectedVersion: 3 }),
         );
         expect(invalidate).toHaveBeenCalledWith({ queryKey: productListingQueryKeys.all });
+        // Inactive listing reads go; no assessment for the previous destination stays cached.
+        expect(client.getQueryData(listingKey)).toBeUndefined();
 
         invalidate.mockClear();
         await act(() =>
@@ -239,6 +254,7 @@ describe("saved address API", () => {
     it("resets cached addresses when access is lost during a write", async () => {
         api.remove.mockResolvedValue(failure(401));
         const reset = vi.spyOn(client, "resetQueries");
+        cacheAssessedListing(client);
         const hook = renderHook(() => useDeleteUserAddress(VIEWER), { wrapper });
 
         await act(async () => {
@@ -249,5 +265,6 @@ describe("saved address API", () => {
                 });
         });
         expect(reset).toHaveBeenCalledWith({ queryKey: ["userAddresses", VIEWER] });
+        expect(cachedUserState(client)).toBeUndefined();
     });
 });

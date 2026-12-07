@@ -55,7 +55,10 @@ function hasAmount(price: ShippingPrice): boolean {
     return price.kind === "FIXED" || price.kind === "FROM" || price.kind === "ESTIMATED_RANGE";
 }
 
-/** "€129 per item": a price with its basis. Free and amount-less prices keep the basis too. */
+/**
+ * "€129 per item": a price with its basis. Amounts and free prices carry the basis; prices without
+ * an amount (on request, calculated by the provider, not stated) are shown without it.
+ */
 export function formatPriceWithBasis(
     price: ShippingPrice,
     basis: ShippingChargeBasis | undefined,
@@ -195,11 +198,11 @@ export function formatConditions(
         );
     }
     if (conditions.quantity) {
+        const { minimum, maximum } = conditions.quantity;
         parts.push(
-            t("product.shipping.conditions.quantity", {
-                min: conditions.quantity.minimum,
-                max: conditions.quantity.maximum,
-            }),
+            minimum === maximum
+                ? t("product.shipping.conditions.quantityExact", { count: minimum })
+                : t("product.shipping.conditions.quantity", { min: minimum, max: maximum }),
         );
     }
     if (conditions.class !== undefined || (conditions.variants?.length ?? 0) > 0) {

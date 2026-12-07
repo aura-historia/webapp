@@ -77,6 +77,61 @@ describe("useWatchlistNotificationMutation", () => {
         expect(cached?.pages[0].products[0]).toHaveProperty("source");
     });
 
+    it("keeps the viewer's shipping assessment when the confirmed state is applied", async () => {
+        const summary = {
+            eligibility: "OFFERED",
+            pricePreview: {
+                service: "PARCEL",
+                basis: "PER_ITEM",
+                price: { kind: "FIXED", amount: { amountMinor: 9500, currency: "EUR" } },
+            },
+        };
+        const detail = {
+            destination: { referenceRelease: "iso-codes-4.20.1", country: "FR" },
+            eligibility: "OFFERED",
+            options: [{ service: "PARCEL", eligibility: "OFFERED" }],
+        };
+        queryClient.setQueryData(key, {
+            pages: [
+                {
+                    products: [
+                        { ...listing, userState: { ...listing.userState, shipping: summary } },
+                    ],
+                    size: 1,
+                },
+            ],
+            pageParams: [undefined],
+        });
+        const detailKey = productListingQueryKeys.detailBySlug("vase", {
+            language: "en",
+            currency: "EUR",
+        });
+        queryClient.setQueryData(detailKey, {
+            item: { productListingId },
+            userState: { ...listing.userState, shipping: detail },
+        });
+        mockPatch.mockResolvedValue({
+            data: { userId: "user-1", productListingId, notifications: true, state: "ACTIVE" },
+            error: null,
+        });
+        const { result } = renderHook(() => useWatchlistNotificationMutation(productListingId), {
+            wrapper,
+        });
+
+        await result.current.mutateAsync(true);
+
+        const cached = queryClient.getQueryData<{ pages: Array<{ products: ProductListing[] }> }>(
+            key,
+        );
+        expect(cached?.pages[0].products[0].userState).toMatchObject({
+            watchlist: { notifications: true },
+            shipping: summary,
+        });
+        expect(
+            queryClient.getQueryData<{ userState: Record<string, unknown> }>(detailKey)?.userState,
+        ).toMatchObject({ watchlist: { notifications: true }, shipping: detail });
+    });
+
     it("leaves cached state untouched when the change fails", async () => {
         mockPatch.mockResolvedValue({
             data: null,

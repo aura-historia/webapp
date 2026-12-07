@@ -1,11 +1,12 @@
 import type {
     ListingShippingCollectionTerms,
-    ShippingRate,
     ListingShippingDetail,
     ListingShippingSummary,
     PersonalizedShippingDetail,
     PersonalizedShippingSummary,
+    ShippingOption,
     ShippingOutcome,
+    ShippingRequiredInput,
 } from "@/data/internal/shipping/ListingShipping.ts";
 import type { ShippingEligibility } from "@/data/internal/shipping/ShippingValues.ts";
 import {
@@ -14,7 +15,7 @@ import {
     formatPriceWithBasis,
     formatRate,
     type ShippingText,
-} from "@/features/product/shipping/lib/shippingText.ts";
+} from "@/lib/shipping/shippingText.ts";
 
 /** How a delivery fact is drawn: its icon and whether it reads as a negative. */
 export type DeliveryFactKind = "delivery" | "collection" | "none" | "unclear";
@@ -26,7 +27,8 @@ export type CardDeliveryFact = {
     readonly price?: string;
 };
 
-function isUndetermined(outcome: ShippingOutcome | undefined): boolean {
+/** An outcome without eligibility that says why: the backend could not decide it. */
+export function isUndetermined(outcome: ShippingOutcome | undefined): boolean {
     return (
         outcome !== undefined &&
         outcome.eligibility === undefined &&
@@ -37,7 +39,7 @@ function isUndetermined(outcome: ShippingOutcome | undefined): boolean {
 /** The card fact from the viewer's own assessment; `undefined` when it settles nothing. */
 function personalCardFact(
     personal: PersonalizedShippingSummary,
-    collectionOffered: boolean,
+    collection: ShippingEligibility | undefined,
     text: ShippingText,
 ): CardDeliveryFact | undefined {
     const { t } = text;
@@ -50,9 +52,7 @@ function personalCardFact(
         case "SUBJECT_TO_CONFIRMATION":
             return { kind: "delivery", text: t("product.shipping.card.onRequest"), price: preview };
         case "NOT_OFFERED":
-            return collectionOffered
-                ? { kind: "collection", text: t("product.shipping.card.notToYouCollection") }
-                : { kind: "none", text: t("product.shipping.card.notToYou") };
+            return withCollection(collection, "notToYou", text);
         default:
             return isUndetermined(personal)
                 ? { kind: "unclear", text: t("product.shipping.card.unclear") }
@@ -60,11 +60,33 @@ function personalCardFact(
     }
 }
 
+/**
+ * A negative delivery fact with what is known about collection: offered, on request, or nothing
+ * (`base` is `notToYou` for the viewer's assessment, `notDelivered` for everyone).
+ */
+function withCollection(
+    collection: ShippingEligibility | undefined,
+    base: "notToYou" | "notDelivered",
+    { t }: ShippingText,
+): CardDeliveryFact {
+    if (collection === "OFFERED") {
+        return { kind: "collection", text: t(`product.shipping.card.${base}Collection`) };
+    }
+    if (collection === "SUBJECT_TO_CONFIRMATION") {
+        return { kind: "collection", text: t(`product.shipping.card.${base}CollectionOnRequest`) };
+    }
+    return { kind: "none", text: t(`product.shipping.card.${base}`) };
+}
+
+/** The options that may deliver: a refused service is listed, never counted or priced. */
+export function availableOptions(
+    options: readonly ShippingOption[] | undefined,
+): readonly ShippingOption[] {
+    return (options ?? []).filter((option) => option.eligibility !== "NOT_OFFERED");
+}
+
 /** One service's advertised rate, or the number of services; never a cheapest one. */
-function optionsPrice(
-    options: readonly { readonly rate?: ShippingRate }[],
-    text: ShippingText,
-): string | undefined {
+function optionsPrice(options: readonly ShippingOption[], text: ShippingText): string | undefined {
     if (options.length > 1) {
         return text.t("product.shipping.summary.services", { count: options.length });
     }
@@ -86,17 +108,18 @@ export function cardDeliveryFact(
     text: ShippingText,
 ): CardDeliveryFact | undefined {
     const { t } = text;
-    const collection = personal?.collection?.eligibility ?? publicShipping?.collection?.eligibility;
-    const collectionOffered = collection === "OFFERED";
+    // The viewer's own collection outcome is authoritative, even when it is undetermined.
+    const collection =
+        personal?.collection === undefined
+            ? publicShipping?.collection?.eligibility
+            : personal.collection.eligibility;
 
     // A destination-independent prohibition holds for every viewer.
     if (publicShipping?.eligibility === "NOT_OFFERED") {
-        return collectionOffered
-            ? { kind: "collection", text: t("product.shipping.card.notDeliveredCollection") }
-            : { kind: "none", text: t("product.shipping.card.notDelivered") };
+        return withCollection(collection, "notDelivered", text);
     }
 
-    const personalFact = personal && personalCardFact(personal, collectionOffered, text);
+    const personalFact = personal && personalCardFact(personal, collection, text);
     if (personalFact) return personalFact;
 
     if (publicShipping?.eligibility === "OFFERED") {
@@ -105,8 +128,11 @@ export function cardDeliveryFact(
     if (publicShipping?.eligibility === "SUBJECT_TO_CONFIRMATION") {
         return { kind: "delivery", text: t("product.shipping.card.onRequestPublic") };
     }
-    if (collectionOffered) {
+    if (collection === "OFFERED") {
         return { kind: "collection", text: t("product.shipping.card.collectionPossible") };
+    }
+    if (collection === "SUBJECT_TO_CONFIRMATION") {
+        return { kind: "collection", text: t("product.shipping.card.collectionOnRequest") };
     }
     return undefined;
 }
@@ -158,8 +184,7 @@ export function summaryDeliveryRow(
     }
     if (personal) {
         const place = destinationName(personal, text);
-        const options = personal.options ?? [];
-        const price = optionsPrice(options, text);
+        const price = optionsPrice(availableOptions(personal.options), text);
         switch (personal.eligibility) {
             case "OFFERED":
                 return {
@@ -194,18 +219,55 @@ export function summaryDeliveryRow(
                 text: t("product.shipping.summary.onRequest"),
             };
     }
-    if (detail?.terms?.shipping?.kind === "COVERAGE" || (detail?.requiredInputs?.length ?? 0) > 0) {
-        return { eligibility: undefined, text: t("product.shipping.summary.dependsOnDestination") };
-    }
-    return { eligibility: undefined, text: t("product.shipping.summary.notStated") };
+    return {
+        eligibility: undefined,
+        text: t(`product.shipping.summary.${publicUndetermined(detail)}`),
+    };
 }
 
-/** The effective collection eligibility: the personal summary, else the public outcome or terms. */
+const DESTINATION_INPUTS: ReadonlySet<ShippingRequiredInput> = new Set([
+    "DESTINATION",
+    "DESTINATION_COUNTRY",
+    "DESTINATION_SUBDIVISION",
+    "POSTAL_CODE",
+]);
+
+/**
+ * Why delivery is open for everyone: it depends on where it goes (a destination input, or
+ * coverage that does not reach everywhere), on the order, on terms that cannot be read, or nothing
+ * is stated at all.
+ */
+function publicUndetermined(
+    detail: ListingShippingDetail | undefined,
+): "dependsOnDestination" | "dependsOnOrder" | "unresolved" | "unclear" | "notStated" {
+    const inputs = detail?.requiredInputs ?? [];
+    if (inputs.some((input) => DESTINATION_INPUTS.has(input))) return "dependsOnDestination";
+    const policy = detail?.terms?.shipping;
+    if (policy?.kind === "UNSUPPORTED") return "unresolved";
+    if (detail?.explanations?.some((explanation) => explanation.code === "UNRESOLVED_TERMS")) {
+        return "unresolved";
+    }
+    if (inputs.length > 0) return "dependsOnOrder";
+    if (policy?.kind === "COVERAGE") {
+        const everywhere = policy.coverage.zones.some((zone) =>
+            zone.areas.some((area) => area.kind === "ANYWHERE"),
+        );
+        return everywhere ? "unclear" : "dependsOnDestination";
+    }
+    return "notStated";
+}
+
+/**
+ * The effective collection eligibility: the viewer's own outcome when there is one (authoritative
+ * even when undetermined), else the public terms.
+ */
 export function collectionEligibility(
     detail: ListingShippingDetail | undefined,
     personal: PersonalizedShippingDetail | undefined,
 ): ShippingEligibility | undefined {
-    return personal?.collection?.eligibility ?? detail?.terms?.collection?.eligibility ?? undefined;
+    return personal?.collection === undefined
+        ? detail?.terms?.collection?.eligibility
+        : personal.collection.eligibility;
 }
 
 /** The Collection row: how it is arranged when offered, never where. */
@@ -213,6 +275,8 @@ export function summaryCollectionText(
     terms: ListingShippingCollectionTerms | undefined,
     eligibility: ShippingEligibility | undefined,
     text: ShippingText,
+    /** The viewer's collection outcome could not be decided (it says why). */
+    undetermined = false,
 ): string {
     const { t } = text;
     switch (eligibility) {
@@ -227,13 +291,17 @@ export function summaryCollectionText(
                     duration: formatDuration(arrangement.duration, text),
                 });
             }
-            return t("product.shipping.summary.offered");
+            return t("product.shipping.summary.collectionOffered");
         }
         case "SUBJECT_TO_CONFIRMATION":
             return t("product.shipping.summary.onRequest");
         case "NOT_OFFERED":
             return t("product.shipping.summary.notOffered");
         default:
-            return t("product.shipping.summary.notStated");
+            return t(
+                undetermined
+                    ? "product.shipping.summary.unclear"
+                    : "product.shipping.summary.notStated",
+            );
     }
 }

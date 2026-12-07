@@ -2,7 +2,7 @@ import { useRef, useMemo, useState, useEffect } from "react";
 import type { ApexOptions } from "apexcharts";
 import type { Currency } from "@/data/internal/common/Currency.ts";
 import type { ProductListingHistoryEntry } from "@/data/internal/product/ProductListingHistory.ts";
-import { ProductSectionHeading } from "@/features/product/detail/components/ProductSectionHeading.tsx";
+import { ProductSectionHeading } from "@/components/common/ProductSectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 import { formatCompactCurrency, formatDate, formatTimeWithSeconds } from "@/lib/utils.ts";

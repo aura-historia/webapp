@@ -225,7 +225,11 @@ export function ProductInfo({
                     {!isWithdrawn && (
                         <ListingShippingRows
                             shipping={product.shipping}
-                            personal={product.userState?.shipping}
+                            personal={
+                                shippingViewer === "assessed"
+                                    ? product.userState?.shipping
+                                    : undefined
+                            }
                             viewer={shippingViewer}
                         />
                     )}

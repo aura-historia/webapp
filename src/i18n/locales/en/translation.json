@@ -1147,7 +1147,9 @@
         "threshold": "order over {{amount}} {{scope}}",
         "quantity": "for {{min}}–{{max}} items",
         "restricted": "only for some variants",
-        "unsupported": "with a condition we can’t show yet"
+        "unsupported": "with a condition we can’t show yet",
+        "quantityExact_one": "for exactly {{count}} item",
+        "quantityExact_other": "for exactly {{count}} items"
       },
       "area": {
         "anywhere": "Anywhere",
@@ -1186,7 +1188,10 @@
         "notDeliveredCollection": "Collection only",
         "collectionPossible": "Collection possible",
         "unclear": "Delivery to you not clear",
-        "withPrice": "{{text}}, {{price}}"
+        "withPrice": "{{text}}, {{price}}",
+        "notToYouCollectionOnRequest": "No delivery to you · collection on request",
+        "notDeliveredCollectionOnRequest": "Not delivered · collection on request",
+        "collectionOnRequest": "Collection on request"
       },
       "summary": {
         "label": "Delivery and collection",
@@ -1207,7 +1212,11 @@
         "byAppointment": "By appointment",
         "contact": "Contact the provider to arrange",
         "window": "Within {{duration}}",
-        "notOffered": "Not offered"
+        "notOffered": "Not offered",
+        "collectionOffered": "Offered",
+        "dependsOnOrder": "Depends on the order",
+        "unresolved": "See the provider’s page",
+        "unclear": "Not clear"
       },
       "section": {
         "eyebrow": "As advertised by the provider",
@@ -1235,7 +1244,9 @@
         "optionsLabel": "Delivery options for your search location",
         "confirmedByProvider": "Confirmed by the provider",
         "collection": "Collection: {{collection}}",
-        "attribution": "Area matching uses data from <providerLink>{{provider}}</providerLink>"
+        "attribution": "Area matching uses data from <providerLink>{{provider}}</providerLink>",
+        "noTerms": "The provider has published no delivery terms for this listing, so we can’t check delivery to your search location. Ask the provider before you buy.",
+        "charge": "Charge for this listing: {{price}}"
       },
       "terms": {
         "title": "The provider’s terms",
@@ -1254,7 +1265,6 @@
         "complete": "Complete list: the provider delivers to these areas only.",
         "partial": "The provider lists only these areas. Delivery anywhere else is not stated.",
         "except": "Except: {{areas}}.",
-        "allConditions": "All of these terms apply only {{conditions}}.",
         "noTerms": "No delivery terms published for this listing.",
         "prohibited": "The provider does not ship this object.",
         "unsupported": "Part of these terms uses a form we can’t show yet. See the provider’s page.",
@@ -1269,11 +1279,15 @@
           "INDEPENDENT": "Offered independently of delivery.",
           "SHIPPING": "Follows the delivery terms."
         },
-        "placeOnArrangement": "The provider tells you the place when you arrange it."
+        "placeOnArrangement": "The provider tells you the place when you arrange it.",
+        "allConditionsFor": "Conditions for all delivery terms: {{conditions}}."
       },
       "footer": {
         "converted": "Prices converted to {{currency}} at the rate of {{date}}; the provider charges in its own currency.",
         "disclaimer": "Each price is the provider’s advertised rate per item, lot or shipment, not the total you pay. Check costs and delivery on the provider’s page before you buy."
+      },
+      "disclosure": {
+        "converted": "Shipping prices shown in {{currency}} are converted at exchange rates from {{date}}."
       }
     }
   },

@@ -18,7 +18,7 @@ import {
     updateUserAddress,
 } from "@/client";
 import { geographyQueryKeys } from "@/data/internal/geography/GeographyQueryKeys.ts";
-import { productListingQueryKeys } from "@/data/internal/product/ProductListingQueryKeys.ts";
+import { discardPrivateShipping } from "@/data/internal/shipping/PrivateShippingCache.ts";
 import {
     mapToBackendCreateUserAddress,
     mapToBackendDeleteUserAddress,
@@ -93,8 +93,11 @@ function listKey(viewerCacheKey: string) {
 function handleMutationError(queryClient: QueryClient, viewerCacheKey: string, error: Error) {
     if (!(error instanceof UserAddressRequestError)) return;
     const queryKey = listKey(viewerCacheKey);
-    if (error.isAccessLoss) void queryClient.resetQueries({ queryKey });
-    else if (error.isConflict || error.isNotFound) void queryClient.invalidateQueries({ queryKey });
+    if (error.isAccessLoss) {
+        void queryClient.resetQueries({ queryKey });
+        discardPrivateShipping(queryClient);
+    } else if (error.isConflict || error.isNotFound)
+        void queryClient.invalidateQueries({ queryKey });
 }
 
 /** Replaces a saved address in the loaded pages at once, then refetches the list. */
@@ -317,9 +320,7 @@ export function useUpdateUserAddress(viewerCacheKey: string) {
         onSuccess: (address) => {
             storeAddress(queryClient, viewerCacheKey, address);
             // Listings carry a shipping assessment for the selected destination's address.
-            if (address.preferred) {
-                void queryClient.invalidateQueries({ queryKey: productListingQueryKeys.all });
-            }
+            if (address.preferred) discardPrivateShipping(queryClient);
         },
         onError: async (error, { addressId }) => {
             handleMutationError(queryClient, viewerCacheKey, error);
@@ -373,9 +374,7 @@ export function useDeleteUserAddress(viewerCacheKey: string) {
                 queryKey: geographyQueryKeys.userAddress(viewerCacheKey, addressId),
             });
             // Deleting the selected destination ends the listings' shipping assessment.
-            if (address.preferred) {
-                void queryClient.invalidateQueries({ queryKey: productListingQueryKeys.all });
-            }
+            if (address.preferred) discardPrivateShipping(queryClient);
             void queryClient.invalidateQueries({ queryKey: listKey(viewerCacheKey) });
             void queryClient.invalidateQueries({
                 queryKey: geographyQueryKeys.browsingDestination(viewerCacheKey),

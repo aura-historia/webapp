@@ -1,23 +1,26 @@
 import { useTranslation } from "react-i18next";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { StatusDot } from "@/components/ui/status-mark.tsx";
 import type {
     ListingShippingDetail,
     PersonalizedShippingDetail,
 } from "@/data/internal/shipping/ListingShipping.ts";
-import { useShippingText } from "@/features/product/shipping/hooks/useShippingText.ts";
+import { useShippingText } from "@/hooks/common/useShippingText.ts";
 import type { ShippingViewer } from "@/features/product/shipping/hooks/useShippingViewer.ts";
 import {
     collectionEligibility,
     eligibilityTone,
+    isUndetermined,
     summaryCollectionText,
     summaryDeliveryRow,
-} from "@/features/product/shipping/lib/shippingFacts.ts";
+} from "@/lib/shipping/shippingFacts.ts";
 import { LISTING_SHIPPING_SECTION_ID } from "@/features/product/shipping/components/ListingShippingSection.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const ROW_CLASS =
     "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1.5 border-b border-line-subtle py-3 sm:grid-cols-[7rem_minmax(0,1fr)_auto]";
-const TERM_CLASS = "font-mono text-label text-ink-muted uppercase";
+const TERM_CLASS = cn(monoLabelVariants({ size: "label" }), "text-ink-muted");
 
 /**
  * The Delivery and Collection rows under the listing price (board "Listing · Delivery &
@@ -41,6 +44,7 @@ export function ListingShippingRows({
         shipping?.terms?.collection,
         collectionEligibility(shipping, personal),
         text,
+        isUndetermined(personal?.collection),
     );
 
     return (
@@ -50,13 +54,13 @@ export function ListingShippingRows({
         >
             <div className={ROW_CLASS}>
                 <dt className={TERM_CLASS}>{t("product.shipping.summary.delivery")}</dt>
-                <dd className="col-span-2 col-start-1 row-start-2 sm:col-span-1 flex min-w-0 items-baseline gap-2 text-body-sm sm:col-start-2 sm:row-start-1">
+                <dd
+                    aria-busy={checking || undefined}
+                    className="col-span-2 col-start-1 row-start-2 sm:col-span-1 flex min-w-0 items-baseline gap-2 text-body-sm sm:col-start-2 sm:row-start-1"
+                >
                     {checking ? (
                         <>
-                            <span
-                                aria-hidden="true"
-                                className="h-3 w-44 max-w-full self-center rounded-sm bg-line-subtle"
-                            />
+                            <Skeleton className="h-3 w-44 max-w-full self-center" />
                             <span className="sr-only">{t("product.shipping.checking")}</span>
                         </>
                     ) : (

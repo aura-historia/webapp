@@ -29,8 +29,9 @@ vi.mock("@tanstack/react-query", async (importOriginal) => ({
     useIsFetching: () => mocks.fetching,
 }));
 
-function viewer(hasAssessment = false) {
-    return renderHook(() => useShippingViewer(hasAssessment)).result.current;
+function viewer(hasAssessment = false, hasPublicShipping = true, enabled = true) {
+    return renderHook(() => useShippingViewer({ hasAssessment, hasPublicShipping, enabled })).result
+        .current;
 }
 
 describe("useShippingViewer", () => {
@@ -39,15 +40,34 @@ describe("useShippingViewer", () => {
         mocks.destination = {
             isPending: false,
             isError: false,
-            data: { destination: { kind: "SAVED_ADDRESS" } },
+            data: { destination: { kind: "ADDRESS" } },
         };
         mocks.fetching = 0;
         mocks.useBrowsingDestination.mockClear();
     });
 
-    it("is assessed whenever the assessment is there", () => {
-        mocks.auth = { user: undefined, isResolved: false };
+    it("is assessed with a search location and an assessment", () => {
         expect(viewer(true)).toBe("assessed");
+        mocks.destination = {
+            ...mocks.destination,
+            data: { destination: { kind: "COUNTRY_POSTAL" } },
+        };
+        expect(viewer(true)).toBe("assessed");
+    });
+
+    it("never shows a cached assessment before sign-in resolves", () => {
+        mocks.auth = { user: undefined, isResolved: false };
+        expect(viewer(true)).toBe("checking");
+    });
+
+    it("never shows a cached assessment to a signed-out viewer", () => {
+        mocks.auth = { user: undefined, isResolved: true };
+        expect(viewer(true)).toBe("signedOut");
+    });
+
+    it("never shows a cached assessment once the search location is cleared", () => {
+        mocks.destination = { ...mocks.destination, data: { destination: { kind: "NONE" } } };
+        expect(viewer(true)).toBe("noLocation");
     });
 
     it("is checking while sign-in resolves", () => {
@@ -64,6 +84,11 @@ describe("useShippingViewer", () => {
     it("reads the signed-in user's destination", () => {
         viewer();
         expect(mocks.useBrowsingDestination).toHaveBeenCalledWith("user-1", true);
+    });
+
+    it("reads no destination when disabled (withdrawn listings)", () => {
+        viewer(false, true, false);
+        expect(mocks.useBrowsingDestination).toHaveBeenCalledWith("user-1", false);
     });
 
     it("is checking while the destination loads", () => {
@@ -88,7 +113,11 @@ describe("useShippingViewer", () => {
         expect(viewer()).toBe("checking");
     });
 
-    it("is unavailable when a destination is set but no assessment came back", () => {
+    it("is unavailable when published terms got no assessment", () => {
         expect(viewer()).toBe("unavailable");
+    });
+
+    it("has no terms to assess when the listing has no public shipping", () => {
+        expect(viewer(false, false)).toBe("noTerms");
     });
 });

@@ -5,6 +5,7 @@ import type {
     ListingShippingCoverage,
     ListingShippingDetail,
     PersonalizedShippingDetail,
+    ShippingOption,
 } from "@/data/internal/shipping/ListingShipping.ts";
 import { ListingShippingSection } from "@/features/product/shipping/components/ListingShippingSection.tsx";
 import { renderWithRouter } from "@/test/utils.tsx";
@@ -95,16 +96,34 @@ describe("ListingShippingSection viewer states", () => {
         expect(link.getAttribute("href")).toContain("/de/me/account#saved-addresses");
     });
 
-    it("announces the check as a status", async () => {
+    it("marks the check as busy without announcing it", async () => {
         renderWithRouter(<ListingShippingSection viewer="checking" />);
 
-        expect(await screen.findByRole("status")).toHaveTextContent(
-            "Lieferung an Ihren Suchstandort wird geprüft",
-        );
+        const checking = await screen.findByText("Lieferung an Ihren Suchstandort wird geprüft");
+        expect(checking).toHaveClass("sr-only");
+        expect(checking.parentElement).toHaveAttribute("aria-busy", "true");
+        expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    });
+
+    it("says the provider published no terms to check against", async () => {
+        renderWithRouter(<ListingShippingSection viewer="noTerms" />);
+
+        expect(
+            await screen.findByText(
+                /Der Anbieter hat für dieses Objekt keine Lieferbedingungen veröffentlicht/,
+            ),
+        ).toBeInTheDocument();
+        expect(
+            screen.queryByText(/Wir konnten die Lieferung an Ihren Suchstandort nicht prüfen/),
+        ).not.toBeInTheDocument();
     });
 
     it("says when the assessment is unavailable", async () => {
         renderWithRouter(<ListingShippingSection viewer="unavailable" />);
+
+        expect(
+            await screen.findByRole("heading", { level: 3, name: "Für Ihren Suchstandort" }),
+        ).toBeInTheDocument();
 
         expect(
             await screen.findByText(/Wir konnten die Lieferung an Ihren Suchstandort nicht prüfen/),
@@ -140,17 +159,38 @@ describe("ListingShippingSection viewer states", () => {
         expect(attribution).toHaveAttribute("rel", "noopener noreferrer");
     });
 
-    it("lists no options and the reasons for an undetermined or refused assessment", async () => {
+    it("lists every option of a refused assessment, refused ones unpriced, and the reasons for an undetermined one", async () => {
         const { unmount } = renderWithRouter(
             <ListingShippingSection
                 viewer="assessed"
-                personal={{ ...assessed, eligibility: "NOT_OFFERED" }}
+                personal={{
+                    ...assessed,
+                    eligibility: "NOT_OFFERED",
+                    options: [
+                        {
+                            service: "PARCEL",
+                            eligibility: "NOT_OFFERED",
+                            rate: {
+                                price: {
+                                    kind: "FIXED",
+                                    amount: { amountMinor: 2500, currency: "EUR" },
+                                },
+                                basis: "PER_SHIPMENT",
+                            },
+                        },
+                    ],
+                }}
             />,
         );
         expect(await screen.findByText("Keine Lieferung: Österreich")).toBeInTheDocument();
-        expect(
-            screen.queryByRole("list", { name: "Versandarten für Ihren Suchstandort" }),
-        ).not.toBeInTheDocument();
+        const refused = within(
+            screen.getByRole("list", { name: "Versandarten für Ihren Suchstandort" }),
+        ).getAllByRole("listitem");
+        expect(refused).toHaveLength(1);
+        expect(refused[0]).toHaveTextContent("Parcel");
+        expect(refused[0]).toHaveTextContent("Nicht angeboten");
+        expect(refused[0]).not.toHaveTextContent(/25,00/);
+        expect(refused[0]).not.toHaveTextContent("Preis nicht angegeben");
         unmount();
 
         renderWithRouter(
@@ -167,6 +207,90 @@ describe("ListingShippingSection viewer states", () => {
             screen.getByText("Hängt von der Postleitzahl ab, die Ihr Suchstandort nicht angibt."),
         ).toBeInTheDocument();
         expect(screen.getByText("Fragen Sie vor dem Kauf beim Anbieter nach.")).toBeInTheDocument();
+        expect(
+            screen.queryByRole("list", { name: "Versandarten für Ihren Suchstandort" }),
+        ).not.toBeInTheDocument();
+    });
+
+    it("shows an option's charge for this listing", async () => {
+        renderWithRouter(
+            <ListingShippingSection
+                viewer="assessed"
+                personal={{
+                    ...assessed,
+                    options: [
+                        {
+                            ...(assessed.options?.[0] as ShippingOption),
+                            charge: {
+                                kind: "FIXED",
+                                amount: { amountMinor: 5000, currency: "EUR" },
+                            },
+                        },
+                    ],
+                }}
+            />,
+        );
+
+        const row = within(
+            await screen.findByRole("list", { name: "Versandarten für Ihren Suchstandort" }),
+        ).getByRole("listitem");
+        expect(row).toHaveTextContent(/Kosten für dieses Objekt: 50,00\s€/);
+        expect(row).toHaveTextContent(/25,00\s€ pro Sendung/);
+    });
+
+    it("shows a converted rate with the advertised source price", async () => {
+        renderWithRouter(
+            <ListingShippingSection
+                viewer="assessed"
+                personal={{
+                    ...assessed,
+                    options: [
+                        {
+                            service: "PARCEL",
+                            eligibility: "OFFERED",
+                            rate: {
+                                price: {
+                                    kind: "FIXED",
+                                    amount: { amountMinor: 2000, currency: "GBP" },
+                                },
+                                displayPrice: {
+                                    kind: "FIXED",
+                                    amount: { amountMinor: 2350, currency: "EUR" },
+                                },
+                                basis: "PER_SHIPMENT",
+                            },
+                        },
+                    ],
+                }}
+            />,
+        );
+
+        const row = within(
+            await screen.findByRole("list", { name: "Versandarten für Ihren Suchstandort" }),
+        ).getByRole("listitem");
+        expect(within(row).getByText(/23,50\s€ pro Sendung/).tagName).toBe("STRONG");
+        expect(row).toHaveTextContent(/Angegeben: 20,00\s£ pro Sendung/);
+    });
+
+    it("lists the reasons an undetermined collection gives", async () => {
+        renderWithRouter(
+            <ListingShippingSection
+                viewer="assessed"
+                shipping={{
+                    terms: { collection: { dependency: "INDEPENDENT", eligibility: "OFFERED" } },
+                }}
+                personal={{
+                    ...assessed,
+                    collection: { requiredInputs: ["QUANTITY"] },
+                }}
+            />,
+        );
+
+        await screen.findByText("Lieferung möglich: Österreich");
+        expect(within(forYouBox()).getByText(/^Abholung: /)).toHaveTextContent("Abholung: Unklar");
+        expect(
+            within(forYouBox()).getByText("Hängt von der bestellten Menge ab."),
+        ).toBeInTheDocument();
     });
 });
 
@@ -216,7 +340,7 @@ describe("ListingShippingSection provider terms", () => {
         ).toBeInTheDocument();
         expect(screen.getByText("Ausgenommen: Liechtenstein.")).toBeInTheDocument();
         expect(
-            screen.getByText("Alle diese Bedingungen gelten nur für 1–2 Objekte."),
+            screen.getByText("Für alle Lieferbedingungen gilt: für 1–2 Objekte."),
         ).toBeInTheDocument();
     });
 
@@ -265,7 +389,7 @@ describe("ListingShippingSection provider terms", () => {
         expect(within(table).getByRole("rowheader")).toHaveTextContent("Überallhin");
         expect(screen.getByText("Ausgenommen: Russland.")).toBeInTheDocument();
         expect(
-            screen.getByText("Alle diese Bedingungen gelten nur für 1–2 Objekte."),
+            screen.getByText("Für alle Lieferbedingungen gilt: für 1–2 Objekte."),
         ).toBeInTheDocument();
         expect(screen.queryByText(/Der Anbieter nennt nur diese Gebiete/)).not.toBeInTheDocument();
         expect(screen.queryByText(/Vollständige Liste/)).not.toBeInTheDocument();
@@ -288,6 +412,22 @@ describe("ListingShippingSection provider terms", () => {
 
         expect(await screen.findByText(note)).toBeInTheDocument();
         expect(screen.queryByRole("table")).not.toBeInTheDocument();
+    });
+
+    it("notes withheld terms when the backend could not resolve them", async () => {
+        renderWithRouter(
+            <ListingShippingSection
+                viewer="signedOut"
+                shipping={{ explanations: [{ code: "UNRESOLVED_TERMS" }] }}
+            />,
+        );
+
+        expect(
+            await screen.findByText(/Ein Teil dieser Bedingungen liegt in einer Form vor/),
+        ).toBeInTheDocument();
+        expect(
+            screen.queryByText("Für dieses Objekt sind keine Lieferbedingungen veröffentlicht."),
+        ).not.toBeInTheDocument();
     });
 
     it("notes missing terms when there is no shipping at all", async () => {

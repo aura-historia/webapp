@@ -1147,7 +1147,9 @@
         "threshold": "Bestellwert über {{amount}} {{scope}}",
         "quantity": "für {{min}}–{{max}} Objekte",
         "restricted": "nur für einige Varianten",
-        "unsupported": "mit einer Bedingung, die wir noch nicht anzeigen können"
+        "unsupported": "mit einer Bedingung, die wir noch nicht anzeigen können",
+        "quantityExact_one": "für genau {{count}} Objekt",
+        "quantityExact_other": "für genau {{count}} Objekte"
       },
       "area": {
         "anywhere": "Überallhin",
@@ -1186,7 +1188,10 @@
         "notDeliveredCollection": "Nur Abholung",
         "collectionPossible": "Abholung möglich",
         "unclear": "Lieferung zu Ihnen unklar",
-        "withPrice": "{{text}}, {{price}}"
+        "withPrice": "{{text}}, {{price}}",
+        "notToYouCollectionOnRequest": "Keine Lieferung zu Ihnen · Abholung auf Anfrage",
+        "notDeliveredCollectionOnRequest": "Keine Lieferung · Abholung auf Anfrage",
+        "collectionOnRequest": "Abholung auf Anfrage"
       },
       "summary": {
         "label": "Lieferung und Abholung",
@@ -1207,7 +1212,11 @@
         "byAppointment": "Nach Vereinbarung",
         "contact": "Termin mit dem Anbieter absprechen",
         "window": "Zeitfenster: {{duration}}",
-        "notOffered": "Nicht angeboten"
+        "notOffered": "Nicht angeboten",
+        "collectionOffered": "Angeboten",
+        "dependsOnOrder": "Hängt von der Bestellung ab",
+        "unresolved": "Siehe Seite des Anbieters",
+        "unclear": "Unklar"
       },
       "section": {
         "eyebrow": "Laut Angabe des Anbieters",
@@ -1235,7 +1244,9 @@
         "optionsLabel": "Versandarten für Ihren Suchstandort",
         "confirmedByProvider": "Bestätigt der Anbieter",
         "collection": "Abholung: {{collection}}",
-        "attribution": "Der Gebietsabgleich nutzt Daten von <providerLink>{{provider}}</providerLink>"
+        "attribution": "Der Gebietsabgleich nutzt Daten von <providerLink>{{provider}}</providerLink>",
+        "noTerms": "Der Anbieter hat für dieses Objekt keine Lieferbedingungen veröffentlicht. Daher können wir die Lieferung an Ihren Suchstandort nicht prüfen. Fragen Sie vor dem Kauf beim Anbieter nach.",
+        "charge": "Kosten für dieses Objekt: {{price}}"
       },
       "terms": {
         "title": "Bedingungen des Anbieters",
@@ -1254,7 +1265,6 @@
         "complete": "Vollständige Liste: Der Anbieter liefert nur in diese Gebiete.",
         "partial": "Der Anbieter nennt nur diese Gebiete. Für andere Ziele ist die Lieferung nicht angegeben.",
         "except": "Ausgenommen: {{areas}}.",
-        "allConditions": "Alle diese Bedingungen gelten nur {{conditions}}.",
         "noTerms": "Für dieses Objekt sind keine Lieferbedingungen veröffentlicht.",
         "prohibited": "Der Anbieter versendet dieses Objekt nicht.",
         "unsupported": "Ein Teil dieser Bedingungen liegt in einer Form vor, die wir noch nicht anzeigen können. Siehe die Seite des Anbieters.",
@@ -1269,11 +1279,15 @@
           "INDEPENDENT": "Unabhängig von der Lieferung angeboten.",
           "SHIPPING": "Richtet sich nach den Lieferbedingungen."
         },
-        "placeOnArrangement": "Den Ort nennt Ihnen der Anbieter bei der Absprache."
+        "placeOnArrangement": "Den Ort nennt Ihnen der Anbieter bei der Absprache.",
+        "allConditionsFor": "Für alle Lieferbedingungen gilt: {{conditions}}."
       },
       "footer": {
         "converted": "Preise zum Kurs vom {{date}} in {{currency}} umgerechnet; der Anbieter rechnet in seiner eigenen Währung ab.",
         "disclaimer": "Jeder Preis ist der vom Anbieter angegebene Tarif pro Objekt, Los oder Sendung, nicht der Gesamtbetrag, den Sie zahlen. Prüfen Sie Kosten und Lieferung vor dem Kauf auf der Seite des Anbieters."
+      },
+      "disclosure": {
+        "converted": "Versandpreise in {{currency}} sind mit Wechselkursen vom {{date}} umgerechnet."
       }
     }
   },

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import type {
+    ListingShippingArea,
     ListingShippingDetail,
     ListingShippingSummary,
     PersonalizedShippingDetail,
@@ -8,14 +9,15 @@ import type {
     ShippingOption,
 } from "@/data/internal/shipping/ListingShipping.ts";
 import {
+    availableOptions,
     cardDeliveryFact,
     collectionEligibility,
     destinationName,
     eligibilityTone,
     summaryCollectionText,
     summaryDeliveryRow,
-} from "@/features/product/shipping/lib/shippingFacts.ts";
-import type { ShippingText } from "@/features/product/shipping/lib/shippingText.ts";
+} from "@/lib/shipping/shippingFacts.ts";
+import type { ShippingText } from "@/lib/shipping/shippingText.ts";
 import testI18n from "@/i18n/i18nForTests";
 
 const text: ShippingText = {
@@ -34,6 +36,12 @@ const preview = {
     basis: "PER_ITEM" as const,
     price: { kind: "FIXED" as const, amount: { amountMinor: 4500, currency: "EUR" as const } },
 };
+
+const country = (code: string): ListingShippingArea => ({
+    kind: "COUNTRY",
+    code: code as CountryCode,
+    referenceRelease: release,
+});
 
 function personalDetail(
     overrides: Partial<PersonalizedShippingDetail>,
@@ -162,6 +170,64 @@ describe("cardDeliveryFact", () => {
         ).toEqual({ kind: "collection", text: "Abholung möglich" });
     });
 
+    it("keeps the viewer's undetermined collection over a public OFFERED one", () => {
+        const undeterminedCollection = { requiredInputs: ["POSTAL_CODE" as const] };
+        expect(
+            cardDeliveryFact(
+                { collection: { eligibility: "OFFERED" } },
+                { eligibility: "NOT_OFFERED", collection: undeterminedCollection },
+                text,
+            ),
+        ).toEqual({ kind: "none", text: "Keine Lieferung zu Ihnen" });
+        expect(
+            cardDeliveryFact(
+                { eligibility: "NOT_OFFERED", collection: { eligibility: "OFFERED" } },
+                { collection: undeterminedCollection },
+                text,
+            ),
+        ).toEqual({ kind: "none", text: "Keine Lieferung" });
+        expect(
+            cardDeliveryFact(
+                { collection: { eligibility: "OFFERED" } },
+                { collection: undeterminedCollection },
+                text,
+            ),
+        ).toBeUndefined();
+        // An empty personal collection outcome is still the viewer's: it settles nothing.
+        expect(
+            cardDeliveryFact({ collection: { eligibility: "OFFERED" } }, { collection: {} }, text),
+        ).toBeUndefined();
+    });
+
+    it("words a collection on request", () => {
+        const onRequest = { eligibility: "SUBJECT_TO_CONFIRMATION" as const };
+        expect(cardDeliveryFact({ collection: onRequest }, undefined, text)).toEqual({
+            kind: "collection",
+            text: "Abholung auf Anfrage",
+        });
+        expect(
+            cardDeliveryFact(
+                undefined,
+                { eligibility: "NOT_OFFERED", collection: onRequest },
+                text,
+            ),
+        ).toEqual({ kind: "collection", text: "Keine Lieferung zu Ihnen · Abholung auf Anfrage" });
+        expect(
+            cardDeliveryFact(
+                { eligibility: "NOT_OFFERED", collection: onRequest },
+                undefined,
+                text,
+            ),
+        ).toEqual({ kind: "collection", text: "Keine Lieferung · Abholung auf Anfrage" });
+        expect(
+            cardDeliveryFact(
+                { eligibility: "NOT_OFFERED", collection: { eligibility: "OFFERED" } },
+                { collection: onRequest },
+                text,
+            ),
+        ).toEqual({ kind: "collection", text: "Keine Lieferung · Abholung auf Anfrage" });
+    });
+
     it("is undefined when nothing is known", () => {
         expect(cardDeliveryFact(undefined, undefined, text)).toBeUndefined();
         const publicDependsOnDestination: ListingShippingSummary = {
@@ -268,11 +334,146 @@ describe("summaryDeliveryRow", () => {
         });
         expect(
             summaryDeliveryRow({ terms: { shipping: { kind: "UNSUPPORTED" } } }, undefined, text),
-        ).toEqual({ eligibility: undefined, text: "Nicht angegeben" });
+        ).toEqual({ eligibility: undefined, text: "Siehe Seite des Anbieters" });
         expect(summaryDeliveryRow(undefined, undefined, text)).toEqual({
             eligibility: undefined,
             text: "Nicht angegeben",
         });
+    });
+
+    describe("public undetermined outcome", () => {
+        const zone = (area: ListingShippingArea) => ({ areas: [area], services: [] });
+        const coverageDetail = (...areas: ListingShippingArea[]): ListingShippingDetail => ({
+            terms: {
+                shipping: {
+                    kind: "COVERAGE",
+                    coverage: {
+                        referenceRelease: release,
+                        completeness: "PARTIAL",
+                        zones: areas.map(zone),
+                    },
+                },
+            },
+        });
+        const row = (detail: ListingShippingDetail | undefined) =>
+            summaryDeliveryRow(detail, undefined, text);
+
+        it.each([
+            "DESTINATION",
+            "DESTINATION_COUNTRY",
+            "DESTINATION_SUBDIVISION",
+            "POSTAL_CODE",
+        ] as const)("depends on the destination when %s is required", (input) => {
+            expect(row({ requiredInputs: [input, "QUANTITY"] })).toEqual({
+                eligibility: undefined,
+                text: "Hängt vom Zielort ab",
+            });
+        });
+
+        it("lets a destination input win over unreadable terms", () => {
+            expect(
+                row({
+                    requiredInputs: ["POSTAL_CODE"],
+                    terms: { shipping: { kind: "UNSUPPORTED" } },
+                }).text,
+            ).toBe("Hängt vom Zielort ab");
+        });
+
+        it("points to the provider for unsupported or unresolved terms", () => {
+            expect(row({ terms: { shipping: { kind: "UNSUPPORTED" } } }).text).toBe(
+                "Siehe Seite des Anbieters",
+            );
+            expect(
+                row({ requiredInputs: ["QUANTITY"], explanations: [{ code: "UNRESOLVED_TERMS" }] })
+                    .text,
+            ).toBe("Siehe Seite des Anbieters");
+        });
+
+        it("depends on the order for other required inputs", () => {
+            expect(row({ requiredInputs: ["QUANTITY"] })).toEqual({
+                eligibility: undefined,
+                text: "Hängt von der Bestellung ab",
+            });
+            expect(row({ requiredInputs: ["SELLER_ORDERS"], ...coverageDetail() }).text).toBe(
+                "Hängt von der Bestellung ab",
+            );
+        });
+
+        it("is unclear for coverage that reaches anywhere, else depends on the destination", () => {
+            expect(row(coverageDetail(country("DE"), { kind: "ANYWHERE" })).text).toBe("Unklar");
+            expect(row(coverageDetail(country("DE"))).text).toBe("Hängt vom Zielort ab");
+        });
+
+        it("is not stated otherwise", () => {
+            expect(row({}).text).toBe("Nicht angegeben");
+            expect(row({ explanations: [{ code: "NOT_ASSERTED" }] }).text).toBe("Nicht angegeben");
+            expect(
+                row({
+                    terms: { collection: { dependency: "INDEPENDENT", eligibility: "OFFERED" } },
+                }).text,
+            ).toBe("Nicht angegeben");
+        });
+    });
+
+    it("never counts or prices a refused option", () => {
+        expect(
+            plain(
+                summaryDeliveryRow(
+                    undefined,
+                    personalDetail({
+                        eligibility: "OFFERED",
+                        options: [
+                            option("PARCEL", 2500),
+                            { ...option("FREIGHT", 9000), eligibility: "NOT_OFFERED" },
+                        ],
+                    }),
+                    text,
+                ),
+            ),
+        ).toEqual({
+            eligibility: "OFFERED",
+            text: "Möglich: Frankreich",
+            price: "25,00 € pro Sendung",
+        });
+        expect(
+            summaryDeliveryRow(
+                undefined,
+                personalDetail({
+                    eligibility: "OFFERED",
+                    options: [
+                        option("PARCEL", 2500),
+                        option("COURIER", 5000),
+                        { ...option("FREIGHT", 9000), eligibility: "NOT_OFFERED" },
+                    ],
+                }),
+                text,
+            ).price,
+        ).toBe("2 Versandarten");
+        expect(
+            summaryDeliveryRow(
+                undefined,
+                personalDetail({
+                    eligibility: "SUBJECT_TO_CONFIRMATION",
+                    options: [{ ...option("FREIGHT", 9000), eligibility: "NOT_OFFERED" }],
+                }),
+                text,
+            ).price,
+        ).toBeUndefined();
+    });
+});
+
+describe("availableOptions", () => {
+    it("keeps offered, on-request and undetermined options, never refused ones", () => {
+        const refused: ShippingOption = { ...option("FREIGHT", 9000), eligibility: "NOT_OFFERED" };
+        const onRequest: ShippingOption = {
+            service: "COURIER",
+            eligibility: "SUBJECT_TO_CONFIRMATION",
+        };
+        const undetermined: ShippingOption = { service: "POST", requiredInputs: ["QUANTITY"] };
+        expect(
+            availableOptions([option("PARCEL", 2500), refused, onRequest, undetermined]),
+        ).toEqual([option("PARCEL", 2500), onRequest, undetermined]);
+        expect(availableOptions(undefined)).toEqual([]);
     });
 });
 
@@ -289,6 +490,18 @@ describe("collectionEligibility", () => {
         ).toBe("NOT_OFFERED");
         expect(collectionEligibility(detail, personalDetail({}))).toBe("OFFERED");
         expect(collectionEligibility(undefined, undefined)).toBeUndefined();
+    });
+
+    it("keeps the viewer's undetermined outcome instead of the public terms", () => {
+        const detail: ListingShippingDetail = {
+            terms: { collection: { dependency: "INDEPENDENT", eligibility: "OFFERED" } },
+        };
+        expect(
+            collectionEligibility(
+                detail,
+                personalDetail({ collection: { requiredInputs: ["POSTAL_CODE"] } }),
+            ),
+        ).toBeUndefined();
     });
 });
 
@@ -335,5 +548,93 @@ describe("summaryCollectionText", () => {
         );
         expect(summaryCollectionText(undefined, "NOT_OFFERED", text)).toBe("Nicht angeboten");
         expect(summaryCollectionText(undefined, undefined, text)).toBe("Nicht angegeben");
+    });
+
+    it("calls an undetermined collection unclear, but keeps a decided one", () => {
+        expect(summaryCollectionText(undefined, undefined, text, true)).toBe("Unklar");
+        expect(summaryCollectionText(undefined, "NOT_OFFERED", text, true)).toBe("Nicht angeboten");
+    });
+});
+
+describe("a gallery's listing seen by a viewer with a search location", () => {
+    // The gallery advertises white-glove delivery at EUR 80 and freight for its cabinets; for
+    // the viewer's destination the backend assessed white glove at EUR 95 and refused freight,
+    // because the listing's cabinet class is prohibited there. Collection is offered to everyone.
+    const publicTerms: ListingShippingDetail = {
+        terms: {
+            shipping: {
+                kind: "COVERAGE",
+                coverage: {
+                    referenceRelease: release,
+                    completeness: "PARTIAL",
+                    zones: [
+                        {
+                            areas: [{ kind: "ANYWHERE" }],
+                            services: [
+                                {
+                                    code: "WHITE_GLOVE",
+                                    eligibility: "OFFERED",
+                                    rate: {
+                                        price: {
+                                            kind: "FIXED",
+                                            amount: { amountMinor: 8000, currency: "EUR" },
+                                        },
+                                        basis: "PER_ITEM",
+                                    },
+                                },
+                                {
+                                    code: "FREIGHT",
+                                    eligibility: "NOT_OFFERED",
+                                    applicability: { class: "cabinet" },
+                                },
+                            ],
+                        },
+                    ],
+                },
+            },
+            collection: { dependency: "INDEPENDENT", eligibility: "OFFERED" },
+        },
+    };
+    const publicSummary: ListingShippingSummary = { collection: { eligibility: "OFFERED" } };
+    const viewerRate = {
+        price: { kind: "FIXED" as const, amount: { amountMinor: 9500, currency: "EUR" as const } },
+        basis: "PER_ITEM" as const,
+    };
+    const personal = personalDetail({
+        eligibility: "OFFERED",
+        collection: { eligibility: "OFFERED" },
+        options: [
+            { service: "WHITE_GLOVE", eligibility: "OFFERED", rate: viewerRate },
+            { service: "FREIGHT", eligibility: "NOT_OFFERED", requiredInputs: ["VARIANT"] },
+        ],
+    });
+    const personalSummary: PersonalizedShippingSummary = {
+        eligibility: "OFFERED",
+        collection: { eligibility: "OFFERED" },
+        pricePreview: { service: "WHITE_GLOVE", basis: "PER_ITEM", price: viewerRate.price },
+    };
+
+    it("shows the viewer's rate on the card, not the advertised one", () => {
+        expect(plain(cardDeliveryFact(publicSummary, personalSummary, text))).toEqual({
+            kind: "delivery",
+            text: "Liefert zu Ihnen",
+            price: "95,00 € pro Objekt",
+        });
+    });
+
+    it("prices the one service that delivers and never counts the refused one", () => {
+        expect(plain(summaryDeliveryRow(publicTerms, personal, text))).toEqual({
+            eligibility: "OFFERED",
+            text: "Möglich: Frankreich",
+            price: "95,00 € pro Objekt",
+        });
+    });
+
+    it("still offers collection", () => {
+        const eligibility = collectionEligibility(publicTerms, personal);
+        expect(eligibility).toBe("OFFERED");
+        expect(summaryCollectionText(publicTerms.terms?.collection, eligibility, text, false)).toBe(
+            "Angeboten",
+        );
     });
 });

@@ -19,7 +19,7 @@ import {
     formatServiceName,
     formatShippingPrice,
     type ShippingText,
-} from "@/features/product/shipping/lib/shippingText.ts";
+} from "@/lib/shipping/shippingText.ts";
 import testI18n from "@/i18n/i18nForTests";
 
 const text: ShippingText = {
@@ -192,6 +192,18 @@ describe("formatConditions", () => {
             "für 1–3 Objekte",
             "nur für einige Varianten",
             "mit einer Bedingung, die wir noch nicht anzeigen können",
+        ]);
+    });
+
+    it("words an exact quantity with its plural, and a range otherwise", () => {
+        expect(formatConditions({ quantity: { minimum: 1, maximum: 1 } }, text)).toEqual([
+            "für genau 1 Objekt",
+        ]);
+        expect(formatConditions({ quantity: { minimum: 3, maximum: 3 } }, text)).toEqual([
+            "für genau 3 Objekte",
+        ]);
+        expect(formatConditions({ quantity: { minimum: 2, maximum: 5 } }, text)).toEqual([
+            "für 2–5 Objekte",
         ]);
     });
 

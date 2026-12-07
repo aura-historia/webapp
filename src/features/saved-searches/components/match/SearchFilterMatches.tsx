@@ -1,3 +1,4 @@
+import { ListingShippingDisclosure } from "@/components/common/ListingShippingDisclosure.tsx";
 import { Pencil, Search } from "lucide-react";
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -107,6 +108,7 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                         />
                     ))}
                 </div>
+                <ListingShippingDisclosure listings={allProducts} className="mt-6" />
                 {showLoaderRow && (
                     <ListLoaderRow
                         isFetchingNextPage={isFetchingNextPage}

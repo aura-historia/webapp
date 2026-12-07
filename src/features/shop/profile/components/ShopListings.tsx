@@ -1,3 +1,4 @@
+import { ListingShippingDisclosure } from "@/components/common/ListingShippingDisclosure.tsx";
 import { Link } from "@tanstack/react-router";
 import { ImageIcon, Search } from "lucide-react";
 import type { ReactNode } from "react";
@@ -227,6 +228,7 @@ export function ShopListings({ source, query, onQueryChange }: ShopListingsProps
                         <SearchResultCard key={product.productListingId} product={product} />
                     ))}
                 </div>
+                <ListingShippingDisclosure listings={products} className="mt-6" />
 
                 {(isFetchingNextPage || !hasNextPage) && (
                     <ListLoaderRow

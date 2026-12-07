@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getBrowsingDestination, setBrowsingDestination } from "@/client";
 import { geographyQueryKeys } from "@/data/internal/geography/GeographyQueryKeys.ts";
-import { productListingQueryKeys } from "@/data/internal/product/ProductListingQueryKeys.ts";
+import { discardPrivateShipping } from "@/data/internal/shipping/PrivateShippingCache.ts";
 import {
     type BrowsingDestinationView,
     isValidBrowsingDestination,
@@ -79,7 +79,7 @@ export function useSetBrowsingDestination(viewerCacheKey: string) {
         onSuccess: (view) => {
             queryClient.setQueryData(destinationKey, view);
             void queryClient.invalidateQueries({ queryKey: addressesKey });
-            void queryClient.invalidateQueries({ queryKey: productListingQueryKeys.all });
+            discardPrivateShipping(queryClient);
         },
         onError: (error) => {
             if (!(error instanceof UserAddressRequestError)) {
@@ -90,6 +90,7 @@ export function useSetBrowsingDestination(viewerCacheKey: string) {
                 setProblem("accessLost");
                 void queryClient.resetQueries({ queryKey: destinationKey });
                 void queryClient.resetQueries({ queryKey: addressesKey });
+                discardPrivateShipping(queryClient);
             } else if (error.isConflict) {
                 setProblem("conflict");
                 void queryClient.invalidateQueries({ queryKey: destinationKey });

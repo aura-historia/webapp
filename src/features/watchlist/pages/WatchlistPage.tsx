@@ -1,3 +1,4 @@
+import { ListingShippingDisclosure } from "@/components/common/ListingShippingDisclosure.tsx";
 import { Link } from "@tanstack/react-router";
 import { Bookmark, Search } from "lucide-react";
 import type { ReactNode } from "react";
@@ -97,6 +98,7 @@ export function WatchlistPage() {
                         <SearchResultCard key={product.productListingId} product={product} />
                     ))}
                 </div>
+                <ListingShippingDisclosure listings={allProducts} className="mt-6" />
 
                 {(isFetchingNextPage || allLoaded) && (
                     <ListLoaderRow

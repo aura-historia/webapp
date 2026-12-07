@@ -127,8 +127,9 @@ raw HTML, and the helper escapes `<` so listing or source text cannot close the 
   has no offer, so Google reports it as an invalid product snippet; that is accurate and does not
   affect ranking.
 - The listing data has no brand, GTIN, condition, ratings, reviews or return policy, so none are
-  published; Search Console reports them as optional. Shipping details will come with the
-  shipping data.
+  published; Search Console reports them as optional. Shipping stays out of structured data:
+  advertised rates are per item, lot or shipment rather than a delivery price for one order, and
+  the viewer's assessment is private (see Listing detail in `docs/design-guidelines.md`).
 - Source profiles: a CollectionPage about the source, from its allowlisted public fields.
 - About: see its builder in `src/features/about`. Comparison pages: one generic builder,
   `buildComparisonStructuredData` in `src/features/comparison/lib/comparisonStructuredData.ts`,

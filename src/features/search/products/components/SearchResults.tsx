@@ -1,3 +1,4 @@
+import { ListingShippingDisclosure } from "@/components/common/ListingShippingDisclosure.tsx";
 import { SearchX, TriangleAlert } from "lucide-react";
 import { useEffect } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -193,6 +194,7 @@ export function SearchResults({
                     />
                 ))}
             </div>
+            <ListingShippingDisclosure listings={allProducts} className="mt-6" />
 
             {(isFetchingNextPage || allLoaded) && (
                 <ListLoaderRow

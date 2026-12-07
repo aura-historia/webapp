@@ -6,11 +6,8 @@ import type {
     PersonalizedShippingSummary,
 } from "@/data/internal/shipping/ListingShipping.ts";
 import { formatEvidenceDistance } from "@/features/geography/lib/formatGeography.ts";
-import { useShippingText } from "@/features/product/shipping/hooks/useShippingText.ts";
-import {
-    cardDeliveryFact,
-    type DeliveryFactKind,
-} from "@/features/product/shipping/lib/shippingFacts.ts";
+import { useShippingText } from "@/hooks/common/useShippingText.ts";
+import { cardDeliveryFact, type DeliveryFactKind } from "@/lib/shipping/shippingFacts.ts";
 import { cn } from "@/lib/utils.ts";
 
 const DELIVERY_ICONS: Record<DeliveryFactKind, LucideIcon> = {

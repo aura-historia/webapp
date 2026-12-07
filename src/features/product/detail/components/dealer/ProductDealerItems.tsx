@@ -1,3 +1,4 @@
+import { ListingShippingDisclosure } from "@/components/common/ListingShippingDisclosure.tsx";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ServerCrash } from "lucide-react";
 import type { ReactNode } from "react";
@@ -10,7 +11,7 @@ import {
     ProductCarouselProgress,
 } from "@/features/product/detail/components/ProductCarouselNavButtons.tsx";
 import { ProductRailState } from "@/features/product/detail/components/ProductRailState.tsx";
-import { ProductSectionHeading } from "@/features/product/detail/components/ProductSectionHeading.tsx";
+import { ProductSectionHeading } from "@/components/common/ProductSectionHeading.tsx";
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
 import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { cn } from "@/lib/utils.ts";
@@ -134,6 +135,7 @@ export function ProductDealerItems({ source, excludeProductListingId }: ProductD
                 </CarouselContent>
                 <ProductCarouselProgress total={data.length} />
             </Carousel>
+            <ListingShippingDisclosure listings={data} className="mt-5" />
         </DealerBand>
     );
 }

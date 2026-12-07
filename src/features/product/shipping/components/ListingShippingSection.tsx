@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { House, Info, MapPin } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { MonoLabel, monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { StatusDot } from "@/components/ui/status-mark.tsx";
 import type {
     ListingShippingCollectionTerms,
@@ -14,15 +16,16 @@ import type {
     ShippingDisplayValuation,
     ShippingOption,
 } from "@/data/internal/shipping/ListingShipping.ts";
-import { ProductSectionHeading } from "@/features/product/detail/components/ProductSectionHeading.tsx";
-import { useShippingText } from "@/features/product/shipping/hooks/useShippingText.ts";
+import { ProductSectionHeading } from "@/components/common/ProductSectionHeading.tsx";
+import { useShippingText } from "@/hooks/common/useShippingText.ts";
 import type { ShippingViewer } from "@/features/product/shipping/hooks/useShippingViewer.ts";
 import {
     collectionEligibility,
     destinationName,
     eligibilityTone,
+    isUndetermined,
     summaryCollectionText,
-} from "@/features/product/shipping/lib/shippingFacts.ts";
+} from "@/lib/shipping/shippingFacts.ts";
 import {
     formatAreas,
     formatComponents,
@@ -33,15 +36,16 @@ import {
     formatOutcomeReasons,
     formatRate,
     formatServiceName,
+    formatShippingPrice,
     type ShippingText,
-} from "@/features/product/shipping/lib/shippingText.ts";
+} from "@/lib/shipping/shippingText.ts";
 import { cn } from "@/lib/utils.ts";
 
 /** The section's anchor, linked from the summary rows under the price. */
 export const LISTING_SHIPPING_SECTION_ID = "delivery";
 
-const LABEL_CLASS = "font-mono text-label text-ink-muted uppercase";
-const LEGEND_CLASS = "font-mono text-legend text-ink-muted uppercase";
+const LABEL_CLASS = cn(monoLabelVariants({ size: "label" }), "text-ink-muted");
+const LEGEND_CLASS = cn(monoLabelVariants({ size: "legend" }), "text-ink-muted");
 
 /**
  * "Delivery & collection" on the listing page (boards "Listing · Delivery & collection — section"
@@ -66,7 +70,7 @@ export function ListingShippingSection({
         <section
             id={LISTING_SHIPPING_SECTION_ID}
             aria-labelledby="listing-shipping-title"
-            className="@container flex scroll-mt-24 flex-col gap-7 rounded-figure bg-surface-raised p-5 shadow-ring sm:p-8"
+            className="@container flex flex-col gap-7 rounded-figure bg-surface-raised p-5 shadow-ring sm:p-8"
         >
             <div className="flex flex-col gap-4 @3xl:flex-row @3xl:items-end @3xl:justify-between">
                 <ProductSectionHeading
@@ -78,11 +82,13 @@ export function ListingShippingSection({
             </div>
 
             <div className="flex flex-col gap-4 rounded-lg bg-surface-sunken p-4 @3xl:px-6 @3xl:py-5">
-                <span className={LABEL_CLASS}>{t("product.shipping.forYou.label")}</span>
+                <MonoLabel as="h3" size="label" className="text-ink-muted">
+                    {t("product.shipping.forYou.label")}
+                </MonoLabel>
                 <ForYou shipping={shipping} personal={personal} viewer={viewer} text={text} />
             </div>
 
-            <ProviderTerms terms={shipping?.terms} text={text} />
+            <ProviderTerms shipping={shipping} text={text} />
 
             <p className="max-w-[820px] border-t border-line-subtle pt-4 text-meta text-ink-muted">
                 {display && `${conversionNote(display, text)} `}
@@ -134,7 +140,7 @@ function SearchLocationChip({
                 strokeWidth={1.8}
             />
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className={LEGEND_CLASS}>{t("product.shipping.chip.label")}</span>
+                <MonoLabel className="text-ink-muted">{t("product.shipping.chip.label")}</MonoLabel>
                 <span className="truncate text-body-sm font-medium">{label}</span>
             </span>
             <Link
@@ -197,21 +203,20 @@ function ForYou({
             );
         case "checking":
             return (
-                <output className="flex flex-col gap-3">
+                // Busy, not live: the first paint is always this state, also for visitors who turn out
+                // to be signed out, so nothing is announced.
+                <div aria-busy="true" className="flex flex-col gap-3">
                     <span className="sr-only">{t("product.shipping.checking")}</span>
-                    <span
-                        aria-hidden="true"
-                        className="h-6 w-70 max-w-[80%] animate-pulse rounded-sm bg-line-subtle motion-reduce:animate-none"
-                    />
-                    <span
-                        aria-hidden="true"
-                        className="h-3.5 w-110 max-w-full animate-pulse rounded-sm bg-line-subtle motion-reduce:animate-none"
-                    />
-                    <span
-                        aria-hidden="true"
-                        className="h-3.5 w-90 max-w-[90%] animate-pulse rounded-sm bg-line-subtle motion-reduce:animate-none"
-                    />
-                </output>
+                    <Skeleton className="h-6 w-70 max-w-[80%] bg-line-subtle" />
+                    <Skeleton className="h-3.5 w-110 max-w-full bg-line-subtle" />
+                    <Skeleton className="h-3.5 w-90 max-w-[90%] bg-line-subtle" />
+                </div>
+            );
+        case "noTerms":
+            return (
+                <p className="max-w-[560px] text-body text-ink-secondary">
+                    {t("product.shipping.forYou.noTerms")}
+                </p>
             );
         default:
             return (
@@ -260,12 +265,18 @@ function Assessment({
         reasons.unshift(t("product.shipping.forYou.confirmationReason"));
     }
     if (personal.eligibility === undefined) reasons.push(t("product.shipping.forYou.askProvider"));
-    const options = personal.eligibility === "NOT_OFFERED" ? [] : (personal.options ?? []);
+    const options = personal.options ?? [];
+    const collectionUndetermined = isUndetermined(personal.collection);
     const collection = summaryCollectionText(
         shipping?.terms?.collection,
         collectionEligibility(shipping, personal),
         text,
+        collectionUndetermined,
     );
+    const collectionReasons =
+        collectionUndetermined && personal.collection
+            ? formatOutcomeReasons(personal.collection, text)
+            : [];
 
     return (
         <div className="flex flex-col gap-4">
@@ -302,9 +313,16 @@ function Assessment({
                 />
                 {t("product.shipping.forYou.collection", { collection })}
             </p>
+            {collectionReasons.length > 0 && (
+                <ul className="-mt-2 flex list-disc flex-col gap-1.5 pl-11.5 text-body-sm text-ink-secondary">
+                    {collectionReasons.map((reason) => (
+                        <li key={reason}>{reason}</li>
+                    ))}
+                </ul>
+            )}
 
             {personal.attribution && (
-                <p className={cn(LEGEND_CLASS, "text-tag")}>
+                <MonoLabel as="p" size="tag" className="text-ink-muted">
                     <Trans
                         i18nKey="product.shipping.forYou.attribution"
                         values={{ provider: personal.attribution.provider }}
@@ -321,7 +339,7 @@ function Assessment({
                             ),
                         }}
                     />
-                </p>
+                </MonoLabel>
             )}
         </div>
     );
@@ -336,14 +354,20 @@ function OptionRow({
 }) {
     const { t } = text;
     const rate = option.rate ? formatRate(option.rate, text) : undefined;
-    const tags = [
-        ...(option.eligibility === "SUBJECT_TO_CONFIRMATION"
-            ? [t("product.shipping.forYou.confirmedByProvider")]
-            : []),
-    ];
+    const refused = option.eligibility === "NOT_OFFERED";
+    const tags: string[] = [];
+    if (option.eligibility === "SUBJECT_TO_CONFIRMATION") {
+        tags.push(t("product.shipping.forYou.confirmedByProvider"));
+    }
+    if (refused) tags.push(t("product.shipping.terms.notOffered"));
     const notes = [
         ...formatOutcomeReasons(option, text),
         formatComponents(option.rate?.components, text),
+        // The source-currency charge for this listing, when every count its basis needs is known.
+        option.charge &&
+            t("product.shipping.forYou.charge", {
+                price: formatShippingPrice(option.charge, text),
+            }),
     ].filter((note): note is string => !!note);
 
     return (
@@ -353,7 +377,7 @@ function OptionRow({
                 {tags.length > 0 && <Tags tags={tags} />}
             </span>
             <span className="text-body-sm text-ink-secondary">{notes.join(" · ")}</span>
-            <Price price={rate?.price} source={rate?.source} text={text} />
+            {refused ? <span /> : <Price price={rate?.price} source={rate?.source} text={text} />}
         </li>
     );
 }
@@ -388,7 +412,7 @@ function Price({
         <span className="flex flex-col items-start gap-0.5 @3xl:items-end">
             <strong
                 className={cn(
-                    "font-semibold whitespace-nowrap tabular-nums",
+                    "font-semibold tabular-nums @3xl:whitespace-nowrap",
                     small ? "text-body-sm" : "text-body",
                     !price && "font-normal text-ink-muted",
                 )}
@@ -396,7 +420,7 @@ function Price({
                 {price ?? text.t("product.shipping.price.notStated")}
             </strong>
             {source && (
-                <span className="font-mono text-tag whitespace-nowrap text-ink-muted uppercase">
+                <span className="font-mono text-tag text-ink-muted uppercase @3xl:whitespace-nowrap">
                     {source}
                 </span>
             )}
@@ -470,12 +494,15 @@ function termsRows(zones: readonly ListingShippingZone[], text: ShippingText): T
     });
 }
 
-function termsNotes(terms: ListingShippingTerms | undefined, text: ShippingText): string[] {
+function termsNotes(shipping: ListingShippingDetail | undefined, text: ShippingText): string[] {
     const { t } = text;
-    const policy = terms?.shipping;
+    const policy = shipping?.terms?.shipping;
     switch (policy?.kind) {
         case undefined:
-            return [t("product.shipping.terms.noTerms")];
+            // Terms the backend could not resolve are withheld with an explanation: they exist.
+            return shipping?.explanations?.some(({ code }) => code === "UNRESOLVED_TERMS")
+                ? [t("product.shipping.terms.unsupported")]
+                : [t("product.shipping.terms.noTerms")];
         case "PROHIBITED":
             return [t("product.shipping.terms.prohibited")];
         case "UNSUPPORTED":
@@ -504,7 +531,7 @@ function termsNotes(terms: ListingShippingTerms | undefined, text: ShippingText)
             const conditions = formatConditions(coverage.applicability, text);
             if (conditions.length > 0) {
                 notes.push(
-                    t("product.shipping.terms.allConditions", {
+                    t("product.shipping.terms.allConditionsFor", {
                         conditions: conditions.join(" · "),
                     }),
                 );
@@ -548,16 +575,17 @@ function collectionTermsText(
 }
 
 function ProviderTerms({
-    terms,
+    shipping,
     text,
 }: {
-    readonly terms?: ListingShippingTerms;
+    readonly shipping?: ListingShippingDetail;
     readonly text: ShippingText;
 }) {
     const { t } = text;
+    const terms = shipping?.terms;
     const zones = terms?.shipping?.kind === "COVERAGE" ? terms.shipping.coverage.zones : [];
     const rows = termsRows(zones, text);
-    const notes = termsNotes(terms, text);
+    const notes = termsNotes(shipping, text);
     const columns = {
         area: t("product.shipping.terms.columns.area"),
         service: t("product.shipping.terms.columns.service"),
@@ -648,10 +676,11 @@ function ProviderTerms({
                                         {row.times ?? t("product.shipping.terms.timesNotStated")}
                                     </td>
                                     <td
-                                        data-label={columns.price}
+                                        // A zone without services has no price: no label for it.
+                                        data-label={row.service ? columns.price : undefined}
                                         className={cn(
                                             "border-b border-line-subtle p-4 @max-3xl:border-0 @max-3xl:p-0",
-                                            cellLabel,
+                                            row.service ? cellLabel : "@max-3xl:hidden",
                                         )}
                                     >
                                         {row.service && (

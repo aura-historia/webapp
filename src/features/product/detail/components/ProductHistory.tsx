@@ -9,7 +9,7 @@ import {
 import { ProductEventHistory } from "@/features/product/detail/components/ProductEventHistory.tsx";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import { ProductSectionHeading } from "@/features/product/detail/components/ProductSectionHeading.tsx";
+import { ProductSectionHeading } from "@/components/common/ProductSectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 interface ProductHistoryProps {

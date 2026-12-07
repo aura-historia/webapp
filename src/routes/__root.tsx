@@ -237,6 +237,10 @@ function RootDocument({ children }: { readonly children: React.ReactNode }) {
             if (payload.event === "signedIn" || payload.event === "signedOut") {
                 clearViewerScopedQueries(queryClient);
                 queryClient.refetchQueries();
+            } else if (payload.event === "tokenRefresh_failure") {
+                // The session can no longer prove who the viewer is: drop their private reads
+                // (addresses, search location, listing assessments) rather than show them stale.
+                clearViewerScopedQueries(queryClient);
             }
         });
 

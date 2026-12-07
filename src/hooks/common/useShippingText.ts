@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useSubdivisionNames } from "@/features/geography/hooks/useSubdivisionNames.ts";
-import type { ShippingText } from "@/features/product/shipping/lib/shippingText.ts";
+import type { ShippingText } from "@/lib/shipping/shippingText.ts";
 
 /**
  * The page language's shipping wording. Region names load only when `needsRegionNames` (a
