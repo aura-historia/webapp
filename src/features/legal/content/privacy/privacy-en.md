@@ -141,11 +141,13 @@ When you use geographic features, we process in particular, depending on the fea
 - coordinates you use for a radius search or keep in a saved search
 - your current location if you explicitly share it through your browser
 
-**Saved addresses and search location:** Your saved addresses and your search location are private and intended for your account only. We use them to determine distances and regional results for you. They are not used to verify your residence, billing address, nationality, or whether objects can be delivered. We do not derive a search location from your language, currency, or IP address.
+**Saved addresses and search location:** Your saved addresses and your search location are private and intended for your account only. We use them to determine distances and regional results for you and, once you have chosen a search location, to show delivery information on listings (see below). They are not used to verify your residence, billing address, or nationality. We do not derive a search location from your language, currency, or IP address.
 
 **Address suggestions:** When you enter an address in your account, we suggest matching addresses while you type. To do so, we send the text you have entered so far and your page language to Amazon Location Service, which we use through the Frankfurt region (eu-central-1). The suggestions are only displayed to you; we do not store them. To limit usage, we store only the number of your suggestion requests per minute and per day. If you pick a suggestion, we send its place reference together with the address and use it to determine the place you picked.
 
 **Geocoding:** After you save or change an address, we determine its geographic location in the background, with a delay. To do so, we send the address text and your country, region, and postal code details or, if you picked a suggestion, its place reference to Amazon Location Service provided by Amazon Web Services (AWS), which we use through the Frankfurt region (eu-central-1). If the provider no longer knows the place reference, we search using the address text. Amazon Location Service relies on data from data providers, whose processing may also take place outside this region. We store the result only where the provider's terms permit it and use it exclusively for your account, even if other users save the same address. We adopt a precise point only from an unambiguous result or if the suggestion you picked is an exact address. Until the lookup is complete, or if there is no unambiguous result, the address remains usable without a precise point; you can correct it at any time. Geocoding does not verify your address.
+
+**Delivery information for your search location:** If you have chosen a search location, each time listings are loaded for you – for example in search results, on your watchlist, or on a listing page – we compare its country, region, and postal code with the delivery and collection terms the provider has published. This lets us show you whether, according to the provider, they deliver there, which shipping services and advertised prices apply, and whether collection is possible. Merely saving an address does not trigger this comparison. The result is intended for your account only, and we do not store it; we tell the provider neither your search location nor the result. Applications you have connected to your account and allowed to read your profile and addresses also receive this delivery information (see section 5). The delivery information reflects the provider’s published terms; it is not an offer, a delivery commitment, or a verification of your address. The provider’s terms prevail. You can change or remove your search location at any time.
 
 **Browser location sharing:** We request your current location only when you explicitly trigger it. Your browser asks for your permission first; you can refuse or withdraw it in your browser settings. We use the coordinates for the search in question and store them only if you save the search.
 
@@ -160,6 +162,7 @@ When you use geographic features, we process in particular, depending on the fea
 **Purposes of processing:**
 
 - determining distances, and regional search and filtering
+- showing providers’ delivery information for your search location
 - radius searches and notifications for saved searches
 - location-based discoverability of dealers, auction houses, and their listings
 
@@ -392,4 +395,4 @@ We may adapt these privacy notices where this becomes necessary due to legal, te
 
 ---
 
-_Status: 4 December 2026_
+_Status: 7 December 2026_
