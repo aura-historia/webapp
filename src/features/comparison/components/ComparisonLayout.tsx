@@ -6,8 +6,11 @@ import type { ComparisonWinner } from "@/features/comparison/config/comparisonDe
 import { HERO_SEARCH_ID } from "@/features/landing/components/hero-section/HeroSearch.tsx";
 import { cn } from "@/lib/utils.ts";
 
-/** Anchored chapters clear the sticky header (60px phones) and, from 640px, the jump-link bar. */
-export const COMPARISON_SCROLL_MARGIN_CLASS = "scroll-mt-[72px] sm:scroll-mt-[136px]";
+/**
+ * From 640px anchored chapters also clear the sticky jump-link bar; the page's `scroll-padding-top`
+ * (src/styles.css) already keeps them clear of the sticky header.
+ */
+export const COMPARISON_SCROLL_MARGIN_CLASS = "sm:scroll-mt-12";
 
 /** A chapter opener split in two from 1080px: the heading on the left, its companion on the right. */
 export const COMPARISON_SPLIT_CLASS =
@@ -61,10 +64,10 @@ export function ComparisonSection({
 
 const HEADING_SIZE_CLASS = {
     /** The quieter chapters set at the section display size. */
-    lg: "text-[38px] leading-[1.04] sm:text-display-section",
-    md: "text-[36px] leading-[1.05] sm:text-[clamp(40px,4.6vw,64px)] sm:leading-[1.04]",
-    sm: "text-[34px] leading-[1.06] sm:text-[clamp(40px,4.4vw,60px)] sm:leading-[1.04]",
-    verdict: "text-[34px] leading-[1.06] sm:text-[clamp(36px,4.2vw,60px)] sm:leading-[1.05]",
+    lg: "text-display-section",
+    md: "text-display-section",
+    sm: "text-stat sm:text-display-section",
+    verdict: "text-stat sm:text-display-section",
 } as const;
 
 interface ComparisonHeadingProps {
@@ -120,7 +123,7 @@ export function WinnerBadge({
         <span
             data-winner={winner}
             className={cn(
-                "inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1.5 font-mono text-[10.5px] leading-none tracking-[0.1em] whitespace-nowrap uppercase",
+                "inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1.5 font-mono text-tag whitespace-nowrap uppercase",
                 WINNER_BADGE_CLASS[winner],
             )}
         >
@@ -151,7 +154,7 @@ export function SearchMarketLink({
             from="/$lng"
             data-theme="light"
             className={cn(
-                "inline-flex items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-[15px] font-medium text-ink transition-opacity hover:opacity-92",
+                "inline-flex items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-body font-medium text-ink transition-opacity hover:opacity-92",
                 "focus-ring",
                 className,
             )}

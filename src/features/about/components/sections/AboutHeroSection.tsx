@@ -22,11 +22,11 @@ export function AboutHeroSection() {
                 </p>
                 <h1
                     id="about-title"
-                    className="max-w-[1000px] font-serif text-[44px] leading-[1.02] font-normal tracking-[-0.025em] text-balance sm:text-[clamp(46px,6vw,92px)] [&_em]:text-brass-light [&_em]:italic"
+                    className="max-w-[1000px] font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
                 >
                     <Trans i18nKey="aboutPage.hero.title" components={HEADLINE_COMPONENTS} />
                 </h1>
-                <p className="max-w-[760px] text-base leading-[1.55] text-pretty text-ink-secondary sm:text-lead">
+                <p className="max-w-[760px] text-lead text-pretty text-ink-secondary">
                     {t("aboutPage.hero.subtitle")}
                 </p>
                 <OnThisPageNav

@@ -43,7 +43,7 @@ export default function PartnerFinalCtaSection() {
                     from="/$lng"
                     data-theme="light"
                     className={cn(
-                        "inline-flex h-[52px] items-center justify-center gap-2.5 rounded-pill bg-surface px-7 text-[15px] font-medium text-ink transition-opacity hover:opacity-90 sm:h-[54px]",
+                        "inline-flex h-[52px] items-center justify-center gap-2.5 rounded-pill bg-surface px-7 text-body font-medium text-ink transition-opacity hover:opacity-90 sm:h-[54px]",
                         "focus-ring",
                     )}
                 >
@@ -53,7 +53,7 @@ export default function PartnerFinalCtaSection() {
                 <a
                     href={`mailto:${CONTACT_EMAIL}`}
                     className={cn(
-                        "inline-flex h-[52px] items-center justify-center gap-2.5 rounded-pill px-7 text-[15px] text-on-oxblood shadow-[inset_0_0_0_1px_rgba(251,248,242,0.4)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--on-oxblood)] sm:h-[54px]",
+                        "inline-flex h-[52px] items-center justify-center gap-2.5 rounded-pill px-7 text-body text-on-oxblood shadow-[inset_0_0_0_1px_rgba(251,248,242,0.4)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--on-oxblood)] sm:h-[54px]",
                         "focus-ring",
                     )}
                 >

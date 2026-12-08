@@ -1,3 +1,5 @@
+import { useFocusHandoff } from "@/hooks/common/useFocusHandoff.ts";
+import { prefersReducedMotion } from "@/lib/ui/reducedMotion.ts";
 import { ArrowLeft, ArrowRight, ImageIcon, ImageOff, Maximize, ShieldAlert } from "lucide-react";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -16,6 +18,7 @@ import { isRestrictedImage, type ProductImage } from "@/data/internal/product/Pr
 import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
 import { useListingImage } from "@/features/product/catalog/components/ListingImage.tsx";
+import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 
 /** Thumbnails shown in the grid; with more images the last tile opens the lightbox. */
 const MAX_THUMBNAILS = 6;
@@ -236,6 +239,10 @@ export function ProductImageGallery({
     );
 
     const handleSelect = useCallback((index: number) => setCurrentImageIndex(index), []);
+    const handoff = useFocusHandoff({
+        previousDisabled: currentImageIndex === 0,
+        nextDisabled: currentImageIndex === images.length - 1,
+    });
 
     /** Reset index when product changes */
     useEffect(() => {
@@ -247,7 +254,10 @@ export function ProductImageGallery({
         const lightboxJustClosed = prevLightboxOpen.current && !isLightboxOpen;
         prevLightboxOpen.current = isLightboxOpen;
         if (!isLightboxOpen || lightboxJustClosed) {
-            requestAnimationFrame(() => mainCarouselApi?.scrollTo(currentImageIndex));
+            // Under reduced motion the image changes in place instead of sliding.
+            requestAnimationFrame(() =>
+                mainCarouselApi?.scrollTo(currentImageIndex, prefersReducedMotion()),
+            );
         }
     }, [currentImageIndex, isLightboxOpen, mainCarouselApi]);
 
@@ -264,17 +274,25 @@ export function ProductImageGallery({
         };
     }, [mainCarouselApi]);
 
-    /** Arrow keys page through images while the lightbox is closed */
+    /**
+     * Arrow keys also page the images while nothing on the page has focus (the reader has not
+     * tabbed anywhere yet). Focus in a field, the header search or any control keeps its keys;
+     * inside the carousel the Carousel handles them itself.
+     */
     useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (isLightboxOpen || images.length <= 1) return;
-            if (e.key === "ArrowLeft") setCurrentImageIndex((i) => Math.max(0, i - 1));
-            else if (e.key === "ArrowRight") {
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (isLightboxOpen || images.length <= 1 || event.defaultPrevented) return;
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            const active = document.activeElement;
+            if (active && active !== document.body && active !== document.documentElement) return;
+            if (event.key === "ArrowLeft") {
+                setCurrentImageIndex((i) => Math.max(0, i - 1));
+            } else if (event.key === "ArrowRight") {
                 setCurrentImageIndex((i) => Math.min(images.length - 1, i + 1));
             }
         };
-        globalThis.addEventListener("keydown", handleKeyDown);
-        return () => globalThis.removeEventListener("keydown", handleKeyDown);
+        document.addEventListener("keydown", handleKeyDown);
+        return () => document.removeEventListener("keydown", handleKeyDown);
     }, [images.length, isLightboxOpen]);
 
     if (images.length === 0) {
@@ -340,9 +358,11 @@ export function ProductImageGallery({
         <>
             <div className="flex min-w-0 flex-col gap-3">
                 <div className="group relative aspect-[4/5] overflow-hidden bg-image-ground max-sm:-mx-(--page-gutter) sm:rounded-figure">
+                    {/* Arrow keys page the images while focus is in the carousel (Carousel handles them). */}
                     <Carousel
                         setApi={setMainCarouselApi}
                         opts={{ loop: false }}
+                        aria-label={t("product.gallery.label")}
                         className="size-full"
                     >
                         <CarouselContent className="ml-0 h-full" viewportClassName="m-0 p-0">
@@ -367,6 +387,7 @@ export function ProductImageGallery({
                     {hasMany && (
                         <>
                             <button
+                                {...handoff.previous}
                                 type="button"
                                 aria-label={t("product.previousImage")}
                                 disabled={currentImageIndex === 0}
@@ -383,6 +404,7 @@ export function ProductImageGallery({
                                 />
                             </button>
                             <button
+                                {...handoff.next}
                                 type="button"
                                 aria-label={t("product.nextImage")}
                                 disabled={currentImageIndex === images.length - 1}
@@ -403,7 +425,7 @@ export function ProductImageGallery({
                             <span
                                 aria-hidden="true"
                                 data-testid="gallery-counter"
-                                className="absolute bottom-4 left-4 rounded-sm bg-chip-on-image px-2 py-[5px] font-mono text-tag tracking-[0.14em] text-[#170D0E]"
+                                className="absolute bottom-4 left-4 rounded-sm bg-chip-on-image px-2 py-[5px] font-mono text-tag text-[#170D0E]"
                             >
                                 {pad(currentImageIndex + 1)} / {pad(images.length)}
                             </span>
@@ -434,7 +456,8 @@ export function ProductImageGallery({
                         <div
                             role="group"
                             aria-label={t("product.gallery.chooseImage")}
-                            className="-mx-(--page-gutter) flex gap-2 overflow-x-auto px-(--page-gutter) pt-1 pb-1 [scrollbar-width:none] sm:hidden"
+                            ref={observeScrollFade}
+                            className="-mx-(--page-gutter) flex scroll-fade-x gap-2 overflow-x-auto overscroll-x-contain px-(--page-gutter) pt-1 pb-1 [scrollbar-width:none] sm:hidden"
                         >
                             {images.map((img, idx) => (
                                 <Thumbnail
@@ -479,7 +502,7 @@ export function ProductImageGallery({
                                             )}
                                         <span
                                             aria-hidden="true"
-                                            className="absolute inset-0 flex items-center justify-center bg-[rgba(23,13,14,0.62)] font-serif text-[22px] text-[#F4EEE3]"
+                                            className="absolute inset-0 flex items-center justify-center bg-[rgba(23,13,14,0.62)] font-serif text-question text-[#F4EEE3]"
                                         >
                                             +{images.length - lastTileIndex}
                                         </span>

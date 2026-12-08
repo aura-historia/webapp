@@ -107,7 +107,7 @@ export function AdminUserProfileForm({ account }: { readonly account: AdminUserA
                     className="mt-0.5"
                     {...form.register("showUnassessedOrSensitiveContent")}
                 />
-                <span className="text-sm font-medium">
+                <span className="text-body-sm font-medium">
                     {t("adminUsers.fields.showUnassessedOrSensitiveContent")}
                 </span>
             </label>

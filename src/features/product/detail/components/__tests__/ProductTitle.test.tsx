@@ -36,7 +36,7 @@ describe("ProductTitle", () => {
         render(<ProductTitle title="Louis XV dressing table" />);
 
         const heading = screen.getByRole("heading", { level: 1, name: "Louis XV dressing table" });
-        expect(heading).toHaveClass("sm:text-[clamp(34px,3.2vw,46px)]");
+        expect(heading).toHaveClass("text-title-lg");
         expect(heading).not.toHaveClass("line-clamp-4");
         expect(screen.queryByRole("button")).not.toBeInTheDocument();
     });
@@ -45,7 +45,7 @@ describe("ProductTitle", () => {
         render(<ProductTitle title={titleOf(150)} />);
 
         const heading = screen.getByRole("heading", { level: 1 });
-        expect(heading).toHaveClass("sm:text-[clamp(26px,2.1vw,30px)]");
+        expect(heading).toHaveClass("sm:text-title-md");
         expect(heading).not.toHaveClass("line-clamp-4");
         expect(screen.queryByRole("button")).not.toBeInTheDocument();
     });

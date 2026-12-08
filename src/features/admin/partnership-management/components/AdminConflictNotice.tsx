@@ -16,7 +16,7 @@ export function AdminConflictNotice({
         <p
             role="alert"
             className={cn(
-                "flex gap-2.5 rounded-md px-3.5 py-3 text-sm leading-normal shadow-[inset_0_0_0_1.5px_var(--brass)]",
+                "flex gap-2.5 rounded-md px-3.5 py-3 text-body-sm shadow-[inset_0_0_0_1.5px_var(--brass)]",
                 className,
             )}
         >

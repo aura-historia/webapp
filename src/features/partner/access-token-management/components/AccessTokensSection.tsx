@@ -98,7 +98,7 @@ export function AccessTokensSection({
     ) => (
         <section aria-labelledby={id} className="flex flex-col gap-3">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-                <h3 id={id} className="text-[15px] font-medium">
+                <h3 id={id} className="text-body font-medium">
                     {title}
                 </h3>
                 <span className="font-mono text-label text-ink-muted uppercase">{count}</span>
@@ -246,7 +246,7 @@ export function AccessTokensSection({
                                 <div className="flex max-w-[520px] flex-col gap-1">
                                     <h3
                                         id="partner-access-tokens-delete-all"
-                                        className="text-[15px] font-medium"
+                                        className="text-body font-medium"
                                     >
                                         {t("partnerAccessTokens.deleteAll.heading")}
                                     </h3>
@@ -405,7 +405,7 @@ function CredentialSection({
                     <h2 id={id} className={SECTION_HEADING_CLASS}>
                         <Trans i18nKey={titleKey} components={HEADLINE_COMPONENTS} />
                     </h2>
-                    {lead && <p className="text-sm leading-[1.6] text-ink-secondary">{lead}</p>}
+                    {lead && <p className="text-body-sm text-ink-secondary">{lead}</p>}
                 </div>
                 {aside}
             </div>
@@ -433,8 +433,8 @@ function SectionEmptyState({
                 <Icon className="size-[18px]" strokeWidth={1.7} />
             </span>
             <div className="flex flex-col gap-1">
-                <p className="text-[15px] font-medium">{title}</p>
-                <p className="text-sm leading-[1.55] text-ink-secondary">{description}</p>
+                <p className="text-body font-medium">{title}</p>
+                <p className="text-body-sm text-ink-secondary">{description}</p>
             </div>
         </div>
     );

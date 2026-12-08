@@ -250,7 +250,7 @@ function Section({
                 <h2 id={titleId} className={SECTION_TITLE_CLASS}>
                     {title}
                 </h2>
-                {lead && <p className="text-sm leading-[1.55] text-ink-secondary">{lead}</p>}
+                {lead && <p className="text-body-sm text-ink-secondary">{lead}</p>}
             </div>
             {children}
         </section>
@@ -366,13 +366,13 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
                         <div className="flex min-w-0 flex-1 flex-col gap-2">
                             <p
                                 id="content-notice-summary-title"
-                                className="text-[15px] leading-[1.4] font-semibold"
+                                className="text-body font-semibold"
                             >
                                 {serverRejected
                                     ? t("contentNotice.summary.serverTitle")
                                     : t("contentNotice.summary.title", { count: items.length })}
                             </p>
-                            <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm leading-normal">
+                            <ul className="m-0 flex list-none flex-col gap-1 p-0 text-body-sm">
                                 {items.map((item) => (
                                     <li key={item.id}>
                                         <a
@@ -473,7 +473,7 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
                                 )}
                             </button>
                         ) : (
-                            <output className="block text-meta leading-normal text-ink-muted">
+                            <output className="block text-meta text-ink-muted">
                                 {t("contentNotice.urls.limit", { max: MAX_ADDITIONAL_URLS })}
                             </output>
                         )}
@@ -556,7 +556,7 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
                             <span
                                 id={`${FIELD_IDS.explanation}-count`}
                                 className={cn(
-                                    "font-mono text-[11px] tracking-[0.06em]",
+                                    "font-mono text-label",
                                     explanationLength > MAX_EXPLANATION_LENGTH
                                         ? "text-oxblood"
                                         : "text-ink-muted",
@@ -627,7 +627,7 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
                             {t("contentNotice.contact.prefilled")}
                         </p>
                     )}
-                    <p className="text-meta leading-[1.6] text-ink-secondary">
+                    <p className="text-meta text-ink-secondary">
                         <Trans
                             i18nKey="contentNotice.contact.privacy"
                             components={{
@@ -674,7 +674,7 @@ export function ContentNoticeForm({ target, onSubmitted, onTargetGone }: Content
                             >
                                 <AlertCircle className="size-3.5" strokeWidth={2.4} />
                             </span>
-                            <div className="flex flex-col gap-1.5 text-sm leading-[1.55] text-ink-secondary">
+                            <div className="flex flex-col gap-1.5 text-body-sm text-ink-secondary">
                                 <p className="font-semibold text-ink">
                                     {t(`contentNotice.alerts.${failure}.title`)}
                                 </p>
@@ -727,14 +727,14 @@ function OptionCard({
             <Radio value={value} {...field} aria-describedby={descriptionId} className="mt-px" />
             <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span
-                    className={cn("leading-[1.35] font-medium", large ? "text-[15px]" : "text-sm")}
+                    className={cn(
+                        "leading-[1.35] font-medium",
+                        large ? "text-body" : "text-body-sm",
+                    )}
                 >
                     {label}
                 </span>
-                <span
-                    id={descriptionId}
-                    className={cn("leading-normal text-ink-muted", large ? "text-meta" : "text-xs")}
-                >
+                <span id={descriptionId} className="text-meta text-ink-muted">
                     {description}
                 </span>
             </span>

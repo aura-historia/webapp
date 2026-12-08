@@ -46,7 +46,7 @@ export function ContentNoticeTargetCard({
                     {listing ? (
                         <ImageIcon className="size-[22px]" strokeWidth={1.5} />
                     ) : (
-                        <span className="font-serif text-[28px] leading-none text-ink-secondary">
+                        <span className="font-serif text-title-md text-ink-secondary">
                             {target.providerName.charAt(0)}
                         </span>
                     )}
@@ -64,14 +64,12 @@ export function ContentNoticeTargetCard({
                                 : "contentNotice.target.provider",
                         )}
                     </span>
-                    <p className="font-serif text-lg leading-[1.2] tracking-[-0.01em] break-words sm:text-xl">
-                        {title}
-                    </p>
+                    <p className="font-serif text-object-title break-words">{title}</p>
                     <p className="text-meta text-ink-secondary">
                         {listing ? `${target.providerName} · ${status}` : status}
                     </p>
                 </div>
-                <span className="inline-flex h-[26px] shrink-0 items-center gap-1.5 self-start rounded-sm bg-surface-sunken px-2.5 text-xs text-ink-secondary">
+                <span className="inline-flex h-[26px] shrink-0 items-center gap-1.5 self-start rounded-sm bg-surface-sunken px-2.5 text-meta text-ink-secondary">
                     <Lock aria-hidden="true" className="size-3" strokeWidth={2} />
                     {t("contentNotice.target.prefilled")}
                 </span>
@@ -104,7 +102,7 @@ export function ContentNoticeTargetCard({
                     </div>
                 </fieldset>
             ) : (
-                <p className="flex gap-2 text-meta leading-[1.55] text-ink-secondary">
+                <p className="flex gap-2 text-meta text-ink-secondary">
                     <Info
                         aria-hidden="true"
                         className="mt-px size-4 shrink-0 text-ink-muted"
@@ -137,8 +135,8 @@ function ScopeOption({
         <label className={OPTION_CARD_CLASS}>
             <Radio value={value} {...field} aria-describedby={descriptionId} className="mt-px" />
             <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="text-sm leading-[1.375] font-medium">{label}</span>
-                <span id={descriptionId} className="text-xs leading-normal text-ink-muted">
+                <span className="text-body-sm font-medium">{label}</span>
+                <span id={descriptionId} className="text-meta text-ink-muted">
                     {description}
                 </span>
             </span>

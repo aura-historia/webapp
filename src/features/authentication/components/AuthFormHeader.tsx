@@ -32,7 +32,7 @@ export function AuthFormHeader({ eyebrow, titleKey, lead }: AuthFormHeaderProps)
             <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="scroll-mt-24 outline-none font-serif text-[38px] leading-[1.04] font-normal tracking-[-0.02em] text-ink sm:text-[46px] [&_em]:italic"
+                className="outline-none font-serif text-display-section font-normal text-ink [&_em]:italic"
             >
                 <Trans i18nKey={titleKey} components={HEADLINE_COMPONENTS} />
             </h1>

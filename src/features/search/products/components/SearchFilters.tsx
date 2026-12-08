@@ -155,7 +155,7 @@ export function SearchFilters({
                             type="button"
                             onClick={handleResetAll}
                             className={cn(
-                                "min-h-12 shrink-0 cursor-pointer rounded-pill px-[18px] py-2 text-button leading-tight text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
+                                "min-h-12 shrink-0 cursor-pointer rounded-pill px-[18px] py-2 text-button text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
                                 "focus-ring",
                             )}
                         >
@@ -165,7 +165,7 @@ export function SearchFilters({
                             type="button"
                             onClick={onShowResults}
                             className={cn(
-                                "min-h-12 min-w-0 flex-1 cursor-pointer rounded-pill bg-ink px-[18px] py-2 text-button leading-tight text-surface",
+                                "min-h-12 min-w-0 flex-1 cursor-pointer rounded-pill bg-ink px-[18px] py-2 text-button text-surface",
                                 "focus-ring",
                             )}
                         >

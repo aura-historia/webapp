@@ -214,19 +214,19 @@ function LocationSummary({
             </span>
             {location ? (
                 <>
-                    <p className="font-serif text-[19px] leading-[1.25] break-words">
-                        {location.label}
-                    </p>
+                    <p className="font-serif text-object-title break-words">{location.label}</p>
                     <p className="text-meta break-words text-ink-secondary">
                         {formatPartyLocationPlace(location, i18n.language, t)}
                     </p>
                 </>
             ) : (
                 <>
-                    <p className="text-sm text-ink-secondary">
+                    <p className="text-body-sm text-ink-secondary">
                         {t(`partnerListingSources.defaultLocation.locationUnavailable`)}
                     </p>
-                    <code className="font-mono text-xs break-all text-ink-muted">{locationId}</code>
+                    <code className="font-mono text-meta break-all text-ink-muted">
+                        {locationId}
+                    </code>
                 </>
             )}
         </div>
@@ -237,7 +237,7 @@ function AccessEnded({ onDone }: { readonly onDone: () => void }) {
     const { t } = useTranslation();
     return (
         <div role="alert" className="flex flex-col items-start gap-3">
-            <h3 className="font-serif text-2xl leading-[1.15] font-normal [&_em]:italic">
+            <h3 className="font-serif text-title-sm font-normal [&_em]:italic">
                 <Trans
                     i18nKey={`partnerListingSources.defaultLocation.accessEndedHeading`}
                     components={{ em: <em /> }}
@@ -272,7 +272,7 @@ function StaleBlock({
             role="alert"
             className="flex flex-col gap-3 rounded-md bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--brass)]"
         >
-            <p className="flex gap-2.5 text-sm leading-normal">
+            <p className="flex gap-2.5 text-body-sm">
                 <StatusDot tone="brass" className="mt-1.5" />
                 {message}
             </p>
@@ -636,7 +636,7 @@ function ClearConfirmation({
                     retired={retired}
                 />
             )}
-            <p className="rounded-md px-3.5 py-3 text-sm leading-normal shadow-[inset_0_0_0_1.5px_var(--oxblood)]">
+            <p className="rounded-md px-3.5 py-3 text-body-sm shadow-[inset_0_0_0_1.5px_var(--oxblood)]">
                 {t(
                     `partnerListingSources.defaultLocation.dialog.${retired ? "clearRetiredBody" : "clearBody"}`,
                 )}
@@ -721,7 +721,10 @@ function StatementFields({
                                 className="mt-0.5"
                             />
                             <div className="flex flex-col gap-1">
-                                <label htmlFor={id} className="cursor-pointer text-sm font-medium">
+                                <label
+                                    htmlFor={id}
+                                    className="cursor-pointer text-body-sm font-medium"
+                                >
                                     {t(`partnerListingSources.defaultLocation.dialog.${key}Label`)}
                                 </label>
                                 <span
@@ -765,7 +768,7 @@ function StatementFields({
                                         )}
                                     </p>
                                 )}
-                                <p id={helpId} className="text-xs text-ink-muted">
+                                <p id={helpId} className="text-meta text-ink-muted">
                                     {t(`partnerListingSources.defaultLocation.dialog.${key}Help`)}
                                 </p>
                             </div>
@@ -774,7 +777,7 @@ function StatementFields({
                 );
             })}
             {business && !inventory && (
-                <output className="flex gap-2.5 rounded-md px-3.5 py-3 text-meta leading-normal shadow-[inset_0_0_0_1px_var(--line-strong)]">
+                <output className="flex gap-2.5 rounded-md px-3.5 py-3 text-meta shadow-[inset_0_0_0_1px_var(--line-strong)]">
                     <Info
                         aria-hidden="true"
                         className="mt-0.5 size-[15px] shrink-0 text-brass-ink"
@@ -784,7 +787,7 @@ function StatementFields({
                 </output>
             )}
             {!business && !inventory && (
-                <output className="rounded-md bg-surface-sunken px-3.5 py-3 text-meta leading-normal text-ink-secondary block">
+                <output className="rounded-md bg-surface-sunken px-3.5 py-3 text-meta text-ink-secondary block">
                     {t(`partnerListingSources.defaultLocation.dialog.neither`)}
                 </output>
             )}

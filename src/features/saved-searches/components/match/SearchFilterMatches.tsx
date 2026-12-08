@@ -134,7 +134,7 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                 <div className="flex max-w-[620px] flex-col gap-3">
                     <h2
                         id="search-filter-matches"
-                        className={cn(SECTION_HEADING_CLASS, "text-[26px] sm:text-[30px]")}
+                        className={cn(SECTION_HEADING_CLASS, "text-title-md")}
                     >
                         <Trans
                             i18nKey="searchFilters.matchesHeading"

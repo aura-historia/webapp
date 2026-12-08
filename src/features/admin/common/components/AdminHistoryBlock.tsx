@@ -436,7 +436,7 @@ function RunStrip<Figures>({
                     />
                 ))}
             </span>
-            <span className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-secondary">
+            <span className="flex flex-wrap gap-x-4 gap-y-1.5 text-meta text-ink-secondary">
                 {(["COMPLETED", "RUNNING", "INTERRUPTED", "NONE"] as const).map((tone) => (
                     <span key={tone} className="inline-flex items-center gap-1.5">
                         <span
@@ -563,7 +563,7 @@ function HistoryChart<Figures>({
                 </span>
                 <span
                     className={cn(
-                        "font-serif text-2xl leading-[1.1] tabular-nums lining-nums",
+                        "font-serif text-title-sm tabular-nums lining-nums",
                         current.point.value === undefined && "text-ink-muted",
                     )}
                 >
@@ -579,7 +579,7 @@ function HistoryChart<Figures>({
                     {ticks.map((tick) => (
                         <span
                             key={tick}
-                            className="absolute right-0 -translate-y-1/2 font-mono text-[10px] whitespace-nowrap text-ink-muted tabular-nums"
+                            className="absolute right-0 -translate-y-1/2 font-mono text-meta whitespace-nowrap text-ink-muted tabular-nums"
                             style={{ top: `${y(tick)}%` }}
                         >
                             {f.axis(figure.kind, tick, scale.step)}
@@ -622,7 +622,7 @@ function HistoryChart<Figures>({
                                 style={{ left: `${gap.start * slot}%`, width: `${width}%` }}
                             >
                                 {/* Only where the band is wide enough for the whole word. */}
-                                <span className="hidden font-mono text-[9px] tracking-[0.12em] whitespace-nowrap text-ink-muted uppercase @min-[6.5rem]:inline">
+                                <span className="hidden font-mono text-legend whitespace-nowrap text-ink-muted uppercase @min-[6.5rem]:inline">
                                     {t("adminStatistics.history.notRecorded")}
                                 </span>
                             </span>
@@ -704,7 +704,7 @@ function HistoryChart<Figures>({
                         <span
                             key={index}
                             className={cn(
-                                "absolute top-2 font-mono text-[10px] tracking-[0.08em] whitespace-nowrap text-ink-muted uppercase",
+                                "absolute top-2 font-mono text-tag whitespace-nowrap text-ink-muted uppercase",
                                 axisLabelShift(position, labels.length),
                                 // Phones keep the first, middle and last label.
                                 position !== 0 &&
@@ -722,7 +722,7 @@ function HistoryChart<Figures>({
                     <>
                         <span />
                         <div className="flex flex-col gap-1.5 pt-2">
-                            <span className="font-mono text-[9px] tracking-[0.1em] text-ink-muted uppercase">
+                            <span className="font-mono text-tag text-ink-muted uppercase">
                                 {t("adminStatistics.history.runs.label")}
                             </span>
                             <RunStrip history={history} status={figure.runStatus} />
@@ -730,7 +730,7 @@ function HistoryChart<Figures>({
                     </>
                 )}
             </div>
-            <p className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-ink-secondary">
+            <p className="flex flex-wrap gap-x-5 gap-y-1.5 text-meta text-ink-secondary">
                 <span className="inline-flex items-center gap-2">
                     <span
                         aria-hidden="true"
@@ -844,11 +844,11 @@ function HistoryTable<Figures>({
                             <tr key={period.start} className={cn(missing && "text-ink-muted")}>
                                 <th
                                     scope="row"
-                                    className="border-b border-line-subtle py-2.5 text-left text-sm font-normal"
+                                    className="border-b border-line-subtle py-2.5 text-left text-body-sm font-normal"
                                 >
                                     {periodLabel(period, group, f, t)}
                                 </th>
-                                <td className="border-b border-line-subtle py-2.5 text-right font-serif text-[17px] tabular-nums lining-nums">
+                                <td className="border-b border-line-subtle py-2.5 text-right font-serif text-object-title-sm tabular-nums lining-nums">
                                     {f.value(figure.kind, point.value)}
                                 </td>
                                 <td className="border-b border-line-subtle py-2.5 pl-4 text-right text-meta text-ink-secondary">
@@ -982,7 +982,7 @@ export function AdminHistoryBlock<Figures>({
             <section
                 id="history"
                 aria-labelledby={titleId}
-                className="flex min-w-0 scroll-mt-28 flex-col gap-5"
+                className="flex min-w-0 scroll-mt-16 lg:scroll-mt-0 flex-col gap-5"
             >
                 {header}
                 <AdminStatisticsNotice tone="dashed" title={t("adminStatistics.history.empty")}>
@@ -1092,10 +1092,10 @@ export function AdminHistoryBlock<Figures>({
             id="history"
             aria-labelledby={titleId}
             aria-busy={state.kind === "loading"}
-            className="flex min-w-0 scroll-mt-28 flex-col gap-5"
+            className="flex min-w-0 scroll-mt-16 lg:scroll-mt-0 flex-col gap-5"
         >
             {header}
-            <output className="-mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] tracking-[0.1em] text-ink-muted uppercase">
+            <output className="-mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-label text-ink-muted uppercase">
                 <span>
                     {f.day(history.from)} – {f.day(history.to)}
                 </span>
@@ -1107,10 +1107,7 @@ export function AdminHistoryBlock<Figures>({
                 </span>
                 {state.kind === "loading" && (
                     <span className="inline-flex items-center gap-2 text-ink-secondary">
-                        <LoaderCircle
-                            aria-hidden="true"
-                            className="size-3 animate-spin motion-reduce:animate-none"
-                        />
+                        <LoaderCircle aria-hidden="true" className="size-3 animate-spin" />
                         {t("adminStatistics.history.loadingRange", { count: state.range })}
                     </span>
                 )}
@@ -1120,7 +1117,7 @@ export function AdminHistoryBlock<Figures>({
                     role="alert"
                     className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface-sunken py-3 pr-3 pl-4"
                 >
-                    <span className="flex items-center gap-2.5 text-sm">
+                    <span className="flex items-center gap-2.5 text-body-sm">
                         <StatusDot tone="brass" />
                         {t("adminStatistics.history.rangeFailed", {
                             count: state.range,
@@ -1138,11 +1135,11 @@ export function AdminHistoryBlock<Figures>({
                 </div>
             )}
             {first.day !== history.from && (
-                <p className="flex items-start gap-3 rounded-md bg-surface-sunken px-4 py-3 text-sm">
+                <p className="flex items-start gap-3 rounded-md bg-surface-sunken px-4 py-3 text-body-sm">
                     <StatusDot tone="dashed" className="mt-1.5" />
                     <span className="flex flex-col gap-1">
                         {t("adminStatistics.history.leadingGap", { day: f.day(first.day) })}
-                        <span className="text-xs leading-normal text-ink-muted">
+                        <span className="text-meta text-ink-muted">
                             {t("adminStatistics.history.leadingGapNote")}
                         </span>
                     </span>
@@ -1193,7 +1190,7 @@ export function AdminHistoryBlock<Figures>({
                                         {entry.label}
                                         {pressed && <StatusDot tone="oxblood" size="sm" />}
                                     </span>
-                                    <span className="font-serif text-2xl leading-none tracking-[-0.02em] tabular-nums lining-nums md:text-[30px]">
+                                    <span className="font-serif text-title-sm tabular-nums lining-nums md:text-title-md">
                                         {value}
                                     </span>
                                     <AdminSparkline
@@ -1203,7 +1200,7 @@ export function AdminHistoryBlock<Figures>({
                                         className={pressed ? "text-ink" : "text-ink-secondary"}
                                     />
                                     {detail && (
-                                        <span className="text-meta leading-[1.45] text-ink-secondary">
+                                        <span className="text-meta text-ink-secondary">
                                             {detail}
                                         </span>
                                     )}
@@ -1224,7 +1221,7 @@ export function AdminHistoryBlock<Figures>({
                         <div className="flex min-w-0 flex-col gap-1.5">
                             <h3
                                 id="admin-statistics-history-figure"
-                                className="font-serif text-[22px] leading-[1.2] font-normal"
+                                className="font-serif text-question font-normal"
                             >
                                 {figure.title}
                             </h3>
@@ -1282,7 +1279,7 @@ export function AdminHistoryBlock<Figures>({
                                         key={row.part.id}
                                         className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-4 border-b border-line-subtle py-2.5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto_auto]"
                                     >
-                                        <dt className="min-w-0 text-sm">{row.part.label}</dt>
+                                        <dt className="min-w-0 text-body-sm">{row.part.label}</dt>
                                         <dd className="hidden text-ink md:block">
                                             <AdminSparkline
                                                 kind={row.kind}
@@ -1295,11 +1292,11 @@ export function AdminHistoryBlock<Figures>({
                                         </dd>
                                         <dd className="inline-flex items-baseline justify-end gap-2.5">
                                             {row.share && (
-                                                <span className="font-mono text-[11px] text-ink-muted uppercase">
+                                                <span className="font-mono text-label text-ink-muted uppercase">
                                                     {row.share}
                                                 </span>
                                             )}
-                                            <span className="font-serif text-lg tabular-nums lining-nums">
+                                            <span className="font-serif text-object-title tabular-nums lining-nums">
                                                 {row.value}
                                             </span>
                                         </dd>
@@ -1308,9 +1305,7 @@ export function AdminHistoryBlock<Figures>({
                             </dl>
                         </div>
                     )}
-                    {figure.note && (
-                        <p className="text-xs leading-normal text-ink-muted">{figure.note}</p>
-                    )}
+                    {figure.note && <p className="text-meta text-ink-muted">{figure.note}</p>}
                 </section>
             </div>
         </section>

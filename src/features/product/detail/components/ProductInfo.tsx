@@ -160,7 +160,7 @@ export function ProductInfo({
                         params={(current) => ({ ...current, filterId: matchedFilterId })}
                         from="/$lng"
                         className={cn(
-                            "group flex items-center gap-3 rounded-lg bg-surface-sunken px-3.5 py-3 text-body-sm leading-[1.45] text-ink-secondary",
+                            "group flex items-center gap-3 rounded-lg bg-surface-sunken px-3.5 py-3 text-body-sm text-ink-secondary",
                             "focus-ring",
                         )}
                     >
@@ -196,8 +196,8 @@ export function ProductInfo({
                                     "font-serif leading-none font-normal tracking-[-0.02em]",
                                     price.unknown ? "text-ink-muted" : "text-ink",
                                     price.unknown || price.primary.length > 14
-                                        ? "text-[30px]"
-                                        : "text-[38px] sm:text-[44px]",
+                                        ? "text-title-md"
+                                        : "text-title-lg",
                                 )}
                             >
                                 {price.primary}
@@ -212,7 +212,7 @@ export function ProductInfo({
                     {price.estimate && (
                         <div className="flex items-baseline justify-between gap-3 border-y border-line-subtle py-3">
                             <span className={MONO_LABEL_CLASS}>{t("product.estimate.label")}</span>
-                            <span className="font-serif text-[20px] leading-[1.2] text-ink">
+                            <span className="font-serif text-object-title text-ink">
                                 {price.estimate}
                             </span>
                         </div>

@@ -9,9 +9,9 @@ import {
 import { cn } from "@/lib/utils.ts";
 
 const SIZE_CLASS: Record<ProductTitleSize, string> = {
-    short: "text-[32px] leading-[1.1] tracking-[-0.02em] sm:text-[clamp(34px,3.2vw,46px)] sm:leading-[1.08]",
-    medium: "text-[28px] leading-[1.12] tracking-[-0.015em] sm:text-[clamp(30px,2.6vw,38px)] sm:leading-[1.1]",
-    long: "text-[24px] leading-[1.18] tracking-[-0.01em] sm:text-[clamp(26px,2.1vw,30px)] sm:leading-[1.15]",
+    short: "text-title-lg",
+    medium: "text-title-md sm:text-stat",
+    long: "text-title-sm sm:text-title-md",
 };
 
 /**

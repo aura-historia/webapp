@@ -157,7 +157,7 @@ function DialogContent({
     if (error) {
         return (
             <div className="flex flex-wrap items-center justify-between gap-3.5">
-                <AdminErrorLine message={error.message} className="text-sm" />
+                <AdminErrorLine message={error.message} className="text-body-sm" />
                 <Button onClick={onRetry} variant="secondary" size="sm">
                     <span className="text-box-cap">{t("adminCommon.retry")}</span>
                 </Button>
@@ -255,7 +255,7 @@ function KeyValueRows({
                     )}
                 >
                     <dt className="text-meta text-ink-secondary">{row.label}</dt>
-                    <dd className="min-w-0 text-sm break-words">{row.value}</dd>
+                    <dd className="min-w-0 text-body-sm break-words">{row.value}</dd>
                 </div>
             ))}
         </dl>
@@ -277,7 +277,7 @@ function Section({
     return (
         <section aria-labelledby={titleId} className="flex flex-col gap-3">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h3 id={titleId} className={cn(ADMIN_SECTION_TITLE_CLASS, "text-[22px]")}>
+                <h3 id={titleId} className={cn(ADMIN_SECTION_TITLE_CLASS, "text-question")}>
                     {title}
                 </h3>
                 {action}
@@ -289,7 +289,7 @@ function Section({
 
 function ExternalLink({ href, children }: { readonly href: string; readonly children: ReactNode }) {
     const safe = safeExternalUrl(href);
-    if (!safe) return <span className="font-mono text-xs break-all">{children}</span>;
+    if (!safe) return <span className="font-mono text-meta break-all">{children}</span>;
     return (
         <a
             href={safe}
@@ -297,7 +297,7 @@ function ExternalLink({ href, children }: { readonly href: string; readonly chil
             rel="noopener noreferrer nofollow"
             className={cn(
                 TEXT_LINK_CLASS,
-                "inline-flex min-h-7 items-center gap-1.5 font-mono text-xs break-all",
+                "inline-flex min-h-7 items-center gap-1.5 font-mono text-meta break-all",
             )}
         >
             <span className="min-w-0 break-all">{children}</span>
@@ -335,10 +335,10 @@ function CompareColumn({ title, rows }: { readonly title: string; readonly rows:
                         key={row.key}
                         className="flex min-w-0 flex-col gap-[3px] border-t border-line-subtle py-[9px]"
                     >
-                        <dt className="text-xs text-ink-secondary">{row.label}</dt>
+                        <dt className="text-meta text-ink-secondary">{row.label}</dt>
                         <dd
                             className={cn(
-                                "flex min-w-0 flex-wrap items-center gap-1.5 text-sm break-words",
+                                "flex min-w-0 flex-wrap items-center gap-1.5 text-body-sm break-words",
                                 row.muted && "text-ink-muted",
                             )}
                         >
@@ -660,7 +660,7 @@ function ReportedContentSection({
 function AnonymousNotice() {
     const { t } = useTranslation();
     return (
-        <p className="flex items-start gap-2.5 rounded-md bg-surface-sunken px-4 py-3.5 text-sm leading-normal">
+        <p className="flex items-start gap-2.5 rounded-md bg-surface-sunken px-4 py-3.5 text-body-sm">
             <EyeOff
                 aria-hidden="true"
                 className="mt-0.5 size-[17px] shrink-0 text-ink-muted"
@@ -779,7 +779,7 @@ function receiptValue(notice: AdminContentNotice, t: Translate, language: string
             <StatusMark tone={presentation.tone} label={t(presentation.key)} />
             <span
                 className={cn(
-                    "text-meta leading-normal",
+                    "text-meta",
                     receipt.status === "FAILED" ? "text-oxblood" : "text-ink-secondary",
                 )}
             >

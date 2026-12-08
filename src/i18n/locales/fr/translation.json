@@ -141,8 +141,8 @@
       "title": "Tableau de bord partenaire | Aura Historia"
     },
     "aiAgents": {
-      "title": "Aura Historia dans Claude, ChatGPT et d’autres assistants IA",
-      "description": "Connectez Aura Historia à Claude ou ChatGPT et recherchez art et antiquités avec vos propres mots, avec ou sans compte. Les applications pour Gemini, Grok et Muse arrivent bientôt."
+      "title": "Aura Historia dans Claude, ChatGPT, Muse et d’autres assistants IA",
+      "description": "Ajoutez Aura Historia à Claude, ChatGPT ou Muse et recherchez art et antiquités avec vos propres mots, avec ou sans compte. Les applications pour Gemini et Grok arrivent bientôt."
     },
     "contentNotice": {
       "title": "Demander le retrait ou signaler un contenu",
@@ -1061,6 +1061,7 @@
     },
     "withdrawnHint": "Cette annonce a été retirée par sa source.",
     "gallery": {
+      "label": "Images",
       "openImage": "Ouvrir l’image {{index}} sur {{count}} en plein écran",
       "imageAlt": "{{title}}, image {{index}}",
       "showImage": "Afficher l’image {{index}}",
@@ -1331,7 +1332,11 @@
             },
             "watching": "En veille · <strong>1 nouveau résultat</strong> aujourd’hui"
           }
-        }
+        },
+        "pause": "Pause",
+        "play": "Lecture",
+        "pauseLabel": "Pause de la démo",
+        "playLabel": "Lecture de la démo"
       },
       "languages": {
         "kicker": "Toutes les langues",
@@ -1588,8 +1593,9 @@
         "detail": "Nous exploitons un serveur MCP public (Model Context Protocol, un standard ouvert que les outils d’IA utilisent pour lire des données) et une API REST. Vous n’avez rien à installer ni à exploiter."
       },
       "apps": {
-        "label": "En développement · Nos apps pour assistants d’IA",
-        "intro": "Nous développons des apps Aura Historia pour ces assistants, afin que chacun puisse chercher dans le catalogue, vos annonces comprises, là où il pose sa question.",
+        "label": "Nos apps pour assistants d’IA",
+        "intro": "Avec nos apps Aura Historia, chacun cherche dans le catalogue, vos annonces comprises, directement dans l’assistant qu’il interroge. Chaque app figure dans l’annuaire de l’assistant une fois examinée par l’entreprise qui le propose.",
+        "available": "Disponible",
         "status": "En développement",
         "google": "Recherche Google et Gemini"
       },
@@ -5891,7 +5897,8 @@
     },
     "detail": {
       "title": "Compte utilisateur",
-      "copyId": "Copier l’ID utilisateur"
+      "copyId": "Copier l’ID utilisateur",
+      "savedSearches": "Recherches enregistrées"
     },
     "delete": {
       "title": "Supprimer le compte",
@@ -6646,8 +6653,8 @@
     "hero": {
       "eyebrow": "Agents IA",
       "title": "Explorez le marché depuis <em>votre assistant IA.</em>",
-      "subtitle": "Connectez Aura Historia à Claude ou ChatGPT, puis posez vos questions avec vos propres mots. Votre assistant cherche pour vous chez les marchands et les maisons de ventes, et vous montre ce qui est proposé aujourd’hui.",
-      "addressLabel": "Adresse à coller dans votre assistant",
+      "subtitle": "Ajoutez Aura Historia à Claude, ChatGPT ou Muse, puis posez vos questions avec vos propres mots. Votre assistant cherche pour vous chez les marchands et les maisons de ventes, et vous montre ce qui est proposé aujourd’hui.",
+      "addressLabel": "Adresse du serveur pour les autres assistants",
       "noAccount": "La recherche ne demande aucun compte. Connectez-vous seulement si vous voulez que votre assistant utilise votre liste de surveillance, vos alertes de recherche ou vos notifications.",
       "navLabel": "Sur cette page",
       "nav": {
@@ -6701,12 +6708,13 @@
     "connect": {
       "eyebrow": "Connecter",
       "title": "Connecté <em>en quelques étapes.</em>",
-      "description": "Choisissez votre assistant. Claude et ChatGPT fonctionnent dès aujourd’hui avec l’adresse ci-dessus, en deux minutes environ. Nos applications pour Gemini, Grok et Muse arrivent bientôt.",
+      "description": "Choisissez votre assistant. Notre application est publiée pour Claude, ChatGPT et Muse : ajoutez-la depuis leurs annuaires en deux minutes environ. Nos applications pour Gemini et Grok arrivent bientôt.",
       "tabsLabel": "Choisissez votre assistant",
       "stepsLabel": "Étapes pour {{name}}",
+      "newTab": "(s’ouvre dans un nouvel onglet)",
       "disclaimer": "Les applications en développement ne sont pas encore disponibles, et chacune dépend de l’examen du fournisseur. Aura Historia n’est ni affiliée à OpenAI, Anthropic, Google, xAI ou Meta, ni soutenue par eux ; les noms de produits sont des marques de leurs propriétaires respectifs.",
       "appNote": {
-        "status": "Application en développement"
+        "status": "Disponible"
       },
       "soon": {
         "status": "En développement",
@@ -6718,20 +6726,17 @@
       "assistants": {
         "claude": {
           "kind": "Anthropic · web, ordinateur et mobile",
-          "intro": "Ajoutez Aura Historia une seule fois sur le site de Claude ou dans l’application de bureau. Il est ensuite disponible dans chaque conversation, aussi sur votre téléphone.",
-          "appNote": "Notre application pour Claude arrive bientôt. Une fois publiée, vous pourrez l’ajouter depuis la liste des connecteurs de Claude sans copier l’adresse.",
+          "intro": "Ajoutez notre application une seule fois depuis l’annuaire des connecteurs de Claude, sur le site, dans l’application de bureau ou sur votre téléphone. Elle est ensuite disponible dans chaque conversation.",
+          "appNote": "Notre application est publiée dans l’annuaire des connecteurs de Claude : aucune adresse à copier.",
+          "directoryLink": "Voir dans l’annuaire de Claude",
           "steps": {
-            "settings": {
-              "title": "Ouvrez Paramètres, puis Connecteurs.",
-              "body": "Choisissez « Ajouter un connecteur personnalisé »."
-            },
-            "paste": {
-              "title": "Collez l’adresse.",
-              "body": "Nommez-le Aura Historia, collez l’adresse et choisissez « Ajouter »."
+            "directory": {
+              "title": "Ouvrez Aura Historia dans l’annuaire de Claude.",
+              "body": "Utilisez le lien vers la fiche, ou dans Claude ouvrez « Personnaliser », puis « Connecteurs », et parcourez l’annuaire."
             },
             "signIn": {
-              "title": "Choisissez « Connecter » et connectez-vous.",
-              "body": "Nécessaire seulement pour votre liste de surveillance, vos alertes de recherche et vos notifications. La recherche fonctionne sans."
+              "title": "Choisissez « Connecter » et connectez-vous si on vous le demande.",
+              "body": "Validez sur notre page. La connexion permet à votre assistant d’utiliser votre liste de surveillance, vos alertes de recherche et vos notifications."
             },
             "ask": {
               "title": "Posez votre question dans une conversation.",
@@ -6741,24 +6746,40 @@
         },
         "chatgpt": {
           "kind": "OpenAI · web, ordinateur et mobile",
-          "intro": "En attendant la publication de notre application, vous ajoutez vous-même Aura Historia dans les paramètres de ChatGPT. Cette option dépend de votre forfait ChatGPT.",
-          "appNote": "Notre application pour ChatGPT arrive bientôt. Une fois publiée, vous pourrez l’ajouter en quelques gestes depuis le répertoire d’applications de ChatGPT.",
+          "intro": "Ajoutez notre application une seule fois depuis l’annuaire des plugins de ChatGPT, sur le web, sur ordinateur ou sur votre téléphone.",
+          "appNote": "Notre application est publiée dans l’annuaire des plugins de ChatGPT : aucune adresse à copier.",
+          "directoryLink": "Voir dans l’annuaire des plugins de ChatGPT",
           "steps": {
-            "developerMode": {
-              "title": "Autorisez vos propres applications.",
-              "body": "Dans Paramètres, ouvrez « Applications », puis « Paramètres avancés », et activez le mode développeur."
-            },
-            "paste": {
-              "title": "Collez l’adresse.",
-              "body": "Choisissez « Créer une application », nommez-la Aura Historia, collez l’adresse et choisissez « Créer »."
+            "directory": {
+              "title": "Ouvrez Aura Historia dans l’annuaire des plugins de ChatGPT.",
+              "body": "Utilisez le lien vers la fiche, ou ouvrez « Plugins » dans ChatGPT et cherchez Aura Historia."
             },
             "signIn": {
-              "title": "Connectez-vous quand ChatGPT le demande.",
-              "body": "Validez sur notre page. La recherche fonctionne sans connexion."
+              "title": "Ajoutez-la et connectez-vous si on vous le demande.",
+              "body": "Choisissez « Connecter » si ChatGPT le demande et validez sur notre page. La connexion permet à votre assistant d’utiliser votre liste de surveillance, vos alertes de recherche et vos notifications."
             },
             "ask": {
               "title": "Posez votre question dans une conversation.",
-              "body": "Choisissez Aura Historia dans le menu + d’une conversation, puis demandez avec vos propres mots."
+              "body": "Tapez @ et choisissez Aura Historia, ou sélectionnez-la dans le menu +, puis demandez avec vos propres mots."
+            }
+          }
+        },
+        "muse": {
+          "kind": "Meta · application Muse",
+          "intro": "Ajoutez notre application une seule fois depuis les connecteurs de l’application Muse. Rien à copier ni à configurer.",
+          "appNote": "Notre application figure parmi les connecteurs de Muse. Meta affiche cette liste uniquement dans l’application Muse.",
+          "steps": {
+            "settings": {
+              "title": "Ouvrez Paramètres, puis Connecteurs.",
+              "body": "Dans l’application Muse, choisissez « Connecter » à côté d’Aura Historia. Vous pouvez aussi demander à Muse de connecter Aura Historia."
+            },
+            "signIn": {
+              "title": "Choisissez « Continuer » et connectez-vous.",
+              "body": "Validez sur notre page. La connexion permet à Muse d’utiliser votre liste de surveillance, vos alertes de recherche et vos notifications."
+            },
+            "ask": {
+              "title": "Posez votre question dans une conversation.",
+              "body": "Demandez avec vos propres mots."
             }
           }
         },
@@ -6771,11 +6792,6 @@
           "kind": "xAI",
           "intro": "Nous développons une application Aura Historia pour Grok.",
           "soon": "Une fois examinée et publiée par xAI, vous ajouterez Aura Historia dans Grok et vous connecterez une seule fois. Rien à copier ni à configurer."
-        },
-        "muse": {
-          "kind": "Meta",
-          "intro": "Nous développons une application Aura Historia pour Muse.",
-          "soon": "Une fois examinée et publiée par Meta, vous ajouterez Aura Historia dans Muse et vous connecterez une seule fois. Rien à copier ni à configurer."
         }
       }
     },
@@ -7220,6 +7236,78 @@
       "failedNote_other": "{{count}} tentatives. Il n’y aura pas de nouvel essai ; répondez depuis la boîte de contact.",
       "none": "Aucun",
       "noneNote": "Pas d’adresse e-mail, donc aucun accusé de réception envoyé."
+    }
+  },
+  "adminSearchFilters": {
+    "loading": "Chargement des recherches enregistrées…",
+    "loadingDetail": "Chargement de la recherche enregistrée…",
+    "empty": "Aucune recherche enregistrée pour l’instant.",
+    "noMatches": "Aucune recherche enregistrée ne correspond.",
+    "errors": {
+      "filterRejected": "Cet ID utilisateur n’a pas été accepté.",
+      "forbidden": "Vous n’êtes pas autorisé à consulter les recherches enregistrées.",
+      "missing": "Cette recherche enregistrée n’existe plus.",
+      "requestFailed": "Les recherches enregistrées n’ont pas pu être chargées.",
+      "detailFailed": "La recherche enregistrée n’a pas pu être chargée."
+    },
+    "filters": {
+      "title": "Filtrer les recherches enregistrées",
+      "state": "État",
+      "owner": "Propriétaire",
+      "byOwner": "Filtrer par propriétaire",
+      "ownerUserId": "ID utilisateur du propriétaire"
+    },
+    "sort": {
+      "updatedNewest": "Modifiées récemment",
+      "updatedOldest": "Modifiées il y a le plus longtemps",
+      "createdNewest": "Plus récentes d’abord",
+      "createdOldest": "Plus anciennes d’abord"
+    },
+    "states": {
+      "active": "Active",
+      "pausedByUser": "Mise en pause par l’utilisateur",
+      "lockedByPlan": "Bloquée par la formule"
+    },
+    "columns": {
+      "searchFilter": "Recherche enregistrée",
+      "state": "État",
+      "owner": "Propriétaire",
+      "updated": "Modifiée"
+    },
+    "list": {
+      "label": "Recherches enregistrées",
+      "open": "Ouvrir la recherche enregistrée {{name}}",
+      "loadMore": "Charger plus de recherches enregistrées",
+      "end": "Toutes les recherches enregistrées sont chargées",
+      "noTerms": "Aucun terme de recherche"
+    },
+    "detail": {
+      "eyebrow": "Recherche enregistrée · lecture seule",
+      "fallbackTitle": "Recherche enregistrée",
+      "notificationsOn": "Notifications activées",
+      "notificationsOff": "Notifications désactivées",
+      "back": "Retour aux recherches enregistrées",
+      "readOnly": "Lecture seule. Seul le propriétaire peut modifier, mettre en pause ou supprimer une recherche enregistrée."
+    },
+    "fields": {
+      "id": "ID de la recherche enregistrée",
+      "notifications": "Notifications par e-mail",
+      "on": "Activées",
+      "off": "Désactivées",
+      "created": "Créée",
+      "updated": "Dernière modification"
+    },
+    "owner": {
+      "title": "Propriétaire",
+      "account": "Compte",
+      "userId": "ID utilisateur",
+      "loading": "Chargement du propriétaire…",
+      "unavailable": "Le compte n’a pas pu être chargé.",
+      "openAccount": "Ouvrir le compte",
+      "allOfUser": "Toutes les recherches enregistrées de cet utilisateur"
+    },
+    "criteria": {
+      "title": "Critères"
     }
   },
   "pressPage": {

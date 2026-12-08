@@ -16,13 +16,10 @@ describe("Spinner", () => {
         expect(screen.getByRole("status")).toHaveTextContent("Loading listings…");
     });
 
-    it("is 16px, turns while work runs and holds still under reduced motion", () => {
+    it("is 16px and turns while work runs (slower under reduced motion, see styles.css)", () => {
         const { container } = render(<Spinner />);
 
-        expect(container.querySelector("svg")).toHaveClass(
-            "size-4",
-            "animate-spin",
-            "motion-reduce:animate-none",
-        );
+        expect(container.querySelector("svg")).toHaveClass("size-4", "animate-spin");
+        expect(container.querySelector("svg")).not.toHaveClass("motion-reduce:animate-none");
     });
 });

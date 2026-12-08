@@ -58,10 +58,10 @@ export function ComparisonHeroSection({
                     <p className="font-mono text-kicker text-brass-light uppercase sm:text-eyebrow">
                         {t(`${ns}.hero.eyebrow`)}
                     </p>
-                    <h1 className="font-serif text-[42px] leading-[1.02] font-normal tracking-[-0.025em] text-balance sm:text-[clamp(46px,6vw,88px)] sm:leading-none [&_em]:text-brass-light [&_em]:italic">
+                    <h1 className="font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic">
                         <Trans i18nKey={`${ns}.hero.title`} components={HEADLINE_COMPONENTS} />
                     </h1>
-                    <p className="max-w-[620px] text-base leading-[1.55] text-pretty text-ink-secondary sm:text-lead">
+                    <p className="max-w-[620px] text-lead text-pretty text-ink-secondary">
                         {t(`${ns}.hero.subtitle`)}
                     </p>
                     <div className="mt-1 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
@@ -71,14 +71,14 @@ export function ComparisonHeroSection({
                         <a
                             href="#scorecard"
                             className={cn(
-                                "inline-flex h-[50px] items-center justify-center rounded-pill px-6 text-[15px] text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
+                                "inline-flex h-[50px] items-center justify-center rounded-pill px-6 text-body text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
                                 "focus-ring",
                             )}
                         >
                             {t(`${ns}.hero.secondaryCta`)}
                         </a>
                     </div>
-                    <p className="font-mono text-[10.5px] tracking-[0.14em] text-ink-muted uppercase sm:text-[11px]">
+                    <p className="font-mono text-legend text-ink-muted uppercase sm:text-label">
                         <Trans
                             i18nKey="comparison.lastReviewed"
                             values={{ date: reviewDate }}
@@ -117,7 +117,7 @@ function QuickAnswer({ definition }: { readonly definition: ComparisonDefinition
                 </p>
                 <h2
                     id="comparison-quick-answer-heading"
-                    className="font-serif text-[26px] leading-[1.15] font-normal tracking-[-0.01em] text-balance sm:text-[30px] [&_em]:italic"
+                    className="font-serif text-title-md font-normal text-balance [&_em]:italic"
                 >
                     <Trans
                         i18nKey={`${ns}.hero.quickAnswerTitle`}
@@ -131,7 +131,7 @@ function QuickAnswer({ definition }: { readonly definition: ComparisonDefinition
                         key={verdict.key}
                         className="flex flex-col items-start gap-2 border-b border-line py-3.5 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4"
                     >
-                        <dt className="text-body-sm leading-[1.45] text-ink-secondary">
+                        <dt className="text-body-sm text-ink-secondary">
                             {t(`${ns}.quickVerdicts.${verdict.key}.label`)}
                         </dt>
                         <dd>

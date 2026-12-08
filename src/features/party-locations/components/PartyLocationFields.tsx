@@ -20,7 +20,7 @@ import {
 import { Field, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
-const HINT_CLASS = "text-xs leading-normal text-ink-muted";
+const HINT_CLASS = "text-meta text-ink-muted";
 const FOCUS_WITHIN_CLASS =
     "has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3 has-focus-visible:outline-brass";
 
@@ -100,7 +100,7 @@ export function PartyLocationFields({
                             <li key={role}>
                                 <label
                                     className={cn(
-                                        "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-pill py-2 pr-3.5 pl-2.5 text-meta leading-none font-medium",
+                                        "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-pill py-2 pr-3.5 pl-2.5 text-meta font-medium",
                                         checked
                                             ? "bg-ink text-surface"
                                             : "text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-surface-sunken",
@@ -180,7 +180,7 @@ export function PartyLocationFields({
                             <label
                                 key={value}
                                 className={cn(
-                                    "inline-flex h-10 min-w-0 cursor-pointer items-center justify-center gap-2 rounded-pill px-3 text-sm",
+                                    "inline-flex h-10 min-w-0 cursor-pointer items-center justify-center gap-2 rounded-pill px-3 text-body-sm",
                                     checked
                                         ? "bg-surface-raised font-medium text-ink shadow-ring"
                                         : "text-ink-secondary hover:text-ink",

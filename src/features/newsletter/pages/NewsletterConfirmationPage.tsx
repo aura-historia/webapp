@@ -34,17 +34,17 @@ export function NewsletterConfirmationPage() {
                 className="flex flex-col gap-5 rounded-xl border bg-background/60 p-6 shadow-sm sm:p-8"
                 aria-live="polite"
             >
-                <p className="text-[10px] uppercase tracking-[2px] text-muted-foreground">
+                <p className="text-meta uppercase text-muted-foreground">
                     {t("newsletter.confirmation.eyebrow")}
                 </p>
                 <H1>{t(`newsletter.confirmation.${view}.title`)}</H1>
 
                 {view === "request" && (
                     <>
-                        <p className="text-sm leading-relaxed text-foreground">
+                        <p className="text-body-sm text-foreground">
                             {t("newsletter.confirmation.request.description")}
                         </p>
-                        <p className="text-sm leading-relaxed text-muted-foreground">
+                        <p className="text-body-sm text-muted-foreground">
                             {t("newsletter.purpose")}{" "}
                             <Trans
                                 i18nKey="newsletter.privacy"
@@ -63,7 +63,7 @@ export function NewsletterConfirmationPage() {
                         {status === "failed" && (
                             <p
                                 role="alert"
-                                className="rounded-sm bg-destructive/10 px-3 py-2 text-sm text-destructive"
+                                className="rounded-sm bg-destructive/10 px-3 py-2 text-body-sm text-destructive"
                             >
                                 {t("newsletter.confirmation.request.temporaryError")}
                             </p>
@@ -82,17 +82,17 @@ export function NewsletterConfirmationPage() {
 
                 {view === "confirmed" && (
                     <>
-                        <p className="text-sm leading-relaxed text-foreground">
+                        <p className="text-body-sm text-foreground">
                             {t("newsletter.confirmation.confirmed.description")}
                         </p>
-                        <p className="text-sm leading-relaxed text-muted-foreground">
+                        <p className="text-body-sm text-muted-foreground">
                             {t("newsletter.confirmation.confirmed.unsubscribe")}
                         </p>
                         <Link
                             to="/$lng"
                             params={true}
                             from="/$lng"
-                            className="text-sm font-medium text-primary underline underline-offset-2"
+                            className="text-body-sm font-medium text-primary underline underline-offset-2"
                         >
                             {t("newsletter.confirmation.backHome")}
                         </Link>
@@ -101,7 +101,7 @@ export function NewsletterConfirmationPage() {
 
                 {(view === "invalid" || view === "missing") && (
                     <>
-                        <p className="text-sm leading-relaxed text-foreground">
+                        <p className="text-body-sm text-foreground">
                             {t(`newsletter.confirmation.${view}.description`)}
                         </p>
                         <Link
@@ -109,7 +109,7 @@ export function NewsletterConfirmationPage() {
                             hash={LANDING_PAGE_FRAGMENTS.newsletter}
                             params={true}
                             from="/$lng"
-                            className="text-sm font-medium text-primary underline underline-offset-2"
+                            className="text-body-sm font-medium text-primary underline underline-offset-2"
                         >
                             {t("newsletter.confirmation.requestNew")}
                         </Link>

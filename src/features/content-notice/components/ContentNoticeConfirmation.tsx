@@ -66,7 +66,7 @@ export function ContentNoticeConfirmation({
                     ref={headingRef}
                     tabIndex={-1}
                     className={cn(
-                        "font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] text-balance sm:text-[clamp(44px,4.6vw,64px)] [&_em]:italic",
+                        "font-serif text-display-section font-normal text-balance [&_em]:italic",
                         "focus-ring",
                     )}
                 >
@@ -75,7 +75,7 @@ export function ContentNoticeConfirmation({
                         components={HEADLINE_COMPONENTS}
                     />
                 </h1>
-                <output className="block max-w-[620px] text-base leading-[1.55] text-pretty text-ink-secondary sm:text-lg">
+                <output className="block max-w-[620px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {submission.email ? (
                         <Trans
                             i18nKey="contentNotice.confirmation.body"
@@ -118,7 +118,7 @@ export function ContentNoticeConfirmation({
             </dl>
 
             {submission.email && (
-                <p className="mt-5 text-meta leading-[1.6] text-ink-muted">
+                <p className="mt-5 text-meta text-ink-muted">
                     {t("contentNotice.confirmation.spam", { email: CONTACT_EMAIL })}
                 </p>
             )}
@@ -164,12 +164,7 @@ function ConfirmationRow({
             >
                 {label}
             </dt>
-            <dd
-                className={cn(
-                    "m-0 text-[15px] leading-normal",
-                    muted ? "text-ink-secondary" : "text-ink",
-                )}
-            >
+            <dd className={cn("m-0 text-body", muted ? "text-ink-secondary" : "text-ink")}>
                 {value}
             </dd>
         </div>

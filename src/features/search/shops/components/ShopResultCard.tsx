@@ -45,7 +45,7 @@ function ShopResultCardComponent({ shop }: { readonly shop: PublicListingSource 
                         className="size-full object-contain"
                     />
                 ) : (
-                    <span className="font-serif text-[48px] leading-none text-ink-muted sm:text-[72px]">
+                    <span className="font-serif text-display-rail text-ink-muted sm:text-display-section">
                         {shop.name.charAt(0)}
                     </span>
                 )}
@@ -53,7 +53,7 @@ function ShopResultCardComponent({ shop }: { readonly shop: PublicListingSource 
 
             <div className="flex min-w-0 flex-col gap-1.5">
                 <Link {...linkProps} className={cn("group", "focus-ring")}>
-                    <h3 className="line-clamp-2 font-serif text-[16px] leading-[1.22] font-normal wrap-anywhere group-hover:underline group-hover:underline-offset-3 sm:text-[19px]">
+                    <h3 className="line-clamp-2 font-serif text-object-title-sm font-normal wrap-anywhere group-hover:underline group-hover:underline-offset-3 sm:text-object-title">
                         {shop.name}
                     </h3>
                 </Link>
@@ -115,7 +115,7 @@ export function ShopResultCardSkeleton() {
         <div
             aria-hidden="true"
             data-testid="shop-result-skeleton"
-            className="flex animate-pulse flex-col gap-3 motion-reduce:animate-none"
+            className="flex animate-pulse flex-col gap-3"
         >
             <div className="aspect-square rounded-md bg-image-ground" />
             <div className="h-4 w-[78%] rounded-xs bg-surface-sunken" />

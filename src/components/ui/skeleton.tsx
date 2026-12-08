@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 
 /**
  * The design system's Skeleton: a sunken block shaped like the content it stands in for, pulsing
- * gently while it loads (still under reduced motion). Hidden from screen readers: announce the
+ * gently while it loads (more slowly under reduced motion, see `--animate-pulse` in src/styles.css). Hidden from screen readers: announce the
  * loading state once for the region (`aria-busy`, or a labelled `Spinner`), not per block.
  */
-const skeletonVariants = cva("block animate-pulse motion-reduce:animate-none", {
+const skeletonVariants = cva("block animate-pulse", {
     variants: {
         /** `sunken` for text, figures and panels; `image` for a photo's place (the image ground). */
         tone: {

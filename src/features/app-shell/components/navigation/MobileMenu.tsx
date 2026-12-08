@@ -15,7 +15,7 @@ import { Wordmark } from "./Wordmark.tsx";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 const SHORTCUT_CLASS = cn(
-    "flex min-h-11 items-center justify-between text-base text-ink transition-colors hover:text-brass",
+    "flex min-h-11 items-center justify-between text-body text-ink transition-colors hover:text-brass",
     "focus-ring",
 );
 
@@ -76,7 +76,7 @@ export function MobileMenu({
                             searchInput.focus();
                         }
                     }}
-                    className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-surface font-sans text-ink"
+                    className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-y-contain bg-surface font-sans text-ink"
                 >
                     <DialogPrimitive.Title className="sr-only">
                         {t("header.menu")}
@@ -131,7 +131,7 @@ export function MobileMenu({
                                                     "focus-ring",
                                                 )}
                                             >
-                                                <span className="flex-1 font-serif text-[28px] leading-[1.1]">
+                                                <span className="flex-1 font-serif text-title-md">
                                                     {t(link.translationKey)}
                                                 </span>
                                                 <span
@@ -215,7 +215,10 @@ export function MobileMenu({
                                         "mt-2 min-h-13 justify-start gap-3 border-t border-line pt-2",
                                     )}
                                 >
-                                    <MemberAvatar initials={viewer.initials} className="text-xs" />
+                                    <MemberAvatar
+                                        initials={viewer.initials}
+                                        className="text-meta"
+                                    />
                                     {t("header.accountSettings")}
                                 </Link>
                                 <button
@@ -225,7 +228,7 @@ export function MobileMenu({
                                         void viewer.signOut();
                                     }}
                                     className={cn(
-                                        "flex min-h-11 cursor-pointer items-center text-[15px] text-ink-muted transition-colors hover:text-ink",
+                                        "flex min-h-11 cursor-pointer items-center text-body text-ink-muted transition-colors hover:text-ink",
                                         "focus-ring",
                                     )}
                                 >
@@ -244,7 +247,7 @@ export function MobileMenu({
                                     onClick={close}
                                     data-theme="light"
                                     className={cn(
-                                        "flex h-13 items-center justify-center rounded-pill bg-surface text-base font-medium text-ink",
+                                        "flex h-13 items-center justify-center rounded-pill bg-surface text-body font-medium text-ink",
                                         "focus-ring",
                                     )}
                                 >
@@ -257,7 +260,7 @@ export function MobileMenu({
                                     from="/$lng"
                                     onClick={close}
                                     className={cn(
-                                        "flex h-13 items-center justify-center rounded-pill text-base text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
+                                        "flex h-13 items-center justify-center rounded-pill text-body text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
                                         "focus-ring",
                                     )}
                                 >

@@ -1,16 +1,16 @@
 import { cn } from "@/lib/utils.ts";
 
 export const TEXT_LINK_CLASS = cn(
-    "inline-flex min-h-8 items-center gap-1.5 text-sm font-medium underline decoration-line-strong underline-offset-3 hover:decoration-current",
+    "inline-flex min-h-8 items-center gap-1.5 text-body-sm font-medium underline decoration-line-strong underline-offset-3 hover:decoration-current",
     "focus-ring",
 );
 
 export const SECTION_HEADING_CLASS =
-    "font-serif text-2xl leading-[1.12] font-normal sm:text-[30px] [&_em]:italic";
+    "font-serif text-title-sm font-normal sm:text-title-md [&_em]:italic";
 
 export const DIALOG_CONTENT_CLASS = "gap-0 p-0";
 
-export const DIALOG_TITLE_CLASS = "font-serif text-[26px] leading-[1.15] font-normal [&_em]:italic";
+export const DIALOG_TITLE_CLASS = "font-serif text-title-md font-normal [&_em]:italic";
 
 export const DIALOG_DESCRIPTION_CLASS = "text-body-sm text-ink-secondary";
 

@@ -41,7 +41,7 @@ export function AdminFacts({
                     <dd
                         className={cn(
                             "break-words",
-                            fact.mono ? "font-mono text-xs break-all" : "text-sm",
+                            fact.mono ? "font-mono text-meta break-all" : "text-body-sm",
                             fact.muted ? "text-ink-muted" : "text-ink",
                         )}
                     >

@@ -86,12 +86,9 @@ export function SearchFilterCard({
                         />
                         {t("searchFilters.state.live")}
                     </span>
-                    <FilterNameLink
-                        filter={filter}
-                        className="text-[24px] leading-[1.12] tracking-[-0.01em] sm:text-[30px]"
-                    />
+                    <FilterNameLink filter={filter} className="text-title-sm sm:text-title-md" />
                     {terms.length > 0 && (
-                        <p className="font-serif text-base leading-[1.4] text-brass-light italic">
+                        <p className="font-serif text-object-title-sm text-brass-light italic">
                             {formatTerms(terms)}
                         </p>
                     )}
@@ -103,7 +100,7 @@ export function SearchFilterCard({
                         updateFilter.mutate({ id: filter.id, patch: { state: "INACTIVE_BY_USER" } })
                     }
                     variant="secondary"
-                    className="h-10 px-3 text-[13px] sm:pr-3.5 sm:pl-3"
+                    className="h-10 px-3 text-meta sm:pr-3.5 sm:pl-3"
                 >
                     <Pause aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
                     <span className="hidden sm:inline">{t("searchFilters.deactivate")}</span>
@@ -111,15 +108,15 @@ export function SearchFilterCard({
             </div>
 
             {filter.enhancedSearchDescription && (
-                <p className="line-clamp-2 text-meta leading-[1.55] text-ink-secondary">
-                    <span className="mr-1.5 font-mono text-tag tracking-[0.14em] text-brass-light">
+                <p className="line-clamp-2 text-meta text-ink-secondary">
+                    <span className="mr-1.5 font-mono text-tag text-brass-light">
                         {t("searchFilters.aiLabel")}
                     </span>
                     {filter.enhancedSearchDescription}
                 </p>
             )}
 
-            <p className="font-mono text-label leading-[1.8] text-ink-secondary uppercase">
+            <p className="font-mono text-label text-ink-secondary uppercase">
                 {criteria.map((criterion) => criterion.values.join(", ")).join(" · ")}
             </p>
 
@@ -135,7 +132,7 @@ export function SearchFilterCard({
                     }
                     variant="ghost"
                     className={cn(
-                        "-ml-2.5 h-10 px-2.5 text-[13px] font-normal",
+                        "-ml-2.5 h-10 px-2.5 text-meta font-normal",
                         filter.notifications ? "text-ink" : "text-ink-muted",
                     )}
                 >
@@ -154,7 +151,7 @@ export function SearchFilterCard({
                         params={(current) => ({ ...current, filterId: filter.id })}
                         from="/$lng"
                         className={cn(
-                            "inline-flex min-h-11 items-center gap-1.5 rounded-xs px-2 text-sm font-medium hover:text-brass-light",
+                            "inline-flex min-h-11 items-center gap-1.5 rounded-xs px-2 text-body-sm font-medium hover:text-brass-light",
                             "focus-ring",
                         )}
                     >
@@ -225,15 +222,15 @@ export function SearchFilterRestingRow({
             <div className="flex min-w-0 flex-col gap-1">
                 <FilterNameLink
                     filter={filter}
-                    className="truncate text-[21px] leading-[1.2] text-ink-secondary"
+                    className="truncate text-question text-ink-secondary"
                 />
                 {terms.length > 0 && (
-                    <span className="truncate font-serif text-sm text-ink-muted italic">
+                    <span className="truncate font-serif text-object-title-sm text-ink-muted italic">
                         {formatTerms(terms)}
                     </span>
                 )}
             </div>
-            <p className="text-meta leading-[1.5] text-ink-muted">
+            <p className="text-meta text-ink-muted">
                 {locked ? t("searchFilters.lockedNote") : t("searchFilters.pausedNote")}
             </p>
             <div className="flex items-center justify-between gap-1 lg:justify-end">
@@ -245,7 +242,7 @@ export function SearchFilterRestingRow({
                         from="/$lng"
                         className={cn(
                             buttonVariants({ variant: "primary" }),
-                            "h-10 bg-oxblood px-4 text-[13px] text-on-oxblood",
+                            "h-10 bg-oxblood px-4 text-meta text-on-oxblood",
                         )}
                     >
                         {t("searchFilters.upgradeToResume")}
@@ -257,7 +254,7 @@ export function SearchFilterRestingRow({
                             updateFilter.mutate({ id: filter.id, patch: { state: "ACTIVE" } })
                         }
                         variant="primary"
-                        className="h-10 pr-4 pl-3 text-[13px]"
+                        className="h-10 pr-4 pl-3 text-meta"
                     >
                         <Play aria-hidden="true" className="size-[13px]" strokeWidth={1.8} />
                         {t("searchFilters.resume")}

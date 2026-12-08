@@ -80,10 +80,10 @@ export function ObjectCard({ product, className }: ObjectCardProps) {
                     )}
                 </div>
                 <div className="flex flex-col gap-1.5">
-                    <span className="line-clamp-2 font-serif text-[17px] leading-[1.25] group-hover:underline group-hover:underline-offset-3 sm:text-object-title">
+                    <span className="line-clamp-2 font-serif text-object-title-sm group-hover:underline group-hover:underline-offset-3 sm:text-object-title">
                         {title}
                     </span>
-                    <div className="flex items-baseline justify-between gap-3 text-xs text-ink-muted sm:text-meta">
+                    <div className="flex items-baseline justify-between gap-3 text-meta text-ink-muted">
                         <span className="flex min-w-0 items-center gap-2">
                             <span className="min-w-0 truncate">{seller}</span>
                             {product.source.partner && <PartnerBadge size="sm" />}
@@ -91,7 +91,7 @@ export function ObjectCard({ product, className }: ObjectCardProps) {
                         {/* A range may wrap after its dash rather than push into the next card. */}
                         <strong
                             className={cn(
-                                "text-sm font-semibold text-ink sm:text-price",
+                                "text-body-sm font-semibold text-ink sm:text-price",
                                 product.price?.type === "RANGE"
                                     ? "min-w-0 text-right text-balance"
                                     : "shrink-0 whitespace-nowrap",

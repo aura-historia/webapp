@@ -627,7 +627,7 @@ function UpdateListingSourceForm({
             </FormGroup>
 
             <FormGroup number={2} legend={t("adminListingSources.form.legends.operator")}>
-                <p className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-surface-sunken px-3.5 py-3 text-sm">
+                <p className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-surface-sunken px-3.5 py-3 text-body-sm">
                     <span className="break-words">{source.operator.name}</span>
                     <span
                         className={monoLabelVariants({
@@ -785,7 +785,7 @@ function TextField({
                 maxLength={maxLength}
                 spellCheck={mono ? false : undefined}
                 {...registration}
-                className={cn(mono && "font-mono text-sm")}
+                className={cn(mono && "font-mono text-body-sm")}
             />
         </Field>
     );
@@ -821,7 +821,7 @@ function SourceTypeField({
                 {LISTING_SOURCE_TYPES.map((type) => (
                     <label key={type} className={OPTION_CARD_CLASS}>
                         <Radio value={type} {...registration} className="mt-0.5" />
-                        <span className="text-sm font-medium">
+                        <span className="text-body-sm font-medium">
                             {t(`listingSourceTypes.${type}`)}
                         </span>
                     </label>
@@ -971,10 +971,10 @@ function ReplaceSwitch({
                 </span>
             </button>
             <span className="flex flex-col gap-1 pt-2.5">
-                <span id={labelId} className="text-sm font-medium">
+                <span id={labelId} className="text-body-sm font-medium">
                     {t("adminListingSources.form.replaceConfiguration")}
                 </span>
-                <span id={hintId} className="text-xs leading-normal text-ink-secondary">
+                <span id={hintId} className="text-meta text-ink-secondary">
                     {t("adminListingSources.form.replaceWarning")}
                 </span>
             </span>
@@ -999,7 +999,7 @@ function MethodCard({
             className="flex flex-col gap-3.5 rounded-md bg-surface p-[18px] shadow-ring"
         >
             <div className="flex items-center justify-between gap-3">
-                <h4 className="text-sm font-semibold">{name}</h4>
+                <h4 className="text-body-sm font-semibold">{name}</h4>
                 {onRemove && (
                     <button
                         type="button"
@@ -1143,7 +1143,7 @@ function AddMethodMenu({
                     <DropdownMenuItem
                         key={method}
                         onSelect={() => onAdd(method)}
-                        className="min-h-10 cursor-pointer rounded-md text-sm focus:bg-surface-sunken data-highlighted:bg-surface-sunken"
+                        className="min-h-10 cursor-pointer rounded-md text-body-sm focus:bg-surface-sunken data-highlighted:bg-surface-sunken"
                     >
                         {t(`adminListingSources.methods.${method}`)}
                     </DropdownMenuItem>

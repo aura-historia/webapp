@@ -44,12 +44,12 @@ export function OAuthAuthorizeClientSummary({ client, nameId }: OAuthAuthorizeCl
             <div className="flex min-w-0 flex-1 flex-col gap-2 pt-0.5">
                 <h2
                     id={nameId}
-                    className="font-serif text-[22px] leading-[1.15] font-normal text-balance text-ink sm:text-[26px]"
+                    className="font-serif text-question font-normal text-balance text-ink sm:text-title-md"
                 >
                     {client.clientName}
                 </h2>
                 {clientLinks.length > 0 && (
-                    <p className="flex flex-wrap gap-x-4 gap-y-1 text-meta leading-[1.4] text-ink-secondary">
+                    <p className="flex flex-wrap gap-x-4 gap-y-1 text-meta text-ink-secondary">
                         {clientLinks.map((link) => (
                             <Link
                                 key={link.label}

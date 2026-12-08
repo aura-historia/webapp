@@ -44,7 +44,7 @@ export function AboutDifferenceSection() {
                         />
                     }
                 />
-                <p className="max-w-[540px] text-base leading-relaxed text-pretty text-ink-secondary sm:text-body-lg">
+                <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {t("aboutPage.difference.description")}
                 </p>
             </div>
@@ -56,15 +56,15 @@ export function AboutDifferenceSection() {
                     >
                         <span
                             aria-hidden="true"
-                            className="row-span-3 font-serif text-[34px] leading-none text-oxblood md:row-span-2 md:text-[44px] min-[1180px]:row-span-1"
+                            className="row-span-3 font-serif text-stat text-oxblood md:row-span-2 md:text-title-lg min-[1180px]:row-span-1"
                         >
                             {ROMAN_NUMERALS[index]}
                         </span>
-                        <h3 className="font-serif text-[22px] leading-[1.2] font-normal sm:text-title-md">
+                        <h3 className="font-serif text-question font-normal sm:text-title-md">
                             {t(`aboutPage.difference.items.${item.id}.title`)}
                         </h3>
                         <p className="flex flex-col gap-1">
-                            <span className="font-serif text-[30px] leading-[1.1] sm:text-stat">
+                            <span className="font-serif text-title-md sm:text-stat">
                                 {t(`aboutPage.difference.items.${item.id}.figure`)}
                             </span>
                             <span className="font-mono text-label text-ink-muted uppercase">
@@ -88,7 +88,7 @@ export function AboutDifferenceSection() {
                 to="/$lng/compare/barnebys"
                 params={true}
                 from="/$lng"
-                className={cn(ABOUT_TEXT_LINK_CLASS, "gap-2.5 text-[15px]", "focus-ring")}
+                className={cn(ABOUT_TEXT_LINK_CLASS, "gap-2.5 text-body", "focus-ring")}
             >
                 {t("aboutPage.difference.comparisonLink")}
                 <ArrowRight className="size-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />

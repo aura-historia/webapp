@@ -7,25 +7,33 @@ import {
 } from "@/features/ai-agents/config/aiAgentsPage.data.ts";
 
 describe("aiAgentsPage data", () => {
-    it("lists the assistants people can set up first, then the apps in development", () => {
+    it("lists the published apps first, then the apps in development", () => {
         expect(ASSISTANT_SETUPS.map((assistant) => assistant.id)).toEqual([
             "claude",
             "chatgpt",
+            "muse",
             "gemini",
             "grok",
-            "muse",
         ]);
         expect(
             ASSISTANT_SETUPS.filter((assistant) => assistant.steps.length > 0).map(
                 (assistant) => assistant.id,
             ),
-        ).toEqual(["claude", "chatgpt"]);
+        ).toEqual(["claude", "chatgpt", "muse"]);
     });
 
-    it("marks the step that shows the address only among an assistant's own steps", () => {
+    it("links a public directory listing only for a published app", () => {
         for (const assistant of ASSISTANT_SETUPS) {
-            if (assistant.addressStep) expect(assistant.steps).toContain(assistant.addressStep);
+            if (assistant.directoryHref) {
+                expect(assistant.steps.length).toBeGreaterThan(0);
+                expect(assistant.directoryHref).toMatch(/^https:\/\//);
+            }
         }
+        expect(
+            ASSISTANT_SETUPS.filter((assistant) => assistant.directoryHref).map(
+                (assistant) => assistant.id,
+            ),
+        ).toEqual(["claude", "chatgpt"]);
     });
 
     it("maps a panel fragment back to its assistant", () => {

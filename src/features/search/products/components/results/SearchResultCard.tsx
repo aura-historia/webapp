@@ -157,7 +157,7 @@ function SearchResultCardComponent({
     }, [unseenNotificationIds, markSeen.mutate]);
 
     return (
-        <article className="flex h-full min-w-0 flex-col gap-3 text-ink">
+        <article className="@container flex h-full min-w-0 flex-col gap-3 text-ink">
             <div
                 className={cn(
                     "relative aspect-square overflow-hidden rounded-md bg-image-ground",
@@ -258,7 +258,7 @@ function SearchResultCardComponent({
                 >
                     <h3
                         id={titleId}
-                        className="line-clamp-2 font-serif text-[15px] leading-[1.25] font-normal group-hover:underline group-hover:underline-offset-3 sm:text-[17px]"
+                        className="line-clamp-2 font-serif text-object-title-sm font-normal group-hover:underline group-hover:underline-offset-3"
                     >
                         {title}
                     </h3>
@@ -269,7 +269,7 @@ function SearchResultCardComponent({
                         distanceUnit={distanceUnit}
                     />
                 )}
-                <div className="mt-0.5 flex flex-col-reverse items-start gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-2.5">
+                <div className="mt-0.5 flex flex-col-reverse items-start gap-1 @min-[13rem]:flex-row @min-[13rem]:flex-wrap @min-[13rem]:items-baseline @min-[13rem]:justify-between @min-[13rem]:gap-2.5">
                     <span
                         className={cn(
                             "inline-flex items-center gap-1.5 text-meta",
@@ -279,13 +279,13 @@ function SearchResultCardComponent({
                         <StatusDot tone={STATUS_DOT[tone]} size="sm" />
                         {t(getListingStatusLabelKey(product.availability, product.lifecycle))}
                     </span>
-                    <span className="flex flex-col items-start sm:items-end">
+                    <span className="flex flex-col items-start @min-[13rem]:items-end">
                         {/* A range may wrap after its dash rather than overflow a narrow card. */}
                         <strong
                             className={cn(
-                                "text-sm leading-[1.2] font-semibold sm:text-price",
+                                "text-body-sm font-semibold @min-[13rem]:text-price",
                                 product.price?.type === "RANGE"
-                                    ? "text-balance sm:text-right"
+                                    ? "text-balance @min-[13rem]:text-right"
                                     : "whitespace-nowrap",
                             )}
                         >
@@ -305,7 +305,7 @@ function SearchResultCardComponent({
                     productListingTitleSlugId={product.productListingTitleSlugId}
                     onClick={handleProductClick}
                     className={cn(
-                        "hidden min-h-11 flex-1 items-center text-meta font-medium hover:text-brass-ink sm:inline-flex",
+                        "hidden min-h-11 flex-1 items-center text-meta font-medium hover:text-brass-ink @min-[13rem]:inline-flex",
                         "focus-ring",
                     )}
                 >
@@ -317,7 +317,7 @@ function SearchResultCardComponent({
                         target="_blank"
                         rel={outboundLinkRel(product.viewLink?.affiliate ?? false)}
                         className={cn(
-                            "inline-flex min-h-11 flex-1 items-center gap-1.5 text-meta font-medium hover:text-brass-ink sm:flex-none sm:justify-end",
+                            "inline-flex min-h-11 flex-1 items-center gap-1.5 text-meta font-medium hover:text-brass-ink @min-[13rem]:flex-none @min-[13rem]:justify-end",
                             "focus-ring",
                         )}
                     >
@@ -327,7 +327,7 @@ function SearchResultCardComponent({
                 ) : (
                     <span
                         aria-disabled="true"
-                        className="inline-flex min-h-11 flex-1 items-center gap-1.5 text-meta font-medium text-ink-muted opacity-35 sm:flex-none sm:justify-end"
+                        className="inline-flex min-h-11 flex-1 items-center gap-1.5 text-meta font-medium text-ink-muted opacity-35 @min-[13rem]:flex-none @min-[13rem]:justify-end"
                     >
                         {t("product.toMerchant")}
                         <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />

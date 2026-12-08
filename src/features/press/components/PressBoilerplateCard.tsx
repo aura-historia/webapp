@@ -52,7 +52,7 @@ export function PressBoilerplateCard({ length }: PressBoilerplateCardProps) {
                 ref={textRef}
                 className={cn(
                     "border-t border-line pt-4 font-serif leading-[1.6] text-pretty text-ink",
-                    length === "long" ? "text-[17px] sm:text-lg" : "text-[17px] sm:text-xl",
+                    length === "long" ? "text-body-lg" : "text-body-lg sm:text-object-title",
                 )}
             >
                 {text}

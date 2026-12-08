@@ -284,7 +284,7 @@ function NoticeRow({
         <span
             className={cn(
                 "font-medium",
-                title ? "text-[15px]" : "text-[15px] font-normal text-ink-muted italic",
+                title ? "text-body" : "text-body font-normal text-ink-muted italic",
             )}
         >
             {shownTitle}
@@ -326,7 +326,7 @@ function NoticeRow({
             <AdminCell head={t("adminContentNotices.columns.notifier")} className="hidden lg:flex">
                 <span className="flex min-w-0 flex-col gap-0.5">
                     <span className="truncate">{role}</span>
-                    <span className="truncate text-xs">{whoNode}</span>
+                    <span className="truncate text-meta">{whoNode}</span>
                 </span>
             </AdminCell>
             <AdminCell head={t("adminContentNotices.columns.received")} className="hidden lg:flex">

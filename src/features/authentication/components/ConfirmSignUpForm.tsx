@@ -195,9 +195,7 @@ export function ConfirmSignUpForm({
                         )}
                     </button>
                 </p>
-                <p className="mt-1.5 text-meta leading-[1.55] text-ink-muted">
-                    {t("auth.confirm.hint")}
-                </p>
+                <p className="mt-1.5 text-meta text-ink-muted">{t("auth.confirm.hint")}</p>
             </div>
         </div>
     );

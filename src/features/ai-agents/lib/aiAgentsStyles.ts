@@ -6,7 +6,7 @@ export const AI_AGENTS_SPLIT_CLASS =
 
 /** The intro paragraph beside a chapter heading. */
 export const AI_AGENTS_INTRO_CLASS =
-    "max-w-[540px] text-base leading-relaxed text-pretty text-ink-secondary sm:text-[17px]";
+    "max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg";
 
 /** The quiet text link that closes a chapter, with an arrow. */
 export const AI_AGENTS_TEXT_LINK_CLASS = cn(
@@ -14,6 +14,11 @@ export const AI_AGENTS_TEXT_LINK_CLASS = cn(
     "focus-ring",
 );
 
+const AI_AGENTS_TAG_CLASS =
+    "inline-flex items-center gap-2 self-start rounded-sm border border-line-strong px-2 py-1 font-mono text-legend whitespace-nowrap uppercase";
+
 /** The dashed "in development" tag with a hollow mark. */
-export const AI_AGENTS_DEV_TAG_CLASS =
-    "inline-flex items-center gap-2 self-start rounded-sm border border-dashed border-line-strong px-2 py-1 font-mono text-legend whitespace-nowrap text-ink-secondary uppercase";
+export const AI_AGENTS_DEV_TAG_CLASS = cn(AI_AGENTS_TAG_CLASS, "border-dashed text-ink-secondary");
+
+/** The solid "available now" tag with a live mark, for an app published in its assistant's directory. */
+export const AI_AGENTS_AVAILABLE_TAG_CLASS = cn(AI_AGENTS_TAG_CLASS, "text-ink");

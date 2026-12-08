@@ -3,12 +3,14 @@ import { ChartColumn, List, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils.ts";
 
-export type AdminViewSection = "users" | "listing-sources" | "product-listings";
+export type AdminViewSection = "users" | "saved-searches" | "listing-sources" | "product-listings";
 export type AdminSectionView = "directory" | "statistics";
 
 type ViewRoute =
     | "/$lng/admin/users"
     | "/$lng/admin/users/statistics"
+    | "/$lng/admin/saved-searches"
+    | "/$lng/admin/saved-searches/statistics"
     | "/$lng/admin/listing-sources"
     | "/$lng/admin/listing-sources/statistics"
     | "/$lng/admin/product-listings"
@@ -21,6 +23,13 @@ const SECTIONS: Record<
     users: {
         labelKey: "adminNavigation.items.users",
         routes: { directory: "/$lng/admin/users", statistics: "/$lng/admin/users/statistics" },
+    },
+    "saved-searches": {
+        labelKey: "adminNavigation.items.savedSearches",
+        routes: {
+            directory: "/$lng/admin/saved-searches",
+            statistics: "/$lng/admin/saved-searches/statistics",
+        },
     },
     "listing-sources": {
         labelKey: "adminNavigation.items.listingSources",
@@ -71,7 +80,7 @@ export function AdminSectionViews({
                                 params={{ lng: language }}
                                 aria-current={active ? "page" : undefined}
                                 className={cn(
-                                    "flex h-11 items-center justify-center gap-2 rounded-pill px-4 text-sm sm:h-10",
+                                    "flex h-11 items-center justify-center gap-2 rounded-pill px-4 text-body-sm sm:h-10",
                                     active
                                         ? "bg-surface-raised font-medium text-ink shadow-ring"
                                         : "text-ink-secondary hover:text-ink",

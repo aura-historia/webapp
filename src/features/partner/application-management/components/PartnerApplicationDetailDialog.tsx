@@ -220,13 +220,13 @@ function ApplicationDetails({
                 <ApplicationTile
                     initial={labels.initial}
                     image={labels.image}
-                    className="size-16 text-[28px]"
+                    className="size-16 text-title-md"
                 />
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
                     <span className="font-mono text-legend break-all text-ink-muted uppercase">
                         {labels.meta}
                     </span>
-                    <DialogTitle className={cn(DIALOG_TITLE_CLASS, "text-[28px] break-words")}>
+                    <DialogTitle className={cn(DIALOG_TITLE_CLASS, "text-title-md break-words")}>
                         {labels.title}
                     </DialogTitle>
                     <ApplicationStatus state={application.state} />
@@ -265,7 +265,7 @@ function ApplicationDetails({
                 {withdrawError && <InlineAlert>{withdrawError}</InlineAlert>}
                 {confirming ? (
                     <fieldset className="m-0 min-w-0 rounded-md border-0 bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--oxblood)]">
-                        <legend className="float-left w-full p-0 text-[15px] font-medium">
+                        <legend className="float-left w-full p-0 text-body font-medium">
                             {t("partnerApplications.withdrawConfirm.title")}
                         </legend>
                         <p className="clear-left pt-1 pb-3.5 text-meta text-ink-secondary">

@@ -11,9 +11,10 @@ export const Route = createFileRoute("/$lng/newsletter/confirm")({
         "Referrer-Policy": "no-referrer",
         "X-Robots-Tag": "noindex, nofollow",
     }),
-    head: () => {
+    head: ({ params }) => {
         const head = generatePageHeadMeta({
             pageKey: "newsletterConfirm",
+            language: params.lng,
             url: `${env.VITE_APP_URL}/newsletter/confirm`,
             noIndex: true,
         });

@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils.ts";
 type PartnerBadgeSize = "sm" | "md" | "lg";
 
 const SIZE_CLASS: Record<PartnerBadgeSize, { readonly badge: string; readonly seal: string }> = {
-    sm: { badge: "h-5 gap-[5px] pr-[7px] pl-1 text-[10px]", seal: "size-3" },
-    md: { badge: "h-6 gap-1.5 pr-[9px] pl-[5px] text-[11px]", seal: "size-3.5" },
-    lg: { badge: "h-7 gap-[7px] pr-[11px] pl-1.5 text-xs", seal: "size-4" },
+    sm: { badge: "h-5 gap-[5px] pr-[7px] pl-1 text-meta", seal: "size-3" },
+    md: { badge: "h-6 gap-1.5 pr-[9px] pl-[5px] text-meta", seal: "size-3.5" },
+    lg: { badge: "h-7 gap-[7px] pr-[11px] pl-1.5 text-meta", seal: "size-4" },
 };
 
 type PartnerBadgeProps = {

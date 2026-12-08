@@ -142,10 +142,10 @@ function TotalTile({
                         strokeWidth={1.8}
                     />
                 </span>
-                <span className="font-serif text-[30px] leading-none tracking-[-0.02em] tabular-nums lining-nums md:text-[36px] lg:text-[44px]">
+                <span className="font-serif text-title-md tabular-nums lining-nums md:text-stat lg:text-display-section">
                     {format(total.value)}
                 </span>
-                <span className="flex min-h-5 items-center gap-2 text-meta leading-normal text-ink-secondary">
+                <span className="flex min-h-5 items-center gap-2 text-meta text-ink-secondary">
                     {total.flag && <StatusDot tone="brass" className="size-2" />}
                     {total.detail}
                 </span>
@@ -200,11 +200,11 @@ function CountGroup({
                             )}
                         >
                             <div className="flex items-baseline justify-between gap-3">
-                                <dt className="inline-flex items-center gap-2 text-sm">
+                                <dt className="inline-flex items-center gap-2 text-body-sm">
                                     {row.mark && <StatusDot tone={row.mark} />}
                                     {row.label}
                                 </dt>
-                                <dd className="font-serif text-lg tabular-nums lining-nums">
+                                <dd className="font-serif text-object-title tabular-nums lining-nums">
                                     {format(row.value)}
                                 </dd>
                             </div>
@@ -400,7 +400,7 @@ function OverviewContent({
                         <Panel id="content-notices" title={t("adminOverview.contentNotices.title")}>
                             {contentNotices.byState.submitted > 0 && (
                                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
-                                    <p className="flex items-center gap-2.5 text-sm">
+                                    <p className="flex items-center gap-2.5 text-body-sm">
                                         <StatusDot tone="hollow" />
                                         <span>
                                             <Trans
@@ -450,7 +450,7 @@ function OverviewContent({
                         <Panel id="applications" title={t("adminOverview.applications.label")}>
                             {awaitingReview > 0 && (
                                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
-                                    <p className="flex items-center gap-2.5 text-sm">
+                                    <p className="flex items-center gap-2.5 text-body-sm">
                                         <StatusDot tone="brass" />
                                         <span>
                                             <Trans
@@ -593,7 +593,7 @@ export function AdminOverviewPage({ language }: { readonly language: string }) {
                 {stale && (
                     <p
                         role="alert"
-                        className="flex gap-2.5 rounded-md px-3.5 py-3 text-sm leading-normal shadow-[inset_0_0_0_1.5px_var(--brass)]"
+                        className="flex gap-2.5 rounded-md px-3.5 py-3 text-body-sm shadow-[inset_0_0_0_1.5px_var(--brass)]"
                     >
                         <StatusDot tone="brass" className="mt-1.5" />
                         {t("adminOverview.errors.outOfDate")}

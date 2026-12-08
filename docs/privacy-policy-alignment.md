@@ -28,6 +28,7 @@ Run this checklist when code touches any of the following:
 - Newsletter or marketing consent, including double opt-in evidence.
 - Content notices (`features/content-notice`): the notifier's name, e-mail, explanation and links, sent to `POST /v1/content-notices`.
 - Admin content notice review (#1357): administrators read notifiers' names, e-mails, explanations and links at `/admin/content-notices`; nothing is logged, cached beyond the page or put into URLs except a `mailto:` to the notifier.
+- Admin saved-search directory (#1460): administrators read every user's saved searches (name, criteria including a saved location's countries, regions and radius, state, notifications, owner user ID) and the owner's name and e-mail through the admin user read at `/admin/saved-searches`; read-only, `no-store`, kept a minute after the page stops using it, never logged; only user and saved-search IDs go into the URL, and analytics drops every admin parameter. A saved starting point is never shown as an address.
 - Partner/listing-source/admin data: listing-source and Party (operator) details, contact fields, partnership applications and memberships, auctions, admin product listing records, API access tokens, OAuth clients, suspensions.
 - Payment/subscription metadata and Stripe-related behavior.
 - Private addresses, the browsing destination, saved-search origins, browser location, and Party locations (see [Geography](#geography)).

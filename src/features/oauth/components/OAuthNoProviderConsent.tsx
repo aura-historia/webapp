@@ -144,7 +144,7 @@ export function OAuthNoProviderConsent({
                     </span>
                     <h3
                         id={headingId}
-                        className="font-serif text-[22px] leading-[1.2] font-normal text-ink sm:text-2xl [&_em]:italic"
+                        className="font-serif text-question font-normal text-ink sm:text-title-sm [&_em]:italic"
                     >
                         <Trans
                             i18nKey={`oauth.authorize.noProvider.stages.${stage}.title`}
@@ -154,7 +154,7 @@ export function OAuthNoProviderConsent({
 
                     {stage === "none" ? (
                         <>
-                            <p className="text-sm leading-[1.6] text-ink-secondary">
+                            <p className="text-body-sm text-ink-secondary">
                                 {t("oauth.authorize.noProvider.stages.none.description")}
                             </p>
                             <ol aria-label={t("oauth.authorize.noProvider.pathLabel")}>
@@ -166,17 +166,17 @@ export function OAuthNoProviderConsent({
                                         <span
                                             aria-hidden="true"
                                             className={cn(
-                                                "font-serif text-[17px] leading-[1.35]",
+                                                "font-serif text-object-title-sm",
                                                 index === 0 ? "text-oxblood" : "text-ink-muted",
                                             )}
                                         >
                                             {ROMAN[index]}
                                         </span>
                                         <span className="flex flex-col gap-0.5">
-                                            <span className="text-sm leading-normal font-medium text-ink">
+                                            <span className="text-body-sm font-medium text-ink">
                                                 {t(`oauth.authorize.noProvider.path.${step}.title`)}
                                             </span>
-                                            <span className="text-meta leading-normal text-ink-muted">
+                                            <span className="text-meta text-ink-muted">
                                                 {t(
                                                     `oauth.authorize.noProvider.path.${step}.description`,
                                                 )}
@@ -199,7 +199,7 @@ export function OAuthNoProviderConsent({
                                     </li>
                                 </ul>
                             )}
-                            <p className="text-sm leading-[1.6] text-ink-secondary">
+                            <p className="text-body-sm text-ink-secondary">
                                 {t(`oauth.authorize.noProvider.stages.${stage}.description`)}
                             </p>
                         </>
@@ -208,7 +208,7 @@ export function OAuthNoProviderConsent({
                     {checked && !isChecking && !checkFailed && (
                         <p
                             role="status"
-                            className="flex items-start gap-2 text-meta leading-normal text-ink-muted"
+                            className="flex items-start gap-2 text-meta text-ink-muted"
                         >
                             <Info
                                 aria-hidden="true"
@@ -269,7 +269,7 @@ export function OAuthNoProviderConsent({
                     <p
                         className={cn(
                             CONSENT_PANEL_CLASS,
-                            "flex-row items-start gap-2.5 px-3.5 py-3 text-meta leading-normal text-ink-secondary",
+                            "flex-row items-start gap-2.5 px-3.5 py-3 text-meta text-ink-secondary",
                         )}
                     >
                         <Link2

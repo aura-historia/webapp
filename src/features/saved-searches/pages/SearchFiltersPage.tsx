@@ -166,7 +166,7 @@ export function SearchFiltersPage() {
         content = (
             <div className={cn(PAGE_COLUMN_CLASS, "pb-24")}>
                 <div className="flex flex-col items-center gap-3 border-t border-line-subtle px-4 py-16 text-center">
-                    <h2 className="font-serif text-[24px] leading-[1.2] font-normal [&_em]:italic">
+                    <h2 className="font-serif text-title-sm font-normal [&_em]:italic">
                         <Trans
                             i18nKey="searchFilters.noNameMatch.headline"
                             values={{ query: query.trim() }}
@@ -217,7 +217,7 @@ export function SearchFiltersPage() {
                         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
                             <h2
                                 id="search-filters-resting"
-                                className={cn(SECTION_HEADING_CLASS, "text-[26px] sm:text-[30px]")}
+                                className={cn(SECTION_HEADING_CLASS, "text-title-md")}
                             >
                                 {t("searchFilters.resting.heading")}
                             </h2>
@@ -249,7 +249,7 @@ export function SearchFiltersPage() {
                                         <Pause className="size-[15px]" strokeWidth={1.8} />
                                     </span>
                                     <div className="flex flex-col gap-1">
-                                        <p className="font-serif text-[17px] leading-[1.25] text-ink-secondary sm:text-[19px] [&_em]:italic">
+                                        <p className="font-serif text-object-title-sm text-ink-secondary sm:text-object-title [&_em]:italic">
                                             <Trans
                                                 i18nKey="searchFilters.resting.emptyHeadline"
                                                 components={HEADLINE_COMPONENTS}
@@ -278,7 +278,7 @@ export function SearchFiltersPage() {
                 )}
             >
                 <div className="flex min-w-0 max-w-[720px] flex-col gap-3 sm:gap-4">
-                    <h1 className="font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] sm:text-[clamp(40px,4.6vw,68px)] sm:leading-[1.02] [&_em]:italic">
+                    <h1 className="font-serif text-display-section [&_em]:italic">
                         <Trans i18nKey="searchFilters.heading" components={HEADLINE_COMPONENTS} />
                     </h1>
                     <p className="text-body-sm text-ink-secondary sm:text-body">
@@ -303,7 +303,7 @@ export function SearchFiltersPage() {
                                         value={query}
                                         onChange={(event) => setQuery(event.target.value)}
                                         placeholder={t("searchFilters.searchPlaceholder")}
-                                        className="min-w-0 flex-1 border-0 bg-transparent text-base text-ink outline-none placeholder:text-ink-placeholder sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+                                        className="min-w-0 flex-1 border-0 bg-transparent text-body text-ink outline-none placeholder:text-ink-placeholder sm:text-body-sm [&::-webkit-search-cancel-button]:hidden"
                                     />
                                     {query && (
                                         <button
@@ -403,7 +403,7 @@ function WatchingBand({
                         id="search-filters-watching"
                         className={cn(
                             SECTION_HEADING_CLASS,
-                            "inline-flex items-center gap-3 text-[30px] leading-[1.1] sm:gap-4 sm:text-[40px] [&_em]:text-brass-light",
+                            "inline-flex items-center gap-3 text-title-lg sm:gap-4 [&_em]:text-brass-light",
                         )}
                     >
                         <span

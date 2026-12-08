@@ -27,14 +27,14 @@ export function AiAgentsClosingSection() {
                     <div className="flex max-w-[680px] flex-col gap-3">
                         <h2
                             id="ai-agents-closing-heading"
-                            className="font-serif text-[30px] leading-[1.1] font-normal tracking-[-0.01em] text-balance sm:text-[clamp(30px,3vw,44px)] [&_em]:text-brass-light [&_em]:italic"
+                            className="font-serif text-title-lg font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
                         >
                             <Trans
                                 i18nKey="aiAgentsPage.closing.title"
                                 components={HEADLINE_COMPONENTS}
                             />
                         </h2>
-                        <p className="text-base leading-relaxed text-ink-secondary">
+                        <p className="text-body text-ink-secondary">
                             {t("aiAgentsPage.closing.body")}
                         </p>
                     </div>
@@ -44,7 +44,7 @@ export function AiAgentsClosingSection() {
                         from="/$lng"
                         data-theme="light"
                         className={cn(
-                            "inline-flex h-[50px] items-center gap-2.5 self-start rounded-pill bg-surface px-6 text-[15px] font-medium text-ink",
+                            "inline-flex h-[50px] items-center gap-2.5 self-start rounded-pill bg-surface px-6 text-body font-medium text-ink",
                             "focus-ring",
                         )}
                     >

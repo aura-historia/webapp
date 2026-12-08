@@ -18,7 +18,7 @@ import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 const SPECIMEN: Record<BrandTypeface["id"], { specimen: string; sample: string }> = {
     newsreader: {
         specimen: "font-serif tracking-[-0.02em] [&_em]:text-brass-light [&_em]:italic",
-        sample: "font-serif text-[19px] leading-[1.35] [&_em]:italic",
+        sample: "font-serif text-object-title [&_em]:italic",
     },
     geist: {
         specimen: "font-sans tracking-[-0.03em] [&_strong]:font-semibold",
@@ -26,7 +26,7 @@ const SPECIMEN: Record<BrandTypeface["id"], { specimen: string; sample: string }
     },
     geistMono: {
         specimen: "font-mono tracking-[-0.04em]",
-        sample: "font-mono text-[13px] leading-[1.7] tracking-[0.14em] uppercase",
+        sample: "font-mono text-meta uppercase",
     },
 };
 
@@ -80,7 +80,7 @@ export function PressTypographySection() {
                         <p
                             aria-hidden="true"
                             className={cn(
-                                "text-[64px] leading-none sm:text-[clamp(64px,6vw,88px)]",
+                                "text-display-section sm:text-display-hero",
                                 SPECIMEN[typeface.id].specimen,
                             )}
                         >

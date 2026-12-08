@@ -29,10 +29,10 @@ export function ComparisonSummarySection({
                 <Trans i18nKey={`${ns}.summary.title`} components={HEADLINE_COMPONENTS} />
             </ComparisonHeading>
             <div className="flex flex-col gap-5 border-t border-ink pt-5 sm:gap-7 sm:pt-7">
-                <p className="font-serif text-[22px] leading-[1.32] tracking-[-0.005em] text-pretty sm:text-[clamp(24px,2.2vw,32px)] sm:leading-[1.3]">
+                <p className="font-serif text-question text-pretty sm:text-stat">
                     {t(`${ns}.summary.paragraph1`)}
                 </p>
-                <p className="max-w-[640px] text-base leading-[1.6] text-ink-secondary sm:text-body-lg">
+                <p className="max-w-[640px] text-body text-ink-secondary sm:text-body-lg">
                     {t(`${ns}.summary.paragraph2`)}
                 </p>
             </div>
@@ -63,7 +63,7 @@ export function ComparisonRespectSection({
             >
                 <Trans i18nKey={`${ns}.respect.title`} components={HEADLINE_COMPONENTS} />
             </ComparisonHeading>
-            <div className="grid gap-4 border-t border-line pt-5 text-base leading-[1.65] text-ink-secondary sm:gap-[clamp(32px,4vw,64px)] sm:pt-9 sm:text-body-lg sm:leading-[1.65] min-[720px]:grid-cols-2">
+            <div className="grid gap-4 border-t border-line pt-5 text-body text-ink-secondary sm:gap-[clamp(32px,4vw,64px)] sm:pt-9 sm:text-body-lg min-[720px]:grid-cols-2">
                 <p>{t(`${ns}.respect.paragraph1`)}</p>
                 <p>{t(`${ns}.respect.paragraph2`)}</p>
             </div>
@@ -99,7 +99,7 @@ export function ComparisonAdvantagesSection({
                 <ComparisonHeading id="comparison-advantages-heading" onDark>
                     <Trans i18nKey={`${ns}.advantages.title`} components={HEADLINE_COMPONENTS} />
                 </ComparisonHeading>
-                <p className="max-w-[540px] text-base leading-[1.6] text-ink-secondary sm:text-body-lg">
+                <p className="max-w-[540px] text-body text-ink-secondary sm:text-body-lg">
                     {t(`${ns}.advantages.description`)}
                 </p>
             </div>
@@ -113,7 +113,7 @@ export function ComparisonAdvantagesSection({
                             <div className="flex items-center justify-between">
                                 <span
                                     aria-hidden="true"
-                                    className="font-mono text-eyebrow tracking-[0.14em] text-brass-ink"
+                                    className="font-mono text-eyebrow text-brass-ink"
                                 >
                                     {String(index + 1).padStart(2, "0")}
                                 </span>
@@ -123,7 +123,7 @@ export function ComparisonAdvantagesSection({
                                     aria-hidden="true"
                                 />
                             </div>
-                            <h3 className="font-serif text-[24px] leading-[1.15] font-normal sm:text-title-md">
+                            <h3 className="font-serif text-title-sm font-normal sm:text-title-md">
                                 {t(`${ns}.advantages.cards.${key}.title`)}
                             </h3>
                             <p className="text-body text-ink-secondary">

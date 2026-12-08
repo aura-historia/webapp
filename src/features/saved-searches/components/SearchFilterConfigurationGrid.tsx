@@ -14,6 +14,8 @@ type Props = {
     readonly search: SearchFilterArguments;
     readonly enhancedSearchDescription?: string;
     readonly geography?: GeographicSearch | UnsupportedGeography;
+    /** Overrides the card's ground, e.g. the surface inside a raised dialog. */
+    readonly className?: string;
 };
 
 const ROW_CLASS = "flex flex-col gap-2 border-b border-line-subtle py-4";
@@ -22,19 +24,26 @@ const CHIP_CLASS = "rounded-sm px-2 py-1 text-meta";
 
 /**
  * Every criterion of a saved search filter as ruled label/value rows in a raised card, for the
- * detail page's ink band. Search terms and the AI description span both columns.
+ * detail page's ink band and the admin record dialog. Search terms and the AI description span
+ * both columns.
  */
 export function SearchFilterConfigurationGrid({
     search,
     enhancedSearchDescription,
     geography,
+    className,
 }: Props) {
     const { t } = useTranslation();
     const terms = getQueryTerms(search);
     const criteria = useSearchFilterCriteria(search, search.availability, { geography });
 
     return (
-        <div className="min-w-0 rounded-panel bg-surface-raised px-[18px] pt-1 pb-2 text-ink shadow-ring sm:px-7 sm:pt-2 sm:pb-3">
+        <div
+            className={cn(
+                "min-w-0 rounded-panel bg-surface-raised px-[18px] pt-1 pb-2 text-ink shadow-ring sm:px-7 sm:pt-2 sm:pb-3",
+                className,
+            )}
+        >
             <dl className="grid grid-cols-1 gap-x-7 sm:grid-cols-2">
                 {terms.length > 0 && (
                     <div className={cn(ROW_CLASS, "sm:col-span-2")}>
@@ -47,7 +56,7 @@ export function SearchFilterConfigurationGrid({
                                     key={term}
                                     className={cn(
                                         CHIP_CLASS,
-                                        "bg-surface-sunken font-serif text-[15px] italic",
+                                        "bg-surface-sunken font-serif text-object-title-sm italic",
                                     )}
                                 >
                                     “{term}”
@@ -86,7 +95,7 @@ export function SearchFilterConfigurationGrid({
                             ))}
                         </dd>
                         {criterion.note && (
-                            <p className="text-xs leading-[1.5] text-ink-muted">{criterion.note}</p>
+                            <p className="text-meta text-ink-muted">{criterion.note}</p>
                         )}
                     </div>
                 ))}

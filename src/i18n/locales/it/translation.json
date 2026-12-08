@@ -141,8 +141,8 @@
       "title": "Dashboard partner | Aura Historia"
     },
     "aiAgents": {
-      "title": "Aura Historia in Claude, ChatGPT e altri assistenti IA",
-      "description": "Collegate Aura Historia a Claude o ChatGPT e cercate arte e antiquariato con parole vostre, con o senza account. Le app per Gemini, Grok e Muse sono in arrivo."
+      "title": "Aura Historia in Claude, ChatGPT, Muse e altri assistenti IA",
+      "description": "Aggiungete Aura Historia a Claude, ChatGPT o Muse e cercate arte e antiquariato con parole vostre, con o senza account. Le app per Gemini e Grok sono in arrivo."
     },
     "contentNotice": {
       "title": "Richiedi la rimozione o segnala un contenuto",
@@ -1061,6 +1061,7 @@
     },
     "withdrawnHint": "Questo annuncio è stato ritirato dalla sua fonte.",
     "gallery": {
+      "label": "Immagini",
       "openImage": "Apri l’immagine {{index}} di {{count}} a schermo intero",
       "imageAlt": "{{title}}, immagine {{index}}",
       "showImage": "Mostra l’immagine {{index}}",
@@ -1331,7 +1332,11 @@
             },
             "watching": "In osservazione · <strong>1 nuovo risultato</strong> oggi"
           }
-        }
+        },
+        "pause": "Pausa",
+        "play": "Riproduci",
+        "pauseLabel": "Metti in pausa la demo",
+        "playLabel": "Riproduci la demo"
       },
       "languages": {
         "kicker": "Ogni lingua",
@@ -1588,8 +1593,9 @@
         "detail": "Gestiamo un server MCP pubblico (Model Context Protocol, uno standard aperto che gli strumenti di IA usano per leggere dati) e un’API REST. Non devi installare né gestire nulla."
       },
       "apps": {
-        "label": "In sviluppo · Le nostre app per assistenti di IA",
-        "intro": "Stiamo sviluppando app di Aura Historia per questi assistenti, così le persone possono cercare nel catalogo, inclusi i tuoi annunci, proprio dove fanno le loro domande.",
+        "label": "Le nostre app per assistenti di IA",
+        "intro": "Con le nostre app di Aura Historia, le persone cercano nel catalogo, inclusi i tuoi annunci, direttamente nell’assistente a cui fanno le loro domande. Ogni app compare nella directory dell’assistente dopo la verifica dell’azienda che lo offre.",
+        "available": "Disponibile ora",
         "status": "In sviluppo",
         "google": "Ricerca Google e Gemini"
       },
@@ -5891,7 +5897,8 @@
     },
     "detail": {
       "title": "Account utente",
-      "copyId": "Copia ID utente"
+      "copyId": "Copia ID utente",
+      "savedSearches": "Ricerche salvate"
     },
     "delete": {
       "title": "Elimina account",
@@ -6646,8 +6653,8 @@
     "hero": {
       "eyebrow": "Agenti IA",
       "title": "Esplorate il mercato con <em>il vostro assistente IA.</em>",
-      "subtitle": "Collegate Aura Historia a Claude o ChatGPT e chiedete con parole vostre. Il vostro assistente cerca per voi tra antiquari e case d’asta e vi mostra ciò che è in offerta ora.",
-      "addressLabel": "Indirizzo da incollare nel vostro assistente",
+      "subtitle": "Aggiungete Aura Historia a Claude, ChatGPT o Muse e chiedete con parole vostre. Il vostro assistente cerca per voi tra antiquari e case d’asta e vi mostra ciò che è in offerta ora.",
+      "addressLabel": "Indirizzo del server per altri assistenti",
       "noAccount": "Per cercare non serve un account. Accedete solo se volete che il vostro assistente usi la vostra lista, i vostri avvisi di ricerca o le notifiche.",
       "navLabel": "In questa pagina",
       "nav": {
@@ -6701,12 +6708,13 @@
     "connect": {
       "eyebrow": "Collegare",
       "title": "Collegato <em>in pochi passi.</em>",
-      "description": "Scegliete il vostro assistente. Claude e ChatGPT funzionano già oggi con l’indirizzo qui sopra, in circa due minuti. Le nostre app per Gemini, Grok e Muse sono in arrivo.",
+      "description": "Scegliete il vostro assistente. La nostra app è pubblicata per Claude, ChatGPT e Muse: aggiungetela dalle loro directory in circa due minuti. Le nostre app per Gemini e Grok sono in arrivo.",
       "tabsLabel": "Scegliete il vostro assistente",
       "stepsLabel": "Passi per {{name}}",
+      "newTab": "(si apre in una nuova scheda)",
       "disclaimer": "Le app in sviluppo non sono ancora disponibili e ciascuna dipende dalla revisione del fornitore. Aura Historia non è affiliata a OpenAI, Anthropic, Google, xAI o Meta, né da loro sostenuta; i nomi dei prodotti sono marchi dei rispettivi titolari.",
       "appNote": {
-        "status": "App in sviluppo"
+        "status": "Disponibile ora"
       },
       "soon": {
         "status": "In sviluppo",
@@ -6718,20 +6726,17 @@
       "assistants": {
         "claude": {
           "kind": "Anthropic · web, desktop e smartphone",
-          "intro": "Aggiungete Aura Historia una sola volta sul sito di Claude o nell’app desktop. Sarà poi disponibile in ogni chat, anche sullo smartphone.",
-          "appNote": "La nostra app per Claude è in arrivo. Una volta pubblicata, potrete aggiungerla dall’elenco dei connettori di Claude senza copiare l’indirizzo.",
+          "intro": "Aggiungete la nostra app una sola volta dalla directory dei connettori di Claude, sul sito, nell’app desktop o sullo smartphone. Sarà poi disponibile in ogni chat.",
+          "appNote": "La nostra app è pubblicata nella directory dei connettori di Claude, quindi non c’è nessun indirizzo da copiare.",
+          "directoryLink": "Vedi nella directory di Claude",
           "steps": {
-            "settings": {
-              "title": "Aprite Impostazioni, poi Connettori.",
-              "body": "Scegliete «Aggiungi connettore personalizzato»."
-            },
-            "paste": {
-              "title": "Incollate l’indirizzo.",
-              "body": "Chiamatelo Aura Historia, incollate l’indirizzo e scegliete «Aggiungi»."
+            "directory": {
+              "title": "Aprite Aura Historia nella directory di Claude.",
+              "body": "Usate il link alla scheda, oppure in Claude aprite «Personalizza», poi «Connettori», e sfogliate la directory."
             },
             "signIn": {
-              "title": "Scegliete «Connetti» e accedete.",
-              "body": "Serve solo per la vostra lista, gli avvisi di ricerca e le notifiche. La ricerca funziona anche senza."
+              "title": "Scegliete «Connetti» e accedete quando richiesto.",
+              "body": "Approvate sulla nostra pagina. Con l’accesso il vostro assistente può usare la vostra lista, gli avvisi di ricerca e le notifiche."
             },
             "ask": {
               "title": "Chiedete in una chat.",
@@ -6741,24 +6746,40 @@
         },
         "chatgpt": {
           "kind": "OpenAI · web, desktop e smartphone",
-          "intro": "Finché la nostra app non sarà pubblicata, aggiungete voi Aura Historia nelle impostazioni di ChatGPT. La disponibilità dipende dal vostro piano ChatGPT.",
-          "appNote": "La nostra app per ChatGPT è in arrivo. Una volta pubblicata, potrete aggiungerla in pochi tocchi dalla directory delle app di ChatGPT.",
+          "intro": "Aggiungete la nostra app una sola volta dalla directory dei plugin di ChatGPT, sul web, sul desktop o sullo smartphone.",
+          "appNote": "La nostra app è pubblicata nella directory dei plugin di ChatGPT, quindi non c’è nessun indirizzo da copiare.",
+          "directoryLink": "Vedi nella directory dei plugin di ChatGPT",
           "steps": {
-            "developerMode": {
-              "title": "Consentite le vostre app.",
-              "body": "In Impostazioni, aprite «App», poi «Impostazioni avanzate», e attivate la modalità sviluppatore."
-            },
-            "paste": {
-              "title": "Incollate l’indirizzo.",
-              "body": "Scegliete «Crea app», chiamatela Aura Historia, incollate l’indirizzo e scegliete «Crea»."
+            "directory": {
+              "title": "Aprite Aura Historia nella directory dei plugin di ChatGPT.",
+              "body": "Usate il link alla scheda, oppure aprite «Plugin» in ChatGPT e cercate Aura Historia."
             },
             "signIn": {
-              "title": "Accedete quando ChatGPT lo chiede.",
-              "body": "Approvate sulla nostra pagina. La ricerca funziona anche senza accesso."
+              "title": "Aggiungetela e accedete quando richiesto.",
+              "body": "Scegliete «Connetti» se ChatGPT lo chiede e approvate sulla nostra pagina. Con l’accesso il vostro assistente può usare la vostra lista, gli avvisi di ricerca e le notifiche."
             },
             "ask": {
               "title": "Chiedete in una chat.",
-              "body": "Scegliete Aura Historia dal menu + di una chat e chiedete con parole vostre."
+              "body": "Digitate @ e scegliete Aura Historia, oppure selezionatela dal menu +, e chiedete con parole vostre."
+            }
+          }
+        },
+        "muse": {
+          "kind": "Meta · app Muse",
+          "intro": "Aggiungete la nostra app una sola volta dai connettori dell’app Muse. Non c’è nulla da copiare o configurare.",
+          "appNote": "La nostra app compare tra i connettori di Muse. Meta mostra questo elenco solo all’interno dell’app Muse.",
+          "steps": {
+            "settings": {
+              "title": "Aprite Impostazioni, poi Connettori.",
+              "body": "Nell’app Muse, scegliete «Connetti» accanto ad Aura Historia. Potete anche chiedere a Muse di collegare Aura Historia."
+            },
+            "signIn": {
+              "title": "Scegliete «Continua» e accedete.",
+              "body": "Approvate sulla nostra pagina. Con l’accesso Muse può usare la vostra lista, gli avvisi di ricerca e le notifiche."
+            },
+            "ask": {
+              "title": "Chiedete in una chat.",
+              "body": "Chiedete con parole vostre."
             }
           }
         },
@@ -6771,11 +6792,6 @@
           "kind": "xAI",
           "intro": "Stiamo sviluppando un’app di Aura Historia per Grok.",
           "soon": "Quando xAI l’avrà esaminata e pubblicata, aggiungerete Aura Historia in Grok e accederete una sola volta. Non c’è nulla da copiare o configurare."
-        },
-        "muse": {
-          "kind": "Meta",
-          "intro": "Stiamo sviluppando un’app di Aura Historia per Muse.",
-          "soon": "Quando Meta l’avrà esaminata e pubblicata, aggiungerete Aura Historia in Muse e accederete una sola volta. Non c’è nulla da copiare o configurare."
         }
       }
     },
@@ -7220,6 +7236,78 @@
       "failedNote_other": "{{count}} tentativi. Non verrà ritentata; rispondi dalla casella di contatto.",
       "none": "Nessuna",
       "noneNote": "Nessun indirizzo e-mail, quindi nessuna conferma inviata."
+    }
+  },
+  "adminSearchFilters": {
+    "loading": "Caricamento delle ricerche salvate…",
+    "loadingDetail": "Caricamento della ricerca salvata…",
+    "empty": "Ancora nessuna ricerca salvata.",
+    "noMatches": "Nessuna ricerca salvata corrisponde.",
+    "errors": {
+      "filterRejected": "Questo ID utente non è stato accettato.",
+      "forbidden": "Non hai l’autorizzazione per consultare le ricerche salvate.",
+      "missing": "Questa ricerca salvata non esiste più.",
+      "requestFailed": "Impossibile caricare le ricerche salvate.",
+      "detailFailed": "Impossibile caricare la ricerca salvata."
+    },
+    "filters": {
+      "title": "Filtra le ricerche salvate",
+      "state": "Stato",
+      "owner": "Proprietario",
+      "byOwner": "Filtra per proprietario",
+      "ownerUserId": "ID utente del proprietario"
+    },
+    "sort": {
+      "updatedNewest": "Modificate di recente",
+      "updatedOldest": "Modificate da più tempo",
+      "createdNewest": "Più recenti prima",
+      "createdOldest": "Meno recenti prima"
+    },
+    "states": {
+      "active": "Attiva",
+      "pausedByUser": "Messa in pausa dall’utente",
+      "lockedByPlan": "Bloccata dal piano"
+    },
+    "columns": {
+      "searchFilter": "Ricerca salvata",
+      "state": "Stato",
+      "owner": "Proprietario",
+      "updated": "Modificata"
+    },
+    "list": {
+      "label": "Ricerche salvate",
+      "open": "Apri la ricerca salvata {{name}}",
+      "loadMore": "Carica altre ricerche salvate",
+      "end": "Tutte le ricerche salvate caricate",
+      "noTerms": "Nessun termine di ricerca"
+    },
+    "detail": {
+      "eyebrow": "Ricerca salvata · sola lettura",
+      "fallbackTitle": "Ricerca salvata",
+      "notificationsOn": "Notifiche attive",
+      "notificationsOff": "Notifiche disattivate",
+      "back": "Torna alle ricerche salvate",
+      "readOnly": "Sola lettura. Solo il proprietario può modificare, mettere in pausa o eliminare una ricerca salvata."
+    },
+    "fields": {
+      "id": "ID della ricerca salvata",
+      "notifications": "Notifiche via e-mail",
+      "on": "Attive",
+      "off": "Disattivate",
+      "created": "Creata",
+      "updated": "Ultima modifica"
+    },
+    "owner": {
+      "title": "Proprietario",
+      "account": "Account",
+      "userId": "ID utente",
+      "loading": "Caricamento del proprietario…",
+      "unavailable": "Impossibile caricare l’account.",
+      "openAccount": "Apri account",
+      "allOfUser": "Tutte le ricerche salvate di questo utente"
+    },
+    "criteria": {
+      "title": "Criteri"
     }
   },
   "pressPage": {

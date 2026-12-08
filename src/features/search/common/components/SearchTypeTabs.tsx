@@ -4,11 +4,11 @@ import type { SearchUrlParams } from "@/features/search/products/lib/searchUrlPa
 import { cn } from "@/lib/utils.ts";
 
 const ACTIVE_TAB_CLASS = cn(
-    "relative inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink",
+    "relative inline-flex min-h-11 items-center gap-2 text-body-sm font-semibold text-ink",
     "focus-ring",
 );
 const INACTIVE_TAB_CLASS = cn(
-    "inline-flex min-h-11 items-center text-sm text-ink-muted hover:text-brass-ink",
+    "inline-flex min-h-11 items-center text-body-sm text-ink-muted hover:text-brass-ink",
     "focus-ring",
 );
 

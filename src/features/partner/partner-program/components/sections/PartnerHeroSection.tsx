@@ -50,7 +50,7 @@ function ListingPreview() {
                         <span className="min-w-0 truncate">
                             {t("partnerProgram.hero.preview.seller")}
                         </span>
-                        <strong className="shrink-0 text-sm font-semibold text-ink lg:text-price">
+                        <strong className="shrink-0 text-body-sm font-semibold text-ink lg:text-price">
                             {price}
                         </strong>
                     </div>
@@ -63,7 +63,7 @@ function ListingPreview() {
                         />
                     </span>
                 </div>
-                <span className="hidden h-11 items-center justify-center gap-2.5 rounded-pill bg-ink text-sm font-medium text-surface lg:flex">
+                <span className="hidden h-11 items-center justify-center gap-2.5 rounded-pill bg-ink text-body-sm font-medium text-surface lg:flex">
                     {t("partnerProgram.hero.preview.cta")}
                     <ArrowUpRight aria-hidden="true" className="size-[15px]" strokeWidth={1.8} />
                 </span>
@@ -107,14 +107,14 @@ export default function PartnerHeroSection() {
                         </p>
                         <h1
                             id="partner-hero-title"
-                            className="font-serif text-[44px] leading-[1.02] font-normal tracking-[-0.025em] text-balance sm:text-[clamp(46px,6vw,92px)] sm:leading-none [&_em]:text-brass-light [&_em]:italic"
+                            className="font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
                         >
                             <Trans
                                 i18nKey="partnerProgram.hero.title"
                                 components={HEADLINE_COMPONENTS}
                             />
                         </h1>
-                        <p className="max-w-[600px] text-base leading-[1.55] text-pretty text-ink-secondary sm:text-lead">
+                        <p className="max-w-[600px] text-lead text-pretty text-ink-secondary">
                             {t("partnerProgram.hero.subtitle")}
                         </p>
                         <div className="mt-1 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
@@ -122,7 +122,7 @@ export default function PartnerHeroSection() {
                                 href={`#${PARTNER_PROGRAM_FRAGMENTS.apply}`}
                                 data-theme="light"
                                 className={cn(
-                                    "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-[15px] font-medium text-ink transition-opacity hover:opacity-90",
+                                    "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-body font-medium text-ink transition-opacity hover:opacity-90",
                                     "focus-ring",
                                 )}
                             >
@@ -136,7 +136,7 @@ export default function PartnerHeroSection() {
                             <a
                                 href={`#${PARTNER_PROGRAM_FRAGMENTS.howEasy}`}
                                 className={cn(
-                                    "inline-flex h-[50px] items-center justify-center rounded-pill px-6 text-[15px] text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
+                                    "inline-flex h-[50px] items-center justify-center rounded-pill px-6 text-body text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
                                     "focus-ring",
                                 )}
                             >
@@ -167,7 +167,7 @@ export default function PartnerHeroSection() {
                             </dt>
                             <dd
                                 className={cn(
-                                    "order-1 font-serif text-[28px] leading-[1.1] sm:text-stat",
+                                    "order-1 font-serif text-title-md sm:text-stat",
                                     term === "review" && "text-brass-light",
                                 )}
                             >

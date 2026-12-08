@@ -23,7 +23,7 @@ export function PendingPartnershipApplications({ enabled }: { readonly enabled: 
                     type="button"
                     onClick={() => refetch()}
                     className={cn(
-                        "inline-flex h-11 cursor-pointer items-center self-start rounded-pill px-5 text-sm text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
+                        "inline-flex h-11 cursor-pointer items-center self-start rounded-pill px-5 text-body-sm text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
                         "focus-ring",
                     )}
                 >

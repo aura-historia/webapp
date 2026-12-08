@@ -5,6 +5,6 @@ import { buildComparisonHead } from "@/features/comparison/lib/comparisonHead.ts
 import { ComparisonPage } from "@/features/comparison/pages/ComparisonPage.tsx";
 
 export const Route = createFileRoute("/$lng/compare/1stdibs")({
-    head: () => buildComparisonHead(FIRST_DIBS_COMPARISON),
+    head: ({ params }) => buildComparisonHead(FIRST_DIBS_COMPARISON, params.lng),
     component: () => <ComparisonPage definition={FIRST_DIBS_COMPARISON} />,
 });

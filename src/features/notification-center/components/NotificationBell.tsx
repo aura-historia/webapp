@@ -33,7 +33,7 @@ function NotificationItemSkeleton() {
     return (
         <div
             aria-hidden="true"
-            className="grid animate-pulse grid-cols-[56px_minmax(0,1fr)] gap-3.5 border-b border-line-subtle py-3.5 pr-5 pl-7 motion-reduce:animate-none"
+            className="grid animate-pulse grid-cols-[56px_minmax(0,1fr)] gap-3.5 border-b border-line-subtle py-3.5 pr-5 pl-7"
         >
             <div className="size-14 rounded-md bg-image-ground" />
             <div className="flex flex-col gap-2 pt-0.5">
@@ -68,12 +68,8 @@ function PopoverState({
             className="flex flex-col items-center gap-3 px-8 pt-10 pb-11 text-center"
         >
             {icon}
-            <h3 className="font-serif text-[22px] leading-[1.2] font-normal [&_em]:italic">
-                {title}
-            </h3>
-            <p className="max-w-[300px] text-body-sm leading-[1.55] text-ink-secondary">
-                {description}
-            </p>
+            <h3 className="font-serif text-question font-normal [&_em]:italic">{title}</h3>
+            <p className="max-w-[300px] text-body-sm text-ink-secondary">{description}</p>
             {children}
         </div>
     );
@@ -137,7 +133,7 @@ export function NotificationBell({
                         <span
                             aria-hidden="true"
                             className={cn(
-                                "pointer-events-none absolute top-1.5 right-1 inline-flex h-4 min-w-4 items-center justify-center rounded-pill bg-oxblood px-1 font-mono text-[10px] font-medium text-on-oxblood",
+                                "pointer-events-none absolute top-1.5 right-1 inline-flex h-4 min-w-4 items-center justify-center rounded-pill bg-oxblood px-1 font-mono text-meta font-medium text-on-oxblood",
                                 badgeClassName,
                             )}
                         >
@@ -165,11 +161,11 @@ export function NotificationBell({
             >
                 <header className="flex items-center gap-2.5 border-b border-line-subtle py-3.5 pr-3 pl-5">
                     <div className="flex min-w-0 items-baseline gap-2.5">
-                        <h2 className="font-serif text-[22px] leading-[1.15] font-normal whitespace-nowrap">
+                        <h2 className="font-serif text-question font-normal whitespace-nowrap">
                             {t("notifications.title")}
                         </h2>
                         {hasUnseenNotifications && (
-                            <span className="relative -top-0.5 shrink-0 rounded-pill bg-oxblood px-[7px] py-[3px] font-mono text-tag leading-[1.2] whitespace-nowrap text-on-oxblood uppercase">
+                            <span className="relative -top-0.5 shrink-0 rounded-pill bg-oxblood px-[7px] py-[3px] font-mono text-tag whitespace-nowrap text-on-oxblood uppercase">
                                 {t("notifications.newCount", { count: unseenCount })}
                             </span>
                         )}
@@ -213,7 +209,7 @@ export function NotificationBell({
                         aria-label={t("notifications.deleteAll")}
                         className="m-3 flex flex-col gap-3 rounded-lg bg-surface-sunken px-4 py-3.5"
                     >
-                        <p className="text-body-sm leading-normal text-ink">
+                        <p className="text-body-sm text-ink">
                             {t("notifications.deleteAllConfirm.short")}
                         </p>
                         <div className="flex justify-end gap-2">

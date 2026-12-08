@@ -51,7 +51,7 @@ export function SearchFilterWizardConfirmStep({
                 <div className="flex flex-col gap-1.5">
                     <h4
                         id="saved-search-preview-heading"
-                        className="font-serif text-[22px] leading-[1.2] font-normal"
+                        className="font-serif text-question font-normal"
                     >
                         {t("searchFilters.preview.title")}
                     </h4>

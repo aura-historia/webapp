@@ -18,6 +18,7 @@ type HeadMeta = {
 };
 
 type ShopHeadParams = {
+    lng: string;
     shopSlugId: string;
 };
 
@@ -74,13 +75,15 @@ export function generateShopHeadMeta(
     loaderData: PublicListingSource | undefined,
     params: ShopHeadParams,
 ): HeadMeta {
-    const language = i18n.resolvedLanguage ?? i18n.language;
+    // The URL's language, not a shared instance's: on the server that may be another request's.
+    const language = params.lng;
+    const t = i18n.getFixedT(language);
     const shopPath = getShopProfilePath(params.shopSlugId);
     const shopUrl = localizeUrl(new URL(shopPath, env.VITE_APP_URL).toString(), language);
 
-    const name = loaderData?.name ?? i18n.t("meta.shop.defaultName");
+    const name = loaderData?.name ?? t("meta.shop.defaultName");
     const previewImage = loaderData?.partner ? loaderData.image : undefined;
-    const description = i18n.t("meta.shop.description", {
+    const description = t("meta.shop.description", {
         shop: name,
         interpolation: { escapeValue: false },
     });

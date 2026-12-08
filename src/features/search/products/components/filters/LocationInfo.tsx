@@ -68,7 +68,7 @@ export function LocationInfo() {
                         <div className="flex items-start justify-between gap-3">
                             <h3
                                 id={titleId}
-                                className="font-serif text-[24px] leading-[1.2] font-normal [&_em]:italic"
+                                className="font-serif text-title-sm font-normal [&_em]:italic"
                             >
                                 {title}
                             </h3>

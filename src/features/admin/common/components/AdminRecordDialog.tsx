@@ -71,12 +71,12 @@ export function AdminRecordDialog({
                             {eyebrow}
                         </p>
                     )}
-                    <DialogTitle className="font-serif text-[28px] leading-[1.1] font-normal tracking-[-0.01em] break-words sm:text-[32px]">
+                    <DialogTitle className="font-serif text-title-md font-normal break-words sm:text-stat">
                         {title}
                     </DialogTitle>
                     {subtitle && (
                         <DialogDescription asChild>
-                            <div className="text-sm text-ink-secondary">{subtitle}</div>
+                            <div className="text-body-sm text-ink-secondary">{subtitle}</div>
                         </DialogDescription>
                     )}
                 </div>

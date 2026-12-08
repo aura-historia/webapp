@@ -26,7 +26,7 @@ export function ContentNoticeAside() {
             </span>
             <h2
                 id="content-notice-how"
-                className="font-serif text-2xl leading-[1.2] font-normal tracking-[-0.01em] [&_em]:italic"
+                className="font-serif text-title-sm font-normal [&_em]:italic"
             >
                 <Trans i18nKey="contentNotice.aside.title" components={HEADLINE_COMPONENTS} />
             </h2>
@@ -38,22 +38,22 @@ export function ContentNoticeAside() {
                     >
                         <span
                             aria-hidden="true"
-                            className="font-serif text-[17px] leading-[1.3] text-brass-ink italic"
+                            className="font-serif text-object-title-sm text-brass-ink italic"
                         >
                             {step.numeral}
                         </span>
                         <span className="flex flex-col gap-1">
-                            <span className="text-sm leading-[1.4] font-medium">
+                            <span className="text-body-sm font-medium">
                                 {t(`contentNotice.aside.steps.${step.key}.title`)}
                             </span>
-                            <span className="text-meta leading-[1.55] text-ink-secondary">
+                            <span className="text-meta text-ink-secondary">
                                 {t(`contentNotice.aside.steps.${step.key}.text`)}
                             </span>
                         </span>
                     </li>
                 ))}
             </ol>
-            <p className="text-meta leading-[1.6] text-ink-muted">
+            <p className="text-meta text-ink-muted">
                 <Trans
                     i18nKey="contentNotice.aside.fallback"
                     values={{ email: CONTACT_EMAIL }}

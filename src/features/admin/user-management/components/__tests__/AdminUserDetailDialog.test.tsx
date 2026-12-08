@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -7,6 +7,29 @@ import testI18n from "@/i18n/i18nForTests";
 import { AdminUserDetailDialog } from "../AdminUserDetailDialog.tsx";
 
 const api = vi.hoisted(() => ({ get: vi.fn(), patch: vi.fn(), remove: vi.fn() }));
+vi.mock("@tanstack/react-router", () => ({
+    Link: ({
+        children,
+        className,
+        to,
+        params,
+        search,
+    }: {
+        children: ReactNode;
+        className?: string;
+        to: string;
+        params?: Record<string, string>;
+        search?: Record<string, string>;
+    }) => {
+        const path = to.replace("$lng", params?.lng ?? "");
+        const query = new URLSearchParams(search).toString();
+        return (
+            <a href={query ? `${path}?${query}` : path} className={className}>
+                {children}
+            </a>
+        );
+    },
+}));
 vi.mock("@/client", () => ({
     adminGetUser: api.get,
     adminPatchUser: api.patch,
@@ -154,6 +177,9 @@ describe("AdminUserDetailDialog", () => {
         expect(
             screen.getByRole("button", { name: testI18n.t("adminUsers.detail.copyId") }),
         ).toBeInTheDocument();
+        expect(
+            screen.getByRole("link", { name: testI18n.t("adminUsers.detail.savedSearches") }),
+        ).toHaveAttribute("href", expect.stringMatching(/\/admin\/saved-searches\?userId=usr_01$/));
     });
 
     it("renders the security controls for the displayed user", async () => {

@@ -156,14 +156,11 @@ export function PartyLocationCard({
                     <StatusDot tone={LIFECYCLE_TONE[location.lifecycle]} className="size-2" />
                     {t(`partyLocations.lifecycle.${location.lifecycle}`)}
                 </span>
-                <h3
-                    id={titleId}
-                    className="font-serif text-[22px] leading-[1.2] font-normal break-words"
-                >
+                <h3 id={titleId} className="font-serif text-question font-normal break-words">
                     {location.label}
                 </h3>
                 {location.geography?.addressText && (
-                    <p className="text-sm leading-normal whitespace-pre-line text-ink-secondary">
+                    <p className="text-body-sm whitespace-pre-line text-ink-secondary">
                         {location.geography.addressText}
                     </p>
                 )}
@@ -175,7 +172,7 @@ export function PartyLocationCard({
                             </li>
                         ))
                     ) : (
-                        <li className="text-xs text-ink-muted">
+                        <li className="text-meta text-ink-muted">
                             {t("partyLocations.fields.noRoles")}
                         </li>
                     )}
@@ -194,11 +191,11 @@ export function PartyLocationCard({
                         key={row.key}
                         className="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] items-baseline gap-3 border-b border-line-subtle py-2"
                     >
-                        <dt className="text-xs text-ink-muted">{row.label}</dt>
+                        <dt className="text-meta text-ink-muted">{row.label}</dt>
                         <dd
                             className={cn(
                                 "[overflow-wrap:anywhere]",
-                                row.mono ? "font-mono text-[11px]" : "text-meta",
+                                row.mono ? "font-mono text-meta" : "text-meta",
                                 row.muted && "text-ink-muted",
                             )}
                         >

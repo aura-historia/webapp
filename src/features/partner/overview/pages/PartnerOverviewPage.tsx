@@ -262,7 +262,7 @@ function StepsSection({ data }: { readonly data: OverviewData }) {
                             <ArrowRight aria-hidden="true" className="size-3" strokeWidth={1.8} />
                         </Link>
                     </div>
-                    <p className="mt-2 text-[11px] leading-normal text-ink-muted">
+                    <p className="mt-2 text-meta text-ink-muted">
                         {t("partnerProgram.integrations.trademarks")}
                     </p>
                 </Step>
@@ -320,7 +320,7 @@ function RecentTokens({ data }: { readonly data: OverviewData }) {
                             key={accessToken.id}
                             className="flex min-h-16 flex-col items-start justify-center gap-1.5 border-b border-line-subtle py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                         >
-                            <span className="truncate text-[15px] font-medium">
+                            <span className="truncate text-body font-medium">
                                 {accessToken.name}
                             </span>
                             <AccessTokenExpiry
@@ -366,14 +366,11 @@ function Step({
 }) {
     return (
         <li className="grid grid-cols-[36px_minmax(0,1fr)] items-start gap-x-6 gap-y-3 border-b border-line-subtle py-[22px] sm:grid-cols-[48px_minmax(0,1fr)_auto]">
-            <span
-                aria-hidden="true"
-                className="font-serif text-[22px] leading-[1.2] text-brass-ink"
-            >
+            <span aria-hidden="true" className="font-serif text-question text-brass-ink">
                 {numeral}
             </span>
             <div className="flex min-w-0 flex-col gap-1">
-                <h3 className="text-base leading-[1.35] font-medium">{title}</h3>
+                <h3 className="text-body font-medium">{title}</h3>
                 <p className="text-body-sm text-ink-secondary">{copy}</p>
                 {children}
             </div>
@@ -446,7 +443,7 @@ function RecentHeading({
     const { t } = useTranslation();
     return (
         <div className="flex items-baseline justify-between gap-3">
-            <h2 id={id} className="font-serif text-2xl leading-[1.2] font-normal">
+            <h2 id={id} className="font-serif text-title-sm font-normal">
                 {title}
             </h2>
             <Link to={to} params={true} from="/$lng" className={cn(TEXT_LINK_CLASS, "text-meta")}>

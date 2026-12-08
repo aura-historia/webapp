@@ -139,7 +139,7 @@ function DefaultLocationNote() {
                     <span className="font-mono text-legend text-ink-secondary uppercase">
                         {t(`partnerListingSources.defaultLocation.note.${key}Title`)}
                     </span>
-                    <p className="text-meta leading-normal text-ink">
+                    <p className="text-meta text-ink">
                         {t(`partnerListingSources.defaultLocation.note.${key}`)}
                     </p>
                 </div>
@@ -170,14 +170,12 @@ function ProviderCard({
             <div className="flex min-w-0 items-center gap-3.5">
                 <span
                     aria-hidden="true"
-                    className="inline-flex size-12 shrink-0 items-center justify-center rounded-thumb bg-image-ground font-serif text-[22px] text-ink-secondary shadow-ring"
+                    className="inline-flex size-12 shrink-0 items-center justify-center rounded-thumb bg-image-ground font-serif text-question text-ink-secondary shadow-ring"
                 >
                     {source.name.trim().charAt(0).toUpperCase()}
                 </span>
                 <div className="flex min-w-0 flex-col gap-1">
-                    <h3 className="truncate font-serif text-[21px] leading-[1.2] font-normal">
-                        {source.name}
-                    </h3>
+                    <h3 className="truncate font-serif text-question font-normal">{source.name}</h3>
                     <span className="inline-flex items-center gap-1.5 font-mono text-legend text-ink-secondary uppercase">
                         <span aria-hidden="true" className="size-2 rounded-pill bg-ink" />
                         {t("partnerListingSources.access")}
@@ -189,7 +187,7 @@ function ProviderCard({
                     <span className="font-mono text-legend text-ink-muted uppercase">
                         {t("partnerListingSources.providerId")}
                     </span>
-                    <code className="truncate font-mono text-xs">{source.listingSourceId}</code>
+                    <code className="truncate font-mono text-meta">{source.listingSourceId}</code>
                 </span>
                 <Button
                     variant="icon"

@@ -87,10 +87,7 @@ export function FormFieldError({
 export function UtcLabel({ children }: { readonly children: ReactNode }) {
     return (
         <>
-            {children}{" "}
-            <span className="font-mono text-[10px] font-normal tracking-[0.1em] text-ink-muted">
-                UTC
-            </span>
+            {children} <span className="font-mono text-tag font-normal text-ink-muted">UTC</span>
         </>
     );
 }

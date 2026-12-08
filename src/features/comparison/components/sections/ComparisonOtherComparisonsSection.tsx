@@ -36,7 +36,7 @@ export function ComparisonOtherComparisonsSection({
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                     <h2
                         id="comparison-other-heading"
-                        className="font-serif text-[26px] leading-[1.15] font-normal tracking-[-0.01em] sm:text-[clamp(26px,2.4vw,32px)] [&_em]:italic"
+                        className="font-serif text-title-md font-normal sm:text-stat [&_em]:italic"
                     >
                         <Trans
                             i18nKey="comparison.otherComparisons.title"
@@ -60,7 +60,7 @@ export function ComparisonOtherComparisonsSection({
                                 )}
                             >
                                 <span className="flex flex-col gap-1.5">
-                                    <span className="self-start font-serif text-[20px] leading-[1.25] group-hover:shadow-[inset_0_-1px_0_var(--ink)]">
+                                    <span className="self-start font-serif text-object-title group-hover:shadow-[inset_0_-1px_0_var(--ink)]">
                                         {t("comparison.otherComparisons.linkTitle", {
                                             name: entry.competitorName,
                                         })}

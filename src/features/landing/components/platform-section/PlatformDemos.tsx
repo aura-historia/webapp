@@ -1,7 +1,8 @@
-import { ImageIcon } from "lucide-react";
+import { ImageIcon, Pause, Play } from "lucide-react";
 import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { HATCHED_PLACEHOLDER_CLASS } from "@/lib/ui/layoutClasses.ts";
+import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { useTypewriter } from "@/hooks/common/useTypewriter.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -17,18 +18,9 @@ const AGENT_EXAMPLES = ["gustavian", "meissen", "artDeco"] as const;
 const AGENT_CHIPS = ["region", "form", "budget", "languages"] as const;
 const CARET_CLASS = "ml-0.5 inline-block h-[1.05em] w-px translate-y-[0.18em]";
 
-/** True while the element is on screen and the visitor has not asked for reduced motion. */
-function useAnimateWhenVisible(ref: RefObject<HTMLElement | null>): boolean {
+/** True while the element is on screen. */
+function useIsOnScreen(ref: RefObject<HTMLElement | null>): boolean {
     const [isVisible, setIsVisible] = useState(false);
-    const [reduceMotion, setReduceMotion] = useState(true);
-
-    useEffect(() => {
-        const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const updateMotion = () => setReduceMotion(media.matches);
-        updateMotion();
-        media.addEventListener("change", updateMotion);
-        return () => media.removeEventListener("change", updateMotion);
-    }, []);
 
     useEffect(() => {
         const element = ref.current;
@@ -39,72 +31,123 @@ function useAnimateWhenVisible(ref: RefObject<HTMLElement | null>): boolean {
         return () => observer.disconnect();
     }, [ref]);
 
-    return isVisible && !reduceMotion;
+    return isVisible;
 }
 
 /**
  * Example search instructions for an Ultimate search alert, typed out like a visitor writing
- * them, with illustrative tags for what they describe and the alert's latest matches. It cycles
- * through a few briefs.
+ * them, with illustrative tags for what they describe and the alert's latest matches. It plays
+ * through a few briefs once while on screen (not at all under reduced motion) and rests on the last.
+ * The typing runs past five seconds beside other content, so a Pause / Play button below the demo
+ * stops it and plays it again (WCAG 2.2.2; Redesign: "Landing · III Platform — agent demo with
+ * Pause / Play"). It is hidden under reduced motion, where nothing moves.
  */
 export function AgentDemo() {
     const { t } = useTranslation();
     const ref = useRef<HTMLDivElement>(null);
-    const isAnimating = useAnimateWhenVisible(ref);
+    const isOnScreen = useIsOnScreen(ref);
+    const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+    const [paused, setPaused] = useState(false);
+    // Bumped by Play after the last brief, to play the briefs again from the first.
+    const [run, setRun] = useState(0);
     const briefs = useMemo(
         () => AGENT_EXAMPLES.map((id) => t(`landingPage.platform.agent.examples.${id}.brief`)),
         [t],
     );
-    const { text, index } = useTypewriter({
+    const { text, index, active, finished } = useTypewriter({
         examples: briefs,
-        enabled: isAnimating,
+        enabled: isOnScreen && !paused,
+        resetKey: run === 0 ? undefined : String(run),
         startTyped: true,
         typingSpeed: 38,
         deletingSpeed: 14,
         delayBetweenExamples: 3600,
     });
     const example = AGENT_EXAMPLES[index];
+    const showPlay = paused || finished;
+    const togglePlayback = () => {
+        if (finished) {
+            setRun((current) => current + 1);
+            setPaused(false);
+        } else {
+            setPaused((current) => !current);
+        }
+    };
 
     return (
-        <div
-            ref={ref}
-            role="img"
-            aria-label={t("landingPage.platform.agent.demoLabel")}
-            className="mt-auto flex flex-col gap-3.5 rounded-lg border border-line bg-surface-sunken p-4 sm:gap-4 sm:p-[18px]"
-        >
-            {/* Every brief is laid out invisibly in the same cell, so the card keeps the height of the longest. */}
-            <div className="grid font-serif text-[17px] leading-[1.45] text-ink italic sm:text-lg [&>p]:col-start-1 [&>p]:row-start-1">
-                {briefs.map((brief) => (
-                    <p key={brief} aria-hidden="true" className="invisible">
-                        {brief}
-                        <span className={CARET_CLASS} />
+        <div className="mt-auto flex flex-col gap-3">
+            <div
+                ref={ref}
+                role="img"
+                aria-label={t("landingPage.platform.agent.demoLabel")}
+                className="flex flex-col gap-3.5 rounded-lg border border-line bg-surface-sunken p-4 sm:gap-4 sm:p-[18px]"
+            >
+                {/* Every brief is laid out invisibly in the same cell, so the card keeps the height of the longest. */}
+                <div className="grid font-serif text-object-title-sm text-ink italic sm:text-object-title [&>p]:col-start-1 [&>p]:row-start-1">
+                    {briefs.map((brief) => (
+                        <p key={brief} aria-hidden="true" className="invisible">
+                            {brief}
+                            <span className={CARET_CLASS} />
+                        </p>
+                    ))}
+                    <p>
+                        {active || (paused && !finished) ? text : briefs[index]}
+                        <span
+                            aria-hidden="true"
+                            className={cn(
+                                CARET_CLASS,
+                                "bg-brass",
+                                active && "motion-safe:animate-pulse",
+                            )}
+                        />
                     </p>
-                ))}
-                <p>
-                    {isAnimating ? text : briefs[index]}
-                    <span
-                        aria-hidden="true"
-                        className={cn(CARET_CLASS, "bg-brass motion-safe:animate-pulse")}
-                    />
-                </p>
-            </div>
-            <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-ink-secondary sm:gap-2 sm:text-[11px]">
-                {AGENT_CHIPS.map((chip) => (
-                    <span key={chip} className={MONO_PILL}>
-                        {t(`landingPage.platform.agent.examples.${example}.chips.${chip}`)}
+                </div>
+                <div className="flex flex-wrap gap-1.5 font-mono text-meta text-ink-secondary sm:gap-2">
+                    {AGENT_CHIPS.map((chip) => (
+                        <span key={chip} className={MONO_PILL}>
+                            {t(`landingPage.platform.agent.examples.${example}.chips.${chip}`)}
+                        </span>
+                    ))}
+                </div>
+                <div className="flex items-center gap-2.5 border-t border-line pt-3 text-meta sm:pt-3.5">
+                    <span className="size-2 shrink-0 rounded-full bg-signal-live" />
+                    <span>
+                        <Trans
+                            i18nKey={`landingPage.platform.agent.examples.${example}.watching`}
+                            components={{ strong: <strong className="font-semibold" /> }}
+                        />
                     </span>
-                ))}
+                    <span className="ml-auto text-brass">
+                        {t("landingPage.platform.agent.review")}
+                    </span>
+                </div>
             </div>
-            <div className="flex items-center gap-2.5 border-t border-line pt-3 text-meta sm:pt-3.5">
-                <span className="size-2 shrink-0 rounded-full bg-signal-live" />
-                <span>
-                    <Trans
-                        i18nKey={`landingPage.platform.agent.examples.${example}.watching`}
-                        components={{ strong: <strong className="font-semibold" /> }}
-                    />
-                </span>
-                <span className="ml-auto text-brass">{t("landingPage.platform.agent.review")}</span>
-            </div>
+            {!reduceMotion && (
+                <button
+                    type="button"
+                    aria-label={t(
+                        showPlay
+                            ? "landingPage.platform.agent.playLabel"
+                            : "landingPage.platform.agent.pauseLabel",
+                    )}
+                    onClick={togglePlayback}
+                    className={cn(
+                        "inline-flex min-h-11 cursor-pointer items-center gap-2 self-end px-1 font-mono text-label text-ink-secondary uppercase transition-colors hover:text-brass",
+                        "focus-ring",
+                    )}
+                >
+                    {showPlay ? (
+                        <Play aria-hidden="true" className="size-3.5" fill="currentColor" />
+                    ) : (
+                        <Pause aria-hidden="true" className="size-3.5" fill="currentColor" />
+                    )}
+                    {t(
+                        showPlay
+                            ? "landingPage.platform.agent.play"
+                            : "landingPage.platform.agent.pause",
+                    )}
+                </button>
+            )}
         </div>
     );
 }
@@ -134,7 +177,7 @@ export function LanguagesDemo() {
                     className="flex justify-between gap-2 rounded-md px-3 py-2 shadow-field"
                 >
                     <span>{match.text}</span>
-                    <span className="font-mono text-[11px] text-ink-muted">{match.code}</span>
+                    <span className="font-mono text-meta text-ink-muted">{match.code}</span>
                 </div>
             ))}
         </div>
@@ -157,7 +200,7 @@ export function AlertsDemo() {
                     <span className="absolute top-[3px] right-[3px] size-3.5 rounded-full bg-surface-raised" />
                 </span>
             </div>
-            <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-ink-secondary sm:text-[11px]">
+            <div className="flex flex-wrap gap-1.5 font-mono text-meta text-ink-secondary">
                 {tags.map((tag) => (
                     <span key={tag} className={QUIET_TAG}>
                         {t(`landingPage.platform.alerts.tags.${tag}`)}

@@ -37,7 +37,7 @@ export function ComparisonScorecardSection({
                 <ComparisonHeading id="comparison-scorecard-heading">
                     <Trans i18nKey={`${ns}.scorecard.title`} components={HEADLINE_COMPONENTS} />
                 </ComparisonHeading>
-                <p className="max-w-[560px] text-base leading-[1.6] text-ink-secondary sm:text-body-lg">
+                <p className="max-w-[560px] text-body text-ink-secondary sm:text-body-lg">
                     {t(`${ns}.scorecard.description`)}
                 </p>
             </div>
@@ -70,7 +70,7 @@ export function ComparisonScorecardSection({
                                 className="flex flex-col gap-3 border-b border-line p-5 last:border-b-0 lg:table-row lg:border-b-0 lg:p-0 lg:align-top lg:transition-colors lg:hover:bg-surface"
                             >
                                 <th scope="row" className={cn(CELL_CLASS, "font-normal")}>
-                                    <span className="block font-serif text-[21px] leading-[1.25] lg:text-object-title lg:leading-[1.3]">
+                                    <span className="block font-serif text-question lg:text-object-title">
                                         {t(`${ns}.scorecard.rows.${row.key}.criterion`)}
                                     </span>
                                     <span className="mt-1.5 flex items-center gap-1.5 text-meta font-semibold text-ink-secondary lg:mt-2">

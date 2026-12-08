@@ -189,7 +189,7 @@ export function NotificationCenterPage() {
         <div className={cn(PAGE_COLUMN_CLASS, "pt-8 pb-24 sm:pt-14 sm:pb-36")}>
             <header className="mb-6 flex flex-col gap-3 border-b border-line-subtle pb-6 sm:mb-12 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-6 sm:pb-9">
                 <div className="flex max-w-[720px] min-w-0 flex-col gap-3 sm:gap-4">
-                    <h1 className="font-serif text-[40px] leading-[1.04] font-normal tracking-[-0.02em] sm:text-[clamp(40px,4.6vw,68px)] sm:leading-[1.02] [&_em]:italic">
+                    <h1 className="font-serif text-display-section [&_em]:italic">
                         <Trans i18nKey="notifications.heading" components={HEADLINE_COMPONENTS} />
                     </h1>
                     <p className="text-body-sm text-ink-secondary sm:text-body">

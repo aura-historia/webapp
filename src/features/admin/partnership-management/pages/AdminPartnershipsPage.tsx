@@ -220,7 +220,7 @@ function PartnershipRow({
 
 function Count({ value }: { readonly value: string }) {
     return (
-        <span className="font-serif text-lg [font-variant-numeric:lining-nums_tabular-nums]">
+        <span className="font-serif text-object-title [font-variant-numeric:lining-nums_tabular-nums]">
             {value}
         </span>
     );

@@ -86,7 +86,7 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
                         role="alert"
                         className="flex flex-wrap items-center justify-between gap-3 border-t border-line-subtle pt-5"
                     >
-                        <span className="inline-flex items-center gap-2 text-sm text-oxblood">
+                        <span className="inline-flex items-center gap-2 text-body-sm text-oxblood">
                             <CircleAlert
                                 aria-hidden="true"
                                 className="size-[15px]"
@@ -142,7 +142,7 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
                     role="alert"
                     className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface px-3.5 py-2.5 shadow-ring"
                 >
-                    <span className="inline-flex items-center gap-2 text-sm text-oxblood">
+                    <span className="inline-flex items-center gap-2 text-body-sm text-oxblood">
                         <CircleAlert aria-hidden="true" className="size-[15px]" strokeWidth={2} />
                         {t("account.addresses.searchLocationLoadError")}
                     </span>
@@ -159,7 +159,7 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
             )}
             {body}
             {showNote && (
-                <p className="flex items-start gap-2.5 rounded-md bg-surface-sunken px-3.5 py-3 text-meta leading-normal text-ink-secondary">
+                <p className="flex items-start gap-2.5 rounded-md bg-surface-sunken px-3.5 py-3 text-meta text-ink-secondary">
                     <Info
                         aria-hidden="true"
                         className="mt-px size-4 shrink-0 text-ink-muted"
@@ -295,7 +295,7 @@ function StatePanel({
             >
                 {icon}
             </span>
-            <p className="font-serif text-[26px] leading-[1.15] [&_em]:italic">{title}</p>
+            <p className="font-serif text-title-md [&_em]:italic">{title}</p>
             <p className="max-w-[420px] text-body-sm text-ink-secondary">{description}</p>
             {children}
         </div>
@@ -366,7 +366,7 @@ const SKELETON_BAR = "rounded-xs bg-surface-sunken";
 function RowsSkeleton() {
     const { t } = useTranslation();
     return (
-        <div aria-busy="true" className="flex animate-pulse flex-col motion-reduce:animate-none">
+        <div aria-busy="true" className="flex animate-pulse flex-col">
             <span className="sr-only">{t("account.addresses.loading")}</span>
             {[0, 1, 2].map((row) => (
                 <div

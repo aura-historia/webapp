@@ -7,6 +7,7 @@ import {
 } from "@/features/ai-agents/config/aiAgentsPage.data.ts";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
+import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 
 const JUMP_LINKS: readonly AiAgentsSectionId[] = Object.values(AI_AGENTS_SECTION_IDS);
 
@@ -27,11 +28,11 @@ export function AiAgentsHeroSection() {
                 </p>
                 <h1
                     id="ai-agents-title"
-                    className="max-w-[980px] font-serif text-[44px] leading-[1.02] font-normal tracking-[-0.025em] text-balance sm:text-[clamp(48px,6.4vw,96px)] sm:leading-none [&_em]:text-brass-light [&_em]:italic"
+                    className="max-w-[980px] font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
                 >
                     <Trans i18nKey="aiAgentsPage.hero.title" components={HEADLINE_COMPONENTS} />
                 </h1>
-                <p className="max-w-[720px] text-base leading-[1.55] text-pretty text-ink-secondary sm:text-lead">
+                <p className="max-w-[720px] text-lead text-pretty text-ink-secondary">
                     {t("aiAgentsPage.hero.subtitle")}
                 </p>
 
@@ -39,8 +40,8 @@ export function AiAgentsHeroSection() {
                     <p className="font-mono text-label text-ink-muted uppercase">
                         {t("aiAgentsPage.hero.addressLabel")}
                     </p>
-                    <McpAddress variant="hero" />
-                    <p className="text-body-sm leading-[1.55] text-ink-muted">
+                    <McpAddress />
+                    <p className="text-body-sm text-ink-muted">
                         {t("aiAgentsPage.hero.noAccount")}
                     </p>
                 </div>
@@ -49,7 +50,10 @@ export function AiAgentsHeroSection() {
                     aria-label={navLabel}
                     className="mt-4 sm:mt-5 sm:border-t sm:border-line sm:pt-3"
                 >
-                    <ul className="-mx-(--page-gutter) flex gap-2 overflow-x-auto px-(--page-gutter) [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-x-7 sm:gap-y-0 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+                    <ul
+                        ref={observeScrollFade}
+                        className="-mx-(--page-gutter) flex gap-2 overflow-x-auto overscroll-x-contain px-(--page-gutter) [scrollbar-width:none] max-sm:scroll-fade-x sm:mx-0 sm:flex-wrap sm:gap-x-7 sm:gap-y-0 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+                    >
                         {JUMP_LINKS.map((sectionId) => (
                             <li key={sectionId} className="shrink-0">
                                 <a

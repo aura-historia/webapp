@@ -22,11 +22,11 @@ export function PressHeroSection() {
                 </p>
                 <h1
                     id="press-title"
-                    className="max-w-[980px] font-serif text-[44px] leading-none font-normal tracking-[-0.025em] text-balance sm:text-[clamp(48px,6.4vw,96px)] [&_em]:text-brass-light [&_em]:italic"
+                    className="max-w-[980px] font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
                 >
                     <Trans i18nKey="pressPage.hero.title" components={HEADLINE_COMPONENTS} />
                 </h1>
-                <p className="max-w-[720px] text-base leading-[1.55] text-pretty text-ink-secondary sm:text-lead">
+                <p className="max-w-[720px] text-lead text-pretty text-ink-secondary">
                     {t("pressPage.hero.subtitle")}
                 </p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-3">

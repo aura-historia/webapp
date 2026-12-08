@@ -181,6 +181,11 @@ const PAGE_META_KEYS: Record<PageMetaKey, { title: string; description?: string 
 type PageMetaOptions = {
     /** The translation key for the page (e.g., "home", "search", "login") */
     pageKey: PageMetaKey;
+    /**
+     * The page's language, from the URL (`params.lng`). Never read from a shared i18next instance:
+     * on the server it may hold another request's language (#1410).
+     */
+    language: string;
     /** The canonical URL for the page */
     url?: string;
     /** Optional image URL for Open Graph/Twitter cards */
@@ -204,22 +209,24 @@ function robotsMeta(noIndex: boolean, followLinks: boolean): HeadMeta["meta"] {
 
 /**
  * Generates standard head metadata for a page including Open Graph and Twitter Card tags.
- * Uses i18n translations for title and description.
+ * Translates title and description into `language`.
  */
 export function generatePageHeadMeta(options: PageMetaOptions): HeadMeta {
     const {
         pageKey,
+        language,
         url,
         image = BANNER_IMAGE_URL,
         type = "website",
         noIndex = false,
         followLinks = false,
     } = options;
-    const localizedUrl = url ? localizeUrl(url, i18n.resolvedLanguage ?? i18n.language) : undefined;
+    const localizedUrl = url ? localizeUrl(url, language) : undefined;
 
+    const t = i18n.getFixedT(language);
     const keys = PAGE_META_KEYS[pageKey];
-    const title = i18n.t(keys.title);
-    const description = keys.description ? i18n.t(keys.description) : undefined;
+    const title = t(keys.title);
+    const description = keys.description ? t(keys.description) : undefined;
 
     const meta: HeadMeta["meta"] = [
         { title },

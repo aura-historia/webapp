@@ -11,15 +11,16 @@ import { jsonLdScript } from "@/lib/seo/jsonLd.ts";
 const CANONICAL_URL = `${env.VITE_APP_URL}/about-us`;
 
 export const Route = createFileRoute("/$lng/about-us")({
-    head: () => ({
+    head: ({ params: { lng } }) => ({
         ...generatePageHeadMeta({
             pageKey: "about",
+            language: lng,
             url: CANONICAL_URL,
         }),
         scripts: buildAboutStructuredData({
-            t: i18n.t.bind(i18n),
+            t: i18n.getFixedT(lng),
             siteUrl: env.VITE_APP_URL,
-            pageUrl: localizeUrl(CANONICAL_URL, i18n.resolvedLanguage ?? i18n.language),
+            pageUrl: localizeUrl(CANONICAL_URL, lng),
         }).map(jsonLdScript),
     }),
     component: AboutPage,

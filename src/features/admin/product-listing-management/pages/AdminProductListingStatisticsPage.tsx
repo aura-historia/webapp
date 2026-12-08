@@ -202,7 +202,7 @@ function CatalogueBlock({
             }
         >
             {estimated && (
-                <p className="-mt-1 text-meta leading-normal text-ink-secondary">
+                <p className="-mt-1 text-meta text-ink-secondary">
                     {t("adminStatistics.productListings.estimatedNote")}
                 </p>
             )}
@@ -285,7 +285,7 @@ function ContentBlock({
             }
         >
             {sampled && (
-                <p className="-mt-1 text-meta leading-normal text-ink-secondary">
+                <p className="-mt-1 text-meta text-ink-secondary">
                     {t("adminStatistics.productListings.sampleNote")}
                 </p>
             )}

@@ -1,5 +1,6 @@
 import { useIsMutating } from "@tanstack/react-query";
-import { Check, CircleAlert, Copy } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { BellRing, Check, CircleAlert, Copy } from "lucide-react";
 import { type MouseEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -10,6 +11,7 @@ import {
     ADMIN_SECTION_TITLE_CLASS,
     ADMIN_STRONG_TAG_CLASS,
     ADMIN_TAG_CLASS,
+    TEXT_LINK_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
 import { cn } from "@/lib/utils.ts";
@@ -91,7 +93,7 @@ export function AdminUserDetailDialog({
                     role="alert"
                     className="flex flex-wrap items-center justify-between gap-3.5 rounded-md bg-surface px-5 py-[18px] shadow-ring"
                 >
-                    <span className="flex gap-2.5 text-sm leading-normal text-oxblood">
+                    <span className="flex gap-2.5 text-body-sm text-oxblood">
                         <CircleAlert
                             aria-hidden="true"
                             className="mt-0.5 size-4 shrink-0"
@@ -216,7 +218,7 @@ function AdminUserDetails({
                             aria-current={current ? "location" : undefined}
                             onClick={goTo(key)}
                             className={cn(
-                                "inline-flex min-h-12 shrink-0 items-center text-sm whitespace-nowrap hover:text-ink",
+                                "inline-flex min-h-12 shrink-0 items-center text-body-sm whitespace-nowrap hover:text-ink",
                                 current
                                     ? "font-medium text-ink shadow-[inset_0_-2px_0_var(--oxblood)]"
                                     : "text-ink-secondary",
@@ -299,9 +301,9 @@ function AdminUserDetails({
     );
 }
 
-/** User ID with Copy, then the role and tier tags. */
+/** User ID with Copy, the role and tier tags, then a link to the user's saved searches. */
 function AccountMeta({ account }: { readonly account: AdminUserAccount }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { copied, copy } = useCopyToClipboard();
     const copyId = () => copy(account.userId);
 
@@ -313,7 +315,7 @@ function AccountMeta({ account }: { readonly account: AdminUserAccount }) {
                 >
                     {t("adminUsers.fields.userId")}
                 </span>
-                <code className="font-mono text-xs break-all text-ink-secondary">
+                <code className="font-mono text-meta break-all text-ink-secondary">
                     {account.userId}
                 </code>
                 <button
@@ -338,6 +340,22 @@ function AccountMeta({ account }: { readonly account: AdminUserAccount }) {
             <span className={ADMIN_TAG_CLASS}>
                 {t(`adminUsers.options.tiers.${account.tier.toUpperCase()}`)}
             </span>
+            <Link
+                to="/$lng/admin/saved-searches"
+                params={{ lng: i18n.language }}
+                search={{ userId: account.userId }}
+                className={cn(
+                    TEXT_LINK_CLASS,
+                    "inline-flex min-h-8 items-center gap-1.5 text-meta font-medium",
+                )}
+            >
+                <BellRing
+                    aria-hidden="true"
+                    className="size-3.5 text-ink-muted"
+                    strokeWidth={1.8}
+                />
+                {t("adminUsers.detail.savedSearches")}
+            </Link>
         </div>
     );
 }

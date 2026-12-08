@@ -59,11 +59,11 @@ export default function PartnerHowEasySection() {
                         >
                             <span
                                 aria-hidden="true"
-                                className="row-span-2 pt-1.5 font-mono text-xs tracking-[0.14em] text-brass-ink sm:pt-0"
+                                className="row-span-2 pt-1.5 font-mono text-eyebrow text-brass-ink sm:pt-0"
                             >
                                 {String(index + 1).padStart(2, "0")}
                             </span>
-                            <h3 className="font-serif text-[22px] leading-[1.2] font-normal sm:text-[24px]">
+                            <h3 className="font-serif text-question font-normal sm:text-title-sm">
                                 {t(`partnerProgram.howEasy.standards.items.${standard}.title`)}
                             </h3>
                             <p className="text-body text-ink-secondary">
@@ -75,7 +75,7 @@ export default function PartnerHowEasySection() {
                     ))}
                 </ol>
                 {/* Last in reading order; beside the label from 640px. */}
-                <p className="text-sm leading-normal text-ink-muted sm:col-start-2 sm:row-start-1 sm:justify-self-end sm:text-right">
+                <p className="text-body-sm text-ink-muted sm:col-start-2 sm:row-start-1 sm:justify-self-end sm:text-right">
                     {t("partnerProgram.howEasy.standards.note")}
                 </p>
             </div>
@@ -98,11 +98,11 @@ export default function PartnerHowEasySection() {
                         >
                             <span
                                 aria-hidden="true"
-                                className="row-span-2 font-serif text-[36px] leading-none text-oxblood md:text-display-rail md:leading-none"
+                                className="row-span-2 font-serif text-stat text-oxblood md:text-display-rail"
                             >
                                 {step.numeral}
                             </span>
-                            <h3 className="font-serif text-[22px] font-medium md:text-title-sm">
+                            <h3 className="font-serif text-question font-medium md:text-title-sm">
                                 {t(`partnerProgram.howEasy.steps.${step.key}.title`)}
                             </h3>
                             <p className="text-body text-ink-secondary">

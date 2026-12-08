@@ -41,7 +41,7 @@ export function NotificationRow({
     };
 
     const titleClass = cn(
-        "line-clamp-2 font-serif text-[18px] leading-[1.22] tracking-[-0.005em] sm:text-[22px]",
+        "line-clamp-2 font-serif text-object-title sm:text-question",
         seen ? "font-normal text-ink-secondary" : "font-medium text-ink",
     );
 
@@ -63,7 +63,7 @@ export function NotificationRow({
             <NotificationThumbnail
                 payload={payload}
                 className={cn(
-                    "size-[72px] text-[24px] [grid-area:thumb] sm:size-28 sm:text-[34px]",
+                    "size-[72px] text-title-sm [grid-area:thumb] sm:size-28 sm:text-stat",
                     seen && "opacity-85",
                 )}
             />
@@ -73,7 +73,7 @@ export function NotificationRow({
                     {!seen && (
                         <span
                             aria-hidden="true"
-                            className="rounded-pill bg-oxblood px-[7px] py-[3px] font-mono text-legend leading-[1.2] text-on-oxblood uppercase"
+                            className="rounded-pill bg-oxblood px-[7px] py-[3px] font-mono text-legend text-on-oxblood uppercase"
                         >
                             {t("notifications.new")}
                         </span>
@@ -105,7 +105,7 @@ export function NotificationRow({
                     )}
                 </h3>
                 {isProductNotification(payload) && (
-                    <span className="truncate font-mono text-legend leading-[1.2] text-ink-muted uppercase">
+                    <span className="truncate font-mono text-legend text-ink-muted uppercase">
                         {payload.listingSourceName}
                     </span>
                 )}
@@ -161,7 +161,7 @@ export function NotificationRowSkeleton({ className }: { readonly className?: st
             aria-hidden="true"
             data-testid="notification-row-skeleton"
             className={cn(
-                "grid animate-pulse grid-cols-[72px_minmax(0,1fr)] gap-3.5 bg-surface-raised pt-5 pr-4 pb-5 pl-7 motion-reduce:animate-none sm:grid-cols-[112px_minmax(0,1fr)_120px] sm:gap-6 sm:py-7 sm:pr-7 sm:pl-11",
+                "grid animate-pulse grid-cols-[72px_minmax(0,1fr)] gap-3.5 bg-surface-raised pt-5 pr-4 pb-5 pl-7 sm:grid-cols-[112px_minmax(0,1fr)_120px] sm:gap-6 sm:py-7 sm:pr-7 sm:pl-11",
                 className,
             )}
         >

@@ -183,15 +183,13 @@ function TypeTiles({
                                 className={cn(
                                     "font-serif leading-none tracking-[-0.02em] tabular-nums lining-nums",
                                     index === 0
-                                        ? "text-4xl md:text-[40px]"
-                                        : "text-[28px] md:text-[32px]",
+                                        ? "text-stat md:text-title-lg"
+                                        : "text-title-md md:text-stat",
                                 )}
                             >
                                 {format.count(tile.value)}
                             </span>
-                            <span className="text-meta leading-normal text-ink-secondary">
-                                {tile.detail}
-                            </span>
+                            <span className="text-meta text-ink-secondary">{tile.detail}</span>
                         </DirectoryLink>
                     </li>
                 );
@@ -468,18 +466,18 @@ function GroupStatistics({
                 >
                     <dl className="grid grid-cols-2 border-t border-line">
                         <div className="flex flex-col-reverse gap-1.5 border-b border-line-subtle py-4 pr-4">
-                            <dt className="text-meta leading-snug text-ink-secondary">
+                            <dt className="text-meta text-ink-secondary">
                                 {t("adminStatistics.listingSources.listingsCreated")}
                             </dt>
-                            <dd className="font-serif text-[32px] leading-none tracking-[-0.02em] tabular-nums lining-nums">
+                            <dd className="font-serif text-stat tabular-nums lining-nums">
                                 {format.count(activity.listingsCreatedLast7Days)}
                             </dd>
                         </div>
                         <div className="flex flex-col-reverse gap-1.5 border-b border-line-subtle py-4 pl-4 shadow-[inset_1px_0_0_var(--line-subtle)]">
-                            <dt className="text-meta leading-snug text-ink-secondary">
+                            <dt className="text-meta text-ink-secondary">
                                 {t("adminStatistics.listingSources.sourcesAdding")}
                             </dt>
-                            <dd className="font-serif text-[32px] leading-none tracking-[-0.02em] tabular-nums lining-nums">
+                            <dd className="font-serif text-stat tabular-nums lining-nums">
                                 {format.count(activity.sourcesWithNewListingsLast7Days)}
                             </dd>
                         </div>
@@ -490,7 +488,7 @@ function GroupStatistics({
                             className="mt-1.5"
                         />
                         <span className="flex flex-col gap-1">
-                            <span className="text-sm">
+                            <span className="text-body-sm">
                                 <Trans
                                     i18nKey="adminStatistics.listingSources.quietSources"
                                     count={activity.quietSources}
@@ -500,7 +498,7 @@ function GroupStatistics({
                                     }}
                                 />
                             </span>
-                            <span className="text-xs leading-normal text-ink-muted">
+                            <span className="text-meta text-ink-muted">
                                 {t("adminStatistics.listingSources.quietNote")}
                             </span>
                         </span>
@@ -608,7 +606,7 @@ function CalculatedListings({
             }
         >
             {age.stale && (
-                <output className="flex items-center gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-sm">
+                <output className="flex items-center gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-body-sm">
                     <StatusDot tone="brass" />
                     {t("adminStatistics.stale")}
                 </output>

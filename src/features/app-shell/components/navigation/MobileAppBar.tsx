@@ -56,7 +56,7 @@ export function MobileAppBar({
                     {filterCount > 0 && (
                         <span
                             aria-hidden="true"
-                            className="absolute -top-[5px] -right-[5px] inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-pill bg-oxblood px-[5px] font-mono text-[10px] text-on-oxblood"
+                            className="absolute -top-[5px] -right-[5px] inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-pill bg-oxblood px-[5px] font-mono text-meta text-on-oxblood"
                         >
                             {filterCount}
                         </span>

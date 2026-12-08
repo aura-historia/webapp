@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils.ts";
 const CONNECTED_APPS_FRAGMENT = "partner-connected-apps";
 
 const ITEM_CLASS = "flex flex-col gap-3 border-t border-ink pt-6 pb-8";
-const NUMERAL_CLASS = "font-serif text-[34px] leading-none text-oxblood";
-const ITEM_TITLE_CLASS = "font-serif text-[26px] leading-[1.15] font-normal";
+const NUMERAL_CLASS = "font-serif text-stat text-oxblood";
+const ITEM_TITLE_CLASS = "font-serif text-title-md font-normal";
 
 /** III — Your account: what sign-in asks for, how long it lasts and how to disconnect. */
 export function AiAgentsAccountSection() {
@@ -63,7 +63,7 @@ export function AiAgentsAccountSection() {
                         {SIGN_IN_SCOPES.map((scope) => (
                             <li
                                 key={scope}
-                                className="rounded-sm bg-surface-sunken px-2 py-[3px] text-meta leading-normal text-ink-secondary"
+                                className="rounded-sm bg-surface-sunken px-2 py-[3px] text-meta text-ink-secondary"
                             >
                                 {t(`aiAgentsPage.account.signIn.scopes.${scope}`)}
                             </li>
@@ -84,7 +84,7 @@ export function AiAgentsAccountSection() {
                                 <dt className="font-mono text-legend text-ink-muted uppercase">
                                     {t(`aiAgentsPage.account.duration.${limit}Label`)}
                                 </dt>
-                                <dd className="font-serif text-[30px] leading-[1.1]">
+                                <dd className="font-serif text-title-md">
                                     {t(`aiAgentsPage.account.duration.${limit}Value`)}
                                 </dd>
                             </div>

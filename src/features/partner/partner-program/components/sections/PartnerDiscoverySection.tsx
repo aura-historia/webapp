@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useId, useState } from "react";
+import { useHiddenUntilFound } from "@/hooks/common/useHiddenUntilFound.ts";
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
@@ -46,17 +47,42 @@ const SHIFT_NOTES = [
 /** Ways a listing can be found today. */
 const ROUTES = ["aura", "engines", "assistants"] as const;
 
+interface AssistantApp {
+    readonly id: string;
+    /** The product name, shown untranslated; `null` for Google, whose product name is localised. */
+    readonly name: string | null;
+    /** The assistant's owner and the directory our app is listed in, shown untranslated. */
+    readonly maker: string;
+    /** Published in the assistant's own directory, rather than still in development. */
+    readonly available: boolean;
+    /** The app's public directory listing; Muse lists connectors only inside its own app. */
+    readonly href?: string;
+}
+
 /**
- * Our own apps for named assistants, all still in development, in alphabetical order. Names only:
- * none of these owners allows its logo without prior approval. Google's product name is localised.
+ * Our own apps for named assistants: those published in the assistant's directory first, then those
+ * still in development, each group in alphabetical order. Names only: none of these owners allows its
+ * logo without prior approval.
  */
-const ASSISTANT_APPS = [
-    { id: "chatgpt", name: "ChatGPT", maker: "OpenAI" },
-    { id: "claude", name: "Claude", maker: "Anthropic" },
-    { id: "google", name: null, maker: "Google · Connected Apps" },
-    { id: "grok", name: "Grok", maker: "xAI" },
-    { id: "muse", name: "Muse", maker: "Meta" },
-] as const;
+const ASSISTANT_APPS: readonly AssistantApp[] = [
+    {
+        id: "chatgpt",
+        name: "ChatGPT",
+        maker: "OpenAI · Plugins",
+        available: true,
+        href: "https://chatgpt.com/plugins/plugin_asdk_app_6af43ac294708191b7a6d11b087f823b",
+    },
+    {
+        id: "claude",
+        name: "Claude",
+        maker: "Anthropic · Connectors",
+        available: true,
+        href: "https://claude.ai/directory/aura-historia",
+    },
+    { id: "muse", name: "Muse", maker: "Meta · Connectors", available: true },
+    { id: "google", name: null, maker: "Google · Connected Apps", available: false },
+    { id: "grok", name: "Grok", maker: "xAI", available: false },
+];
 
 const SOURCE_LINK_CLASS = cn(
     "inline-flex min-h-11 items-center gap-2 self-start font-mono text-label text-ink uppercase transition-colors hover:text-brass",
@@ -79,13 +105,25 @@ function AvailableTag({ className }: { readonly className?: string }) {
     );
 }
 
-function InDevelopmentTag() {
+/** An app's status: a solid frame with a live dot once published, a dashed frame with a hollow one before. */
+function AppStatusTag({ available }: { readonly available: boolean }) {
     const { t } = useTranslation();
 
     return (
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-dashed border-line-strong px-[7px] py-1 font-mono text-legend whitespace-nowrap text-ink-secondary uppercase sm:gap-2 sm:px-2 sm:tracking-[0.12em]">
-            <StatusDot tone="hollow" size="sm" />
-            {t("partnerProgram.discovery.apps.status")}
+        <span
+            className={cn(
+                "inline-flex shrink-0 items-center gap-1.5 rounded-sm border px-[7px] py-1 font-mono text-legend whitespace-nowrap uppercase sm:gap-2 sm:px-2",
+                available
+                    ? "border-line-strong text-ink"
+                    : "border-dashed border-line-strong text-ink-secondary",
+            )}
+        >
+            <StatusDot tone={available ? "live" : "hollow"} size="sm" />
+            {t(
+                available
+                    ? "partnerProgram.discovery.apps.available"
+                    : "partnerProgram.discovery.apps.status",
+            )}
         </span>
     );
 }
@@ -100,7 +138,7 @@ function ShiftFigures() {
                 <p className="font-mono text-kicker text-ink-muted uppercase">
                     {t("partnerProgram.discovery.shift.label")}
                 </p>
-                <p className="font-serif text-[24px] leading-[1.2] text-balance sm:text-[clamp(26px,2.6vw,36px)] sm:leading-[1.15] [&_em]:text-brass-light [&_em]:italic">
+                <p className="font-serif text-title-lg text-balance [&_em]:text-brass-light [&_em]:italic">
                     <Trans
                         i18nKey="partnerProgram.discovery.shift.title"
                         components={HEADLINE_COMPONENTS}
@@ -118,7 +156,7 @@ function ShiftFigures() {
                     >
                         <span
                             className={cn(
-                                "font-serif text-[40px] leading-none sm:order-2 sm:text-[clamp(44px,4.4vw,60px)]",
+                                "font-serif text-display-section sm:order-2",
                                 "lead" in figure && "text-brass-light",
                             )}
                         >
@@ -154,7 +192,7 @@ function ShiftFigures() {
             </ol>
             <ol
                 aria-label={t("partnerProgram.discovery.shift.notesLabel")}
-                className="grid grid-cols-1 gap-x-7 gap-y-1.5 text-xs leading-normal text-ink-muted md:grid-cols-2"
+                className="grid grid-cols-1 gap-x-7 gap-y-1.5 text-meta text-ink-muted md:grid-cols-2"
             >
                 {SHIFT_NOTES.map((note) => (
                     <li
@@ -175,6 +213,10 @@ function DiscoveryRoutes() {
     const { t } = useTranslation();
     const detailId = useId();
     const [detailOpen, setDetailOpen] = useState(false);
+    const detailRef = useHiddenUntilFound<HTMLDivElement>({
+        collapsed: !detailOpen,
+        onFound: () => setDetailOpen(true),
+    });
 
     return (
         <div className="flex flex-col gap-4 sm:gap-5">
@@ -189,11 +231,11 @@ function DiscoveryRoutes() {
                     >
                         <span
                             aria-hidden="true"
-                            className="col-start-1 row-start-1 pt-1.5 font-mono text-xs tracking-[0.14em] text-brass-ink sm:pt-2"
+                            className="col-start-1 row-start-1 pt-1.5 font-mono text-eyebrow text-brass-ink sm:pt-2"
                         >
                             {String(index + 1).padStart(2, "0")}
                         </span>
-                        <h3 className="col-start-2 font-serif text-[22px] leading-[1.2] font-normal sm:text-title-md">
+                        <h3 className="col-start-2 font-serif text-question font-normal sm:text-title-md">
                             {t(`partnerProgram.discovery.routes.items.${route}.title`)}
                         </h3>
                         <AvailableTag className="col-start-2 sm:col-start-3 sm:row-start-1 sm:mt-1" />
@@ -201,38 +243,38 @@ function DiscoveryRoutes() {
                             {t(`partnerProgram.discovery.routes.items.${route}.description`)}
                         </p>
                         {route === "assistants" && (
-                            <div className="col-start-2 flex flex-col gap-2.5">
+                            <div className="col-start-2 flex flex-col">
                                 <button
                                     type="button"
                                     aria-expanded={detailOpen}
                                     aria-controls={detailId}
                                     onClick={() => setDetailOpen((open) => !open)}
                                     className={cn(
-                                        "inline-flex min-h-11 items-center gap-2 self-start text-sm font-medium text-ink transition-colors hover:text-brass",
+                                        "inline-flex min-h-11 items-center gap-2 self-start text-body-sm font-medium text-ink transition-colors hover:text-brass",
                                         "focus-ring",
                                     )}
                                 >
                                     {t("partnerProgram.discovery.routes.detailToggle")}
-                                    <span
-                                        aria-hidden="true"
-                                        className="text-lg leading-none font-light"
-                                    >
+                                    <span aria-hidden="true" className="text-body-lg font-light">
                                         {detailOpen ? "−" : "+"}
                                     </span>
                                 </button>
+                                {/* The unstyled wrapper hides, so a collapsed panel draws no gap, padding or ring. */}
                                 <div
+                                    ref={detailRef}
                                     id={detailId}
                                     role="region"
                                     aria-label={t("partnerProgram.discovery.routes.detailLabel")}
                                     hidden={!detailOpen}
-                                    className="flex max-w-[560px] flex-col gap-1.5 rounded-lg px-4 py-3.5 shadow-field"
                                 >
-                                    <p className="font-mono text-label text-ink-muted uppercase">
-                                        {t("partnerProgram.discovery.routes.detailLabel")}
-                                    </p>
-                                    <p className="text-body-sm text-ink-secondary">
-                                        {t("partnerProgram.discovery.routes.detail")}
-                                    </p>
+                                    <div className="mt-2.5 flex max-w-[560px] flex-col gap-1.5 rounded-lg px-4 py-3.5 shadow-field">
+                                        <p className="font-mono text-label text-ink-muted uppercase">
+                                            {t("partnerProgram.discovery.routes.detailLabel")}
+                                        </p>
+                                        <p className="text-body-sm text-ink-secondary">
+                                            {t("partnerProgram.discovery.routes.detail")}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         )}
@@ -243,35 +285,62 @@ function DiscoveryRoutes() {
     );
 }
 
-/** What is coming: our own apps inside named assistants, marked in development, names only. */
+/** Our own apps inside named assistants, each marked available or in development, names only. */
 function AssistantApps() {
     const { t } = useTranslation();
+    const labelId = useId();
 
     return (
         <div className="flex flex-col gap-4 sm:gap-5">
-            <p className="font-mono text-kicker text-ink-muted uppercase">
+            <p id={labelId} className="font-mono text-kicker text-ink-muted uppercase">
                 {t("partnerProgram.discovery.apps.label")}
             </p>
             <p className="text-body text-ink-secondary">
                 {t("partnerProgram.discovery.apps.intro")}
             </p>
-            <ul className="border-t border-ink">
-                {ASSISTANT_APPS.map((app) => (
-                    <li
-                        key={app.id}
-                        className="flex items-center justify-between gap-3 border-b border-line py-4 sm:gap-4 sm:py-[18px]"
-                    >
-                        <span className="flex min-w-0 flex-col gap-1">
-                            <span className="font-serif text-[21px] leading-[1.15] sm:text-[24px]">
-                                {app.name ?? t("partnerProgram.discovery.apps.google")}
+            <ul aria-labelledby={labelId} className="border-t border-ink">
+                {ASSISTANT_APPS.map((app) => {
+                    const name = app.name ?? t("partnerProgram.discovery.apps.google");
+
+                    return (
+                        <li
+                            key={app.id}
+                            className="flex items-center justify-between gap-3 border-b border-line py-4 sm:gap-4 sm:py-[18px]"
+                        >
+                            <span className="flex min-w-0 flex-col gap-1">
+                                {app.href ? (
+                                    <a
+                                        href={app.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={cn(
+                                            "inline-flex items-center gap-2 self-start font-serif text-question text-ink transition-colors hover:text-brass sm:text-title-sm",
+                                            "focus-ring",
+                                        )}
+                                    >
+                                        {name}
+                                        <ArrowUpRight
+                                            aria-hidden="true"
+                                            className="size-[13px] shrink-0"
+                                            strokeWidth={1.8}
+                                        />
+                                        <span className="sr-only">
+                                            {t("partnerProgram.integrations.newTab")}
+                                        </span>
+                                    </a>
+                                ) : (
+                                    <span className="font-serif text-question sm:text-title-sm">
+                                        {name}
+                                    </span>
+                                )}
+                                <span className="font-mono text-label text-ink-muted uppercase">
+                                    {app.maker}
+                                </span>
                             </span>
-                            <span className="font-mono text-label text-ink-muted uppercase">
-                                {app.maker}
-                            </span>
-                        </span>
-                        <InDevelopmentTag />
-                    </li>
-                ))}
+                            <AppStatusTag available={app.available} />
+                        </li>
+                    );
+                })}
             </ul>
         </div>
     );
@@ -279,8 +348,9 @@ function AssistantApps() {
 
 /**
  * II — Search is changing: why being listed matters as discovery moves from result lists to AI answers
- * and assistants. Sourced figures, what works today, what is in development, and the plain caveat that
- * third parties decide what they show. Buyers still buy in the partner's own shop.
+ * and assistants. Sourced figures, what works today, our apps in assistants (published or in
+ * development), and the plain caveat that third parties decide what they show. Buyers still buy in
+ * the partner's own shop.
  */
 export default function PartnerDiscoverySection() {
     const { t } = useTranslation();
@@ -304,7 +374,7 @@ export default function PartnerDiscoverySection() {
                         />
                     }
                 />
-                <p className="max-w-[540px] text-base leading-relaxed text-pretty text-ink-secondary sm:text-body-lg">
+                <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {t("partnerProgram.discovery.subtitle")}
                 </p>
             </div>
@@ -316,19 +386,19 @@ export default function PartnerDiscoverySection() {
                 <AssistantApps />
             </div>
 
-            <p className="max-w-[880px] text-meta leading-[1.55] text-ink-muted">
+            <p className="max-w-[880px] text-meta text-ink-muted">
                 {t("partnerProgram.discovery.disclaimer")}
             </p>
 
             <div className="flex flex-col gap-3.5 border-t border-line pt-7 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-7 sm:pt-9">
                 <div className="flex max-w-[640px] flex-col gap-2.5">
-                    <h3 className="font-serif text-[26px] leading-[1.15] font-normal sm:text-[clamp(26px,2.4vw,34px)] [&_em]:text-brass-light [&_em]:italic">
+                    <h3 className="font-serif text-title-lg font-normal [&_em]:text-brass-light [&_em]:italic">
                         <Trans
                             i18nKey="partnerProgram.discovery.closing.title"
                             components={HEADLINE_COMPONENTS}
                         />
                     </h3>
-                    <p className="text-[15px] leading-relaxed text-ink-secondary sm:text-base">
+                    <p className="text-body text-ink-secondary">
                         {t("partnerProgram.discovery.closing.body")}
                     </p>
                 </div>
@@ -337,7 +407,7 @@ export default function PartnerDiscoverySection() {
                         href={`#${PARTNER_PROGRAM_FRAGMENTS.apply}`}
                         data-theme="light"
                         className={cn(
-                            "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-[15px] font-medium text-ink transition-opacity hover:opacity-90",
+                            "inline-flex h-[50px] items-center justify-center gap-2.5 rounded-pill bg-surface px-6 text-body font-medium text-ink transition-opacity hover:opacity-90",
                             "focus-ring",
                         )}
                     >
@@ -347,7 +417,7 @@ export default function PartnerDiscoverySection() {
                     <a
                         href={`#${PARTNER_PROGRAM_FRAGMENTS.integrations}`}
                         className={cn(
-                            "inline-flex h-[50px] items-center justify-center rounded-pill px-6 text-[15px] text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
+                            "inline-flex h-[50px] items-center justify-center rounded-pill px-6 text-body text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ink)]",
                             "focus-ring",
                         )}
                     >

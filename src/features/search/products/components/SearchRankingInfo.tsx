@@ -7,7 +7,7 @@ import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { ResponsivePopover } from "@/components/common/ResponsivePopover.tsx";
 
-const MONO_LABEL_CLASS = "font-mono text-legend leading-[1.4] uppercase";
+const MONO_LABEL_CLASS = "font-mono text-legend uppercase";
 
 type SearchRankingInfoProps = {
     /** The sort mode in use; its section carries the "Selected" tag. */
@@ -48,7 +48,7 @@ function SearchRankingSections({
 }: Omit<PanelProps, "titleId">) {
     const { t } = useTranslation();
     const termClass = "flex items-center gap-2 text-body-sm font-semibold text-ink";
-    const textClass = "text-[13.5px] leading-normal text-ink-secondary";
+    const textClass = "text-meta text-ink-secondary";
 
     return (
         <>
@@ -107,7 +107,7 @@ function SearchRankingSections({
                         <p
                             data-testid="search-ranking-no-query"
                             className={cn(
-                                "text-meta leading-normal",
+                                "text-meta",
                                 sortField === "RELEVANCE" && !hasQuery
                                     ? "text-ink"
                                     : "text-ink-muted",
@@ -115,9 +115,7 @@ function SearchRankingSections({
                         >
                             {t("search.ranking.noQuery")}
                         </p>
-                        <p className="text-meta leading-normal text-ink-muted">
-                            {t("search.ranking.fallback")}
-                        </p>
+                        <p className="text-meta text-ink-muted">{t("search.ranking.fallback")}</p>
                     </dd>
                 </div>
                 <div className="flex flex-col gap-1 border-b border-line-subtle py-3.5">
@@ -147,9 +145,7 @@ function SearchRankingSections({
                     </div>
                 )}
             </dl>
-            <p className="text-meta leading-normal text-ink-muted">
-                {t("search.ranking.locationNarrows")}
-            </p>
+            <p className="text-meta text-ink-muted">{t("search.ranking.locationNarrows")}</p>
 
             <div className="flex items-start gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
                 <ShieldCheck
@@ -158,12 +154,10 @@ function SearchRankingSections({
                     className="mt-px size-[18px] shrink-0 text-oxblood"
                 />
                 <div className="flex flex-col gap-1">
-                    <p className="text-[13.5px] leading-[1.45] font-semibold text-ink">
+                    <p className="text-meta font-semibold text-ink">
                         {t("search.ranking.noPayment")}
                     </p>
-                    <p className="text-meta leading-normal text-ink-secondary">
-                        {t("search.ranking.personal")}
-                    </p>
+                    <p className="text-meta text-ink-secondary">{t("search.ranking.personal")}</p>
                 </div>
             </div>
         </>
@@ -174,7 +168,7 @@ function PanelHeading({ titleId, mobile }: { readonly titleId: string; readonly 
     const { t } = useTranslation();
     const className = cn(
         "font-serif leading-[1.1] font-normal tracking-[-0.01em] text-ink [&_em]:italic",
-        mobile ? "text-[26px]" : "text-[24px]",
+        mobile ? "text-title-md" : "text-title-sm",
     );
     const title = <Trans i18nKey="search.ranking.title" components={HEADLINE_COMPONENTS} />;
     return (

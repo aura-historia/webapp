@@ -29,7 +29,7 @@ import { useCreateUserSearchFilter } from "@/features/saved-searches/api/useCrea
 import { CreateSearchFilterWizard } from "@/features/saved-searches/components/CreateSearchFilterWizard.tsx";
 import { SearchFilterPreviewResults } from "@/features/saved-searches/components/SearchFilterPreviewResults.tsx";
 
-const HINT_CLASS = "text-xs leading-[1.5] text-ink-muted";
+const HINT_CLASS = "text-meta text-ink-muted";
 const MIN_TERM_LENGTH = 3;
 
 function getSchema(t: (key: string) => string) {

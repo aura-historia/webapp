@@ -138,7 +138,7 @@ function ErrorRow({
             role="alert"
             className="flex flex-wrap items-center justify-between gap-3.5 rounded-md bg-surface p-4 shadow-ring"
         >
-            <span className="flex gap-2.5 text-sm text-oxblood">
+            <span className="flex gap-2.5 text-body-sm text-oxblood">
                 <TriangleAlert
                     aria-hidden="true"
                     className="mt-0.5 size-4 shrink-0"
@@ -271,7 +271,7 @@ function CurrentDefault({
                         locationScope={locationScope}
                     />
                 ) : (
-                    <p className="font-serif text-xl">
+                    <p className="font-serif text-object-title">
                         {t("adminListingSources.locationDefault.fields.noDefault")}
                     </p>
                 )}
@@ -307,7 +307,7 @@ function CurrentDefault({
                     })}
                 </dl>
             )}
-            <p className="rounded-sm bg-surface-sunken px-3.5 py-3 text-meta leading-normal">
+            <p className="rounded-sm bg-surface-sunken px-3.5 py-3 text-meta">
                 {t(`adminListingSources.locationDefault.effect.${geographyEffect(current)}`)}
             </p>
             {current.hasUnsupportedValues && (
@@ -367,7 +367,7 @@ function ReferencedLocation({
         <>
             {location ? (
                 <>
-                    <p className="font-serif text-xl break-words">{location.label}</p>
+                    <p className="font-serif text-object-title break-words">{location.label}</p>
                     <p className="text-meta text-ink-secondary">
                         {formatPartyLocationPlace(location, i18n.language, t)}
                     </p>
@@ -377,7 +377,7 @@ function ReferencedLocation({
                     {t("adminListingSources.locationDefault.fields.locationUnavailable")}
                 </p>
             )}
-            <code className="font-mono text-[11px] break-all text-ink-muted">{locationId}</code>
+            <code className="font-mono text-meta break-all text-ink-muted">{locationId}</code>
         </>
     );
 }
@@ -404,7 +404,7 @@ function StaleBlock({
             role="alert"
             className="flex flex-col gap-3 rounded-md bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--brass)]"
         >
-            <p className="flex gap-2.5 text-sm leading-normal">
+            <p className="flex gap-2.5 text-body-sm">
                 <StatusDot tone="brass" className="mt-1.5" />
                 {message}
             </p>
@@ -825,7 +825,7 @@ function ApplicabilityFields({
                     <div key={key} className="flex flex-col gap-2.5">
                         <label
                             htmlFor={id}
-                            className="flex cursor-pointer items-start gap-2.5 text-sm"
+                            className="flex cursor-pointer items-start gap-2.5 text-body-sm"
                         >
                             <Checkbox
                                 id={id}
@@ -861,7 +861,10 @@ function ApplicabilityFields({
                                             reference: event.target.value,
                                         })
                                     }
-                                    className={cn(inputVariants(), "bg-surface-raised text-sm")}
+                                    className={cn(
+                                        inputVariants(),
+                                        "bg-surface-raised text-body-sm",
+                                    )}
                                 />
                                 {error && (
                                     <p id={`${id}-evidence-error`} className={FIELD_ERROR_CLASS}>

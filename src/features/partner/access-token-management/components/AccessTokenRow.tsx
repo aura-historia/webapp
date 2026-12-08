@@ -86,7 +86,7 @@ export function AccessTokenRow({
             <div className="flex min-w-0 flex-col gap-2">
                 <h3
                     className={cn(
-                        "truncate text-base leading-[1.35] font-medium",
+                        "truncate text-body font-medium",
                         expired ? "text-ink-muted" : "text-ink",
                     )}
                     title={accessToken.name}
@@ -105,13 +105,13 @@ export function AccessTokenRow({
                     {shown.map((scope) => (
                         <li
                             key={scope}
-                            className="rounded-sm bg-surface-sunken px-2 py-[3px] text-xs leading-[1.5] text-ink-secondary"
+                            className="rounded-sm bg-surface-sunken px-2 py-[3px] text-meta text-ink-secondary"
                         >
                             {t(ACCESS_TOKEN_SCOPE_METADATA[scope].label)}
                         </li>
                     ))}
                     {scopes.length === 0 && (
-                        <li className="rounded-sm px-2 py-[3px] text-xs leading-[1.5] text-ink-muted shadow-[inset_0_0_0_1px_var(--line)]">
+                        <li className="rounded-sm px-2 py-[3px] text-meta text-ink-muted shadow-[inset_0_0_0_1px_var(--line)]">
                             {t("partnerAccessTokens.noScopes")}
                         </li>
                     )}
@@ -122,7 +122,7 @@ export function AccessTokenRow({
                                 aria-expanded={showAll}
                                 onClick={() => setShowAll((value) => !value)}
                                 className={cn(
-                                    "cursor-pointer rounded-sm px-2 py-[3px] text-xs leading-[1.5] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
+                                    "cursor-pointer rounded-sm px-2 py-[3px] text-meta font-medium text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]",
                                     "focus-ring",
                                 )}
                             >

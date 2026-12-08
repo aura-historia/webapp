@@ -17,7 +17,7 @@ import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 const SKELETON_IDS = ["s1", "s2", "s3", "s4", "s5", "s6"] as const;
 
 const TEXT_BUTTON_CLASS =
-    "inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink focus-ring";
+    "inline-flex min-h-11 cursor-pointer items-center text-body-sm font-medium text-ink underline decoration-line-strong underline-offset-3 hover:text-brass-ink focus-ring";
 
 type ShopSearchResultsProps = {
     readonly searchFilters: ShopSearchFilterArguments;

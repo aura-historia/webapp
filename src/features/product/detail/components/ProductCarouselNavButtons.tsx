@@ -2,12 +2,16 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCarousel } from "@/components/ui/carousel.tsx";
+import { useFocusHandoff } from "@/hooks/common/useFocusHandoff.ts";
 import { cn } from "@/lib/utils.ts";
 
 const BUTTON_CLASS =
     "inline-flex size-11 cursor-pointer items-center justify-center rounded-pill focus-ring disabled:cursor-not-allowed disabled:opacity-35";
 
-/** Rail paging: a hairline previous button and an ink next button, disabled at the ends. */
+/**
+ * Rail paging: a hairline previous button and an ink next button, disabled at the ends. When the
+ * focused one is disabled, focus moves to the other.
+ */
 export function ProductCarouselNavButtons({
     previousLabel,
     nextLabel,
@@ -16,9 +20,14 @@ export function ProductCarouselNavButtons({
     readonly nextLabel: string;
 }) {
     const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } = useCarousel();
+    const handoff = useFocusHandoff({
+        previousDisabled: !canScrollPrev,
+        nextDisabled: !canScrollNext,
+    });
     return (
         <div className="flex shrink-0 items-center gap-2">
             <button
+                {...handoff.previous}
                 type="button"
                 aria-label={previousLabel}
                 disabled={!canScrollPrev}
@@ -31,6 +40,7 @@ export function ProductCarouselNavButtons({
                 <ArrowLeft aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
             </button>
             <button
+                {...handoff.next}
                 type="button"
                 aria-label={nextLabel}
                 disabled={!canScrollNext}
@@ -90,7 +100,7 @@ export function ProductCarouselProgress({ total }: { readonly total: number }) {
                     }}
                 />
             </div>
-            <span className="font-mono text-label tracking-[0.14em] text-ink-muted">
+            <span className="font-mono text-label text-ink-muted">
                 <span aria-hidden="true">
                     {label} / {pad(total)}
                 </span>

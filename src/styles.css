@@ -62,6 +62,8 @@ code {
     --line: rgba(23, 13, 14, 0.14);
     --line-subtle: rgba(23, 13, 14, 0.08);
     --line-strong: rgba(23, 13, 14, 0.25);
+    /* The slim scrollbar thumb in floating surfaces: 3:1 or more on surface-raised. */
+    --scrollbar-thumb: rgba(23, 13, 14, 0.5);
     --chip-on-image: rgba(251, 248, 242, 0.94);
 
     /* Theme-dependent shadows (`shadow-ring`, `shadow-field` utilities below) */
@@ -102,6 +104,7 @@ code {
     --line: rgba(244, 238, 227, 0.14);
     --line-subtle: rgba(244, 238, 227, 0.1);
     --line-strong: rgba(244, 238, 227, 0.3);
+    --scrollbar-thumb: rgba(244, 238, 227, 0.5);
     --chip-on-image: rgba(251, 248, 242, 0.94);
 
     /* Theme-dependent shadows */
@@ -111,6 +114,13 @@ code {
 
 /* Spacing and layout */
 :root {
+    /*
+     * The page draws its own grounds, so the root opts out of browsers' automatic dark mode.
+     * `only` must be on the root's computed value: a `color-scheme` set in CSS overrides the meta
+     * tag. (This rule comes after the Parchment block, so it wins on the root alone.)
+     */
+    color-scheme: only light;
+
     --space-4: 4px;
     --space-6: 6px;
     --space-8: 8px;
@@ -134,12 +144,28 @@ code {
     /* The sticky header (60px on phones, 64px app bar) and the air a fragment target keeps below it. */
     --sticky-header-height: 4rem;
     --anchor-offset: calc(var(--sticky-header-height) + 1.5rem);
+    /* The listing page's sticky ProductActionBar below 1024px (12px + 48px button + 20px). */
+    --sticky-action-bar-height: calc(5rem + env(safe-area-inset-bottom));
 }
 
 /* The landing header scrolls away from `lg` up, so nothing covers a fragment target there. */
 @media (width >= 64rem) {
     :root:has(header[data-scrolls-away-from="lg"]) {
         --sticky-header-height: 0px;
+    }
+}
+
+/*
+ * Fragment targets, focused controls and find-in-page matches scroll clear of the sticky header
+ * (and of the listing page's action bar), so no target needs its own scroll margin for them.
+ */
+html {
+    scroll-padding-top: var(--anchor-offset);
+}
+
+@media (width < 64rem) {
+    :root:has([data-sticky-action-bar]) {
+        scroll-padding-bottom: var(--sticky-action-bar-height);
     }
 }
 
@@ -291,110 +317,120 @@ code {
     --container-content: 1280px;
 }
 
-/* Type styles: `text-<style>` sets size, line height, weight and tracking; pair with `font-serif`, `font-sans` or `font-mono`. */
+/* Type styles: `text-<style>` sets size, line height, weight and tracking; pair with `font-serif`, `font-sans` or `font-mono`.
+   Sizes are in rem so text follows the reader's browser and OS font size (1rem = 16px by default; the root size is never set).
+   Fluid sizes mix rem and vw in the middle term so they still grow with zoom; keep the maximum within 2.5x the minimum. */
 @theme {
-    --text-display-hero: clamp(48px, 7.6vw, 118px);
+    /* Only the type styles below exist: Tailwind's default font-size scale is switched off. */
+    --text-*: initial;
+
+    --text-display-hero: clamp(2.625rem, 1rem + 5.2vw, 6rem);
     --text-display-hero--line-height: 0.98;
     --text-display-hero--letter-spacing: -0.025em;
     --text-display-hero--font-weight: 400;
 
-    --text-display-section: clamp(40px, 4.6vw, 68px);
+    --text-display-section: clamp(2.5rem, 1rem + 3.5vw, 4.25rem);
     --text-display-section--line-height: 1.02;
     --text-display-section--letter-spacing: -0.02em;
     --text-display-section--font-weight: 400;
 
-    --text-display-figure: clamp(56px, 6vw, 84px);
+    --text-display-figure: clamp(3.5rem, 1rem + 4.85vw, 5.25rem);
     --text-display-figure--line-height: 1;
     --text-display-figure--font-weight: 400;
 
-    --text-display-rail: 56px;
+    --text-display-rail: 3.5rem;
     --text-display-rail--line-height: 1.04;
     --text-display-rail--letter-spacing: -0.02em;
     --text-display-rail--font-weight: 400;
 
-    --text-title-lg: clamp(28px, 2.6vw, 38px);
+    --text-title-lg: clamp(1.75rem, 0.5rem + 2.05vw, 2.375rem);
     --text-title-lg--line-height: 1.1;
     --text-title-lg--font-weight: 400;
 
-    --text-stat: 34px;
+    --text-stat: 2.125rem;
     --text-stat--line-height: 1.1;
     --text-stat--font-weight: 400;
 
-    --text-title-md: 26px;
+    --text-title-md: 1.625rem;
     --text-title-md--line-height: 1.15;
     --text-title-md--font-weight: 400;
 
-    --text-title-sm: 24px;
+    --text-title-sm: 1.5rem;
     --text-title-sm--line-height: 1.2;
     --text-title-sm--font-weight: 500;
 
-    --text-question: 22px;
+    --text-question: 1.375rem;
     --text-question--line-height: 1.3;
     --text-question--font-weight: 400;
 
-    --text-object-title: 19px;
+    --text-object-title: 1.1875rem;
     --text-object-title--line-height: 1.25;
     --text-object-title--font-weight: 400;
 
-    --text-object-title-sm: 16px;
+    --text-object-title-sm: 1rem;
     --text-object-title-sm--line-height: 1.25;
     --text-object-title-sm--font-weight: 400;
 
-    --text-wordmark: 19px;
+    --text-wordmark: 1.1875rem;
     --text-wordmark--line-height: 1;
     --text-wordmark--letter-spacing: 0.22em;
     --text-wordmark--font-weight: 400;
 
-    --text-lead: clamp(17px, 1.5vw, 20px);
+    --text-lead: clamp(1.0625rem, 0.5rem + 0.9vw, 1.25rem);
     --text-lead--line-height: 1.55;
     --text-lead--font-weight: 400;
 
-    --text-body-lg: 18px;
+    --text-body-lg: 1.125rem;
     --text-body-lg--line-height: 1.6;
     --text-body-lg--font-weight: 400;
 
-    --text-body: 15px;
+    /* Typed text in fields on touch screens: below 16px iOS Safari zooms into the field. */
+    --text-field: 1rem;
+    --text-field--line-height: 1.5;
+    --text-field--font-weight: 400;
+
+    --text-body: 0.9375rem;
     --text-body--line-height: 1.6;
     --text-body--font-weight: 400;
 
-    --text-body-sm: 14px;
+    --text-body-sm: 0.875rem;
     --text-body-sm--line-height: 1.6;
     --text-body-sm--font-weight: 400;
 
-    --text-meta: 13px;
+    --text-meta: 0.8125rem;
     --text-meta--line-height: 1.4;
     --text-meta--font-weight: 400;
 
-    --text-button: 15px;
+    --text-button: 0.9375rem;
     --text-button--line-height: 1;
     --text-button--font-weight: 500;
 
-    --text-price: 15px;
+    --text-price: 0.9375rem;
     --text-price--line-height: 1.2;
     --text-price--font-weight: 600;
 
-    --text-eyebrow: 12px;
+    --text-eyebrow: 0.75rem;
     --text-eyebrow--line-height: 1.4;
     --text-eyebrow--letter-spacing: 0.2em;
     --text-eyebrow--font-weight: 400;
 
-    --text-kicker: 11px;
+    --text-kicker: 0.6875rem;
     --text-kicker--line-height: 1.4;
     --text-kicker--letter-spacing: 0.16em;
     --text-kicker--font-weight: 400;
 
-    --text-label: 11px;
+    --text-label: 0.6875rem;
     --text-label--line-height: 1.4;
     --text-label--letter-spacing: 0.14em;
     --text-label--font-weight: 400;
 
     /* Ledger column heads, form legends, metadata labels and filter headings. */
-    --text-legend: 10px;
+    --text-legend: 0.625rem;
     --text-legend--line-height: 1.4;
     --text-legend--letter-spacing: 0.14em;
     --text-legend--font-weight: 400;
 
-    --text-tag: 10px;
+    --text-tag: 0.625rem;
     --text-tag--line-height: 1.2;
     --text-tag--letter-spacing: 0.08em;
     --text-tag--font-weight: 400;
@@ -490,35 +526,6 @@ code {
     --animate-check-draw: check-draw 0.32s ease-out 0.14s both;
     /* "Watching now" dot: a soft signal-live ring that spreads and fades. */
     --animate-live-pulse: live-pulse 2.4s ease-out infinite;
-    /*
-     * Collapsible reveal that clips only while it plays, so an open panel lets dropdowns
-     * (e.g. the provider search) overflow its bottom edge.
-     */
-    --animate-reveal-down: reveal-down 0.2s ease-out;
-    --animate-reveal-up: reveal-up 0.2s ease-out;
-
-    @keyframes reveal-down {
-        from {
-            height: 0;
-            overflow: hidden;
-        }
-        to {
-            height: var(--radix-collapsible-content-height);
-            overflow: hidden;
-        }
-    }
-
-    @keyframes reveal-up {
-        from {
-            height: var(--radix-collapsible-content-height);
-            overflow: hidden;
-        }
-        to {
-            height: 0;
-            overflow: hidden;
-        }
-    }
-
     @keyframes live-pulse {
         0% {
             box-shadow: 0 0 0 0 rgb(155 197 157 / 0.55);
@@ -597,6 +604,41 @@ code {
     }
 }
 
+/*
+ * Not `inline`: the utilities read `var(--animate-reveal-*)`, so the reduced-motion override in
+ * `@layer base` can swap the reveal for a fade.
+ */
+@theme {
+    /*
+     * Collapsible reveal that clips only while it plays, so an open panel lets dropdowns
+     * (e.g. the provider search) overflow its bottom edge.
+     */
+    --animate-reveal-down: reveal-down 0.2s ease-out;
+    --animate-reveal-up: reveal-up 0.2s ease-out;
+
+    @keyframes reveal-down {
+        from {
+            height: 0;
+            overflow: hidden;
+        }
+        to {
+            height: var(--radix-collapsible-content-height);
+            overflow: hidden;
+        }
+    }
+
+    @keyframes reveal-up {
+        from {
+            height: var(--radix-collapsible-content-height);
+            overflow: hidden;
+        }
+        to {
+            height: 0;
+            overflow: hidden;
+        }
+    }
+}
+
 /* Tailwind inlines @theme shadow values, so the theme-dependent shadows read their variable here. */
 @utility shadow-ring {
     box-shadow: var(--shadow-ring);
@@ -608,6 +650,28 @@ code {
  */
 @utility text-box-cap {
     text-box: trim-both cap alphabetic;
+}
+
+/*
+ * Scroll hint for a row that scrolls sideways and hides its scrollbar (Redesign: "Shared · Scroll
+ * hints"): each end that has more content fades out over `--fade-size`, driven by the row's own
+ * scroll position, and the fade is gone at that end. Focused items scroll clear of the fades
+ * (`scroll-padding-inline`); a snap rail sets `--fade-size` to its page gutter so snapping keeps
+ * its alignment. Browsers without scroll-driven animations get `data-scroll-more` from
+ * `observeScrollFade` (src/lib/ui/scrollFade.ts) instead.
+ */
+@utility scroll-fade-x {
+    --fade-size: 2.5rem;
+    --fade-dir: right;
+    --fade-start-pos: 0;
+    --fade-end-pos: 100%;
+    scroll-padding-inline: var(--fade-size);
+    mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 /
+        var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 /
+        var(--fade-end) 100% no-repeat no-clip;
 }
 
 @utility shadow-field {
@@ -678,6 +742,16 @@ code {
         }
     }
     @media (forced-colors: active) {
+        /*
+         * A border, not an outline: `focus-ring` (a later layer) sets `outline-style: none` at
+         * rest, which would win over an outline here. The box sizes with `border-box`.
+         */
+        .checkbox {
+            border: 1px solid CanvasText;
+        }
+        .checkbox[aria-invalid="true"]:not(:checked) {
+            border-width: 2px;
+        }
         .checkbox::before {
             background-color: CanvasText;
         }
@@ -721,6 +795,24 @@ code {
 @layer base {
     * {
         @apply border-border outline-ring/50;
+    }
+    /* Headings break into lines of even length; a component can still opt out with `text-wrap-*`. */
+    :where(h1, h2, h3) {
+        text-wrap: balance;
+    }
+
+    /*
+     * Reduced motion keeps every animation's timing (Radix and vaul wait for `animationend`) but
+     * takes the movement out of it: overlays only fade, a collapsible fades instead of growing,
+     * spinners and loading pulses slow down instead of stopping.
+     */
+    @media (prefers-reduced-motion: reduce) {
+        :root {
+            --animate-spin: spin 3s linear infinite;
+            --animate-pulse: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            --animate-reveal-down: fade-in 0.2s ease-out;
+            --animate-reveal-up: fade-out 0.2s ease-out;
+        }
     }
     body {
         @apply text-foreground;
@@ -792,7 +884,7 @@ code {
         *::-webkit-scrollbar-thumb {
         border: 4px solid transparent;
         border-radius: 999px;
-        background-color: var(--line-strong);
+        background-color: var(--scrollbar-thumb);
         background-clip: padding-box;
     }
     :is(
@@ -834,7 +926,7 @@ code {
             )
             * {
             scrollbar-width: thin;
-            scrollbar-color: var(--line-strong) transparent;
+            scrollbar-color: var(--scrollbar-thumb) transparent;
         }
     }
 }
@@ -845,5 +937,137 @@ code {
         .hero-section-safari-offset {
             padding-top: calc(3.75rem + env(safe-area-inset-top));
         }
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+/*
+ * Reduced motion, continued. These rules are unlayered: they beat the `tw-animate-css` utilities
+ * (which sit in a layer) and, by one more attribute, the styles vaul injects at runtime.
+ */
+@media (prefers-reduced-motion: reduce) {
+    /*
+     * `tw-animate-css` overlays (dialog, popover, tooltip, menus, select): no zoom or slide. Most
+     * apply the animation through a variant (`data-[state=open]:animate-in`), hence the match on
+     * part of the class name.
+     */
+    :is([class*="animate-in"], [class*="animate-out"]) {
+        --tw-enter-scale: 1;
+        --tw-exit-scale: 1;
+        --tw-enter-rotate: 0;
+        --tw-exit-rotate: 0;
+        --tw-enter-translate-x: 0;
+        --tw-enter-translate-y: 0;
+        --tw-exit-translate-x: 0;
+        --tw-exit-translate-y: 0;
+    }
+
+    /* A bottom sheet fades in and out in place, with vaul's own duration, instead of sliding. */
+    [data-slot="drawer-content"][data-vaul-drawer][data-vaul-snap-points][data-vaul-drawer-direction][data-state="open"] {
+        animation-name: fade-in;
+    }
+    [data-slot="drawer-content"][data-vaul-drawer][data-vaul-snap-points][data-vaul-drawer-direction][data-state="closed"] {
+        animation-name: fade-out;
+    }
+
+    /* Route changes with `viewTransition` (e.g. leaving the login page) switch without a crossfade. */
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none;
+    }
+}
+
+/* Registered so the scroll hint's fades interpolate (see `scroll-fade-x`). */
+@property --fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --fade-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@keyframes scroll-fade-start {
+    to {
+        --fade-start: var(--fade-size);
+    }
+}
+
+@keyframes scroll-fade-end {
+    from {
+        --fade-end: var(--fade-size);
+    }
+}
+
+/*
+ * The parts of `scroll-fade-x` that need their own selectors, kept out of the `@utility` block so
+ * every breakpoint variant (`max-sm:scroll-fade-x`, …) shares them. They only move the fade
+ * variables, which draw nothing where the variant's mask does not apply.
+ */
+:where([class*="scroll-fade-x"]):dir(rtl) {
+    --fade-dir: left;
+    --fade-start-pos: 100%;
+    --fade-end-pos: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+    :where([class*="scroll-fade-x"]) {
+        animation:
+            scroll-fade-start linear both,
+            scroll-fade-end linear both;
+        /* The build expands the shorthand with `0s`, which would jump to the end of the range. */
+        animation-duration: auto;
+        animation-timeline: scroll(self inline);
+        animation-range:
+            0 var(--fade-size),
+            calc(100% - var(--fade-size)) 100%;
+    }
+}
+
+@supports not (animation-timeline: scroll()) {
+    :where([class*="scroll-fade-x"]) {
+        transition:
+            --fade-start 0.2s,
+            --fade-end 0.2s;
+    }
+    :where([class*="scroll-fade-x"])[data-scroll-more~="start"] {
+        --fade-start: var(--fade-size);
+    }
+    :where([class*="scroll-fade-x"])[data-scroll-more~="end"] {
+        --fade-end: var(--fade-size);
+    }
+}
+
+/*
+ * Forced colours drop box shadows, so the hairlines of `shadow-ring` and `shadow-field` come back
+ * as outlines (an invalid field's doubles, since its oxblood is gone too). They give way to the
+ * focus ring, and being unlayered they win over `focus-ring`'s resting `outline-none`.
+ */
+@media (forced-colors: active) {
+    .shadow-ring:not(:focus-visible) {
+        outline: 1px solid CanvasText;
+    }
+    .shadow-field:not(:focus-visible) {
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
+    }
+    .shadow-field[aria-invalid="true"]:not(:focus-visible) {
+        outline-width: 2px;
+        outline-offset: -2px;
     }
 }

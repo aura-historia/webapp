@@ -63,7 +63,7 @@ export function PartyLocationSelector({
         );
     } else if (active.length === 0 && !query.hasNextPage) {
         content = (
-            <p className="text-sm text-ink-secondary">{t("partyLocations.selector.empty")}</p>
+            <p className="text-body-sm text-ink-secondary">{t("partyLocations.selector.empty")}</p>
         );
     } else {
         content = (
@@ -88,7 +88,7 @@ export function PartyLocationSelector({
                                 className="mt-1"
                             />
                             <span className="flex min-w-0 flex-col gap-0.5">
-                                <span className="text-sm font-medium break-words">
+                                <span className="text-body-sm font-medium break-words">
                                     {location.label}
                                 </span>
                                 <span id={`${id}-region`} className="text-meta text-ink-secondary">

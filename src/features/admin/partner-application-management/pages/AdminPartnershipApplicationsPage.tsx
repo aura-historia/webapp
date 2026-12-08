@@ -164,11 +164,11 @@ export function AdminPartnershipApplicationsPage({
                         >
                             <h2
                                 id={`admin-applications-${group.key}`}
-                                className="flex items-center gap-2.5 font-serif text-2xl leading-[1.2] font-normal"
+                                className="flex items-center gap-2.5 font-serif text-title-sm font-normal"
                             >
                                 {group.key === "open" && <StatusDot tone="brass" />}
                                 {t(`adminApplications.groups.${group.key}`)}
-                                <span className="font-mono text-[11px] tracking-[0.12em] text-ink-muted">
+                                <span className="font-mono text-label text-ink-muted">
                                     {formatNumber(group.items.length, i18n.language)}
                                 </span>
                             </h2>
@@ -323,7 +323,7 @@ function ApplicationRow({
                 />
             </AdminCell>
             <AdminCell head={t("adminApplications.columns.applicant")}>
-                <code className="truncate font-mono text-xs text-ink-secondary">
+                <code className="truncate font-mono text-meta text-ink-secondary">
                     {application.applicantUserId}
                 </code>
             </AdminCell>

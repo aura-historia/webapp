@@ -100,7 +100,7 @@ describe("Field", () => {
             expect.arrayContaining([
                 "h-11",
                 "bg-surface",
-                "pointer-coarse:text-base",
+                "pointer-coarse:text-field",
                 "focus-ring",
             ]),
         );
