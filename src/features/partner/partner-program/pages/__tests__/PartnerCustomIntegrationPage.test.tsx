@@ -281,7 +281,7 @@ describe("PartnerCustomIntegrationPage", () => {
                 name: "Verbinden Sie Ihren Shop mit unserer API.",
             }),
         ).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: /Zugriffstoken verwalten/i })).toHaveAttribute(
+        expect(screen.getByRole("link", { name: /Access-Token verwalten/i })).toHaveAttribute(
             "href",
             "/de/partners/access-tokens",
         );
@@ -290,7 +290,7 @@ describe("PartnerCustomIntegrationPage", () => {
     it("opens the pre-filled access-token form from the token step", () => {
         expect(screen.queryByText("Zugangsdaten erstellen und sichern")).not.toBeInTheDocument();
 
-        fireEvent.click(screen.getByRole("button", { name: "Benutzer-Zugriffstoken erstellen" }));
+        fireEvent.click(screen.getByRole("button", { name: "Access-Token erstellen" }));
 
         expect(screen.getByLabelText("Name")).toHaveValue("Produktsynchronisation per eigener API");
         expect(screen.getByLabelText("Produktangebote schreiben")).toBeChecked();
@@ -421,10 +421,10 @@ describe("PartnerCustomIntegrationPage", () => {
             screen.getByRole("heading", { name: "Zwei Wege, einen Batch zu senden." }),
         ).toBeInTheDocument();
         const asyncCard = screen.getByRole("article", {
-            name: "Jetzt angenommen, für Sie verarbeitet.",
+            name: "Direkte Antwort",
         });
         const syncCard = screen.getByRole("article", {
-            name: "Abgeschlossene Schreibvorgänge, direkt in der Antwort.",
+            name: "Direkte Verarbeitung",
         });
         expect(
             asyncCard.compareDocumentPosition(syncCard) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -507,7 +507,7 @@ describe("PartnerCustomIntegrationPage", () => {
         });
         expect(
             screen.getByText(
-                "Melden Sie sich an, um die Anbieter zu sehen, auf die Ihr Konto Zugriff hat.",
+                "Melden Sie sich an, um die Anbieter zu sehen, auf die Sie Zugriff haben.",
             ),
         ).toBeInTheDocument();
         expect(

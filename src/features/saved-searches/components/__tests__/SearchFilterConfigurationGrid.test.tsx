@@ -66,12 +66,14 @@ describe("SearchFilterConfigurationGrid", () => {
 
     it("shows the AI description when given", () => {
         renderGrid({ q: "vase" }, "Jugendstil-Vasen aus Glas");
-        expect(rowValue("KI-Beschreibung")).toHaveTextContent("Jugendstil-Vasen aus Glas");
+        expect(rowValue("Detaillierte Suchanweisungen")).toHaveTextContent(
+            "Jugendstil-Vasen aus Glas",
+        );
     });
 
     it("omits the AI description row when none is given", () => {
         renderGrid({ q: "vase" });
-        expect(screen.queryByText("KI-Beschreibung")).not.toBeInTheDocument();
+        expect(screen.queryByText("Detaillierte Suchanweisungen")).not.toBeInTheDocument();
     });
 
     it("shows a price range", () => {

@@ -25,7 +25,7 @@ describe("HeroSection", () => {
 
     it("renders the lead", () => {
         expect(
-            screen.getByText(/Aura Historia erfasst Händler, Auktionshäuser/),
+            screen.getByText(/Aura Historia erfasst und kooperiert mit Händlern, Auktionshäusern/),
         ).toBeInTheDocument();
     });
 

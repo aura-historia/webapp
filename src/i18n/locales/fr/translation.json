@@ -336,7 +336,7 @@
           "title": "La vente reste chez le vendeur",
           "figure": "0 %",
           "figureLabel": "Commission sur les ventes des partenaires",
-          "description": "Les achats se font sur le site du vendeur ; nous ne gérons jamais la vente. Les boutiques partenaires ne paient ni frais d’inscription, ni frais de publication, ni frais de vente, alors qu’une place de marché comme Catawiki facture aux vendeurs une commission de 12,5 % plus un montant fixe par vente.",
+          "description": "Les achats se font sur le site du vendeur ; nous ne gérons jamais la vente. Les partenaires ne paient ni frais d’inscription, ni frais de publication, ni frais de vente, alors qu’une place de marché comme Catawiki facture aux vendeurs une commission de 12,5 % plus un montant fixe par vente.",
           "source": "Source : centre d’aide vendeurs de Catawiki"
         }
       }
@@ -361,7 +361,7 @@
             "dealers": "Antiquaires, marchands d’art et galeries qui constituent leur stock et suivent les prix demandés",
             "auctionHouses": "Spécialistes et catalogueurs de maisons de ventes qui comparent les offres",
             "researchers": "Chercheurs et analystes de marché qui suivent prix et disponibilité dans le temps",
-            "partners": "Marchands et maisons de ventes qui proposent leur inventaire comme boutiques partenaires"
+            "partners": "Marchands et maisons de ventes qui proposent leur inventaire en tant que partenaires"
           }
         }
       }
@@ -1096,19 +1096,19 @@
       "title": "De la curiosité à <em>l’acquisition réfléchie.</em>",
       "step1": {
         "title": "Décrire l’objet",
-        "description": "Recherchez par époque, style, catégorie, artiste, région ou simplement par idée, dans la langue qui vous vient naturellement."
+        "description": "Recherchez par époque, style, catégorie, artiste, région ou simplement par idée, dans votre langue."
       },
       "step2": {
-        "title": "Lire le marché",
-        "description": "Comparez les offres actuelles de marchands, maisons de vente et places de marché dans une vue calme et sélectionnée."
+        "title": "Parcourir le marché",
+        "description": "Comparez les offres de marchands, maisons de vente et places de marché dans une vue claire."
       },
       "step3": {
-        "title": "Garder sous observation",
+        "title": "Suivre des objets et enregistrer des recherches",
         "description": "Ajoutez les objets prometteurs à votre liste privée et créez des alertes de recherche pour les prochaines correspondances."
       },
       "step4": {
         "title": "Agir au bon moment",
-        "description": "Nous mettons en avant les changements de prix et de statut ainsi que les nouveaux objets pertinents ; vous ouvrez la source d’origine et décidez d’acheter, d’enchérir ou de demander plus d’informations."
+        "description": "Nous mettons en avant les changements de prix et de statut ainsi que les nouveaux objets pertinents ; vous ouvrez le produit chez le vendeur et décidez d’acheter ou d’enchérir."
       },
       "eyebrow": "IV — Comment ça marche"
     },
@@ -1136,7 +1136,7 @@
         },
         "directPurchase": {
           "question": "Puis-je acheter directement sur Aura Historia ?",
-          "answer": "L’achat se fait auprès du vendeur d’origine. Aura Historia vous mène vers l’annonce source afin que vous puissiez vérifier directement le prix, la disponibilité, l’expédition, l’état et les conditions de paiement avant d’acheter ou d’enchérir."
+          "answer": "L’achat se fait auprès du vendeur d’origine. Aura Historia vous mène vers l’annonce source afin que vous puissiez vérifier directement auprès du vendeur le prix, la disponibilité, l’expédition, l’état et les conditions de paiement avant d’acheter ou d’enchérir."
         },
         "priceAlerts": {
           "question": "Que peut surveiller Aura Historia pour moi ?",
@@ -1226,7 +1226,7 @@
     },
     "hero": {
       "title": "Le marché mondial de l’art et des antiquités, <em>en une seule recherche.</em>",
-      "lead": "Aura Historia indexe marchands, maisons de ventes et vendeurs spécialisés du monde entier, pour que collectionneurs, décorateurs et professionnels trouvent la bonne pièce avant qu’elle ne disparaisse dans un autre silo.",
+      "lead": "Aura Historia indexe les marchands, maisons de ventes et vendeurs spécialisés du monde entier et collabore avec eux, pour que vous trouviez la bonne pièce avant qu’un autre ne l’achète.",
       "searchLabel": "Rechercher sur le marché mondial",
       "searchSubmit": "Rechercher sur le marché",
       "stats": {
@@ -1258,7 +1258,7 @@
     "opportunity": {
       "eyebrow": "II — L’opportunité",
       "title": "Un marché de 59,6 milliards de dollars, encore exploré <em>un site web à la fois.</em>",
-      "body": "L’art et les antiquités sont passés en ligne. Leur recherche, non. L’offre est dispersée entre sites de marchands, calendriers de ventes, places de marché et boutiques locales, chacun avec sa langue, ses termes et sa courte fenêtre. Aura Historia rassemble cette offre éparse en une vue calme et lisible.",
+      "body": "L’art et les antiquités ne se trouvent plus seulement chez les marchands locaux ; une grande partie du marché est désormais en ligne. Les trouver est une autre affaire. L’offre est dispersée entre sites de marchands, catalogues de ventes et places de marché, chacun avec sa langue et ses termes, et un objet n’est souvent disponible que peu de temps. Aura Historia rassemble cette offre éparse en une vue claire.",
       "cta": "Rechercher sur le marché",
       "market": {
         "label": "Ventes mondiales d’art et d’antiquités · 2025",
@@ -1291,14 +1291,14 @@
     "platform": {
       "eyebrow": "III — La plateforme",
       "title": "Conçue pour ceux qui <em>regardent de plus près.</em>",
-      "intro": "Un espace de travail rigoureux pour collectionneurs, décorateurs et professionnels, face à un marché trop vaste, trop local et trop fragmenté pour être suivi par habitude.",
+      "intro": "Un lieu pour collectionneurs, décorateurs et marchands, face à un marché trop vaste, trop local et trop fragmenté pour être suivi par habitude.",
       "moreTools": "Autres outils · {{count}}",
       "moreToolsLabel": "Autres outils de la plateforme",
       "agent": {
-        "kicker": "Consignes de recherche",
-        "title": "Décrivez-le une fois. Votre alerte reste attentive.",
-        "body": "Avec Ultimate, ajoutez à une alerte de recherche des consignes rédigées avec vos propres mots (époque, forme, dimensions, état, budget, usage prévu). Les nouvelles annonces sont analysées à partir de leur texte et de leurs photos, et nous vous informons des correspondances.",
-        "demoLabel": "Exemple de consignes de recherche pour une alerte et ses deux derniers résultats",
+        "kicker": "Consignes de recherche détaillées",
+        "title": "Décrivez une fois ce que vous cherchez, nous surveillons le marché pour vous.",
+        "body": "Ajoutez à une alerte de recherche des consignes pour notre agent IA, avec vos propres mots : époque, forme, dimensions, état, usage prévu. Toutes les annonces sont analysées à partir de leur texte et de leurs photos, et nous vous informons des correspondances.",
+        "demoLabel": "Exemple de consignes de recherche détaillées pour une alerte et ses deux derniers résultats",
         "review": "Consulter",
         "examples": {
           "gustavian": {
@@ -1356,7 +1356,7 @@
       "watchlist": {
         "kicker": "Liste de surveillance privée",
         "title": "Ne perdez jamais une trouvaille de vue.",
-        "body": "Enregistrez discrètement. Revenez quand le prix, le statut ou la disponibilité justifient un second regard.",
+        "body": "Enregistrez des objets dans votre liste de surveillance et revenez quand un second regard s’impose. Nous vous informons des changements de prix et de disponibilité.",
         "demoLabel": "Trois objets enregistrés avec des changements récents : prix baissé, remis en vente et vendu",
         "items": {
           "vanity": "Coiffeuse française, v. 1800",
@@ -1372,7 +1372,7 @@
       "timeline": {
         "kicker": "Historique de l’objet",
         "title": "Toute la vie commerciale d’un objet.",
-        "body": "Indexé, mis aux enchères, vendu, retiré, remis en vente, réévalué : chaque événement du marché reste visible après la première découverte.",
+        "body": "Indexé, mis aux enchères, vendu, retiré, remis en vente, réévalué : chaque événement du marché reste visible après la première découverte. Un repère précieux pour juger d’un prix.",
         "demoLabel": "Historique d’une annonce : indexée, proposée aux enchères sans être vendue, remise en vente par un marchand",
         "events": {
           "indexed": {
@@ -1392,7 +1392,7 @@
       "marketWatch": {
         "kicker": "Veille du marché",
         "title": "Voyez le marché bouger, pas seulement l’annonce.",
-        "body": "Nouveaux objets, mouvements de prix et changements de disponibilité sont suivis en continu, pour que les opportunités pertinentes soient plus faciles à repérer et à saisir à temps.",
+        "body": "Nouveaux objets, mouvements de prix et changements de disponibilité sont suivis en continu, pour que vous repériez plus facilement les annonces pertinentes.",
         "demoLabel": "Graphique de prix : le prix demandé médian baisse légèrement sur douze mois",
         "measure": "Prix demandé médian",
         "period": "12 mois"
@@ -1401,7 +1401,7 @@
     "dealers": {
       "eyebrow": "VI — Pour les marchands et maisons de ventes",
       "title": "Placez votre inventaire là où les collectionneurs du monde entier <em>cherchent déjà.</em>",
-      "body": "Aura Historia ne remplace pas votre boutique : il lui envoie des acheteurs qualifiés. Connectez-vous une fois, et vos objets apparaissent auprès de collectionneurs qui cherchent dans leur propre langue.",
+      "body": "Aura Historia ne remplace pas votre boutique : nous vous envoyons des acheteurs qualifiés. Devenez partenaire, connectez votre boutique, et vos objets apparaissent auprès de tous ceux qui les recherchent déjà.",
       "apply": "Demander l’admission",
       "overview": "Présentation du programme",
       "newTab": "(s’ouvre dans un nouvel onglet)",
@@ -1415,7 +1415,7 @@
           "description": "Synchronisez vos annonces depuis votre boutique WooCommerce sur WordPress."
         },
         "custom": {
-          "title": "Intégration sur mesure",
+          "title": "Intégration sur mesure via API REST",
           "description": "Pour les maisons de ventes et les catalogues importants."
         },
         "dashboard": {
@@ -1456,14 +1456,14 @@
   "partnerProgram": {
     "hero": {
       "title": "Un cercle choisi de marchands et de <em>maisons de ventes.</em>",
-      "subtitle": "Les partenaires d’Aura Historia sont admis sur examen, et non sur simple inscription. Nous lisons nous-mêmes chaque candidature et admettons les marchands et maisons de ventes spécialisés aux côtés desquels nous sommes heureux de figurer. Une fois admis, vous connectez votre boutique en quelques minutes, et les acheteurs poursuivent sur votre propre site.",
+      "subtitle": "Les partenaires d’Aura Historia ne sont admis qu’après un examen attentif. Nous lisons chaque candidature et admettons les marchands et maisons de ventes spécialisés qui enrichissent notre plateforme. Une fois admis, vous connectez votre boutique en quelques minutes grâce à une intégration prête à l’emploi ou à notre API REST, et vos clients continuent d’acheter sur votre propre site.",
       "primaryCta": "Demander l’admission",
       "secondaryCta": "Comment se passe l’admission",
       "eyebrow": "Programme partenaires · Admission sur examen",
       "preview": {
         "caption": "Comment vos pièces apparaissent",
         "sample": "Exemple",
-        "badge": "Boutique partenaire",
+        "partnerBadge": "Partenaire",
         "title": "Scène de port, huile sur toile",
         "seller": "Votre boutique",
         "cta": "Vers votre boutique"
@@ -1484,13 +1484,13 @@
         },
         "review": {
           "value": "Sur examen",
-          "label": "Chaque candidature, lue par notre équipe"
+          "label": "Chaque candidature, examinée par notre équipe"
         }
       }
     },
     "motivation": {
       "title": "Les collectionneurs cherchent déjà. <em>Soyez de ceux qu’ils trouvent.</em>",
-      "subtitle": "Les partenaires forment un cercle choisi de marchands et de maisons de ventes. Les collectionneurs trouvent leurs pièces dans notre recherche et poursuivent vers leurs boutiques, et nous ne prenons aucune commission sur leurs achats.",
+      "subtitle": "Les partenaires sont mis en avant comme particulièrement dignes de confiance. Cela aide vos futurs clients à vous faire confiance.",
       "items": {
         "audience": {
           "title": "Communauté mondiale de collectionneurs",
@@ -1522,10 +1522,10 @@
     "discovery": {
       "eyebrow": "La recherche change",
       "title": "Restez trouvable à mesure que la recherche <em>évolue.</em>",
-      "subtitle": "De plus en plus de personnes découvrent des produits grâce aux réponses et aux assistants d’IA, et plus seulement grâce à une liste de liens. Aura Historia se prépare à ces nouveaux parcours avec des données de catalogue structurées et un accès ouvert aux outils d’IA, pour que les pièces que vous publiez chez nous soient trouvées de plus de façons.",
+      "subtitle": "De plus en plus de personnes découvrent des produits grâce aux réponses et aux assistants d’IA, et non plus par une recherche classique. Aura Historia se prépare à ces nouveaux parcours avec des données de catalogue structurées et un accès ouvert aux outils d’IA, pour que les pièces que vous publiez chez nous puissent être trouvées de plus de façons.",
       "shift": {
         "label": "De la recherche aux agents · Le changement en chiffres",
-        "title": "La découverte passe des listes de résultats aux réponses et assistants d’IA, <em>y compris pour les pièces de valeur.</em>",
+        "title": "La recherche et la découverte passent des résultats de recherche classiques aux réponses et assistants d’IA, <em>y compris pour les pièces de valeur.</em>",
         "items": {
           "search": {
             "stage": "Recherche",
@@ -1572,11 +1572,11 @@
         "items": {
           "aura": {
             "title": "La recherche Aura Historia",
-            "description": "Les collectionneurs cherchent chez des marchands et maisons de ventes de nombreux pays à la fois, dans leur propre langue, et sont alertés quand une nouvelle pièce correspond."
+            "description": "Les collectionneurs cherchent chez des marchands et maisons de ventes dans leur propre langue, et sont alertés quand une nouvelle pièce correspond à ce qu’ils recherchent."
           },
           "engines": {
             "title": "Moteurs de recherche",
-            "description": "Chaque annonce a sa propre page publique avec des données produit structurées, ouverte aux moteurs de recherche et à leurs fonctions d’IA."
+            "description": "Chaque annonce a sa propre page avec des données produit structurées, ouverte aux moteurs de recherche et à leurs fonctions d’IA."
           },
           "assistants": {
             "title": "Assistants et agents d’IA",
@@ -1620,7 +1620,7 @@
       },
       "customApi": {
         "title": "Intégration API personnalisée",
-        "description": "Synchronisez les annonces avec un jeton à portée limitée et des lots synchrones de 100 entrées maximum.",
+        "description": "Synchronisez les annonces avec un jeton d’accès, par lots de 100 entrées maximum.",
         "cta": "Voir la documentation API",
         "badge": "Pour les développeurs",
         "kicker": "API REST · Jeton d’accès",
@@ -1632,8 +1632,8 @@
       "trademarks": "Shopify est une marque de Shopify Inc. WooCommerce® et ses designs associés sont des marques d’Automattic Inc. WordPress est une marque de la WordPress Foundation."
     },
     "howEasy": {
-      "title": "L’admission est sélective. <em>La connexion ne l’est pas.</em>",
-      "subtitle": "Nous admettons les marchands et maisons de ventes une candidature à la fois, selon les critères ci-dessous. Une fois admis, si vous utilisez Shopify ou WooCommerce, vous connectez votre boutique sans code.",
+      "title": "Tout le monde peut candidater. <em>Tout le monde n’est pas admis.</em>",
+      "subtitle": "Nous n’admettons les marchands et maisons de ventes qu’après un examen attentif, selon les critères ci-dessous. Une fois admis, vous connectez votre boutique sans code avec l’intégration Shopify ou WooCommerce, ou via notre API REST.",
       "steps": {
         "connect": {
           "title": "Connectez",
@@ -1661,7 +1661,7 @@
           },
           "descriptions": {
             "title": "Des descriptions soignées",
-            "description": "Attribution, datation et état sont décrits avec soin, pour que les collectionneurs puissent juger une pièce avant de se renseigner."
+            "description": "Attribution, datation et état sont décrits avec soin, pour que les collectionneurs puissent juger une pièce."
           },
           "business": {
             "title": "Votre propre entreprise",
@@ -1687,7 +1687,7 @@
         },
         "technical": {
           "question": "Faut-il des compétences techniques ?",
-          "answer": "Non. Pour WooCommerce et Shopify, un clic suffit pour tout installer. Notre extension s'occupe du reste. Seule l'intégration API personnalisée demande un peu de savoir-faire technique."
+          "answer": "Non. Pour WooCommerce et Shopify, un clic suffit pour tout installer. Notre intégration s'occupe du reste. Seule l'intégration API personnalisée demande un peu de savoir-faire technique."
         },
         "exclusivity": {
           "question": "Dois-je vendre exclusivement via Aura Historia ?",
@@ -1707,7 +1707,7 @@
         },
         "admission": {
           "question": "Qui est admis ?",
-          "answer": "Les marchands, maisons de ventes et plateformes qui vendent de l’art, des antiquités, des objets de design ou des objets de collection d’intérêt historique, décrivent leurs pièces avec soin et vendent via leur propre site. Un membre de notre équipe examine chaque candidature individuellement, et toutes ne sont pas acceptées."
+          "answer": "Les marchands, maisons de ventes et plateformes qui vendent de l’art, des antiquités, des objets de design ou des objets de collection d’intérêt historique, décrivent leurs pièces avec soin et vendent via leur propre site."
         },
         "review": {
           "question": "Combien de temps dure l’examen ?",
@@ -1727,7 +1727,7 @@
     "customIntegrationPage": {
       "hero": {
         "title": "Connectez votre boutique à <em>notre API.</em>",
-        "subtitle": "Envoyez des lots d’annonces pour un fournisseur auquel vous avez accès. Les lots asynchrones, la voie recommandée, sont acceptés aussitôt et traités par nos soins ; les lots synchrones renvoient les résultats des écritures terminées.",
+        "subtitle": "Envoyez des lots d’annonces pour votre boutique, en mode asynchrone ou synchrone. Nous recommandons les lots asynchrones : ils sont acceptés aussitôt et traités pour vous en arrière-plan.",
         "primaryCta": "Gérer les jetons d’accès",
         "secondaryCta": "Ouvrir la documentation API",
         "breadcrumb": "Programme partenaires",
@@ -1736,7 +1736,7 @@
       },
       "concept": {
         "title": "Deux façons <em>d’envoyer un lot.</em>",
-        "description": "Les deux modes acceptent les mêmes lots d’annonces pour le même fournisseur : jusqu’à 100 entrées, POST pour créer, PATCH pour mettre à jour, PUT pour l’upsert et DELETE pour retirer. Ils diffèrent par ce que la réponse confirme ; le mode asynchrone est recommandé par défaut.",
+        "description": "Les deux modes acceptent les mêmes lots d’annonces pour le même fournisseur : jusqu’à 100 entrées, POST pour créer, PATCH pour mettre à jour, PUT pour l’upsert et DELETE pour supprimer.",
         "flowLabel": "Flux habituel",
         "flow": {
           "send": "Envoyez jusqu’à 100 entrées",
@@ -1750,25 +1750,25 @@
         "eyebrow": "Fonctionnement des lots",
         "flowCaption": "Deux modes",
         "choose": {
-          "async": "Envoyez le lot et passez à la suite : nous traitons les entrées acceptées, sans rien à interroger ni à confirmer.",
+          "async": "Choisissez ce mode si votre système doit simplement envoyer des lots : nous traitons pour vous les entrées acceptées, sans rien à interroger ni à vérifier ensuite.",
           "sync": "Choisissez-le lorsque votre système a besoin du résultat d’écriture de chaque entrée avant de continuer."
         }
       },
       "summary": {
         "title": "Ce qu’il vous faut pour le premier lot",
-        "subtitle": "Ces éléments suffisent pour envoyer un premier lot facile à vérifier, dans l’un ou l’autre mode.",
+        "subtitle": "Ces éléments suffisent pour envoyer un premier lot, dans l’un ou l’autre mode.",
         "items": {
           "accessToken": {
             "title": "Un jeton d’accès à portée limitée",
-            "description": "Utilisez product-listings:write avec un accès en cours pour le fournisseur cible ; les deux modes l’acceptent. Conservez les identifiants dans votre environnement serveur."
+            "description": "Utilisez un jeton d’accès avec product-listings:write ; les deux modes l’acceptent. Conservez les identifiants en sécurité dans votre environnement serveur."
           },
           "listingSourceId": {
             "title": "Identifiant du fournisseur (listingSourceId)",
-            "description": "Les deux modes utilisent l’ID canonique du fournisseur dans le chemin de la requête et votre propre sourceListingId pour chaque annonce."
+            "description": "Les deux modes utilisent le listingSourceId canonique du fournisseur (l’ID que nous vous attribuons) dans le chemin, et votre propre sourceListingId (l’ID d’une annonce dans la boutique de votre site) pour chaque annonce."
           },
           "listingBatch": {
-            "title": "Un petit lot d’annonces",
-            "description": "Commencez avec quelques entrées et examinez la réponse. Chaque méthode, dans les deux modes, accepte au plus 100 entrées et autorise []."
+            "title": "Un lot d’annonces",
+            "description": "Commencez avec quelques entrées et examinez la réponse. Chaque méthode, dans les deux modes, accepte au plus 100 entrées."
           },
           "idempotencyKey": {
             "title": "Une clé d’idempotence",
@@ -1780,15 +1780,15 @@
       },
       "guide": {
         "title": "Du jeton d’accès au <em>premier lot d’annonces.</em>",
-        "subtitle": "Un parcours pratique pour connecter un système de boutique sur mesure à Aura Historia, dans l’un ou l’autre mode.",
+        "subtitle": "Comment connecter votre propre système de boutique à Aura Historia, dans l’un ou l’autre mode.",
         "stepLabel": "Étape {{number}}",
         "endpointLabel": "Endpoints concernés",
         "focusLabel": "À vérifier",
         "steps": {
           "selectSource": {
             "title": "Sélectionner un fournisseur accessible",
-            "description": "Sélectionnez un fournisseur auquel vous avez actuellement accès pour cette intégration. L’accès ne confirme ni la propriété ni le droit de modifier les informations du fournisseur.",
-            "focus": "Utilisez l’ID canonique du fournisseur pour l’intégration ; les deux modes utilisent le même.",
+            "description": "Sélectionnez un fournisseur auquel vous avez actuellement accès pour cette intégration.",
+            "focus": "Utilisez le listingSourceId canonique du fournisseur pour l’intégration ; les deux modes utilisent le même.",
             "signInCta": "Se connecter et vérifier l’accès au fournisseur",
             "loadError": "L’accès au fournisseur n’a pas pu être vérifié.",
             "retryCta": "Réessayer",
@@ -1798,10 +1798,10 @@
             "signInHint": "Connectez-vous pour voir les fournisseurs auxquels votre compte a accès."
           },
           "requestKey": {
-            "title": "Créer un jeton d’accès utilisateur",
-            "description": "Créez un jeton d’accès utilisateur avec product-listings:write pour un compte disposant d’un accès en cours au fournisseur cible. Le même jeton fonctionne dans les deux modes.",
+            "title": "Créer un jeton d’accès",
+            "description": "Créez un jeton d’accès avec product-listings:write. Le même jeton fonctionne dans les deux modes.",
             "focus": "Copiez immédiatement le jeton : il n’est affiché qu’une seule fois. Conservez-le en lieu sûr et envoyez-le comme jeton Bearer avec chaque requête API.",
-            "cta": "Créer un jeton d’accès utilisateur",
+            "cta": "Créer un jeton d’accès",
             "defaultTokenName": "Synchronisation produits par API personnalisée",
             "summary": {
               "name": "Nom",
@@ -1812,7 +1812,7 @@
           },
           "preparePayload": {
             "title": "Préparer et envoyer votre première requête produit",
-            "description": "Le mode asynchrone est sélectionné ; passez au mode synchrone si vous avez besoin des résultats d’écriture dans la réponse. L’URL utilise le listingSourceId du fournisseur sélectionné. Remplacez YOUR_USER_ACCESS_TOKEN sur votre serveur, en asynchrone aussi YOUR_BATCH_KEY, puis envoyez le lot d’exemple en POST.",
+            "description": "Le mode asynchrone est sélectionné par défaut ; passez au mode synchrone si vous préférez que vos annonces soient traitées directement. L’URL utilise le listingSourceId du fournisseur sélectionné. Remplacez YOUR_USER_ACCESS_TOKEN sur votre serveur, en asynchrone aussi YOUR_BATCH_KEY, puis envoyez le lot d’exemple en POST.",
             "focus": "Asynchrone : vérifiez HTTP 202, acceptedCount et failures ; nous traitons ensuite les entrées acceptées. Synchrone : vérifiez HTTP 200 et le tableau d’échecs.",
             "copy": "Copier",
             "copied": "Copié",
@@ -1824,8 +1824,8 @@
           },
           "verifyResults": {
             "title": "Lisez le résultat selon votre mode",
-            "description": "Asynchrone : acceptedCount plus failures correspond aux entrées envoyées, chaque échec à son index d’origine ; les entrées acceptées ne demandent aucun suivi. Synchrone : [] signifie que toutes les entrées sont terminées ; en cas de succès partiel, seules les entrées en échec sont citées ; un lot entièrement en échec renvoie une réponse de problème.",
-            "focus": "Conservez les réponses en sécurité. Renvoyez un lot asynchrone incertain à l’identique avec la même clé ; ne renvoyez en synchrone que les échecs corrigibles.",
+            "description": "Asynchrone : acceptedCount plus failures correspond au nombre d’entrées envoyées, chaque échec à l’index d’origine de son annonce. Synchrone : [] signifie que toutes les entrées ont été traitées ; en cas de succès partiel, seules les entrées en échec sont citées ; un lot entièrement en échec renvoie une réponse de problème.",
+            "focus": "En cas de doute, renvoyez un lot asynchrone à l’identique avec la même clé ; ne renvoyez en synchrone que les échecs corrigibles.",
             "outcomes": {
               "allWritten": "Tout écrit",
               "partial": "Partiel",
@@ -1852,7 +1852,7 @@
       },
       "modes": {
         "recommended": "Recommandé",
-        "endpoint": "Endpoint · POST · PATCH · PUT · DELETE",
+        "endpoint": "POST · PATCH · PUT · DELETE",
         "rows": {
           "response": "La réponse",
           "failures": "En cas d’échec",
@@ -1862,27 +1862,27 @@
         "async": {
           "label": "Asynchrone",
           "status": "Accepté",
-          "title": "Accepté maintenant, <em>traité par nos soins.</em>",
+          "title": "Réponse directe",
           "response": "HTTP 202 renvoie un rapport d’acceptation : <code>submissionId</code>, <code>acceptedCount</code> et un échec pour chaque entrée dont l’acceptation n’est pas confirmée.",
-          "failures": "Les entrées acceptées suivent leur cours. L’existence de l’annonce, les enchères et l’autorisation du fournisseur sont vérifiées pendant le traitement, pas dans la réponse. Si rien n’est accepté, 400, 413, 500 ou 503 renvoie le même rapport.",
+          "failures": "Les entrées acceptées sont traitées de façon asynchrone en arrière-plan. Toutes les invariantes sont donc vérifiées pendant le traitement et n’apparaissent pas dans la réponse. Si au moins une annonce est acceptée, nous répondons HTTP 202. Si aucune ne l’est, nous répondons HTTP 400, 413, 500 ou 503 avec le même rapport.",
           "retry": "Après une réponse perdue ou incertaine, renvoyez le lot inchangé avec la même Idempotency-Key. Corrigez les entrées invalides dans un nouveau lot avec une nouvelle clé.",
           "afterwards": "Rien à interroger : une fois acceptée, l’entrée est entre nos mains et nous la traitons. Pour vérifier malgré tout, relisez les annonces avec GET ; les jetons délégués ont aussi besoin de <code>product-listings:read</code>."
         },
         "sync": {
           "label": "Synchrone",
           "status": "Terminé",
-          "title": "Des écritures terminées, <em>dans la réponse.</em>",
+          "title": "Traitement direct",
           "response": "HTTP 200 ne liste que les entrées en échec ; [] signifie que toutes les entrées sont terminées, lot vide compris.",
-          "failures": "Chaque entrée a sa propre transaction : les écritures terminées restent enregistrées. Si toutes les entrées échouent, une réponse de problème est renvoyée à la place.",
+          "failures": "Chaque entrée a sa propre transaction : les écritures terminées restent enregistrées et les échecs sont listés dans la réponse. Si toutes les entrées échouent, vous recevez une réponse de problème.",
           "retry": "Corrigez et renvoyez uniquement les entrées en échec.",
-          "afterwards": "La visibilité dans la recherche suit séparément ; une écriture terminée n’apparaît pas encore dans la recherche."
+          "afterwards": "Vos annonces étant d’abord vérifiées en arrière-plan, elles apparaissent dans la recherche avec un léger délai. Chaque annonce est toutefois disponible immédiatement."
         }
       }
     },
     "ownership": {
       "eyebrow": "Ce qui reste à vous",
       "title": "Nous apportons les collectionneurs. <em>Votre boutique reste la vôtre.</em>",
-      "subtitle": "Aura Historia apporte visibilité et trafic. Nous ne nous plaçons pas entre vous et vos acheteurs.",
+      "subtitle": "Aura Historia vous aide à être trouvé et à toucher des acheteurs potentiels. Nous ne nous plaçons pas entre vous et vos acheteurs.",
       "items": {
         "customers": {
           "label": "Relation client",
@@ -1907,12 +1907,12 @@
         "data": {
           "label": "Données produit",
           "value": "Informations publiques uniquement",
-          "detail": "Nous synchronisons les informations produit visibles publiquement pour les rendre trouvables. Vous gardez le contrôle total."
+          "detail": "Nous synchronisons les informations produit visibles publiquement pour les rendre plus faciles à trouver. Vous pouvez les retirer à tout moment."
         },
         "partnership": {
           "label": "Partenariat",
           "value": "Résiliable à tout moment",
-          "detail": "Sans préavis ni justification. Sur demande, nous retirons immédiatement vos produits."
+          "detail": "Sans préavis ni justification. Sur demande, nous retirons immédiatement tous vos produits."
         }
       }
     }
@@ -2926,7 +2926,7 @@
       "description": "Nous vous écrivons dès que de nouveaux objets correspondent.",
       "criteriaLabel": "Critères enregistrés",
       "queryCriterion": "« {{query}} »",
-      "aiDescription": "Description IA",
+      "aiDescription": "Consignes de recherche détaillées",
       "optional": "(facultatif)",
       "ultimateBadge": "Ultimate",
       "restrictedEyebrow": "Pro & Ultimate",
@@ -7829,7 +7829,7 @@
       "translationMeta": "Recherches enregistrées actives",
       "translationPending": "en attente d’une intention en anglais",
       "translationFailed": "en échec depuis la dernière modification",
-      "translationNote": "Les recherches avec un texte ou une description enrichie ont besoin d’une intention en anglais pour trouver des correspondances. Les échecs sont relancés quand l’utilisateur modifie la recherche.",
+      "translationNote": "Les recherches avec un texte ou des consignes de recherche détaillées ont besoin d’une intention en anglais pour trouver des correspondances. Les échecs sont relancés quand l’utilisateur modifie la recherche.",
       "perUser": "Recherches enregistrées actives par utilisateur",
       "perUserRow": "Recherches enregistrées",
       "quotaNote": "Utilisateurs dont les recherches enregistrées actives atteignent la limite de leur formule.",
@@ -7838,7 +7838,7 @@
       "criteriaNote": "Une recherche enregistrée compte une fois pour chaque critère qu’elle utilise. Une liste vide ou une plage sans bornes n’est pas utilisée.",
       "criteriaKeys": {
         "text": "Texte de recherche",
-        "enhancedDescription": "Description enrichie",
+        "enhancedDescription": "Consignes de recherche détaillées",
         "price": "Prix",
         "availability": "Disponibilité",
         "geography": "Lieu",

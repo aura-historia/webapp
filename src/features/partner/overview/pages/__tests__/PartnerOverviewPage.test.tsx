@@ -158,10 +158,10 @@ describe("PartnerOverviewPage", () => {
             "/de/partners/shop-access",
         );
 
-        const tokens = tile("Zugriffstoken");
+        const tokens = tile("Access-Token");
         expect(tokens).toHaveTextContent("2aktiv");
         expect(tokens).toHaveTextContent("1 läuft in den nächsten 14 Tagen ab");
-        expect(within(tokens).getByRole("link", { name: "Zugriffstoken ansehen" })).toHaveAttribute(
+        expect(within(tokens).getByRole("link", { name: "Access-Token ansehen" })).toHaveAttribute(
             "href",
             "/de/partners/access-tokens",
         );
@@ -173,13 +173,13 @@ describe("PartnerOverviewPage", () => {
             token("at_2", "B", new Date(Date.now() + 2 * DAY)),
         ]);
         await renderOverview();
-        expect(tile("Zugriffstoken")).toHaveTextContent("2 laufen in den nächsten 14 Tagen ab");
+        expect(tile("Access-Token")).toHaveTextContent("2 laufen in den nächsten 14 Tagen ab");
     });
 
     it("totals tokens when none expire soon", async () => {
         mockTokens([token("at_1", "A", null), token("at_2", "B", new Date(Date.now() - DAY))]);
         await renderOverview();
-        const tokens = tile("Zugriffstoken");
+        const tokens = tile("Access-Token");
         expect(tokens).toHaveTextContent("1aktiv");
         expect(tokens).toHaveTextContent("2 insgesamt");
     });
@@ -199,7 +199,7 @@ describe("PartnerOverviewPage", () => {
         const refetch = mockTokens(undefined, { isError: true });
         await renderOverview();
 
-        const tokens = tile("Zugriffstoken");
+        const tokens = tile("Access-Token");
         expect(within(tokens).getByRole("alert")).toHaveTextContent("Konnte nicht geladen werden.");
         expect(within(tokens).queryByRole("link")).not.toBeInTheDocument();
         await userEvent.click(within(tokens).getByRole("button", { name: "Erneut versuchen" }));
@@ -208,7 +208,7 @@ describe("PartnerOverviewPage", () => {
         expect(tile("Partner-Anträge")).toHaveTextContent("2offen");
         expect(tile("Anbieter")).toHaveTextContent("2mit Zugriff");
         expect(screen.getAllByRole("alert")).toHaveLength(1);
-        expect(within(step("Zugriffstoken erstellen")).queryByRole("link")).toBeNull();
+        expect(within(step("Access-Token erstellen")).queryByRole("link")).toBeNull();
     });
 
     it("retries the providers tile through the shared list", async () => {
@@ -234,11 +234,11 @@ describe("PartnerOverviewPage", () => {
 
         expect(step("Zugang für Ihren Shop beantragen")).toHaveTextContent("Beantragt");
         expect(step("Auf Freigabe warten")).toHaveTextContent("2 Anbieter");
-        expect(step("Zugriffstoken erstellen")).toHaveTextContent("2 aktiv");
+        expect(step("Access-Token erstellen")).toHaveTextContent("2 aktiv");
         for (const title of [
             "Zugang für Ihren Shop beantragen",
             "Auf Freigabe warten",
-            "Zugriffstoken erstellen",
+            "Access-Token erstellen",
         ]) {
             expect(within(step(title)).queryByRole("link")).not.toBeInTheDocument();
         }
@@ -280,8 +280,8 @@ describe("PartnerOverviewPage", () => {
         );
         expect(within(step("Auf Freigabe warten")).queryByRole("link")).toBeNull();
         expect(
-            within(step("Zugriffstoken erstellen")).getByRole("link", {
-                name: "Neues Zugriffstoken",
+            within(step("Access-Token erstellen")).getByRole("link", {
+                name: "Neues Access-Token",
             }),
         ).toHaveAttribute("href", "/de/partners/access-tokens?create=true");
     });
@@ -304,7 +304,7 @@ describe("PartnerOverviewPage", () => {
     it("explains a new account's empty token tile", async () => {
         mockTokens([]);
         await renderOverview();
-        expect(tile("Zugriffstoken")).toHaveTextContent(
+        expect(tile("Access-Token")).toHaveTextContent(
             "Erstellen Sie eines, wenn Sie Ihren Shop verbinden",
         );
     });
@@ -345,7 +345,7 @@ describe("PartnerOverviewPage", () => {
             within(recentApplications).getByRole("link", { name: "Alle ansehen: Partner-Anträge" }),
         ).toHaveAttribute("href", "/de/partners/applications");
 
-        const recentTokens = screen.getByRole("region", { name: "Zugriffstoken" });
+        const recentTokens = screen.getByRole("region", { name: "Access-Token" });
         const tokenItems = within(recentTokens).getAllByRole("listitem");
         expect(tokenItems.map((item) => item.firstChild?.textContent)).toEqual([
             "Alpha",
@@ -355,7 +355,7 @@ describe("PartnerOverviewPage", () => {
         expect(tokenItems[0]).toHaveTextContent(/Läuft ab am/);
         expect(tokenItems[1]).toHaveTextContent("Läuft nicht ab");
         expect(
-            within(recentTokens).getByRole("link", { name: "Alle ansehen: Zugriffstoken" }),
+            within(recentTokens).getByRole("link", { name: "Alle ansehen: Access-Token" }),
         ).toHaveAttribute("href", "/de/partners/access-tokens");
     });
 
@@ -367,8 +367,8 @@ describe("PartnerOverviewPage", () => {
         expect(screen.getByRole("region", { name: "Partner-Anträge" })).toHaveTextContent(
             "Sie haben noch keine Partneranträge eingereicht.",
         );
-        expect(screen.getByRole("region", { name: "Zugriffstoken" })).toHaveTextContent(
-            "Sie haben noch keine Zugriffstoken gespeichert.",
+        expect(screen.getByRole("region", { name: "Access-Token" })).toHaveTextContent(
+            "Sie haben noch keine Access-Token gespeichert.",
         );
     });
 

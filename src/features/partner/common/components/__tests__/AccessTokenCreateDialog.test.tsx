@@ -208,8 +208,8 @@ describe("AccessTokenCreateDialog", () => {
         for (const label of [
             "Benutzerdaten lesen",
             "Benutzerdaten aktualisieren",
-            "Zugriffstoken lesen",
-            "Zugriffstoken verwalten",
+            "Access-Token lesen",
+            "Access-Token verwalten",
         ]) {
             expect(screen.getByLabelText(label)).toBeChecked();
         }
@@ -275,18 +275,18 @@ describe("AccessTokenCreateDialog", () => {
             within(dialog).getByRole("heading", { name: "Kopieren Sie Ihr Token jetzt." }),
         ).toBeInTheDocument();
         expect(dialog).toHaveAccessibleDescription(/„Product sync“ ist bereit/);
-        const tokenInput = screen.getByLabelText("Zugriffstoken");
+        const tokenInput = screen.getByLabelText("Access-Token");
         expect(tokenInput).toHaveValue("aurahistoria_plaintext_token");
         expect(tokenInput).toHaveAttribute("readonly");
         expect(screen.getByText(/Bewahren Sie es in einem Passwortmanager/)).toBeInTheDocument();
         expect(screen.queryByRole("button", { name: "Schließen" })).not.toBeInTheDocument();
 
-        const copyButton = screen.getByRole("button", { name: "Zugriffstoken kopieren" });
+        const copyButton = screen.getByRole("button", { name: "Access-Token kopieren" });
         expect(copyButton).toHaveTextContent("Kopieren");
         await user.click(copyButton);
 
         expect(writeText).toHaveBeenCalledWith("aurahistoria_plaintext_token");
-        expect(toast.success).toHaveBeenCalledWith("Zugriffstoken wurde kopiert.");
+        expect(toast.success).toHaveBeenCalledWith("Access-Token wurde kopiert.");
         expect(copyButton).toHaveTextContent("Kopiert");
 
         // Clicking outside must not dismiss the one-time token view.
@@ -327,14 +327,14 @@ describe("AccessTokenCreateDialog", () => {
 
         await user.type(screen.getByLabelText("Name"), "Product sync");
         await user.click(screen.getByRole("button", { name: "Token erstellen" }));
-        const copyButton = screen.getByRole("button", { name: "Zugriffstoken kopieren" });
+        const copyButton = screen.getByRole("button", { name: "Access-Token kopieren" });
         await user.click(copyButton);
 
         expect(writeText).toHaveBeenCalledWith("aurahistoria_plaintext_token");
         expect(toast.error).toHaveBeenCalledWith(
             expect.stringContaining("Das Token konnte nicht kopiert werden"),
         );
-        expect(toast.success).not.toHaveBeenCalledWith("Zugriffstoken wurde kopiert.");
+        expect(toast.success).not.toHaveBeenCalledWith("Access-Token wurde kopiert.");
         expect(copyButton).toHaveTextContent("Kopieren");
         expect(copyButton).not.toHaveTextContent("Kopiert");
         expect(screen.getByDisplayValue("aurahistoria_plaintext_token")).toBeInTheDocument();

@@ -9,7 +9,7 @@ const SECTIONS = [
     ["Partner-Anträge", "/de/partners/applications"],
     ["Anbieter", "/de/partners/shop-access"],
     ["Standorte", "/de/partners/locations"],
-    ["Zugriffstoken", "/de/partners/access-tokens"],
+    ["Access-Token", "/de/partners/access-tokens"],
 ] as const;
 
 function renderLayout(path: string) {
@@ -66,7 +66,7 @@ describe("PartnerLayout", () => {
         expect(within(rail).getByRole("link", { name: "Anbieter" })).not.toHaveAttribute(
             "aria-current",
         );
-        expect(within(rail).getByRole("link", { name: "Zugriffstoken" })).not.toHaveAttribute(
+        expect(within(rail).getByRole("link", { name: "Access-Token" })).not.toHaveAttribute(
             "aria-current",
         );
     });
