@@ -162,7 +162,7 @@ function connectedAppsSection() {
 }
 
 function personalSection() {
-    return screen.getByRole("region", { name: "Persönliche Zugriffstoken." });
+    return screen.getByRole("region", { name: "Persönliche Access-Token." });
 }
 
 describe("AccessTokensSection", () => {
@@ -179,12 +179,12 @@ describe("AccessTokensSection", () => {
             render(<AccessTokensSection />);
 
             expect(
-                screen.getByRole("heading", { level: 1, name: "Ihre Zugriffstoken." }),
+                screen.getByRole("heading", { level: 1, name: "Ihre Access-Token." }),
             ).toBeInTheDocument();
             expect(screen.getByText(/^Alles, was für Ihr Konto handeln kann/)).toBeInTheDocument();
-            expect(screen.getAllByRole("button", { name: "Neues Zugriffstoken" })).toHaveLength(1);
+            expect(screen.getAllByRole("button", { name: "Neues Access-Token" })).toHaveLength(1);
             expect(
-                within(personalSection()).getByRole("button", { name: "Neues Zugriffstoken" }),
+                within(personalSection()).getByRole("button", { name: "Neues Access-Token" }),
             ).toBeInTheDocument();
         });
 
@@ -243,10 +243,10 @@ describe("AccessTokensSection", () => {
             const user = userEvent.setup();
             render(<AccessTokensSection />);
 
-            await user.click(screen.getByRole("button", { name: "Neues Zugriffstoken" }));
+            await user.click(screen.getByRole("button", { name: "Neues Access-Token" }));
 
             expect(
-                screen.getByRole("dialog", { name: "Zugriffstoken erstellen" }),
+                screen.getByRole("dialog", { name: "Access-Token erstellen" }),
             ).toBeInTheDocument();
         });
 
@@ -255,7 +255,7 @@ describe("AccessTokensSection", () => {
             const onCreateOpenChange = vi.fn();
             render(<AccessTokensSection createOpen onCreateOpenChange={onCreateOpenChange} />);
 
-            const dialog = screen.getByRole("dialog", { name: "Zugriffstoken erstellen" });
+            const dialog = screen.getByRole("dialog", { name: "Access-Token erstellen" });
             await user.click(within(dialog).getByRole("button", { name: "Abbrechen" }));
 
             expect(onCreateOpenChange).toHaveBeenCalledWith(false);
@@ -266,11 +266,11 @@ describe("AccessTokensSection", () => {
             render(<AccessTokensSection />);
 
             await user.click(
-                screen.getByRole("button", { name: "Zugriffstoken Product sync bearbeiten" }),
+                screen.getByRole("button", { name: "Access-Token Product sync bearbeiten" }),
             );
 
             expect(
-                screen.getByRole("dialog", { name: "Zugriffstoken bearbeiten" }),
+                screen.getByRole("dialog", { name: "Access-Token bearbeiten" }),
             ).toBeInTheDocument();
             expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Product sync");
         });
@@ -283,7 +283,7 @@ describe("AccessTokensSection", () => {
             render(<AccessTokensSection />);
 
             await user.click(
-                screen.getByRole("button", { name: "Zugriffstoken Product sync löschen" }),
+                screen.getByRole("button", { name: "Access-Token Product sync löschen" }),
             );
 
             const confirmation = screen.getByRole("alertdialog", {
@@ -300,7 +300,7 @@ describe("AccessTokensSection", () => {
                 "token-12345678",
                 expect.objectContaining({ onSuccess: expect.any(Function) }),
             );
-            expect(toast.success).toHaveBeenCalledWith("Zugriffstoken wurde gelöscht.");
+            expect(toast.success).toHaveBeenCalledWith("Access-Token wurde gelöscht.");
             expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
         });
 
@@ -309,7 +309,7 @@ describe("AccessTokensSection", () => {
             render(<AccessTokensSection />);
 
             await user.click(
-                screen.getByRole("button", { name: "Zugriffstoken Product sync löschen" }),
+                screen.getByRole("button", { name: "Access-Token Product sync löschen" }),
             );
             await user.click(
                 within(screen.getByRole("alertdialog")).getByRole("button", { name: "Abbrechen" }),
@@ -328,12 +328,12 @@ describe("AccessTokensSection", () => {
             render(<AccessTokensSection />);
 
             expect(
-                screen.getByRole("region", { name: "Alle persönlichen Zugriffstoken löschen" }),
+                screen.getByRole("region", { name: "Alle persönlichen Access-Token löschen" }),
             ).toHaveTextContent(/Jede Integration, die eines davon verwendet/);
             await user.click(screen.getByRole("button", { name: "Alle löschen…" }));
 
             const confirmation = screen.getByRole("alertdialog", {
-                name: "Alle 2 persönlichen Zugriffstoken löschen?",
+                name: "Alle 2 persönlichen Access-Token löschen?",
             });
             expect(confirmation).toHaveTextContent("Alle 2 Token werden endgültig gelöscht.");
             expect(confirmation).toHaveTextContent("Verbundene Apps bleiben verbunden.");
@@ -349,7 +349,7 @@ describe("AccessTokensSection", () => {
             );
             expect(mockDisconnectMutate).not.toHaveBeenCalled();
             expect(toast.success).toHaveBeenCalledWith(
-                "Alle persönlichen Zugriffstoken wurden gelöscht.",
+                "Alle persönlichen Access-Token wurden gelöscht.",
             );
             expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
         });
@@ -360,10 +360,10 @@ describe("AccessTokensSection", () => {
             render(<AccessTokensSection />);
 
             expect(
-                screen.getByRole("button", { name: "Zugriffstoken Product sync bearbeiten" }),
+                screen.getByRole("button", { name: "Access-Token Product sync bearbeiten" }),
             ).toBeDisabled();
             expect(
-                screen.getByRole("button", { name: "Zugriffstoken Product sync löschen" }),
+                screen.getByRole("button", { name: "Access-Token Product sync löschen" }),
             ).toBeDisabled();
             expect(screen.getByRole("button", { name: "Alle löschen…" })).toBeDisabled();
             expect(screen.getByRole("button", { name: "Shopify trennen" })).toBeDisabled();
@@ -423,7 +423,7 @@ describe("AccessTokensSection", () => {
             render(<AccessTokensSection />);
 
             const section = personalSection();
-            expect(within(section).getByText("Keine persönlichen Zugriffstoken.")).toBeVisible();
+            expect(within(section).getByText("Keine persönlichen Access-Token.")).toBeVisible();
             expect(
                 within(section).getByText(/Erstellen Sie eines, sobald Ihre eigene Integration/),
             ).toBeVisible();
@@ -431,11 +431,11 @@ describe("AccessTokensSection", () => {
             expect(screen.queryByRole("region", { name: "Aktiv" })).not.toBeInTheDocument();
             expect(rowFor("Shopify")).toBeInTheDocument();
 
-            const createButtons = screen.getAllByRole("button", { name: "Neues Zugriffstoken" });
+            const createButtons = screen.getAllByRole("button", { name: "Neues Access-Token" });
             expect(createButtons).toHaveLength(1);
             await user.click(createButtons[0]);
             expect(
-                screen.getByRole("dialog", { name: "Zugriffstoken erstellen" }),
+                screen.getByRole("dialog", { name: "Access-Token erstellen" }),
             ).toBeInTheDocument();
         });
     });
@@ -519,7 +519,7 @@ describe("AccessTokensSection", () => {
 
             const confirmation = screen.getByRole("group", { name: /^Shopify trennen\?/ });
             expect(confirmation).toHaveFocus();
-            expect(confirmation).toHaveTextContent("Ihre 2 Zugriffstoken werden sofort widerrufen");
+            expect(confirmation).toHaveTextContent("Ihre 2 Access-Token werden sofort widerrufen");
             expect(
                 screen.queryByRole("button", { name: "Shopify trennen" }),
             ).not.toBeInTheDocument();
@@ -630,10 +630,10 @@ describe("AccessTokensSection", () => {
             expect(within(confirmation).getByRole("button", { name: "Abbrechen" })).toBeDisabled();
             expect(screen.getByRole("button", { name: "Claude Code trennen" })).toBeDisabled();
             expect(
-                screen.getByRole("button", { name: "Zugriffstoken Product sync bearbeiten" }),
+                screen.getByRole("button", { name: "Access-Token Product sync bearbeiten" }),
             ).toBeDisabled();
             expect(
-                screen.getByRole("button", { name: "Zugriffstoken Product sync löschen" }),
+                screen.getByRole("button", { name: "Access-Token Product sync löschen" }),
             ).toBeDisabled();
             expect(screen.getByRole("button", { name: "Alle löschen…" })).toBeDisabled();
         });
@@ -655,10 +655,10 @@ describe("AccessTokensSection", () => {
 
         expect(within(connectedAppsSection()).getByText("Keine verbundenen Apps.")).toBeVisible();
         expect(
-            within(personalSection()).getByText("Keine persönlichen Zugriffstoken."),
+            within(personalSection()).getByText("Keine persönlichen Access-Token."),
         ).toBeVisible();
         expect(screen.queryByRole("button", { name: "Alle löschen…" })).not.toBeInTheDocument();
-        expect(screen.getByRole("button", { name: "Neues Zugriffstoken" })).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Neues Access-Token" })).toBeInTheDocument();
     });
 
     it("renders a loading skeleton under both section headings", () => {
@@ -667,15 +667,15 @@ describe("AccessTokensSection", () => {
         render(<AccessTokensSection />);
 
         const status = screen.getByRole("status");
-        expect(status).toHaveTextContent("Zugriffstoken und verbundene Apps werden geladen…");
+        expect(status).toHaveTextContent("Access-Token und verbundene Apps werden geladen…");
         expect(
             within(status).getByRole("heading", { level: 2, name: "Verbundene Apps." }),
         ).toBeInTheDocument();
         expect(
-            within(status).getByRole("heading", { level: 2, name: "Persönliche Zugriffstoken." }),
+            within(status).getByRole("heading", { level: 2, name: "Persönliche Access-Token." }),
         ).toBeInTheDocument();
         expect(
-            screen.queryByRole("button", { name: "Neues Zugriffstoken" }),
+            screen.queryByRole("button", { name: "Neues Access-Token" }),
         ).not.toBeInTheDocument();
     });
 
@@ -685,16 +685,16 @@ describe("AccessTokensSection", () => {
 
         render(<AccessTokensSection />);
         expect(screen.getByRole("alert")).toHaveTextContent(
-            "Ihre Zugriffstoken und verbundenen Apps konnten nicht geladen werden.",
+            "Ihre Access-Token und verbundenen Apps konnten nicht geladen werden.",
         );
         expect(
-            screen.getByRole("heading", { name: "Zugriffstoken nicht verfügbar." }),
+            screen.getByRole("heading", { name: "Access-Token nicht verfügbar." }),
         ).toBeInTheDocument();
         expect(
             screen.queryByRole("heading", { level: 2, name: "Verbundene Apps." }),
         ).not.toBeInTheDocument();
         expect(
-            screen.queryByRole("heading", { level: 2, name: "Persönliche Zugriffstoken." }),
+            screen.queryByRole("heading", { level: 2, name: "Persönliche Access-Token." }),
         ).not.toBeInTheDocument();
         await user.click(screen.getByRole("button", { name: "Erneut versuchen" }));
 

@@ -30,14 +30,14 @@ describe("HowItWorksSection", () => {
 
     it("renders all step titles", () => {
         expect(screen.getByText("Wunsch beschreiben")).toBeInTheDocument();
-        expect(screen.getByText("Markt sichten")).toBeInTheDocument();
-        expect(screen.getByText("Stücke merken")).toBeInTheDocument();
+        expect(screen.getByText("Markt durchsuchen")).toBeInTheDocument();
+        expect(screen.getByText("Objekte beobachten & Suche speichern")).toBeInTheDocument();
         expect(screen.getByText("Im richtigen Moment handeln")).toBeInTheDocument();
     });
 
     it("renders all step descriptions", () => {
         expect(screen.getByText(/Suchen Sie nach Epoche, Stil, Kategorie/)).toBeInTheDocument();
-        expect(screen.getByText(/Vergleichen Sie aktuelle Angebote/)).toBeInTheDocument();
+        expect(screen.getByText(/Vergleichen Sie Angebote von Händlern/)).toBeInTheDocument();
         expect(
             screen.getByText(/Legen Sie relevante Objekte auf Ihre private Merkliste/),
         ).toBeInTheDocument();

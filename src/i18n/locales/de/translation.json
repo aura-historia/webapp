@@ -90,7 +90,7 @@
       "title": "Partneranträge | Aura Historia"
     },
     "partnerAccessTokens": {
-      "title": "Zugriffstoken | Aura Historia"
+      "title": "Access-Token | Aura Historia"
     },
     "partnerListingSources": {
       "title": "Freigegebene Anbieter | Aura Historia"
@@ -336,7 +336,7 @@
           "title": "Der Verkauf bleibt beim Anbieter",
           "figure": "0 %",
           "figureLabel": "Provision auf Partnerverkäufe",
-          "description": "Käufe finden auf der Website des Anbieters statt; wir wickeln keinen Verkauf ab. Partner-Shops zahlen keine Einrichtungs-, Listing- oder Verkaufsgebühren, während ein Marktplatz wie Catawiki Verkäufern eine Erfolgsprovision von 12,5 % zuzüglich eines Festbetrags pro Verkauf berechnet.",
+          "description": "Käufe finden auf der Website des Anbieters statt; wir wickeln keinen Verkauf ab. Partner zahlen keine Einrichtungs-, Listing- oder Verkaufsgebühren, während ein Marktplatz wie Catawiki Verkäufern eine Erfolgsprovision von 12,5 % zuzüglich eines Festbetrags pro Verkauf berechnet.",
           "source": "Quelle: Catawiki-Hilfecenter für Verkäufer"
         }
       }
@@ -361,7 +361,7 @@
             "dealers": "Kunst- und Antiquitätenhändler sowie Galerien, die Ware einkaufen und Angebotspreise verfolgen",
             "auctionHouses": "Experten und Katalogisierer von Auktionshäusern, die vergleichbare Angebote prüfen",
             "researchers": "Marktforscher und Analysten, die Preise und Verfügbarkeit über die Zeit verfolgen",
-            "partners": "Händler und Auktionshäuser, die ihr Angebot als Partner-Shops einstellen"
+            "partners": "Händler und Auktionshäuser, die ihr Angebot als Partner einstellen"
           }
         }
       }
@@ -1097,19 +1097,19 @@
       "title": "Von der Neugier zum <em>wohlüberlegten Erwerb.</em>",
       "step1": {
         "title": "Wunsch beschreiben",
-        "description": "Suchen Sie nach Epoche, Stil, Kategorie, Künstler, Region oder einfach nach einer Idee – in der Sprache, die Ihnen liegt."
+        "description": "Suchen Sie nach Epoche, Stil, Kategorie, Künstler, Region oder einfach nach einer Idee – in Ihrer Sprache."
       },
       "step2": {
-        "title": "Markt sichten",
-        "description": "Vergleichen Sie aktuelle Angebote von Händlern, Auktionshäusern und Marktplätzen in einer ruhigen, kuratierten Ansicht."
+        "title": "Markt durchsuchen",
+        "description": "Vergleichen Sie Angebote von Händlern, Auktionshäusern und Marktplätzen in einer übersichtlichen Ansicht."
       },
       "step3": {
-        "title": "Stücke merken",
+        "title": "Objekte beobachten & Suche speichern",
         "description": "Legen Sie relevante Objekte auf Ihre private Merkliste und richten Sie Suchaufträge für künftige Treffer ein."
       },
       "step4": {
         "title": "Im richtigen Moment handeln",
-        "description": "Wir zeigen Preis- und Statusänderungen sowie neue passende Objekte – Sie öffnen die Originalquelle und entscheiden dort über Kauf, Gebot oder Anfrage."
+        "description": "Wir zeigen Preis- und Statusänderungen sowie neue passende Objekte – Sie öffnen die Produkte beim Verkäufer und entscheiden dort über Kauf oder Gebot."
       },
       "eyebrow": "IV — So funktioniert's"
     },
@@ -1137,7 +1137,7 @@
         },
         "directPurchase": {
           "question": "Kann ich direkt über Aura Historia kaufen?",
-          "answer": "Der Kauf findet beim jeweiligen Anbieter statt. Aura Historia führt Sie zum Originalangebot, damit Sie Preis, Verfügbarkeit, Versand, Zustand und Zahlungsbedingungen direkt an der Quelle prüfen können."
+          "answer": "Der Kauf findet beim jeweiligen Anbieter statt. Aura Historia führt Sie zum Originalangebot, damit Sie Preis, Verfügbarkeit, Versand, Zustand und Zahlungsbedingungen direkt beim Verkäufer prüfen können."
         },
         "priceAlerts": {
           "question": "Was kann Aura Historia für mich beobachten?",
@@ -1173,7 +1173,7 @@
     },
     "pricing": {
       "title": "Wählen Sie Ihren <em>Zugang.</em>",
-      "subtitle": "Starten Sie kostenlos. Wechseln Sie, sobald Merklisten, Suchaufträge und Marktbeobachtung zu Ihrer regelmäßigen Recherche gehören.",
+      "subtitle": "Starten Sie kostenlos und wechseln Sie, sobald Merkliste, Suchaufträge und Marktbeobachtung zu Ihrer regelmäßigen Recherche gehören.",
       "mostPopular": "Am beliebtesten",
       "free": {
         "name": "Kostenlos",
@@ -1227,7 +1227,7 @@
     },
     "hero": {
       "title": "Der weltweite Kunst- und Antiquitätenmarkt, <em>in einer einzigen Suche.</em>",
-      "lead": "Aura Historia erfasst Händler, Auktionshäuser und spezialisierte Anbieter weltweit – damit Sammler, Einrichter und der Handel das richtige Stück finden, bevor es in einem weiteren Silo verschwindet.",
+      "lead": "Aura Historia erfasst und kooperiert mit Händlern, Auktionshäusern und spezialisierten Anbietern weltweit, damit Sie das richtige Stück finden, bevor es ein anderer kauft.",
       "searchLabel": "Den weltweiten Markt durchsuchen",
       "searchSubmit": "Markt durchsuchen",
       "stats": {
@@ -1259,7 +1259,7 @@
     "opportunity": {
       "eyebrow": "II — Die Chance",
       "title": "Ein Markt von 59,6 Mrd. $ – noch immer <em>Website für Website durchsucht.</em>",
-      "body": "Kunst und Antiquitäten sind online gegangen. Die Suche danach nicht. Das Angebot verteilt sich auf Händler-Websites, Auktionskalender, Marktplätze und lokale Geschäfte – jedes mit eigener Sprache, eigenen Begriffen und kurzem Zeitfenster. Aura Historia fügt dieses verstreute Angebot zu einer ruhigen, klaren Übersicht zusammen.",
+      "body": "Kunst und Antiquitäten sind nicht mehr nur lokal, sondern vor allem auch online zu finden. Aber wie verhält sich die Suche in diesem Online-Markt? Das Angebot verteilt sich auf Händler-Websites, Auktionskataloge und Marktplätze. Alle haben ihre eigene Sprache und Begriffe und meist nur ein kurzes Zeitfenster, in dem ein Objekt verfügbar ist. Aura Historia fügt dieses verstreute Angebot in einer klaren Übersicht zusammen.",
       "cta": "Markt durchsuchen",
       "market": {
         "label": "Weltweite Kunst- & Antiquitätenumsätze · 2025",
@@ -1292,14 +1292,14 @@
     "platform": {
       "eyebrow": "III — Die Plattform",
       "title": "Gemacht für alle, die <em>genauer hinsehen.</em>",
-      "intro": "Ein disziplinierter Arbeitsplatz für Sammler, Einrichter und den Handel – für einen Markt, der zu groß, zu lokal und zu zersplittert ist, um ihn aus Gewohnheit zu verfolgen.",
+      "intro": "Ein Platz für Sammler, Dekorateure und Händler – für einen Markt, der zu groß, zu lokal und zu zersplittert ist, um ihn aus Gewohnheit zu verfolgen.",
       "moreTools": "Weitere Werkzeuge · {{count}}",
       "moreToolsLabel": "Weitere Werkzeuge der Plattform",
       "agent": {
-        "kicker": "Suchanweisungen",
-        "title": "Einmal beschreiben. Ihr Suchauftrag bleibt aufmerksam.",
-        "body": "Mit Ultimate ergänzen Sie einen Suchauftrag um Anweisungen in Ihren eigenen Worten – Epoche, Form, Maßstab, Zustand, Budget, Verwendungszweck. Neue Angebote werden anhand ihres Textes und ihrer Fotos abgeglichen, und wir benachrichtigen Sie über Treffer.",
-        "demoLabel": "Beispiel für Suchanweisungen in einem Suchauftrag und seine zwei neuesten Treffer",
+        "kicker": "Detaillierte Suchanweisungen",
+        "title": "Sie beschreiben einmal, was Sie suchen und wir beobachten den Markt für Sie.",
+        "body": "Ergänzen Sie einen Suchauftrag um Anweisungen für unseren KI-Agenten in Ihren eigenen Worten: Epoche, Form, Maßstab, Zustand, Verwendungszweck. Alle Angebote werden anhand ihres Textes und ihrer Fotos abgeglichen und wir benachrichtigen Sie über Treffer.",
+        "demoLabel": "Beispiel für detaillierte Suchanweisungen in einem Suchauftrag und seine zwei neuesten Treffer",
         "review": "Ansehen",
         "examples": {
           "gustavian": {
@@ -1348,7 +1348,7 @@
       "alerts": {
         "kicker": "Suchaufträge",
         "title": "Sehen, wenn es auftaucht.",
-        "body": "Beschreiben Sie einmal, was Sie suchen. Wir beobachten neu erfasste und aktualisierte Angebote und bringen die passenden Objekte zurück in den Blick.",
+        "body": "Beschreiben Sie einmal, was Sie suchen. Wir beobachten neu erfasste und aktualisierte Angebote und bringen die passenden Objekte in Ihren Blick.",
         "demoLabel": "Ein aktiver Suchauftrag für Gemälde Alter Meister zwischen 5.000 € und 15.000 €",
         "name": "Gemälde Alter Meister",
         "tags": {
@@ -1360,8 +1360,8 @@
       },
       "watchlist": {
         "kicker": "Private Merkliste",
-        "title": "Keinen Fund aus den Augen verlieren.",
-        "body": "Diskret speichern. Zurückkehren, wenn Preis, Status oder Verfügbarkeit einen zweiten Blick lohnen.",
+        "title": "Nichts aus den Augen verlieren.",
+        "body": "Speichern Sie einzelne Objekte auf Ihrer Merkliste und kehren Sie zurück, wenn sich ein zweiter Blick lohnt. Wir benachrichtigen Sie über Änderungen zu Preis und Verfügbarkeit.",
         "demoLabel": "Drei gemerkte Objekte mit aktuellen Änderungen: Preis gesenkt, wieder eingestellt und verkauft",
         "items": {
           "vanity": "Französische Frisierkommode, um 1800",
@@ -1377,7 +1377,7 @@
       "timeline": {
         "kicker": "Objektverlauf",
         "title": "Das ganze kommerzielle Leben eines Objekts.",
-        "body": "Erfasst, versteigert, verkauft, entfernt, wieder eingestellt, neu bepreist – jedes Marktereignis bleibt nach der ersten Entdeckung sichtbar.",
+        "body": "Erfasst, versteigert, verkauft, entfernt, wieder eingestellt, neu bepreist – jedes Marktereignis bleibt nach der ersten Entdeckung sichtbar. Das hilft Ihnen besonders bei der Einschätzung eines Preises.",
         "demoLabel": "Ein Angebotsverlauf: erfasst, bei einer Auktion angeboten und nicht verkauft, von einem Händler wieder eingestellt",
         "events": {
           "indexed": {
@@ -1396,8 +1396,8 @@
       },
       "marketWatch": {
         "kicker": "Marktbeobachtung",
-        "title": "Sehen Sie den Markt, nicht nur das Angebot.",
-        "body": "Neue Objekte, Preisbewegungen und Änderungen der Verfügbarkeit werden laufend verfolgt – damit relevante Gelegenheiten leichter zu erkennen und rechtzeitig zu nutzen sind.",
+        "title": "Sie überblicken den ganzen Markt, nicht nur ein Angebot.",
+        "body": "Neue Objekte, Preisbewegungen und Änderungen der Verfügbarkeit werden laufend verfolgt – damit relevante Angebote für Sie leichter zu erkennen sind.",
         "demoLabel": "Preisverlauf: Der mittlere Angebotspreis sinkt über zwölf Monate leicht",
         "measure": "Mittlerer Angebotspreis",
         "period": "12 Mon."
@@ -1406,7 +1406,7 @@
     "dealers": {
       "eyebrow": "VI — Für Händler & Auktionshäuser",
       "title": "Bringen Sie Ihr Angebot dorthin, wo Sammler weltweit <em>bereits suchen.</em>",
-      "body": "Aura Historia ersetzt Ihren Shop nicht – es schickt qualifizierte Käufer zu Ihnen. Einmal verbinden, und Ihre Objekte erscheinen bei Sammlern, die in ihrer eigenen Sprache suchen.",
+      "body": "Aura Historia ersetzt Ihren Shop nicht – wir schicken qualifizierte Käufer zu Ihnen. Werden Sie Partner, verbinden Sie Ihren Shop und Ihre Objekte erscheinen bei all denen, die bereits danach suchen.",
       "apply": "Aufnahme beantragen",
       "overview": "Partnerübersicht",
       "newTab": "(öffnet in neuem Tab)",
@@ -1420,7 +1420,7 @@
           "description": "Angebote aus Ihrem WooCommerce-Shop auf WordPress synchronisieren."
         },
         "custom": {
-          "title": "Eigene Integration",
+          "title": "Eigene Integration per REST API",
           "description": "Für Auktionshäuser und größere Kataloge."
         },
         "dashboard": {
@@ -1461,14 +1461,14 @@
   "partnerProgram": {
     "hero": {
       "title": "Ein ausgewählter Kreis von Händlern und <em>Auktionshäusern.</em>",
-      "subtitle": "Partner von Aura Historia werden nach Prüfung aufgenommen, nicht per Anmeldung. Wir lesen jede Bewerbung selbst und nehmen die spezialisierten Händler und Auktionshäuser auf, neben denen wir gern stehen. Nach der Aufnahme binden Sie Ihren Shop in wenigen Minuten an, und Käufer kaufen weiterhin auf Ihrer eigenen Webseite.",
+      "subtitle": "Partner von Aura Historia werden erst nach sorgfältiger Prüfung aufgenommen. Wir lesen jede Bewerbung und nehmen all die spezialisierten Händler und Auktionshäuser auf, die unsere Plattform bereichern. Nach der Aufnahme binden Sie Ihren Shop in wenigen Minuten durch fertige Integrationen oder unsere REST API an, während Kunden weiterhin auf Ihrer eigenen Webseite kaufen.",
       "primaryCta": "Aufnahme beantragen",
       "secondaryCta": "So funktioniert die Aufnahme",
       "eyebrow": "Partnerprogramm · Aufnahme nach Prüfung",
       "preview": {
-        "caption": "So erscheinen Ihre Stücke",
+        "caption": "So erscheinen Ihre Objekte",
         "sample": "Beispiel",
-        "badge": "Partner-Shop",
+        "partnerBadge": "Partner",
         "title": "Hafenszene, Öl auf Leinwand",
         "seller": "Ihr Shop",
         "cta": "Zu Ihrem Shop"
@@ -1489,13 +1489,13 @@
         },
         "review": {
           "value": "Nach Prüfung",
-          "label": "Jede Bewerbung, von unserem Team gelesen"
+          "label": "Jede Bewerbung wird von unserem Team überprüft"
         }
       }
     },
     "motivation": {
       "title": "Sammler suchen bereits. <em>Gehören Sie zu denen, die gefunden werden.</em>",
-      "subtitle": "Partner sind ein ausgewählter Kreis von Händlern und Auktionshäusern. Sammler finden ihre Stücke in unserer Suche und gelangen weiter in ihre Shops, und wir nehmen keine Provision auf ihre Käufe.",
+      "subtitle": "Partner sind als besonders vertrauenswürdig hervorgehoben. Das hilft beim Vertrauensaufbau Ihrer potentiellen neuen Kunden.",
       "items": {
         "audience": {
           "title": "Globale Sammler-Community",
@@ -1527,10 +1527,10 @@
     "discovery": {
       "eyebrow": "Die Suche verändert sich",
       "title": "Auffindbar bleiben, wenn sich die Suche <em>wandelt.</em>",
-      "subtitle": "Immer mehr Menschen entdecken Produkte über KI-Antworten und Assistenten, nicht nur über eine Liste von Links. Aura Historia bereitet sich mit strukturierten Katalogdaten und offenem Zugang für KI-Werkzeuge auf diese neuen Wege vor, damit die Stücke, die Sie bei uns listen, auf mehr Wegen gefunden werden.",
+      "subtitle": "Immer mehr Menschen entdecken Produkte über KI-Antworten und Assistenten, nicht mehr über eine klassische Suche. Aura Historia bereitet sich mit strukturierten Katalogdaten und offenem Zugang für KI-Werkzeuge auf diese neuen Wege vor, damit die Stücke, die Sie bei uns listen, auf mehr Wegen gefunden werden können.",
       "shift": {
         "label": "Von der Suche zu Agenten · Der Wandel in Zahlen",
-        "title": "Die Entdeckung wandert von Ergebnislisten zu KI-Antworten und Assistenten, <em>auch bei hochwertigen Stücken.</em>",
+        "title": "Suche und Discovery wandern von klassischen Suchergebnissen zu KI-Antworten und Assistenten, <em>auch bei hochwertigen Stücken.</em>",
         "items": {
           "search": {
             "stage": "Suche",
@@ -1577,11 +1577,11 @@
         "items": {
           "aura": {
             "title": "Die Suche von Aura Historia",
-            "description": "Sammler durchsuchen Händler und Auktionshäuser in vielen Ländern zugleich, in ihrer eigenen Sprache, und werden benachrichtigt, wenn ein neues Stück passt."
+            "description": "Sammler durchsuchen Händler und Auktionshäuser in ihrer eigenen Sprache und werden benachrichtigt, wenn ein neues Stück zu dem passt, was sie suchen."
           },
           "engines": {
             "title": "Suchmaschinen",
-            "description": "Jedes Angebot erhält eine eigene öffentliche Seite mit strukturierten Produktdaten, offen für Suchmaschinen und ihre KI-Funktionen."
+            "description": "Jedes Angebot erhält eine eigene Seite mit strukturierten Produktdaten, offen für Suchmaschinen und ihre KI-Funktionen."
           },
           "assistants": {
             "title": "KI-Assistenten und Agenten",
@@ -1602,34 +1602,34 @@
       "disclaimer": "Wir bestimmen nicht, was Suchmaschinen oder KI-Assistenten anzeigen: Ob und wie sie Ihre Angebote zeigen, entscheiden sie selbst. Apps in Entwicklung sind noch nicht verfügbar und hängen jeweils von der Prüfung durch den Anbieter ab. Aura Historia ist mit OpenAI, Anthropic, Google, xAI und Meta weder verbunden noch wird es von ihnen unterstützt; Produktnamen sind Marken ihrer jeweiligen Inhaber.",
       "closing": {
         "title": "Keine KI-Einrichtung <em>auf Ihrer Seite.</em>",
-        "body": "Einmal über Shopify, WooCommerce oder unsere API anbinden. Wie auch immer Käufer Ihre Stücke finden: Gekauft wird in Ihrem eigenen Shop.",
+        "body": "Einmal über Shopify, WooCommerce oder unsere API anbinden. Wie auch immer Käufer Ihre Objekte finden: Gekauft wird in Ihrem eigenen Shop.",
         "apply": "Aufnahme beantragen",
         "connect": "So funktioniert die Anbindung"
       }
     },
     "integrations": {
       "title": "Ihren Bestand <em>anbinden.</em>",
-      "subtitle": "Nutzen Sie die App oder das Plugin für das Shopsystem, das Sie bereits betreiben, oder bauen Sie eine eigene Integration mit gezieltem Zugriff auf Ihren Anbieter.",
+      "subtitle": "Nutzen Sie die App oder das Plugin für das Shopsystem, das Sie bereits betreiben oder bauen Sie eine eigene Integration mit gezieltem Zugriff auf Ihren Anbieter.",
       "woocommerce": {
         "title": "Partner Connect für WooCommerce®",
-        "description": "Installieren Sie unsere Erweiterung direkt über das WordPress-Plugin-Verzeichnis. Sie übernimmt die Synchronisation für Sie.",
+        "description": "Installieren Sie unsere Erweiterung direkt über das WordPress-Plugin-Verzeichnis. Diese übernimmt die Synchronisation für Sie.",
         "cta": "Zum WordPress-Plugin",
         "badge": "Ohne Code",
         "kicker": "Plugin · WordPress-Verzeichnis"
       },
       "shopify": {
         "title": "Partner Connect für Shopify",
-        "description": "Installieren Sie unsere App aus dem Shopify App Store, und Ihre Angebote werden aus Ihrem Shop synchronisiert.",
+        "description": "Installieren Sie unsere App aus dem Shopify App Store und Ihre Angebote werden aus Ihrem Shop synchronisiert.",
         "cta": "Zum Shopify App Store",
         "badge": "Ohne Code",
         "kicker": "App · Shopify App Store"
       },
       "customApi": {
         "title": "Eigene API-Integration",
-        "description": "Synchronisieren Sie Angebote mit einem Zugriffstoken und synchronen Batches mit bis zu 100 Einträgen.",
+        "description": "Synchronisieren Sie Angebote mit einem Access-Token in Batches mit bis zu 100 Einträgen.",
         "cta": "API-Dokumentation ansehen",
         "badge": "Für Entwickler",
-        "kicker": "REST-API · Zugriffstoken",
+        "kicker": "REST-API · Access-Token",
         "exampleLabel": "POST · Angebots-Batch",
         "result": "alle Einträge geschrieben"
       },
@@ -1638,20 +1638,20 @@
       "trademarks": "Shopify ist eine Marke von Shopify Inc. WooCommerce® und die zugehörigen Designs sind Marken von Automattic Inc. WordPress ist eine Marke der WordPress Foundation."
     },
     "howEasy": {
-      "title": "Die Aufnahme ist selektiv. <em>Die Anbindung nicht.</em>",
-      "subtitle": "Wir nehmen Händler und Auktionshäuser einzeln auf, Bewerbung für Bewerbung, nach den unten genannten Maßstäben. Nach der Aufnahme binden Sie einen Shopify- oder WooCommerce-Shop ohne Code an.",
+      "title": "Jeder kann sich bewerben. <em>Nicht jeder kommt rein.</em>",
+      "subtitle": "Wir nehmen Händler und Auktionshäuser erst nach sorgfältiger Prüfung nach den unten genannten Maßstäben auf. Nach der Aufnahme binden Sie Ihren Shop entweder per Shopify- oder WooCommerce-Integration ohne Code oder via REST API an.",
       "steps": {
         "connect": {
           "title": "Anbinden",
-          "description": "Nach der Aufnahme beanspruchen Sie Ihren Shop im Partner-Dashboard und binden Shopify, WooCommerce oder unsere API an. Danach erscheinen Ihre Stücke in unserer Suche."
+          "description": "Nach der Aufnahme beanspruchen Sie Ihren Shop im Partner-Dashboard und binden Shopify, WooCommerce oder unsere API an. Danach erscheinen Ihre Objekte in unserer Suche."
         },
         "review": {
           "title": "Prüfung",
-          "description": "Ein Mitglied unseres Teams prüft Ihre Bewerbung anhand dieser Maßstäbe und teilt Ihnen die Entscheidung mit, meist innerhalb weniger Tage. Nicht jede Bewerbung wird angenommen."
+          "description": "Ein Mitglied unseres Teams prüft Ihre Bewerbung anhand dieser Maßstäbe und teilt Ihnen unsere Entscheidung mit, meist innerhalb weniger Tage. Nicht jede Bewerbung wird angenommen."
         },
         "submit": {
           "title": "Bewerben",
-          "description": "Erzählen Sie uns von Ihrem Unternehmen und dem Shop, über den Sie verkaufen. Das dauert wenige Minuten."
+          "description": "Erzählen Sie uns von Ihrem Unternehmen und dem Shop über den Sie verkaufen. Das dauert wenige Minuten."
         }
       },
       "eyebrow": "Aufnahme",
@@ -1667,7 +1667,7 @@
           },
           "descriptions": {
             "title": "Sorgfältige Beschreibungen",
-            "description": "Zuschreibung, Datierung und Zustand sind sorgfältig beschrieben, damit Sammler ein Stück beurteilen können, bevor sie anfragen."
+            "description": "Zuschreibung, Datierung und Zustand sind sorgfältig beschrieben, damit Sammler ein Stück beurteilen können."
           },
           "business": {
             "title": "Ein eigenes Geschäft",
@@ -1693,15 +1693,15 @@
         },
         "technical": {
           "question": "Brauche ich technisches Wissen?",
-          "answer": "Nein. Für WooCommerce und Shopify reicht ein Klick zum Installieren. Den Rest übernimmt unsere Erweiterung. Nur für die individuelle API-Integration ist Entwicklungs-Know-how hilfreich."
+          "answer": "Nein. Für WooCommerce und Shopify reicht ein Klick zum Installieren. Den Rest übernimmt unsere Integration. Nur für die individuelle API-Integration ist Entwicklungs-Know-how hilfreich."
         },
         "exclusivity": {
           "question": "Muss ich meinen Shop exklusiv über Aura Historia anbieten?",
-          "answer": "Nein. Sie verkaufen weiterhin auf Ihrer eigenen Webseite und auf allen anderen Plattformen, auf denen Sie schon vertreten sind. Wir bringen Ihnen zusätzlichen Traffic – wir ersetzen nichts."
+          "answer": "Nein. Sie verkaufen weiterhin auf Ihrer eigenen Webseite und auf allen anderen Plattformen, auf denen Sie schon vertreten sind. Wir bringen Ihnen zusätzlichen Traffic – ersetzen aber nichts."
         },
         "data": {
           "question": "Was passiert mit meinen Produktdaten?",
-          "answer": "Wir synchronisieren ausschließlich öffentlich sichtbare Produktinformationen, um sie über unsere Suche auffindbar zu machen. Käufe finden direkt auf Ihrer Webseite statt. Sie behalten die volle Datenhoheit."
+          "answer": "Wir synchronisieren ausschließlich öffentlich sichtbare Produktinformationen, um sie über unsere Suche auffindbar zu machen. Käufe finden direkt auf Ihrer Webseite statt, sodass Sie die volle Datenhoheit behalten."
         },
         "transactions": {
           "question": "Werden Verkäufe über Aura Historia abgewickelt?",
@@ -1713,11 +1713,11 @@
         },
         "admission": {
           "question": "Wer wird aufgenommen?",
-          "answer": "Händler, Auktionshäuser und Plattformen, die Kunst, Antiquitäten, Designobjekte oder Sammlerstücke von historischem Interesse anbieten, ihre Stücke sorgfältig beschreiben und über ihre eigene Webseite verkaufen. Ein Mitglied unseres Teams prüft jede Bewerbung einzeln, und nicht jede Bewerbung wird angenommen."
+          "answer": "Händler, Auktionshäuser und Plattformen, die Kunst, Antiquitäten, Designobjekte oder Sammlerstücke von historischem Interesse anbieten, ihre Objekte sorgfältig beschreiben und über ihre eigene Webseite verkaufen."
         },
         "review": {
           "question": "Wie lange dauert die Prüfung?",
-          "answer": "Meist wenige Tage. Wir lesen jede Bewerbung selbst und teilen Ihnen die Entscheidung mit."
+          "answer": "Meist wenige Tage. Wir lesen jede Bewerbung selbst und teilen Ihnen unsere Entscheidung mit."
         }
       },
       "eyebrow": "Fragen",
@@ -1726,8 +1726,8 @@
     "customIntegrationPage": {
       "hero": {
         "title": "Verbinden Sie Ihren Shop mit <em>unserer API.</em>",
-        "subtitle": "Senden Sie Angebots-Batches für einen freigegebenen Anbieter. Asynchrone Batches, der empfohlene Weg, werden sofort angenommen und für Sie verarbeitet; synchrone Batches liefern abgeschlossene Schreibergebnisse.",
-        "primaryCta": "Zugriffstoken verwalten",
+        "subtitle": "Senden Sie Angebots-Batches für Ihren Shop entweder asynchron oder synchron. Wir empfehlen asynchrone Batches, da diese sofort akzeptiert und für Sie bei uns im Hintergrund verarbeitet werden.",
+        "primaryCta": "Access-Token verwalten",
         "secondaryCta": "API-Dokumentation öffnen",
         "breadcrumb": "Partnerprogramm",
         "current": "Eigene API-Integration",
@@ -1735,13 +1735,13 @@
       },
       "concept": {
         "title": "Zwei Wege, <em>einen Batch zu senden.</em>",
-        "description": "Beide Modi nehmen dieselben Angebots-Batches für denselben Anbieter an: bis zu 100 Einträge, POST zum Erstellen, PATCH zum Aktualisieren, PUT für Upserts und DELETE zum Zurücknehmen. Sie unterscheiden sich darin, was die Antwort bestätigt; asynchron ist der empfohlene Standard.",
+        "description": "Beide Modi nehmen dieselben Angebots-Batches für denselben Anbieter an: bis zu 100 Einträge, POST zum Erstellen, PATCH zum Aktualisieren, PUT für Upserts und DELETE zum Entfernen.",
         "flowLabel": "Typischer Ablauf",
         "flow": {
           "send": "Bis zu 100 Einträge senden",
           "allWritten": "[] = alle geschrieben",
           "asyncAdmitted": "Zur Verarbeitung angenommen",
-          "asyncDone": "Kein Nachfragen nötig; den Rest übernehmen wir",
+          "asyncDone": "Kein Polling nötig; den Rest übernehmen wir",
           "asyncDoneNote": "keine Nachverfolgung nötig",
           "syncCompleted": "Schreibvorgänge abgeschlossen",
           "syncFailures": "Nur fehlgeschlagene Einträge wiederholen"
@@ -1749,28 +1749,28 @@
         "eyebrow": "So funktionieren Batches",
         "flowCaption": "Zwei Modi",
         "choose": {
-          "async": "Batch senden und weitermachen: Angenommene Einträge werden für Sie verarbeitet, ohne Abfragen oder Bestätigen.",
+          "async": "Wählen Sie diesen Modus, wenn Ihr System Batches nur abschicken soll: Angenommene Einträge verarbeiten wir für Sie, ohne dass Sie nachfragen oder Ergebnisse prüfen müssen.",
           "sync": "Wählen Sie diesen Modus, wenn Ihr System das Schreibergebnis jedes Eintrags braucht, bevor es weiterarbeitet."
         }
       },
       "summary": {
         "title": "Was Sie für den ersten Batch brauchen",
-        "subtitle": "Diese Angaben reichen aus, um in beiden Modi einen ersten, gut prüfbaren Batch zu senden.",
+        "subtitle": "Diese Angaben reichen aus, um in beiden Modi einen ersten Batch zu senden.",
         "items": {
           "accessToken": {
-            "title": "Ein Zugriffstoken mit passender Berechtigung",
-            "description": "Verwenden Sie product-listings:write mit einer aktuellen Freigabe für den Zielanbieter; beide Modi akzeptieren das Token. Bewahren Sie Zugangsdaten in Ihrer Serverumgebung auf."
+            "title": "Access-Token mit notwendigen Berechtigungen",
+            "description": "Verwenden Sie einen Access-Token mit product-listings:write; beide Modi akzeptieren das Token. Bewahren Sie Zugangsdaten sicher in Ihrer Serverumgebung auf."
           },
           "listingSourceId": {
             "title": "Anbieter-ID (listingSourceId)",
-            "description": "Beide Modi verwenden die kanonische Anbieter-ID im Anfragepfad und Ihre eigene sourceListingId für jedes Angebot."
+            "description": "Beide Modi verwenden die kanonische Anbieter-ID listingSourceId (die ID, die wir Ihnen zuweisen) im Path und Ihre eigene sourceListingId (die ID, die ein Angebot in Ihrem Shop auf Ihrer Website hat) für jedes Angebot."
           },
           "listingBatch": {
-            "title": "Ein kleiner Angebots-Batch",
-            "description": "Beginnen Sie mit wenigen Einträgen und prüfen Sie die Antwort. Jede Methode erlaubt in beiden Modi höchstens 100 Einträge sowie []."
+            "title": "Angebots-Batch",
+            "description": "Beginnen Sie mit wenigen Einträgen und prüfen Sie die Antwort. Jede Methode erlaubt in beiden Modi höchstens 100 Einträge."
           },
           "idempotencyKey": {
-            "title": "Ein Idempotenzschlüssel",
+            "title": "Idempotenzschlüssel",
             "tag": "Nur asynchron",
             "description": "Optional, aber senden Sie einen eigenen Idempotency-Key: einen neuen für jeden Batch, wiederverwendet nur, um genau diesen Batch unverändert erneut zu senden."
           }
@@ -1778,29 +1778,29 @@
         "kicker": "Checkliste · beide Modi"
       },
       "guide": {
-        "title": "Vom Zugriffstoken zum <em>ersten Angebots-Batch.</em>",
-        "subtitle": "Ein praktischer Ablauf, um ein eigenes Shopsystem mit Aura Historia zu verbinden, in beiden Modi.",
+        "title": "Vom Access-Token zum <em>ersten Angebots-Batch.</em>",
+        "subtitle": "Wie Sie Ihr eigenes Shopsystem mit Aura Historia in beiden Modi verbinden.",
         "stepLabel": "Schritt {{number}}",
         "endpointLabel": "Relevante Endpunkte",
         "focusLabel": "Worauf Sie achten sollten",
         "steps": {
           "selectSource": {
             "title": "Freigegebenen Anbieter auswählen",
-            "description": "Wählen Sie für diese Integration einen Anbieter aus, auf den Sie derzeit Zugriff haben. Der Zugriff bestätigt weder Eigentum noch die Berechtigung, Anbieterdetails zu bearbeiten.",
-            "focus": "Verwenden Sie die kanonische Anbieter-ID für die Integration; beide Modi verwenden dieselbe.",
+            "description": "Wählen Sie für diese Integration einen Anbieter aus, auf den Sie derzeit Zugriff haben.",
+            "focus": "Verwenden Sie die kanonische Anbieter-ID listingSourceId für die Integration; beide Modi verwenden dieselbe.",
             "signInCta": "Anmelden und Anbieterzugriff prüfen",
             "loadError": "Der Zugriff auf Anbieter konnte nicht geprüft werden.",
             "retryCta": "Erneut versuchen",
             "empty": "Sie haben derzeit keinen Zugriff auf Anbieter. Eine frühere Freigabe wurde möglicherweise widerrufen.",
             "applyCta": "Partner-Aufnahme beantragen",
             "selectionLabel": "Anbieter für diese Integration",
-            "signInHint": "Melden Sie sich an, um die Anbieter zu sehen, auf die Ihr Konto Zugriff hat."
+            "signInHint": "Melden Sie sich an, um die Anbieter zu sehen, auf die Sie Zugriff haben."
           },
           "requestKey": {
-            "title": "Benutzer-Zugriffstoken erstellen",
-            "description": "Erstellen Sie ein Benutzer-Zugriffstoken mit product-listings:write für ein Konto mit aktueller Freigabe für den Zielanbieter. Dasselbe Token funktioniert in beiden Modi.",
-            "focus": "Kopieren Sie das Token sofort, da es nur einmal angezeigt wird. Speichern Sie es sicher und senden Sie es bei jedem API-Request als Bearer-Token.",
-            "cta": "Benutzer-Zugriffstoken erstellen",
+            "title": "Access-Token erstellen",
+            "description": "Erstellen Sie ein Access-Token mit product-listings:write. Dasselbe Token funktioniert in beiden Modi.",
+            "focus": "Kopieren und sichern Sie das Token, da es nur einmal angezeigt wird. Speichern Sie es sicher und senden Sie es bei jedem API-Request als Bearer-Token.",
+            "cta": "Access-Token erstellen",
             "defaultTokenName": "Produktsynchronisation per eigener API",
             "summary": {
               "name": "Name",
@@ -1811,7 +1811,7 @@
           },
           "preparePayload": {
             "title": "Ersten Produkt-Request vorbereiten und senden",
-            "description": "Asynchron ist ausgewählt; wechseln Sie zu synchron, wenn Sie Schreibergebnisse in der Antwort brauchen. Die URL verwendet die ausgewählte listingSourceId des Anbieters. Ersetzen Sie YOUR_USER_ACCESS_TOKEN auf Ihrem Server, bei asynchron zusätzlich YOUR_BATCH_KEY, und senden Sie den Beispiel-Batch per POST.",
+            "description": "Asynchron ist standardmäßig ausgewählt; wechseln Sie zu synchron, wenn Sie die direkte Verarbeitung Ihrer Angebote bevorzugen. Die URL verwendet die ausgewählte listingSourceId des Anbieters. Ersetzen Sie YOUR_USER_ACCESS_TOKEN auf Ihrem Server, bei asynchron zusätzlich YOUR_BATCH_KEY, und senden Sie den Beispiel-Batch per POST.",
             "focus": "Asynchron: Prüfen Sie HTTP 202, acceptedCount und failures; angenommene Einträge werden danach für Sie verarbeitet. Synchron: Prüfen Sie HTTP 200 und das Fehlerarray.",
             "copy": "Kopieren",
             "copied": "Kopiert",
@@ -1823,8 +1823,8 @@
           },
           "verifyResults": {
             "title": "Ergebnis für Ihren Modus lesen",
-            "description": "Asynchron: acceptedCount plus failures ergibt die gesendeten Einträge, jeder Fehler steht an seinem ursprünglichen Index; angenommene Einträge brauchen keine Nachverfolgung. Synchron: [] bedeutet, dass jeder Eintrag abgeschlossen ist; bei Teilerfolg werden nur fehlgeschlagene Einträge genannt; ein vollständig fehlgeschlagener Batch liefert eine Problemantwort.",
-            "focus": "Bewahren Sie Antworten sicher auf. Senden Sie einen unsicheren asynchronen Batch unverändert mit demselben Schlüssel erneut; wiederholen Sie synchron nur korrigierbare Fehler.",
+            "description": "Asynchron: acceptedCount plus failures ergibt die Anzahl gesendeter Einträge, jeder Fehler steht an dem ursprünglichen Index seines Angebots. Synchron: [] bedeutet, dass jeder Eintrag verarbeitet wurde; bei partiellem Erfolg werden nur fehlgeschlagene Einträge genannt; ein vollständig fehlgeschlagener Batch liefert eine Problemantwort.",
+            "focus": "Senden Sie bei Ungewissheit einen asynchronen Batch unverändert mit demselben Schlüssel erneut; wiederholen Sie synchron nur korrigierbare Fehler.",
             "outcomes": {
               "allWritten": "Alle geschrieben",
               "partial": "Teilweise",
@@ -1843,49 +1843,15 @@
       },
       "endpoints": {
         "title": "Partner-Produkt-<em>API-Referenz.</em>",
-        "subtitle": "Die Regeln der einzelnen Methoden in beiden Modi, dann die eingebettete OpenAPI-Referenz für die asynchronen und synchronen Batch-Endpunkte sowie für Versandprofile und die Lieferung einzelner Objekte.",
+        "subtitle": "Die eingebettete OpenAPI-Referenz für die asynchronen und synchronen Batch-Endpunkte, Versandprofile und die Lieferung einzelner Objekte.",
         "embedTitle": "Partner-Produkt-API-Referenz",
         "eyebrow": "Referenz",
         "frameLabel": "OpenAPI · Partner-Produkte",
         "fullDocs": "Vollständige Doku"
       },
-      "contract": {
-        "asyncAdmission": {
-          "title": "Annahmeergebnisse",
-          "description": "POST, PATCH, PUT und DELETE auf /product-listings/async nehmen dieselben Einträge an, maxItems 100. HTTP 202 bedeutet, dass mindestens ein Eintrag bestätigt angenommen wurde oder der Batch leer war; angenommene Einträge werden danach für Sie verarbeitet, ohne dass Sie nachfragen müssen. Der Bericht lautet { submissionId, acceptedCount, failures }: acceptedCount plus failures ergibt die gesendeten Einträge, und jeder Fehler enthält index, error, retryable sowie, wenn sie gefahrlos zurückgegeben werden kann, die sourceListingId. Wird nichts angenommen: 503 bei unbestätigten, wiederholbaren oder blockierten Sendungen; sonst 500 bei internen Fehlern; 413, wenn nur die Größe scheitert; sonst 400. Ob ein Angebot existiert, Auktionen und die Anbieterberechtigung werden bei der Verarbeitung geprüft."
-        },
-        "asyncIdempotency": {
-          "title": "Idempotenz und Wiederholungen",
-          "description": "Senden Sie genau einen Idempotency-Key-Header: 1–128 sichtbare ASCII-Zeichen, ohne Komma. Ohne Header wird ein Schlüssel erzeugt und im Bericht zurückgegeben; geht diese Antwort verloren, lässt sich der Schlüssel nicht wiederherstellen. Senden Sie nach einer verlorenen oder unsicheren Antwort genau denselben Batch unverändert, in derselben Reihenfolge und mit demselben Schlüssel erneut, abgelehnte Einträge eingeschlossen. retryable kennzeichnet Fehler, bei denen dieses erneute Senden angebracht ist (ENQUEUE_UNCONFIRMED ist möglicherweise schon eingereiht); Validierungs- und Größenfehler sind nicht wiederholbar. Korrigieren Sie ungültige Einträge in einer neuen Anfrage mit neuem Schlüssel und lassen Sie angenommene und unsichere Einträge weg. submissionId dient nur der Zuordnung. Um Angebote selbst einzusehen, verwenden Sie GET auf /product-listings; delegierte Tokens brauchen dafür zusätzlich product-listings:read."
-        },
-        "syncOutcomes": {
-          "description": "POST, PATCH, PUT und DELETE auf /product-listings: maxItems 100; [] liefert HTTP 200 mit []. Jeder Eintrag läuft in einer eigenen Transaktion. Bei Teilerfolg liefert HTTP 200 nur Fehler als { listingSourceId, sourceListingId, error }. Scheitern alle Einträge eines nicht leeren Batches, wird der erste Fehler als application/problem+json zurückgegeben. Wiederholen Sie keine erfolgreichen Einträge.",
-          "title": "Ergebnisse abgeschlossener Schreibvorgänge"
-        },
-        "create": {
-          "title": "Erstellungsfelder und Preise",
-          "description": "POST erfordert sourceListingId, url und images; geben Sie lokalisierte title und description an, wenn vorhanden (der aktuelle Vertrag erlaubt Weglassen oder null). Verkäufer- und Adressfelder werden nicht unterstützt. availability darf null sein. Der Angebotspreis ist { type: MONETARY, currency: EUR, amount: 420000 } in kleinsten Währungseinheiten, eine Spanne { type: RANGE, currency: EUR, min: 100000, max: 150000 }, deren min unter max liegt, oder { type: ON_REQUEST }; null erfasst keinen Preis."
-        },
-        "patch": {
-          "title": "Beibehalten oder löschen",
-          "description": "Weggelassene Felder behalten bestehende Werte bei. null löscht title, description, availability, price und jede Preisschätzung. url: null, images: null und auction: null sind ungültig (400 BAD_BODY_VALUE). images: [] löscht Bilder. Der gesamte Batch-Vertrag wird vor Beginn der Einzeltransaktionen geprüft."
-        },
-        "put": {
-          "title": "Upsert-Semantik",
-          "description": "Bei bestehenden Angeboten: title, description, availability oder Preise weglassen zum Beibehalten, null zum Löschen, Wert zum Setzen. images weglassen zum Beibehalten, [] zum Löschen, Array zum Ersetzen; null ist ungültig. url weglassen oder null behält die URL bei; ein Wert ersetzt sie. Neue Angebote erfordern sourceListingId, url und images; fehlende/null title, description, availability und Preise erfassen keinen Wert."
-        },
-        "auction": {
-          "title": "Auktionszuordnung und Loszeiten",
-          "description": "auction weglassen behält den Kontext bei; auction: null ist ungültig. auctionId muss eine bestehende Auktion desselben Anbieters bezeichnen: weglassen behält die Zuordnung bei, null löscht sie, eine ID setzt sie. Für lotNumber, cataloguePosition und jedes Zeitfeld (biddingOpens, scheduledCloses, reportedClosedAt) gilt: weglassen zum Beibehalten, null zum Löschen, Wert zum Setzen. Zeiten sind RFC3339-Zeitpunkte."
-        },
-        "withdrawal": {
-          "title": "Batch-Rücknahme und Wiederherstellung",
-          "description": "DELETE nimmt auf beiden Pfaden ein Array aus { sourceListingId } an. Es nimmt Angebote zurück, was umkehrbar ist, und bewahrt ihren Verlauf; PUT stellt ein zurückgenommenes Angebot wieder her, bevor aktuelle Angaben angewendet werden. Lesen Sie das Ergebnis je nach Modus: den Annahmebericht bei asynchron, fehlgeschlagene Einträge bei synchron."
-        }
-      },
       "modes": {
         "recommended": "Empfohlen",
-        "endpoint": "Endpunkt · POST · PATCH · PUT · DELETE",
+        "endpoint": "POST · PATCH · PUT · DELETE",
         "rows": {
           "response": "Die Antwort",
           "failures": "Wenn Einträge fehlschlagen",
@@ -1895,26 +1861,26 @@
         "async": {
           "label": "Asynchron",
           "status": "Angenommen",
-          "title": "Jetzt angenommen, <em>für Sie verarbeitet.</em>",
-          "response": "HTTP 202 liefert einen Annahmebericht: <code>submissionId</code>, <code>acceptedCount</code> und einen Fehler für jeden Eintrag, dessen Annahme nicht bestätigt wurde.",
-          "failures": "Angenommene Einträge werden weiterverarbeitet. Ob ein Angebot existiert, Auktionen und die Anbieterberechtigung werden bei der Verarbeitung geprüft, nicht in der Antwort. Wird nichts angenommen, liefern 400, 413, 500 oder 503 denselben Bericht.",
+          "title": "Direkte Antwort",
+          "response": "HTTP 202 mit Annahmebericht: <code>submissionId</code>, <code>acceptedCount</code> und einen Fehler für jeden Eintrag, dessen Annahme nicht bestätigt wurde.",
+          "failures": "Angenommene Einträge werden im Hintergrund asynchron weiterverarbeitet. Entsprechend werden jegliche Invarianten bei der Verarbeitung geprüft und tauchen deshalb nicht in der Antwort auf. Wird mindestens ein Angebot angenommen, wird mit HTTP 202 geantwortet. Wird kein Angebot angenommen, antworten wir mit HTTP 400, 413, 500 oder 503 und selbigem Bericht.",
           "retry": "Senden Sie nach einer verlorenen oder unsicheren Antwort den unveränderten Batch mit demselben Idempotency-Key erneut. Korrigieren Sie ungültige Einträge in einem neuen Batch mit neuem Schlüssel.",
-          "afterwards": "Kein Nachfragen nötig: Ist ein Eintrag angenommen, liegt er bei uns und wird für Sie verarbeitet. Wenn Sie trotzdem nachsehen möchten, lesen Sie Angebote per GET zurück; delegierte Tokens brauchen dafür zusätzlich <code>product-listings:read</code>."
+          "afterwards": "Kein Polling nötig: Ist ein Eintrag angenommen, liegt er bei uns und wird für Sie verarbeitet. Wenn Sie trotzdem nachsehen möchten, lesen Sie Angebote per GET zurück; delegierte Tokens brauchen dafür zusätzlich <code>product-listings:read</code>."
         },
         "sync": {
           "label": "Synchron",
           "status": "Abgeschlossen",
-          "title": "Abgeschlossene Schreibvorgänge, <em>direkt in der Antwort.</em>",
+          "title": "Direkte Verarbeitung",
           "response": "HTTP 200 nennt nur fehlgeschlagene Einträge; [] bedeutet, dass jeder Eintrag abgeschlossen ist, auch bei einem leeren Batch.",
-          "failures": "Jeder Eintrag hat eine eigene Transaktion, abgeschlossene Schreibvorgänge bleiben also gespeichert. Schlagen alle Einträge fehl, kommt stattdessen eine Problemantwort.",
-          "retry": "Korrigieren Sie nur die fehlgeschlagenen Einträge und senden Sie sie erneut.",
-          "afterwards": "Die Sichtbarkeit in der Suche folgt separat; ein abgeschlossener Schreibvorgang ist noch nicht in der Suche sichtbar."
+          "failures": "Jeder Eintrag hat eine eigene Transaktion, abgeschlossene Schreibvorgänge bleiben also gespeichert und Fehler werden partiell in der Antwort aufgelistet. Schlagen alle Einträge fehl, erhalten Sie eine Problemantwort.",
+          "retry": "Korrigieren Sie nur fehlgeschlagene Einträge und senden Sie diese erneut.",
+          "afterwards": "Da Ihre Angebote zunächst im Hintergrund geprüft werden, werden jene in der Suche erst etwas zeitverzögert sichtbar. Die einzelnen Angebote sind jedoch direkt verfügbar."
         }
       }
     },
     "finalCta": {
-      "title": "Ihre Stücke, in <em>ausgewählter Gesellschaft.</em>",
-      "subtitle": "Erzählen Sie uns von Ihrem Unternehmen. Ein Mitglied unseres Teams prüft jede Bewerbung und teilt Ihnen die Entscheidung mit. Kostenlos, ohne Vertrag und jederzeit beendbar.",
+      "title": "Ihre Objekte, in <em>ausgewählter Gesellschaft.</em>",
+      "subtitle": "Erzählen Sie uns von Ihrem Unternehmen. Ein Mitglied unseres Teams prüft jede Bewerbung und teilt Ihnen unsere Entscheidung mit. Kostenlos, ohne Vertrag und jederzeit beendbar.",
       "primary": "Aufnahme beantragen",
       "secondary": "E-Mail an Partner-Team",
       "eyebrow": "Aufnahme nach Bewerbung"
@@ -1922,12 +1888,12 @@
     "ownership": {
       "eyebrow": "Was bei Ihnen bleibt",
       "title": "Wir bringen die Sammler. <em>Ihr Shop bleibt Ihrer.</em>",
-      "subtitle": "Aura Historia sorgt für Auffindbarkeit und Besucher. Wir stehen nicht zwischen Ihnen und Ihren Käufern.",
+      "subtitle": "Aura Historia hilft Ihnen mit Auffindbarkeit und potentiellen Käufern. Wir stehen dabei nicht zwischen Ihnen und Ihren Käufern.",
       "items": {
         "customers": {
           "label": "Kundenbeziehung",
           "value": "Bei Ihnen",
-          "detail": "Käufer werden für den Abschluss direkt zu Ihrem Shop weitergeleitet."
+          "detail": "Käufer werden für den Kauf direkt zu Ihrem Shop weitergeleitet."
         },
         "checkout": {
           "label": "Zahlung & Checkout",
@@ -1947,12 +1913,12 @@
         "data": {
           "label": "Produktdaten",
           "value": "Nur öffentliche Angaben",
-          "detail": "Wir synchronisieren öffentlich sichtbare Produktinformationen, um sie auffindbar zu machen. Sie behalten die volle Kontrolle."
+          "detail": "Wir synchronisieren öffentlich sichtbare Produktinformationen, um sie besser auffindbar zu machen. Sie können diese jederzeit entfernen."
         },
         "partnership": {
           "label": "Partnerschaft",
           "value": "Jederzeit beendbar",
-          "detail": "Ohne Frist und ohne Begründung. Auf Wunsch entfernen wir Ihre Produkte umgehend."
+          "detail": "Ohne Frist und ohne Begründung. Auf Wunsch entfernen wir all Ihre Produkte umgehend."
         }
       }
     }
@@ -2439,7 +2405,7 @@
       "description": "Wir benachrichtigen Sie per E-Mail, sobald neue Objekte passen.",
       "criteriaLabel": "Gespeicherte Kriterien",
       "queryCriterion": "„{{query}}“",
-      "aiDescription": "KI-Beschreibung",
+      "aiDescription": "Detaillierte Suchanweisungen",
       "optional": "(optional)",
       "ultimateBadge": "Ultimate",
       "restrictedEyebrow": "Pro & Ultimate",
@@ -2639,7 +2605,7 @@
   "partnerDashboard": {
     "nav": {
       "applications": "Partner-Anträge",
-      "accessTokens": "Zugriffstoken",
+      "accessTokens": "Access-Token",
       "overview": "Übersicht",
       "providers": "Anbieter",
       "guides": "Anleitungen",
@@ -2675,7 +2641,7 @@
         "totalNote_one": "{{count}} insgesamt",
         "totalNote_other": "{{count}} insgesamt",
         "noneNote": "Erstellen Sie eines, wenn Sie Ihren Shop verbinden",
-        "cta": "Zugriffstoken ansehen"
+        "cta": "Access-Token ansehen"
       }
     },
     "steps": {
@@ -2693,7 +2659,7 @@
         "status_other": "{{figure}} Anbieter"
       },
       "token": {
-        "title": "Zugriffstoken erstellen",
+        "title": "Access-Token erstellen",
         "copy": "Nur für Ihre eigene API-Integration nötig. Geben Sie ihm nur die Berechtigungen, die es braucht; das Token wird nur einmal angezeigt.",
         "status_one": "{{count}} aktiv",
         "status_other": "{{count}} aktiv"
@@ -2847,16 +2813,16 @@
   },
   "partnerAccessTokens": {
     "create": {
-      "open": "Neues Zugriffstoken",
-      "title": "Zugriffstoken erstellen",
+      "open": "Neues Access-Token",
+      "title": "Access-Token erstellen",
       "description": "Erstellen Sie ein Token für Partnerintegrationen und wählen Sie nur die benötigten Berechtigungen.",
       "submit": "Token erstellen",
       "submitting": "Wird erstellt…",
       "cancel": "Abbrechen",
       "close": "Ich habe das Token gespeichert",
-      "success": "Zugriffstoken wurde erstellt.",
-      "copy": "Zugriffstoken kopieren",
-      "copySuccess": "Zugriffstoken wurde kopiert.",
+      "success": "Access-Token wurde erstellt.",
+      "copy": "Access-Token kopieren",
+      "copySuccess": "Access-Token wurde kopiert.",
       "copyError": "Das Token konnte nicht kopiert werden. Markieren und kopieren Sie es manuell, bevor Sie diesen Dialog schließen.",
       "fields": {
         "name": "Name",
@@ -2871,13 +2837,13 @@
         "clearExpiration": "Ablaufzeitpunkt entfernen",
         "nextMonth": "Nächster Monat",
         "previousMonth": "Vorheriger Monat",
-        "token": "Zugriffstoken"
+        "token": "Access-Token"
       },
       "scopeDescriptions": {
         "usersRead": "Benutzerdaten lesen und Stripe-Checkout- oder Abrechnungsportal-Sitzungen für Ihr Konto erstellen.",
         "usersWrite": "Benutzerdaten aktualisieren und Ihr Konto dauerhaft löschen.",
-        "accessTokensRead": "Details zu Zugriffstoken im Rahmen der Ihrem Konto gewährten Zugriffsrechte lesen.",
-        "accessTokensWrite": "Zugriffstoken im Rahmen der Ihrem Konto gewährten Zugriffsrechte erstellen, aktualisieren oder widerrufen.",
+        "accessTokensRead": "Details zu Access-Token im Rahmen der Ihrem Konto gewährten Zugriffsrechte lesen.",
+        "accessTokensWrite": "Access-Token im Rahmen der Ihrem Konto gewährten Zugriffsrechte erstellen, aktualisieren oder widerrufen.",
         "searchFiltersRead": "Ihre gespeicherten Suchen und deren gespeicherte Treffer lesen.",
         "searchFiltersWrite": "Ihre gespeicherten Suchen erstellen, aktualisieren oder löschen. Umfasst nicht das Lesen.",
         "notificationsRead": "Ihre privaten Benachrichtigungen lesen.",
@@ -2912,37 +2878,37 @@
       "keepSafe": "Bewahren Sie es in einem Passwortmanager oder in den geheimen Einstellungen Ihrer Integration auf. Wer das Token hat, kann mit seinen Berechtigungen handeln."
     },
     "edit": {
-      "openAriaLabel": "Zugriffstoken {{name}} bearbeiten",
-      "title": "Zugriffstoken bearbeiten",
+      "openAriaLabel": "Access-Token {{name}} bearbeiten",
+      "title": "Access-Token bearbeiten",
       "description": "Bearbeiten Sie Name, Berechtigungen und Ablaufzeitpunkt von {{name}}.",
       "submit": "Änderungen speichern",
       "submitting": "Wird gespeichert…",
       "cancel": "Abbrechen",
-      "success": "Zugriffstoken wurde aktualisiert."
+      "success": "Access-Token wurde aktualisiert."
     },
     "delete": {
-      "openAriaLabel": "Zugriffstoken {{name}} löschen",
+      "openAriaLabel": "Access-Token {{name}} löschen",
       "cancel": "Abbrechen",
-      "success": "Zugriffstoken wurde gelöscht.",
+      "success": "Access-Token wurde gelöscht.",
       "heading": "„{{name}}“ löschen?",
       "lead": "Das Token wird endgültig gelöscht und funktioniert ab sofort nicht mehr.",
       "confirmShort": "Token löschen",
       "pending": "Wird gelöscht…"
     },
     "deleteAll": {
-      "success": "Alle persönlichen Zugriffstoken wurden gelöscht.",
-      "heading": "Alle persönlichen Zugriffstoken löschen",
+      "success": "Alle persönlichen Access-Token wurden gelöscht.",
+      "heading": "Alle persönlichen Access-Token löschen",
       "lead": "Jede Integration, die eines davon verwendet, funktioniert ab sofort nicht mehr. Verbundene Apps bleiben verbunden.",
       "openEllipsis": "Alle löschen…",
-      "confirmTitle_one": "{{count}} persönliches Zugriffstoken löschen?",
-      "confirmTitle_other": "Alle {{count}} persönlichen Zugriffstoken löschen?",
+      "confirmTitle_one": "{{count}} persönliches Access-Token löschen?",
+      "confirmTitle_other": "Alle {{count}} persönlichen Access-Token löschen?",
       "confirmDescription_one": "Das Token wird endgültig gelöscht. Jede Integration, die es verwendet, funktioniert ab sofort nicht mehr. Verbundene Apps bleiben verbunden.",
       "confirmDescription_other": "Alle {{count}} Token werden endgültig gelöscht. Jede Integration, die eines davon verwendet, funktioniert ab sofort nicht mehr. Verbundene Apps bleiben verbunden.",
       "confirmAll_one": "{{count}} Token löschen",
       "confirmAll_other": "Alle {{count}} Token löschen"
     },
-    "loading": "Zugriffstoken und verbundene Apps werden geladen…",
-    "empty": "Sie haben noch keine Zugriffstoken gespeichert.",
+    "loading": "Access-Token und verbundene Apps werden geladen…",
+    "empty": "Sie haben noch keine Access-Token gespeichert.",
     "expiresAt": "Läuft ab am {{date}}",
     "expiredAt": "Abgelaufen am {{date}}",
     "noExpiration": "Läuft nicht ab",
@@ -2950,8 +2916,8 @@
     "scopes": {
       "usersRead": "Benutzerdaten lesen",
       "usersWrite": "Benutzerdaten aktualisieren",
-      "accessTokensRead": "Zugriffstoken lesen",
-      "accessTokensWrite": "Zugriffstoken verwalten",
+      "accessTokensRead": "Access-Token lesen",
+      "accessTokensWrite": "Access-Token verwalten",
       "searchFiltersRead": "Gespeicherte Suchen lesen",
       "searchFiltersWrite": "Gespeicherte Suchen verwalten",
       "notificationsRead": "Benachrichtigungen lesen",
@@ -2974,7 +2940,7 @@
       "contentNoticesRead": "Meldungen lesen"
     },
     "scopeGroups": {
-      "account": "Konto und Zugriffstoken",
+      "account": "Konto und Access-Token",
       "collecting": "Gespeicherte Suchen, Benachrichtigungen und Merkliste",
       "partner": "Angebote, Quellen und Anträge",
       "administration": "Administration (nur Administratorkonten)",
@@ -2990,10 +2956,10 @@
       "groupClearLabel": "Alle abwählen: {{group}}",
       "allSelectedNote": "Dieses Token erhält jede Berechtigung, auch Schreibzugriff. Wählen Sie die Berechtigungen ab, die die Integration nicht benötigt."
     },
-    "heading": "Ihre <em>Zugriffstoken.</em>",
+    "heading": "Ihre <em>Access-Token.</em>",
     "lead": "Alles, was für Ihr Konto handeln kann: die Apps und KI-Agenten, die Sie per Anmeldung verbunden haben, und die Token, die Sie für Ihre eigenen Integrationen erstellt haben.",
-    "loadErrorHeading": "Zugriffstoken <em>nicht verfügbar.</em>",
-    "loadErrorDescription": "Ihre Zugriffstoken und verbundenen Apps konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "loadErrorHeading": "Access-Token <em>nicht verfügbar.</em>",
+    "loadErrorDescription": "Ihre Access-Token und verbundenen Apps konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
     "permissions": "Berechtigungen",
     "showMore_one": "+{{count}} weitere",
     "showMore_other": "+{{count}} weitere",
@@ -3033,8 +2999,8 @@
         "confirmTitle": "{{name}} trennen?",
         "agentDescription": "Der Zugriff auf Ihr Konto endet sofort, auch die gespeicherte Anmeldung. Um ihn wieder zu nutzen, verbinden Sie ihn und melden sich erneut an.",
         "browserDescription": "KI-Agenten in diesem Browser verlieren sofort den Zugriff auf Ihr Konto. Beim nächsten Mal bitten sie Sie, sich erneut anzumelden.",
-        "integrationDescription_one": "Ihr Zugriffstoken wird sofort widerrufen, und sie kann nicht mehr für Ihr Konto handeln, bis Sie sie erneut verbinden.",
-        "integrationDescription_other": "Ihre {{count}} Zugriffstoken werden sofort widerrufen, und sie kann nicht mehr für Ihr Konto handeln, bis Sie sie erneut verbinden.",
+        "integrationDescription_one": "Ihr Access-Token wird sofort widerrufen, und sie kann nicht mehr für Ihr Konto handeln, bis Sie sie erneut verbinden.",
+        "integrationDescription_other": "Ihre {{count}} Access-Token werden sofort widerrufen, und sie kann nicht mehr für Ihr Konto handeln, bis Sie sie erneut verbinden.",
         "confirm": "Trennen",
         "pending": "Wird getrennt…",
         "success": "{{name}} wurde getrennt.",
@@ -3042,10 +3008,10 @@
       }
     },
     "personal": {
-      "heading": "Persönliche <em>Zugriffstoken.</em>",
+      "heading": "Persönliche <em>Access-Token.</em>",
       "lead": "Token, die Sie erstellt haben, damit Ihre eigene Integration die Aura Historia API aufrufen kann. Geben Sie jedem nur die Berechtigungen, die es braucht.",
       "empty": {
-        "title": "Keine persönlichen Zugriffstoken.",
+        "title": "Keine persönlichen Access-Token.",
         "description": "Erstellen Sie eines, sobald Ihre eigene Integration die Aura Historia API aufrufen soll."
       }
     }
@@ -5982,20 +5948,20 @@
         "selfRevoked": "Ihre Sitzungen wurden widerrufen. Melden Sie sich erneut an, um fortzufahren.",
         "heading": "Anmeldesitzungen",
         "confirmQuestion": "Alle Anmeldesitzungen widerrufen?",
-        "revokedToast": "Anmeldesitzungen widerrufen. Zugriffstoken und Partnerschaften blieben unverändert."
+        "revokedToast": "Anmeldesitzungen widerrufen. Access-Token und Partnerschaften blieben unverändert."
       },
       "tokens": {
-        "loading": "Zugriffstoken-Metadaten werden geladen…",
+        "loading": "Access-Token-Metadaten werden geladen…",
         "loadMore": "Weitere Token laden",
         "confirmSingle": "„{{name}}“ für diesen Benutzer widerrufen?",
         "revoked": "Das ausgewählte Aura-Historia-Token ist für diesen Benutzer nicht mehr vorhanden.",
-        "allRevoked": "Alle Zugriffstoken sind widerrufen und alle Verbindungen beendet, oder es waren keine vorhanden.",
+        "allRevoked": "Alle Access-Token sind widerrufen und alle Verbindungen beendet, oder es waren keine vorhanden.",
         "groups": {
           "connectedApps": "Verbundene Apps",
-          "personal": "Persönliche Zugriffstoken"
+          "personal": "Persönliche Access-Token"
         },
         "origins": {
-          "User": "Persönliches Zugriffstoken",
+          "User": "Persönliches Access-Token",
           "OAuth": "Registrierte App (OAuth)",
           "OAuthMetadataDocument": "KI-Agent (Client-Metadatendokument)",
           "unknown": "Unbekannte Herkunft"
@@ -7832,7 +7798,7 @@
       "signupsMeta": "Angelegte Konten",
       "active": {
         "title": "Aktive Benutzer",
-        "lead": "Benutzer mit einer authentifizierten Anfrage an einem Kalendertag in UTC: in der Web-App oder über ein Zugriffstoken oder eine verbundene App, die für sie handelt. Jeder Zeitraum endet mit dem heutigen Tag und schließt ihn ein – anders als die Stunden-Zeiträume sonst auf dieser Seite.",
+        "lead": "Benutzer mit einer authentifizierten Anfrage an einem Kalendertag in UTC: in der Web-App oder über ein Access-Token oder eine verbundene App, die für sie handelt. Jeder Zeitraum endet mit dem heutigen Tag und schließt ihn ein – anders als die Stunden-Zeiträume sonst auf dieser Seite.",
         "tiles": {
           "today": "Heute · UTC",
           "last7Days": "Letzte 7 UTC-Tage",
@@ -7951,7 +7917,7 @@
       "translationMeta": "Aktive Suchaufträge",
       "translationPending": "warten auf eine englische Absicht",
       "translationFailed": "seit der letzten Änderung fehlgeschlagen",
-      "translationNote": "Suchaufträge mit Suchtext oder erweiterter Beschreibung brauchen eine englische Absicht, bevor sie Treffer finden. Fehlgeschlagene werden erneut versucht, wenn der Benutzer den Suchauftrag ändert.",
+      "translationNote": "Suchaufträge mit Suchtext oder detaillierten Suchanweisungen brauchen eine englische Absicht, bevor sie Treffer finden. Fehlgeschlagene werden erneut versucht, wenn der Benutzer den Suchauftrag ändert.",
       "perUser": "Aktive Suchaufträge pro Benutzer",
       "perUserRow": "Suchaufträge",
       "quotaNote": "Benutzer, deren aktive Suchaufträge das Limit ihres Tarifs erreichen.",
@@ -7960,7 +7926,7 @@
       "criteriaNote": "Ein Suchauftrag zählt bei jedem Kriterium, das er nutzt, einmal. Eine leere Liste oder ein Bereich ohne Grenzen gilt als nicht genutzt.",
       "criteriaKeys": {
         "text": "Suchtext",
-        "enhancedDescription": "Erweiterte Beschreibung",
+        "enhancedDescription": "Detaillierte Suchanweisungen",
         "price": "Preis",
         "availability": "Verfügbarkeit",
         "geography": "Standort",

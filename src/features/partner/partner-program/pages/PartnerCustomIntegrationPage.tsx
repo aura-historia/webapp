@@ -46,17 +46,6 @@ const LISTING_SOURCE_PLACEHOLDER = "YOUR_LISTING_SOURCE_ID";
 const ACCESS_TOKEN_PLACEHOLDER = "YOUR_USER_ACCESS_TOKEN";
 const BATCH_KEY_PLACEHOLDER = "YOUR_BATCH_KEY";
 
-const CONTRACT_TOPICS = [
-    { key: "asyncAdmission", tag: "ASYNC" },
-    { key: "asyncIdempotency", tag: "ASYNC" },
-    { key: "syncOutcomes", tag: "SYNC" },
-    { key: "create", tag: "POST" },
-    { key: "patch", tag: "PATCH" },
-    { key: "put", tag: "PUT" },
-    { key: "auction", tag: "AUCTION" },
-    { key: "withdrawal", tag: "DELETE" },
-] as const;
-
 interface BatchOutcome {
     readonly key: string;
     readonly code: string;
@@ -370,31 +359,6 @@ export default function PartnerCustomIntegrationPage() {
                     }
                     intro={t("partnerProgram.customIntegrationPage.endpoints.subtitle")}
                 />
-
-                <ul className="grid border-t border-ink md:grid-cols-2 md:gap-x-12">
-                    {CONTRACT_TOPICS.map((topic) => (
-                        <li
-                            key={topic.key}
-                            className="flex min-w-0 flex-col gap-2.5 border-b border-line pt-5 pb-6 sm:gap-3 sm:pt-6 sm:pb-7"
-                        >
-                            <div className="flex flex-wrap items-center gap-3">
-                                <code className="rounded-sm bg-surface-sunken px-[7px] py-[3px] font-mono text-tag text-ink uppercase">
-                                    {topic.tag}
-                                </code>
-                                <h3 className="font-serif text-question font-normal sm:text-title-sm sm:font-normal">
-                                    {t(
-                                        `partnerProgram.customIntegrationPage.contract.${topic.key}.title`,
-                                    )}
-                                </h3>
-                            </div>
-                            <p className="text-body-sm wrap-anywhere text-ink-secondary">
-                                {t(
-                                    `partnerProgram.customIntegrationPage.contract.${topic.key}.description`,
-                                )}
-                            </p>
-                        </li>
-                    ))}
-                </ul>
 
                 <figure className="overflow-hidden rounded-panel bg-surface-raised shadow-ring">
                     <figcaption className="flex justify-between gap-3 border-b border-line px-4 py-3 sm:px-5 sm:py-3.5">

@@ -281,7 +281,7 @@ describe("PartnerCustomIntegrationPage", () => {
                 name: "Verbinden Sie Ihren Shop mit unserer API.",
             }),
         ).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: /Zugriffstoken verwalten/i })).toHaveAttribute(
+        expect(screen.getByRole("link", { name: /Access-Token verwalten/i })).toHaveAttribute(
             "href",
             "/de/partners/access-tokens",
         );
@@ -290,7 +290,7 @@ describe("PartnerCustomIntegrationPage", () => {
     it("opens the pre-filled access-token form from the token step", () => {
         expect(screen.queryByText("Zugangsdaten erstellen und sichern")).not.toBeInTheDocument();
 
-        fireEvent.click(screen.getByRole("button", { name: "Benutzer-Zugriffstoken erstellen" }));
+        fireEvent.click(screen.getByRole("button", { name: "Access-Token erstellen" }));
 
         expect(screen.getByLabelText("Name")).toHaveValue("Produktsynchronisation per eigener API");
         expect(screen.getByLabelText("Produktangebote schreiben")).toBeChecked();
@@ -421,10 +421,10 @@ describe("PartnerCustomIntegrationPage", () => {
             screen.getByRole("heading", { name: "Zwei Wege, einen Batch zu senden." }),
         ).toBeInTheDocument();
         const asyncCard = screen.getByRole("article", {
-            name: "Jetzt angenommen, für Sie verarbeitet.",
+            name: "Direkte Antwort",
         });
         const syncCard = screen.getByRole("article", {
-            name: "Abgeschlossene Schreibvorgänge, direkt in der Antwort.",
+            name: "Direkte Verarbeitung",
         });
         expect(
             asyncCard.compareDocumentPosition(syncCard) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -438,9 +438,6 @@ describe("PartnerCustomIntegrationPage", () => {
         expect(syncCard).toHaveTextContent("HTTP 200");
         expect(screen.getByText("Zur Verarbeitung angenommen")).toBeInTheDocument();
         expect(screen.getByText("Schreibvorgänge abgeschlossen")).toBeInTheDocument();
-        // Both the asynchronous admission and the synchronous outcome topics state the limit.
-        expect(screen.getAllByText(/maxItems 100/, { selector: "p" })).toHaveLength(2);
-        expect(screen.getByText(/auctionId muss/)).toHaveTextContent("desselben Anbieters");
     });
 
     it("keeps WooCommerce webhook content off the guide", () => {
@@ -457,24 +454,10 @@ describe("PartnerCustomIntegrationPage", () => {
         expect(screen.queryByText("Endpunkt separat öffnen")).not.toBeInTheDocument();
     });
 
-    it("exposes every contract topic through level-three heading navigation", () => {
-        const names = [
-            "Annahmeergebnisse",
-            "Idempotenz und Wiederholungen",
-            "Ergebnisse abgeschlossener Schreibvorgänge",
-            "Erstellungsfelder und Preise",
-            "Beibehalten oder löschen",
-            "Upsert-Semantik",
-            "Auktionszuordnung und Loszeiten",
-            "Batch-Rücknahme und Wiederherstellung",
-        ];
-        const headings = names.map((name) => screen.getByRole("heading", { level: 3, name }));
-        // Asynchronous topics lead, in the order listed.
-        for (const [index, heading] of headings.slice(1).entries()) {
-            expect(
-                headings[index].compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING,
-            ).toBeTruthy();
-        }
+    it("leaves the contract details to the embedded reference", () => {
+        expect(
+            screen.queryByRole("heading", { name: "Idempotenz und Wiederholungen" }),
+        ).not.toBeInTheDocument();
         expect(
             screen.queryByRole("heading", { name: "WooCommerce: Server zu Server" }),
         ).not.toBeInTheDocument();
@@ -524,7 +507,7 @@ describe("PartnerCustomIntegrationPage", () => {
         });
         expect(
             screen.getByText(
-                "Melden Sie sich an, um die Anbieter zu sehen, auf die Ihr Konto Zugriff hat.",
+                "Melden Sie sich an, um die Anbieter zu sehen, auf die Sie Zugriff haben.",
             ),
         ).toBeInTheDocument();
         expect(

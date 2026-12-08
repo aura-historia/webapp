@@ -27,7 +27,7 @@ function liveBrief(): string {
 }
 
 function demo() {
-    return within(screen.getByRole("img", { name: /Suchanweisungen/ }));
+    return within(screen.getByRole("img", { name: /detaillierte Suchanweisungen/ }));
 }
 
 describe("AgentDemo", () => {

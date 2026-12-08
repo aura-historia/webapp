@@ -150,7 +150,7 @@ it("keeps hidden administrator grants when a group action is used", async () => 
     );
     await user.click(
         screen.getByRole("button", {
-            name: "Alle auswählen: Konto und Zugriffstoken",
+            name: "Alle auswählen: Konto und Access-Token",
         }),
     );
     await user.click(screen.getByRole("button", { name: "Änderungen speichern" }));
