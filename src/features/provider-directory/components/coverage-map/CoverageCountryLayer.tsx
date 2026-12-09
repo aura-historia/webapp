@@ -181,5 +181,5 @@ export const CoverageCountryLayer = memo(function CoverageCountryLayer({
         );
     }
 
-    return <>{WORLD_COUNTRY_SHAPES.map(renderCountry)}</>;
+    return <>{WORLD_COUNTRY_SHAPES.map((shape, index) => renderCountry(shape, index))}</>;
 });

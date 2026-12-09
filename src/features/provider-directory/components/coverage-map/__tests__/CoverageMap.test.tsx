@@ -1,10 +1,8 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
-import {
-    COVERAGE_HOVER_DELAY_MS,
-    CoverageMap,
-} from "@/features/provider-directory/components/coverage-map/CoverageMap.tsx";
+import { CoverageMap } from "@/features/provider-directory/components/coverage-map/CoverageMap.tsx";
+import { COVERAGE_HOVER_DELAY_MS } from "@/features/provider-directory/hooks/useCoverageMapSelection.ts";
 import {
     coverageFixture,
     SAMPLE_COVERAGE,

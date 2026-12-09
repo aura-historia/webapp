@@ -1,16 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
 import type { TFunction } from "i18next";
-import {
-    type MouseEvent,
-    type ReactNode,
-    useCallback,
-    useEffect,
-    useId,
-    useMemo,
-    useRef,
-    useState,
-} from "react";
+import { type ReactNode, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
 import {
@@ -20,10 +10,7 @@ import {
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import type { ListingSourceCoverage } from "@/data/internal/shop/ListingSourceCoverage.ts";
 import { countryPlacesQueryOptions, type Place } from "@/features/geography/api/placeQueries.ts";
-import {
-    type CountryAction,
-    CoverageCountryLayer,
-} from "@/features/provider-directory/components/coverage-map/CoverageCountryLayer.tsx";
+import { CoverageCountryLayer } from "@/features/provider-directory/components/coverage-map/CoverageCountryLayer.tsx";
 import {
     CoverageHatchPattern,
     CoverageMapLegend,
@@ -39,6 +26,7 @@ import {
     type CoverageMapType,
     getCoveragePanelState,
 } from "@/features/provider-directory/lib/coverageMapModel.ts";
+import { useCoverageMapSelection } from "@/features/provider-directory/hooks/useCoverageMapSelection.ts";
 import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 import { cn, formatNumber, formatShortDate } from "@/lib/utils.ts";
 
@@ -78,33 +66,35 @@ export type CoverageMapProps = CommonProps &
 
 const ASPECT_RATIO = `${COUNTRY_SHAPE_FRAME.width} / ${COUNTRY_SHAPE_FRAME.height}`;
 
-/**
- * How long the mouse rests on a country before the panel shows it, so that crossing countries
- * on the way to the panel's link does not replace the country the reader chose.
- */
-export const COVERAGE_HOVER_DELAY_MS = 120;
-
 const NO_PLACES: ReadonlyMap<CountryCode, Place<CountryCode>> = new Map();
 
-/** Sends an unmodified primary click through the router; others keep the browser's behaviour. */
-function useRouterClick() {
-    const navigate = useNavigate();
-    return useCallback(
-        (event: MouseEvent<Element>, href: string) => {
-            if (
-                event.defaultPrevented ||
-                event.button !== 0 ||
-                event.metaKey ||
-                event.ctrlKey ||
-                event.shiftKey ||
-                event.altKey
-            ) {
-                return;
-            }
-            event.preventDefault();
-            void navigate({ href });
-        },
-        [navigate],
+/** The map's views, as pressed pills in a row that scrolls sideways on phones. */
+function CoverageAreaTabs({
+    area,
+    onChange,
+}: {
+    readonly area: CoverageMapArea;
+    readonly onChange: (area: CoverageMapArea) => void;
+}) {
+    const { t } = useTranslation();
+    return (
+        <fieldset
+            ref={observeScrollFade}
+            className="scroll-fade-x m-0 flex max-w-full min-w-0 gap-1 overflow-x-auto overscroll-x-contain rounded-pill border-0 bg-surface-sunken p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+            <legend className="sr-only">{t("providerDirectory.coverageMap.areaLabel")}</legend>
+            {COVERAGE_MAP_AREAS.map(({ id }) => (
+                <button
+                    key={id}
+                    type="button"
+                    aria-pressed={id === area}
+                    onClick={() => onChange(id)}
+                    className="focus-ring h-9 flex-none cursor-pointer rounded-pill px-3.5 text-meta whitespace-nowrap text-ink-secondary transition-colors hover:text-ink aria-pressed:bg-surface-raised aria-pressed:font-semibold aria-pressed:text-ink aria-pressed:shadow-ring"
+                >
+                    {t(`providerDirectory.coverageMap.areas.${id}`)}
+                </button>
+            ))}
+        </fieldset>
     );
 }
 
@@ -136,77 +126,14 @@ export function CoverageMap(props: CoverageMapProps) {
         [coverage, type],
     );
     const [area, setArea] = useState<CoverageMapArea>("world");
-    const [picked, setPicked] = useState<CountryCode | undefined>(
-        teaser ? undefined : props.initialCountry,
-    );
-    const [focusVisible, setFocusVisible] = useState(false);
-    const selected = teaser ? undefined : (picked ?? model?.defaultCountry);
-    const routerClick = useRouterClick();
+    const { selected, focusVisible, onAction, routerClick } = useCoverageMapSelection({
+        enabled: !teaser,
+        initialCountry: teaser ? undefined : props.initialCountry,
+        defaultCountry: model?.defaultCountry,
+    });
     const baseId = useId().replace(/[^\w-]/g, "");
     const mapHatchId = `coverage-hatch-${baseId}`;
     const legendHatchId = `coverage-legend-hatch-${baseId}`;
-
-    const hoverTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-    useEffect(() => () => clearTimeout(hoverTimer.current), []);
-    /** The press that may become a tap: a first tap only shows the country in the panel. */
-    const press = useRef<{ country: CountryCode; touchLike: boolean; wasSelected: boolean }>(
-        undefined,
-    );
-
-    const handleAction = (action: CountryAction) => {
-        switch (action.kind) {
-            case "hoverStart":
-                clearTimeout(hoverTimer.current);
-                hoverTimer.current = setTimeout(
-                    () => setPicked(action.country),
-                    COVERAGE_HOVER_DELAY_MS,
-                );
-                return;
-            case "hoverEnd":
-                clearTimeout(hoverTimer.current);
-                return;
-            case "select":
-                clearTimeout(hoverTimer.current);
-                setPicked(action.country);
-                return;
-            case "pointerDown":
-                press.current = {
-                    country: action.country,
-                    touchLike: action.pointerType !== "mouse",
-                    wasSelected: selected === action.country,
-                };
-                return;
-            case "focus":
-                setPicked(action.country);
-                setFocusVisible(action.focusVisible);
-                return;
-            case "blur":
-                setFocusVisible(false);
-                return;
-            case "linkClick": {
-                const { event, country, href } = action;
-                const pressed = press.current;
-                press.current = undefined;
-                // `detail` is 0 for a click from the keyboard, which always follows the link.
-                if (
-                    event.detail > 0 &&
-                    pressed?.country === country &&
-                    pressed.touchLike &&
-                    !pressed.wasSelected
-                ) {
-                    event.preventDefault();
-                    setPicked(country);
-                    return;
-                }
-                routerClick(event, href);
-                return;
-            }
-        }
-    };
-    // The layer gets one stable callback, so it does not re-render when the selection changes.
-    const latestAction = useRef(handleAction);
-    latestAction.current = handleAction;
-    const onAction = useCallback((action: CountryAction) => latestAction.current(action), []);
 
     const viewBox =
         COVERAGE_MAP_AREAS.find((candidate) => candidate.id === area)?.viewBox ??
@@ -232,24 +159,7 @@ export function CoverageMap(props: CoverageMapProps) {
         >
             {!teaser && (
                 <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-5">
-                    <div
-                        role="group"
-                        aria-label={t("providerDirectory.coverageMap.areaLabel")}
-                        ref={observeScrollFade}
-                        className="scroll-fade-x flex max-w-full gap-1 overflow-x-auto overscroll-x-contain rounded-pill bg-surface-sunken p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                    >
-                        {COVERAGE_MAP_AREAS.map(({ id }) => (
-                            <button
-                                key={id}
-                                type="button"
-                                aria-pressed={id === area}
-                                onClick={() => setArea(id)}
-                                className="focus-ring h-9 flex-none cursor-pointer rounded-pill px-3.5 text-meta whitespace-nowrap text-ink-secondary transition-colors hover:text-ink aria-pressed:bg-surface-raised aria-pressed:font-semibold aria-pressed:text-ink aria-pressed:shadow-ring"
-                            >
-                                {t(`providerDirectory.coverageMap.areas.${id}`)}
-                            </button>
-                        ))}
-                    </div>
+                    <CoverageAreaTabs area={area} onChange={setArea} />
                     {coverage && (
                         <MonoLabel size="label" className="text-ink-muted">
                             {t("providerDirectory.coverageMap.asOf", {
