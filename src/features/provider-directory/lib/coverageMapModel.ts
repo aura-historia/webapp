@@ -22,7 +22,10 @@ export type CountryOnMap = {
     readonly status: CountryCoverageStatus;
     /** Sources of the map's type that Aura Historia monitors in the country. */
     readonly monitored: number;
-    /** The estimated eligible sources of the map's type, when the country has an estimate. */
+    /**
+     * The estimated eligible sources of the map's type, when the country has an estimate above 0;
+     * an estimate of 0 says nothing to compare with, so it counts as no estimate.
+     */
     readonly estimated?: number;
     /** `monitored ÷ estimated`, capped at 1; only for `covered`. */
     readonly share?: number;
@@ -30,8 +33,13 @@ export type CountryOnMap = {
 
 export type CoverageMapModel = {
     readonly type: CoverageMapType;
-    /** Monitored sources of the type in all countries. */
+    /**
+     * Monitored sources of the type in all, including those whose location gives no country;
+     * 0 means the type is not indexed anywhere yet.
+     */
     readonly monitored: number;
+    /** Monitored sources of the type located in a country, which the map can show. */
+    readonly monitoredInCountries: number;
     /** Countries with at least one monitored source of the type. */
     readonly coveredCountries: number;
     /** Countries with at least one monitored dealer, which the auction-house note names. */
@@ -46,7 +54,7 @@ function countryOnMap(
     monitored: number,
     estimated: number | undefined,
 ): CountryOnMap {
-    const base = { country, monitored, ...(estimated !== undefined && { estimated }) };
+    const base = { country, monitored, ...(estimated && { estimated }) };
     if (monitored === 0) return { ...base, status: "notCovered" };
     const share = coverageShare(monitored, estimated);
     return share === undefined
@@ -73,11 +81,13 @@ export function buildCoverageMapModel(
     type: CoverageMapType,
 ): CoverageMapModel {
     const countries = new Map<CountryCode, CountryOnMap>();
+    let monitoredInCountries = 0;
     let coveredCountries = 0;
     let dealerCountries = 0;
     for (const { country, sources, estimate } of coverage.byCountry) {
         const entry = countryOnMap(country, sources.byType[type], estimate?.byType[type]);
         countries.set(country, entry);
+        monitoredInCountries += entry.monitored;
         if (entry.monitored > 0) coveredCountries++;
         if (sources.byType.DEALER > 0) dealerCountries++;
     }
@@ -85,6 +95,7 @@ export function buildCoverageMapModel(
     return {
         type,
         monitored: coverage.total.byType[type],
+        monitoredInCountries,
         coveredCountries,
         dealerCountries,
         ...(defaultCountry && { defaultCountry }),

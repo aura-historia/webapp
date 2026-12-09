@@ -17,6 +17,7 @@ describe("buildCoverageMapModel", () => {
 
     it("counts the type's monitored sources and the countries that have them", () => {
         expect(dealers.monitored).toBe(508);
+        expect(dealers.monitoredInCountries).toBe(508);
         expect(dealers.coveredCountries).toBe(5);
         expect(dealers.dealerCountries).toBe(5);
     });
@@ -49,6 +50,35 @@ describe("buildCoverageMapModel", () => {
         });
         expect(getCountryOnMap(dealers, code("PY"))).toEqual({
             country: "PY",
+            status: "notCovered",
+            monitored: 0,
+        });
+    });
+
+    it("counts sources without a country in all but not on the map", () => {
+        const model = buildCoverageMapModel(
+            coverageFixture([{ country: "DE", sources: { DEALER: 3 } }], { DEALER: 2 }),
+            "DEALER",
+        );
+        expect(model.monitored).toBe(5);
+        expect(model.monitoredInCountries).toBe(3);
+    });
+
+    it("treats an estimate of 0 as no estimate", () => {
+        const model = buildCoverageMapModel(
+            coverageFixture([
+                { country: "DE", sources: { DEALER: 5 }, estimate: { DEALER: 0 } },
+                { country: "PL", estimate: { DEALER: 0 } },
+            ]),
+            "DEALER",
+        );
+        expect(getCountryOnMap(model, code("DE"))).toEqual({
+            country: "DE",
+            status: "noEstimate",
+            monitored: 5,
+        });
+        expect(getCountryOnMap(model, code("PL"))).toEqual({
+            country: "PL",
             status: "notCovered",
             monitored: 0,
         });

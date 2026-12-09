@@ -24,8 +24,14 @@ export type FixtureCountry = {
     readonly estimate?: Counts;
 };
 
-/** A coverage snapshot of the given countries, in code order, with totals that add up. */
-export function coverageFixture(countries: readonly FixtureCountry[]): ListingSourceCoverage {
+/**
+ * A coverage snapshot of the given countries, in code order, plus sources without a country,
+ * with totals that add up.
+ */
+export function coverageFixture(
+    countries: readonly FixtureCountry[],
+    withoutCountry: Counts = {},
+): ListingSourceCoverage {
     const byCountry: CountryCoverage[] = [...countries]
         .sort((a, b) => (a.country < b.country ? -1 : 1))
         .map(({ country, sources = {}, estimate }) => ({
@@ -37,7 +43,7 @@ export function coverageFixture(countries: readonly FixtureCountry[]): ListingSo
                 estimate: { byType: estimate, estimatedAt: new Date("2026-12-01T09:00:00Z") },
             }),
         }));
-    const total: Counts = {};
+    const total: Counts = { ...withoutCountry };
     for (const { sources = {} } of countries) {
         for (const [type, value] of Object.entries(sources) as [ListingSourceType, number][]) {
             total[type] = (total[type] ?? 0) + value;
@@ -46,7 +52,7 @@ export function coverageFixture(countries: readonly FixtureCountry[]): ListingSo
     return {
         asOf: new Date("2026-12-08T12:00:00Z"),
         total: typeCounts(total),
-        withoutCountry: typeCounts({}),
+        withoutCountry: typeCounts(withoutCountry),
         byCountry,
     };
 }

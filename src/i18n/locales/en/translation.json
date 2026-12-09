@@ -8284,20 +8284,26 @@
       },
       "mapLabelEmpty": "World map of the countries Aura Historia covers",
       "countryLabel": {
-        "covered": "{{country}}: {{sources}} of about {{estimated}} estimated",
+        "covered": {
+          "DEALER": "{{country}}: {{sources}} of about {{estimated}} estimated",
+          "AUCTION_HOUSE": "{{country}}: {{sources}} of about {{estimated}} estimated"
+        },
         "noEstimate": "{{country}}: {{sources}}, no estimate yet",
         "notCovered": "{{country}}: not covered yet"
       },
       "panel": {
         "kicker": {
-          "DEALER": "Dealers in",
-          "AUCTION_HOUSE": "Auction houses in"
+          "DEALER": "Dealers",
+          "AUCTION_HOUSE": "Auction houses"
         },
         "monitored": {
           "DEALER": "Dealers monitored",
           "AUCTION_HOUSE": "Auction houses monitored"
         },
-        "estimated": "Estimated eligible",
+        "estimated": {
+          "DEALER": "Estimated eligible",
+          "AUCTION_HOUSE": "Estimated eligible"
+        },
         "estimateValue": "~{{value}}",
         "noEstimate": "No estimate yet",
         "share": {
@@ -8305,12 +8311,12 @@
           "AUCTION_HOUSE": "About {{percent}} of the auction houses we estimate are eligible"
         },
         "show": {
-          "DEALER": "Show dealers in {{country}}",
-          "AUCTION_HOUSE": "Show auction houses in {{country}}"
+          "DEALER": "Show dealers: {{country}}",
+          "AUCTION_HOUSE": "Show auction houses: {{country}}"
         },
         "notListed": {
-          "DEALER": "No dealers from {{country}} are listed yet. Know one we should add?",
-          "AUCTION_HOUSE": "No auction houses from {{country}} are listed yet. Know one we should add?"
+          "DEALER": "{{country}}: no dealers listed yet. Know one we should add?",
+          "AUCTION_HOUSE": "{{country}}: no auction houses listed yet. Know one we should add?"
         },
         "estimatedEligible": {
           "DEALER": "Estimated eligible dealers: {{value}}",
@@ -8331,6 +8337,10 @@
         "typeNotCovered": {
           "DEALER": "Aura Historia does not list any dealers yet.",
           "AUCTION_HOUSE": "Aura Historia does not index auction houses yet. Dealers are listed in {{countries}}."
+        },
+        "shareBelowOne": {
+          "DEALER": "Less than {{percent}} of the dealers we estimate are eligible",
+          "AUCTION_HOUSE": "Less than {{percent}} of the auction houses we estimate are eligible"
         }
       },
       "legend": {

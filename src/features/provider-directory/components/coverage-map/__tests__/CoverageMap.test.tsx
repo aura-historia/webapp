@@ -1,11 +1,14 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { CoverageMap } from "@/features/provider-directory/components/coverage-map/CoverageMap.tsx";
+import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
+import {
+    COVERAGE_HOVER_DELAY_MS,
+    CoverageMap,
+} from "@/features/provider-directory/components/coverage-map/CoverageMap.tsx";
 import {
     coverageFixture,
     SAMPLE_COVERAGE,
 } from "@/features/provider-directory/lib/__tests__/coverageFixture.ts";
-import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import { renderWithQueryClient } from "@/test/utils.tsx";
 
 const navigate = vi.fn();
@@ -16,6 +19,13 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
 }));
 
 const countryHref = (place: { slug: string }) => `/de/anbieter/${place.slug}`;
+const GERMANY_HREF = "/de/anbieter/deutschland";
+
+function renderMap(type: "DEALER" | "AUCTION_HOUSE" = "DEALER") {
+    return renderWithQueryClient(
+        <CoverageMap coverage={SAMPLE_COVERAGE} type={type} countryHref={countryHref} />,
+    );
+}
 
 function panel() {
     return screen.getByRole("complementary");
@@ -26,22 +36,35 @@ function filledPanel() {
     return screen.findByRole("complementary");
 }
 
+function panelHeading() {
+    return within(panel()).getByRole("heading").textContent;
+}
+
 function map() {
     return screen.getByRole("group", { name: /Händler nach Land|Auktionshäuser nach Land/ });
+}
+
+/** A plain country (no link) by the title it carries once the names have loaded. */
+function plainCountry(title: string): Element {
+    const path = screen.getByText(title).parentElement;
+    if (!path) throw new Error(`No country titled ${title}`);
+    return path;
+}
+
+function wait(ms: number) {
+    return act(() => new Promise((resolve) => setTimeout(resolve, ms)));
 }
 
 describe("CoverageMap", () => {
     beforeEach(() => navigate.mockClear());
 
     it("links every country with dealers, named with its figures", async () => {
-        renderWithQueryClient(
-            <CoverageMap coverage={SAMPLE_COVERAGE} type="DEALER" countryHref={countryHref} />,
-        );
+        renderMap();
 
         const germany = await screen.findByRole("link", {
             name: "Deutschland: 200 Händler von geschätzt rund 1.000",
         });
-        expect(germany).toHaveAttribute("href", "/de/anbieter/deutschland");
+        expect(germany).toHaveAttribute("href", GERMANY_HREF);
         expect(
             screen.getByRole("link", { name: "Japan: 47 Händler, noch ohne Schätzung" }),
         ).toBeInTheDocument();
@@ -51,21 +74,30 @@ describe("CoverageMap", () => {
         expect(within(map()).getAllByRole("link")).toHaveLength(5);
     });
 
-    it("opens on the country with most dealers, as a polite live region", async () => {
+    it("names only the sources located in a country in the map's label", async () => {
         renderWithQueryClient(
-            <CoverageMap coverage={SAMPLE_COVERAGE} type="DEALER" countryHref={countryHref} />,
+            <CoverageMap
+                coverage={coverageFixture([{ country: "DE", sources: { DEALER: 3 } }], {
+                    DEALER: 4,
+                })}
+                type="DEALER"
+                countryHref={countryHref}
+            />,
         );
+        expect(map()).toHaveAccessibleName("Händler nach Land: 3 Händler in 1 Land");
+    });
 
-        expect(
-            within(await filledPanel()).getByRole("heading", { name: "Frankreich" }),
-        ).toBeInTheDocument();
-        expect(panel()).toHaveAttribute("aria-live", "polite");
+    it("opens on the country with most dealers, as an atomic polite live region", async () => {
+        renderMap();
+
+        const aside = await filledPanel();
+        expect(within(aside).getByRole("heading", { name: "Frankreich" })).toBeInTheDocument();
+        expect(aside).toHaveAttribute("aria-live", "polite");
+        expect(aside).toHaveAttribute("aria-atomic", "true");
     });
 
     it("shows figures, the share and the country link for a covered country (state 01)", async () => {
-        renderWithQueryClient(
-            <CoverageMap coverage={SAMPLE_COVERAGE} type="DEALER" countryHref={countryHref} />,
-        );
+        renderMap();
 
         fireEvent.focus(await screen.findByRole("link", { name: /^Deutschland:/ }));
 
@@ -76,17 +108,23 @@ describe("CoverageMap", () => {
         expect(
             within(aside).getByText(/^Rund 20\s%\sder Händler, die nach unserer Schätzung/),
         ).toBeInTheDocument();
-        const link = within(aside).getByRole("link", { name: "Händler in Deutschland anzeigen" });
-        expect(link).toHaveAttribute("href", "/de/anbieter/deutschland");
+        const link = within(aside).getByRole("link", { name: "Händler anzeigen: Deutschland" });
+        expect(link).toHaveAttribute("href", GERMANY_HREF);
 
         fireEvent.click(link);
-        expect(navigate).toHaveBeenCalledWith({ href: "/de/anbieter/deutschland" });
+        expect(navigate).toHaveBeenCalledWith({ href: GERMANY_HREF });
+    });
+
+    it("says less than 1% for a share that would round to 0", async () => {
+        renderMap();
+
+        fireEvent.focus(await screen.findByRole("link", { name: /^Vereinigte Staaten:/ }));
+
+        expect(within(panel()).getByText(/^Weniger als 1\s%\sder Händler/)).toBeInTheDocument();
     });
 
     it("says no estimate yet and shows no share for a covered country without an estimate", async () => {
-        renderWithQueryClient(
-            <CoverageMap coverage={SAMPLE_COVERAGE} type="DEALER" countryHref={countryHref} />,
-        );
+        renderMap();
 
         fireEvent.focus(await screen.findByRole("link", { name: /^Japan:/ }));
 
@@ -95,13 +133,10 @@ describe("CoverageMap", () => {
     });
 
     it("invites a dealer suggestion for a country without dealers (state 02)", async () => {
-        renderWithQueryClient(
-            <CoverageMap coverage={SAMPLE_COVERAGE} type="DEALER" countryHref={countryHref} />,
-        );
+        renderMap();
         await screen.findByRole("link", { name: /^Deutschland:/ });
 
-        const poland = screen.getByText("Polen: noch nicht erfasst").parentElement as Element;
-        fireEvent.click(poland);
+        fireEvent.click(plainCountry("Polen: noch nicht erfasst"));
 
         const aside = panel();
         expect(within(aside).getByRole("heading", { name: "Polen" })).toBeInTheDocument();
@@ -141,50 +176,115 @@ describe("CoverageMap", () => {
         expect(within(aside).queryByRole("link")).not.toBeInTheDocument();
         expect(map()).toHaveAccessibleName("Auktionshäuser nach Land: noch keine erfasst");
         expect(within(map()).queryAllByRole("link")).toHaveLength(0);
+        expect(plainCountry("Deutschland: noch nicht erfasst").getAttribute("style")).toMatch(
+            /fill: url\("?#coverage-hatch-/,
+        );
         expect(screen.getByText("0 Auktionshäuser")).toBeInTheDocument();
     });
 
-    it("shows a tapped country in the panel before following its link", async () => {
-        renderWithQueryClient(
-            <CoverageMap coverage={SAMPLE_COVERAGE} type="DEALER" countryHref={countryHref} />,
-        );
-        const germany = await screen.findByRole("link", { name: /^Deutschland:/ });
+    describe("country links", () => {
+        it("shows a tapped country in the panel before following its link", async () => {
+            renderMap();
+            const germany = await screen.findByRole("link", { name: /^Deutschland:/ });
 
-        fireEvent.pointerDown(germany, { pointerType: "touch" });
-        fireEvent.click(germany);
-        expect(navigate).not.toHaveBeenCalled();
-        expect(within(panel()).getByRole("heading", { name: "Deutschland" })).toBeInTheDocument();
+            // A tap on a phone: pointerdown, then focus from the compatibility mousedown, then click.
+            fireEvent.pointerDown(germany, { pointerType: "touch" });
+            fireEvent.focus(germany);
+            fireEvent.click(germany, { detail: 1 });
+            expect(navigate).not.toHaveBeenCalled();
+            expect(panelHeading()).toBe("Deutschland");
 
-        fireEvent.pointerDown(germany, { pointerType: "touch" });
-        fireEvent.click(germany);
-        expect(navigate).toHaveBeenCalledWith({ href: "/de/anbieter/deutschland" });
-    });
-
-    it("follows a country link on the first mouse click", async () => {
-        renderWithQueryClient(
-            <CoverageMap coverage={SAMPLE_COVERAGE} type="DEALER" countryHref={countryHref} />,
-        );
-        const germany = await screen.findByRole("link", { name: /^Deutschland:/ });
-
-        fireEvent.pointerDown(germany, { pointerType: "mouse" });
-        fireEvent.click(germany);
-        expect(navigate).toHaveBeenCalledWith({ href: "/de/anbieter/deutschland" });
-    });
-
-    it("leaves a modified click to the browser", async () => {
-        renderWithQueryClient(
-            <CoverageMap coverage={SAMPLE_COVERAGE} type="DEALER" countryHref={countryHref} />,
-        );
-        fireEvent.click(await screen.findByRole("link", { name: /^Deutschland:/ }), {
-            ctrlKey: true,
+            fireEvent.pointerDown(germany, { pointerType: "touch" });
+            fireEvent.focus(germany);
+            fireEvent.click(germany, { detail: 1 });
+            expect(navigate).toHaveBeenCalledWith({ href: GERMANY_HREF });
         });
-        expect(navigate).not.toHaveBeenCalled();
+
+        it("treats a pen like a finger", async () => {
+            renderMap();
+            const germany = await screen.findByRole("link", { name: /^Deutschland:/ });
+
+            fireEvent.pointerDown(germany, { pointerType: "pen" });
+            fireEvent.click(germany, { detail: 1 });
+            expect(navigate).not.toHaveBeenCalled();
+            expect(panelHeading()).toBe("Deutschland");
+        });
+
+        it("follows a country link on the first mouse click", async () => {
+            renderMap();
+            const germany = await screen.findByRole("link", { name: /^Deutschland:/ });
+
+            fireEvent.pointerDown(germany, { pointerType: "mouse" });
+            fireEvent.click(germany, { detail: 1 });
+            expect(navigate).toHaveBeenCalledWith({ href: GERMANY_HREF });
+        });
+
+        it("follows a link activated from the keyboard, even after a cancelled touch", async () => {
+            renderMap();
+            const germany = await screen.findByRole("link", { name: /^Deutschland:/ });
+            const japan = screen.getByRole("link", { name: /^Japan:/ });
+
+            // A touch that turned into a scroll: no click follows it.
+            fireEvent.pointerDown(japan, { pointerType: "touch" });
+            fireEvent.focus(germany);
+            fireEvent.click(germany, { detail: 0 });
+            expect(navigate).toHaveBeenCalledWith({ href: GERMANY_HREF });
+
+            navigate.mockClear();
+            fireEvent.pointerDown(japan, { pointerType: "touch" });
+            fireEvent.focus(japan);
+            fireEvent.click(japan, { detail: 0 });
+            expect(navigate).toHaveBeenCalledWith({ href: "/de/anbieter/japan" });
+        });
+
+        it("leaves a modified click to the browser", async () => {
+            renderMap();
+            fireEvent.click(await screen.findByRole("link", { name: /^Deutschland:/ }), {
+                ctrlKey: true,
+                detail: 1,
+            });
+            expect(navigate).not.toHaveBeenCalled();
+        });
+    });
+
+    describe("hover", () => {
+        it("shows a country the mouse rests on", async () => {
+            renderMap();
+            const germany = await screen.findByRole("link", { name: /^Deutschland:/ });
+            expect(panelHeading()).toBe("Frankreich");
+
+            fireEvent.pointerOver(germany, { pointerType: "mouse" });
+            expect(panelHeading()).toBe("Frankreich");
+            await waitFor(() => expect(panelHeading()).toBe("Deutschland"));
+        });
+
+        it("keeps the chosen country while the mouse crosses others on its way to the panel", async () => {
+            renderMap();
+            await screen.findByRole("link", { name: /^Deutschland:/ });
+            fireEvent.click(plainCountry("Polen: noch nicht erfasst"), { detail: 1 });
+            expect(panelHeading()).toBe("Polen");
+
+            const chile = plainCountry("Chile: noch nicht erfasst");
+            fireEvent.pointerOver(chile, { pointerType: "mouse" });
+            fireEvent.pointerOut(chile, { pointerType: "mouse" });
+            await wait(COVERAGE_HOVER_DELAY_MS * 2);
+
+            expect(panelHeading()).toBe("Polen");
+        });
+
+        it("ignores touch hover, which a tap handles", async () => {
+            renderMap();
+            const germany = await screen.findByRole("link", { name: /^Deutschland:/ });
+
+            fireEvent.pointerOver(germany, { pointerType: "touch" });
+            await wait(COVERAGE_HOVER_DELAY_MS * 2);
+
+            expect(panelHeading()).toBe("Frankreich");
+        });
     });
 
     it("switches the map area with pressed buttons", async () => {
-        const { container } = renderWithQueryClient(
-            <CoverageMap coverage={SAMPLE_COVERAGE} type="DEALER" countryHref={countryHref} />,
-        );
+        const { container } = renderMap();
         const areas = screen.getByRole("group", { name: "Kartenausschnitt" });
         const world = within(areas).getByRole("button", { name: "Welt" });
         const europe = within(areas).getByRole("button", { name: "Europa" });
@@ -201,10 +301,8 @@ describe("CoverageMap", () => {
         );
     });
 
-    it("shows the snapshot date and the legend", async () => {
-        renderWithQueryClient(
-            <CoverageMap coverage={SAMPLE_COVERAGE} type="DEALER" countryHref={countryHref} />,
-        );
+    it("shows the snapshot date and the legend", () => {
+        renderMap();
         expect(screen.getByText(/^Stand 8\. Dez/)).toBeInTheDocument();
         const legend = screen.getByRole("list", { name: "Legende" });
         expect(within(legend).getByText("Noch nicht erfasst")).toBeInTheDocument();
@@ -228,38 +326,8 @@ describe("CoverageMap", () => {
         ).toBeInTheDocument();
     });
 
-    it("draws plain outlines without a panel when there is no coverage", async () => {
-        const { container } = renderWithQueryClient(
-            <CoverageMap type="DEALER" countryHref={countryHref} />,
-        );
-
-        expect(
-            screen.getByRole("group", {
-                name: "Weltkarte der Länder, die Aura Historia abdeckt",
-            }),
-        ).toBeInTheDocument();
-        expect(container.querySelectorAll("svg[viewBox] path").length).toBeGreaterThan(170);
-        expect(screen.queryByRole("link")).not.toBeInTheDocument();
-        expect(screen.queryByRole("complementary")).not.toBeInTheDocument();
-        // The live region stays mounted, empty and hidden, until there is a country to show.
-        expect(container.querySelector("aside[aria-live='polite']")).toHaveAttribute("hidden");
-    });
-
-    it("renders the teaser hidden from assistive technology and without tab stops", async () => {
-        const { container } = renderWithQueryClient(
-            <CoverageMap coverage={SAMPLE_COVERAGE} type="DEALER" variant="teaser" />,
-        );
-        // Let the place names load, which would turn covered countries into links elsewhere.
-        await screen.findAllByText(/./);
-
-        const figure = container.querySelector("figure");
-        expect(figure).toHaveAttribute("aria-hidden", "true");
-        expect(container.querySelectorAll("a, button, [tabindex]")).toHaveLength(0);
-        expect(container.querySelector("aside")).toBeNull();
-    });
-
-    it("colours covered countries on the scale and hatches the rest", async () => {
-        const { container } = renderWithQueryClient(
+    it("colours covered countries on the scale", async () => {
+        renderWithQueryClient(
             <CoverageMap
                 coverage={coverageFixture([
                     { country: "DE", sources: { DEALER: 200 }, estimate: { DEALER: 1000 } },
@@ -271,8 +339,53 @@ describe("CoverageMap", () => {
         const germany = await screen.findByRole("link", { name: /^Deutschland:/ });
 
         expect(germany.querySelector("path")).toHaveStyle({ fill: "#ccb288" });
-        const paraguay = screen.getByText("Paraguay: noch nicht erfasst").parentElement;
-        expect(paraguay?.getAttribute("style")).toMatch(/fill: url\("?#coverage-hatch-/);
-        expect(container.querySelector("pattern")).not.toBeNull();
+        expect(plainCountry("Paraguay: noch nicht erfasst").getAttribute("style")).toMatch(
+            /fill: url\("?#coverage-hatch-/,
+        );
+    });
+
+    describe("once the place names have loaded", () => {
+        /** Renders `ui` beside an interactive map, and waits until that map has its links. */
+        async function renderBesideLoadedMap(ui: React.ReactElement) {
+            const { container } = renderWithQueryClient(
+                <>
+                    <div data-testid="subject">{ui}</div>
+                    <CoverageMap
+                        coverage={SAMPLE_COVERAGE}
+                        type="DEALER"
+                        countryHref={countryHref}
+                    />
+                </>,
+            );
+            await screen.findByRole("link", { name: /^Deutschland:/ });
+            return container.querySelector("[data-testid='subject']") as HTMLElement;
+        }
+
+        it("draws plain outlines without links or a panel when there is no coverage", async () => {
+            const subject = await renderBesideLoadedMap(
+                <CoverageMap type="DEALER" countryHref={countryHref} />,
+            );
+
+            expect(
+                within(subject).getByRole("group", {
+                    name: "Weltkarte der Länder, die Aura Historia abdeckt",
+                }),
+            ).toBeInTheDocument();
+            expect(subject.querySelectorAll("svg[viewBox] path").length).toBeGreaterThan(170);
+            expect(subject.querySelectorAll("svg a")).toHaveLength(0);
+            // The live region stays mounted, empty and hidden, until there is a country to show.
+            expect(subject.querySelector("aside[aria-live='polite']")).toHaveAttribute("hidden");
+        });
+
+        it("renders the teaser hidden from assistive technology and without tab stops", async () => {
+            const subject = await renderBesideLoadedMap(
+                <CoverageMap coverage={SAMPLE_COVERAGE} type="DEALER" variant="teaser" />,
+            );
+
+            expect(subject.querySelector("figure")).toHaveAttribute("aria-hidden", "true");
+            expect(subject.querySelectorAll("a, button, [tabindex]")).toHaveLength(0);
+            expect(subject.querySelector("aside")).toBeNull();
+            expect(subject.querySelector("title")).toBeNull();
+        });
     });
 });

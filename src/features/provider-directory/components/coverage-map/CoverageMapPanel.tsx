@@ -10,6 +10,8 @@ import type {
     CoveragePanelState,
 } from "@/features/provider-directory/lib/coverageMapModel.ts";
 
+const MIN_BAR_PERCENT = 2;
+
 function suggestionHref(subject: string, body: string): string {
     return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -38,6 +40,10 @@ export function CoverageMapPanel({
     const { t, i18n } = useTranslation();
     const language = i18n.language;
     const format = (value: number) => formatNumber(value, language);
+    const formatPercent = (share: number) =>
+        new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 0 }).format(
+            share,
+        );
 
     return (
         <>
@@ -56,7 +62,7 @@ export function CoverageMapPanel({
                         </div>
                         <div className="flex flex-col gap-0.5">
                             <dt className="text-meta text-ink-muted">
-                                {t("providerDirectory.coverageMap.panel.estimated")}
+                                {t(`providerDirectory.coverageMap.panel.estimated.${type}`)}
                             </dt>
                             <dd
                                 className={cn(
@@ -81,18 +87,23 @@ export function CoverageMapPanel({
                                 <div
                                     className="h-full rounded-pill"
                                     style={{
-                                        width: `${Math.round(state.share * 100)}%`,
+                                        // Like the map's minimum shade: a small share stays visible.
+                                        width: `${Math.max(MIN_BAR_PERCENT, Math.round(state.share * 100))}%`,
                                         background: coverageColor(state.share),
                                     }}
                                 />
                             </div>
                             <p className="text-meta text-ink-secondary">
-                                {t(`providerDirectory.coverageMap.panel.share.${type}`, {
-                                    percent: new Intl.NumberFormat(language, {
-                                        style: "percent",
-                                        maximumFractionDigits: 0,
-                                    }).format(state.share),
-                                })}
+                                {state.share < 0.005
+                                    ? t(
+                                          `providerDirectory.coverageMap.panel.shareBelowOne.${type}`,
+                                          {
+                                              percent: formatPercent(0.01),
+                                          },
+                                      )
+                                    : t(`providerDirectory.coverageMap.panel.share.${type}`, {
+                                          percent: formatPercent(state.share),
+                                      })}
                             </p>
                         </div>
                     )}

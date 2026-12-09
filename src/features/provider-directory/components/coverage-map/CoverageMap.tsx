@@ -1,43 +1,53 @@
+import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import type { TFunction } from "i18next";
-import { type MouseEvent, type ReactNode, useId, useMemo, useRef, useState } from "react";
+import {
+    type MouseEvent,
+    type ReactNode,
+    useCallback,
+    useEffect,
+    useId,
+    useMemo,
+    useRef,
+    useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
 import {
     COUNTRY_SHAPE_FRAME,
-    type CountryShape,
     WORLD_COUNTRY_SHAPES,
 } from "@/data/internal/geography/CountryShapes.ts";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import type { ListingSourceCoverage } from "@/data/internal/shop/ListingSourceCoverage.ts";
-import { type Place, useCountryPlaces } from "@/features/geography/api/placeQueries.ts";
+import { countryPlacesQueryOptions, type Place } from "@/features/geography/api/placeQueries.ts";
 import {
-    CoverageMapLegend,
+    type CountryAction,
+    CoverageCountryLayer,
+} from "@/features/provider-directory/components/coverage-map/CoverageCountryLayer.tsx";
+import {
     CoverageHatchPattern,
+    CoverageMapLegend,
 } from "@/features/provider-directory/components/coverage-map/CoverageMapLegend.tsx";
 import { CoverageMapPanel } from "@/features/provider-directory/components/coverage-map/CoverageMapPanel.tsx";
 import {
     COVERAGE_MAP_AREAS,
     type CoverageMapArea,
 } from "@/features/provider-directory/config/coverageMapAreas.ts";
-import { coverageColor } from "@/features/provider-directory/lib/coverageColor.ts";
 import {
     buildCoverageMapModel,
-    type CountryOnMap,
     type CoverageMapModel,
     type CoverageMapType,
-    getCountryOnMap,
     getCoveragePanelState,
 } from "@/features/provider-directory/lib/coverageMapModel.ts";
 import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
-import { cn, formatNumber } from "@/lib/utils.ts";
+import { cn, formatNumber, formatShortDate } from "@/lib/utils.ts";
 
 /**
- * - `interactive`: area tabs, countries with sources as links, the panel beside the map from
- *   640px and under it on phones (the provider directory).
- * - `compact`: the same, with the panel always under the map (a phone layout in a wide frame).
+ * - `interactive`: area tabs, countries with sources as links, the panel over the map's lower
+ *   left once the map is 960px wide and under it when narrower (the provider directory).
+ * - `compact`: the same, with the panel always under the map.
  * - `teaser`: the coloured map and legend only, hidden from assistive technology and without
- *   tab stops (the landing page, whose text says the same).
+ *   tab stops (the landing page, whose text says the same). It loads no place names.
  */
 export type CoverageMapVariant = "interactive" | "compact" | "teaser";
 
@@ -68,35 +78,34 @@ export type CoverageMapProps = CommonProps &
 
 const ASPECT_RATIO = `${COUNTRY_SHAPE_FRAME.width} / ${COUNTRY_SHAPE_FRAME.height}`;
 
+/**
+ * How long the mouse rests on a country before the panel shows it, so that crossing countries
+ * on the way to the panel's link does not replace the country the reader chose.
+ */
+export const COVERAGE_HOVER_DELAY_MS = 120;
+
+const NO_PLACES: ReadonlyMap<CountryCode, Place<CountryCode>> = new Map();
+
 /** Sends an unmodified primary click through the router; others keep the browser's behaviour. */
 function useRouterClick() {
     const navigate = useNavigate();
-    return (event: MouseEvent<Element>, href: string) => {
-        if (
-            event.defaultPrevented ||
-            event.button !== 0 ||
-            event.metaKey ||
-            event.ctrlKey ||
-            event.shiftKey ||
-            event.altKey
-        ) {
-            return;
-        }
-        event.preventDefault();
-        void navigate({ href });
-    };
-}
-
-function countryFill(entry: CountryOnMap | undefined, hatchFill: string) {
-    if (!entry) return { className: "fill-surface-sunken" };
-    switch (entry.status) {
-        case "covered":
-            return { style: { fill: coverageColor(entry.share ?? 0) } };
-        case "noEstimate":
-            return { className: "fill-surface-raised stroke-ink-muted" };
-        case "notCovered":
-            return { style: { fill: hatchFill } };
-    }
+    return useCallback(
+        (event: MouseEvent<Element>, href: string) => {
+            if (
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+            ) {
+                return;
+            }
+            event.preventDefault();
+            void navigate({ href });
+        },
+        [navigate],
+    );
 }
 
 /**
@@ -111,11 +120,15 @@ export function CoverageMap(props: CoverageMapProps) {
     const { coverage, type, className } = props;
     const teaser = props.variant === "teaser";
     const compact = props.variant === "compact";
+    const countryHref = teaser ? undefined : props.countryHref;
     const { t, i18n } = useTranslation();
     const language = i18n.language;
-    const { data: places } = useCountryPlaces(language);
+    const { data: places } = useQuery({
+        ...countryPlacesQueryOptions(language),
+        enabled: !teaser,
+    });
     const placeByCode = useMemo(
-        () => new Map((places ?? []).map((place) => [place.code, place])),
+        () => (places ? new Map(places.map((place) => [place.code, place])) : NO_PLACES),
         [places],
     );
     const model = useMemo(
@@ -126,12 +139,74 @@ export function CoverageMap(props: CoverageMapProps) {
     const [picked, setPicked] = useState<CountryCode | undefined>(
         teaser ? undefined : props.initialCountry,
     );
+    const [focusVisible, setFocusVisible] = useState(false);
     const selected = teaser ? undefined : (picked ?? model?.defaultCountry);
-    const pointer = useRef<{ type: string; selected?: CountryCode }>({ type: "" });
     const routerClick = useRouterClick();
     const baseId = useId().replace(/[^\w-]/g, "");
     const mapHatchId = `coverage-hatch-${baseId}`;
     const legendHatchId = `coverage-legend-hatch-${baseId}`;
+
+    const hoverTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+    useEffect(() => () => clearTimeout(hoverTimer.current), []);
+    /** The press that may become a tap: a first tap only shows the country in the panel. */
+    const press = useRef<{ country: CountryCode; touchLike: boolean; wasSelected: boolean }>(
+        undefined,
+    );
+
+    const handleAction = (action: CountryAction) => {
+        switch (action.kind) {
+            case "hoverStart":
+                clearTimeout(hoverTimer.current);
+                hoverTimer.current = setTimeout(
+                    () => setPicked(action.country),
+                    COVERAGE_HOVER_DELAY_MS,
+                );
+                return;
+            case "hoverEnd":
+                clearTimeout(hoverTimer.current);
+                return;
+            case "select":
+                clearTimeout(hoverTimer.current);
+                setPicked(action.country);
+                return;
+            case "pointerDown":
+                press.current = {
+                    country: action.country,
+                    touchLike: action.pointerType !== "mouse",
+                    wasSelected: selected === action.country,
+                };
+                return;
+            case "focus":
+                setPicked(action.country);
+                setFocusVisible(action.focusVisible);
+                return;
+            case "blur":
+                setFocusVisible(false);
+                return;
+            case "linkClick": {
+                const { event, country, href } = action;
+                const pressed = press.current;
+                press.current = undefined;
+                // `detail` is 0 for a click from the keyboard, which always follows the link.
+                if (
+                    event.detail > 0 &&
+                    pressed?.country === country &&
+                    pressed.touchLike &&
+                    !pressed.wasSelected
+                ) {
+                    event.preventDefault();
+                    setPicked(country);
+                    return;
+                }
+                routerClick(event, href);
+                return;
+            }
+        }
+    };
+    // The layer gets one stable callback, so it does not re-render when the selection changes.
+    const latestAction = useRef(handleAction);
+    latestAction.current = handleAction;
+    const onAction = useCallback((action: CountryAction) => latestAction.current(action), []);
 
     const viewBox =
         COVERAGE_MAP_AREAS.find((candidate) => candidate.id === area)?.viewBox ??
@@ -140,101 +215,6 @@ export function CoverageMap(props: CoverageMapProps) {
     const format = (value: number) => formatNumber(value, language);
     const sourcesLabel = (count: number) =>
         t(`providerDirectory.coverageMap.counts.${type}`, { count, value: format(count) });
-
-    const countryHref = (place: Place<CountryCode>) =>
-        teaser ? undefined : props.countryHref(place);
-
-    function countryLabel(name: string, entry: CountryOnMap): string {
-        if (entry.status === "covered") {
-            return t("providerDirectory.coverageMap.countryLabel.covered", {
-                country: name,
-                sources: sourcesLabel(entry.monitored),
-                estimated: format(entry.estimated ?? 0),
-            });
-        }
-        return entry.status === "noEstimate"
-            ? t("providerDirectory.coverageMap.countryLabel.noEstimate", {
-                  country: name,
-                  sources: sourcesLabel(entry.monitored),
-              })
-            : t("providerDirectory.coverageMap.countryLabel.notCovered", { country: name });
-    }
-
-    function renderCountry(shape: CountryShape, index: number) {
-        const code = shape.country;
-        const entry = model && code ? getCountryOnMap(model, code) : undefined;
-        const fill = countryFill(entry, `url(#${mapHatchId})`);
-        const place = code ? placeByCode.get(code) : undefined;
-        const key = code ?? `uncoded-${index}`;
-        const pathClass = cn(
-            "stroke-surface-raised stroke-[0.7px] transition-[stroke-width] motion-reduce:transition-none",
-            fill.className,
-        );
-        const pathProps = {
-            d: shape.d,
-            style: fill.style,
-            vectorEffect: "non-scaling-stroke",
-            strokeLinejoin: "round",
-        } as const;
-
-        if (teaser || !model || !code || !place || !entry) {
-            return <path key={key} className={pathClass} {...pathProps} />;
-        }
-        const select = () => setPicked(code);
-        const onPointerEnter = (event: { pointerType: string }) => {
-            if (event.pointerType === "mouse") select();
-        };
-        const href = entry.monitored > 0 ? countryHref(place) : undefined;
-        if (!href) {
-            return (
-                // biome-ignore lint/a11y/noStaticElementInteractions: hover and tap only fill the panel; keyboard readers get every country from the page's country list.
-                <path
-                    key={key}
-                    className={cn(
-                        pathClass,
-                        "cursor-pointer hover:stroke-ink hover:stroke-[1.8px]",
-                    )}
-                    onPointerEnter={onPointerEnter}
-                    onClick={select}
-                    {...pathProps}
-                >
-                    <title>{countryLabel(place.name, entry)}</title>
-                </path>
-            );
-        }
-        return (
-            <a
-                key={key}
-                href={href}
-                aria-label={countryLabel(place.name, entry)}
-                className="group cursor-pointer outline-none"
-                onPointerEnter={onPointerEnter}
-                onPointerDown={(event) => {
-                    pointer.current = { type: event.pointerType, selected };
-                }}
-                onFocus={select}
-                onClick={(event) => {
-                    const { type: pointerType, selected: before } = pointer.current;
-                    pointer.current = { type: "" };
-                    // A tap first shows the country in the panel; a second tap follows the link.
-                    if (pointerType !== "" && pointerType !== "mouse" && before !== code) {
-                        event.preventDefault();
-                        select();
-                        return;
-                    }
-                    routerClick(event, href);
-                }}
-            >
-                <path
-                    className={cn(
-                        pathClass,
-                        "group-hover:stroke-ink group-hover:stroke-[1.8px] group-focus-visible:stroke-ink group-focus-visible:stroke-[2.6px]",
-                    )}
-                    {...pathProps}
-                />
-            </a>
-        );
-    }
 
     const selectedShape = selected
         ? WORLD_COUNTRY_SHAPES.find((shape) => shape.country === selected)
@@ -246,7 +226,7 @@ export function CoverageMap(props: CoverageMapProps) {
         <figure
             aria-hidden={teaser || undefined}
             className={cn(
-                "relative m-0 overflow-hidden rounded-figure bg-surface-raised text-ink shadow-ring",
+                "@container relative m-0 overflow-hidden rounded-figure bg-surface-raised text-ink shadow-ring",
                 className,
             )}
         >
@@ -273,12 +253,7 @@ export function CoverageMap(props: CoverageMapProps) {
                     {coverage && (
                         <MonoLabel size="label" className="text-ink-muted">
                             {t("providerDirectory.coverageMap.asOf", {
-                                date: new Intl.DateTimeFormat(language, {
-                                    day: "numeric",
-                                    month: "short",
-                                    year: "numeric",
-                                    timeZone: "UTC",
-                                }).format(coverage.asOf),
+                                date: formatShortDate(coverage.asOf, language, "UTC"),
                             })}
                         </MonoLabel>
                     )}
@@ -289,17 +264,40 @@ export function CoverageMap(props: CoverageMapProps) {
                     viewBox={viewBox}
                     role={teaser ? undefined : "group"}
                     aria-label={teaser ? undefined : mapLabel(t, model, type, sourcesLabel, format)}
-                    className={cn("block h-auto w-full", teaser && "pointer-events-none")}
+                    // The colours are the information: forced colours keep them.
+                    className={cn(
+                        "block h-auto w-full forced-color-adjust-none",
+                        teaser && "pointer-events-none",
+                    )}
                     style={{ aspectRatio: ASPECT_RATIO }}
                 >
                     <defs>
                         <CoverageHatchPattern id={mapHatchId} scale={hatchScale} />
                     </defs>
-                    {WORLD_COUNTRY_SHAPES.map(renderCountry)}
+                    <CoverageCountryLayer
+                        model={model}
+                        type={type}
+                        places={placeByCode}
+                        hatchId={mapHatchId}
+                        countryHref={countryHref}
+                        onAction={teaser ? undefined : onAction}
+                    />
+                    {selectedShape && focusVisible && (
+                        // Keyboard focus: a light halo under an ink line, clear on every fill.
+                        <path
+                            d={selectedShape.d}
+                            className="pointer-events-none fill-none stroke-surface-raised stroke-[5px]"
+                            vectorEffect="non-scaling-stroke"
+                            strokeLinejoin="round"
+                        />
+                    )}
                     {selectedShape && (
                         <path
                             d={selectedShape.d}
-                            className="pointer-events-none fill-none stroke-ink stroke-[1.8px]"
+                            className={cn(
+                                "pointer-events-none fill-none stroke-ink",
+                                focusVisible ? "stroke-[2.6px]" : "stroke-[1.8px]",
+                            )}
                             vectorEffect="non-scaling-stroke"
                             strokeLinejoin="round"
                         />
@@ -309,10 +307,12 @@ export function CoverageMap(props: CoverageMapProps) {
                     // Mounted before it has content, so the first country is announced too.
                     <aside
                         aria-live="polite"
+                        aria-atomic="true"
                         hidden={!(panelState && selectedPlace)}
                         className={cn(
                             "mx-4 mb-4 flex flex-col gap-3 rounded-panel bg-surface-raised p-5 shadow-menu",
-                            !compact && "sm:absolute sm:bottom-5 sm:left-5 sm:m-0 sm:w-60",
+                            !compact &&
+                                "@min-[60rem]:absolute @min-[60rem]:bottom-5 @min-[60rem]:left-5 @min-[60rem]:m-0 @min-[60rem]:w-60",
                         )}
                     >
                         {panelState && selectedPlace && (
@@ -356,9 +356,11 @@ function mapLabel(
     format: (value: number) => string,
 ): string {
     if (!model) return t("providerDirectory.coverageMap.mapLabelEmpty");
-    if (model.monitored === 0) return t(`providerDirectory.coverageMap.mapLabelNone.${type}`);
+    if (model.monitoredInCountries === 0) {
+        return t(`providerDirectory.coverageMap.mapLabelNone.${type}`);
+    }
     return t(`providerDirectory.coverageMap.mapLabel.${type}`, {
-        sources: sourcesLabel(model.monitored),
+        sources: sourcesLabel(model.monitoredInCountries),
         countries: t("providerDirectory.coverageMap.counts.countries", {
             count: model.coveredCountries,
             value: format(model.coveredCountries),

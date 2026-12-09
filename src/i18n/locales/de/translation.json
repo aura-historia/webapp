@@ -8284,20 +8284,26 @@
       },
       "mapLabelEmpty": "Weltkarte der Länder, die Aura Historia abdeckt",
       "countryLabel": {
-        "covered": "{{country}}: {{sources}} von geschätzt rund {{estimated}}",
+        "covered": {
+          "DEALER": "{{country}}: {{sources}} von geschätzt rund {{estimated}}",
+          "AUCTION_HOUSE": "{{country}}: {{sources}} von geschätzt rund {{estimated}}"
+        },
         "noEstimate": "{{country}}: {{sources}}, noch ohne Schätzung",
         "notCovered": "{{country}}: noch nicht erfasst"
       },
       "panel": {
         "kicker": {
-          "DEALER": "Händler in",
-          "AUCTION_HOUSE": "Auktionshäuser in"
+          "DEALER": "Händler",
+          "AUCTION_HOUSE": "Auktionshäuser"
         },
         "monitored": {
           "DEALER": "Erfasste Händler",
           "AUCTION_HOUSE": "Erfasste Auktionshäuser"
         },
-        "estimated": "Geschätzt infrage kommend",
+        "estimated": {
+          "DEALER": "Geschätzt infrage kommend",
+          "AUCTION_HOUSE": "Geschätzt infrage kommend"
+        },
         "estimateValue": "~{{value}}",
         "noEstimate": "Noch keine Schätzung",
         "share": {
@@ -8305,8 +8311,8 @@
           "AUCTION_HOUSE": "Rund {{percent}} der Auktionshäuser, die nach unserer Schätzung infrage kommen"
         },
         "show": {
-          "DEALER": "Händler in {{country}} anzeigen",
-          "AUCTION_HOUSE": "Auktionshäuser in {{country}} anzeigen"
+          "DEALER": "Händler anzeigen: {{country}}",
+          "AUCTION_HOUSE": "Auktionshäuser anzeigen: {{country}}"
         },
         "notListed": {
           "DEALER": "{{country}}: Noch ist kein Händler gelistet. Kennen Sie einen, den wir aufnehmen sollten?",
@@ -8331,6 +8337,10 @@
         "typeNotCovered": {
           "DEALER": "Aura Historia listet noch keine Händler.",
           "AUCTION_HOUSE": "Aura Historia erfasst noch keine Auktionshäuser. Händler sind in {{countries}} gelistet."
+        },
+        "shareBelowOne": {
+          "DEALER": "Weniger als {{percent}} der Händler, die nach unserer Schätzung infrage kommen",
+          "AUCTION_HOUSE": "Weniger als {{percent}} der Auktionshäuser, die nach unserer Schätzung infrage kommen"
         }
       },
       "legend": {

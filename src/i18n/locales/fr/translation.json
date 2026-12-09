@@ -8284,7 +8284,10 @@
       },
       "mapLabelEmpty": "Carte du monde des pays couverts par Aura Historia",
       "countryLabel": {
-        "covered": "{{country}} : {{sources}} sur environ {{estimated}} estimés",
+        "covered": {
+          "DEALER": "{{country}} : {{sources}} sur environ {{estimated}} estimés",
+          "AUCTION_HOUSE": "{{country}} : {{sources}} sur environ {{estimated}} estimées"
+        },
         "noEstimate": "{{country}} : {{sources}}, pas encore d’estimation",
         "notCovered": "{{country}} : pas encore couvert"
       },
@@ -8297,7 +8300,10 @@
           "DEALER": "Marchands suivis",
           "AUCTION_HOUSE": "Maisons de ventes suivies"
         },
-        "estimated": "Éligibles estimés",
+        "estimated": {
+          "DEALER": "Éligibles estimés",
+          "AUCTION_HOUSE": "Éligibles estimées"
+        },
         "estimateValue": "~{{value}}",
         "noEstimate": "Pas encore d’estimation",
         "share": {
@@ -8331,6 +8337,10 @@
         "typeNotCovered": {
           "DEALER": "Aura Historia ne référence encore aucun marchand.",
           "AUCTION_HOUSE": "Aura Historia n’indexe pas encore les maisons de ventes. Des marchands sont référencés dans {{countries}}."
+        },
+        "shareBelowOne": {
+          "DEALER": "Moins de {{percent}} des marchands que nous estimons éligibles",
+          "AUCTION_HOUSE": "Moins de {{percent}} des maisons de ventes que nous estimons éligibles"
         }
       },
       "legend": {

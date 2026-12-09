@@ -48,7 +48,12 @@ export function CoverageMapLegend({
             className="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0"
         >
             <li className={legendItemClass}>
-                <svg aria-hidden="true" width="18" height="12" className="shrink-0 rounded-xs">
+                <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="12"
+                    className="shrink-0 rounded-xs forced-color-adjust-none"
+                >
                     <defs>
                         <CoverageHatchPattern id={hatchId} />
                     </defs>
@@ -63,7 +68,7 @@ export function CoverageMapLegend({
                 </MonoLabel>
                 <span
                     aria-hidden="true"
-                    className="h-3 w-30 shrink-0 rounded-xs"
+                    className="h-3 w-30 shrink-0 rounded-xs forced-color-adjust-none"
                     style={{ background: COVERAGE_LEGEND_GRADIENT }}
                 />
                 <MonoLabel size="label" aria-hidden="true" className="text-ink-muted">
@@ -73,7 +78,7 @@ export function CoverageMapLegend({
             <li className={legendItemClass}>
                 <span
                     aria-hidden="true"
-                    className="h-3 w-4.5 shrink-0 rounded-xs bg-surface-raised shadow-[inset_0_0_0_1px_var(--ink-muted)]"
+                    className="h-3 w-4.5 shrink-0 rounded-xs border border-ink-muted bg-surface-raised"
                 />
                 {t("providerDirectory.coverageMap.legend.noEstimate")}
             </li>

@@ -8284,20 +8284,26 @@
       },
       "mapLabelEmpty": "Mapa del mundo de los países que cubre Aura Historia",
       "countryLabel": {
-        "covered": "{{country}}: {{sources}} de unos {{estimated}} estimados",
+        "covered": {
+          "DEALER": "{{country}}: {{sources}} de unos {{estimated}} estimados",
+          "AUCTION_HOUSE": "{{country}}: {{sources}} de unas {{estimated}} estimadas"
+        },
         "noEstimate": "{{country}}: {{sources}}, aún sin estimación",
         "notCovered": "{{country}}: aún no cubierto"
       },
       "panel": {
         "kicker": {
-          "DEALER": "Comerciantes en",
-          "AUCTION_HOUSE": "Casas de subastas en"
+          "DEALER": "Comerciantes",
+          "AUCTION_HOUSE": "Casas de subastas"
         },
         "monitored": {
           "DEALER": "Comerciantes seguidos",
           "AUCTION_HOUSE": "Casas de subastas seguidas"
         },
-        "estimated": "Elegibles estimados",
+        "estimated": {
+          "DEALER": "Elegibles estimados",
+          "AUCTION_HOUSE": "Elegibles estimadas"
+        },
         "estimateValue": "~{{value}}",
         "noEstimate": "Aún sin estimación",
         "share": {
@@ -8331,6 +8337,10 @@
         "typeNotCovered": {
           "DEALER": "Aura Historia aún no incluye comerciantes.",
           "AUCTION_HOUSE": "Aura Historia aún no indexa casas de subastas. Hay comerciantes en {{countries}}."
+        },
+        "shareBelowOne": {
+          "DEALER": "Menos del {{percent}} de los comerciantes que estimamos elegibles",
+          "AUCTION_HOUSE": "Menos del {{percent}} de las casas de subastas que estimamos elegibles"
         }
       },
       "legend": {

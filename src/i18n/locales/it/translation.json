@@ -8265,7 +8265,7 @@
         "africa": "Africa",
         "oceania": "Oceania"
       },
-      "asOf": "Aggiornato al {{date}}",
+      "asOf": "Aggiornamento: {{date}}",
       "counts": {
         "DEALER_one": "{{value}} commerciante",
         "DEALER_other": "{{value}} commercianti",
@@ -8284,7 +8284,10 @@
       },
       "mapLabelEmpty": "Mappa del mondo dei paesi coperti da Aura Historia",
       "countryLabel": {
-        "covered": "{{country}}: {{sources}} su circa {{estimated}} stimati",
+        "covered": {
+          "DEALER": "{{country}}: {{sources}} su circa {{estimated}} stimati",
+          "AUCTION_HOUSE": "{{country}}: {{sources}} su circa {{estimated}} stimate"
+        },
         "noEstimate": "{{country}}: {{sources}}, ancora senza stima",
         "notCovered": "{{country}}: non ancora coperto"
       },
@@ -8297,12 +8300,15 @@
           "DEALER": "Commercianti seguiti",
           "AUCTION_HOUSE": "Case d’asta seguite"
         },
-        "estimated": "Idonei stimati",
+        "estimated": {
+          "DEALER": "Idonei stimati",
+          "AUCTION_HOUSE": "Idonee stimate"
+        },
         "estimateValue": "~{{value}}",
         "noEstimate": "Ancora nessuna stima",
         "share": {
-          "DEALER": "Circa il {{percent}} dei commercianti che stimiamo idonei",
-          "AUCTION_HOUSE": "Circa il {{percent}} delle case d’asta che stimiamo idonee"
+          "DEALER": "{{percent}} circa dei commercianti che stimiamo idonei",
+          "AUCTION_HOUSE": "{{percent}} circa delle case d’asta che stimiamo idonee"
         },
         "show": {
           "DEALER": "Mostra i commercianti: {{country}}",
@@ -8331,6 +8337,10 @@
         "typeNotCovered": {
           "DEALER": "Aura Historia non elenca ancora alcun commerciante.",
           "AUCTION_HOUSE": "Aura Historia non indicizza ancora le case d’asta. I commercianti sono presenti in {{countries}}."
+        },
+        "shareBelowOne": {
+          "DEALER": "Meno dell’{{percent}} dei commercianti che stimiamo idonei",
+          "AUCTION_HOUSE": "Meno dell’{{percent}} delle case d’asta che stimiamo idonee"
         }
       },
       "legend": {
