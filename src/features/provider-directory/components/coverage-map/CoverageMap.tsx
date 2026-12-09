@@ -153,7 +153,9 @@ export function CoverageMap(props: CoverageMapProps) {
         <figure
             aria-hidden={teaser || undefined}
             className={cn(
-                "@container relative m-0 overflow-hidden rounded-figure bg-surface-raised text-ink shadow-ring",
+                "relative m-0 overflow-hidden rounded-figure bg-surface-raised text-ink shadow-ring",
+                // Only this container lets the panel float; `compact` keeps it under the map.
+                !compact && "@container/coverage",
                 className,
             )}
         >
@@ -219,11 +221,9 @@ export function CoverageMap(props: CoverageMapProps) {
                         aria-live="polite"
                         aria-atomic="true"
                         hidden={!(panelState && selectedPlace)}
-                        className={cn(
-                            "mx-4 mb-4 flex flex-col gap-3 rounded-panel bg-surface-raised p-5 shadow-menu",
-                            !compact &&
-                                "@min-[60rem]:absolute @min-[60rem]:bottom-5 @min-[60rem]:left-5 @min-[60rem]:m-0 @min-[60rem]:w-60",
-                        )}
+                        // Under the map: an inline row of the figure, behind a hairline. Floating
+                        // over a map at least 960px wide: the raised card of the design.
+                        className="flex flex-col gap-2 border-t border-line-subtle px-4 py-4 sm:px-6 @min-[60rem]/coverage:absolute @min-[60rem]/coverage:bottom-5 @min-[60rem]/coverage:left-5 @min-[60rem]/coverage:w-60 @min-[60rem]/coverage:gap-3 @min-[60rem]/coverage:rounded-panel @min-[60rem]/coverage:border-t-0 @min-[60rem]/coverage:bg-surface-raised @min-[60rem]/coverage:p-5 @min-[60rem]/coverage:shadow-menu"
                     >
                         {panelState && selectedPlace && (
                             <CoverageMapPanel

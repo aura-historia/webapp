@@ -46,15 +46,19 @@ export function CoverageMapPanel({
             <MonoLabel as="p" size="label" className="text-ink-muted">
                 {t(`providerDirectory.coverageMap.panel.kicker.${type}`)}
             </MonoLabel>
-            <h3 className="font-serif text-title-md font-normal">{countryName}</h3>
+            <h3 className="font-serif text-title-sm font-normal @min-[60rem]/coverage:text-title-md">
+                {countryName}
+            </h3>
             {state.kind === "covered" && (
                 <>
-                    <dl className="m-0 grid grid-cols-2 gap-3 border-t border-line-subtle pt-3">
+                    <dl className="m-0 grid max-w-sm grid-cols-2 gap-3 border-line-subtle @min-[60rem]/coverage:border-t @min-[60rem]/coverage:pt-3">
                         <div className="flex flex-col gap-0.5">
                             <dt className="text-meta text-ink-muted">
                                 {t(`providerDirectory.coverageMap.panel.monitored.${type}`)}
                             </dt>
-                            <dd className="m-0 font-serif text-stat">{format(state.monitored)}</dd>
+                            <dd className="m-0 font-serif text-title-sm @min-[60rem]/coverage:text-stat">
+                                {format(state.monitored)}
+                            </dd>
                         </div>
                         <div className="flex flex-col gap-0.5">
                             <dt className="text-meta text-ink-muted">
@@ -62,7 +66,7 @@ export function CoverageMapPanel({
                             </dt>
                             <dd
                                 className={cn(
-                                    "m-0 font-serif text-stat",
+                                    "m-0 font-serif text-title-sm @min-[60rem]/coverage:text-stat",
                                     state.estimated === undefined && "text-ink-muted",
                                 )}
                             >
@@ -77,7 +81,7 @@ export function CoverageMapPanel({
                     {state.share !== undefined && (
                         <div
                             aria-hidden="true"
-                            className="h-1.5 overflow-hidden rounded-pill bg-surface-sunken"
+                            className="h-1.5 w-full max-w-sm overflow-hidden rounded-pill bg-surface-sunken"
                         >
                             <div
                                 data-share-bar=""
@@ -93,7 +97,7 @@ export function CoverageMapPanel({
                     <a
                         href={countryHref}
                         onClick={onCountryLinkClick}
-                        className="focus-ring inline-flex min-h-11 items-center gap-1.5 border-t border-line-subtle text-body-sm font-medium transition-colors hover:text-brass-ink"
+                        className="focus-ring inline-flex min-h-11 items-center gap-1.5 border-line-subtle text-body-sm font-medium transition-colors hover:text-brass-ink @min-[60rem]/coverage:border-t"
                     >
                         {t(`providerDirectory.coverageMap.panel.show.${type}`, {
                             country: countryName,
@@ -104,7 +108,7 @@ export function CoverageMapPanel({
             )}
             {state.kind === "notCovered" && (
                 <>
-                    <p className="border-t border-line-subtle pt-3 text-body-sm text-ink-secondary">
+                    <p className="border-line-subtle text-body-sm text-ink-secondary @min-[60rem]/coverage:border-t @min-[60rem]/coverage:pt-3">
                         {t(`providerDirectory.coverageMap.panel.notListed.${type}`)}
                     </p>
                     {state.estimated !== undefined && (
@@ -131,7 +135,7 @@ export function CoverageMapPanel({
                 </>
             )}
             {state.kind === "typeNotCovered" && (
-                <p className="border-t border-line-subtle pt-3 text-body-sm text-ink-secondary">
+                <p className="border-line-subtle text-body-sm text-ink-secondary @min-[60rem]/coverage:border-t @min-[60rem]/coverage:pt-3">
                     {t(`providerDirectory.coverageMap.panel.typeNotCovered.${type}`, {
                         countries: t("providerDirectory.coverageMap.counts.countries", {
                             count: dealerCountries,
