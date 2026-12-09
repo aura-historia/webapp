@@ -111,14 +111,14 @@ describe("normalizeProviderDirectoryFilters", () => {
         ).toEqual({});
     });
 
-    it("keeps the place and the query text as given", () => {
+    it("keeps the place and trims and collapses the query text as the API does", () => {
         expect(
             normalizeProviderDirectoryFilters({
                 country: DE,
                 subdivision: DE_BY,
-                query: " Antik ",
+                query: " Alte \t Meister ",
             }),
-        ).toEqual({ country: DE, subdivision: DE_BY, query: " Antik " });
+        ).toEqual({ country: DE, subdivision: DE_BY, query: "Alte Meister" });
     });
 });
 
@@ -167,6 +167,19 @@ describe("providerDirectoryListQueryOptions", () => {
         expect(url.searchParams.get("query")).toBe("Antik");
         expect(url.searchParams.get("size")).toBe(String(PROVIDER_DIRECTORY_PAGE_SIZE));
         expect(url.searchParams.has("searchAfter")).toBe(false);
+    });
+
+    it("sends no credentials, so signed-in visitors get the shared public response", async () => {
+        client.setConfig({ auth: () => "signed-in-token" });
+        fetchMock.mockResolvedValueOnce(json(page([source], 1)));
+
+        try {
+            await queryClient.fetchInfiniteQuery(providerDirectoryListQueryOptions({}));
+        } finally {
+            client.setConfig({ auth: originalConfig.auth });
+        }
+
+        expect(fetchMock.mock.calls[0][0].headers.has("Authorization")).toBe(false);
     });
 
     it("maps pages for components and follows the opaque continuation", async () => {

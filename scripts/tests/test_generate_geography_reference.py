@@ -65,6 +65,12 @@ class GenerateGeographyReferenceTests(unittest.TestCase):
         self.assertEqual("grossbritannien", generator.slugify("Großbritannien", "de"))
         self.assertEqual("lodzkie", generator.slugify("Łódzkie", "en"))
         self.assertEqual("", generator.slugify("東京都", "en"))
+        self.assertEqual("us-virgin-islands", generator.slugify("U.S. Virgin Islands", "en"))
+        self.assertEqual("washington-dc", generator.slugify("Washington, D.C.", "de"))
+        self.assertEqual("st-pauls-bay", generator.slugify("St. Paul’s Bay", "en"))
+        self.assertEqual("hawkes-bay", generator.slugify("Hawke's Bay", "en"))
+        self.assertEqual("ras-al-chaima", generator.slugify("Ra’s al-Chaima", "de"))
+        self.assertEqual("valle-d-aosta", generator.slugify("Valle d’Aosta", "it"))
 
     def test_suffixes_every_colliding_slug_with_its_own_code(self):
         slugs = generator.unique_slugs(

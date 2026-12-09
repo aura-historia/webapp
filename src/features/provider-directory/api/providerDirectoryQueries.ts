@@ -41,8 +41,8 @@ export type ProviderDirectoryFilters = {
 
 /**
  * The canonical form of `filters`: types once each in a fixed order, no type filter when none or
- * every type is chosen, and no blank query. Equal directories therefore share one cache entry
- * and one request.
+ * every type is chosen, and the query trimmed with inner whitespace collapsed, none when blank.
+ * Equal directories therefore share one cache entry and one request.
  */
 export function normalizeProviderDirectoryFilters(
     filters: ProviderDirectoryFilters,
@@ -54,7 +54,9 @@ export function normalizeProviderDirectoryFilters(
     if (types.length > 0 && types.length < LISTING_SOURCE_TYPES.length) normalized.types = types;
     if (filters.country) normalized.country = filters.country;
     if (filters.subdivision) normalized.subdivision = filters.subdivision;
-    if (filters.query?.trim()) normalized.query = filters.query;
+    // The API trims and collapses whitespace itself; so `Antik ` shares the entry of `Antik`.
+    const query = filters.query?.trim().replace(/\s+/gu, " ");
+    if (query) normalized.query = query;
     return normalized;
 }
 
@@ -109,6 +111,9 @@ export function providerDirectoryListQueryOptions(filters: ProviderDirectoryFilt
         queryKey: providerDirectoryQueryKeys.list(filters),
         queryFn: async ({ pageParam, signal }) => {
             const { data } = await searchPublicListingSources({
+                // Anonymous even for signed-in visitors: a bearer makes the response private and
+                // uncached, a stale one turns it into a 401, and it never widens the public list.
+                security: [],
                 query: buildDirectorySearchQuery(filters, pageParam),
                 signal,
                 throwOnError: true,

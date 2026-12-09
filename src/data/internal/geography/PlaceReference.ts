@@ -53,8 +53,8 @@ export function placeLanguage(language: string): PlaceLanguage {
  * URL slugs of countries and subdivisions in one language, generated from the names that
  * language shows (`/en/…/germany/bavaria`, `/de/…/deutschland/bayern`). A country slug is unique
  * among countries and a subdivision slug among the subdivisions of its country; names that slug
- * alike carry their lowercase code as a suffix (`madrid-m`). Lookups are exact: a slug is never
- * case-folded, trimmed or matched in another language.
+ * alike carry their lowercase code as a suffix (`la-rioja-ri`). Lookups are exact: a slug is
+ * never case-folded, trimmed or matched in another language.
  */
 export type PlaceSlugs = {
     readonly language: PlaceLanguage;

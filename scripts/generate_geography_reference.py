@@ -128,8 +128,17 @@ def country_names(records: dict, cldr_countries: dict, language: str) -> dict[st
     }
 
 
+# Abbreviations of single letters (`U.S.`, `D.C.`) and possessive or glottal apostrophes before a
+# final `s` (`Hawke’s Bay`, `Ra’s al Khaimah`) stay in their word; elisions keep their hyphen
+# (`Côte d’Ivoire` → `cote-d-ivoire`).
+SLUG_ABBREVIATION = re.compile(r"\b(?:[^\W\d_]\.){2,}")
+SLUG_POSSESSIVE = re.compile(r"(?<=[^\W\d_])['’ʼ](?=s\b)")
+
+
 def slugify(name: str, language: str) -> str:
     """Lowercase ASCII words joined by hyphens: `Côte d’Ivoire` → `cote-d-ivoire`."""
+    name = SLUG_ABBREVIATION.sub(lambda match: match.group(0).replace(".", ""), name)
+    name = SLUG_POSSESSIVE.sub("", name)
     lowered = unicodedata.normalize("NFC", name.lower()).translate(SLUG_UMLAUTS.get(language, {}))
     letters = unicodedata.normalize("NFKD", lowered.translate(SLUG_LETTERS))
     ascii_name = "".join(char for char in letters if not unicodedata.combining(char))

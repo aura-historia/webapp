@@ -1130,10 +1130,11 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
   hash-checked), CLDR's default name except the short forms of Hong Kong and Macao, else English,
   else the release's name. `placeSlugs.<language>.gen.ts` maps each country code and each
   subdivision code to a slug of the name that language shows (lowercase ASCII words joined by
-  hyphens; German spells umlauts `ae`, `oe`, `ue`, other languages drop accents). A slug is unique
-  among countries, and among the subdivisions of its country; names that slug alike all take their
-  own lowercase code as a suffix (`madrid-m`, `madrid-md`) and a name without ASCII letters becomes
-  its code. The generator fails when slugs stay ambiguous; the script tests and
+  hyphens; German spells umlauts `ae`, `oe`, `ue`, other languages drop accents; letter
+  abbreviations and possessives stay one word, `washington-dc`, `hawkes-bay`, while elisions keep
+  their hyphen, `cote-d-ivoire`). A slug is unique among countries, and among the subdivisions of
+  its country; names that slug alike all take their own lowercase code as a suffix
+  (`la-rioja-lo`, `la-rioja-ri`) and a name without ASCII letters becomes its code. The generator fails when slugs stay ambiguous; the script tests and
   `PlaceReference.test.ts` check uniqueness and the round trip in every language.
   `loadPlaceSlugs` (`src/data/internal/geography/PlaceReference.ts`) resolves a slug exactly, in
   its own language only (a subdivision only within its country); another language's slug or a
@@ -1245,9 +1246,12 @@ layer ([#1474](https://github.com/aura-historia/webapp/issues/1474)).
   `select` maps them, so a coverage snapshot that fails its checks is the query's error, and a
   loader that needs mapped data maps the body itself. Filters are normalized before they become
   the key and the request (types once each in a fixed order, no type filter for none or all types,
-  no blank query), so equal directories share one entry. Pages hold
-  `PROVIDER_DIRECTORY_PAGE_SIZE` sources; the continuation is opaque and bound to the filters.
-  Both responses are anonymous and edge-cached for five minutes, which is their `staleTime`.
+  the query trimmed with whitespace collapsed as the API does), so equal directories share one
+  entry. Pages hold `PROVIDER_DIRECTORY_PAGE_SIZE` sources; the continuation is opaque and bound
+  to the filters.
+  Both requests are anonymous, also for signed-in visitors (the list passes `security: []`, since
+  the generated operation would attach the bearer and so make the response private), and are
+  edge-cached for five minutes, which is their `staleTime`.
 
 ### Shipping
 
