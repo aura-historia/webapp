@@ -4,3 +4,8 @@ version = 1
 path = "subdivisions/*.xml"
 SPDX-FileCopyrightText = "1991-2024 Unicode, Inc."
 SPDX-License-Identifier = "Unicode-3.0"
+
+[[annotations]]
+path = "territories/*.json"
+SPDX-FileCopyrightText = "1991-2024 Unicode, Inc."
+SPDX-License-Identifier = "Unicode-3.0"

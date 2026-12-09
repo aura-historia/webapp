@@ -1,5 +1,6 @@
 import importlib.util
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import unittest
@@ -14,7 +15,9 @@ module_spec.loader.exec_module(generator)
 
 class GenerateGeographyReferenceTests(unittest.TestCase):
     def test_generated_tables_are_current(self):
-        files = generator.render_all(generator.load_records(), generator.load_cldr_names())
+        files = generator.render_all(
+            generator.load_records(), generator.load_cldr_names(), generator.load_cldr_country_names()
+        )
         for path, expected in files.items():
             self.assertEqual(expected, path.read_text(encoding="utf-8"), path.name)
 
@@ -34,6 +37,86 @@ class GenerateGeographyReferenceTests(unittest.TestCase):
         self.assertEqual("Bayern", names["DE-BY"])
         self.assertEqual("Tuscany", names["IT-52"])
         self.assertEqual("Noord-Holland", names["NL-NH"])
+
+    def test_names_every_country_in_every_language(self):
+        records = generator.load_records()
+        cldr_countries = generator.load_cldr_country_names()
+        codes = {row["alpha_2"] for row in records["1"]}
+        for language in generator.LANGUAGES:
+            names = generator.country_names(records, cldr_countries, language)
+            self.assertEqual(codes, set(names), language)
+            self.assertTrue(all(name.strip() for name in names.values()), language)
+        self.assertEqual("Deutschland", generator.country_names(records, cldr_countries, "de")["DE"])
+        self.assertEqual("Hongkong", generator.country_names(records, cldr_countries, "de")["HK"])
+
+    def test_names_countries_in_the_language_then_english_then_by_the_release(self):
+        records = generator.load_records()
+        names = generator.country_names(records, {"de": {"DE": "Deutschland"}, "en": {"FR": "France"}}, "de")
+        self.assertEqual("Deutschland", names["DE"])
+        self.assertEqual("France", names["FR"])
+        self.assertEqual("Italy", names["IT"])
+
+    def test_slugifies_names_to_lowercase_ascii_words(self):
+        self.assertEqual("bayern", generator.slugify("Bayern", "de"))
+        self.assertEqual("baden-wuerttemberg", generator.slugify("Baden-Württemberg", "de"))
+        self.assertEqual("baden-wurttemberg", generator.slugify("Baden-Württemberg", "en"))
+        self.assertEqual("cote-d-ivoire", generator.slugify("Côte d’Ivoire", "fr"))
+        self.assertEqual("st-kitts-nevis", generator.slugify("St. Kitts & Nevis", "en"))
+        self.assertEqual("grossbritannien", generator.slugify("Großbritannien", "de"))
+        self.assertEqual("lodzkie", generator.slugify("Łódzkie", "en"))
+        self.assertEqual("", generator.slugify("東京都", "en"))
+        self.assertEqual("us-virgin-islands", generator.slugify("U.S. Virgin Islands", "en"))
+        self.assertEqual("washington-dc", generator.slugify("Washington, D.C.", "de"))
+        self.assertEqual("st-pauls-bay", generator.slugify("St. Paul’s Bay", "en"))
+        self.assertEqual("hawkes-bay", generator.slugify("Hawke's Bay", "en"))
+        self.assertEqual("ras-al-chaima", generator.slugify("Ra’s al-Chaima", "de"))
+        self.assertEqual("valle-d-aosta", generator.slugify("Valle d’Aosta", "it"))
+
+    def test_suffixes_every_colliding_slug_with_its_own_code(self):
+        slugs = generator.unique_slugs(
+            {"ES-M": "Madrid", "ES-MD": "Madrid", "ES-B": "Barcelona", "ES-X": "東京"},
+            "en",
+            lambda code: code[3:].lower(),
+        )
+        self.assertEqual(
+            {"ES-M": "madrid-m", "ES-MD": "madrid-md", "ES-B": "barcelona", "ES-X": "x"}, slugs
+        )
+
+    def test_rejects_slugs_that_stay_ambiguous(self):
+        with self.assertRaises(ValueError):
+            generator.unique_slugs({"AA": "Ab", "AB": "Ab", "AC": "Ab-ab"}, "en", lambda code: code.lower())
+
+    def test_place_slugs_are_unique_url_segments_in_every_language(self):
+        records = generator.load_records()
+        cldr = generator.load_cldr_names()
+        cldr_countries = generator.load_cldr_country_names()
+        segment = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+        for language in generator.LANGUAGES:
+            countries, subdivisions = generator.place_slugs(
+                generator.country_names(records, cldr_countries, language),
+                generator.subdivision_names(records, cldr, language),
+                language,
+            )
+            self.assertEqual({row["alpha_2"] for row in records["1"]}, set(countries), language)
+            self.assertEqual({row["code"] for row in records["2"]}, set(subdivisions), language)
+            self.assertEqual(len(countries), len(set(countries.values())), language)
+            by_country = {}
+            for code, slug in subdivisions.items():
+                by_country.setdefault(code[:2], []).append(slug)
+            for country, slugs in by_country.items():
+                self.assertEqual(len(slugs), len(set(slugs)), f"{language} {country}")
+            for slug in [*countries.values(), *subdivisions.values()]:
+                self.assertTrue(segment.fullmatch(slug), f"{language} {slug}")
+
+    def test_rejects_a_changed_cldr_territory_release(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory)
+            for language in generator.CLDR_TERRITORY_HASHES:
+                shutil.copy(generator.CLDR_TERRITORY_SOURCE / f"{language}.json", source)
+            with (source / "de.json").open("a", encoding="utf-8") as file:
+                file.write("\n")
+            with self.assertRaises(ValueError):
+                generator.load_cldr_country_names(source)
 
     def test_cleans_cldr_markers_and_sentence_case(self):
         self.assertEqual("Savanes", generator.clean_cldr_name("Savanes²"))
@@ -58,6 +141,9 @@ class GenerateGeographyReferenceTests(unittest.TestCase):
         self.assertTrue((generator.SOURCE / "LGPL-2.1-or-later.txt").is_file())
         names = (generator.OUTPUT_DIR / "subdivisionNames.en.gen.ts").read_text(encoding="utf-8")
         self.assertIn("SPDX-License-Identifier: Unicode-3.0 AND LGPL-2.1-or-later", names)
+        for table in ("countryNames.en.gen.ts", "placeSlugs.en.gen.ts"):
+            content = (generator.OUTPUT_DIR / table).read_text(encoding="utf-8")
+            self.assertIn("SPDX-License-Identifier: Unicode-3.0 AND LGPL-2.1-or-later", content)
         self.assertTrue((generator.CLDR_SOURCE.parent / "Unicode-3.0.txt").is_file())
 
     def test_rejects_a_changed_source_release(self):

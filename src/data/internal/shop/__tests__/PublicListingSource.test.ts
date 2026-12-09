@@ -1,6 +1,10 @@
 import type { PublicListingSourceData } from "@/client";
 import { describe, expect, it } from "vitest";
-import { mapPublicListingSource } from "../PublicListingSource.ts";
+import {
+    InvalidPublicListingSourcePageError,
+    mapPublicListingSource,
+    mapPublicListingSourcePage,
+} from "../PublicListingSource.ts";
 
 const base: PublicListingSourceData = {
     listingSourceId: "ls_01TESTSOURCE",
@@ -16,6 +20,7 @@ describe("mapPublicListingSource", () => {
             listingSourceId: "ls_01TESTSOURCE",
             slugId: "antique-store",
             name: "Antique Store",
+            type: "DEALER",
             operatorName: "Antique Operator",
             partner: false,
             image: "https://example.com/logo.png",
@@ -64,5 +69,74 @@ describe("mapPublicListingSource", () => {
 
         expect(source.url).toBeUndefined();
         expect(source.viewLink).toBeUndefined();
+    });
+
+    it("maps the type and the place where the source is located", () => {
+        const source = mapPublicListingSource({
+            ...base,
+            type: "AUCTION_HOUSE",
+            country: "DE",
+            subdivision: "DE-BY",
+        });
+
+        expect(source).toMatchObject({
+            type: "AUCTION_HOUSE",
+            country: "DE",
+            subdivision: "DE-BY",
+        });
+    });
+
+    it("keeps a subdivision whose country is unknown", () => {
+        const source = mapPublicListingSource({ ...base, subdivision: "DE-BY" });
+
+        expect(source.country).toBeUndefined();
+        expect(source.subdivision).toBe("DE-BY");
+    });
+
+    it("omits a type, country or subdivision it does not recognise instead of coercing it", () => {
+        const source = mapPublicListingSource({
+            ...base,
+            type: "GALLERY" as PublicListingSourceData["type"],
+            country: "de",
+            subdivision: "BY",
+        });
+
+        expect(source.type).toBeUndefined();
+        expect(source.country).toBeUndefined();
+        expect(source.subdivision).toBeUndefined();
+    });
+
+    it("drops a subdivision that belongs to another country than the one sent", () => {
+        const source = mapPublicListingSource({ ...base, country: "AT", subdivision: "DE-BY" });
+
+        expect(source.country).toBe("AT");
+        expect(source.subdivision).toBeUndefined();
+    });
+});
+
+describe("mapPublicListingSourcePage", () => {
+    it("maps the items, the total of every page and the continuation", () => {
+        const page = mapPublicListingSourcePage({
+            items: [base],
+            size: 1,
+            total: 42,
+            searchAfter: "opaque",
+        });
+
+        expect(page.sources.map((source) => source.slugId)).toEqual(["antique-store"]);
+        expect(page.total).toBe(42);
+        expect(page.searchAfter).toBe("opaque");
+    });
+
+    it("has no continuation on the last page", () => {
+        expect(mapPublicListingSourcePage({ items: [], size: 0, total: 0 }).searchAfter).toBe(
+            undefined,
+        );
+    });
+
+    it.each([-1, 1.5, Number.NaN, undefined])("rejects the total %s", (total) => {
+        expect(() =>
+            mapPublicListingSourcePage({ items: [], size: 0, total: total as number }),
+        ).toThrow(InvalidPublicListingSourcePageError);
     });
 });

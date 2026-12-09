@@ -13,3 +13,8 @@ export const LISTING_SOURCE_TYPES = [
 ] as const satisfies readonly ListingSourceTypeData[];
 
 export type ListingSourceType = (typeof LISTING_SOURCE_TYPES)[number];
+
+/** A type of the closed set, or `undefined` for any other value, which is never coerced. */
+export function parseListingSourceType(value: unknown): ListingSourceType | undefined {
+    return LISTING_SOURCE_TYPES.find((type) => type === value);
+}

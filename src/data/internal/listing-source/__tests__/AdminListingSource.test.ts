@@ -160,6 +160,7 @@ describe("admin ListingSource mapping and request builders", () => {
             listingSourceId: "ls_public",
             slugId: "public-source",
             name: "Public Source",
+            type: "DEALER",
             operatorName: "Public Operator",
             partner: false,
             image: "https://public.example/image.jpg",
