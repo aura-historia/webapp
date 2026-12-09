@@ -1,35 +1,13 @@
-import { useNavigate } from "@tanstack/react-router";
 import { type MouseEvent, useCallback, useEffect, useRef, useState } from "react";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import type { CountryAction } from "@/features/provider-directory/components/coverage-map/CoverageCountryLayer.tsx";
+import { useRouterClick } from "@/features/provider-directory/hooks/useRouterClick.ts";
 
 /**
  * How long the mouse rests on a country before the panel shows it, so that crossing countries
  * on the way to the panel's link does not replace the country the reader chose.
  */
 export const COVERAGE_HOVER_DELAY_MS = 120;
-
-/** Sends an unmodified primary click through the router; others keep the browser's behaviour. */
-function useRouterClick() {
-    const navigate = useNavigate();
-    return useCallback(
-        (event: MouseEvent<Element>, href: string) => {
-            if (
-                event.defaultPrevented ||
-                event.button !== 0 ||
-                event.metaKey ||
-                event.ctrlKey ||
-                event.shiftKey ||
-                event.altKey
-            ) {
-                return;
-            }
-            event.preventDefault();
-            void navigate({ href });
-        },
-        [navigate],
-    );
-}
 
 type Press = {
     readonly country: CountryCode;

@@ -97,7 +97,7 @@ describe("ShopSearchResults", () => {
     it("shows six card skeletons and a status label while loading", () => {
         setShopSearchMock({ isPending: true });
         renderWithQueryClient(<ShopSearchResults searchFilters={{ q: "galerie" }} />);
-        expect(screen.getAllByTestId("shop-result-skeleton")).toHaveLength(6);
+        expect(screen.getAllByTestId("provider-card-skeleton")).toHaveLength(6);
         const status = screen.getByRole("status");
         expect(status.tagName).toBe("OUTPUT");
         expect(status).toHaveAttribute("aria-busy", "true");
@@ -138,7 +138,7 @@ describe("ShopSearchResults", () => {
     it("renders one card per provider and the website link only when a view link exists", () => {
         setShopSearchMock({ sources: TWO_SHOPS });
         renderWithQueryClient(<ShopSearchResults searchFilters={{ q: "" }} />);
-        const cards = screen.getAllByTestId("shop-result-card");
+        const cards = screen.getAllByTestId("provider-card");
         expect(cards).toHaveLength(2);
         expect(cards[0]).toHaveTextContent("Galerie Lenôtre");
         expect(
@@ -177,7 +177,7 @@ describe("ShopSearchResults", () => {
             fetchNextPage,
         });
         renderWithQueryClient(<ShopSearchResults searchFilters={{ q: "" }} />);
-        expect(screen.getAllByTestId("shop-result-card")).toHaveLength(2);
+        expect(screen.getAllByTestId("provider-card")).toHaveLength(2);
         expect(screen.getByRole("alert")).toHaveTextContent(
             "Weitere Anbieter konnten nicht geladen werden.",
         );

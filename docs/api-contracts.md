@@ -1261,7 +1261,9 @@ layer ([#1474](https://github.com/aura-historia/webapp/issues/1474)).
   the key and the request (types once each in a fixed order, no type filter for none or all types,
   the query trimmed with whitespace collapsed as the API does), so equal directories share one
   entry. Pages hold `PROVIDER_DIRECTORY_PAGE_SIZE` sources; the continuation is opaque and bound
-  to the filters.
+  to the filters. `providerDirectoryListQueryOptions(filters, startAfter)` can start after a
+  continuation, for a page reached through the directory's crawlable `?after=` link; the start is
+  part of the key.
   Both requests are anonymous, also for signed-in visitors (the list passes `security: []`, since
   the generated operation would attach the bearer and so make the response private), and are
   edge-cached for five minutes, which is their `staleTime`.

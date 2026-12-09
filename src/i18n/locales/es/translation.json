@@ -75,6 +75,10 @@
       "title": "Buscar tiendas | Aura Historia",
       "description": "Descubre tiendas, casas de subastas y distribuidores de confianza en Aura Historia."
     },
+    "providers": {
+      "title": "Directorio de proveedores: comerciantes por país | Aura Historia",
+      "description": "Todos los comerciantes que sigue Aura Historia, país por país: el mapa de cobertura, los comerciantes de cada país y una búsqueda por nombre."
+    },
     "searchFilters": {
       "title": "Mis Filtros de Búsqueda | Aura Historia"
     },
@@ -258,6 +262,7 @@
     "tagline": "El mercado mundial de arte y antigüedades, en una sola búsqueda.",
     "socialNavigation": "Redes sociales",
     "aiAgents": "Agentes de IA",
+    "providerDirectory": "Directorio de proveedores",
     "press": "Prensa y marca"
   },
   "aboutPage": {
@@ -8349,6 +8354,99 @@
       "footnote": {
         "DEALER": "Solo se cuentan los comerciantes cuyos anuncios seguimos actualmente",
         "AUCTION_HOUSE": "Solo se cuentan las casas de subastas cuyos anuncios seguimos actualmente"
+      }
+    },
+    "page": {
+      "eyebrow": "Directorio de proveedores",
+      "title": "Cada comerciante que consultamos, <em>país por país.</em>",
+      "lead": "Aura Historia sigue el catálogo en línea de {{dealers}} en {{countries}}, y la lista crece a medida que añadimos más.",
+      "leadMore": "Abra un país para ver quién figura en él o busque un comerciante por su nombre.",
+      "leadFallback": "Aura Historia sigue el catálogo en línea de comerciantes país por país, y la lista crece a medida que añadimos más.",
+      "figures": {
+        "dealers": "Comerciantes seguidos",
+        "dealersShort": "Seguidos",
+        "countries": "Países",
+        "auctionHouses": "Casas de subastas seguidas",
+        "auctionHousesNone": "Casas de subastas · aún no incluidas",
+        "auctionHousesShort": "Casas de subastas"
+      },
+      "asOf": "Cifras a {{date}}. Se cuentan los comerciantes que sigue Aura Historia, también los que ahora no tienen objetos en línea, por lo que la cifra puede ser mayor que la de comerciantes con objetos indexados en la página de inicio.",
+      "map": {
+        "title": "Dónde <em>buscamos.</em>",
+        "intro": "Cada país se colorea según cuántos de sus comerciantes elegibles estimados seguimos. Señale un país o desplácese hasta él con el teclado para ver sus cifras.",
+        "typeLabel": "Tipo de proveedor",
+        "types": {
+          "DEALER": "Comerciantes",
+          "AUCTION_HOUSE": "Casas de subastas"
+        },
+        "typeNotCovered": {
+          "DEALER": {
+            "title": "Aún no se incluyen comerciantes.",
+            "text": "Este mapa los mostrará a medida que se añadan."
+          },
+          "AUCTION_HOUSE": {
+            "title": "Aún no se incluyen casas de subastas.",
+            "text": "Aura Historia indexa hoy comerciantes. Las casas de subastas y sus catálogos llegarán después; este mapa las mostrará a medida que se añadan."
+          }
+        },
+        "showDealers": "Ver comerciantes"
+      },
+      "countries": {
+        "title": {
+          "DEALER": "Comerciantes por <em>país.</em>",
+          "AUCTION_HOUSE": "Casas de subastas por <em>país.</em>"
+        },
+        "meta": {
+          "DEALER": "{{countries}} · primero los que tienen más comerciantes · con nuestra estimación de comerciantes elegibles",
+          "AUCTION_HOUSE": "{{countries}} · primero los que tienen más casas de subastas · con nuestra estimación de casas de subastas elegibles"
+        },
+        "count_one": "{{value}} país",
+        "count_other": "{{value}} países",
+        "estimate": "~{{value}} est.",
+        "noEstimate": "Sin estimación",
+        "showAll_one": "Ver los {{value}} países",
+        "showAll_other": "Ver los {{value}} países",
+        "note": {
+          "DEALER": "Solo figuran los comerciantes cuyos anuncios seguimos actualmente. Cada uno cuenta una vez, en el país donde está ubicado.",
+          "AUCTION_HOUSE": "Solo figuran las casas de subastas cuyos anuncios seguimos actualmente. Cada una cuenta una vez, en el país donde está ubicada."
+        },
+        "error": {
+          "title": "No se pudieron cargar las <em>cifras.</em>",
+          "text": "Vuelva a intentarlo en un momento. Más abajo puede seguir buscando comerciantes por nombre."
+        }
+      },
+      "find": {
+        "title": "Buscar un <em>comerciante.</em>",
+        "intro": "Busque por nombre para comprobar si un comerciante figura en el directorio. Cada comerciante tiene su propia página con los objetos que hemos encontrado.",
+        "nameLabel": "Nombre del comerciante",
+        "namePlaceholder": "Por ejemplo, Galerie Meyer",
+        "countryLabel": "País",
+        "allCountries": "Todos los países",
+        "location": "{{region}}, {{country}}",
+        "results_one": "{{value}} comerciante encontrado",
+        "results_other": "{{value}} comerciantes encontrados",
+        "showMore": "Ver más comerciantes",
+        "noMatch": {
+          "title": "Ningún comerciante <em>coincide.</em>",
+          "text": "Ningún nombre de comerciante contiene «{{query}}». Puede que aún no figure.",
+          "textCountry": "Aún no figura ningún comerciante de este país: {{country}}.",
+          "action": "Sugerir este comerciante"
+        },
+        "error": {
+          "title": "No se pudo cargar el <em>directorio.</em>",
+          "text": "Vuelva a intentarlo en un momento."
+        }
+      },
+      "missing": {
+        "title": "¿Falta algún <em>comerciante?</em>",
+        "text": "Aún no figuran todos los comerciantes. Indíquenos uno cuyos objetos le gustaría encontrar aquí, o solicite ser socio si se trata de su propio negocio.",
+        "suggest": "Sugerir un comerciante",
+        "apply": "Solicitar ser socio",
+        "writeTo": "O escriba a {{email}}"
+      },
+      "suggestion": {
+        "subject": "Sugerencia de comerciante",
+        "body": "Nombre del comerciante: {{name}}\nSitio web: \nPaís: {{country}}"
       }
     }
   }

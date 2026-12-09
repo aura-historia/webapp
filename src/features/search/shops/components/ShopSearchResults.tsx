@@ -7,9 +7,9 @@ import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { RESULT_GRID_CLASS } from "@/features/search/products/components/SearchResults.tsx";
 import { useShopSearch } from "@/features/search/shops/api/useShopSearch.ts";
 import {
-    ShopResultCard,
-    ShopResultCardSkeleton,
-} from "@/features/search/shops/components/ShopResultCard.tsx";
+    ProviderCard,
+    ProviderCardSkeleton,
+} from "@/features/provider-directory/components/ProviderCard.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll.ts";
 import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
@@ -55,7 +55,7 @@ export function ShopSearchResults({ searchFilters }: ShopSearchResultsProps) {
             <output className={RESULT_GRID_CLASS} aria-busy="true">
                 <span className="sr-only">{t("search.providers.loading")}</span>
                 {SKELETON_IDS.map((id) => (
-                    <ShopResultCardSkeleton key={id} />
+                    <ProviderCardSkeleton key={id} />
                 ))}
             </output>
         );
@@ -126,7 +126,7 @@ export function ShopSearchResults({ searchFilters }: ShopSearchResultsProps) {
         <div>
             <div className={RESULT_GRID_CLASS}>
                 {allSources.map((source) => (
-                    <ShopResultCard key={source.listingSourceId} shop={source} />
+                    <ProviderCard key={source.listingSourceId} shop={source} />
                 ))}
             </div>
 

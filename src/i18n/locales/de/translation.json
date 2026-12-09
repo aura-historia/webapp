@@ -75,6 +75,10 @@
       "title": "Shops suchen | Aura Historia",
       "description": "Entdecken Sie vertrauenswürdige Shops, Auktionshäuser und Händler auf Aura Historia."
     },
+    "providers": {
+      "title": "Anbieterverzeichnis: Händler nach Land | Aura Historia",
+      "description": "Alle Händler, die Aura Historia erfasst, Land für Land: die Abdeckungskarte, die Händler jedes Landes und eine Suche nach Namen."
+    },
     "searchFilters": {
       "title": "Meine Suchaufträge | Aura Historia"
     },
@@ -258,6 +262,7 @@
     "tagline": "Der globale Kunst- und Antiquitätenmarkt in einer einzigen Suche.",
     "socialNavigation": "Soziale Medien",
     "aiAgents": "KI-Assistenten",
+    "providerDirectory": "Anbieterverzeichnis",
     "press": "Presse & Marke"
   },
   "aboutPage": {
@@ -8349,6 +8354,99 @@
       "footnote": {
         "DEALER": "Gezählt werden nur Händler, deren Angebote wir derzeit erfassen",
         "AUCTION_HOUSE": "Gezählt werden nur Auktionshäuser, deren Angebote wir derzeit erfassen"
+      }
+    },
+    "page": {
+      "eyebrow": "Anbieterverzeichnis",
+      "title": "Jeder Händler, den wir durchsuchen, <em>Land für Land.</em>",
+      "lead": "Aura Historia erfasst das Online-Angebot von {{dealers}} in {{countries}}, und es kommen laufend weitere hinzu.",
+      "leadMore": "Öffnen Sie ein Land, um zu sehen, wer dort gelistet ist, oder finden Sie einen Händler nach Namen.",
+      "leadFallback": "Aura Historia erfasst das Online-Angebot von Händlern Land für Land, und es kommen laufend weitere hinzu.",
+      "figures": {
+        "dealers": "Erfasste Händler",
+        "dealersShort": "Erfasst",
+        "countries": "Länder",
+        "auctionHouses": "Erfasste Auktionshäuser",
+        "auctionHousesNone": "Auktionshäuser · noch nicht erfasst",
+        "auctionHousesShort": "Auktionshäuser"
+      },
+      "asOf": "Zahlen vom {{date}}. Gezählt sind die Händler, die Aura Historia erfasst, auch solche, die gerade keine Objekte online haben. Die Zahl kann daher höher sein als die der Händler mit indexierten Objekten auf der Startseite.",
+      "map": {
+        "title": "Wo wir <em>suchen.</em>",
+        "intro": "Jedes Land ist danach eingefärbt, wie viele seiner geschätzt infrage kommenden Händler wir erfassen. Zeigen Sie auf ein Land oder wählen Sie es mit der Tastatur an, um seine Zahlen zu sehen.",
+        "typeLabel": "Art des Anbieters",
+        "types": {
+          "DEALER": "Händler",
+          "AUCTION_HOUSE": "Auktionshäuser"
+        },
+        "typeNotCovered": {
+          "DEALER": {
+            "title": "Händler sind noch nicht erfasst.",
+            "text": "Diese Karte zeigt sie, sobald sie hinzukommen."
+          },
+          "AUCTION_HOUSE": {
+            "title": "Auktionshäuser sind noch nicht erfasst.",
+            "text": "Aura Historia indexiert heute Händler. Auktionshäuser und ihre Kataloge folgen; diese Karte zeigt sie, sobald sie hinzukommen."
+          }
+        },
+        "showDealers": "Händler anzeigen"
+      },
+      "countries": {
+        "title": {
+          "DEALER": "Händler nach <em>Land.</em>",
+          "AUCTION_HOUSE": "Auktionshäuser nach <em>Land.</em>"
+        },
+        "meta": {
+          "DEALER": "{{countries}} · die meisten Händler zuerst · mit unserer Schätzung infrage kommender Händler",
+          "AUCTION_HOUSE": "{{countries}} · die meisten Auktionshäuser zuerst · mit unserer Schätzung infrage kommender Auktionshäuser"
+        },
+        "count_one": "{{value}} Land",
+        "count_other": "{{value}} Länder",
+        "estimate": "ca. {{value}} geschätzt",
+        "noEstimate": "Keine Schätzung",
+        "showAll_one": "Alle {{value}} Länder anzeigen",
+        "showAll_other": "Alle {{value}} Länder anzeigen",
+        "note": {
+          "DEALER": "Gelistet sind nur Händler, deren Angebote wir derzeit erfassen. Jeder zählt einmal, in dem Land, in dem er ansässig ist.",
+          "AUCTION_HOUSE": "Gelistet sind nur Auktionshäuser, deren Angebote wir derzeit erfassen. Jedes zählt einmal, in dem Land, in dem es ansässig ist."
+        },
+        "error": {
+          "title": "Die Zahlen konnten nicht geladen <em>werden.</em>",
+          "text": "Bitte versuchen Sie es gleich noch einmal. Händler nach Namen finden Sie weiterhin unten."
+        }
+      },
+      "find": {
+        "title": "Einen Händler <em>finden.</em>",
+        "intro": "Suchen Sie nach Namen, um zu prüfen, ob ein Händler gelistet ist. Jeder gelistete Händler hat eine eigene Seite mit den Objekten, die wir gefunden haben.",
+        "nameLabel": "Name des Händlers",
+        "namePlaceholder": "Zum Beispiel Galerie Meyer",
+        "countryLabel": "Land",
+        "allCountries": "Alle Länder",
+        "location": "{{region}}, {{country}}",
+        "results_one": "{{value}} Händler gefunden",
+        "results_other": "{{value}} Händler gefunden",
+        "showMore": "Weitere Händler anzeigen",
+        "noMatch": {
+          "title": "Kein gelisteter Händler <em>passt.</em>",
+          "text": "Kein Händlername enthält „{{query}}“. Vielleicht ist er noch nicht gelistet.",
+          "textCountry": "Für dieses Land ist noch kein Händler gelistet: {{country}}.",
+          "action": "Diesen Händler vorschlagen"
+        },
+        "error": {
+          "title": "Das Verzeichnis konnte nicht geladen <em>werden.</em>",
+          "text": "Bitte versuchen Sie es gleich noch einmal."
+        }
+      },
+      "missing": {
+        "title": "Fehlt ein <em>Händler?</em>",
+        "text": "Noch ist nicht jeder Händler gelistet. Nennen Sie uns einen, dessen Objekte Sie hier finden möchten, oder bewerben Sie sich als Partner, wenn es Ihr eigenes Geschäft ist.",
+        "suggest": "Händler vorschlagen",
+        "apply": "Als Partner bewerben",
+        "writeTo": "Oder schreiben Sie an {{email}}"
+      },
+      "suggestion": {
+        "subject": "Händlervorschlag",
+        "body": "Name des Händlers: {{name}}\nWebsite: \nLand: {{country}}"
       }
     }
   }

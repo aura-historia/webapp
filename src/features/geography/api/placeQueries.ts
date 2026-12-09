@@ -29,7 +29,14 @@ export const placeQueryKeys = {
     countries: (language: string) => [...all, placeLanguage(language), "countries"] as const,
     subdivisions: (language: string, country: CountryCode) =>
         [...all, placeLanguage(language), "subdivisions", country] as const,
+    subdivisionNames: (language: string, codes: readonly SubdivisionCode[]) =>
+        [...all, placeLanguage(language), "subdivisionNames", normalizeCodes(codes)] as const,
 };
+
+/** The codes once each, in code order, so the same set always shares one cache entry. */
+function normalizeCodes(codes: readonly SubdivisionCode[]): SubdivisionCode[] {
+    return [...new Set(codes)].sort();
+}
 
 /**
  * Every country of the pinned ISO release with its name and slug in `language`, in code order.
@@ -70,6 +77,25 @@ export function subdivisionPlacesQueryOptions(language: string, country: Country
             }));
         },
         ...FOREVER,
+    });
+}
+
+/**
+ * The names of just `codes` in `language`, for a page that shows a few regions in its first paint
+ * (the provider directory's location lines): a route loader prefetches them, and SSR dehydrates
+ * only these names rather than the whole table. A code without a name keeps its code.
+ */
+export function subdivisionNamesQueryOptions(language: string, codes: readonly SubdivisionCode[]) {
+    return queryOptions({
+        queryKey: placeQueryKeys.subdivisionNames(language, codes),
+        queryFn: async (): Promise<Readonly<Partial<Record<SubdivisionCode, string>>>> => {
+            const names = await loadSubdivisionNames(language);
+            return Object.fromEntries(
+                normalizeCodes(codes).map((code) => [code, names[code] ?? code]),
+            );
+        },
+        // Fixed until a deployment, but one entry per set of codes: let unused sets be collected.
+        staleTime: Number.POSITIVE_INFINITY,
     });
 }
 

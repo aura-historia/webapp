@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import type { PublicListingSource } from "@/data/internal/shop/PublicListingSource.ts";
@@ -12,12 +12,22 @@ const ACTION_CLASS = cn(
     "focus-ring",
 );
 
+type ProviderCardProps = {
+    readonly shop: PublicListingSource;
+    /**
+     * Where the provider is located, already in the page language ("Bavaria, Germany"); the
+     * provider directory shows it under the operator with a pin. Omitted, the line is left out.
+     */
+    readonly location?: string;
+};
+
 /**
- * A provider in the provider search grid: a square image tile (the serif initial when the source
- * has no image), the name, the operator, and links to the provider page and, when the source has
- * a website, its referral-tagged `viewLink`. Phones show the website link as an icon.
+ * A provider in a grid of providers (Redesign, "Provider card"): a square image tile (the serif
+ * initial when the source has no image), the name, the operator, the optional location line, and
+ * links to the provider page and, when the source has a website, its referral-tagged `viewLink`.
+ * Phones show the website link as an icon.
  */
-function ShopResultCardComponent({ shop }: { readonly shop: PublicListingSource }) {
+function ProviderCardComponent({ shop, location }: ProviderCardProps) {
     const { t } = useTranslation();
     const linkProps = {
         to: "/$lng/shops/$shopSlugId",
@@ -28,7 +38,7 @@ function ShopResultCardComponent({ shop }: { readonly shop: PublicListingSource 
 
     return (
         <article
-            data-testid="shop-result-card"
+            data-testid="provider-card"
             className="flex h-full min-w-0 flex-col gap-3 text-ink"
         >
             <Link
@@ -60,6 +70,19 @@ function ShopResultCardComponent({ shop }: { readonly shop: PublicListingSource 
                 <p title={operator} className="truncate text-meta text-ink-secondary">
                     {operator}
                 </p>
+                {location && (
+                    <p
+                        title={location}
+                        className="flex min-w-0 items-center gap-1 text-meta text-ink-muted"
+                    >
+                        <MapPin
+                            aria-hidden="true"
+                            className="size-3.25 flex-none"
+                            strokeWidth={1.8}
+                        />
+                        <span className="truncate">{location}</span>
+                    </p>
+                )}
                 {shop.partner && <PartnerBadge size="sm" className="self-start" />}
             </div>
 
@@ -107,14 +130,14 @@ function ShopResultCardComponent({ shop }: { readonly shop: PublicListingSource 
     );
 }
 
-export const ShopResultCard = memo(ShopResultCardComponent);
+export const ProviderCard = memo(ProviderCardComponent);
 
 /** Loading stand-in shaped like a provider card. */
-export function ShopResultCardSkeleton() {
+export function ProviderCardSkeleton() {
     return (
         <div
             aria-hidden="true"
-            data-testid="shop-result-skeleton"
+            data-testid="provider-card-skeleton"
             className="flex animate-pulse flex-col gap-3"
         >
             <div className="aspect-square rounded-md bg-image-ground" />
