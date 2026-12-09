@@ -35,7 +35,7 @@ export const placeQueryKeys = {
 
 /** The codes once each, in code order, so the same set always shares one cache entry. */
 function normalizeCodes(codes: readonly SubdivisionCode[]): SubdivisionCode[] {
-    return [...new Set(codes)].sort();
+    return [...new Set(codes)].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }
 
 /**

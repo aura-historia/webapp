@@ -11,9 +11,7 @@ export function ProviderDirectorySkeleton() {
     const { t } = useTranslation();
     return (
         <div aria-busy="true" className="bg-surface text-ink">
-            <p role="status" className="sr-only">
-                {t("common.loading")}
-            </p>
+            <output className="sr-only">{t("common.loading")}</output>
             <div className={cn(PAGE_COLUMN_CLASS, "flex flex-col gap-8 pt-9 pb-24 sm:pt-16")}>
                 <div className="flex flex-col gap-4">
                     <Skeleton className="h-3 w-40 rounded-xs" />

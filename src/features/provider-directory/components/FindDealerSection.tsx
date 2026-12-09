@@ -228,14 +228,14 @@ export function FindDealerSection({
                 </Field>
             </form>
 
-            <p role="status" className="sr-only">
+            <output className="sr-only">
                 {settled
                     ? t("providerDirectory.page.find.results", {
                           count: total,
                           value: formatNumber(total, i18n.language),
                       })
                     : list.isFetching && t("common.loading")}
-            </p>
+            </output>
 
             {list.isPending && (
                 <div aria-hidden="true" className={GRID_CLASS}>

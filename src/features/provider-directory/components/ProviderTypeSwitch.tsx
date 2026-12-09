@@ -22,16 +22,15 @@ export function ProviderTypeSwitch({
     readonly coverage: ListingSourceCoverage | undefined;
     readonly onChange: (type: CoverageMapType) => void;
     /** The group, whose buttons carry `data-type`, so a host can move focus to one. */
-    readonly ref?: Ref<HTMLDivElement>;
+    readonly ref?: Ref<HTMLFieldSetElement>;
 }) {
     const { t, i18n } = useTranslation();
     return (
-        <div
+        <fieldset
             ref={ref}
-            role="group"
-            aria-label={t("providerDirectory.page.map.typeLabel")}
-            className="grid w-full grid-cols-2 gap-1 rounded-pill bg-surface-sunken p-1 sm:inline-flex sm:w-auto"
+            className="m-0 grid w-full min-w-0 grid-cols-2 gap-1 rounded-pill border-0 bg-surface-sunken p-1 sm:inline-flex sm:w-auto"
         >
+            <legend className="sr-only">{t("providerDirectory.page.map.typeLabel")}</legend>
             {COVERAGE_MAP_TYPES.map((option) => (
                 <button
                     key={option}
@@ -49,6 +48,6 @@ export function ProviderTypeSwitch({
                     )}
                 </button>
             ))}
-        </div>
+        </fieldset>
     );
 }

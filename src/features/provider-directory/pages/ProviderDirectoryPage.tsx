@@ -56,7 +56,7 @@ export function ProviderDirectoryPage({
 }: ProviderDirectoryPageProps) {
     const { t } = useTranslation();
     const [type, setType] = useState<CoverageMapType>("DEALER");
-    const typeSwitch = useRef<HTMLDivElement>(null);
+    const typeSwitch = useRef<HTMLFieldSetElement>(null);
     // "Show dealers" disappears with the status line: focus moves to the pressed switch button.
     const showDealers = () => {
         flushSync(() => setType("DEALER"));
@@ -115,7 +115,7 @@ export function ProviderDirectoryPage({
                     <CoverageMap coverage={coverage} type={type} countryHref={countryHref} />
 
                     {/* Mounted before it has content, so the change of type is announced. */}
-                    <div role="status">
+                    <output className="block">
                         {typeNotCovered && (
                             <div className="flex flex-wrap items-center justify-between gap-4 rounded-panel bg-surface-sunken px-6 py-5">
                                 <p className="max-w-[720px] text-body text-ink-secondary">
@@ -133,7 +133,7 @@ export function ProviderDirectoryPage({
                                 )}
                             </div>
                         )}
-                    </div>
+                    </output>
                 </section>
 
                 {coverageQuery.isError && !coverage && (
