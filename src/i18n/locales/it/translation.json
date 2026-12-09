@@ -8311,8 +8311,8 @@
           "AUCTION_HOUSE": "Mostra le case d’asta: {{country}}"
         },
         "notListed": {
-          "DEALER": "{{country}}: nessun commerciante è ancora presente. Ne conosce uno che dovremmo aggiungere?",
-          "AUCTION_HOUSE": "{{country}}: nessuna casa d’asta è ancora presente. Ne conosce una che dovremmo aggiungere?"
+          "DEALER": "Nessun commerciante di questo paese è ancora presente. Ne conosce uno che dovremmo aggiungere?",
+          "AUCTION_HOUSE": "Nessuna casa d’asta di questo paese è ancora presente. Ne conosce una che dovremmo aggiungere?"
         },
         "estimatedEligible": {
           "DEALER": "Commercianti idonei stimati: {{value}}",

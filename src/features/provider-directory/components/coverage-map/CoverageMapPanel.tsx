@@ -105,9 +105,7 @@ export function CoverageMapPanel({
             {state.kind === "notCovered" && (
                 <>
                     <p className="border-t border-line-subtle pt-3 text-body-sm text-ink-secondary">
-                        {t(`providerDirectory.coverageMap.panel.notListed.${type}`, {
-                            country: countryName,
-                        })}
+                        {t(`providerDirectory.coverageMap.panel.notListed.${type}`)}
                     </p>
                     {state.estimated !== undefined && (
                         <p className="text-meta text-ink-muted">

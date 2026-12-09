@@ -8311,8 +8311,8 @@
           "AUCTION_HOUSE": "Ver casas de subastas en {{country}}"
         },
         "notListed": {
-          "DEALER": "Aún no figura ningún comerciante de {{country}}. ¿Conoce alguno que deberíamos añadir?",
-          "AUCTION_HOUSE": "Aún no figura ninguna casa de subastas de {{country}}. ¿Conoce alguna que deberíamos añadir?"
+          "DEALER": "Aún no figura ningún comerciante de este país. ¿Conoce alguno que deberíamos añadir?",
+          "AUCTION_HOUSE": "Aún no figura ninguna casa de subastas de este país. ¿Conoce alguna que deberíamos añadir?"
         },
         "estimatedEligible": {
           "DEALER": "Comerciantes elegibles estimados: {{value}}",

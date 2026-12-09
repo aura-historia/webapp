@@ -8311,8 +8311,8 @@
           "AUCTION_HOUSE": "Auktionshäuser anzeigen: {{country}}"
         },
         "notListed": {
-          "DEALER": "{{country}}: Noch ist kein Händler gelistet. Kennen Sie einen, den wir aufnehmen sollten?",
-          "AUCTION_HOUSE": "{{country}}: Noch ist kein Auktionshaus gelistet. Kennen Sie eines, das wir aufnehmen sollten?"
+          "DEALER": "Hier ist noch kein Händler gelistet. Kennen Sie einen, den wir aufnehmen sollten?",
+          "AUCTION_HOUSE": "Hier ist noch kein Auktionshaus gelistet. Kennen Sie eines, das wir aufnehmen sollten?"
         },
         "estimatedEligible": {
           "DEALER": "Geschätzt infrage kommende Händler: {{value}}",

@@ -8311,8 +8311,8 @@
           "AUCTION_HOUSE": "Voir les maisons de ventes : {{country}}"
         },
         "notListed": {
-          "DEALER": "{{country}} : aucun marchand n’est encore référencé. Vous en connaissez un que nous devrions ajouter ?",
-          "AUCTION_HOUSE": "{{country}} : aucune maison de ventes n’est encore référencée. Vous en connaissez une que nous devrions ajouter ?"
+          "DEALER": "Aucun marchand de ce pays n’est encore référencé. Vous en connaissez un que nous devrions ajouter ?",
+          "AUCTION_HOUSE": "Aucune maison de ventes de ce pays n’est encore référencée. Vous en connaissez une que nous devrions ajouter ?"
         },
         "estimatedEligible": {
           "DEALER": "Marchands éligibles estimés : {{value}}",

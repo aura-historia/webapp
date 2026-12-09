@@ -141,7 +141,7 @@ describe("CoverageMap", () => {
         expect(within(aside).getByRole("heading", { name: "Polen" })).toBeInTheDocument();
         expect(
             within(aside).getByText(
-                "Polen: Noch ist kein Händler gelistet. Kennen Sie einen, den wir aufnehmen sollten?",
+                "Hier ist noch kein Händler gelistet. Kennen Sie einen, den wir aufnehmen sollten?",
             ),
         ).toBeInTheDocument();
         expect(

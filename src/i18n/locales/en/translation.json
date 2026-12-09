@@ -8311,8 +8311,8 @@
           "AUCTION_HOUSE": "Show auction houses: {{country}}"
         },
         "notListed": {
-          "DEALER": "{{country}}: no dealers listed yet. Know one we should add?",
-          "AUCTION_HOUSE": "{{country}}: no auction houses listed yet. Know one we should add?"
+          "DEALER": "No dealers listed here yet. Know one we should add?",
+          "AUCTION_HOUSE": "No auction houses listed here yet. Know one we should add?"
         },
         "estimatedEligible": {
           "DEALER": "Estimated eligible dealers: {{value}}",
