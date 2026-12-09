@@ -8252,5 +8252,104 @@
     "accessEndedHeading": "Vous ne pouvez plus <em>gérer ces sites.</em>",
     "accessEndedDescription": "Votre accès a pris fin ou l’organisation n’est plus disponible. Les sites affichés auparavant ont été retirés de cette page.",
     "backToOrganizations": "Retour à vos organisations"
+  },
+  "providerDirectory": {
+    "coverageMap": {
+      "areaLabel": "Zone de la carte",
+      "areas": {
+        "world": "Monde",
+        "europe": "Europe",
+        "northAmerica": "Amérique du Nord",
+        "southAmerica": "Amérique du Sud",
+        "asia": "Asie",
+        "africa": "Afrique",
+        "oceania": "Océanie"
+      },
+      "asOf": "Au {{date}}",
+      "counts": {
+        "DEALER_one": "{{value}} marchand",
+        "DEALER_other": "{{value}} marchands",
+        "AUCTION_HOUSE_one": "{{value}} maison de ventes",
+        "AUCTION_HOUSE_other": "{{value}} maisons de ventes",
+        "countries_one": "{{value}} pays",
+        "countries_other": "{{value}} pays"
+      },
+      "mapLabel": {
+        "DEALER": "Marchands par pays : {{sources}} dans {{countries}}",
+        "AUCTION_HOUSE": "Maisons de ventes par pays : {{sources}} dans {{countries}}"
+      },
+      "mapLabelNone": {
+        "DEALER": "Marchands par pays : aucun couvert pour l’instant",
+        "AUCTION_HOUSE": "Maisons de ventes par pays : aucune couverte pour l’instant"
+      },
+      "mapLabelEmpty": "Carte du monde des pays couverts par Aura Historia",
+      "countryLabel": {
+        "covered": {
+          "DEALER": "{{country}} : {{sources}} sur environ {{estimated}} estimés",
+          "AUCTION_HOUSE": "{{country}} : {{sources}} sur environ {{estimated}} estimées"
+        },
+        "noEstimate": "{{country}} : {{sources}}, pas encore d’estimation",
+        "notCovered": "{{country}} : pas encore couvert"
+      },
+      "panel": {
+        "kicker": {
+          "DEALER": "Marchands",
+          "AUCTION_HOUSE": "Maisons de ventes"
+        },
+        "monitored": {
+          "DEALER": "Marchands suivis",
+          "AUCTION_HOUSE": "Maisons de ventes suivies"
+        },
+        "estimated": {
+          "DEALER": "Éligibles estimés",
+          "AUCTION_HOUSE": "Éligibles estimées"
+        },
+        "estimateValue": "~{{value}}",
+        "noEstimate": "Pas encore d’estimation",
+        "show": {
+          "DEALER": "Voir les marchands : {{country}}",
+          "AUCTION_HOUSE": "Voir les maisons de ventes : {{country}}"
+        },
+        "notListed": {
+          "DEALER": "Aucun marchand de ce pays n’est encore référencé. Vous en connaissez un que nous devrions ajouter ?",
+          "AUCTION_HOUSE": "Aucune maison de ventes de ce pays n’est encore référencée. Vous en connaissez une que nous devrions ajouter ?"
+        },
+        "estimatedEligible": {
+          "DEALER": "Marchands éligibles estimés : {{value}}",
+          "AUCTION_HOUSE": "Maisons de ventes éligibles estimées : {{value}}"
+        },
+        "suggest": {
+          "DEALER": "Suggérer un marchand",
+          "AUCTION_HOUSE": "Suggérer une maison de ventes"
+        },
+        "suggestSubject": {
+          "DEALER": "Suggestion de marchand : {{country}}",
+          "AUCTION_HOUSE": "Suggestion de maison de ventes : {{country}}"
+        },
+        "suggestBody": {
+          "DEALER": "Nom du marchand : \nSite web : ",
+          "AUCTION_HOUSE": "Nom de la maison de ventes : \nSite web : "
+        },
+        "typeNotCovered": {
+          "DEALER": "Aura Historia ne référence encore aucun marchand.",
+          "AUCTION_HOUSE": "Aura Historia n’indexe pas encore les maisons de ventes. Des marchands sont référencés dans {{countries}}."
+        }
+      },
+      "legend": {
+        "label": "Légende",
+        "notCovered": "Pas encore couvert",
+        "share": {
+          "DEALER": "Part des marchands estimés",
+          "AUCTION_HOUSE": "Part des maisons de ventes estimées"
+        },
+        "low": "Faible",
+        "full": "Complète",
+        "noEstimate": "Pas encore d’estimation"
+      },
+      "footnote": {
+        "DEALER": "Seuls les marchands dont nous suivons actuellement les annonces sont comptés",
+        "AUCTION_HOUSE": "Seules les maisons de ventes dont nous suivons actuellement les annonces sont comptées"
+      }
+    }
   }
 }

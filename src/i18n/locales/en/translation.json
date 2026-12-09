@@ -8252,5 +8252,104 @@
     "accessEndedHeading": "You can no longer <em>manage these locations.</em>",
     "accessEndedDescription": "Your access has ended, or the organization is no longer available. The locations shown before have been removed from this page.",
     "backToOrganizations": "Back to your organizations"
+  },
+  "providerDirectory": {
+    "coverageMap": {
+      "areaLabel": "Map area",
+      "areas": {
+        "world": "World",
+        "europe": "Europe",
+        "northAmerica": "North America",
+        "southAmerica": "South America",
+        "asia": "Asia",
+        "africa": "Africa",
+        "oceania": "Oceania"
+      },
+      "asOf": "As of {{date}}",
+      "counts": {
+        "DEALER_one": "{{value}} dealer",
+        "DEALER_other": "{{value}} dealers",
+        "AUCTION_HOUSE_one": "{{value}} auction house",
+        "AUCTION_HOUSE_other": "{{value}} auction houses",
+        "countries_one": "{{value}} country",
+        "countries_other": "{{value}} countries"
+      },
+      "mapLabel": {
+        "DEALER": "Dealers by country: {{sources}} in {{countries}}",
+        "AUCTION_HOUSE": "Auction houses by country: {{sources}} in {{countries}}"
+      },
+      "mapLabelNone": {
+        "DEALER": "Dealers by country: none covered yet",
+        "AUCTION_HOUSE": "Auction houses by country: none covered yet"
+      },
+      "mapLabelEmpty": "World map of the countries Aura Historia covers",
+      "countryLabel": {
+        "covered": {
+          "DEALER": "{{country}}: {{sources}} of about {{estimated}} estimated",
+          "AUCTION_HOUSE": "{{country}}: {{sources}} of about {{estimated}} estimated"
+        },
+        "noEstimate": "{{country}}: {{sources}}, no estimate yet",
+        "notCovered": "{{country}}: not covered yet"
+      },
+      "panel": {
+        "kicker": {
+          "DEALER": "Dealers",
+          "AUCTION_HOUSE": "Auction houses"
+        },
+        "monitored": {
+          "DEALER": "Dealers monitored",
+          "AUCTION_HOUSE": "Auction houses monitored"
+        },
+        "estimated": {
+          "DEALER": "Estimated eligible",
+          "AUCTION_HOUSE": "Estimated eligible"
+        },
+        "estimateValue": "~{{value}}",
+        "noEstimate": "No estimate yet",
+        "show": {
+          "DEALER": "Show dealers: {{country}}",
+          "AUCTION_HOUSE": "Show auction houses: {{country}}"
+        },
+        "notListed": {
+          "DEALER": "No dealers listed here yet. Know one we should add?",
+          "AUCTION_HOUSE": "No auction houses listed here yet. Know one we should add?"
+        },
+        "estimatedEligible": {
+          "DEALER": "Estimated eligible dealers: {{value}}",
+          "AUCTION_HOUSE": "Estimated eligible auction houses: {{value}}"
+        },
+        "suggest": {
+          "DEALER": "Suggest a dealer",
+          "AUCTION_HOUSE": "Suggest an auction house"
+        },
+        "suggestSubject": {
+          "DEALER": "Dealer suggestion: {{country}}",
+          "AUCTION_HOUSE": "Auction house suggestion: {{country}}"
+        },
+        "suggestBody": {
+          "DEALER": "Dealer name: \nWebsite: ",
+          "AUCTION_HOUSE": "Auction house name: \nWebsite: "
+        },
+        "typeNotCovered": {
+          "DEALER": "Aura Historia does not list any dealers yet.",
+          "AUCTION_HOUSE": "Aura Historia does not index auction houses yet. Dealers are listed in {{countries}}."
+        }
+      },
+      "legend": {
+        "label": "Legend",
+        "notCovered": "Not covered yet",
+        "share": {
+          "DEALER": "Share of estimated dealers",
+          "AUCTION_HOUSE": "Share of estimated auction houses"
+        },
+        "low": "Low",
+        "full": "Full",
+        "noEstimate": "No estimate yet"
+      },
+      "footnote": {
+        "DEALER": "Only dealers whose listings we currently monitor are counted",
+        "AUCTION_HOUSE": "Only auction houses whose listings we currently monitor are counted"
+      }
+    }
   }
 }

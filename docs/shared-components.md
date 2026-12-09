@@ -133,5 +133,6 @@ Shared within one area, not across the product:
 | Name | Where | Use |
 | --- | --- | --- |
 | `ListingImage`, `useListingImage` | `src/features/product/catalog/components/ListingImage.tsx` | Every listing photo: the sensitive-content gate, the missing and failed fallbacks, loading priority. Never render a listing image without it. |
+| `CoverageMap`, `coverageColor` | `src/features/provider-directory/components/coverage-map/CoverageMap.tsx`, `src/features/provider-directory/lib/coverageColor.ts` | The coverage map of the provider directory and the landing chapter (`variant="teaser"`), and the colour of a coverage share for anything that shows one beside it (country list swatches, share bars). See "Coverage map" in `docs/design-guidelines.md`. |
 | `PickerSearchField`, `PickerResults`, `PickerState`, `PickedEntity`, `EntityDescription` | `src/features/admin/common/components/AdminEntityPicker.tsx` | Admin pickers that choose an existing record by search: the field, its one-line states, the results with Load more, the choice as a ringed card with Change (a required choice, text link) or Clear selection (an optional one, ghost pill with an X). |
 | `formatAdminDay`, `formatAdminDateTime` | `src/features/admin/common/lib/adminDates.ts` | Admin dates in UTC: "14 Jan 2026" and "14 Jan 2026, 11:02 UTC". |
