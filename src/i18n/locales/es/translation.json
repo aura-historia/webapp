@@ -8252,5 +8252,102 @@
     "accessEndedHeading": "Ya no puede <em>gestionar estas ubicaciones.</em>",
     "accessEndedDescription": "Su acceso ha terminado o la organización ya no está disponible. Las ubicaciones mostradas antes se han retirado de esta página.",
     "backToOrganizations": "Volver a sus organizaciones"
+  },
+  "providerDirectory": {
+    "coverageMap": {
+      "areaLabel": "Zona del mapa",
+      "areas": {
+        "world": "Mundo",
+        "europe": "Europa",
+        "northAmerica": "América del Norte",
+        "southAmerica": "América del Sur",
+        "asia": "Asia",
+        "africa": "África",
+        "oceania": "Oceanía"
+      },
+      "asOf": "Actualizado: {{date}}",
+      "counts": {
+        "DEALER_one": "{{value}} comerciante",
+        "DEALER_other": "{{value}} comerciantes",
+        "AUCTION_HOUSE_one": "{{value}} casa de subastas",
+        "AUCTION_HOUSE_other": "{{value}} casas de subastas",
+        "countries_one": "{{value}} país",
+        "countries_other": "{{value}} países"
+      },
+      "mapLabel": {
+        "DEALER": "Comerciantes por país: {{sources}} en {{countries}}",
+        "AUCTION_HOUSE": "Casas de subastas por país: {{sources}} en {{countries}}"
+      },
+      "mapLabelNone": {
+        "DEALER": "Comerciantes por país: aún ninguno cubierto",
+        "AUCTION_HOUSE": "Casas de subastas por país: aún ninguna cubierta"
+      },
+      "mapLabelEmpty": "Mapa del mundo de los países que cubre Aura Historia",
+      "countryLabel": {
+        "covered": "{{country}}: {{sources}} de unos {{estimated}} estimados",
+        "noEstimate": "{{country}}: {{sources}}, aún sin estimación",
+        "notCovered": "{{country}}: aún no cubierto"
+      },
+      "panel": {
+        "kicker": {
+          "DEALER": "Comerciantes en",
+          "AUCTION_HOUSE": "Casas de subastas en"
+        },
+        "monitored": {
+          "DEALER": "Comerciantes seguidos",
+          "AUCTION_HOUSE": "Casas de subastas seguidas"
+        },
+        "estimated": "Elegibles estimados",
+        "estimateValue": "~{{value}}",
+        "noEstimate": "Aún sin estimación",
+        "share": {
+          "DEALER": "Alrededor del {{percent}} de los comerciantes que estimamos elegibles",
+          "AUCTION_HOUSE": "Alrededor del {{percent}} de las casas de subastas que estimamos elegibles"
+        },
+        "show": {
+          "DEALER": "Ver comerciantes en {{country}}",
+          "AUCTION_HOUSE": "Ver casas de subastas en {{country}}"
+        },
+        "notListed": {
+          "DEALER": "Aún no figura ningún comerciante de {{country}}. ¿Conoce alguno que deberíamos añadir?",
+          "AUCTION_HOUSE": "Aún no figura ninguna casa de subastas de {{country}}. ¿Conoce alguna que deberíamos añadir?"
+        },
+        "estimatedEligible": {
+          "DEALER": "Comerciantes elegibles estimados: {{value}}",
+          "AUCTION_HOUSE": "Casas de subastas elegibles estimadas: {{value}}"
+        },
+        "suggest": {
+          "DEALER": "Sugerir un comerciante",
+          "AUCTION_HOUSE": "Sugerir una casa de subastas"
+        },
+        "suggestSubject": {
+          "DEALER": "Sugerencia de comerciante: {{country}}",
+          "AUCTION_HOUSE": "Sugerencia de casa de subastas: {{country}}"
+        },
+        "suggestBody": {
+          "DEALER": "Nombre del comerciante: \nSitio web: ",
+          "AUCTION_HOUSE": "Nombre de la casa de subastas: \nSitio web: "
+        },
+        "typeNotCovered": {
+          "DEALER": "Aura Historia aún no incluye comerciantes.",
+          "AUCTION_HOUSE": "Aura Historia aún no indexa casas de subastas. Hay comerciantes en {{countries}}."
+        }
+      },
+      "legend": {
+        "label": "Leyenda",
+        "notCovered": "Aún no cubierto",
+        "share": {
+          "DEALER": "Proporción de comerciantes estimados",
+          "AUCTION_HOUSE": "Proporción de casas de subastas estimadas"
+        },
+        "low": "Baja",
+        "full": "Completa",
+        "noEstimate": "Aún sin estimación"
+      },
+      "footnote": {
+        "DEALER": "Solo se cuentan los comerciantes cuyos anuncios seguimos actualmente",
+        "AUCTION_HOUSE": "Solo se cuentan las casas de subastas cuyos anuncios seguimos actualmente"
+      }
+    }
   }
 }

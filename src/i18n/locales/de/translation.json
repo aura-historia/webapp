@@ -8252,5 +8252,102 @@
     "accessEndedHeading": "Sie können diese Standorte <em>nicht mehr verwalten.</em>",
     "accessEndedDescription": "Ihr Zugriff ist beendet oder die Organisation ist nicht mehr verfügbar. Die zuvor angezeigten Standorte wurden von dieser Seite entfernt.",
     "backToOrganizations": "Zurück zu Ihren Organisationen"
+  },
+  "providerDirectory": {
+    "coverageMap": {
+      "areaLabel": "Kartenausschnitt",
+      "areas": {
+        "world": "Welt",
+        "europe": "Europa",
+        "northAmerica": "Nordamerika",
+        "southAmerica": "Südamerika",
+        "asia": "Asien",
+        "africa": "Afrika",
+        "oceania": "Ozeanien"
+      },
+      "asOf": "Stand {{date}}",
+      "counts": {
+        "DEALER_one": "{{value}} Händler",
+        "DEALER_other": "{{value}} Händler",
+        "AUCTION_HOUSE_one": "{{value}} Auktionshaus",
+        "AUCTION_HOUSE_other": "{{value}} Auktionshäuser",
+        "countries_one": "{{value}} Land",
+        "countries_other": "{{value}} Ländern"
+      },
+      "mapLabel": {
+        "DEALER": "Händler nach Land: {{sources}} in {{countries}}",
+        "AUCTION_HOUSE": "Auktionshäuser nach Land: {{sources}} in {{countries}}"
+      },
+      "mapLabelNone": {
+        "DEALER": "Händler nach Land: noch keine erfasst",
+        "AUCTION_HOUSE": "Auktionshäuser nach Land: noch keine erfasst"
+      },
+      "mapLabelEmpty": "Weltkarte der Länder, die Aura Historia abdeckt",
+      "countryLabel": {
+        "covered": "{{country}}: {{sources}} von geschätzt rund {{estimated}}",
+        "noEstimate": "{{country}}: {{sources}}, noch ohne Schätzung",
+        "notCovered": "{{country}}: noch nicht erfasst"
+      },
+      "panel": {
+        "kicker": {
+          "DEALER": "Händler in",
+          "AUCTION_HOUSE": "Auktionshäuser in"
+        },
+        "monitored": {
+          "DEALER": "Erfasste Händler",
+          "AUCTION_HOUSE": "Erfasste Auktionshäuser"
+        },
+        "estimated": "Geschätzt infrage kommend",
+        "estimateValue": "~{{value}}",
+        "noEstimate": "Noch keine Schätzung",
+        "share": {
+          "DEALER": "Rund {{percent}} der Händler, die nach unserer Schätzung infrage kommen",
+          "AUCTION_HOUSE": "Rund {{percent}} der Auktionshäuser, die nach unserer Schätzung infrage kommen"
+        },
+        "show": {
+          "DEALER": "Händler in {{country}} anzeigen",
+          "AUCTION_HOUSE": "Auktionshäuser in {{country}} anzeigen"
+        },
+        "notListed": {
+          "DEALER": "{{country}}: Noch ist kein Händler gelistet. Kennen Sie einen, den wir aufnehmen sollten?",
+          "AUCTION_HOUSE": "{{country}}: Noch ist kein Auktionshaus gelistet. Kennen Sie eines, das wir aufnehmen sollten?"
+        },
+        "estimatedEligible": {
+          "DEALER": "Geschätzt infrage kommende Händler: {{value}}",
+          "AUCTION_HOUSE": "Geschätzt infrage kommende Auktionshäuser: {{value}}"
+        },
+        "suggest": {
+          "DEALER": "Händler vorschlagen",
+          "AUCTION_HOUSE": "Auktionshaus vorschlagen"
+        },
+        "suggestSubject": {
+          "DEALER": "Händlervorschlag: {{country}}",
+          "AUCTION_HOUSE": "Auktionshausvorschlag: {{country}}"
+        },
+        "suggestBody": {
+          "DEALER": "Name des Händlers: \nWebsite: ",
+          "AUCTION_HOUSE": "Name des Auktionshauses: \nWebsite: "
+        },
+        "typeNotCovered": {
+          "DEALER": "Aura Historia listet noch keine Händler.",
+          "AUCTION_HOUSE": "Aura Historia erfasst noch keine Auktionshäuser. Händler sind in {{countries}} gelistet."
+        }
+      },
+      "legend": {
+        "label": "Legende",
+        "notCovered": "Noch nicht erfasst",
+        "share": {
+          "DEALER": "Anteil der geschätzten Händler",
+          "AUCTION_HOUSE": "Anteil der geschätzten Auktionshäuser"
+        },
+        "low": "Gering",
+        "full": "Voll",
+        "noEstimate": "Noch keine Schätzung"
+      },
+      "footnote": {
+        "DEALER": "Gezählt werden nur Händler, deren Angebote wir derzeit erfassen",
+        "AUCTION_HOUSE": "Gezählt werden nur Auktionshäuser, deren Angebote wir derzeit erfassen"
+      }
+    }
   }
 }

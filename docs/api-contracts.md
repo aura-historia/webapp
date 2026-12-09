@@ -1142,6 +1142,19 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
   code/name/slug lists of `countryPlacesQueryOptions` and `subdivisionPlacesQueryOptions`
   (`src/features/geography/api/placeQueries.ts`), so SSR and hydration render the same names. A
   new CLDR or ISO release can change slugs; treat that as a URL change.
+- **Country outlines:** the coverage map draws countries from
+  `src/data/internal/geography/reference/countryShapes.gen.ts`, one SVG path per ISO 3166-1
+  alpha-2 code, read through `WORLD_COUNTRY_SHAPES` (`CountryShapes.ts`). `node
+  scripts/generate-country-shapes.mjs` builds it from Natural Earth's 1:110m Admin 0 countries
+  (public domain) in the `world-atlas` package (ISC; notice kept in the table's header), pinned
+  with `d3-geo` and `topojson-client` as exact dev dependencies: Equal Earth, fitted to a
+  1000 × 470 frame, coordinates to 0.1, Antarctica dropped. Natural Earth's numeric ids map to
+  alpha-2 through the vendored iso-codes release; Northern Cyprus and Somaliland are dissolved
+  into Cyprus and Somalia, and Kosovo, which ISO 3166-1 does not list, is an outline without a
+  code. Microstates below that scale (Monaco, Malta, Singapore, …) have no outline; the page's
+  country list names them. `--check` fails when the table differs from what the script writes, and
+  `CountryShapes.test.ts` runs it. Do not edit the table; change the script or the pinned package
+  and regenerate.
 - **Assertions and derived data:** `GeographicAssertions` holds caller-asserted, verbatim text and
   codes; absent and null facts stay absent. A `UserAddress` keeps its asserted `geography`
   separate from `resolution` (status, provider-derived geography and position, attribution). Party

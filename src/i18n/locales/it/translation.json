@@ -8252,5 +8252,102 @@
     "accessEndedHeading": "Non puoi più <em>gestire queste sedi.</em>",
     "accessEndedDescription": "Il tuo accesso è terminato oppure l’organizzazione non è più disponibile. Le sedi mostrate prima sono state rimosse da questa pagina.",
     "backToOrganizations": "Torna alle tue organizzazioni"
+  },
+  "providerDirectory": {
+    "coverageMap": {
+      "areaLabel": "Area della mappa",
+      "areas": {
+        "world": "Mondo",
+        "europe": "Europa",
+        "northAmerica": "Nord America",
+        "southAmerica": "Sud America",
+        "asia": "Asia",
+        "africa": "Africa",
+        "oceania": "Oceania"
+      },
+      "asOf": "Aggiornato al {{date}}",
+      "counts": {
+        "DEALER_one": "{{value}} commerciante",
+        "DEALER_other": "{{value}} commercianti",
+        "AUCTION_HOUSE_one": "{{value}} casa d’asta",
+        "AUCTION_HOUSE_other": "{{value}} case d’asta",
+        "countries_one": "{{value}} paese",
+        "countries_other": "{{value}} paesi"
+      },
+      "mapLabel": {
+        "DEALER": "Commercianti per paese: {{sources}} in {{countries}}",
+        "AUCTION_HOUSE": "Case d’asta per paese: {{sources}} in {{countries}}"
+      },
+      "mapLabelNone": {
+        "DEALER": "Commercianti per paese: nessuno ancora coperto",
+        "AUCTION_HOUSE": "Case d’asta per paese: nessuna ancora coperta"
+      },
+      "mapLabelEmpty": "Mappa del mondo dei paesi coperti da Aura Historia",
+      "countryLabel": {
+        "covered": "{{country}}: {{sources}} su circa {{estimated}} stimati",
+        "noEstimate": "{{country}}: {{sources}}, ancora senza stima",
+        "notCovered": "{{country}}: non ancora coperto"
+      },
+      "panel": {
+        "kicker": {
+          "DEALER": "Commercianti",
+          "AUCTION_HOUSE": "Case d’asta"
+        },
+        "monitored": {
+          "DEALER": "Commercianti seguiti",
+          "AUCTION_HOUSE": "Case d’asta seguite"
+        },
+        "estimated": "Idonei stimati",
+        "estimateValue": "~{{value}}",
+        "noEstimate": "Ancora nessuna stima",
+        "share": {
+          "DEALER": "Circa il {{percent}} dei commercianti che stimiamo idonei",
+          "AUCTION_HOUSE": "Circa il {{percent}} delle case d’asta che stimiamo idonee"
+        },
+        "show": {
+          "DEALER": "Mostra i commercianti: {{country}}",
+          "AUCTION_HOUSE": "Mostra le case d’asta: {{country}}"
+        },
+        "notListed": {
+          "DEALER": "{{country}}: nessun commerciante è ancora presente. Ne conosce uno che dovremmo aggiungere?",
+          "AUCTION_HOUSE": "{{country}}: nessuna casa d’asta è ancora presente. Ne conosce una che dovremmo aggiungere?"
+        },
+        "estimatedEligible": {
+          "DEALER": "Commercianti idonei stimati: {{value}}",
+          "AUCTION_HOUSE": "Case d’asta idonee stimate: {{value}}"
+        },
+        "suggest": {
+          "DEALER": "Suggerisci un commerciante",
+          "AUCTION_HOUSE": "Suggerisci una casa d’asta"
+        },
+        "suggestSubject": {
+          "DEALER": "Suggerimento commerciante: {{country}}",
+          "AUCTION_HOUSE": "Suggerimento casa d’asta: {{country}}"
+        },
+        "suggestBody": {
+          "DEALER": "Nome del commerciante: \nSito web: ",
+          "AUCTION_HOUSE": "Nome della casa d’asta: \nSito web: "
+        },
+        "typeNotCovered": {
+          "DEALER": "Aura Historia non elenca ancora alcun commerciante.",
+          "AUCTION_HOUSE": "Aura Historia non indicizza ancora le case d’asta. I commercianti sono presenti in {{countries}}."
+        }
+      },
+      "legend": {
+        "label": "Legenda",
+        "notCovered": "Non ancora coperto",
+        "share": {
+          "DEALER": "Quota dei commercianti stimati",
+          "AUCTION_HOUSE": "Quota delle case d’asta stimate"
+        },
+        "low": "Bassa",
+        "full": "Completa",
+        "noEstimate": "Ancora nessuna stima"
+      },
+      "footnote": {
+        "DEALER": "Contiamo solo i commercianti di cui seguiamo attualmente gli annunci",
+        "AUCTION_HOUSE": "Contiamo solo le case d’asta di cui seguiamo attualmente gli annunci"
+      }
+    }
   }
 }

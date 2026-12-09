@@ -100,15 +100,18 @@
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-react": "^6.3.0",
         "@vitest/coverage-v8": "5.1.2",
+        "d3-geo": "3.1.1",
         "husky": "^9.1.7",
         "jsdom": "^31.0.1",
         "jsonc-parser": "^3.3.1",
         "lint-staged": "^17.6.2",
         "modern-web-guidance": "^1.0.2",
+        "topojson-client": "3.1.0",
         "typescript": "^7.0.2",
         "vite": "^8.4.0",
         "vitest": "^5.1.2",
         "webmcp-types": "0.2.1",
+        "world-atlas": "2.0.2",
         "wrangler": "^4.171.0"
     }
 }
