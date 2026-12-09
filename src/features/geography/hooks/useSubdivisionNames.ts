@@ -1,31 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-
-type SubdivisionNames = Readonly<Record<string, string>>;
-
-const LOADERS: Readonly<Record<string, () => Promise<{ default: SubdivisionNames }>>> = {
-    de: () => import("@/data/internal/geography/reference/subdivisionNames.de.gen.ts"),
-    en: () => import("@/data/internal/geography/reference/subdivisionNames.en.gen.ts"),
-    es: () => import("@/data/internal/geography/reference/subdivisionNames.es.gen.ts"),
-    fr: () => import("@/data/internal/geography/reference/subdivisionNames.fr.gen.ts"),
-    it: () => import("@/data/internal/geography/reference/subdivisionNames.it.gen.ts"),
-};
-
-const FALLBACK_LANGUAGE = "en";
-
-function namesLanguage(language: string): string {
-    const base = language.split("-")[0];
-    return base in LOADERS ? base : FALLBACK_LANGUAGE;
-}
-
-async function loadSubdivisionNames(language: string): Promise<SubdivisionNames> {
-    return (await LOADERS[language]()).default;
-}
-
-async function loadLocalSubdivisionNames(): Promise<SubdivisionNames> {
-    return (await import("@/data/internal/geography/reference/subdivisionNames.local.gen.ts"))
-        .default;
-}
+import {
+    loadLocalSubdivisionNames,
+    loadSubdivisionNames,
+    placeLanguage,
+} from "@/data/internal/geography/PlaceReference.ts";
 
 const FOREVER = { staleTime: Number.POSITIVE_INFINITY, gcTime: Number.POSITIVE_INFINITY };
 
@@ -40,7 +19,7 @@ const FOREVER = { staleTime: Number.POSITIVE_INFINITY, gcTime: Number.POSITIVE_I
  */
 export function useSubdivisionNames(enabled = true, { withLocalNames = false } = {}) {
     const { i18n } = useTranslation();
-    const language = namesLanguage(i18n.language);
+    const language = placeLanguage(i18n.language);
     const query = useQuery({
         queryKey: ["subdivisionNames", language],
         queryFn: () => loadSubdivisionNames(language),

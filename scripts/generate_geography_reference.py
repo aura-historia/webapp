@@ -3,18 +3,25 @@
 
 The code tables mirror the backend's geographic reference (backend `src/geo/scripts/generate_reference.py`):
 current ISO 3166-1 alpha-2 countries and complete ISO 3166-2 subdivision codes of one immutable
-iso-codes release. Country names are not generated; they come from the runtime locale data (`Intl`).
+iso-codes release.
 
 Subdivision names, which `Intl` lacks, are generated per app language from the vendored CLDR
 subdivision names. A code CLDR does not name in that language falls back to the CLDR English name,
 then to the iso-codes official local name, so every table names every code of the release. A
 separate table keeps the official local names, which region search also matches.
+
+Country names are generated per app language from the vendored CLDR territory names, so pages that
+put places in their URLs render the same names everywhere instead of the runtime's `Intl` data.
+From those names and the subdivision names, the place slug tables give every country and
+subdivision a URL slug per language, unique among the countries and among the subdivisions of one
+country; names that slug alike all take their lowercase code as a suffix.
 """
 import argparse
 import hashlib
 import json
 from pathlib import Path
 import re
+import unicodedata
 import xml.etree.ElementTree as ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +46,24 @@ CLDR_HASHES = {
     "fr": "deda06f1a7418d48bcef10782ad446a167fde162a83bca8e1fad37d90e5305c2",
     "it": "22963434e71309bcfc351421bb2fe5941cdb3f7f4df877e552e229b8dbf642bf",
 }
+CLDR_TERRITORY_SOURCE = ROOT / "reference" / CLDR_RELEASE / "territories"
+CLDR_TERRITORY_HASHES = {
+    "de": "5f97bea572bbd6811c40ace8f1a6da54dcb678d54d1698b1649eba65f46fd292",
+    "en": "1680061bdad3a8a6591550e70f66d5bb375a1d10473236ceeeee5243cb51b028",
+    "es": "d46862b87ccf650441fb061cdfb27eec0b7c04a1d52551fedb1543e267b57a79",
+    "fr": "b60e746d813d147570816b8d8cdeb3d0a71c8add955ab4adb460bf4343a68ea2",
+    "it": "dde9f2d093c2b25da18a161304492ab4b40b71a86bd941d214ba8a1685852737",
+}
+# CLDR's default names of these carry an administrative prefix ("Sonderverwaltungsregion Hongkong");
+# their short form is the place name.
+SHORT_COUNTRY_NAMES = ("HK", "MO")
+# German spells umlauts out in ASCII (`baden-wuerttemberg`); other languages drop the accent.
+SLUG_UMLAUTS = {"de": str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue"})}
+# Letters that Unicode decomposition does not reduce to ASCII, written as their usual ASCII spelling.
+SLUG_LETTERS = str.maketrans(
+    {"ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "đ": "d", "ð": "d", "þ": "th", "ł": "l", "ı": "i",
+     "ħ": "h", "ŧ": "t", "ə": "e", "ǝ": "e", "ŋ": "ng"}
+)
 # CLDR marks names that repeat another name (`Savanes²`) or of defunct units (`Centar †`).
 CLDR_MARKERS = re.compile(r"[\s\"]*[¹²³⁰-⁹†\"]+[\s\"]*$")
 
@@ -73,6 +98,74 @@ def load_cldr_names(source: Path = CLDR_SOURCE) -> dict[str, dict[str, str]]:
             if element.get("type") and element.get("alt") is None and (element.text or "").strip()
         }
     return names
+
+
+def load_cldr_country_names(source: Path = CLDR_TERRITORY_SOURCE) -> dict[str, dict[str, str]]:
+    """CLDR territory names per language, keyed by region code, short forms of `SHORT_COUNTRY_NAMES`."""
+    names = {}
+    for language, digest in CLDR_TERRITORY_HASHES.items():
+        raw = (source / f"{language}.json").read_bytes()
+        if hashlib.sha256(raw).hexdigest() != digest:
+            raise ValueError(f"CLDR territories {language} changed; add a new release instead")
+        territories = json.loads(raw)["main"][language]["localeDisplayNames"]["territories"]
+        names[language] = {
+            code: " ".join(name.split())
+            for code, name in territories.items()
+            if "-alt-" not in code and name.strip()
+        }
+        for code in SHORT_COUNTRY_NAMES:
+            if territories.get(f"{code}-alt-short", "").strip():
+                names[language][code] = " ".join(territories[f"{code}-alt-short"].split())
+    return names
+
+
+def country_names(records: dict, cldr_countries: dict, language: str) -> dict[str, str]:
+    """Alpha-2 code → name in `language`, falling back to English, then to the release's name."""
+    chain = [cldr_countries[language], cldr_countries[FALLBACK_LANGUAGE]]
+    return {
+        row["alpha_2"]: next((names[row["alpha_2"]] for names in chain if names.get(row["alpha_2"])), row["name"])
+        for row in sorted(records["1"], key=lambda row: row["alpha_2"])
+    }
+
+
+def slugify(name: str, language: str) -> str:
+    """Lowercase ASCII words joined by hyphens: `Côte d’Ivoire` → `cote-d-ivoire`."""
+    lowered = unicodedata.normalize("NFC", name.lower()).translate(SLUG_UMLAUTS.get(language, {}))
+    letters = unicodedata.normalize("NFKD", lowered.translate(SLUG_LETTERS))
+    ascii_name = "".join(char for char in letters if not unicodedata.combining(char))
+    return re.sub(r"[^a-z0-9]+", "-", ascii_name).strip("-")
+
+
+def unique_slugs(names: dict[str, str], language: str, suffix_of) -> dict[str, str]:
+    """Code → slug of one level; codes whose names slug alike all append `-<suffix_of(code)>`.
+
+    A name without any ASCII letter or digit slugs to the code suffix alone. The suffix is the
+    code's own, so a slug never depends on which other codes share its name.
+    """
+    slugs = {code: slugify(name, language) or suffix_of(code) for code, name in names.items()}
+    counts: dict[str, int] = {}
+    for slug in slugs.values():
+        counts[slug] = counts.get(slug, 0) + 1
+    resolved = {
+        code: f"{slug}-{suffix_of(code)}" if counts[slug] > 1 else slug for code, slug in slugs.items()
+    }
+    if len(set(resolved.values())) != len(resolved):
+        raise ValueError("Place slugs are not unique after suffixing colliding names")
+    return resolved
+
+
+def place_slugs(
+    country_names_: dict[str, str], subdivision_names_: dict[str, str], language: str
+) -> tuple[dict, dict]:
+    """Country slugs unique among countries; subdivision slugs unique within their country."""
+    countries = unique_slugs(country_names_, language, lambda code: code.lower())
+    subdivisions: dict[str, str] = {}
+    by_country: dict[str, dict[str, str]] = {}
+    for code, name in subdivision_names_.items():
+        by_country.setdefault(code[:2], {})[code] = name
+    for names in by_country.values():
+        subdivisions.update(unique_slugs(names, language, lambda code: code[3:].lower()))
+    return countries, dict(sorted(subdivisions.items()))
 
 
 def cldr_id(code: str) -> str:
@@ -133,23 +226,45 @@ def subdivision_names(records: dict, cldr: dict, language: str) -> dict[str, str
     }
 
 
-def render_names(names: dict[str, str], header: list[str], doc: str) -> str:
-    lines = [
-        *header,
-        "",
-        f"/** {doc} */",
-        "const SUBDIVISION_NAMES: Readonly<Record<string, string>> = {",
-    ]
+def render_key(code: str) -> str:
+    """Quotes an object key only where TypeScript needs it, as the formatter does (`DE`, `"DE-BY"`)."""
+    return code if re.fullmatch(r"[A-Za-z_$][A-Za-z0-9_$]*", code) else json.dumps(code)
+
+
+def render_entries(constant: str, entries: dict[str, str], doc: str) -> list[str]:
+    lines = [f"/** {doc} */", f"{constant}: Readonly<Record<string, string>> = {{"]
     lines.extend(
-        f"    {json.dumps(code)}: {json.dumps(name, ensure_ascii=False)}," for code, name in names.items()
+        f"    {render_key(code)}: {json.dumps(value, ensure_ascii=False)}," for code, value in entries.items()
     )
     lines.append("};")
-    lines.append("")
-    lines.append("export default SUBDIVISION_NAMES;")
+    return lines
+
+
+def render_names(names: dict[str, str], header: list[str], doc: str, constant: str = "SUBDIVISION_NAMES") -> str:
+    lines = [*header, "", *render_entries(f"const {constant}", names, doc), "", f"export default {constant};"]
     return "\n".join(lines) + "\n"
 
 
-def render_all(records: dict, cldr: dict) -> dict[Path, str]:
+def render_slugs(countries: dict[str, str], subdivisions: dict[str, str], header: list[str], language: str) -> str:
+    lines = [
+        *header,
+        "",
+        *render_entries(
+            "export const COUNTRY_SLUGS",
+            countries,
+            f"ISO 3166-1 alpha-2 code → URL slug in `{language}`, unique among countries.",
+        ),
+        "",
+        *render_entries(
+            "export const SUBDIVISION_SLUGS",
+            subdivisions,
+            f"ISO 3166-2 code → URL slug in `{language}`, unique among the subdivisions of its country.",
+        ),
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def render_all(records: dict, cldr: dict, cldr_countries: dict) -> dict[Path, str]:
     """Every generated file and its content."""
     iso_header = [
         f"// Generated by scripts/generate_geography_reference.py from reference/{RELEASE}; do not edit.",
@@ -164,17 +279,29 @@ def render_all(records: dict, cldr: dict) -> dict[Path, str]:
             "ISO 3166-2 code → official local name of the release (`Bayern`).",
         ),
     }
+    cldr_header = [
+        f"// Generated by scripts/generate_geography_reference.py from reference/{CLDR_RELEASE}"
+        f" and reference/{RELEASE}; do not edit.",
+        "// SPDX-FileCopyrightText: 1991-2024 Unicode, Inc.",
+        "// SPDX-FileCopyrightText: 2016 Dr. Tobias Quathamer <toddy@debian.org>",
+        "// SPDX-License-Identifier: Unicode-3.0 AND LGPL-2.1-or-later",
+    ]
     for language in LANGUAGES:
+        subdivisions = subdivision_names(records, cldr, language)
+        countries = country_names(records, cldr_countries, language)
         files[OUTPUT_DIR / f"subdivisionNames.{language}.gen.ts"] = render_names(
-            subdivision_names(records, cldr, language),
-            [
-                f"// Generated by scripts/generate_geography_reference.py from reference/{CLDR_RELEASE}"
-                f" and reference/{RELEASE}; do not edit.",
-                "// SPDX-FileCopyrightText: 1991-2024 Unicode, Inc.",
-                "// SPDX-FileCopyrightText: 2016 Dr. Tobias Quathamer <toddy@debian.org>",
-                "// SPDX-License-Identifier: Unicode-3.0 AND LGPL-2.1-or-later",
-            ],
+            subdivisions,
+            cldr_header,
             f"ISO 3166-2 code → CLDR name in `{language}`, else English, else the official local name.",
+        )
+        files[OUTPUT_DIR / f"countryNames.{language}.gen.ts"] = render_names(
+            countries,
+            cldr_header,
+            f"ISO 3166-1 alpha-2 code → CLDR name in `{language}`, else English, else the release's name.",
+            "COUNTRY_NAMES",
+        )
+        files[OUTPUT_DIR / f"placeSlugs.{language}.gen.ts"] = render_slugs(
+            *place_slugs(countries, subdivisions, language), cldr_header, language
         )
     return files
 
@@ -183,7 +310,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verify tables without writing files")
     check = parser.parse_args().check
-    files = render_all(load_records(), load_cldr_names())
+    files = render_all(load_records(), load_cldr_names(), load_cldr_country_names())
     stale = [path for path, content in files.items() if not path.is_file() or path.read_text(encoding="utf-8") != content]
     if check:
         if stale:

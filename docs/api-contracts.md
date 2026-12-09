@@ -10,13 +10,13 @@ admin workflows in [admin workflows](admin-workflows.md).
   (`public/partner-products.openapi.json`) from the same pinned contract, `openapi/swagger.yaml`.
   Generation never fetches a moving contract. Never hand-edit either output.
 - The pinned capture is the complete backend `docs/swagger.yaml` at `develop`
-  `be4bd0a188577c0621b252044240c8bf0f5566ec` (2026-12-06; its last contract change is
-  [backend#3265](https://github.com/aura-historia/backend/pull/3265)). Git blob
-  `e6ed0a3216e87d117b35c2e1160a18337030ad38`; file SHA-256
-  `4f6965e31e34bef781a2c0bf0c739f41bd5639e2f2953aa7c640230ec5e53c03`; canonical parsed-JSON
+  `f97ace925326bc2f5bd99ec8a6e84ced1aab1f66` (2026-12-09; its last contract change is
+  [backend#3296](https://github.com/aura-historia/backend/pull/3296)). Git blob
+  `d10507a936ec4664fd176087fa87029f3568ce25`; file SHA-256
+  `220ba5ed92221f0daf76fcc7e962fbd89b134d97f81e03f93fb4f08b8f948bc6`; canonical parsed-JSON
   SHA-256 (recorded as `x-source-contract-sha256` in the partner reference):
-  `d9debb38eef49479f7fb82be4d9ccf349f963d5df58644853220baf51eb443fe`. It replaces the
-  `b8e2e903` capture (2026-12-04).
+  `b916ce6767f24b99f0dd82a1756569e76e16cdf1a8f62067f649e4db05aae6d4`. It replaces the
+  `be4bd0a1` capture (2026-12-06).
 - Every REST operation lives under `/v1/...` on `https://api.aura-historia.com` (production) and
   `https://api.stage.aura-historia.com`; `/api/v1/...` is gone without aliases
   ([backend#2216](https://github.com/aura-historia/backend/issues/2216)). The generated client and
@@ -41,7 +41,49 @@ admin workflows in [admin workflows](admin-workflows.md).
   Treat the sentence as stale until the backend corrects it. A duplicate Shopify domain answers
   with the same `409 CONFLICT` as a concurrent edit, so the form cannot tell them apart and
   reports both as "changed elsewhere".
-- Changes against the previous pin (`b8e2e903`, 2026-12-04), with their decisions:
+- Changes against the previous pin (`be4bd0a1`, 2026-12-06), with their decisions
+  ([#1474](https://github.com/aura-historia/webapp/issues/1474)):
+  - **Total and monitored filter for the public provider search**
+    ([backend#3291](https://github.com/aura-historia/backend/issues/3291)):
+    `searchPublicListingSources` accepts `ingested` and every page carries a required `total`,
+    the exact number of matching sources on all pages. Additive. Decisions: the provider
+    directory always sends `ingested=true`, so it lists and counts only sources with at least one
+    ingestion method, like the coverage (see [Provider directory](#provider-directory));
+    `mapPublicListingSourcePage` maps `total` and fails closed on a negative or non-integer one.
+    The shop search, the merchant filters and the partner application source search send no
+    `ingested` and do not read `total`; the public overview keeps its own rule (sources with live
+    listings) and is unchanged.
+  - **Public coverage** ([backend#3292](https://github.com/aura-historia/backend/issues/3292),
+    [backend#3295](https://github.com/aura-historia/backend/issues/3295)): new anonymous
+    `GET /v1/listing-sources/coverage` (`getPublicListingSourceCoverage`, schema
+    `PublicListingSourceCoverageData`) counts the monitored sources by type, in total, per
+    country and per subdivision, with `withoutCountry` and `withoutSubdivision`, from one snapshot
+    at `asOf`; a country with an administrators' estimate carries `estimatedEligible` per type and
+    `estimatedAt`, and is listed even without a source. Decisions: `mapToListingSourceCoverage`
+    (`src/data/internal/shop/ListingSourceCoverage.ts`) maps it with counts keyed by
+    `ListingSourceType` and fails closed on a missing part, a negative or non-integer count, an
+    unknown code, a subdivision outside its country, codes out of order or repeated, parts that do
+    not add up to their whole (countries plus `withoutCountry` to `total`, subdivisions plus
+    `withoutSubdivision` to their country), an estimate without its time or the reverse, an
+    estimate without an estimated type and one above 1,000,000. `estimatedCoverageShare` gives the
+    share covered, unclamped (it can exceed 1), and none for an estimate of 0 or none.
+  - **Administrator coverage estimates** (backend#3295): new `adminListListingSourceCoverageEstimates`,
+    `adminPutListingSourceCoverageEstimate`, `adminDeleteListingSourceCoverageEstimate` and
+    `adminDeleteListingSourceCoverageEstimateType`. Generated only: no admin screen maintains
+    estimates yet, and the public coverage never carries the administrators' note.
+  - **`PublicListingSourceData` place and type:** `type`, `country` and `subdivision`
+    (backend#3185, generated only until now) are mapped by `mapPublicListingSource`. An unknown
+    type, a code outside the pinned ISO release and a subdivision of another country than the one
+    sent are omitted, not coerced; a subdivision without a country is kept, as the backend
+    locates such sources.
+  - Description-only: saved-search hard requirements
+    ([backend#3288](https://github.com/aura-historia/backend/issues/3288)) on
+    `createUserSearchFilter` and the match preview, and the admin saved-search overview's
+    `intentTranslation`. No client change.
+  - Release the provider directory with or after a backend that serves this capture: an older one
+    answers `ingested` with `400` and has no coverage route.
+- The MCP tool snapshot is re-synced to the same commit (see "MCP tool snapshot").
+- Changes adopted with the `be4bd0a1` capture (against `b8e2e903`, 2026-12-04), with their decisions:
   - **Administrator read access to every user's search filters**
     ([backend#3263](https://github.com/aura-historia/backend/issues/3263),
     [#1460](https://github.com/aura-historia/webapp/issues/1460)): new
@@ -751,14 +793,21 @@ To adopt a backend revision:
   and it is the same for production and stage (backend `docs/mcp.md`, "Tool snapshot"). The sync
   keeps `name`, `description`, `inputSchema`, `annotations` and `_meta` and drops the output
   schemas, which make up most of the 710 KB. Never hand-edit the result.
-- The synced capture is backend `develop` `dd5d946566eeb1e8082660d5f0e503515b58d072` (2026-11-29),
+- The synced capture is backend `develop` `f97ace925326bc2f5bd99ec8a6e84ced1aab1f66` (2026-12-09),
   the same commit as the pinned `openapi/swagger.yaml`. Git blob
+  `987dd1af9fb9ad05d4ac9afb3342c9ca9a8c912c`; file SHA-256
+  `9c726551cdc040f90b11e53f8ca51efdcf32db0befb8826850c3d5e518a349d4`. 38 tools, 12 of them
+  public: the public `getPublicListingSourceCoverage` (backend#3292, #3295) is new and WebMCP
+  registers it like the other public tools; `searchPublicListingSources` gains the `ingested`
+  argument and describes `total` (backend#3291). No tool was renamed or removed.
+- The capture before was backend `develop` `dd5d946566eeb1e8082660d5f0e503515b58d072` (2026-11-29),
+  the same commit as the pinned `openapi/swagger.yaml` then. Git blob
   `eed59b010b35d496b818b84f8ad1cfe56da3a52b`; file SHA-256
   `9d076da5743be2febf3cf77a3158e5a2d657a64c4534622459b92078c3895ed2`. Same 37 tools, 11 of them
   public, with the same names. `searchPublicListingSources` gains the `type`, `country` and
   `subdivision` arguments of backend#3185, and `getPublicListingSourceBySlug` describes the
   provider profile with its location (backend#3186); the admin overviews are no MCP tools.
-- The capture before was backend `develop` `16ac2192594a6a97c609d902de52fc5e08a9ba00` (2026-11-29),
+- The capture before that was backend `develop` `16ac2192594a6a97c609d902de52fc5e08a9ba00` (2026-11-29),
   the same commit as the pinned `openapi/swagger.yaml` then. Git blob
   `61e2f773d01ae518eabebf318a9e03e2cdbc58d9`; file SHA-256
   `aec9f1fea8a8011f233d34ac258b599c9d480308f3c4beb7d1bf8efb637d3def`. Same 37 tools, 11 of them
@@ -766,7 +815,7 @@ To adopt a backend revision:
   `orderability` arguments of the search and saved-search tools say that sold-out, out-of-stock
   and unavailable listings are no longer in search, and `getSimilarProductListings` describes the
   empty result for listings that are not for sale.
-- The capture before that was backend `338af42f64870999c515a33221ef96df8beb7ed7` (2026-11-13, the head
+- An earlier capture was backend `338af42f64870999c515a33221ef96df8beb7ed7` (2026-11-13, the head
   of [backend#2933](https://github.com/aura-historia/backend/pull/2933), the same commit as the
   pinned `openapi/swagger.yaml`). Git blob `6c7a8c771ce47706e20ca0b9d6602410cbb3b8a6`; file SHA-256
   `a7ea5b229b546f515053a76af93a26b981c9c620b6fe0233d21736478d310a99`. Same 37 tools, 11 of them
@@ -1062,7 +1111,8 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
   tables (do not edit them); `--check` and the script tests fail when the tables or sources drift.
   A new release needs a new snapshot, not a replacement. Countries are exact uppercase alpha-2 codes
   and subdivisions complete ISO 3166-2 codes; no trimming, case folding, aliases or alpha-3. Country
-  names come from `Intl.DisplayNames` with the route language and fall back to the code.
+  names come from `Intl.DisplayNames` with the route language and fall back to the code, except
+  where places make URLs (see **Place slugs**).
   Subdivision names, which `Intl` lacks, are shown in the route language (#1406): the CLDR 46
   subdivision names vendored in `reference/cldr-46` (Unicode-3.0, hash-checked like iso-codes),
   one generated table per app language (`subdivisionNames.de.gen.ts` …). A code CLDR does not name
@@ -1073,6 +1123,24 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
   table and returns the code until it has loaded. Region search matches the shown name and also
   the official local name (`subdivisionNames.local.gen.ts`, loaded only while searching), so
   `Bayern` finds Bavaria in English; a name or a word in it that starts with the text ranks first.
+- **Place slugs:** pages that put a country or subdivision in their URL
+  (`/en/providers/germany/bavaria`, `/de/providers/deutschland/bayern`) use generated, deterministic
+  tables, never `Intl` at render. `countryNames.<language>.gen.ts` holds the CLDR 46 territory names
+  vendored in `reference/cldr-46/territories` (cldr-json `46.0.0`, `cldr-localenames-full`,
+  hash-checked), CLDR's default name except the short forms of Hong Kong and Macao, else English,
+  else the release's name. `placeSlugs.<language>.gen.ts` maps each country code and each
+  subdivision code to a slug of the name that language shows (lowercase ASCII words joined by
+  hyphens; German spells umlauts `ae`, `oe`, `ue`, other languages drop accents). A slug is unique
+  among countries, and among the subdivisions of its country; names that slug alike all take their
+  own lowercase code as a suffix (`madrid-m`, `madrid-md`) and a name without ASCII letters becomes
+  its code. The generator fails when slugs stay ambiguous; the script tests and
+  `PlaceReference.test.ts` check uniqueness and the round trip in every language.
+  `loadPlaceSlugs` (`src/data/internal/geography/PlaceReference.ts`) resolves a slug exactly, in
+  its own language only (a subdivision only within its country); another language's slug or a
+  differently cased one does not resolve. Route loaders and components share the plain
+  code/name/slug lists of `countryPlacesQueryOptions` and `subdivisionPlacesQueryOptions`
+  (`src/features/geography/api/placeQueries.ts`), so SSR and hydration render the same names. A
+  new CLDR or ISO release can change slugs; treat that as a URL change.
 - **Assertions and derived data:** `GeographicAssertions` holds caller-asserted, verbatim text and
   codes; absent and null facts stay absent. A `UserAddress` keeps its asserted `geography`
   separate from `resolution` (status, provider-derived geography and position, attribution). Party
@@ -1153,6 +1221,33 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
 - **Caches:** use `geographyQueryKeys`. Their roots are viewer-scoped and removed on viewer
   changes; private reads use `cache: "no-store"`, the query `signal` and no retries. Geographic
   listing searches and discovery responses are private and `no-store`, including anonymous ones.
+
+### Provider directory
+
+The public provider directory, its country and region pages and the coverage map share one data
+layer ([#1474](https://github.com/aura-historia/webapp/issues/1474)).
+
+- **Rule:** a provider is listed and counted when it has at least one ingestion method
+  (`ingested=true`), whether or not it has live listings. The list always sends `ingested=true`,
+  and the coverage counts the same sources, so a coverage count equals the list's `total` with the
+  same type, country and subdivision at its `asOf`. The public overview (`sourcesIndexed`,
+  `countries`) counts sources with live listings and stays separate; never mix the two figures.
+- **Models:** `PublicListingSource` (`src/data/internal/shop/PublicListingSource.ts`) carries
+  `type`, `country` and `subdivision`; `PublicListingSourcePage` the page's `total` and
+  continuation. `ListingSourceCoverage` (`ListingSourceCoverage.ts`) holds the counts per type in
+  total, per country and per subdivision, `withoutCountry`, `withoutSubdivision`, `asOf` and each
+  country's optional `estimate`. A source located by subdivision only counts under
+  `withoutCountry`.
+- **Queries:** `providerDirectoryListQueryOptions(filters)` and `providerCoverageQueryOptions()`
+  (`src/features/provider-directory/api/providerDirectoryQueries.ts`) are shared by route loaders
+  (`ensureInfiniteQueryData`, `ensureQueryData`) and the hooks `useProviderDirectoryList` and
+  `useProviderCoverage`. The cache keeps the response bodies, which SSR dehydrates as they are;
+  `select` maps them, so a coverage snapshot that fails its checks is the query's error, and a
+  loader that needs mapped data maps the body itself. Filters are normalized before they become
+  the key and the request (types once each in a fixed order, no type filter for none or all types,
+  no blank query), so equal directories share one entry. Pages hold
+  `PROVIDER_DIRECTORY_PAGE_SIZE` sources; the continuation is opaque and bound to the filters.
+  Both responses are anonymous and edge-cached for five minutes, which is their `staleTime`.
 
 ### Shipping
 

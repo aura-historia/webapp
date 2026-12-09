@@ -4618,7 +4618,7 @@ export type AdminSearchFilterCountsData = {
    */
   created: AdminWindowCountsData;
   /**
-   * Active saved searches with a non-blank text query or an enhanced description whose English intent translation is missing.
+   * Active saved searches with a non-blank text query or an enhanced description whose English intent translation is missing or was made before match requirements existed.
    */
   intentTranslation: {
     pending: number;
@@ -5682,9 +5682,126 @@ export type PublicListingSourceSearchCollectionData = {
    */
   size: number;
   /**
+   * Exact number of sources matching `query` and the filters on all pages together, the number a client gets by following `searchAfter` to the end while sources do not change. Every page carries it, counted from the same snapshot as its items, so it can change between pages while sources change.
+   */
+  total: number;
+  /**
    * Opaque continuation, omitted on a terminal page.
    */
   searchAfter?: string;
+};
+
+/**
+ * Monitored sources by type and location at `asOf`. The countries' `sources` plus
+ * `withoutCountry` add up to `total`; within each country its subdivisions' `sources` plus
+ * `withoutSubdivision` add up to the country's `sources`.
+ *
+ */
+export type PublicListingSourceCoverageData = {
+  /**
+   * UTC database time of the snapshot every count was taken from.
+   */
+  asOf: string;
+  total: ListingSourceCountsByTypeData;
+  /**
+   * Monitored sources whose location default gives no country, including those without a location default.
+   */
+  withoutCountry: ListingSourceCountsByTypeData;
+  /**
+   * Countries with at least one monitored source or an estimate, ordered by country code.
+   */
+  byCountry: Array<PublicListingSourceCountryCoverageData>;
+};
+
+export type PublicListingSourceCountryCoverageData = {
+  /**
+   * ISO 3166-1 alpha-2 country code.
+   */
+  country: string;
+  sources: ListingSourceCountsByTypeData;
+  /**
+   * Monitored sources in the country whose location default gives no subdivision.
+   */
+  withoutSubdivision: ListingSourceCountsByTypeData;
+  /**
+   * Subdivisions of the country with at least one monitored source, ordered by subdivision code.
+   */
+  bySubdivision: Array<PublicListingSourceSubdivisionCoverageData>;
+  /**
+   * Estimated number of eligible sources in the country per type; omitted when no type is estimated.
+   */
+  estimatedEligible?: EstimatedEligibleByTypeData;
+  /**
+   * UTC time an estimated value of the country last changed; present exactly when `estimatedEligible` is.
+   */
+  estimatedAt?: string;
+};
+
+export type PublicListingSourceSubdivisionCoverageData = {
+  /**
+   * ISO 3166-2 subdivision code.
+   */
+  subdivision: string;
+  sources: ListingSourceCountsByTypeData;
+};
+
+/**
+ * Sources per ListingSource type; every type is present, zeros included.
+ */
+export type ListingSourceCountsByTypeData = {
+  dealers: number;
+  auctionHouses: number;
+  marketplaces: number;
+  auctionPlatforms: number;
+};
+
+/**
+ * Estimated eligible sources per ListingSource type; a type that is not estimated is omitted.
+ */
+export type EstimatedEligibleByTypeData = {
+  dealers?: number;
+  auctionHouses?: number;
+  marketplaces?: number;
+  auctionPlatforms?: number;
+};
+
+export type PutListingSourceCoverageEstimateData = {
+  /**
+   * Estimates per type; omit a type or send `null` to leave it unestimated. At least one type must be estimated.
+   */
+  estimatedEligible: {
+    dealers?: number | null;
+    auctionHouses?: number | null;
+    marketplaces?: number | null;
+    auctionPlatforms?: number | null;
+  };
+  /**
+   * Basis and sources of the estimates, for administrators only. Trimmed; nonblank, at most 4,000 UTF-8 bytes, without control characters other than tab and line breaks.
+   */
+  note: string;
+};
+
+export type ListingSourceCoverageEstimateData = {
+  country: string;
+  /**
+   * At least one type is present.
+   */
+  estimatedEligible: EstimatedEligibleByTypeData;
+  /**
+   * Administrators' basis and sources; never public.
+   */
+  note: string;
+  /**
+   * UTC time an estimated value of the country last changed; a note-only change keeps it.
+   */
+  estimatedAt: string;
+};
+
+export type ListingSourceCoverageEstimateCollectionData = {
+  /**
+   * Every country's estimates, ordered by country code.
+   */
+  items: Array<ListingSourceCoverageEstimateData>;
 };
 
 /**
@@ -12965,7 +13082,7 @@ export type SearchPublicListingSourcesData = {
   path?: never;
   query?: {
     /**
-     * Optional contiguous literal text. Only `type` may be repeated; `query`, `country`, `subdivision`, `size` and `searchAfter` are accepted once. Unknown or repeated parameters return 400.
+     * Optional contiguous literal text. Only `type` may be repeated; `query`, `country`, `subdivision`, `ingested`, `size` and `searchAfter` are accepted once. Unknown or repeated parameters return 400.
      */
     query?: string;
     /**
@@ -12980,6 +13097,10 @@ export type SearchPublicListingSourcesData = {
      * Only sources located in this ISO 3166-2 subdivision, through the location default like `country`. With `country`, it must belong to that country. Unknown codes and a subdivision of another country return `400 BAD_QUERY_PARAMETER_VALUE`.
      */
     subdivision?: string;
+    /**
+     * With `true`, only sources Aura Historia monitors, those with at least one ingestion method configured, whether or not they have listings right now; with `false`, only sources without one. Omitted matches both. Values other than `true` and `false` return `400 BAD_QUERY_PARAMETER_VALUE`. The public overview counts sources with at least one live listing instead, so it and the `total` of `ingested=true` can differ either way.
+     */
+    ingested?: boolean;
     size?: number;
     /**
      * Opaque URL-safe base64 continuation from this endpoint. Omit on the first page and restart after a change of `query`, filters or `size`.
@@ -13018,6 +13139,39 @@ export type SearchPublicListingSourcesResponses = {
 };
 
 export type SearchPublicListingSourcesResponse = SearchPublicListingSourcesResponses[keyof SearchPublicListingSourcesResponses];
+
+export type GetPublicListingSourceCoverageData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/v1/listing-sources/coverage';
+};
+
+export type GetPublicListingSourceCoverageErrors = {
+  /**
+   * Nonempty query string. Cache-Control is no-store.
+   */
+  400: ApiError;
+  /**
+   * Invalid persisted public read model. Cache-Control is no-store.
+   */
+  500: ApiError;
+  /**
+   * Temporary public-read failure, a timeout, or public source reads at capacity (with `Retry-After`). Cache-Control is no-store.
+   */
+  503: ApiError;
+};
+
+export type GetPublicListingSourceCoverageError = GetPublicListingSourceCoverageErrors[keyof GetPublicListingSourceCoverageErrors];
+
+export type GetPublicListingSourceCoverageResponses = {
+  /**
+   * Anonymous successful 200 responses without Authorization use `public, max-age=0, s-maxage=300, stale-if-error=0`; any request with Authorization and all errors use `private, no-store`.
+   */
+  200: PublicListingSourceCoverageData;
+};
+
+export type GetPublicListingSourceCoverageResponse = GetPublicListingSourceCoverageResponses[keyof GetPublicListingSourceCoverageResponses];
 
 export type GetPublicListingSourceBySlugData = {
   body?: never;
@@ -13375,6 +13529,190 @@ export type GetAdminOverviewResponses = {
 };
 
 export type GetAdminOverviewResponse = GetAdminOverviewResponses[keyof GetAdminOverviewResponses];
+
+export type AdminListListingSourceCoverageEstimatesData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/v1/admin/listing-source-estimates';
+};
+
+export type AdminListListingSourceCoverageEstimatesErrors = {
+  /**
+   * Unauthorized - missing or invalid bearer credentials.
+   */
+  401: ApiError;
+  /**
+   * Forbidden - this endpoint requires the ADMIN role, and delegated Aura access tokens the scope named above.
+   */
+  403: ApiError;
+  /**
+   * Invalid persisted estimate or internal failure.
+   */
+  500: ApiError;
+  /**
+   * Coverage estimates are temporarily unavailable.
+   */
+  503: ApiError;
+};
+
+export type AdminListListingSourceCoverageEstimatesError = AdminListListingSourceCoverageEstimatesErrors[keyof AdminListListingSourceCoverageEstimatesErrors];
+
+export type AdminListListingSourceCoverageEstimatesResponses = {
+  /**
+   * Every country's estimates.
+   */
+  200: ListingSourceCoverageEstimateCollectionData;
+};
+
+export type AdminListListingSourceCoverageEstimatesResponse = AdminListListingSourceCoverageEstimatesResponses[keyof AdminListListingSourceCoverageEstimatesResponses];
+
+export type AdminDeleteListingSourceCoverageEstimateData = {
+  body?: never;
+  path: {
+    /**
+     * Uppercase ISO 3166-1 alpha-2 country code.
+     */
+    country: string;
+  };
+  query?: never;
+  url: '/v1/admin/listing-source-estimates/{country}';
+};
+
+export type AdminDeleteListingSourceCoverageEstimateErrors = {
+  /**
+   * Invalid `country` (`BAD_PATH_PARAMETER_VALUE`).
+   */
+  400: ApiError;
+  /**
+   * Unauthorized - missing or invalid bearer credentials.
+   */
+  401: ApiError;
+  /**
+   * Forbidden - this endpoint requires the ADMIN role, and delegated Aura access tokens the scope named above.
+   */
+  403: ApiError;
+  /**
+   * The country has no estimate (`LISTING_SOURCE_COVERAGE_ESTIMATE_NOT_FOUND`).
+   */
+  404: ApiError;
+  /**
+   * Invalid persisted estimate or internal failure.
+   */
+  500: ApiError;
+  /**
+   * Coverage estimates are temporarily unavailable.
+   */
+  503: ApiError;
+};
+
+export type AdminDeleteListingSourceCoverageEstimateError = AdminDeleteListingSourceCoverageEstimateErrors[keyof AdminDeleteListingSourceCoverageEstimateErrors];
+
+export type AdminDeleteListingSourceCoverageEstimateResponses = {
+  /**
+   * The country's estimates were removed.
+   */
+  204: void;
+};
+
+export type AdminDeleteListingSourceCoverageEstimateResponse = AdminDeleteListingSourceCoverageEstimateResponses[keyof AdminDeleteListingSourceCoverageEstimateResponses];
+
+export type AdminPutListingSourceCoverageEstimateData = {
+  body: PutListingSourceCoverageEstimateData;
+  path: {
+    /**
+     * Uppercase ISO 3166-1 alpha-2 country code.
+     */
+    country: string;
+  };
+  query?: never;
+  url: '/v1/admin/listing-source-estimates/{country}';
+};
+
+export type AdminPutListingSourceCoverageEstimateErrors = {
+  /**
+   * Invalid `country` (`BAD_PATH_PARAMETER_VALUE`), or a malformed body, an estimate outside 0 to 1000000, no estimated type or an invalid note (`BAD_BODY_VALUE`).
+   */
+  400: ApiError;
+  /**
+   * Unauthorized - missing or invalid bearer credentials.
+   */
+  401: ApiError;
+  /**
+   * Forbidden - this endpoint requires the ADMIN role, and delegated Aura access tokens the scope named above.
+   */
+  403: ApiError;
+  /**
+   * Invalid persisted estimate or internal failure.
+   */
+  500: ApiError;
+  /**
+   * Coverage estimates are temporarily unavailable.
+   */
+  503: ApiError;
+};
+
+export type AdminPutListingSourceCoverageEstimateError = AdminPutListingSourceCoverageEstimateErrors[keyof AdminPutListingSourceCoverageEstimateErrors];
+
+export type AdminPutListingSourceCoverageEstimateResponses = {
+  /**
+   * The country's stored estimates.
+   */
+  200: ListingSourceCoverageEstimateData;
+};
+
+export type AdminPutListingSourceCoverageEstimateResponse = AdminPutListingSourceCoverageEstimateResponses[keyof AdminPutListingSourceCoverageEstimateResponses];
+
+export type AdminDeleteListingSourceCoverageEstimateTypeData = {
+  body?: never;
+  path: {
+    /**
+     * Uppercase ISO 3166-1 alpha-2 country code.
+     */
+    country: string;
+    listingSourceType: ListingSourceType;
+  };
+  query?: never;
+  url: '/v1/admin/listing-source-estimates/{country}/{listingSourceType}';
+};
+
+export type AdminDeleteListingSourceCoverageEstimateTypeErrors = {
+  /**
+   * Invalid `country` or `listingSourceType` (`BAD_PATH_PARAMETER_VALUE`).
+   */
+  400: ApiError;
+  /**
+   * Unauthorized - missing or invalid bearer credentials.
+   */
+  401: ApiError;
+  /**
+   * Forbidden - this endpoint requires the ADMIN role, and delegated Aura access tokens the scope named above.
+   */
+  403: ApiError;
+  /**
+   * The country does not estimate this type (`LISTING_SOURCE_COVERAGE_ESTIMATE_NOT_FOUND`).
+   */
+  404: ApiError;
+  /**
+   * Invalid persisted estimate or internal failure.
+   */
+  500: ApiError;
+  /**
+   * Coverage estimates are temporarily unavailable.
+   */
+  503: ApiError;
+};
+
+export type AdminDeleteListingSourceCoverageEstimateTypeError = AdminDeleteListingSourceCoverageEstimateTypeErrors[keyof AdminDeleteListingSourceCoverageEstimateTypeErrors];
+
+export type AdminDeleteListingSourceCoverageEstimateTypeResponses = {
+  /**
+   * The type's estimate was removed.
+   */
+  204: void;
+};
+
+export type AdminDeleteListingSourceCoverageEstimateTypeResponse = AdminDeleteListingSourceCoverageEstimateTypeResponses[keyof AdminDeleteListingSourceCoverageEstimateTypeResponses];
 
 export type GetAdminListingSourceOverviewData = {
   body?: never;
