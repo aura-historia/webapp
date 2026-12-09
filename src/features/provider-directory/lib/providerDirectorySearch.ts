@@ -12,6 +12,9 @@ export const PROVIDER_DIRECTORY_QUERY_MAX_LENGTH = 256;
 /** The "Find a dealer" section, which country links and "Show more dealers" scroll to. */
 export const FIND_DEALER_SECTION_ID = "find-dealer";
 
+/** The heading of "Find a dealer", which takes focus when a country link jumps there. */
+export const FIND_DEALER_HEADING_ID = "provider-directory-find";
+
 /**
  * The directory's URL state: the name search (`q`), the country (`country`, an ISO code) and the
  * continuation a crawlable "Show more dealers" link starts after (`after`). All URL-safe strings.
@@ -29,9 +32,11 @@ const CONTINUATION = /^[\w-]{1,1024}={0,2}$/u;
 export function validateProviderDirectorySearch(
     search: Record<string, unknown>,
 ): ProviderDirectorySearch {
+    // Cut by code points, so a cut never leaves half a surrogate pair (which `encodeURIComponent`
+    // refuses); the API counts characters the same way.
     const q =
         typeof search.q === "string"
-            ? search.q.slice(0, PROVIDER_DIRECTORY_QUERY_MAX_LENGTH).trim()
+            ? Array.from(search.q).slice(0, PROVIDER_DIRECTORY_QUERY_MAX_LENGTH).join("").trim()
             : "";
     const country = parseCountryCode(search.country);
     const after =
@@ -43,6 +48,18 @@ export function validateProviderDirectorySearch(
         ...(country && { country }),
         ...(after && { after }),
     };
+}
+
+/**
+ * The URL state after the reader changes the name or the country: the list starts again from its
+ * first dealer, since a continuation belongs to one search.
+ */
+export function applyDirectorySearchChange(
+    previous: ProviderDirectorySearch,
+    change: Pick<ProviderDirectorySearch, "q" | "country">,
+): ProviderDirectorySearch {
+    const { after: _after, ...rest } = { ...previous, ...change };
+    return validateProviderDirectorySearch(rest);
 }
 
 /**

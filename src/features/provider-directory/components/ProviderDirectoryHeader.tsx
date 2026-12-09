@@ -71,7 +71,7 @@ export function ProviderDirectoryHeader({
                 <p className="max-w-[600px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {coverage
                         ? t("providerDirectory.page.lead", {
-                              dealers: t("providerDirectory.coverageMap.counts.DEALER", {
+                              dealers: t("providerDirectory.page.dealersCount", {
                                   count: dealers,
                                   value: format(dealers),
                               }),

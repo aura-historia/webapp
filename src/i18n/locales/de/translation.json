@@ -8362,6 +8362,8 @@
       "lead": "Aura Historia erfasst das Online-Angebot von {{dealers}} in {{countries}}, und es kommen laufend weitere hinzu.",
       "leadMore": "Öffnen Sie ein Land, um zu sehen, wer dort gelistet ist, oder finden Sie einen Händler nach Namen.",
       "leadFallback": "Aura Historia erfasst das Online-Angebot von Händlern Land für Land, und es kommen laufend weitere hinzu.",
+      "dealersCount_one": "{{value}} Händler",
+      "dealersCount_other": "{{value}} Händlern",
       "figures": {
         "dealers": "Erfasste Händler",
         "dealersShort": "Erfasst",
@@ -8426,10 +8428,14 @@
         "results_one": "{{value}} Händler gefunden",
         "results_other": "{{value}} Händler gefunden",
         "showMore": "Weitere Händler anzeigen",
+        "nextPageError": "Die nächsten Händler konnten nicht geladen werden. Bitte versuchen Sie es noch einmal.",
+        "fromStart": "Die ersten Händler anzeigen",
         "noMatch": {
           "title": "Kein gelisteter Händler <em>passt.</em>",
           "text": "Kein Händlername enthält „{{query}}“. Vielleicht ist er noch nicht gelistet.",
           "textCountry": "Für dieses Land ist noch kein Händler gelistet: {{country}}.",
+          "textNameCountry": "Kein Händlername enthält „{{query}}“ in diesem Land: {{country}}. Vielleicht ist er noch nicht gelistet.",
+          "textNone": "Hier ist noch kein Händler gelistet.",
           "action": "Diesen Händler vorschlagen"
         },
         "error": {

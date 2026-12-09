@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Trans, useTranslation } from "react-i18next";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -10,6 +11,7 @@ import { useRouterClick } from "@/features/provider-directory/hooks/useRouterCli
 import { coverageColor } from "@/features/provider-directory/lib/coverageColor.ts";
 import type { CountryDirectoryRow } from "@/features/provider-directory/lib/countryDirectory.ts";
 import type { CoverageMapType } from "@/features/provider-directory/lib/coverageMapModel.ts";
+import { FIND_DEALER_HEADING_ID } from "@/features/provider-directory/lib/providerDirectorySearch.ts";
 import { cn, formatNumber } from "@/lib/utils.ts";
 
 /** Rows a phone shows before "Show all countries"; the rest are in the markup, hidden there. */
@@ -49,7 +51,27 @@ export function CountryCoverageList({
     const { t, i18n } = useTranslation();
     const routerClick = useRouterClick();
     const [expanded, setExpanded] = useState(false);
+    const list = useRef<HTMLUListElement>(null);
     const format = (value: number) => formatNumber(value, i18n.language);
+    const sources = (count: number) =>
+        t(`providerDirectory.coverageMap.counts.${type}`, { count, value: format(count) });
+    // The row's name for assistive technology: the map's sentence, with units and no "~".
+    const rowLabel = (row: CountryDirectoryRow) =>
+        row.estimated === undefined
+            ? t("providerDirectory.coverageMap.countryLabel.noEstimate", {
+                  country: row.place.name,
+                  sources: sources(row.monitored),
+              })
+            : t(`providerDirectory.coverageMap.countryLabel.covered.${type}`, {
+                  country: row.place.name,
+                  sources: sources(row.monitored),
+                  estimated: format(row.estimated),
+              });
+    const showAll = () => {
+        // The button goes away: focus moves on to the first row it revealed.
+        flushSync(() => setExpanded(true));
+        list.current?.querySelectorAll("a")[COUNTRY_LIST_PHONE_ROWS]?.focus();
+    };
     const countries = { count: rows.length, value: format(rows.length) };
     const listId = `country-list-${type.toLowerCase()}`;
     const collapsible = rows.length > COUNTRY_LIST_PHONE_ROWS;
@@ -76,6 +98,7 @@ export function CountryCoverageList({
                 </MonoLabel>
             </div>
             <ul
+                ref={list}
                 id={listId}
                 className="m-0 grid list-none grid-cols-1 border-t border-line p-0 md:grid-cols-2 md:gap-x-10 lg:grid-cols-3"
             >
@@ -91,7 +114,16 @@ export function CountryCoverageList({
                         >
                             <a
                                 href={href}
-                                onClick={(event) => routerClick(event, href)}
+                                aria-label={rowLabel(row)}
+                                onClick={(event) => {
+                                    routerClick(event, href);
+                                    // The page scrolls to "Find a dealer"; focus goes with it.
+                                    if (event.defaultPrevented) {
+                                        document
+                                            .getElementById(FIND_DEALER_HEADING_ID)
+                                            ?.focus({ preventScroll: true });
+                                    }
+                                }}
                                 className="group focus-ring flex min-h-15 items-center gap-3 sm:min-h-14"
                             >
                                 <CountrySwatch row={row} />
@@ -126,7 +158,7 @@ export function CountryCoverageList({
                     size="lg"
                     aria-controls={listId}
                     aria-expanded={false}
-                    onClick={() => setExpanded(true)}
+                    onClick={showAll}
                     className="w-full sm:hidden"
                 >
                     {t("providerDirectory.page.countries.showAll", countries)}

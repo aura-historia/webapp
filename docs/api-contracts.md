@@ -1140,7 +1140,9 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
   its own language only (a subdivision only within its country); another language's slug or a
   differently cased one does not resolve. Route loaders and components share the plain
   code/name/slug lists of `countryPlacesQueryOptions` and `subdivisionPlacesQueryOptions`
-  (`src/features/geography/api/placeQueries.ts`), so SSR and hydration render the same names. A
+  (`src/features/geography/api/placeQueries.ts`), so SSR and hydration render the same names.
+  `subdivisionNamesQueryOptions(language, codes)` holds the names of just the given regions, for a
+  page that shows a few in its first paint, so SSR dehydrates only those. A
   new CLDR or ISO release can change slugs; treat that as a URL change.
 - **Country outlines:** the coverage map draws countries from
   `src/data/internal/geography/reference/countryShapes.gen.ts`, one SVG path per ISO 3166-1

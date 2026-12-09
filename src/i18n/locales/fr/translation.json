@@ -8362,6 +8362,8 @@
       "lead": "Aura Historia suit le stock en ligne de {{dealers}} dans {{countries}}, et la liste s’allonge à mesure que nous en ajoutons.",
       "leadMore": "Ouvrez un pays pour voir qui y est référencé, ou trouvez un marchand par son nom.",
       "leadFallback": "Aura Historia suit le stock en ligne des marchands pays par pays, et la liste s’allonge à mesure que nous en ajoutons.",
+      "dealersCount_one": "{{value}} marchand",
+      "dealersCount_other": "{{value}} marchands",
       "figures": {
         "dealers": "Marchands suivis",
         "dealersShort": "Suivis",
@@ -8426,10 +8428,14 @@
         "results_one": "{{value}} marchand trouvé",
         "results_other": "{{value}} marchands trouvés",
         "showMore": "Voir plus de marchands",
+        "nextPageError": "Les marchands suivants n’ont pas pu être chargés. Veuillez réessayer.",
+        "fromStart": "Voir les premiers marchands",
         "noMatch": {
           "title": "Aucun marchand référencé ne <em>correspond.</em>",
           "text": "Aucun nom de marchand ne contient « {{query}} ». Il n’est peut-être pas encore référencé.",
           "textCountry": "Aucun marchand de ce pays n’est encore référencé : {{country}}.",
+          "textNameCountry": "Aucun nom de marchand ne contient « {{query}} » dans ce pays : {{country}}. Il n’est peut-être pas encore référencé.",
+          "textNone": "Aucun marchand n’est encore référencé ici.",
           "action": "Suggérer ce marchand"
         },
         "error": {

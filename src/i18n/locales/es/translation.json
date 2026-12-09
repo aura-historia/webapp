@@ -8362,6 +8362,8 @@
       "lead": "Aura Historia sigue el catálogo en línea de {{dealers}} en {{countries}}, y la lista crece a medida que añadimos más.",
       "leadMore": "Abra un país para ver quién figura en él o busque un comerciante por su nombre.",
       "leadFallback": "Aura Historia sigue el catálogo en línea de comerciantes país por país, y la lista crece a medida que añadimos más.",
+      "dealersCount_one": "{{value}} comerciante",
+      "dealersCount_other": "{{value}} comerciantes",
       "figures": {
         "dealers": "Comerciantes seguidos",
         "dealersShort": "Seguidos",
@@ -8370,7 +8372,7 @@
         "auctionHousesNone": "Casas de subastas · aún no incluidas",
         "auctionHousesShort": "Casas de subastas"
       },
-      "asOf": "Cifras a {{date}}. Se cuentan los comerciantes que sigue Aura Historia, también los que ahora no tienen objetos en línea, por lo que la cifra puede ser mayor que la de comerciantes con objetos indexados en la página de inicio.",
+      "asOf": "Cifras a fecha de {{date}}. Se cuentan los comerciantes que sigue Aura Historia, también los que ahora no tienen objetos en línea, por lo que la cifra puede ser mayor que la de comerciantes con objetos indexados en la página de inicio.",
       "map": {
         "title": "Dónde <em>buscamos.</em>",
         "intro": "Cada país se colorea según cuántos de sus comerciantes elegibles estimados seguimos. Señale un país o desplácese hasta él con el teclado para ver sus cifras.",
@@ -8426,10 +8428,14 @@
         "results_one": "{{value}} comerciante encontrado",
         "results_other": "{{value}} comerciantes encontrados",
         "showMore": "Ver más comerciantes",
+        "nextPageError": "No se pudieron cargar los siguientes comerciantes. Vuelva a intentarlo.",
+        "fromStart": "Ver los primeros comerciantes",
         "noMatch": {
           "title": "Ningún comerciante <em>coincide.</em>",
           "text": "Ningún nombre de comerciante contiene «{{query}}». Puede que aún no figure.",
           "textCountry": "Aún no figura ningún comerciante de este país: {{country}}.",
+          "textNameCountry": "Ningún nombre de comerciante contiene «{{query}}» en este país: {{country}}. Puede que aún no figure.",
+          "textNone": "Aquí aún no figura ningún comerciante.",
           "action": "Sugerir este comerciante"
         },
         "error": {

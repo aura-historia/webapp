@@ -131,12 +131,13 @@ const listRequests = () =>
 
 function renderPage(search: ProviderDirectorySearch = {}) {
     const onSearchChange = vi.fn();
-    render(
+    const page = (next: ProviderDirectorySearch) => (
         <QueryClientProvider client={queryClient}>
-            <ProviderDirectoryPage language="de" search={search} onSearchChange={onSearchChange} />
-        </QueryClientProvider>,
+            <ProviderDirectoryPage language="de" search={next} onSearchChange={onSearchChange} />
+        </QueryClientProvider>
     );
-    return { onSearchChange };
+    const { rerender } = render(page(search));
+    return { onSearchChange, rerender: (next: ProviderDirectorySearch) => rerender(page(next)) };
 }
 
 beforeEach(() => {
@@ -159,7 +160,7 @@ describe("ProviderDirectoryPage", () => {
 
         expect(
             await screen.findByText(
-                /Aura Historia erfasst das Online-Angebot von 452 Händler in 4 Ländern/,
+                /Aura Historia erfasst das Online-Angebot von 452 Händlern in 4 Ländern/,
             ),
         ).toBeInTheDocument();
         const header = screen.getByRole("banner");
@@ -190,10 +191,13 @@ describe("ProviderDirectoryPage", () => {
             expect.stringMatching(/^Japan.*Keine Schätzung.*47/),
         ]);
         expect(rows[0]).toHaveAttribute("href", "/de/providers?country=DE#find-dealer");
+        expect(rows[0]).toHaveAccessibleName("Deutschland: 200 Händler von geschätzt rund 1.000");
+        expect(rows[3]).toHaveAccessibleName("Japan: 47 Händler, noch ohne Schätzung");
         expect(rows[3].querySelector("[data-swatch]")).toHaveAttribute("data-swatch", "noEstimate");
 
         fireEvent.click(rows[1]);
         expect(navigate).toHaveBeenCalledWith({ href: "/de/providers?country=FR#find-dealer" });
+        expect(screen.getByRole("heading", { name: "Einen Händler finden." })).toHaveFocus();
     });
 
     it("shows the monitored dealers with their location and a crawlable next page", async () => {
@@ -232,6 +236,70 @@ describe("ProviderDirectoryPage", () => {
         expect(
             screen.queryByRole("link", { name: "Weitere Händler anzeigen" }),
         ).not.toBeInTheDocument();
+        // The link went away with the last page: focus moved to the first new card.
+        await waitFor(() => expect(screen.getByRole("link", { name: "Zeitlos" })).toHaveFocus());
+    });
+
+    it("keeps the cards and the link when the next page fails", async () => {
+        let failNext = true;
+        respond({
+            list: (url) =>
+                url.searchParams.get("searchAfter")
+                    ? failNext
+                        ? json(PROBLEM, 503)
+                        : json(page([source("Zeitlos")], 2))
+                    : json(page([source("Antik & Stil")], 2, "cursor-2")),
+        });
+        renderPage();
+
+        fireEvent.click(await screen.findByRole("link", { name: "Weitere Händler anzeigen" }));
+        expect(await screen.findByRole("alert")).toHaveTextContent(
+            "Die nächsten Händler konnten nicht geladen werden.",
+        );
+        expect(screen.getByText("Antik & Stil")).toBeInTheDocument();
+
+        failNext = false;
+        fireEvent.click(screen.getByRole("link", { name: "Weitere Händler anzeigen" }));
+        expect(await screen.findByText("Zeitlos")).toBeInTheDocument();
+        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    });
+
+    it("sends the name and the country with the list request", async () => {
+        respond({ list: () => json(page([source("Galerie Bellini")], 1)) });
+        renderPage({ q: "Galerie", country: "IT" as never });
+
+        expect(await screen.findByText("Galerie Bellini")).toBeInTheDocument();
+        const [request] = listRequests();
+        expect(request.searchParams.get("query")).toBe("Galerie");
+        expect(request.searchParams.get("country")).toBe("IT");
+        expect(request.searchParams.get("ingested")).toBe("true");
+    });
+
+    it("offers the first dealers when a later page cannot be loaded", async () => {
+        respond({
+            list: () => json({ status: 400, title: "Bad Request", type: "about:blank" }, 400),
+        });
+        renderPage({ q: "Antik", after: "stale" });
+
+        const alert = await screen.findByRole("alert");
+        expect(
+            within(alert).getByRole("link", { name: "Die ersten Händler anzeigen" }),
+        ).toHaveAttribute("href", "/$lng/providers?q=Antik");
+        // A 4xx is not retried: one request only.
+        expect(listRequests()).toHaveLength(1);
+    });
+
+    it("shows the name the URL holds when a link changes it", async () => {
+        respond({ list: () => json(page([source("Antik & Stil")], 1)) });
+        const { rerender } = renderPage({ q: "Antik" });
+        await screen.findByText("Antik & Stil");
+        const field = screen.getByRole("searchbox", { name: "Name des Händlers" });
+        expect(field).toHaveValue("Antik");
+
+        rerender({ country: "FR" as never });
+        expect(field).toHaveValue("");
+        rerender({ q: "Maison" });
+        expect(field).toHaveValue("Maison");
     });
 
     it("starts after the continuation a crawler followed", async () => {
@@ -275,16 +343,38 @@ describe("ProviderDirectoryPage", () => {
         ).toBeInTheDocument();
         expect(
             screen.getByText(
-                "Kein Händlername enthält „Casa Ybycuí“. Vielleicht ist er noch nicht gelistet.",
+                "Kein Händlername enthält „Casa Ybycuí“ in diesem Land: Deutschland. Vielleicht ist er noch nicht gelistet.",
             ),
         ).toBeInTheDocument();
         const suggest = screen.getByRole("link", { name: "Diesen Händler vorschlagen" });
         const href = new URL(suggest.getAttribute("href") ?? "");
         expect(href.protocol).toBe("mailto:");
-        expect(href.searchParams.get("subject")).toBe("Händlervorschlag");
+        expect(href.searchParams.get("subject")).toBe("Händlervorschlag: Deutschland");
         expect(href.searchParams.get("body")).toBe(
             "Name des Händlers: Casa Ybycuí\nWebsite: \nLand: Deutschland",
         );
+    });
+
+    it("says when no dealer of the chosen country is listed", async () => {
+        respond({ list: () => json(page([], 0)) });
+        renderPage({ country: "PL" as never });
+
+        expect(
+            await screen.findByText("Für dieses Land ist noch kein Händler gelistet: Polen."),
+        ).toBeInTheDocument();
+        const panel = screen.getByRole("heading", { name: "Kein gelisteter Händler passt." })
+            .parentElement as HTMLElement;
+        const suggest = within(panel).getByRole("link", { name: "Händler vorschlagen" });
+        expect(new URL(suggest.getAttribute("href") ?? "").searchParams.get("subject")).toBe(
+            "Händlervorschlag: Polen",
+        );
+    });
+
+    it("says that nothing is listed when neither a name nor a country is chosen", async () => {
+        respond({ list: () => json(page([], 0)) });
+        renderPage();
+
+        expect(await screen.findByText("Hier ist noch kein Händler gelistet.")).toBeInTheDocument();
     });
 
     it("keeps the page when the list fails, with Try again", async () => {
@@ -338,10 +428,9 @@ describe("ProviderDirectoryPage", () => {
         ).not.toBeInTheDocument();
 
         fireEvent.click(screen.getByRole("button", { name: "Händler anzeigen" }));
-        expect(screen.getByRole("button", { name: /^Händler/ })).toHaveAttribute(
-            "aria-pressed",
-            "true",
-        );
+        const dealers = screen.getByRole("button", { name: /^Händler/ });
+        expect(dealers).toHaveAttribute("aria-pressed", "true");
+        expect(dealers).toHaveFocus();
         expect(screen.getByRole("heading", { name: "Händler nach Land." })).toBeInTheDocument();
     });
 

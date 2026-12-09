@@ -1,7 +1,8 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Search } from "lucide-react";
-import { type FormEvent, type MouseEvent, useMemo, useRef } from "react";
+import type { TFunction } from "i18next";
+import { type FormEvent, type MouseEvent, useEffect, useMemo, useRef } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useDebouncedCallback } from "use-debounce";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
@@ -21,6 +22,7 @@ import {
 import { dealerCountryOptions } from "@/features/provider-directory/lib/countryDirectory.ts";
 import { suggestionMailto } from "@/features/provider-directory/lib/dealerSuggestion.ts";
 import {
+    FIND_DEALER_HEADING_ID,
     FIND_DEALER_SECTION_ID,
     PROVIDER_DIRECTORY_QUERY_MAX_LENGTH,
     type ProviderDirectorySearch,
@@ -89,6 +91,8 @@ export function FindDealerSection({
     );
     const total = list.data?.pages[0]?.total ?? 0;
     const nextAfter = list.data?.pages.at(-1)?.searchAfter;
+    // Data kept from the previous name or country only stands in until the new answer arrives.
+    const settled = list.data !== undefined && !list.isPlaceholderData;
     const locationOf = useLocationLabel(sources, places);
     const options = dealerCountryOptions(coverage, places, search.country);
     const countryName = search.country
@@ -96,16 +100,31 @@ export function FindDealerSection({
         : undefined;
 
     const nameInput = useRef<HTMLInputElement>(null);
-    const applyName = useDebouncedCallback(
-        (value: string) => onSearchChange({ q: value.trim() || undefined }),
-        DEALER_SEARCH_DEBOUNCE_MS,
-    );
+    const cards = useRef<HTMLUListElement>(null);
+    // The name this field last applied, to tell its own URL changes from outside ones.
+    const appliedName = useRef(search.q ?? "");
+    const applyName = useDebouncedCallback((value: string) => {
+        appliedName.current = value.trim();
+        onSearchChange({ q: value.trim() || undefined });
+    }, DEALER_SEARCH_DEBOUNCE_MS);
+    // A country link, a link to the bare directory or Back can change the name in the URL; the
+    // field then shows that name rather than what was typed before.
+    useEffect(() => {
+        const urlName = search.q ?? "";
+        if (urlName === appliedName.current) return;
+        appliedName.current = urlName;
+        applyName.cancel();
+        if (nameInput.current) nameInput.current.value = urlName;
+    }, [search.q, applyName]);
+
     const submit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         applyName.cancel();
-        onSearchChange({ q: nameInput.current?.value.trim() || undefined });
+        const value = nameInput.current?.value.trim() ?? "";
+        appliedName.current = value;
+        onSearchChange({ q: value || undefined });
     };
-    const showMore = (event: MouseEvent<HTMLAnchorElement>) => {
+    const showMore = async (event: MouseEvent<HTMLAnchorElement>) => {
         if (
             event.button !== 0 ||
             event.metaKey ||
@@ -116,10 +135,23 @@ export function FindDealerSection({
             return;
         }
         event.preventDefault();
-        if (!list.isFetchingNextPage) void list.fetchNextPage();
+        if (list.isFetchingNextPage) return;
+        const shown = sources.length;
+        const result = await list.fetchNextPage();
+        if (result.isError) return;
+        // The link may be gone with the last page: focus moves to the first new card instead.
+        requestAnimationFrame(() => {
+            cards.current?.children[shown]
+                ?.querySelector<HTMLAnchorElement>('a:not([tabindex="-1"])')
+                ?.focus();
+        });
     };
     const suggestHref = suggestionMailto(
-        t("providerDirectory.page.suggestion.subject"),
+        countryName
+            ? t("providerDirectory.coverageMap.panel.suggestSubject.DEALER", {
+                  country: countryName,
+              })
+            : t("providerDirectory.page.suggestion.subject"),
         t("providerDirectory.page.suggestion.body", {
             name: search.q ?? "",
             country: countryName ?? "",
@@ -129,13 +161,14 @@ export function FindDealerSection({
     return (
         <section
             id={FIND_DEALER_SECTION_ID}
-            aria-labelledby="provider-directory-find"
+            aria-labelledby={FIND_DEALER_HEADING_ID}
             className="flex scroll-mt-24 flex-col gap-4 pb-9 sm:gap-7 sm:pb-16"
         >
             <div className="flex flex-col gap-2">
                 <h2
-                    id="provider-directory-find"
-                    className="font-serif text-title-md font-normal sm:text-title-lg [&_em]:italic"
+                    id={FIND_DEALER_HEADING_ID}
+                    tabIndex={-1}
+                    className="font-serif text-title-md font-normal outline-none sm:text-title-lg [&_em]:italic"
                 >
                     <Trans
                         i18nKey="providerDirectory.page.find.title"
@@ -149,7 +182,7 @@ export function FindDealerSection({
 
             <form
                 role="search"
-                aria-labelledby="provider-directory-find"
+                aria-labelledby={FIND_DEALER_HEADING_ID}
                 method="get"
                 onSubmit={submit}
                 className="flex flex-wrap items-end gap-3"
@@ -196,16 +229,16 @@ export function FindDealerSection({
             </form>
 
             <p role="status" className="sr-only">
-                {list.data
+                {settled
                     ? t("providerDirectory.page.find.results", {
                           count: total,
                           value: formatNumber(total, i18n.language),
                       })
-                    : ""}
+                    : list.isFetching && t("common.loading")}
             </p>
 
             {list.isPending && (
-                <div aria-busy="true" className={GRID_CLASS}>
+                <div aria-hidden="true" className={GRID_CLASS}>
                     {SKELETON_KEYS.map((key) => (
                         <ProviderCardSkeleton key={key} />
                     ))}
@@ -214,6 +247,7 @@ export function FindDealerSection({
 
             {list.isError && !list.data && (
                 <ErrorState
+                    headingLevel={3}
                     title={
                         <Trans
                             i18nKey="providerDirectory.page.find.error.title"
@@ -223,34 +257,52 @@ export function FindDealerSection({
                     description={t("providerDirectory.page.find.error.text")}
                     onRetry={() => void list.refetch()}
                     className="rounded-panel bg-surface shadow-ring sm:py-16"
-                />
+                >
+                    {search.after && (
+                        // A continuation that no longer fits its search fails every time: offer
+                        // the same search from its first dealer.
+                        <Button asChild variant="link">
+                            <Link
+                                to="/$lng/providers"
+                                from="/$lng"
+                                params={true}
+                                search={{
+                                    ...(search.q && { q: search.q }),
+                                    ...(search.country && { country: search.country }),
+                                }}
+                            >
+                                {t("providerDirectory.page.find.fromStart")}
+                            </Link>
+                        </Button>
+                    )}
+                </ErrorState>
             )}
 
-            {list.data && sources.length === 0 && (
+            {settled && sources.length === 0 && (
                 <StatePanel
+                    headingLevel={3}
                     title={
                         <Trans
                             i18nKey="providerDirectory.page.find.noMatch.title"
                             components={HEADLINE_COMPONENTS}
                         />
                     }
-                    description={
-                        search.q
-                            ? t("providerDirectory.page.find.noMatch.text", { query: search.q })
-                            : t("providerDirectory.page.find.noMatch.textCountry", {
-                                  country: countryName ?? "",
-                              })
-                    }
+                    description={noMatchText(t, search.q, countryName)}
                     className="rounded-panel bg-surface shadow-ring sm:py-16"
                 >
                     <Button asChild variant="primary">
-                        <a href={suggestHref}>{t("providerDirectory.page.find.noMatch.action")}</a>
+                        <a href={suggestHref}>
+                            {search.q
+                                ? t("providerDirectory.page.find.noMatch.action")
+                                : t("providerDirectory.page.missing.suggest")}
+                        </a>
                     </Button>
                 </StatePanel>
             )}
 
             {sources.length > 0 && (
                 <ul
+                    ref={cards}
                     aria-busy={list.isPlaceholderData || undefined}
                     className={cn(
                         GRID_CLASS,
@@ -266,29 +318,20 @@ export function FindDealerSection({
                 </ul>
             )}
 
-            {list.isFetchNextPageError && (
-                <ErrorState
-                    title={
-                        <Trans
-                            i18nKey="providerDirectory.page.find.error.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
-                    description={t("providerDirectory.page.find.error.text")}
-                    onRetry={() => void list.fetchNextPage()}
-                    className="sm:py-12"
-                />
-            )}
-
-            {nextAfter && !list.isFetchNextPageError && !list.isPlaceholderData && (
-                <div className="flex justify-center border-t border-line-subtle pt-6">
+            {nextAfter && !list.isPlaceholderData && (
+                <div className="flex flex-col items-center gap-3 border-t border-line-subtle pt-6">
+                    {list.isFetchNextPageError && (
+                        <p role="alert" className="text-body-sm text-oxblood">
+                            {t("providerDirectory.page.find.nextPageError")}
+                        </p>
+                    )}
                     <Link
                         to="/$lng/providers"
                         from="/$lng"
                         params={true}
                         search={{ ...search, after: nextAfter }}
                         resetScroll={false}
-                        onClick={showMore}
+                        onClick={(event) => void showMore(event)}
                         aria-disabled={list.isFetchingNextPage || undefined}
                         className={buttonVariants({ variant: "secondary", size: "lg" })}
                     >
@@ -301,6 +344,16 @@ export function FindDealerSection({
             )}
         </section>
     );
+}
+
+/** Why nothing is listed: the name searched for, the country chosen, both or neither. */
+function noMatchText(t: TFunction, query: string | undefined, country: string | undefined) {
+    if (query && country) {
+        return t("providerDirectory.page.find.noMatch.textNameCountry", { query, country });
+    }
+    if (query) return t("providerDirectory.page.find.noMatch.text", { query });
+    if (country) return t("providerDirectory.page.find.noMatch.textCountry", { country });
+    return t("providerDirectory.page.find.noMatch.textNone");
 }
 
 /** The native country select inside its `Field`, drawn like the kit's inputs with a chevron. */

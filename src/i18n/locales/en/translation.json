@@ -8362,6 +8362,8 @@
       "lead": "Aura Historia monitors the online stock of {{dealers}} in {{countries}}, and the list grows as we add more.",
       "leadMore": "Open a country to see who is listed there, or find a dealer by name.",
       "leadFallback": "Aura Historia monitors the online stock of dealers country by country, and the list grows as we add more.",
+      "dealersCount_one": "{{value}} dealer",
+      "dealersCount_other": "{{value}} dealers",
       "figures": {
         "dealers": "Dealers monitored",
         "dealersShort": "Monitored",
@@ -8426,10 +8428,14 @@
         "results_one": "{{value}} dealer found",
         "results_other": "{{value}} dealers found",
         "showMore": "Show more dealers",
+        "nextPageError": "The next dealers could not be loaded. Please try again.",
+        "fromStart": "Show the first dealers",
         "noMatch": {
           "title": "No listed dealer <em>matches.</em>",
           "text": "No dealer name contains “{{query}}”. It may not be listed yet.",
           "textCountry": "No dealer is listed for this country yet: {{country}}.",
+          "textNameCountry": "No dealer name contains “{{query}}” in this country: {{country}}. It may not be listed yet.",
+          "textNone": "No dealer is listed here yet.",
           "action": "Suggest this dealer"
         },
         "error": {

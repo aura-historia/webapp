@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Trans, useTranslation } from "react-i18next";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { ErrorState } from "@/components/common/StatePanel.tsx";
@@ -55,6 +56,12 @@ export function ProviderDirectoryPage({
 }: ProviderDirectoryPageProps) {
     const { t } = useTranslation();
     const [type, setType] = useState<CoverageMapType>("DEALER");
+    const typeSwitch = useRef<HTMLDivElement>(null);
+    // "Show dealers" disappears with the status line: focus moves to the pressed switch button.
+    const showDealers = () => {
+        flushSync(() => setType("DEALER"));
+        typeSwitch.current?.querySelector<HTMLButtonElement>('[data-type="DEALER"]')?.focus();
+    };
     const coverageQuery = useProviderCoverage();
     const coverage = coverageQuery.data;
     const { data: placeList } = useCountryPlaces(language);
@@ -97,7 +104,12 @@ export function ProviderDirectoryPage({
                                 {t("providerDirectory.page.map.intro")}
                             </p>
                         </div>
-                        <ProviderTypeSwitch type={type} coverage={coverage} onChange={setType} />
+                        <ProviderTypeSwitch
+                            ref={typeSwitch}
+                            type={type}
+                            coverage={coverage}
+                            onChange={setType}
+                        />
                     </div>
 
                     <CoverageMap coverage={coverage} type={type} countryHref={countryHref} />
@@ -115,7 +127,7 @@ export function ProviderDirectoryPage({
                                     {t(`providerDirectory.page.map.typeNotCovered.${type}.text`)}
                                 </p>
                                 {type !== "DEALER" && (
-                                    <Button variant="secondary" onClick={() => setType("DEALER")}>
+                                    <Button variant="secondary" onClick={showDealers}>
                                         {t("providerDirectory.page.map.showDealers")}
                                     </Button>
                                 )}

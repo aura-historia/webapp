@@ -8362,6 +8362,8 @@
       "lead": "Aura Historia segue l’offerta online di {{dealers}} in {{countries}}, e l’elenco cresce man mano che ne aggiungiamo altri.",
       "leadMore": "Apra un paese per vedere chi vi è elencato, oppure cerchi un commerciante per nome.",
       "leadFallback": "Aura Historia segue l’offerta online dei commercianti paese per paese, e l’elenco cresce man mano che ne aggiungiamo altri.",
+      "dealersCount_one": "{{value}} commerciante",
+      "dealersCount_other": "{{value}} commercianti",
       "figures": {
         "dealers": "Commercianti seguiti",
         "dealersShort": "Seguiti",
@@ -8426,10 +8428,14 @@
         "results_one": "{{value}} commerciante trovato",
         "results_other": "{{value}} commercianti trovati",
         "showMore": "Mostra altri commercianti",
+        "nextPageError": "Non è stato possibile caricare i commercianti successivi. Riprovi.",
+        "fromStart": "Mostra i primi commercianti",
         "noMatch": {
           "title": "Nessun commerciante elencato <em>corrisponde.</em>",
           "text": "Nessun nome di commerciante contiene «{{query}}». Forse non è ancora elencato.",
           "textCountry": "Non è ancora elencato alcun commerciante di questo paese: {{country}}.",
+          "textNameCountry": "Nessun nome di commerciante contiene «{{query}}» in questo paese: {{country}}. Forse non è ancora elencato.",
+          "textNone": "Qui non è ancora elencato alcun commerciante.",
           "action": "Suggerisci questo commerciante"
         },
         "error": {

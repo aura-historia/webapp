@@ -18,6 +18,8 @@ type StatePanelProps = {
      * problem the reader can fix (a rejected filter), which keeps the raised disc.
      */
     readonly alert?: boolean;
+    /** The title's heading level: 2 by default, 3 for a panel inside a section with its own h2. */
+    readonly headingLevel?: 2 | 3;
     readonly className?: string;
     /** The actions under the copy. */
     readonly children?: ReactNode;
@@ -33,10 +35,12 @@ export function StatePanel({
     title,
     description,
     alert,
+    headingLevel = 2,
     className,
     children,
 }: StatePanelProps) {
     const error = tone === "error";
+    const Heading = headingLevel === 3 ? "h3" : "h2";
     const Icon = icon ?? (error ? TriangleAlert : undefined);
     return (
         <div
@@ -59,7 +63,9 @@ export function StatePanel({
                     <Icon className="size-[22px]" strokeWidth={error ? 1.8 : 1.7} />
                 </span>
             )}
-            <h2 className="font-serif text-title-md font-normal [&_em]:italic">{title}</h2>
+            <Heading className="font-serif text-title-md font-normal [&_em]:italic">
+                {title}
+            </Heading>
             <p className="max-w-[400px] text-body text-ink-secondary">{description}</p>
             {children && (
                 <div className="mt-2 flex flex-wrap justify-center gap-2.5">{children}</div>

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { CountryCode, SubdivisionCode } from "@/data/internal/geography/GeographicCodes.ts";
 import { makePublicListingSource } from "@/test/fixtures.ts";
 import {
+    applyDirectorySearchChange,
     isNarrowedDirectory,
     PROVIDER_DIRECTORY_QUERY_MAX_LENGTH,
     providerDirectoryFilters,
@@ -37,6 +38,30 @@ describe("validateProviderDirectorySearch", () => {
     it("cuts the name to the API's maximum length", () => {
         const { q } = validateProviderDirectorySearch({ q: "a".repeat(400) });
         expect(q).toHaveLength(PROVIDER_DIRECTORY_QUERY_MAX_LENGTH);
+    });
+
+    it("never cuts a character in half, so the name can still be encoded", () => {
+        const { q = "" } = validateProviderDirectorySearch({
+            q: `${"a".repeat(PROVIDER_DIRECTORY_QUERY_MAX_LENGTH - 1)}🏺🏺`,
+        });
+        expect(Array.from(q)).toHaveLength(PROVIDER_DIRECTORY_QUERY_MAX_LENGTH);
+        expect(q.endsWith("🏺")).toBe(true);
+        expect(() => encodeURIComponent(q)).not.toThrow();
+    });
+});
+
+describe("applyDirectorySearchChange", () => {
+    it("starts the list again from its first dealer on a new name or country", () => {
+        expect(
+            applyDirectorySearchChange({ q: "Antik", country: DE, after: "abc" }, { q: "Galerie" }),
+        ).toEqual({ q: "Galerie", country: DE });
+    });
+
+    it("drops a name or country that is cleared", () => {
+        expect(
+            applyDirectorySearchChange({ q: "Antik", country: DE }, { country: undefined }),
+        ).toEqual({ q: "Antik" });
+        expect(applyDirectorySearchChange({ q: "Antik" }, { q: undefined })).toEqual({});
     });
 });
 

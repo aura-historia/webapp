@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import { useTranslation } from "react-i18next";
 import type { ListingSourceCoverage } from "@/data/internal/shop/ListingSourceCoverage.ts";
 import {
@@ -15,14 +16,18 @@ export function ProviderTypeSwitch({
     type,
     coverage,
     onChange,
+    ref,
 }: {
     readonly type: CoverageMapType;
     readonly coverage: ListingSourceCoverage | undefined;
     readonly onChange: (type: CoverageMapType) => void;
+    /** The group, whose buttons carry `data-type`, so a host can move focus to one. */
+    readonly ref?: Ref<HTMLDivElement>;
 }) {
     const { t, i18n } = useTranslation();
     return (
         <div
+            ref={ref}
             role="group"
             aria-label={t("providerDirectory.page.map.typeLabel")}
             className="grid w-full grid-cols-2 gap-1 rounded-pill bg-surface-sunken p-1 sm:inline-flex sm:w-auto"
@@ -31,6 +36,7 @@ export function ProviderTypeSwitch({
                 <button
                     key={option}
                     type="button"
+                    data-type={option}
                     aria-pressed={option === type}
                     onClick={() => onChange(option)}
                     className="group focus-ring inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-pill px-3 text-body-sm font-medium whitespace-nowrap text-ink-secondary transition-colors hover:text-ink aria-pressed:bg-surface-raised aria-pressed:text-ink aria-pressed:shadow-ring sm:px-5"

@@ -52,9 +52,13 @@ src/features/<feature-name>/
 - The loader prefetches the coverage snapshot, the country names, the first page of dealers and the
   region names of that page's location lines (`subdivisionNamesQueryOptions`, only the codes on the
   page, so SSR does not dehydrate the whole region table). Prefetches never throw: a failed part
-  renders its own error state and the rest of the page renders. When only the name or country
-  changes on the open page (`cause: "stay"`), the loader does not wait, and the list keeps its
-  previous cards dimmed until the new page arrives.
+  renders its own error state and the rest of the page renders.
+- The route has no `loaderDeps`: it reads the search from `location`, and `head` decides `noindex`
+  from `match.search`. With search in the match identity, every name or country change would be a
+  new match and show the route's pending skeleton in place of the page while the reader types.
+  The list's query follows the URL instead and keeps the previous cards dimmed
+  (`keepPreviousData`) until the new page arrives; a background reload (`cause: "stay"`) does not
+  wait. A `4xx` from the list (a continuation that no longer fits its search) is not retried.
 - The list always sends `ingested=true` and `type=DEALER`; loader and page build the filters with
   `providerDirectoryFilters`, so they share one cache entry. "Show more dealers" is a real link to
   `?after=…`, which crawlers follow and which, clicked, appends the next page in place.

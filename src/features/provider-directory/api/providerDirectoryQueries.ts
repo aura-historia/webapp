@@ -18,6 +18,7 @@ import {
     LISTING_SOURCE_TYPES,
     type ListingSourceType,
 } from "@/data/internal/listing-source/ListingSourceType.ts";
+import { isApiError } from "@/lib/api/apiError.ts";
 import { mapToListingSourceCoverage } from "@/data/internal/shop/ListingSourceCoverage.ts";
 import {
     mapPublicListingSourcePage,
@@ -158,6 +159,11 @@ export function providerCoverageQueryOptions() {
 export function useProviderDirectoryList(filters: ProviderDirectoryFilters, startAfter?: string) {
     return useInfiniteQuery({
         ...providerDirectoryListQueryOptions(filters, startAfter),
+        // A continuation that no longer fits its search answers 400 every time: no retries.
+        ...(startAfter && {
+            retry: (failureCount: number, error: unknown) =>
+                !(isApiError(error) && error.status < 500) && failureCount < 3,
+        }),
         // A new name or country keeps the cards on screen until its first page arrives.
         placeholderData: keepPreviousData,
     });
