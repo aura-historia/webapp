@@ -8306,10 +8306,6 @@
         },
         "estimateValue": "~{{value}}",
         "noEstimate": "Aún sin estimación",
-        "share": {
-          "DEALER": "Alrededor del {{percent}} de los comerciantes que estimamos elegibles",
-          "AUCTION_HOUSE": "Alrededor del {{percent}} de las casas de subastas que estimamos elegibles"
-        },
         "show": {
           "DEALER": "Ver comerciantes en {{country}}",
           "AUCTION_HOUSE": "Ver casas de subastas en {{country}}"
@@ -8337,10 +8333,6 @@
         "typeNotCovered": {
           "DEALER": "Aura Historia aún no incluye comerciantes.",
           "AUCTION_HOUSE": "Aura Historia aún no indexa casas de subastas. Hay comerciantes en {{countries}}."
-        },
-        "shareBelowOne": {
-          "DEALER": "Menos del {{percent}} de los comerciantes que estimamos elegibles",
-          "AUCTION_HOUSE": "Menos del {{percent}} de las casas de subastas que estimamos elegibles"
         }
       },
       "legend": {

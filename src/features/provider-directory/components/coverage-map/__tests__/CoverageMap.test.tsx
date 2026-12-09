@@ -103,9 +103,10 @@ describe("CoverageMap", () => {
         expect(within(aside).getByRole("heading", { name: "Deutschland" })).toBeInTheDocument();
         expect(within(aside).getByText("200")).toBeInTheDocument();
         expect(within(aside).getByText("~1.000")).toBeInTheDocument();
-        expect(
-            within(aside).getByText(/^Rund 20\s%\sder Händler, die nach unserer Schätzung/),
-        ).toBeInTheDocument();
+        expect(aside.querySelector("[data-share-bar]")).toHaveStyle({
+            width: "20%",
+            background: "#ccb288",
+        });
         const link = within(aside).getByRole("link", { name: "Händler anzeigen: Deutschland" });
         expect(link).toHaveAttribute("href", GERMANY_HREF);
 
@@ -113,12 +114,12 @@ describe("CoverageMap", () => {
         expect(navigate).toHaveBeenCalledWith({ href: GERMANY_HREF });
     });
 
-    it("says less than 1% for a share that would round to 0", async () => {
+    it("keeps a sliver of share bar for a share that would round to 0", async () => {
         renderMap();
 
         fireEvent.focus(await screen.findByRole("link", { name: /^Vereinigte Staaten:/ }));
 
-        expect(within(panel()).getByText(/^Weniger als 1\s%\sder Händler/)).toBeInTheDocument();
+        expect(panel().querySelector("[data-share-bar]")).toHaveStyle({ width: "2%" });
     });
 
     it("says no estimate yet and shows no share for a covered country without an estimate", async () => {
@@ -127,7 +128,7 @@ describe("CoverageMap", () => {
         fireEvent.focus(await screen.findByRole("link", { name: /^Japan:/ }));
 
         expect(within(panel()).getByText("Noch keine Schätzung")).toBeInTheDocument();
-        expect(within(panel()).queryByText(/^Rund/)).not.toBeInTheDocument();
+        expect(panel().querySelector("[data-share-bar]")).toBeNull();
     });
 
     it("invites a dealer suggestion for a country without dealers (state 02)", async () => {

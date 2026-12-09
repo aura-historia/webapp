@@ -40,10 +40,6 @@ export function CoverageMapPanel({
     const { t, i18n } = useTranslation();
     const language = i18n.language;
     const format = (value: number) => formatNumber(value, language);
-    const formatPercent = (share: number) =>
-        new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 0 }).format(
-            share,
-        );
 
     return (
         <>
@@ -79,32 +75,19 @@ export function CoverageMapPanel({
                         </div>
                     </dl>
                     {state.share !== undefined && (
-                        <div className="flex flex-col gap-1.5">
+                        <div
+                            aria-hidden="true"
+                            className="h-1.5 overflow-hidden rounded-pill bg-surface-sunken"
+                        >
                             <div
-                                aria-hidden="true"
-                                className="h-1.5 overflow-hidden rounded-pill bg-surface-sunken"
-                            >
-                                <div
-                                    className="h-full rounded-pill"
-                                    style={{
-                                        // Like the map's minimum shade: a small share stays visible.
-                                        width: `${Math.max(MIN_BAR_PERCENT, Math.round(state.share * 100))}%`,
-                                        background: coverageColor(state.share),
-                                    }}
-                                />
-                            </div>
-                            <p className="text-meta text-ink-secondary">
-                                {state.share < 0.005
-                                    ? t(
-                                          `providerDirectory.coverageMap.panel.shareBelowOne.${type}`,
-                                          {
-                                              percent: formatPercent(0.01),
-                                          },
-                                      )
-                                    : t(`providerDirectory.coverageMap.panel.share.${type}`, {
-                                          percent: formatPercent(state.share),
-                                      })}
-                            </p>
+                                data-share-bar=""
+                                className="h-full rounded-pill"
+                                style={{
+                                    // Like the map's minimum shade: a small share stays visible.
+                                    width: `${Math.max(MIN_BAR_PERCENT, Math.round(state.share * 100))}%`,
+                                    background: coverageColor(state.share),
+                                }}
+                            />
                         </div>
                     )}
                     <a

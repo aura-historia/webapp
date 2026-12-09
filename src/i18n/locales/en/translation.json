@@ -8306,10 +8306,6 @@
         },
         "estimateValue": "~{{value}}",
         "noEstimate": "No estimate yet",
-        "share": {
-          "DEALER": "About {{percent}} of the dealers we estimate are eligible",
-          "AUCTION_HOUSE": "About {{percent}} of the auction houses we estimate are eligible"
-        },
         "show": {
           "DEALER": "Show dealers: {{country}}",
           "AUCTION_HOUSE": "Show auction houses: {{country}}"
@@ -8337,10 +8333,6 @@
         "typeNotCovered": {
           "DEALER": "Aura Historia does not list any dealers yet.",
           "AUCTION_HOUSE": "Aura Historia does not index auction houses yet. Dealers are listed in {{countries}}."
-        },
-        "shareBelowOne": {
-          "DEALER": "Less than {{percent}} of the dealers we estimate are eligible",
-          "AUCTION_HOUSE": "Less than {{percent}} of the auction houses we estimate are eligible"
         }
       },
       "legend": {

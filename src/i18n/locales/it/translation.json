@@ -8306,10 +8306,6 @@
         },
         "estimateValue": "~{{value}}",
         "noEstimate": "Ancora nessuna stima",
-        "share": {
-          "DEALER": "{{percent}} circa dei commercianti che stimiamo idonei",
-          "AUCTION_HOUSE": "{{percent}} circa delle case d’asta che stimiamo idonee"
-        },
         "show": {
           "DEALER": "Mostra i commercianti: {{country}}",
           "AUCTION_HOUSE": "Mostra le case d’asta: {{country}}"
@@ -8337,10 +8333,6 @@
         "typeNotCovered": {
           "DEALER": "Aura Historia non elenca ancora alcun commerciante.",
           "AUCTION_HOUSE": "Aura Historia non indicizza ancora le case d’asta. I commercianti sono presenti in {{countries}}."
-        },
-        "shareBelowOne": {
-          "DEALER": "Meno dell’{{percent}} dei commercianti che stimiamo idonei",
-          "AUCTION_HOUSE": "Meno dell’{{percent}} delle case d’asta che stimiamo idonee"
         }
       },
       "legend": {
