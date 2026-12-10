@@ -42,6 +42,7 @@ describe("formatShippingPrice", () => {
         [{ kind: "FIXED", amount: eur(12900) }, "129,00 €"],
         [{ kind: "FROM", amount: eur(4500) }, "Ab 45,00 €"],
         [{ kind: "ESTIMATED_RANGE", minimum: eur(5000), maximum: eur(9000) }, "50,00 € – 90,00 €"],
+        [{ kind: "ESTIMATED_RANGE", minimum: eur(5000), maximum: eur(5000) }, "50,00 €"],
         [{ kind: "EXTERNALLY_CALCULATED" }, "Berechnet der Anbieter"],
         [{ kind: "ON_REQUEST", currency: "EUR" }, "Preis auf Anfrage"],
     ])("words a %o price", (price, expected) => {
@@ -73,6 +74,19 @@ describe("formatPriceWithBasis", () => {
 });
 
 describe("formatRate", () => {
+    it("shows no source price that reads the same as the display price", () => {
+        const rate = formatRate(
+            {
+                price: { kind: "FIXED", amount: eur(2000) },
+                displayPrice: { kind: "FIXED", amount: eur(2000) },
+                basis: "PER_ITEM",
+            },
+            text,
+        );
+        expect(plain(rate.price)).toBe("20,00 € pro Objekt");
+        expect(rate.source).toBeUndefined();
+    });
+
     it("shows the source price alone without a display price", () => {
         const rate = formatRate(
             { price: { kind: "FIXED", amount: eur(2000) }, basis: "PER_ITEM" },

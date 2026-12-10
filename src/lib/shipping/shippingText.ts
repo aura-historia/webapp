@@ -42,8 +42,12 @@ export function formatShippingPrice(price: ShippingPrice, { t, language }: Shipp
             return money(price.amount, language);
         case "FROM":
             return t("product.shipping.price.from", { amount: money(price.amount, language) });
-        case "ESTIMATED_RANGE":
-            return `${money(price.minimum, language)} – ${money(price.maximum, language)}`;
+        case "ESTIMATED_RANGE": {
+            const minimum = money(price.minimum, language);
+            const maximum = money(price.maximum, language);
+            // Equal bounds (also after rounding a conversion) are one amount.
+            return minimum === maximum ? minimum : `${minimum} – ${maximum}`;
+        }
         case "EXTERNALLY_CALCULATED":
             return t("product.shipping.price.external");
         case "ON_REQUEST":
@@ -83,10 +87,9 @@ export function formatRate(
 ): { readonly price: string; readonly source?: string } {
     const shown = formatPriceWithBasis(rate.displayPrice ?? rate.price, rate.basis, text);
     if (!rate.displayPrice) return { price: shown };
-    return {
-        price: shown,
-        source: formatPriceWithBasis(rate.price, rate.basis, text),
-    };
+    const source = formatPriceWithBasis(rate.price, rate.basis, text);
+    // A display price that reads the same as the advertised one is not shown twice.
+    return source === shown ? { price: shown } : { price: shown, source };
 }
 
 /** A source-scoped service code such as `PARCEL` or `white_glove`, as words. */
@@ -121,7 +124,7 @@ export function formatComponents(
         parts.push(t("product.shipping.components.included", { list: list.format(included) }));
     }
     if (excluded.length > 0) {
-        parts.push(t("product.shipping.components.excluded", { list: list.format(excluded) }));
+        parts.push(t("product.shipping.components.notIncluded", { list: list.format(excluded) }));
     }
     return parts.length > 0 ? parts.join(" · ") : undefined;
 }

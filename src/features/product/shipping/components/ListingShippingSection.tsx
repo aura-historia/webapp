@@ -388,12 +388,13 @@ function Tags({ tags }: { readonly tags: readonly string[] }) {
     return (
         <span className="flex flex-wrap gap-1.5">
             {tags.map((tag) => (
-                <span
+                <MonoLabel
                     key={tag}
-                    className="rounded-sm bg-surface-raised px-1.5 py-0.5 font-mono text-tag text-ink-secondary uppercase"
+                    size="tag"
+                    className="rounded-sm bg-surface-raised px-1.5 py-0.5 text-ink-secondary"
                 >
                     {tag}
-                </span>
+                </MonoLabel>
             ))}
         </span>
     );
@@ -423,12 +424,12 @@ function Price({
             </strong>
             {source && (
                 // The advertised price, bare on screen; screen readers hear "Listed at …".
-                <span className="font-mono text-tag text-ink-muted uppercase @3xl:whitespace-nowrap">
+                <MonoLabel size="tag" className="text-ink-muted @3xl:whitespace-nowrap">
                     <span aria-hidden="true">{source}</span>
                     <span className="sr-only">
                         {text.t("product.shipping.price.listedAt", { price: source })}
                     </span>
-                </span>
+                </MonoLabel>
             )}
         </span>
     );
@@ -438,11 +439,17 @@ type TermsRow = {
     readonly key: string;
     readonly area: string;
     readonly service?: string;
+    /** The provider names the service but does not offer it here: no price. */
+    readonly refused?: boolean;
     readonly detail?: string;
     readonly times?: string;
     readonly price?: string;
     readonly source?: string;
 };
+
+function priced(row: TermsRow): boolean {
+    return !!row.service && !row.refused;
+}
 
 function serviceDetail(
     zone: ListingShippingZone,
@@ -486,8 +493,11 @@ function termsRows(zones: readonly ListingShippingZone[], text: ShippingText): T
             ];
         }
         return zone.services.map((service, serviceIndex) => {
-            const rate = service.rate ? formatRate(service.rate, text) : undefined;
+            // A refused service has no price to show, as in the options for the search location.
+            const refused = service.eligibility === "NOT_OFFERED";
+            const rate = service.rate && !refused ? formatRate(service.rate, text) : undefined;
             return {
+                refused,
                 key: `${zoneIndex}-${serviceIndex}`,
                 area,
                 service: formatServiceName(service.code),
@@ -574,7 +584,8 @@ function collectionTermsText(
     }
     parts.push(
         t(`product.shipping.terms.dependency.${collection.dependency}`),
-        ...conditionPhrases(collection.applicability, text),
+        // Each condition is its own sentence between the others.
+        ...conditionPhrases(collection.applicability, text).map((phrase) => `${phrase}.`),
         t("product.shipping.terms.placeOnArrangement"),
     );
     return parts.join(" ");
@@ -680,14 +691,14 @@ function ProviderTerms({
                                         {row.times ?? t("product.shipping.terms.timesNotStated")}
                                     </td>
                                     <td
-                                        // A zone without services has no price: no label for it.
-                                        data-label={row.service ? columns.price : undefined}
+                                        // A zone without services, or a refused service, has no price.
+                                        data-label={priced(row) ? columns.price : undefined}
                                         className={cn(
                                             "border-b border-line-subtle p-4 @max-3xl:border-0 @max-3xl:p-0",
-                                            row.service ? cellLabel : "@max-3xl:hidden",
+                                            priced(row) ? cellLabel : "@max-3xl:hidden",
                                         )}
                                     >
-                                        {row.service && (
+                                        {priced(row) && (
                                             <Price
                                                 price={row.price}
                                                 source={row.source}

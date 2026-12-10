@@ -57,7 +57,11 @@ describe("useWatchlistNotificationMutation", () => {
 
     it("applies the confirmed notification state and sends the canonical path", async () => {
         mockPatch.mockResolvedValue({
-            data: { userId: "user-1", productListingId, notifications: true, state: "ACTIVE" },
+            // The 200 response is the listing's personalized detail.
+            data: {
+                item: { productListingId },
+                userState: { watchlist: { watching: true, notifications: true } },
+            },
             error: null,
         });
         const { result } = renderHook(() => useWatchlistNotificationMutation(productListingId), {
@@ -111,7 +115,11 @@ describe("useWatchlistNotificationMutation", () => {
             userState: { ...listing.userState, shipping: detail },
         });
         mockPatch.mockResolvedValue({
-            data: { userId: "user-1", productListingId, notifications: true, state: "ACTIVE" },
+            // The 200 response is the listing's personalized detail.
+            data: {
+                item: { productListingId },
+                userState: { watchlist: { watching: true, notifications: true } },
+            },
             error: null,
         });
         const { result } = renderHook(() => useWatchlistNotificationMutation(productListingId), {

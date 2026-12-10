@@ -370,6 +370,27 @@ describe("summaryDeliveryRow", () => {
             });
         });
 
+        it("depends on the order when a qualifying amount is required", () => {
+            // Only an explanation says so; the amount is never a required input.
+            expect(
+                row({
+                    ...coverageDetail(country("DE")),
+                    explanations: [{ code: "QUALIFYING_AMOUNT_REQUIRED", scope: "SELLER_ORDER" }],
+                }).text,
+            ).toBe("Hängt von der Bestellung ab");
+        });
+
+        it.each(["INCOMPLETE_COVERAGE", "SHIPPING_UNDETERMINED"] as const)(
+            "calls delivery unclear when %s leaves it open without shown terms",
+            (code) => {
+                expect(row({ explanations: [{ code }] }).text).toBe("Unklar");
+            },
+        );
+
+        it("calls delivery unclear when the coverage lists no zones", () => {
+            expect(row(coverageDetail()).text).toBe("Unklar");
+        });
+
         it("lets a destination input win over unreadable terms", () => {
             expect(
                 row({
@@ -506,6 +527,17 @@ describe("collectionEligibility", () => {
 });
 
 describe("summaryCollectionText", () => {
+    it("calls published terms without an eligibility unclear, not unstated", () => {
+        expect(
+            summaryCollectionText(
+                { dependency: "SHIPPING", arrangement: { kind: "BY_APPOINTMENT" } },
+                undefined,
+                text,
+            ),
+        ).toBe("Unklar");
+        expect(summaryCollectionText(undefined, undefined, text)).toBe("Nicht angegeben");
+    });
+
     it("says how an offered collection is arranged", () => {
         expect(
             summaryCollectionText(

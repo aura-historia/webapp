@@ -48,55 +48,62 @@ export function ListingShippingRows({
     );
 
     return (
-        <dl
-            aria-label={t("product.shipping.summary.label")}
-            className="flex flex-col border-t border-line-subtle"
-        >
-            <div className={ROW_CLASS}>
-                <dt className={TERM_CLASS}>{t("product.shipping.summary.delivery")}</dt>
-                <dd
-                    aria-busy={checking || undefined}
-                    className="col-span-2 col-start-1 row-start-2 sm:col-span-1 flex min-w-0 items-baseline gap-2 text-body-sm sm:col-start-2 sm:row-start-1"
-                >
-                    {checking ? (
-                        <>
-                            <Skeleton className="h-3 w-44 max-w-full self-center" />
-                            <span className="sr-only">{t("product.shipping.checking")}</span>
-                        </>
-                    ) : (
-                        <span className="min-w-0">
-                            {delivery.text}
-                            {delivery.price && (
-                                <>
-                                    <span aria-hidden="true" className="text-ink-muted">
-                                        {" · "}
-                                    </span>
-                                    <strong className="font-semibold tabular-nums">
-                                        {delivery.price}
-                                    </strong>
-                                </>
+        <>
+            <dl
+                aria-label={t("product.shipping.summary.label")}
+                className="flex flex-col border-t border-line-subtle"
+            >
+                <div className={ROW_CLASS}>
+                    <dt className={TERM_CLASS}>{t("product.shipping.summary.delivery")}</dt>
+                    <dd
+                        aria-busy={checking || undefined}
+                        className="col-span-2 col-start-1 row-start-2 sm:col-span-1 flex min-w-0 items-baseline gap-2 text-body-sm sm:col-start-2 sm:row-start-1"
+                    >
+                        {checking ? (
+                            <>
+                                <Skeleton className="h-3 w-44 max-w-full self-center" />
+                                <span className="sr-only">{t("product.shipping.checking")}</span>
+                            </>
+                        ) : (
+                            <span className="min-w-0">
+                                {delivery.text}
+                                {delivery.price && (
+                                    <>
+                                        {/* Spaces stay outside the hidden dot so the parts are read apart. */}{" "}
+                                        <span aria-hidden="true" className="text-ink-muted">
+                                            ·
+                                        </span>
+                                        <span className="sr-only">,</span>{" "}
+                                        <strong className="font-semibold tabular-nums">
+                                            {delivery.price}
+                                        </strong>
+                                    </>
+                                )}
+                            </span>
+                        )}
+                    </dd>
+                    <dd className="col-start-2 row-start-1 justify-self-end sm:col-start-3">
+                        <button
+                            type="button"
+                            aria-haspopup="dialog"
+                            onClick={() => setDetailsOpen(true)}
+                            className={cn(
+                                // A 44px target on touch screens without moving the row's text.
+                                "inline-flex min-h-6 cursor-pointer items-center text-meta text-ink-secondary underline decoration-line-strong underline-offset-3 hover:text-brass-ink pointer-coarse:-my-2.5 pointer-coarse:min-h-11",
+                                "focus-ring",
                             )}
-                        </span>
-                    )}
-                </dd>
-                <button
-                    type="button"
-                    aria-haspopup="dialog"
-                    onClick={() => setDetailsOpen(true)}
-                    className={cn(
-                        "col-start-2 row-start-1 inline-flex min-h-6 cursor-pointer items-center justify-self-end text-meta text-ink-secondary underline decoration-line-strong underline-offset-3 hover:text-brass-ink sm:col-start-3",
-                        "focus-ring",
-                    )}
-                >
-                    {t("product.shipping.summary.details")}
-                </button>
-            </div>
-            <div className={ROW_CLASS}>
-                <dt className={TERM_CLASS}>{t("product.shipping.summary.collection")}</dt>
-                <dd className="col-span-2 col-start-1 row-start-2 sm:col-span-1 text-body-sm sm:col-start-2 sm:row-start-1">
-                    {collection}
-                </dd>
-            </div>
+                        >
+                            {t("product.shipping.summary.details")}
+                        </button>
+                    </dd>
+                </div>
+                <div className={ROW_CLASS}>
+                    <dt className={TERM_CLASS}>{t("product.shipping.summary.collection")}</dt>
+                    <dd className="col-span-2 col-start-1 row-start-2 sm:col-span-1 text-body-sm sm:col-start-2 sm:row-start-1">
+                        {collection}
+                    </dd>
+                </div>
+            </dl>
             <ListingShippingDetailsDialog
                 open={detailsOpen}
                 onOpenChange={setDetailsOpen}
@@ -104,6 +111,6 @@ export function ListingShippingRows({
                 personal={personal}
                 viewer={viewer}
             />
-        </dl>
+        </>
     );
 }

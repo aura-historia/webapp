@@ -1,7 +1,8 @@
+import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { POPOVER_MIN_WIDTH_QUERY } from "@/components/common/ResponsivePopover.tsx";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog.tsx";
-import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
+import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
 import type {
     ListingShippingDetail,
     PersonalizedShippingDetail,
@@ -56,12 +57,27 @@ export function ListingShippingDetailsDialog({
         <Drawer open={open} onOpenChange={onOpenChange}>
             <DrawerContent
                 aria-describedby={undefined}
-                className="max-h-[92dvh] rounded-t-[20px] border-0 bg-surface-raised shadow-menu"
+                // The drawer's own bottom-sheet classes win over unprefixed ones.
+                className="bg-surface-raised shadow-menu data-[vaul-drawer-direction=bottom]:max-h-[92dvh] data-[vaul-drawer-direction=bottom]:rounded-t-[20px] data-[vaul-drawer-direction=bottom]:border-0"
             >
                 <div className="overflow-y-auto px-5 pt-3 pb-6">
                     <ListingShippingSection
                         {...props}
-                        title={<DrawerTitle className={TITLE_CLASS}>{title}</DrawerTitle>}
+                        title={
+                            <div className="flex items-center justify-between gap-2">
+                                <DrawerTitle className={TITLE_CLASS}>{title}</DrawerTitle>
+                                <DrawerClose
+                                    aria-label={t("common.close")}
+                                    className="-mr-2.5 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface-sunken focus-ring"
+                                >
+                                    <X
+                                        aria-hidden="true"
+                                        strokeWidth={1.8}
+                                        className="size-[18px]"
+                                    />
+                                </DrawerClose>
+                            </div>
+                        }
                     />
                 </div>
             </DrawerContent>

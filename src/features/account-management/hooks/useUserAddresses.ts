@@ -20,6 +20,7 @@ import {
 import { geographyQueryKeys } from "@/data/internal/geography/GeographyQueryKeys.ts";
 import { discardPrivateShipping } from "@/data/internal/shipping/PrivateShippingCache.ts";
 import {
+    type BrowsingDestinationView,
     mapToBackendCreateUserAddress,
     mapToBackendDeleteUserAddress,
     mapToBackendUpdateUserAddress,
@@ -95,9 +96,37 @@ function handleMutationError(queryClient: QueryClient, viewerCacheKey: string, e
     const queryKey = listKey(viewerCacheKey);
     if (error.isAccessLoss) {
         void queryClient.resetQueries({ queryKey });
+        void queryClient.resetQueries({
+            queryKey: geographyQueryKeys.browsingDestination(viewerCacheKey),
+        });
         discardPrivateShipping(queryClient);
     } else if (error.isConflict || error.isNotFound)
         void queryClient.invalidateQueries({ queryKey });
+}
+
+/** Whether the cached search location is this address. */
+function isDestinationAddress(queryClient: QueryClient, viewerCacheKey: string, addressId: string) {
+    const view = queryClient.getQueryData<BrowsingDestinationView>(
+        geographyQueryKeys.browsingDestination(viewerCacheKey),
+    );
+    return view?.destination.kind === "ADDRESS" && view.destination.addressId === addressId;
+}
+
+/**
+ * An address turned out to be gone (`404`). If it was the search location, the backend dropped
+ * that selection and the listings' assessments with it; the destination is read again either way.
+ */
+function dropDeletedDestination(
+    queryClient: QueryClient,
+    viewerCacheKey: string,
+    addressId: string,
+) {
+    if (isDestinationAddress(queryClient, viewerCacheKey, addressId)) {
+        discardPrivateShipping(queryClient);
+    }
+    void queryClient.invalidateQueries({
+        queryKey: geographyQueryKeys.browsingDestination(viewerCacheKey),
+    });
 }
 
 /** Replaces a saved address in the loaded pages at once, then refetches the list. */
@@ -327,6 +356,7 @@ export function useUpdateUserAddress(viewerCacheKey: string) {
             if (!(error instanceof UserAddressRequestError)) return;
             if (error.isNotFound) {
                 setMissing(true);
+                dropDeletedDestination(queryClient, viewerCacheKey, addressId);
                 return;
             }
             if (!error.isConflict) return;
@@ -338,9 +368,16 @@ export function useUpdateUserAddress(viewerCacheKey: string) {
                     requestError,
                 );
                 setConflict({ current });
+                // The address changed elsewhere; if it is the search location, so did delivery.
+                if (
+                    current.preferred ||
+                    isDestinationAddress(queryClient, viewerCacheKey, addressId)
+                )
+                    discardPrivateShipping(queryClient);
             } catch (refetchError) {
                 if (refetchError instanceof UserAddressRequestError && refetchError.isNotFound) {
                     setMissing(true);
+                    dropDeletedDestination(queryClient, viewerCacheKey, addressId);
                 } else if (refetchError instanceof Error) {
                     handleMutationError(queryClient, viewerCacheKey, refetchError);
                 }
@@ -373,19 +410,23 @@ export function useDeleteUserAddress(viewerCacheKey: string) {
             queryClient.removeQueries({
                 queryKey: geographyQueryKeys.userAddress(viewerCacheKey, addressId),
             });
-            // Deleting the selected destination ends the listings' shipping assessment.
-            if (address.preferred) discardPrivateShipping(queryClient);
+            // Deleting the selected destination ends the listings' shipping assessment. The
+            // address passed in may predate selecting it, so the cached destination counts too.
+            if (
+                address.preferred ||
+                isDestinationAddress(queryClient, viewerCacheKey, address.addressId)
+            ) {
+                discardPrivateShipping(queryClient);
+            }
             void queryClient.invalidateQueries({ queryKey: listKey(viewerCacheKey) });
             void queryClient.invalidateQueries({
                 queryKey: geographyQueryKeys.browsingDestination(viewerCacheKey),
             });
         },
-        onError: (error) => {
+        onError: (error, address) => {
             handleMutationError(queryClient, viewerCacheKey, error);
             if (error instanceof UserAddressRequestError && error.isNotFound) {
-                void queryClient.invalidateQueries({
-                    queryKey: geographyQueryKeys.browsingDestination(viewerCacheKey),
-                });
+                dropDeletedDestination(queryClient, viewerCacheKey, address.addressId);
             }
         },
     });

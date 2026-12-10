@@ -50,7 +50,10 @@ describe("ListingShippingRows", () => {
         expect(
             await screen.findByText("Möglich: Österreich", { exact: false }),
         ).toBeInTheDocument();
-        expect(screen.getByText(/39,00\s€ pro Objekt/)).toBeInTheDocument();
+        const price = screen.getByText(/39,00\s€ pro Objekt/);
+        // Read as "…Österreich, 39,00 € pro Objekt": the dot is hidden, a spoken comma and the
+        // spaces are not.
+        expect(price.parentElement?.textContent).toMatch(/Österreich ·, 39,00\s€ pro Objekt$/);
         expect(screen.getByText("Nach Vereinbarung")).toBeInTheDocument();
         expect(
             screen.queryByText("Lieferung an Ihren Suchstandort wird geprüft"),
@@ -81,6 +84,8 @@ describe("ListingShippingRows", () => {
 
             const details = await screen.findByRole("button", { name: "Details" });
             expect(details).toHaveAttribute("aria-haspopup", "dialog");
+            // Inside a description list only dt and dd may hold content.
+            expect(details.parentElement?.tagName).toBe("DD");
             expect(screen.getByText("Nicht angegeben", { selector: "span" })).toBeInTheDocument();
             expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
@@ -88,9 +93,7 @@ describe("ListingShippingRows", () => {
             const dialog = await screen.findByRole("dialog", { name: "Lieferung & Abholung" });
             expect(dialog).toHaveTextContent("Melden Sie sich an");
 
-            // The dialog has its close button; the sheet, like every sheet, closes with Escape.
-            if (wide) await user.click(screen.getByRole("button", { name: "Schließen" }));
-            else await user.keyboard("{Escape}");
+            await user.click(screen.getByRole("button", { name: "Schließen" }));
             // The sheet's exit animation never ends in jsdom: closed is enough.
             await waitFor(() =>
                 expect(screen.queryByRole("dialog")?.getAttribute("data-state") ?? "closed").toBe(

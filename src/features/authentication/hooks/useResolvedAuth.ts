@@ -38,6 +38,8 @@ function useAuth(): UseAuthReturn {
                     fetchUser();
                     break;
                 case "signedOut":
+                // A failed token refresh leaves no session that can prove who the viewer is.
+                case "tokenRefresh_failure":
                     setUser(null);
                     setIsLoading(false);
                     break;

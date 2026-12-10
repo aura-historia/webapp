@@ -959,7 +959,7 @@
         "saleObserved": "Eine Verkaufsbeobachtung wurde für {{observedAt}} erfasst.",
         "saleObservationRetracted": "Die Verkaufsbeobachtung vom {{observedAt}} wurde zurückgenommen.",
         "unknownChange": "Eintragsdetails geändert.",
-        "deliveryTermsChanged": "Lieferbedingungen geändert. Die aktuellen Bedingungen stehen unter Lieferung & Abholung."
+        "deliveryTermsChanged": "Lieferbedingungen geändert."
       },
       "values": {
         "onRequest": "Preis auf Anfrage",
@@ -1087,7 +1087,7 @@
       },
       "components": {
         "included": "Inklusive {{list}}",
-        "excluded": "Exklusive {{list}}",
+        "notIncluded": "Exklusive {{list}}",
         "TRANSPORT": "Transport",
         "PACKING": "Verpackung",
         "INSURANCE": "Versicherung",

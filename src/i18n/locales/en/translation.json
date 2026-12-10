@@ -959,7 +959,7 @@
         "saleObserved": "A sale observation was recorded for {{observedAt}}.",
         "saleObservationRetracted": "The sale observation for {{observedAt}} was retracted.",
         "unknownChange": "Listing details changed.",
-        "deliveryTermsChanged": "Delivery terms changed. The current terms are under Delivery & collection."
+        "deliveryTermsChanged": "Delivery terms changed."
       },
       "values": {
         "onRequest": "Price on request",
@@ -1087,7 +1087,7 @@
       },
       "components": {
         "included": "Includes {{list}}",
-        "excluded": "Excludes {{list}}",
+        "notIncluded": "Excludes {{list}}",
         "TRANSPORT": "transport",
         "PACKING": "packing",
         "INSURANCE": "insurance",

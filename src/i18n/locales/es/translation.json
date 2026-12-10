@@ -954,7 +954,7 @@
         "saleObserved": "Se registró una observación de venta para {{observedAt}}.",
         "saleObservationRetracted": "Se retiró la observación de venta de {{observedAt}}.",
         "unknownChange": "Se actualizaron los datos del anuncio.",
-        "deliveryTermsChanged": "Condiciones de envío cambiadas. Las condiciones actuales están en Envío y recogida."
+        "deliveryTermsChanged": "Condiciones de envío cambiadas."
       },
       "values": {
         "onRequest": "Precio a consultar",
@@ -1087,7 +1087,7 @@
       },
       "components": {
         "included": "Incluye {{list}}",
-        "excluded": "No incluye {{list}}",
+        "notIncluded": "No incluye {{list}}",
         "TRANSPORT": "transporte",
         "PACKING": "embalaje",
         "INSURANCE": "seguro",

@@ -324,6 +324,40 @@ describe("ListingShippingSection provider terms", () => {
         expect(rows[2]).toHaveTextContent("Nicht angegeben");
     });
 
+    it("shows no price for a service the provider does not offer there", async () => {
+        renderWithRouter(
+            <ListingShippingSection
+                viewer="signedOut"
+                shipping={coverage({
+                    zones: [
+                        {
+                            areas: [country("DE")],
+                            services: [
+                                {
+                                    code: "PARCEL",
+                                    eligibility: "NOT_OFFERED",
+                                    rate: {
+                                        price: {
+                                            kind: "FIXED",
+                                            amount: { amountMinor: 1500, currency: "EUR" },
+                                        },
+                                        basis: "PER_ITEM",
+                                    },
+                                },
+                            ],
+                        },
+                    ],
+                })}
+            />,
+        );
+
+        const table = await screen.findByRole("table");
+        const [, row] = within(table).getAllByRole("row");
+        expect(row).toHaveTextContent("Nicht angeboten");
+        expect(row).not.toHaveTextContent(/15,00/);
+        expect(row).not.toHaveTextContent("Preis nicht angegeben");
+    });
+
     it("notes complete coverage with exclusions and shared conditions", async () => {
         renderWithRouter(
             <ListingShippingSection
@@ -441,6 +475,29 @@ describe("ListingShippingSection provider terms", () => {
             ),
         ).toBeInTheDocument();
         expect(screen.getByText("Nicht angegeben.")).toBeInTheDocument();
+    });
+
+    it("ends each collection condition as its own sentence", async () => {
+        renderWithRouter(
+            <ListingShippingSection
+                viewer="signedOut"
+                shipping={{
+                    terms: {
+                        collection: {
+                            dependency: "INDEPENDENT",
+                            eligibility: "OFFERED",
+                            applicability: { quantity: { minimum: 1, maximum: 3 } },
+                        },
+                    },
+                }}
+            />,
+        );
+
+        expect(
+            await screen.findByText(
+                /Bedingung: für 1–3 Objekte\. Den Ort nennt Ihnen der Anbieter/,
+            ),
+        ).toBeInTheDocument();
     });
 
     it("words the collection terms", async () => {

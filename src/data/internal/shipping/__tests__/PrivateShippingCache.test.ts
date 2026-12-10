@@ -138,3 +138,37 @@ describe("discardPrivateShipping", () => {
         expect(queryClient.getQueryState(otherKey)?.isInvalidated).toBe(false);
     });
 });
+
+describe("discardPrivateShipping with a first load in flight", () => {
+    it("strips and refetches a listing whose first load lands afterwards", async () => {
+        const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+        const key = productListingQueryKeys.detailBySlug("vase", {
+            language: "en",
+            currency: "EUR",
+        });
+        let land: (value: unknown) => void = () => undefined;
+        const queryFn = vi
+            .fn()
+            .mockImplementationOnce(
+                () =>
+                    new Promise((resolve) => {
+                        land = resolve;
+                    }),
+            )
+            .mockReturnValue(new Promise(() => {}));
+        const observer = new QueryObserver(queryClient, { queryKey: key, queryFn });
+        const unsubscribe = observer.subscribe(() => {});
+
+        discardPrivateShipping(queryClient);
+        // The response was read for the previous search location.
+        land({ item: { productListingId: "listing-1" }, userState: { shipping } });
+
+        await vi.waitFor(() => expect(queryFn).toHaveBeenCalledTimes(2));
+        expect(queryClient.getQueryData(key)).toEqual({
+            item: { productListingId: "listing-1" },
+            userState: {},
+        });
+        unsubscribe();
+        queryClient.clear();
+    });
+});

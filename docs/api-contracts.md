@@ -952,8 +952,8 @@ To sync a backend revision:
   `liveObjects` and `countries`, leaving out any count at zero; `asOf`, `sourcesIndexed`, `languages` and
   `newObjectsLast7Days` are mapped but not shown.
 - Shipping ([#1118](https://github.com/aura-historia/webapp/issues/1118)) is mapped into shared
-  models in `src/data/internal/shipping` (see **Shipping** under **Mapping boundaries**). Feature
-  controls and screens are separate issues, so no screen shows shipping yet. Every shipping
+  models in `src/data/internal/shipping` (see **Shipping** under **Mapping boundaries**). The
+  listing page, its delivery details dialog and the listing cards show it (#1119). Every shipping
   operation and schema of the pinned capture, with its consumer:
 
   | Operation or schema | Consumer or decision |

@@ -265,6 +265,42 @@ describe("saved address API", () => {
                 });
         });
         expect(reset).toHaveBeenCalledWith({ queryKey: ["userAddresses", VIEWER] });
+        expect(reset).toHaveBeenCalledWith({
+            queryKey: geographyQueryKeys.browsingDestination(VIEWER),
+        });
         expect(cachedUserState(client)).toBeUndefined();
+    });
+
+    it("drops assessments when deleting the cached search location, even if the address predates it", async () => {
+        api.remove.mockResolvedValue({ data: undefined, response: { status: 204 } });
+        client.setQueryData(geographyQueryKeys.browsingDestination(VIEWER), {
+            version: 2,
+            destination: { kind: "ADDRESS", addressId: "uaddr_1" },
+        });
+        const invalidate = vi.spyOn(client, "invalidateQueries");
+        const hook = renderHook(() => useDeleteUserAddress(VIEWER), { wrapper });
+
+        await act(() =>
+            hook.result.current.mutateAsync(mapToUserAddress(dto({ preferred: false }))),
+        );
+        expect(invalidate).toHaveBeenCalledWith({ queryKey: productListingQueryKeys.all });
+    });
+
+    it("drops assessments when the search location's address turns out to be gone", async () => {
+        api.remove.mockResolvedValue(failure(404));
+        client.setQueryData(geographyQueryKeys.browsingDestination(VIEWER), {
+            version: 2,
+            destination: { kind: "ADDRESS", addressId: "uaddr_1" },
+        });
+        const invalidate = vi.spyOn(client, "invalidateQueries");
+        const hook = renderHook(() => useDeleteUserAddress(VIEWER), { wrapper });
+
+        await act(async () => {
+            await hook.result.current.mutateAsync(mapToUserAddress(dto())).catch(() => undefined);
+        });
+        expect(invalidate).toHaveBeenCalledWith({ queryKey: productListingQueryKeys.all });
+        expect(invalidate).toHaveBeenCalledWith({
+            queryKey: geographyQueryKeys.browsingDestination(VIEWER),
+        });
     });
 });

@@ -1,5 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { productListingQueryKeys } from "@/data/internal/product/ProductListingQueryKeys.ts";
+import { isFirstLoadInFlight } from "@/lib/query/cancelRefetches.ts";
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
     if (typeof value !== "object" || value === null) return false;
@@ -46,6 +47,23 @@ export function stripPrivateShipping<T>(data: T): T {
  * once (so no assessment for the previous destination stays on screen) and are refetched.
  */
 export function discardPrivateShipping(queryClient: QueryClient): void {
+    // A first load in flight may land with the previous destination's assessment, and the
+    // invalidation below joins it instead of fetching again: strip and refetch it once it lands.
+    const queryCache = queryClient.getQueryCache();
+    for (const query of queryCache.findAll({ queryKey: productListingQueryKeys.all })) {
+        if (!isFirstLoadInFlight(query)) continue;
+        void query.promise?.then(
+            () => {
+                // Skip queries removed meanwhile, e.g. by a viewer change.
+                if (queryCache.get(query.queryHash) !== query) return;
+                queryClient.setQueryData(query.queryKey, (data: unknown) =>
+                    stripPrivateShipping(data),
+                );
+                void queryClient.invalidateQueries({ queryKey: query.queryKey, exact: true });
+            },
+            () => undefined,
+        );
+    }
     queryClient.removeQueries({ queryKey: productListingQueryKeys.all, type: "inactive" });
     queryClient.setQueriesData({ queryKey: productListingQueryKeys.all }, (data: unknown) =>
         stripPrivateShipping(data),

@@ -92,12 +92,16 @@ export function useSetBrowsingDestination(viewerCacheKey: string) {
                 void queryClient.resetQueries({ queryKey: addressesKey });
                 discardPrivateShipping(queryClient);
             } else if (error.isConflict) {
+                // The search location changed elsewhere, and the assessments with it.
                 setProblem("conflict");
                 void queryClient.invalidateQueries({ queryKey: destinationKey });
+                discardPrivateShipping(queryClient);
             } else if (error.isNotFound) {
+                // The chosen address is gone; the backend may have dropped the selection.
                 setProblem("addressGone");
                 void queryClient.invalidateQueries({ queryKey: addressesKey });
                 void queryClient.invalidateQueries({ queryKey: destinationKey });
+                discardPrivateShipping(queryClient);
             } else {
                 setProblem("failed");
             }

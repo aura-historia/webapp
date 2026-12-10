@@ -97,7 +97,7 @@ describe("useSetBrowsingDestination", () => {
         ).not.toHaveProperty("shipping");
     });
 
-    it("keeps cached assessments when the save conflicts", async () => {
+    it("drops cached assessments when the save conflicts", async () => {
         api.set.mockResolvedValue({ error: { title: "Conflict" }, response: { status: 409 } });
         const hook = renderHook(() => useSetBrowsingDestination(VIEWER), { wrapper });
 
@@ -110,6 +110,6 @@ describe("useSetBrowsingDestination", () => {
         expect(hook.result.current.problem).toBe("conflict");
         expect(
             client.getQueryData<{ userState: Record<string, unknown> }>(detailKey)?.userState,
-        ).toHaveProperty("shipping", shipping);
+        ).not.toHaveProperty("shipping");
     });
 });

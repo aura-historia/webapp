@@ -234,8 +234,9 @@ const DESTINATION_INPUTS: ReadonlySet<ShippingRequiredInput> = new Set([
 
 /**
  * Why delivery is open for everyone: it depends on where it goes (a destination input, or
- * coverage that does not reach everywhere), on the order, on terms that cannot be read, or nothing
- * is stated at all.
+ * coverage that does not reach everywhere), on the order (an order input, or an amount browsing
+ * never supplies), on terms that cannot be read, on terms that leave it open, or nothing is
+ * stated at all.
  */
 function publicUndetermined(
     detail: ListingShippingDetail | undefined,
@@ -247,13 +248,19 @@ function publicUndetermined(
     if (detail?.explanations?.some((explanation) => explanation.code === "UNRESOLVED_TERMS")) {
         return "unresolved";
     }
-    if (inputs.length > 0) return "dependsOnOrder";
+    const codes = new Set(detail?.explanations?.map((explanation) => explanation.code));
+    // The backend reports a required order amount only as an explanation, never as an input.
+    if (inputs.length > 0 || codes.has("QUALIFYING_AMOUNT_REQUIRED")) return "dependsOnOrder";
     if (policy?.kind === "COVERAGE") {
-        const everywhere = policy.coverage.zones.some((zone) =>
+        const { zones } = policy.coverage;
+        if (zones.length === 0) return "unclear";
+        const everywhere = zones.some((zone) =>
             zone.areas.some((area) => area.kind === "ANYWHERE"),
         );
         return everywhere ? "unclear" : "dependsOnDestination";
     }
+    // Terms exist but leave delivery open, though none are shown here.
+    if (codes.has("INCOMPLETE_COVERAGE") || codes.has("SHIPPING_UNDETERMINED")) return "unclear";
     return "notStated";
 }
 
@@ -298,8 +305,9 @@ export function summaryCollectionText(
         case "NOT_OFFERED":
             return t("product.shipping.summary.notOffered");
         default:
+            // Published terms without a stated eligibility leave collection open, not unstated.
             return t(
-                undetermined
+                undetermined || terms !== undefined
                     ? "product.shipping.summary.unclear"
                     : "product.shipping.summary.notStated",
             );
