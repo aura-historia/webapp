@@ -2,19 +2,15 @@ import { ArrowRight } from "lucide-react";
 import type { MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
-import { CONTACT_EMAIL } from "@/lib/contact.ts";
 import { cn, formatNumber } from "@/lib/utils.ts";
 import { coverageColor } from "@/features/provider-directory/lib/coverageColor.ts";
+import { suggestionMailto } from "@/features/provider-directory/lib/dealerSuggestion.ts";
 import type {
     CoverageMapType,
     CoveragePanelState,
 } from "@/features/provider-directory/lib/coverageMapModel.ts";
 
 const MIN_BAR_PERCENT = 2;
-
-function suggestionHref(subject: string, body: string): string {
-    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
 
 /**
  * The coverage map's panel (Redesign, "Provider directory · States" 01–03): the country the
@@ -121,7 +117,7 @@ export function CoverageMapPanel({
                         </p>
                     )}
                     <a
-                        href={suggestionHref(
+                        href={suggestionMailto(
                             t(`providerDirectory.coverageMap.panel.suggestSubject.${type}`, {
                                 country: countryName,
                             }),

@@ -1,6 +1,7 @@
 import {
     type InfiniteData,
     infiniteQueryOptions,
+    keepPreviousData,
     queryOptions,
     useInfiniteQuery,
     useQuery,
@@ -17,6 +18,7 @@ import {
     LISTING_SOURCE_TYPES,
     type ListingSourceType,
 } from "@/data/internal/listing-source/ListingSourceType.ts";
+import { isApiError } from "@/lib/api/apiError.ts";
 import { mapToListingSourceCoverage } from "@/data/internal/shop/ListingSourceCoverage.ts";
 import {
     mapPublicListingSourcePage,
@@ -66,11 +68,15 @@ const all = ["providerDirectory"] as const;
 export const providerDirectoryQueryKeys = {
     all,
     lists: () => [...all, "list"] as const,
-    list: (filters: ProviderDirectoryFilters) =>
+    list: (filters: ProviderDirectoryFilters, startAfter?: string) =>
         [
             ...all,
             "list",
-            { ...normalizeProviderDirectoryFilters(filters), size: PROVIDER_DIRECTORY_PAGE_SIZE },
+            {
+                ...normalizeProviderDirectoryFilters(filters),
+                size: PROVIDER_DIRECTORY_PAGE_SIZE,
+                ...(startAfter && { startAfter }),
+            },
         ] as const,
     coverage: () => [...all, "coverage"] as const,
 };
@@ -105,10 +111,16 @@ function selectDirectoryPages(
  * server is not fetched again on hydration. The cache keeps the response bodies, which SSR
  * dehydrates as they are; `select` maps them, so components only see `PublicListingSourcePage`s.
  * Errors are thrown as the API problem body.
+ *
+ * `startAfter` starts the list after that continuation instead of at the top, for a page reached
+ * through a crawlable "Show more" link (`?after=`); it is part of the key.
  */
-export function providerDirectoryListQueryOptions(filters: ProviderDirectoryFilters) {
+export function providerDirectoryListQueryOptions(
+    filters: ProviderDirectoryFilters,
+    startAfter?: string,
+) {
     return infiniteQueryOptions({
-        queryKey: providerDirectoryQueryKeys.list(filters),
+        queryKey: providerDirectoryQueryKeys.list(filters, startAfter),
         queryFn: async ({ pageParam, signal }) => {
             const { data } = await searchPublicListingSources({
                 // Anonymous even for signed-in visitors: a bearer makes the response private and
@@ -120,7 +132,7 @@ export function providerDirectoryListQueryOptions(filters: ProviderDirectoryFilt
             });
             return data;
         },
-        initialPageParam: undefined as string | undefined,
+        initialPageParam: (startAfter || undefined) as string | undefined,
         getNextPageParam: (page) => page.searchAfter || undefined,
         staleTime: PROVIDER_DIRECTORY_STALE_TIME,
         select: selectDirectoryPages,
@@ -144,8 +156,17 @@ export function providerCoverageQueryOptions() {
     });
 }
 
-export function useProviderDirectoryList(filters: ProviderDirectoryFilters) {
-    return useInfiniteQuery(providerDirectoryListQueryOptions(filters));
+export function useProviderDirectoryList(filters: ProviderDirectoryFilters, startAfter?: string) {
+    return useInfiniteQuery({
+        ...providerDirectoryListQueryOptions(filters, startAfter),
+        // A continuation that no longer fits its search answers 400 every time: no retries.
+        ...(startAfter && {
+            retry: (failureCount: number, error: unknown) =>
+                !(isApiError(error) && error.status < 500) && failureCount < 3,
+        }),
+        // A new name or country keeps the cards on screen until its first page arrives.
+        placeholderData: keepPreviousData,
+    });
 }
 
 export function useProviderCoverage() {

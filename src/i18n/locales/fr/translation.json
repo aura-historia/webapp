@@ -75,6 +75,10 @@
       "title": "Rechercher des boutiques | Aura Historia",
       "description": "Découvrez les boutiques, maisons de ventes aux enchères et marchands de confiance sur Aura Historia."
     },
+    "providers": {
+      "title": "Annuaire des fournisseurs : marchands par pays | Aura Historia",
+      "description": "Tous les marchands suivis par Aura Historia, pays par pays : la carte de couverture, les marchands de chaque pays et une recherche par nom."
+    },
     "searchFilters": {
       "title": "Mes filtres de recherche | Aura Historia"
     },
@@ -258,6 +262,7 @@
     "tagline": "Le marché mondial de l’art et des antiquités, en une seule recherche.",
     "socialNavigation": "Réseaux sociaux",
     "aiAgents": "Agents IA",
+    "providerDirectory": "Annuaire des fournisseurs",
     "press": "Presse et marque"
   },
   "aboutPage": {
@@ -8349,6 +8354,104 @@
       "footnote": {
         "DEALER": "Seuls les marchands dont nous suivons actuellement les annonces sont comptés",
         "AUCTION_HOUSE": "Seules les maisons de ventes dont nous suivons actuellement les annonces sont comptées"
+      }
+    },
+    "page": {
+      "eyebrow": "Annuaire des fournisseurs",
+      "title": "Chaque fournisseur que nous consultons, <em>pays par pays.</em>",
+      "lead": "Aura Historia suit le stock en ligne, en croissance continue, de {{dealers}} dans {{countries}}. Nous ajoutons en continu de nouveaux pays et de nouveaux fournisseurs.",
+      "leadFallback": "Aura Historia suit le stock en ligne des marchands pays par pays.",
+      "dealersCount_one": "{{value}} marchand",
+      "dealersCount_other": "{{value}} marchands",
+      "figures": {
+        "dealers": "Marchands suivis",
+        "dealersShort": "Suivis",
+        "countries": "Pays",
+        "auctionHouses": "Maisons de ventes suivies",
+        "auctionHousesNone": "Maisons de ventes · pas encore couvertes",
+        "auctionHousesShort": "Maisons de ventes"
+      },
+      "asOf": "Chiffres au {{date}}. Sont comptés les marchands suivis par Aura Historia, y compris ceux qui n’ont aucun objet en ligne en ce moment ; ce nombre peut donc dépasser celui des marchands aux objets indexés sur la page d’accueil.",
+      "map": {
+        "title": "Où nous <em>cherchons.</em>",
+        "intro": "Ci-dessous, chaque pays est coloré selon la part de ses marchands éligibles estimés que nous suivons. Pointez un pays pour plus d’informations.",
+        "typeLabel": "Type de fournisseur",
+        "types": {
+          "DEALER": "Marchands",
+          "AUCTION_HOUSE": "Maisons de ventes"
+        },
+        "typeNotCovered": {
+          "DEALER": {
+            "title": "Les marchands ne sont pas encore couverts.",
+            "text": "Cette carte les montrera à mesure qu’ils seront ajoutés."
+          },
+          "AUCTION_HOUSE": {
+            "title": "Les maisons de ventes ne sont pas encore couvertes.",
+            "text": "Aura Historia indexe aujourd’hui des marchands. Les maisons de ventes et leurs catalogues suivront ; cette carte les montrera à mesure qu’elles seront ajoutées."
+          }
+        },
+        "showDealers": "Voir les marchands"
+      },
+      "countries": {
+        "title": {
+          "DEALER": "Marchands par <em>pays.</em>",
+          "AUCTION_HOUSE": "Maisons de ventes par <em>pays.</em>"
+        },
+        "meta": {
+          "DEALER": "{{countries}} · les plus fournis d’abord · avec notre estimation des marchands éligibles",
+          "AUCTION_HOUSE": "{{countries}} · les plus fournis d’abord · avec notre estimation des maisons de ventes éligibles"
+        },
+        "count_one": "{{value}} pays",
+        "count_other": "{{value}} pays",
+        "estimate": "~{{value}} est.",
+        "noEstimate": "Pas d’estimation",
+        "showAll_one": "Voir les {{value}} pays",
+        "showAll_other": "Voir les {{value}} pays",
+        "note": {
+          "DEALER": "Seuls les marchands dont nous suivons actuellement les annonces sont référencés. Chacun compte une fois, dans le pays où il est établi.",
+          "AUCTION_HOUSE": "Seules les maisons de ventes dont nous suivons actuellement les annonces sont référencées. Chacune compte une fois, dans le pays où elle est établie."
+        },
+        "error": {
+          "title": "Les chiffres n’ont pas pu être <em>chargés.</em>",
+          "text": "Veuillez réessayer dans un instant. Vous pouvez toujours trouver un marchand par son nom ci-dessous."
+        }
+      },
+      "find": {
+        "title": "Trouver un <em>marchand.</em>",
+        "intro": "Cherchez par nom pour vérifier si un marchand est référencé. Chaque marchand référencé a sa propre page avec ses objets.",
+        "nameLabel": "Nom du marchand",
+        "namePlaceholder": "Par exemple Galerie Meyer",
+        "countryLabel": "Pays",
+        "allCountries": "Tous les pays",
+        "location": "{{region}}, {{country}}",
+        "results_one": "{{value}} marchand trouvé",
+        "results_other": "{{value}} marchands trouvés",
+        "showMore": "Voir plus de marchands",
+        "nextPageError": "Les marchands suivants n’ont pas pu être chargés. Veuillez réessayer.",
+        "fromStart": "Voir les premiers marchands",
+        "noMatch": {
+          "title": "Aucun marchand référencé ne <em>correspond.</em>",
+          "text": "Aucun nom de marchand ne contient « {{query}} ». Il n’est peut-être pas encore référencé.",
+          "textCountry": "Aucun marchand de ce pays n’est encore référencé : {{country}}.",
+          "textNameCountry": "Aucun nom de marchand ne contient « {{query}} » dans ce pays : {{country}}. Il n’est peut-être pas encore référencé.",
+          "textNone": "Aucun marchand n’est encore référencé ici.",
+          "action": "Suggérer ce marchand"
+        },
+        "error": {
+          "title": "L’annuaire n’a pas pu être <em>chargé.</em>",
+          "text": "Veuillez réessayer dans un instant."
+        }
+      },
+      "missing": {
+        "title": "Il manque un <em>marchand ?</em>",
+        "text": "Tous les marchands ne sont pas encore référencés. Indiquez-nous celui dont vous aimeriez trouver les objets ici, ou devenez partenaire s’il s’agit de votre propre commerce.",
+        "suggest": "Suggérer un marchand",
+        "apply": "Devenir partenaire",
+        "writeTo": "Ou écrivez à {{email}}"
+      },
+      "suggestion": {
+        "subject": "Suggestion de marchand",
+        "body": "Nom du marchand : {{name}}\nSite web : \nPays : {{country}}"
       }
     }
   }

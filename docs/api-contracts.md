@@ -1140,7 +1140,9 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
   its own language only (a subdivision only within its country); another language's slug or a
   differently cased one does not resolve. Route loaders and components share the plain
   code/name/slug lists of `countryPlacesQueryOptions` and `subdivisionPlacesQueryOptions`
-  (`src/features/geography/api/placeQueries.ts`), so SSR and hydration render the same names. A
+  (`src/features/geography/api/placeQueries.ts`), so SSR and hydration render the same names.
+  `subdivisionNamesQueryOptions(language, codes)` holds the names of just the given regions, for a
+  page that shows a few in its first paint, so SSR dehydrates only those. A
   new CLDR or ISO release can change slugs; treat that as a URL change.
 - **Country outlines:** the coverage map draws countries from
   `src/data/internal/geography/reference/countryShapes.gen.ts`, one SVG path per ISO 3166-1
@@ -1261,7 +1263,9 @@ layer ([#1474](https://github.com/aura-historia/webapp/issues/1474)).
   the key and the request (types once each in a fixed order, no type filter for none or all types,
   the query trimmed with whitespace collapsed as the API does), so equal directories share one
   entry. Pages hold `PROVIDER_DIRECTORY_PAGE_SIZE` sources; the continuation is opaque and bound
-  to the filters.
+  to the filters. `providerDirectoryListQueryOptions(filters, startAfter)` can start after a
+  continuation, for a page reached through the directory's crawlable `?after=` link; the start is
+  part of the key.
   Both requests are anonymous, also for signed-in visitors (the list passes `security: []`, since
   the generated operation would attach the bearer and so make the response private), and are
   edge-cached for five minutes, which is their `staleTime`.

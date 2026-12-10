@@ -75,6 +75,10 @@
       "title": "Search Shops | Aura Historia",
       "description": "Search and discover trusted shops, auction houses, and dealers on Aura Historia."
     },
+    "providers": {
+      "title": "Provider directory: dealers by country | Aura Historia",
+      "description": "Every dealer Aura Historia monitors, country by country: the coverage map, the dealers in each country and a search by name."
+    },
     "searchFilters": {
       "title": "My Search Filters | Aura Historia"
     },
@@ -258,6 +262,7 @@
     "tagline": "The global art and antiques market, in a single search.",
     "socialNavigation": "Social media",
     "aiAgents": "AI agents",
+    "providerDirectory": "Provider directory",
     "press": "Press & Brand"
   },
   "aboutPage": {
@@ -8349,6 +8354,104 @@
       "footnote": {
         "DEALER": "Only dealers whose listings we currently monitor are counted",
         "AUCTION_HOUSE": "Only auction houses whose listings we currently monitor are counted"
+      }
+    },
+    "page": {
+      "eyebrow": "Provider directory",
+      "title": "Every provider we search, <em>country by country.</em>",
+      "lead": "Aura Historia monitors the steadily growing online stock of {{dealers}} in {{countries}}. We keep adding more countries and providers.",
+      "leadFallback": "Aura Historia monitors the online stock of dealers country by country.",
+      "dealersCount_one": "{{value}} dealer",
+      "dealersCount_other": "{{value}} dealers",
+      "figures": {
+        "dealers": "Dealers monitored",
+        "dealersShort": "Monitored",
+        "countries": "Countries",
+        "auctionHouses": "Auction houses monitored",
+        "auctionHousesNone": "Auction houses · not covered yet",
+        "auctionHousesShort": "Auction houses"
+      },
+      "asOf": "Figures as of {{date}}. Counted are the dealers Aura Historia monitors, including those with no objects online right now, so this can be higher than the number of dealers with indexed objects on the home page.",
+      "map": {
+        "title": "Where we <em>search.</em>",
+        "intro": "Below, each country is coloured by how many of its estimated eligible dealers we monitor. Point at a country for more information.",
+        "typeLabel": "Provider type",
+        "types": {
+          "DEALER": "Dealers",
+          "AUCTION_HOUSE": "Auction houses"
+        },
+        "typeNotCovered": {
+          "DEALER": {
+            "title": "Dealers are not covered yet.",
+            "text": "This map will show them as they are added."
+          },
+          "AUCTION_HOUSE": {
+            "title": "Auction houses are not covered yet.",
+            "text": "Aura Historia indexes dealers today. Auction houses and their catalogues follow; this map will show them as they are added."
+          }
+        },
+        "showDealers": "Show dealers"
+      },
+      "countries": {
+        "title": {
+          "DEALER": "Dealers by <em>country.</em>",
+          "AUCTION_HOUSE": "Auction houses by <em>country.</em>"
+        },
+        "meta": {
+          "DEALER": "{{countries}} · most dealers first · with our estimate of eligible dealers",
+          "AUCTION_HOUSE": "{{countries}} · most auction houses first · with our estimate of eligible auction houses"
+        },
+        "count_one": "{{value}} country",
+        "count_other": "{{value}} countries",
+        "estimate": "~{{value}} est.",
+        "noEstimate": "No estimate",
+        "showAll_one": "Show all {{value}} countries",
+        "showAll_other": "Show all {{value}} countries",
+        "note": {
+          "DEALER": "Only dealers whose listings we currently monitor are listed. Each counts once, in the country it is located in.",
+          "AUCTION_HOUSE": "Only auction houses whose listings we currently monitor are listed. Each counts once, in the country it is located in."
+        },
+        "error": {
+          "title": "The figures could not be <em>loaded.</em>",
+          "text": "Please try again in a moment. You can still find a dealer by name below."
+        }
+      },
+      "find": {
+        "title": "Find a <em>dealer.</em>",
+        "intro": "Search by name to check whether a dealer is listed. Every listed dealer has its own page with its objects.",
+        "nameLabel": "Dealer name",
+        "namePlaceholder": "For example Galerie Meyer",
+        "countryLabel": "Country",
+        "allCountries": "All countries",
+        "location": "{{region}}, {{country}}",
+        "results_one": "{{value}} dealer found",
+        "results_other": "{{value}} dealers found",
+        "showMore": "Show more dealers",
+        "nextPageError": "The next dealers could not be loaded. Please try again.",
+        "fromStart": "Show the first dealers",
+        "noMatch": {
+          "title": "No listed dealer <em>matches.</em>",
+          "text": "No dealer name contains “{{query}}”. It may not be listed yet.",
+          "textCountry": "No dealer is listed for this country yet: {{country}}.",
+          "textNameCountry": "No dealer name contains “{{query}}” in this country: {{country}}. It may not be listed yet.",
+          "textNone": "No dealer is listed here yet.",
+          "action": "Suggest this dealer"
+        },
+        "error": {
+          "title": "The directory could not be <em>loaded.</em>",
+          "text": "Please try again in a moment."
+        }
+      },
+      "missing": {
+        "title": "Is a dealer <em>missing?</em>",
+        "text": "Not every dealer is listed yet. Tell us about one whose objects you would like to find here, or apply as a partner if it is your own business.",
+        "suggest": "Suggest a dealer",
+        "apply": "Apply as a partner",
+        "writeTo": "Or write to {{email}}"
+      },
+      "suggestion": {
+        "subject": "Dealer suggestion",
+        "body": "Dealer name: {{name}}\nWebsite: \nCountry: {{country}}"
       }
     }
   }

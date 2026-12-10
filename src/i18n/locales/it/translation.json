@@ -75,6 +75,10 @@
       "title": "Cerca negozi | Aura Historia",
       "description": "Scopri negozi, case d'asta e rivenditori di fiducia su Aura Historia."
     },
+    "providers": {
+      "title": "Elenco dei fornitori: commercianti per paese | Aura Historia",
+      "description": "Tutti i commercianti seguiti da Aura Historia, paese per paese: la mappa di copertura, i commercianti di ogni paese e una ricerca per nome."
+    },
     "searchFilters": {
       "title": "I miei filtri di ricerca | Aura Historia"
     },
@@ -258,6 +262,7 @@
     "tagline": "Il mercato globale dell'arte e dell'antiquariato, in un'unica ricerca.",
     "socialNavigation": "Social media",
     "aiAgents": "Agenti IA",
+    "providerDirectory": "Elenco dei fornitori",
     "press": "Stampa e marchio"
   },
   "aboutPage": {
@@ -8349,6 +8354,104 @@
       "footnote": {
         "DEALER": "Contiamo solo i commercianti di cui seguiamo attualmente gli annunci",
         "AUCTION_HOUSE": "Contiamo solo le case d’asta di cui seguiamo attualmente gli annunci"
+      }
+    },
+    "page": {
+      "eyebrow": "Elenco dei fornitori",
+      "title": "Ogni fornitore che consultiamo, <em>paese per paese.</em>",
+      "lead": "Aura Historia segue l’offerta online, in costante crescita, di {{dealers}} in {{countries}}. Aggiungiamo continuamente nuovi paesi e nuovi fornitori.",
+      "leadFallback": "Aura Historia segue l’offerta online dei commercianti paese per paese.",
+      "dealersCount_one": "{{value}} commerciante",
+      "dealersCount_other": "{{value}} commercianti",
+      "figures": {
+        "dealers": "Commercianti seguiti",
+        "dealersShort": "Seguiti",
+        "countries": "Paesi",
+        "auctionHouses": "Case d’asta seguite",
+        "auctionHousesNone": "Case d’asta · non ancora coperte",
+        "auctionHousesShort": "Case d’asta"
+      },
+      "asOf": "Dati al {{date}}. Sono contati i commercianti seguiti da Aura Historia, anche quelli che al momento non hanno oggetti online; il numero può quindi superare quello dei commercianti con oggetti indicizzati nella pagina iniziale.",
+      "map": {
+        "title": "Dove <em>cerchiamo.</em>",
+        "intro": "Qui sotto ogni paese è colorato in base a quanti dei suoi commercianti idonei stimati seguiamo. Punti un paese per maggiori informazioni.",
+        "typeLabel": "Tipo di fornitore",
+        "types": {
+          "DEALER": "Commercianti",
+          "AUCTION_HOUSE": "Case d’asta"
+        },
+        "typeNotCovered": {
+          "DEALER": {
+            "title": "I commercianti non sono ancora coperti.",
+            "text": "Questa mappa li mostrerà man mano che verranno aggiunti."
+          },
+          "AUCTION_HOUSE": {
+            "title": "Le case d’asta non sono ancora coperte.",
+            "text": "Oggi Aura Historia indicizza commercianti. Le case d’asta e i loro cataloghi seguiranno; questa mappa le mostrerà man mano che verranno aggiunte."
+          }
+        },
+        "showDealers": "Mostra i commercianti"
+      },
+      "countries": {
+        "title": {
+          "DEALER": "Commercianti per <em>paese.</em>",
+          "AUCTION_HOUSE": "Case d’asta per <em>paese.</em>"
+        },
+        "meta": {
+          "DEALER": "{{countries}} · prima quelli con più commercianti · con la nostra stima dei commercianti idonei",
+          "AUCTION_HOUSE": "{{countries}} · prima quelli con più case d’asta · con la nostra stima delle case d’asta idonee"
+        },
+        "count_one": "{{value}} paese",
+        "count_other": "{{value}} paesi",
+        "estimate": "~{{value}} stim.",
+        "noEstimate": "Nessuna stima",
+        "showAll_one": "Mostra tutti i {{value}} paesi",
+        "showAll_other": "Mostra tutti i {{value}} paesi",
+        "note": {
+          "DEALER": "Sono elencati solo i commercianti di cui seguiamo attualmente gli annunci. Ognuno conta una volta, nel paese in cui ha sede.",
+          "AUCTION_HOUSE": "Sono elencate solo le case d’asta di cui seguiamo attualmente gli annunci. Ognuna conta una volta, nel paese in cui ha sede."
+        },
+        "error": {
+          "title": "Non è stato possibile caricare i <em>dati.</em>",
+          "text": "Riprovi tra un momento. Può comunque cercare un commerciante per nome qui sotto."
+        }
+      },
+      "find": {
+        "title": "Trovare un <em>commerciante.</em>",
+        "intro": "Cerchi per nome per verificare se un commerciante è elencato. Ogni commerciante elencato ha una propria pagina con i suoi oggetti.",
+        "nameLabel": "Nome del commerciante",
+        "namePlaceholder": "Per esempio Galerie Meyer",
+        "countryLabel": "Paese",
+        "allCountries": "Tutti i paesi",
+        "location": "{{region}}, {{country}}",
+        "results_one": "{{value}} commerciante trovato",
+        "results_other": "{{value}} commercianti trovati",
+        "showMore": "Mostra altri commercianti",
+        "nextPageError": "Non è stato possibile caricare i commercianti successivi. Riprovi.",
+        "fromStart": "Mostra i primi commercianti",
+        "noMatch": {
+          "title": "Nessun commerciante elencato <em>corrisponde.</em>",
+          "text": "Nessun nome di commerciante contiene «{{query}}». Forse non è ancora elencato.",
+          "textCountry": "Non è ancora elencato alcun commerciante di questo paese: {{country}}.",
+          "textNameCountry": "Nessun nome di commerciante contiene «{{query}}» in questo paese: {{country}}. Forse non è ancora elencato.",
+          "textNone": "Qui non è ancora elencato alcun commerciante.",
+          "action": "Suggerisci questo commerciante"
+        },
+        "error": {
+          "title": "Non è stato possibile caricare l’<em>elenco.</em>",
+          "text": "Riprovi tra un momento."
+        }
+      },
+      "missing": {
+        "title": "Manca un <em>commerciante?</em>",
+        "text": "Non tutti i commercianti sono ancora elencati. Ci segnali quello di cui vorrebbe trovare qui gli oggetti, oppure si candidi come partner se si tratta della sua attività.",
+        "suggest": "Suggerisci un commerciante",
+        "apply": "Candidati come partner",
+        "writeTo": "Oppure scriva a {{email}}"
+      },
+      "suggestion": {
+        "subject": "Suggerimento commerciante",
+        "body": "Nome del commerciante: {{name}}\nSito web: \nPaese: {{country}}"
       }
     }
   }

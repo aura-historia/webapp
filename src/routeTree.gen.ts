@@ -39,6 +39,7 @@ import { Route as LngPartnerProgramIndexRouteImport } from './routes/$lng.partne
 import { Route as LngPartnerProgramApplyRouteImport } from './routes/$lng.partner-program.apply'
 import { Route as LngPartnerProgramCustomIntegrationRouteImport } from './routes/$lng.partner-program.custom-integration'
 import { Route as LngProductsProductListingTitleSlugIdRouteImport } from './routes/$lng.products.$productListingTitleSlugId'
+import { Route as LngProvidersIndexRouteImport } from './routes/$lng.providers.index'
 import { Route as LngSearchShopsRouteImport } from './routes/$lng.search_.shops'
 import { Route as LngAuthAdminIndexRouteImport } from './routes/$lng._auth.admin.index'
 import { Route as LngAuthAdminContentNoticesRouteImport } from './routes/$lng._auth.admin.content-notices'
@@ -236,6 +237,11 @@ const LngProductsProductListingTitleSlugIdRoute =
     path: '/products/$productListingTitleSlugId',
     getParentRoute: () => LngRoute,
   } as any)
+const LngProvidersIndexRoute = LngProvidersIndexRouteImport.update({
+  id: '/providers/',
+  path: '/providers/',
+  getParentRoute: () => LngRoute,
+} as any)
 const LngSearchShopsRoute = LngSearchShopsRouteImport.update({
   id: '/search_/shops',
   path: '/search/shops',
@@ -515,6 +521,7 @@ export interface FileRoutesByFullPath {
   '/$lng/products/$productListingTitleSlugId': typeof LngProductsProductListingTitleSlugIdRoute
   '/$lng/search/shops': typeof LngSearchShopsRoute
   '/$lng/partner-program/': typeof LngPartnerProgramIndexRoute
+  '/$lng/providers/': typeof LngProvidersIndexRoute
   '/$lng/admin/content-notices': typeof LngAuthAdminContentNoticesRoute
   '/$lng/admin/oauth-clients': typeof LngAuthAdminOauthClientsRoute
   '/$lng/admin/overview': typeof LngAuthAdminOverviewRoute
@@ -585,6 +592,7 @@ export interface FileRoutesByTo {
   '/$lng/products/$productListingTitleSlugId': typeof LngProductsProductListingTitleSlugIdRoute
   '/$lng/search/shops': typeof LngSearchShopsRoute
   '/$lng/partner-program': typeof LngPartnerProgramIndexRoute
+  '/$lng/providers': typeof LngProvidersIndexRoute
   '/$lng/admin/content-notices': typeof LngAuthAdminContentNoticesRoute
   '/$lng/admin/oauth-clients': typeof LngAuthAdminOauthClientsRoute
   '/$lng/admin/overview': typeof LngAuthAdminOverviewRoute
@@ -661,6 +669,7 @@ export interface FileRoutesById {
   '/$lng/products/$productListingTitleSlugId': typeof LngProductsProductListingTitleSlugIdRoute
   '/$lng/search_/shops': typeof LngSearchShopsRoute
   '/$lng/partner-program/': typeof LngPartnerProgramIndexRoute
+  '/$lng/providers/': typeof LngProvidersIndexRoute
   '/$lng/_auth/admin/content-notices': typeof LngAuthAdminContentNoticesRoute
   '/$lng/_auth/admin/oauth-clients': typeof LngAuthAdminOauthClientsRoute
   '/$lng/_auth/admin/overview': typeof LngAuthAdminOverviewRoute
@@ -737,6 +746,7 @@ export interface FileRouteTypes {
     | '/$lng/products/$productListingTitleSlugId'
     | '/$lng/search/shops'
     | '/$lng/partner-program/'
+    | '/$lng/providers/'
     | '/$lng/admin/content-notices'
     | '/$lng/admin/oauth-clients'
     | '/$lng/admin/overview'
@@ -807,6 +817,7 @@ export interface FileRouteTypes {
     | '/$lng/products/$productListingTitleSlugId'
     | '/$lng/search/shops'
     | '/$lng/partner-program'
+    | '/$lng/providers'
     | '/$lng/admin/content-notices'
     | '/$lng/admin/oauth-clients'
     | '/$lng/admin/overview'
@@ -882,6 +893,7 @@ export interface FileRouteTypes {
     | '/$lng/products/$productListingTitleSlugId'
     | '/$lng/search_/shops'
     | '/$lng/partner-program/'
+    | '/$lng/providers/'
     | '/$lng/_auth/admin/content-notices'
     | '/$lng/_auth/admin/oauth-clients'
     | '/$lng/_auth/admin/overview'
@@ -1147,6 +1159,13 @@ declare module '@tanstack/react-router' {
       path: '/products/$productListingTitleSlugId'
       fullPath: '/$lng/products/$productListingTitleSlugId'
       preLoaderRoute: typeof LngProductsProductListingTitleSlugIdRouteImport
+      parentRoute: typeof LngRoute
+    }
+    '/$lng/providers/': {
+      id: '/$lng/providers/'
+      path: '/providers'
+      fullPath: '/$lng/providers/'
+      preLoaderRoute: typeof LngProvidersIndexRouteImport
       parentRoute: typeof LngRoute
     }
     '/$lng/search_/shops': {
@@ -1601,6 +1620,7 @@ interface LngRouteChildren {
   LngNewsletterConfirmRoute: typeof LngNewsletterConfirmRoute
   LngProductsProductListingTitleSlugIdRoute: typeof LngProductsProductListingTitleSlugIdRoute
   LngSearchShopsRoute: typeof LngSearchShopsRoute
+  LngProvidersIndexRoute: typeof LngProvidersIndexRoute
   LngShopsShopSlugIdIndexRoute: typeof LngShopsShopSlugIdIndexRoute
 }
 
@@ -1631,6 +1651,7 @@ const LngRouteChildren: LngRouteChildren = {
   LngProductsProductListingTitleSlugIdRoute:
     LngProductsProductListingTitleSlugIdRoute,
   LngSearchShopsRoute: LngSearchShopsRoute,
+  LngProvidersIndexRoute: LngProvidersIndexRoute,
   LngShopsShopSlugIdIndexRoute: LngShopsShopSlugIdIndexRoute,
 }
 
