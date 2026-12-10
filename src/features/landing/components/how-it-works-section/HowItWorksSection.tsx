@@ -4,7 +4,7 @@ import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/Section
 import { HOW_IT_WORKS_STEPS } from "@/features/landing/components/how-it-works-section/HowItWorksSection.data.ts";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 
-/** IV — How it works: Roman numerals in oxblood over short steps, each topped by an ink rule. */
+/** V — How it works: Roman numerals in oxblood over short steps, each topped by an ink rule. */
 export default function HowItWorksSection() {
     const { t } = useTranslation();
 

@@ -10,7 +10,7 @@ describe("HowItWorksSection", () => {
     });
 
     it("renders the chapter heading", () => {
-        expect(screen.getByText("IV — So funktioniert's")).toBeInTheDocument();
+        expect(screen.getByText("V — So funktioniert's")).toBeInTheDocument();
         expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
             "Von der Neugier zum wohlüberlegten Erwerb.",
         );

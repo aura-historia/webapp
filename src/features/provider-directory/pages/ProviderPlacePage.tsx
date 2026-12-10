@@ -26,7 +26,7 @@ import {
 } from "@/features/provider-directory/components/place/PlaceHeader.tsx";
 import { PlaceNotYet } from "@/features/provider-directory/components/place/PlaceNotYet.tsx";
 import { SubPlaceList } from "@/features/provider-directory/components/place/SubPlaceList.tsx";
-import { countDealerCountries } from "@/features/provider-directory/components/ProviderDirectoryHeader.tsx";
+import { countDealerCountries } from "@/data/internal/shop/ListingSourceCoverage.ts";
 import {
     buildPlaceDirectory,
     type PlaceTrail,

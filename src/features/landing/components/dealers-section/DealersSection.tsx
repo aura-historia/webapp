@@ -75,7 +75,7 @@ function RowContent({
 }
 
 /**
- * VI — For dealers and auction houses: the partner program and its integrations. The store rows name
+ * VII — For dealers and auction houses: the partner program and its integrations. The store rows name
  * our product ("Partner Connect for …", WooCommerce with ®), and the trademark line closes the list.
  */
 export function DealersSection() {

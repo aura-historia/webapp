@@ -246,15 +246,41 @@ export function CoverageMap(props: CoverageMapProps) {
                     hatchId={legendHatchId}
                     estimateInfo={teaser ? undefined : props.estimateInfo}
                 />
-                {model && (
-                    <span className="text-meta text-ink-muted">
-                        {model.monitored === 0
-                            ? sourcesLabel(0)
-                            : t(`providerDirectory.coverageMap.footnote.${type}`)}
-                    </span>
-                )}
+                <CoverageMapFootnote
+                    model={model}
+                    type={type}
+                    holdLine={teaser}
+                    emptyLabel={sourcesLabel(0)}
+                />
             </figcaption>
         </figure>
+    );
+}
+
+/**
+ * What the map counts, or that the type has no sources yet. Without a snapshot there is nothing to
+ * say; with `holdLine` (the teaser, whose host loads the snapshot after mount) the footnote is
+ * rendered hidden, so the caption keeps its height when the colours arrive.
+ */
+function CoverageMapFootnote({
+    model,
+    type,
+    holdLine,
+    emptyLabel,
+}: {
+    readonly model: CoverageMapModel | undefined;
+    readonly type: CoverageMapType;
+    readonly holdLine: boolean;
+    readonly emptyLabel: string;
+}) {
+    const { t } = useTranslation();
+    if (!model && !holdLine) return null;
+    return (
+        <span className={cn("text-meta text-ink-muted", !model && "invisible")}>
+            {model?.monitored === 0
+                ? emptyLabel
+                : t(`providerDirectory.coverageMap.footnote.${type}`)}
+        </span>
     );
 }
 

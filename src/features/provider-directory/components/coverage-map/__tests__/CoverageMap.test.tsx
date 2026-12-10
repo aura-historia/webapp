@@ -385,6 +385,22 @@ describe("CoverageMap", () => {
             expect(subject.querySelectorAll("a, button, [tabindex]")).toHaveLength(0);
             expect(subject.querySelector("aside")).toBeNull();
             expect(subject.querySelector("title")).toBeNull();
+            expect(
+                within(subject).getByText(
+                    "Gezählt werden nur Händler, deren Angebote wir derzeit erfassen",
+                ),
+            ).not.toHaveClass("invisible");
+        });
+
+        it("holds the teaser's footnote line while its snapshot loads", async () => {
+            const subject = await renderBesideLoadedMap(
+                <CoverageMap type="DEALER" variant="teaser" />,
+            );
+
+            const footnote = within(subject).getByText(
+                "Gezählt werden nur Händler, deren Angebote wir derzeit erfassen",
+            );
+            expect(footnote).toHaveClass("invisible");
         });
     });
 });
