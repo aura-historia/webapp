@@ -74,9 +74,7 @@ export function ListingShippingRows({
                                 {delivery.text}
                                 {delivery.price && (
                                     <>
-                                        <span aria-hidden="true" className="text-ink-muted">
-                                            {" · "}
-                                        </span>
+                                        {", "}
                                         <strong className="font-semibold tabular-nums">
                                             {delivery.price}
                                         </strong>
