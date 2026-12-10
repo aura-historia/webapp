@@ -44,9 +44,9 @@ const searchRoute = createRoute({
     component: () => <>{injectedChildren}</>,
 });
 
-const searchShopsRoute = createRoute({
+const providersRoute = createRoute({
     getParentRoute: () => languageRoute,
-    path: "search/shops",
+    path: "providers",
     component: () => <>{injectedChildren}</>,
 });
 
@@ -103,7 +103,7 @@ const routeTree = rootRoute.addChildren([
         indexRoute,
         testRoute,
         searchRoute,
-        searchShopsRoute,
+        providersRoute,
         partnerProgramRoute,
         watchlistRoute,
         searchFiltersRoute,

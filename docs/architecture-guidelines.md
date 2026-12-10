@@ -105,7 +105,7 @@ Exclude any routes that are only accessible through authentication or contain hi
   leaves them out of `sitemap.xml`.
 - robots.txt rules are path-prefix matches and every page carries a language prefix, so a rule that
   must match pages needs one (`/*/…`).
-- Search result pages (`/search`, `/search/shops`) are `noindex, follow` (`followLinks: true`): their
+- Search result pages (`/search`) are `noindex, follow` (`followLinks: true`): their
   filter combinations are endless, but crawlers should follow their links to listings and sources.
 - The provider directory (`/providers`) is server-rendered on every request, never prerendered, and
   indexable with a canonical URL and hreflang. Its narrowed or paged views (`?q=`, `?country=`,

@@ -10,7 +10,7 @@ Key facts for agents:
 - "Provider" means a dealer, auction house, shop or marketplace. The API and MCP tools call a provider a "listing source" (`listingSourceId`).
 - Prefer the MCP server or the REST API over scraping web pages: both return complete, structured data, and the public catalogue needs no account.
 - Website pages carry a language prefix: `de`, `en`, `es`, `fr` or `it`. A path without a prefix redirects to a preferred language.
-- Listing search: `https://aura-historia.com/{lang}/search?q={query}`, optionally with `sortField` (`RELEVANCE`, `CREATION_DATE`, `UPDATE_DATE`) and `sortOrder` (`ASC`, `DESC`). Provider search: `https://aura-historia.com/{lang}/search/shops?q={query}`. Provider directory by country: `https://aura-historia.com/{lang}/providers?country={code}`.
+- Listing search: `https://aura-historia.com/{lang}/search?q={query}`, optionally with `sortField` (`RELEVANCE`, `CREATION_DATE`, `UPDATE_DATE`) and `sortOrder` (`ASC`, `DESC`). Provider directory by name or country: `https://aura-historia.com/{lang}/providers?q={name}`, `https://aura-historia.com/{lang}/providers?country={code}`.
 - Listing pages use `https://aura-historia.com/{lang}/products/{productListingTitleSlugId}`; provider pages use `https://aura-historia.com/{lang}/shops/{shopSlugId}`.
 - Account, partner and admin areas (`/{lang}/me/`, `/{lang}/partners/`, `/{lang}/admin/`) require sign-in and are not public content.
 
@@ -47,7 +47,6 @@ Key facts for agents:
 
 - [Home](https://aura-historia.com/en): Overview of the platform, plans and frequently asked questions.
 - [Search listings](https://aura-historia.com/en/search): Full-text search across all indexed listings.
-- [Search providers](https://aura-historia.com/en/search/shops): Find dealers, auction houses and shops by name.
 - [Provider directory](https://aura-historia.com/en/providers): Every dealer Aura Historia monitors, country by country, with a coverage map, the number of dealers per country against an estimate of eligible dealers, and a search by name. Filter with `?q={name}` and `?country={ISO 3166-1 alpha-2 code}`.
 - [About us](https://aura-historia.com/en/about-us): What Aura Historia does, how it differs from auction aggregators, price databases and marketplaces, who uses it, the team behind it, and frequently asked questions.
 - [Press and brand](https://aura-historia.com/en/press): Fact sheet with current catalogue figures, short and long descriptions to quote, the logo in SVG and PNG with usage rules, brand colours, typefaces and the press contact.

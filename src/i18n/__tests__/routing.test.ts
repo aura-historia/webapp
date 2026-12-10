@@ -16,7 +16,7 @@ describe("language routing", () => {
 
     it("removes existing language prefixes", () => {
         expect(stripLanguageFromPathname("/de")).toBe("/");
-        expect(stripLanguageFromPathname("/de/search/shops")).toBe("/search/shops");
+        expect(stripLanguageFromPathname("/de/providers/antik-stil")).toBe("/providers/antik-stil");
         expect(stripLanguageFromPathname("/search")).toBe("/search");
     });
 
