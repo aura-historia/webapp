@@ -46,9 +46,10 @@ function Figure({
     readonly value: string;
     readonly muted?: boolean;
 }) {
+    // A long word ("Comerciantes") breaks rather than overrun its column on the narrowest phones.
     return (
         <div className={FIGURE_CLASS}>
-            <MonoLabel as="dt" size="label" className="text-ink-muted">
+            <MonoLabel as="dt" size="label" className="wrap-break-word text-ink-muted">
                 {shortLabel ? (
                     <>
                         <span className="sm:hidden">{shortLabel}</span>
@@ -99,7 +100,7 @@ export function CoverageFiguresSkeleton() {
         <div aria-hidden="true" className={FIGURES_CLASS}>
             {SKELETON_FIGURES.map((figure) => (
                 <div key={figure.key} className="flex flex-col gap-2.5">
-                    <Skeleton className={cn("h-[37px] sm:h-[58px]", figure.value)} />
+                    <Skeleton className={cn("h-[37px] sm:h-10", figure.value)} />
                     <Skeleton className={cn("h-3", figure.label)} />
                 </div>
             ))}

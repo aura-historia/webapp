@@ -57,6 +57,8 @@ function coverageBody(auctionHouses = 0): PublicListingSourceCoverageData {
         total: counts(1480, auctionHouses),
         withoutCountry: counts(28),
         byCountry: [
+            // An estimate without a monitored dealer: not a country we monitor.
+            country("AT", 0, 0, 30),
             country("CH", 56, 0, 40),
             country("DE", 1200, auctionHouses, 1000),
             country("FR", 149, 0, 1100),
@@ -127,19 +129,21 @@ describe("CoverageSection", () => {
         const { container } = render(section());
 
         expect(container.querySelector("dl")).toBeNull();
+        expect(container.querySelector("[aria-hidden] .animate-pulse")).not.toBeNull();
         expect(await screen.findByText("Erfasste Händler")).toBeInTheDocument();
+        expect(container.querySelector("[aria-hidden] .animate-pulse")).toBeNull();
         expect(figureFor("Erfasste Händler")).toHaveTextContent("1.480");
         // Countries with at least one monitored dealer.
         expect(figureFor("Erfasste Länder")).toHaveTextContent("4");
         const auctionHouses = figureFor("Auktionshäuser · noch nicht erfasst");
         expect(auctionHouses).toHaveTextContent("0");
         expect(auctionHouses).toHaveClass("text-ink-muted");
-        // The teaser colours the countries and states what is counted.
-        await waitFor(() =>
-            expect(container.querySelector("figure")).toHaveTextContent(
+        // The teaser gets the snapshot: its footnote, held hidden while loading, now shows.
+        expect(
+            within(container.querySelector("figure") as HTMLElement).getByText(
                 "Gezählt werden nur Händler, deren Angebote wir derzeit erfassen",
             ),
-        );
+        ).not.toHaveClass("invisible");
     });
 
     it("labels auction houses as monitored once there are some", async () => {
@@ -155,6 +159,7 @@ describe("CoverageSection", () => {
         respond(() => json({ status: 503, title: "Unavailable", type: "about:blank" }, 503));
         const { container } = render(section());
 
+        expect(container.querySelector("[aria-hidden] .animate-pulse")).not.toBeNull();
         await waitFor(() =>
             expect(container.querySelector("[aria-hidden] .animate-pulse")).toBeNull(),
         );
