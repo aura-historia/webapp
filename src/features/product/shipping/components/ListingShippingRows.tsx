@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
-import { StatusDot } from "@/components/ui/status-mark.tsx";
 import type {
     ListingShippingDetail,
     PersonalizedShippingDetail,
@@ -11,7 +10,6 @@ import { useShippingText } from "@/hooks/common/useShippingText.ts";
 import type { ShippingViewer } from "@/features/product/shipping/hooks/useShippingViewer.ts";
 import {
     collectionEligibility,
-    eligibilityTone,
     isUndetermined,
     summaryCollectionText,
     summaryDeliveryRow,
@@ -67,16 +65,13 @@ export function ListingShippingRows({
                         </>
                     ) : (
                         <>
-                            <StatusDot
-                                tone={eligibilityTone(delivery.eligibility)}
-                                size="sm"
-                                className="-translate-y-px"
-                            />
                             <span className="min-w-0">
                                 {delivery.text}
                                 {delivery.price && (
                                     <>
-                                        {", "}
+                                        <span aria-hidden="true" className="text-ink-muted">
+                                            {" · "}
+                                        </span>
                                         <strong className="font-semibold tabular-nums">
                                             {delivery.price}
                                         </strong>
