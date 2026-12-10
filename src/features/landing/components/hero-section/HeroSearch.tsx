@@ -34,7 +34,7 @@ export function HeroSearch({ className }: { readonly className?: string }) {
         event.preventDefault();
         const query = value.trim();
 
-        submit(query, "products");
+        submit(query);
     };
 
     return (

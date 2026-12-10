@@ -7,7 +7,6 @@ const submit = vi.hoisted(() => vi.fn());
 vi.mock("@/features/search/common/hooks/useGlobalSearchSubmit.ts", () => ({
     useGlobalSearchSubmit: () => ({
         currentQuery: "",
-        isOnShopSearch: false,
         isPending: false,
         submit,
     }),
@@ -27,7 +26,7 @@ describe("NavSearchField", () => {
             fireEvent.change(input, { target: { value: " clock " } });
             fireEvent.submit(input.closest("form") as HTMLFormElement);
 
-            expect(submit).toHaveBeenCalledWith("clock", "products");
+            expect(submit).toHaveBeenCalledWith("clock");
             expect(input).not.toHaveFocus();
         },
     );

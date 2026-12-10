@@ -71,9 +71,9 @@
     "admin": {
       "title": "Panel de administración | Aura Historia"
     },
-    "searchShops": {
-      "title": "Buscar tiendas | Aura Historia",
-      "description": "Descubre tiendas, casas de subastas y distribuidores de confianza en Aura Historia."
+    "providers": {
+      "title": "Directorio de proveedores: comerciantes por país | Aura Historia",
+      "description": "Todos los comerciantes que sigue Aura Historia, país por país: el mapa de cobertura, los comerciantes de cada país y una búsqueda por nombre."
     },
     "searchFilters": {
       "title": "Mis Filtros de Búsqueda | Aura Historia"
@@ -218,13 +218,12 @@
     "closeMenu": "Cerrar menú",
     "menu": "Menú",
     "searchLabel": "Buscar en el mercado global",
-    "searchPlaceholder": "Buscar objetos o proveedores: época, autor, estilo…",
+    "searchPlaceholder": "Buscar objetos: época, autor, estilo…",
     "searchSubmit": "Buscar",
     "language": "Idioma",
     "currency": "Moneda",
     "preferences": "Idioma, moneda y unidades",
-    "searchPlaceholderShort": "Buscar objetos o proveedores",
-    "searchProvidersPlaceholder": "Buscar proveedores por nombre"
+    "searchPlaceholderShort": "Buscar objetos"
   },
   "footer": {
     "about": "Sobre nosotros",
@@ -258,6 +257,7 @@
     "tagline": "El mercado mundial de arte y antigüedades, en una sola búsqueda.",
     "socialNavigation": "Redes sociales",
     "aiAgents": "Agentes de IA",
+    "providerDirectory": "Directorio de proveedores",
     "press": "Prensa y marca"
   },
   "aboutPage": {
@@ -336,7 +336,7 @@
           "title": "La venta se queda con el vendedor",
           "figure": "0 %",
           "figureLabel": "Comisión sobre ventas de partners",
-          "description": "Las compras se realizan en la web del vendedor; nunca gestionamos la venta. Las tiendas partner no pagan tarifas de alta, publicación ni venta, mientras que un marketplace como Catawiki cobra a los vendedores una comisión del 12,5 % más un importe fijo por venta.",
+          "description": "Las compras se realizan en la web del vendedor; nunca gestionamos la venta. Los partners no pagan tarifas de alta, publicación ni venta, mientras que un marketplace como Catawiki cobra a los vendedores una comisión del 12,5 % más un importe fijo por venta.",
           "source": "Fuente: centro de ayuda para vendedores de Catawiki"
         }
       }
@@ -361,7 +361,7 @@
             "dealers": "Anticuarios, marchantes de arte y galerías que buscan piezas para su inventario y siguen los precios de venta",
             "auctionHouses": "Especialistas y catalogadores de casas de subastas que comparan ofertas similares",
             "researchers": "Investigadores y analistas de mercado que siguen precios y disponibilidad a lo largo del tiempo",
-            "partners": "Comerciantes y casas de subastas que publican su inventario como tiendas partner"
+            "partners": "Comerciantes y casas de subastas que publican su inventario como partners"
           }
         }
       }
@@ -727,8 +727,7 @@
     "messages": {
       "error": {
         "description": "Los resultados de búsqueda no se pudieron cargar. Por favor, inténtelo de nuevo más tarde.",
-        "headline": "Error al cargar los <em>resultados.</em>",
-        "retry": "Intentar de nuevo"
+        "headline": "Error al cargar los <em>resultados.</em>"
       },
       "noResults": {
         "description": "Intente ajustar su término de búsqueda o filtros.",
@@ -766,11 +765,6 @@
     "totalObjects_one": "{{formattedCount}} objeto",
     "totalObjects_other": "{{formattedCount}} objetos",
     "liveFiltersHint": "Los filtros se aplican al cambiarlos",
-    "type": {
-      "label": "Tipo de búsqueda",
-      "objects": "Objetos",
-      "providers": "Proveedores"
-    },
     "activeFilters": "Filtros activos",
     "chip": {
       "price": "Precio",
@@ -791,25 +785,9 @@
     "saveSearch": "Guardar búsqueda",
     "scrollToTop": "Volver arriba",
     "providers": {
-      "resultsAll": "Todos los <em>proveedores</em>",
-      "hint": "Anticuarios, galerías y casas de subastas, buscados por nombre",
-      "filterNote": "Los proveedores se buscan por nombre. Los filtros de época, precio, estado o proveedor se aplican a los objetos.",
-      "searchObjectsFor": "Buscar objetos para «{{query}}»",
-      "browseObjects": "Ver todos los objetos",
-      "showAll": "Mostrar todos los proveedores",
       "viewProvider": "Ver proveedor",
       "website": "Sitio web",
-      "websiteOf": "Visitar el sitio web de {{shop}} (se abre en una pestaña nueva)",
-      "loading": "Cargando proveedores",
-      "loadingMore": "Cargando más proveedores…",
-      "allLoaded": "Ha visto todos los proveedores.",
-      "allLoadedForQuery": "Ha visto todos los proveedores que coinciden con «{{query}}».",
-      "loadMoreError": "No se pudieron cargar más proveedores.",
-      "noResults": {
-        "headline": "No se encontraron <em>proveedores.</em>",
-        "description": "Ningún nombre de proveedor contiene «{{query}}». Revise la ortografía o busque directamente los objetos.",
-        "descriptionAll": "Ahora mismo no hay proveedores que mostrar."
-      }
+      "websiteOf": "Visitar el sitio web de {{shop}} (se abre en una pestaña nueva)"
     },
     "ranking": {
       "trigger": "Cómo ordenamos los resultados",
@@ -1308,19 +1286,19 @@
       "title": "De la curiosidad a la <em>adquisición meditada.</em>",
       "step1": {
         "title": "Describe el objeto",
-        "description": "Busca por época, estilo, categoría, artista, región o simplemente por una idea, en el idioma que te resulte natural."
+        "description": "Busca por época, estilo, categoría, artista, región o simplemente por una idea, en tu idioma."
       },
       "step2": {
-        "title": "Lee el mercado",
-        "description": "Compara ofertas actuales de anticuarios, casas de subastas y marketplaces en una vista tranquila y cuidada."
+        "title": "Busca en el mercado",
+        "description": "Compara ofertas de anticuarios, casas de subastas y marketplaces en una vista clara."
       },
       "step3": {
-        "title": "Mantén las piezas a la vista",
+        "title": "Sigue objetos y guarda búsquedas",
         "description": "Añade piezas prometedoras a tu lista privada y crea alertas de búsqueda para futuros hallazgos."
       },
       "step4": {
         "title": "Actúa a tiempo",
-        "description": "Te mostramos cambios de precio y estado, además de nuevas piezas relevantes; abres la fuente original y decides allí si comprar, pujar o consultar."
+        "description": "Te mostramos cambios de precio y estado, además de nuevas piezas relevantes; abres el producto en la web del vendedor y decides allí si comprar o pujar."
       },
       "eyebrow": "IV — Cómo funciona"
     },
@@ -1348,7 +1326,7 @@
         },
         "directPurchase": {
           "question": "¿Puedo comprar directamente en Aura Historia?",
-          "answer": "La compra se realiza con el vendedor original. Aura Historia te lleva al anuncio de origen para que puedas verificar precio, disponibilidad, envío, estado y condiciones de pago directamente antes de comprar o pujar."
+          "answer": "La compra se realiza con el vendedor original. Aura Historia te lleva al anuncio de origen para que puedas verificar precio, disponibilidad, envío, estado y condiciones de pago directamente con el vendedor antes de comprar o pujar."
         },
         "priceAlerts": {
           "question": "¿Qué puede vigilar Aura Historia por mí?",
@@ -1438,7 +1416,7 @@
     },
     "hero": {
       "title": "El mercado mundial de arte y antigüedades, <em>en una sola búsqueda.</em>",
-      "lead": "Aura Historia indexa comerciantes, casas de subastas y vendedores especializados de todo el mundo, para que coleccionistas, decoradores y profesionales encuentren la pieza adecuada antes de que desaparezca en otro silo.",
+      "lead": "Aura Historia indexa y colabora con comerciantes, casas de subastas y vendedores especializados de todo el mundo, para que encuentres la pieza adecuada antes de que otro la compre.",
       "searchLabel": "Buscar en el mercado mundial",
       "searchSubmit": "Buscar en el mercado",
       "stats": {
@@ -1470,7 +1448,7 @@
     "opportunity": {
       "eyebrow": "II — La oportunidad",
       "title": "Un mercado de 59.600 millones de $, que aún se busca <em>sitio web a sitio web.</em>",
-      "body": "El arte y las antigüedades llegaron a internet. Su búsqueda no. La oferta se reparte entre webs de comerciantes, calendarios de subastas, marketplaces y tiendas locales, cada uno con su idioma, sus términos y su breve plazo. Aura Historia convierte esa oferta dispersa en una vista serena y legible.",
+      "body": "El arte y las antigüedades ya no se encuentran solo en tiendas locales; buena parte del mercado está en internet. Encontrarlos es otra cuestión. La oferta se reparte entre webs de comerciantes, catálogos de subastas y marketplaces, cada uno con su idioma y sus términos, y un objeto suele estar disponible poco tiempo. Aura Historia reúne esa oferta dispersa en una vista clara.",
       "cta": "Buscar en el mercado",
       "market": {
         "label": "Ventas mundiales de arte y antigüedades · 2025",
@@ -1503,14 +1481,14 @@
     "platform": {
       "eyebrow": "III — La plataforma",
       "title": "Hecha para quienes <em>miran con más atención.</em>",
-      "intro": "Un espacio de trabajo riguroso para coleccionistas, decoradores y profesionales, para un mercado demasiado grande, demasiado local y demasiado fragmentado como para seguirlo por costumbre.",
+      "intro": "Un lugar para coleccionistas, decoradores y comerciantes, para un mercado demasiado grande, demasiado local y demasiado fragmentado como para seguirlo por costumbre.",
       "moreTools": "Más herramientas · {{count}}",
       "moreToolsLabel": "Más herramientas de la plataforma",
       "agent": {
-        "kicker": "Instrucciones de búsqueda",
-        "title": "Descríbelo una vez. Tu alerta de búsqueda sigue atenta.",
-        "body": "Con Ultimate, añade a una alerta de búsqueda instrucciones con tus propias palabras (época, forma, escala, estado, presupuesto, uso previsto). Los nuevos anuncios se evalúan a partir de su texto y sus fotos, y te avisamos de las coincidencias.",
-        "demoLabel": "Ejemplo de instrucciones de búsqueda para una alerta y sus dos coincidencias más recientes",
+        "kicker": "Instrucciones de búsqueda detalladas",
+        "title": "Describe una vez lo que buscas y vigilamos el mercado por ti.",
+        "body": "Añade a una alerta de búsqueda instrucciones para nuestro agente de IA con tus propias palabras: época, forma, escala, estado, uso previsto. Todos los anuncios se evalúan a partir de su texto y sus fotos, y te avisamos de las coincidencias.",
+        "demoLabel": "Ejemplo de instrucciones de búsqueda detalladas para una alerta y sus dos coincidencias más recientes",
         "review": "Revisar",
         "examples": {
           "gustavian": {
@@ -1572,7 +1550,7 @@
       "watchlist": {
         "kicker": "Lista de seguimiento privada",
         "title": "No pierdas de vista ningún hallazgo.",
-        "body": "Guarda con discreción. Vuelve cuando el precio, el estado o la disponibilidad merezcan una segunda mirada.",
+        "body": "Guarda objetos concretos en tu lista de seguimiento y vuelve cuando merezcan una segunda mirada. Te avisamos de los cambios de precio y disponibilidad.",
         "demoLabel": "Tres objetos guardados con cambios recientes: precio rebajado, vuelto a publicar y vendido",
         "items": {
           "vanity": "Tocador francés, h. 1800",
@@ -1588,7 +1566,7 @@
       "timeline": {
         "kicker": "Historial del objeto",
         "title": "Toda la vida comercial de un objeto.",
-        "body": "Indexado, subastado, vendido, retirado, vuelto a publicar, con nuevo precio: cada evento del mercado sigue visible tras el primer hallazgo.",
+        "body": "Indexado, subastado, vendido, retirado, vuelto a publicar, con nuevo precio: cada evento del mercado sigue visible tras el primer hallazgo. Esto te ayuda sobre todo a valorar un precio.",
         "demoLabel": "Historial de un anuncio: indexado, ofrecido en subasta sin venderse y vuelto a publicar por un comerciante",
         "events": {
           "indexed": {
@@ -1608,7 +1586,7 @@
       "marketWatch": {
         "kicker": "Seguimiento del mercado",
         "title": "Mira cómo se mueve el mercado, no solo el anuncio.",
-        "body": "Los objetos nuevos, los cambios de precio y de disponibilidad se siguen de forma continua, para que las oportunidades relevantes sean más fáciles de ver y de aprovechar a tiempo.",
+        "body": "Los objetos nuevos, los cambios de precio y de disponibilidad se siguen de forma continua, para que te resulte más fácil detectar los anuncios relevantes.",
         "demoLabel": "Gráfico de precios: la mediana del precio de oferta baja ligeramente durante doce meses",
         "measure": "Mediana del precio de oferta",
         "period": "12 meses"
@@ -1617,7 +1595,7 @@
     "dealers": {
       "eyebrow": "VI — Para comerciantes y casas de subastas",
       "title": "Lleva tu inventario adonde los coleccionistas del mundo <em>ya buscan.</em>",
-      "body": "Aura Historia no sustituye tu tienda: le envía compradores cualificados. Conéctate una vez y tus objetos aparecerán ante coleccionistas que buscan en su propio idioma.",
+      "body": "Aura Historia no sustituye tu tienda: te enviamos compradores cualificados. Hazte partner, conecta tu tienda y tus objetos aparecerán ante quienes ya los están buscando.",
       "apply": "Solicitar la admisión",
       "overview": "Información para socios",
       "newTab": "(se abre en una pestaña nueva)",
@@ -1631,7 +1609,7 @@
           "description": "Sincroniza tus anuncios desde tu tienda WooCommerce en WordPress."
         },
         "custom": {
-          "title": "Integración personalizada",
+          "title": "Integración personalizada vía API REST",
           "description": "Para casas de subastas y catálogos más grandes."
         },
         "dashboard": {
@@ -1672,14 +1650,14 @@
   "partnerProgram": {
     "hero": {
       "title": "Un círculo selecto de comerciantes y <em>casas de subastas.</em>",
-      "subtitle": "Los partners de Aura Historia son admitidos tras una evaluación, no con un simple registro. Leemos nosotros mismos cada solicitud y admitimos a los comerciantes y casas de subastas especializados junto a los que nos complace estar. Una vez admitido, conectas tu tienda en minutos y los compradores siguen comprando en tu propia web.",
+      "subtitle": "Los partners de Aura Historia solo son admitidos tras una evaluación cuidadosa. Leemos cada solicitud y admitimos a los comerciantes y casas de subastas especializados que enriquecen nuestra plataforma. Una vez admitido, conectas tu tienda en minutos con una integración lista para usar o con nuestra API REST, mientras tus clientes siguen comprando en tu propia web.",
       "primaryCta": "Solicitar la admisión",
       "secondaryCta": "Cómo funciona la admisión",
       "eyebrow": "Programa de partners · Admisión por evaluación",
       "preview": {
         "caption": "Así aparecen tus piezas",
         "sample": "Ejemplo",
-        "badge": "Partner-Shop",
+        "partnerBadge": "Partner",
         "title": "Escena portuaria, óleo sobre lienzo",
         "seller": "Tu tienda",
         "cta": "Ir a tu tienda"
@@ -1700,13 +1678,13 @@
         },
         "review": {
           "value": "Por evaluación",
-          "label": "Cada solicitud, leída por nuestro equipo"
+          "label": "Cada solicitud, revisada por nuestro equipo"
         }
       }
     },
     "motivation": {
       "title": "Los coleccionistas ya están buscando. <em>Sé de los que ellos encuentran.</em>",
-      "subtitle": "Los partners son un grupo selecto de comerciantes y casas de subastas. Los coleccionistas encuentran sus piezas en nuestra búsqueda y continúan hasta sus tiendas, y no cobramos comisión por lo que compran.",
+      "subtitle": "Los partners aparecen destacados como especialmente fiables. Eso ayuda a que tus posibles nuevos clientes confíen en ti.",
       "items": {
         "audience": {
           "title": "Comunidad global de coleccionistas",
@@ -1738,10 +1716,10 @@
     "discovery": {
       "eyebrow": "La búsqueda está cambiando",
       "title": "Que te encuentren mientras la búsqueda <em>evoluciona.</em>",
-      "subtitle": "Cada vez más personas descubren productos con respuestas y asistentes de IA, no solo con una lista de enlaces. Aura Historia se prepara para estos nuevos recorridos con datos de catálogo estructurados y acceso abierto para herramientas de IA, para que las piezas que publicas con nosotros se encuentren de más maneras.",
+      "subtitle": "Cada vez más personas descubren productos con respuestas y asistentes de IA, y ya no con una búsqueda clásica. Aura Historia se prepara para estos nuevos recorridos con datos de catálogo estructurados y acceso abierto para herramientas de IA, para que las piezas que publicas con nosotros puedan encontrarse de más maneras.",
       "shift": {
         "label": "De la búsqueda a los agentes · El cambio en cifras",
-        "title": "El descubrimiento pasa de las listas de resultados a las respuestas y asistentes de IA, <em>también para piezas de alto valor.</em>",
+        "title": "La búsqueda y el descubrimiento pasan de los resultados de búsqueda clásicos a las respuestas y asistentes de IA, <em>también para piezas de alto valor.</em>",
         "items": {
           "search": {
             "stage": "Búsqueda",
@@ -1788,11 +1766,11 @@
         "items": {
           "aura": {
             "title": "Búsqueda de Aura Historia",
-            "description": "Los coleccionistas buscan a la vez entre marchantes y casas de subastas de muchos países, en su propio idioma, y reciben avisos cuando aparece una pieza nueva que encaja."
+            "description": "Los coleccionistas buscan entre marchantes y casas de subastas en su propio idioma y reciben avisos cuando aparece una pieza nueva que encaja con lo que buscan."
           },
           "engines": {
             "title": "Buscadores",
-            "description": "Cada anuncio tiene su propia página pública con datos de producto estructurados, abierta a los buscadores y a sus funciones de IA."
+            "description": "Cada anuncio tiene su propia página con datos de producto estructurados, abierta a los buscadores y a sus funciones de IA."
           },
           "assistants": {
             "title": "Asistentes y agentes de IA",
@@ -1837,7 +1815,7 @@
       },
       "customApi": {
         "title": "Integración API propia",
-        "description": "Sincronice anuncios con un token de acceso limitado y lotes síncronos de hasta 100 entradas.",
+        "description": "Sincronice anuncios con un token de acceso en lotes de hasta 100 entradas.",
         "cta": "Ver documentación API",
         "badge": "Para desarrolladores",
         "kicker": "API REST · Token de acceso",
@@ -1849,8 +1827,8 @@
       "trademarks": "Shopify es una marca de Shopify Inc. WooCommerce® y sus diseños asociados son marcas de Automattic Inc. WordPress es una marca de la WordPress Foundation."
     },
     "howEasy": {
-      "title": "La admisión es selectiva. <em>La conexión, no.</em>",
-      "subtitle": "Admitimos comerciantes y casas de subastas solicitud por solicitud, según los criterios siguientes. Una vez admitido, si usas Shopify o WooCommerce, conectas tu tienda sin código.",
+      "title": "Cualquiera puede solicitarlo. <em>No todos entran.</em>",
+      "subtitle": "Solo admitimos comerciantes y casas de subastas tras una evaluación cuidadosa, según los criterios siguientes. Una vez admitido, conectas tu tienda sin código con la integración de Shopify o WooCommerce, o mediante nuestra API REST.",
       "steps": {
         "connect": {
           "title": "Conecta",
@@ -1878,7 +1856,7 @@
           },
           "descriptions": {
             "title": "Descripciones cuidadas",
-            "description": "La atribución, la datación y el estado se describen con cuidado, para que los coleccionistas puedan valorar una pieza antes de consultar."
+            "description": "La atribución, la datación y el estado se describen con cuidado, para que los coleccionistas puedan valorar una pieza."
           },
           "business": {
             "title": "Un negocio propio",
@@ -1904,7 +1882,7 @@
         },
         "technical": {
           "question": "¿Necesito conocimientos técnicos?",
-          "answer": "No. Para WooCommerce y Shopify basta un clic para instalar. Nuestra extensión hace el resto. Solo la integración con API a medida requiere algo de experiencia técnica."
+          "answer": "No. Para WooCommerce y Shopify basta un clic para instalar. Nuestra integración hace el resto. Solo la integración con API a medida requiere algo de experiencia técnica."
         },
         "exclusivity": {
           "question": "¿Tengo que vender en exclusiva con Aura Historia?",
@@ -1924,7 +1902,7 @@
         },
         "admission": {
           "question": "¿Quién es admitido?",
-          "answer": "Comerciantes, casas de subastas y plataformas que venden arte, antigüedades, objetos de diseño o coleccionables de interés histórico, describen sus piezas con cuidado y venden a través de su propia web. Un miembro de nuestro equipo evalúa cada solicitud de forma individual, y no todas se aceptan."
+          "answer": "Comerciantes, casas de subastas y plataformas que venden arte, antigüedades, objetos de diseño o coleccionables de interés histórico, describen sus piezas con cuidado y venden a través de su propia web."
         },
         "review": {
           "question": "¿Cuánto tarda la evaluación?",
@@ -1944,7 +1922,7 @@
     "customIntegrationPage": {
       "hero": {
         "title": "Conecte su tienda con <em>nuestra API.</em>",
-        "subtitle": "Envíe lotes de anuncios para un proveedor al que tenga acceso. Los lotes asíncronos, la vía recomendada, se aceptan al instante y los procesamos nosotros; los lotes síncronos devuelven los resultados de escritura completados.",
+        "subtitle": "Envíe lotes de anuncios para su tienda, de forma asíncrona o síncrona. Recomendamos los lotes asíncronos: se aceptan al instante y los procesamos nosotros en segundo plano.",
         "primaryCta": "Gestionar tokens de acceso",
         "secondaryCta": "Abrir documentación API",
         "breadcrumb": "Programa de socios",
@@ -1953,7 +1931,7 @@
       },
       "concept": {
         "title": "Dos formas de <em>enviar un lote.</em>",
-        "description": "Ambos modos aceptan los mismos lotes de anuncios para el mismo proveedor: hasta 100 entradas, POST para crear, PATCH para actualizar, PUT para upsert y DELETE para retirar. Se diferencian en lo que confirma la respuesta; el modo asíncrono es la opción recomendada.",
+        "description": "Ambos modos aceptan los mismos lotes de anuncios para el mismo proveedor: hasta 100 entradas, POST para crear, PATCH para actualizar, PUT para upsert y DELETE para eliminar.",
         "flowLabel": "Flujo habitual",
         "flow": {
           "send": "Envíe hasta 100 entradas",
@@ -1967,25 +1945,25 @@
         "eyebrow": "Cómo funcionan los lotes",
         "flowCaption": "Dos modos",
         "choose": {
-          "async": "Envíe el lote y siga adelante: las entradas aceptadas las procesamos nosotros, sin nada que consultar ni confirmar.",
+          "async": "Elija este modo si su sistema solo debe enviar lotes: procesamos por usted las entradas aceptadas, sin nada que consultar ni comprobar después.",
           "sync": "Elíjalo cuando su sistema necesite el resultado de escritura de cada entrada antes de continuar."
         }
       },
       "summary": {
         "title": "Lo que necesita para el primer lote",
-        "subtitle": "Con estos elementos basta para enviar un primer lote fácil de comprobar en cualquiera de los dos modos.",
+        "subtitle": "Con estos elementos basta para enviar un primer lote en cualquiera de los dos modos.",
         "items": {
           "accessToken": {
             "title": "Un token de acceso con permisos limitados",
-            "description": "Use product-listings:write con un acceso vigente al proveedor de destino; ambos modos lo aceptan. Guarde las credenciales en su entorno de servidor."
+            "description": "Use un token de acceso con product-listings:write; ambos modos lo aceptan. Guarde las credenciales de forma segura en su entorno de servidor."
           },
           "listingSourceId": {
             "title": "ID del proveedor (listingSourceId)",
-            "description": "Ambos modos usan el ID canónico del proveedor en la ruta de la solicitud y su propio sourceListingId para cada anuncio."
+            "description": "Ambos modos usan el listingSourceId canónico del proveedor (el ID que le asignamos) en la ruta y su propio sourceListingId (el ID que tiene un anuncio en la tienda de su web) para cada anuncio."
           },
           "listingBatch": {
-            "title": "Un lote pequeño de anuncios",
-            "description": "Empiece con pocas entradas y revise la respuesta. Cada método, en ambos modos, admite como máximo 100 entradas y permite []."
+            "title": "Un lote de anuncios",
+            "description": "Empiece con pocas entradas y revise la respuesta. Cada método, en ambos modos, admite como máximo 100 entradas."
           },
           "idempotencyKey": {
             "title": "Una clave de idempotencia",
@@ -1997,15 +1975,15 @@
       },
       "guide": {
         "title": "Del token de acceso al <em>primer lote de anuncios.</em>",
-        "subtitle": "Un flujo práctico para conectar un sistema de tienda propio con Aura Historia, en cualquiera de los dos modos.",
+        "subtitle": "Cómo conectar su propio sistema de tienda con Aura Historia en cualquiera de los dos modos.",
         "stepLabel": "Paso {{number}}",
         "endpointLabel": "Endpoints relevantes",
         "focusLabel": "Qué revisar",
         "steps": {
           "selectSource": {
             "title": "Seleccionar un proveedor accesible",
-            "description": "Seleccione para esta integración un proveedor al que tenga acceso actualmente. El acceso no acredita la propiedad ni el permiso para modificar los datos del proveedor.",
-            "focus": "Use el ID canónico del proveedor para la integración; ambos modos usan el mismo.",
+            "description": "Seleccione para esta integración un proveedor al que tenga acceso actualmente.",
+            "focus": "Use el listingSourceId canónico del proveedor para la integración; ambos modos usan el mismo.",
             "signInCta": "Iniciar sesión y comprobar el acceso al proveedor",
             "loadError": "No se pudo verificar el acceso al proveedor.",
             "retryCta": "Intentar de nuevo",
@@ -2015,10 +1993,10 @@
             "signInHint": "Inicie sesión para ver los proveedores a los que tiene acceso su cuenta."
           },
           "requestKey": {
-            "title": "Crea un token de acceso de usuario",
-            "description": "Cree un token de acceso de usuario con product-listings:write para una cuenta con acceso vigente al proveedor de destino. El mismo token sirve para ambos modos.",
+            "title": "Crea un token de acceso",
+            "description": "Cree un token de acceso con product-listings:write. El mismo token sirve para ambos modos.",
             "focus": "Copia el token inmediatamente: solo se muestra una vez. Guárdalo de forma segura y envíalo como token Bearer en cada solicitud a la API.",
-            "cta": "Crear token de acceso de usuario",
+            "cta": "Crear token de acceso",
             "defaultTokenName": "Sincronización de productos por API propia",
             "summary": {
               "name": "Nombre",
@@ -2029,7 +2007,7 @@
           },
           "preparePayload": {
             "title": "Prepara y envía tu primera solicitud de productos",
-            "description": "El modo asíncrono está seleccionado; cambie a síncrono si necesita los resultados de escritura en la respuesta. La URL usa el listingSourceId del proveedor seleccionado. Sustituya YOUR_USER_ACCESS_TOKEN en su servidor, en asíncrono también YOUR_BATCH_KEY, y envíe el lote de ejemplo con POST.",
+            "description": "El modo asíncrono está seleccionado por defecto; cambie a síncrono si prefiere que sus anuncios se procesen directamente. La URL usa el listingSourceId del proveedor seleccionado. Sustituya YOUR_USER_ACCESS_TOKEN en su servidor, en asíncrono también YOUR_BATCH_KEY, y envíe el lote de ejemplo con POST.",
             "focus": "Asíncrono: compruebe HTTP 202, acceptedCount y failures; después procesamos nosotros las entradas aceptadas. Síncrono: compruebe HTTP 200 y el array de errores.",
             "copy": "Copiar",
             "copied": "Copiado",
@@ -2041,8 +2019,8 @@
           },
           "verifyResults": {
             "title": "Lea el resultado de su modo",
-            "description": "Asíncrono: acceptedCount más failures equivale a las entradas enviadas, cada error en su índice original; las entradas aceptadas no requieren seguimiento. Síncrono: [] indica que todas las entradas se completaron; con éxito parcial solo se nombran las entradas fallidas; un lote totalmente fallido devuelve una respuesta de problema.",
-            "focus": "Guarde las respuestas de forma segura. Reenvíe sin cambios y con la misma clave un lote asíncrono incierto; reenvíe solo los errores síncronos que puedan corregirse.",
+            "description": "Asíncrono: acceptedCount más failures equivale al número de entradas enviadas, cada error en el índice original de su anuncio. Síncrono: [] indica que todas las entradas se procesaron; con éxito parcial solo se nombran las entradas fallidas; un lote totalmente fallido devuelve una respuesta de problema.",
+            "focus": "En caso de duda, reenvíe sin cambios y con la misma clave un lote asíncrono; reenvíe solo los errores síncronos que puedan corregirse.",
             "outcomes": {
               "allWritten": "Todo escrito",
               "partial": "Parcial",
@@ -2061,49 +2039,15 @@
       },
       "endpoints": {
         "title": "Referencia de la <em>API de productos para socios.</em>",
-        "subtitle": "Las reglas de cada método en ambos modos y, después, la referencia OpenAPI integrada de los endpoints de lotes asíncronos y síncronos, los perfiles de envío y la entrega de cada anuncio.",
+        "subtitle": "La referencia OpenAPI integrada de los endpoints de lotes asíncronos y síncronos, los perfiles de envío y la entrega de cada anuncio.",
         "embedTitle": "Referencia de la API de productos partner",
         "eyebrow": "Referencia",
         "frameLabel": "OpenAPI · Productos de socios",
         "fullDocs": "Documentación completa"
       },
-      "contract": {
-        "asyncAdmission": {
-          "title": "Resultados de aceptación",
-          "description": "POST, PATCH, PUT y DELETE en /product-listings/async aceptan las mismas entradas, maxItems 100. HTTP 202 indica que se confirmó la aceptación de al menos una entrada, o que el lote estaba vacío; después procesamos nosotros las entradas aceptadas, sin nada que consultar. El informe es { submissionId, acceptedCount, failures }: acceptedCount más failures equivale a las entradas enviadas, y cada error incluye index, error, retryable y, cuando puede devolverse con seguridad, sourceListingId. Si no se acepta nada: 503 para envíos no confirmados, reintentables o bloqueados; si no, 500 para errores internos; 413 cuando solo falla el tamaño; en otro caso, 400. La existencia del anuncio, las subastas y la autorización del proveedor se comprueban durante el procesamiento."
-        },
-        "asyncIdempotency": {
-          "title": "Idempotencia y reintentos",
-          "description": "Envíe una sola cabecera Idempotency-Key: de 1 a 128 caracteres ASCII visibles, sin comas. Sin ella, se genera una clave y se devuelve en el informe; si esa respuesta se pierde, la clave no se puede recuperar. Tras una respuesta perdida o incierta, reenvíe exactamente el mismo lote, sin cambios y en el mismo orden, con la misma clave, incluidas las entradas rechazadas. retryable marca los errores en los que procede ese reenvío (ENQUEUE_UNCONFIRMED puede estar ya en cola); los errores de validación y de tamaño no son reintentables. Corrija las entradas no válidas en una solicitud nueva con una clave nueva, sin las entradas aceptadas ni las inciertas. submissionId solo sirve para correlacionar. Para consultar los anuncios usted mismo, use GET en /product-listings; los tokens delegados también necesitan product-listings:read."
-        },
-        "syncOutcomes": {
-          "description": "POST, PATCH, PUT y DELETE en /product-listings: maxItems 100; [] devuelve HTTP 200 con []. Cada entrada se ejecuta en su propia transacción. Con éxito parcial, HTTP 200 devuelve solo errores como { listingSourceId, sourceListingId, error }. Si todas las entradas de un lote no vacío fallan, el primer error se devuelve como application/problem+json. No repita las entradas correctas.",
-          "title": "Resultados de escrituras completadas"
-        },
-        "create": {
-          "title": "Campos de creación y precios",
-          "description": "POST requiere sourceListingId, url e images; incluya title y description localizados cuando estén disponibles (el contrato actual permite omisión o null). No se admiten campos de vendedor ni dirección. availability puede ser null. El precio es { type: MONETARY, currency: EUR, amount: 420000 } en unidades monetarias menores, un rango { type: RANGE, currency: EUR, min: 100000, max: 150000 } cuyo min es menor que max, o { type: ON_REQUEST }; null no registra precio."
-        },
-        "patch": {
-          "title": "Conservar o borrar",
-          "description": "Los campos omitidos conservan los valores existentes. null borra title, description, availability, price y cada estimación de precio. url: null, images: null y auction: null son inválidos (400 BAD_BODY_VALUE). images: [] borra las imágenes. Se valida el contrato del lote completo antes de iniciar las transacciones."
-        },
-        "put": {
-          "title": "Semántica de inserción o actualización",
-          "description": "En anuncios existentes, omita title, description, availability o precios para conservar, envíe null para borrar o un valor para establecer. Omita images para conservar, [] para borrar o un array para reemplazar; null es inválido. Omitir url o enviar null conserva la URL; un valor la reemplaza. Los nuevos anuncios requieren sourceListingId, url e images; title, description, availability y precios omitidos/null no registran valor."
-        },
-        "auction": {
-          "title": "Pertenencia a subasta y horarios del lote",
-          "description": "Omitir auction conserva su contexto; auction: null es inválido. Dentro de auction, auctionId debe identificar una subasta existente del mismo proveedor: omitir conserva la pertenencia, null la borra y un ID la establece. Para lotNumber, cataloguePosition y cada campo temporal (biddingOpens, scheduledCloses, reportedClosedAt), omita para conservar, null para borrar o un valor para establecer. Los tiempos son instantes RFC3339."
-        },
-        "withdrawal": {
-          "title": "Retirada por lotes y restauración",
-          "description": "DELETE acepta un array de { sourceListingId } en cualquiera de las dos rutas. Retira anuncios, algo reversible, y conserva su historial; PUT restaura un anuncio retirado antes de aplicar los datos actuales. Lea el resultado según su modo: el informe de aceptación en asíncrono, las entradas fallidas en síncrono."
-        }
-      },
       "modes": {
         "recommended": "Recomendado",
-        "endpoint": "Endpoint · POST · PATCH · PUT · DELETE",
+        "endpoint": "POST · PATCH · PUT · DELETE",
         "rows": {
           "response": "La respuesta",
           "failures": "Si fallan entradas",
@@ -2113,27 +2057,27 @@
         "async": {
           "label": "Asíncrono",
           "status": "Aceptado",
-          "title": "Aceptado ahora, <em>procesado por nosotros.</em>",
+          "title": "Respuesta directa",
           "response": "HTTP 202 devuelve un informe de aceptación: <code>submissionId</code>, <code>acceptedCount</code> y un error por cada entrada cuya aceptación no se confirmó.",
-          "failures": "Las entradas aceptadas siguen adelante. La existencia del anuncio, las subastas y la autorización del proveedor se comprueban durante el procesamiento, no en la respuesta. Si no se acepta nada, 400, 413, 500 o 503 devuelven el mismo informe.",
+          "failures": "Las entradas aceptadas se procesan de forma asíncrona en segundo plano. Por eso, todas las invariantes se comprueban durante el procesamiento y no aparecen en la respuesta. Si se acepta al menos un anuncio, respondemos con HTTP 202. Si no se acepta ninguno, respondemos con HTTP 400, 413, 500 o 503 y el mismo informe.",
           "retry": "Tras una respuesta perdida o incierta, reenvíe el lote sin cambios con la misma Idempotency-Key. Corrija las entradas no válidas en un lote nuevo con una clave nueva.",
           "afterwards": "Nada que consultar: una vez aceptada, la entrada queda en nuestras manos y la procesamos nosotros. Si aun así quiere comprobarlo, lea los anuncios con GET; los tokens delegados también necesitan <code>product-listings:read</code>."
         },
         "sync": {
           "label": "Síncrono",
           "status": "Completado",
-          "title": "Escrituras completadas, <em>en la respuesta.</em>",
+          "title": "Procesamiento directo",
           "response": "HTTP 200 enumera solo las entradas fallidas; [] indica que todas se completaron, incluso en un lote vacío.",
-          "failures": "Cada entrada tiene su propia transacción, así que las escrituras completadas se conservan. Si fallan todas las entradas, se devuelve en su lugar una respuesta de problema.",
+          "failures": "Cada entrada tiene su propia transacción, así que las escrituras completadas se conservan y los errores se enumeran en la respuesta. Si fallan todas las entradas, recibe una respuesta de problema.",
           "retry": "Corrija y reenvíe solo las entradas fallidas.",
-          "afterwards": "La visibilidad en búsquedas llega por separado; una escritura completada aún no aparece en la búsqueda."
+          "afterwards": "Como sus anuncios se comprueban primero en segundo plano, aparecen en la búsqueda con un breve retraso. Cada anuncio, sin embargo, está disponible de inmediato."
         }
       }
     },
     "ownership": {
       "eyebrow": "Lo que sigue siendo tuyo",
       "title": "Nosotros traemos a los coleccionistas. <em>Tu tienda sigue siendo tuya.</em>",
-      "subtitle": "Aura Historia aporta visibilidad y tráfico. No se interpone entre tú y tus compradores.",
+      "subtitle": "Aura Historia te ayuda con la visibilidad y con posibles compradores. No se interpone entre tú y tus compradores.",
       "items": {
         "customers": {
           "label": "Relación con el cliente",
@@ -2158,12 +2102,12 @@
         "data": {
           "label": "Datos de producto",
           "value": "Solo datos públicos",
-          "detail": "Sincronizamos la información de producto visible públicamente para que se pueda encontrar. Tú mantienes el control total."
+          "detail": "Sincronizamos la información de producto visible públicamente para que sea más fácil de encontrar. Puedes eliminarla en cualquier momento."
         },
         "partnership": {
           "label": "Partnership",
           "value": "Termínala cuando quieras",
-          "detail": "Sin preaviso ni justificación. Si lo pides, retiramos tus productos de inmediato."
+          "detail": "Sin preaviso ni justificación. Si lo pides, retiramos todos tus productos de inmediato."
         }
       }
     }
@@ -3177,7 +3121,7 @@
       "description": "Le escribimos cuando haya nuevos objetos que coincidan.",
       "criteriaLabel": "Criterios guardados",
       "queryCriterion": "«{{query}}»",
-      "aiDescription": "Descripción con IA",
+      "aiDescription": "Instrucciones de búsqueda detalladas",
       "optional": "(opcional)",
       "ultimateBadge": "Ultimate",
       "restrictedEyebrow": "Pro y Ultimate",
@@ -8162,7 +8106,7 @@
       "translationMeta": "Búsquedas guardadas activas",
       "translationPending": "esperan una intención en inglés",
       "translationFailed": "fallidas desde la última edición",
-      "translationNote": "Las búsquedas con texto o con una descripción ampliada necesitan una intención en inglés antes de encontrar coincidencias. Las fallidas se reintentan cuando el usuario edita la búsqueda.",
+      "translationNote": "Las búsquedas con texto o con instrucciones de búsqueda detalladas necesitan una intención en inglés antes de encontrar coincidencias. Las fallidas se reintentan cuando el usuario edita la búsqueda.",
       "perUser": "Búsquedas guardadas activas por usuario",
       "perUserRow": "Búsquedas guardadas",
       "quotaNote": "Usuarios cuyas búsquedas guardadas activas alcanzan el límite de su plan.",
@@ -8171,7 +8115,7 @@
       "criteriaNote": "Una búsqueda guardada cuenta una vez por cada criterio que usa. Una lista vacía o un rango sin límites no cuenta como usado.",
       "criteriaKeys": {
         "text": "Texto de búsqueda",
-        "enhancedDescription": "Descripción ampliada",
+        "enhancedDescription": "Instrucciones de búsqueda detalladas",
         "price": "Precio",
         "availability": "Disponibilidad",
         "geography": "Ubicación",
@@ -8497,5 +8441,202 @@
     "accessEndedHeading": "Ya no puede <em>gestionar estas ubicaciones.</em>",
     "accessEndedDescription": "Su acceso ha terminado o la organización ya no está disponible. Las ubicaciones mostradas antes se han retirado de esta página.",
     "backToOrganizations": "Volver a sus organizaciones"
+  },
+  "providerDirectory": {
+    "coverageMap": {
+      "areaLabel": "Zona del mapa",
+      "areas": {
+        "world": "Mundo",
+        "europe": "Europa",
+        "northAmerica": "América del Norte",
+        "southAmerica": "América del Sur",
+        "asia": "Asia",
+        "africa": "África",
+        "oceania": "Oceanía"
+      },
+      "asOf": "Actualizado: {{date}}",
+      "counts": {
+        "DEALER_one": "{{value}} comerciante",
+        "DEALER_other": "{{value}} comerciantes",
+        "AUCTION_HOUSE_one": "{{value}} casa de subastas",
+        "AUCTION_HOUSE_other": "{{value}} casas de subastas",
+        "countries_one": "{{value}} país",
+        "countries_other": "{{value}} países"
+      },
+      "mapLabel": {
+        "DEALER": "Comerciantes por país: {{sources}} en {{countries}}",
+        "AUCTION_HOUSE": "Casas de subastas por país: {{sources}} en {{countries}}"
+      },
+      "mapLabelNone": {
+        "DEALER": "Comerciantes por país: aún ninguno cubierto",
+        "AUCTION_HOUSE": "Casas de subastas por país: aún ninguna cubierta"
+      },
+      "mapLabelEmpty": "Mapa del mundo de los países que cubre Aura Historia",
+      "countryLabel": {
+        "covered": {
+          "DEALER": "{{country}}: {{sources}} de unos {{estimated}} estimados",
+          "AUCTION_HOUSE": "{{country}}: {{sources}} de unas {{estimated}} estimadas"
+        },
+        "noEstimate": "{{country}}: {{sources}}, aún sin estimación",
+        "notCovered": "{{country}}: aún no cubierto"
+      },
+      "panel": {
+        "kicker": {
+          "DEALER": "Comerciantes",
+          "AUCTION_HOUSE": "Casas de subastas"
+        },
+        "monitored": {
+          "DEALER": "Comerciantes seguidos",
+          "AUCTION_HOUSE": "Casas de subastas seguidas"
+        },
+        "estimated": {
+          "DEALER": "Elegibles estimados",
+          "AUCTION_HOUSE": "Elegibles estimadas"
+        },
+        "estimateValue": "~{{value}}",
+        "noEstimate": "Aún sin estimación",
+        "show": {
+          "DEALER": "Ver comerciantes en {{country}}",
+          "AUCTION_HOUSE": "Ver casas de subastas en {{country}}"
+        },
+        "notListed": {
+          "DEALER": "Aún no figura ningún comerciante de este país. ¿Conoce alguno que deberíamos añadir?",
+          "AUCTION_HOUSE": "Aún no figura ninguna casa de subastas de este país. ¿Conoce alguna que deberíamos añadir?"
+        },
+        "estimatedEligible": {
+          "DEALER": "Comerciantes elegibles estimados: {{value}}",
+          "AUCTION_HOUSE": "Casas de subastas elegibles estimadas: {{value}}"
+        },
+        "suggest": {
+          "DEALER": "Sugerir un comerciante",
+          "AUCTION_HOUSE": "Sugerir una casa de subastas"
+        },
+        "suggestSubject": {
+          "DEALER": "Sugerencia de comerciante: {{country}}",
+          "AUCTION_HOUSE": "Sugerencia de casa de subastas: {{country}}"
+        },
+        "suggestBody": {
+          "DEALER": "Nombre del comerciante: \nSitio web: ",
+          "AUCTION_HOUSE": "Nombre de la casa de subastas: \nSitio web: "
+        },
+        "typeNotCovered": {
+          "DEALER": "Aura Historia aún no incluye comerciantes.",
+          "AUCTION_HOUSE": "Aura Historia aún no indexa casas de subastas. Hay comerciantes en {{countries}}."
+        }
+      },
+      "legend": {
+        "label": "Leyenda",
+        "notCovered": "Aún no cubierto",
+        "share": {
+          "DEALER": "Proporción de comerciantes estimados",
+          "AUCTION_HOUSE": "Proporción de casas de subastas estimadas"
+        },
+        "low": "Baja",
+        "full": "Completa",
+        "noEstimate": "Aún sin estimación"
+      },
+      "footnote": {
+        "DEALER": "Solo se cuentan los comerciantes cuyos anuncios seguimos actualmente",
+        "AUCTION_HOUSE": "Solo se cuentan las casas de subastas cuyos anuncios seguimos actualmente"
+      }
+    },
+    "page": {
+      "eyebrow": "Directorio de proveedores",
+      "title": "Cada proveedor que consultamos, <em>país por país.</em>",
+      "lead": "Aura Historia sigue el catálogo en línea, en constante crecimiento, de {{dealers}} en {{countries}}. Añadimos continuamente más países y proveedores.",
+      "leadFallback": "Aura Historia sigue el catálogo en línea de comerciantes país por país.",
+      "dealersCount_one": "{{value}} comerciante",
+      "dealersCount_other": "{{value}} comerciantes",
+      "figures": {
+        "dealers": "Comerciantes seguidos",
+        "dealersShort": "Seguidos",
+        "countries": "Países",
+        "auctionHouses": "Casas de subastas seguidas",
+        "auctionHousesNone": "Casas de subastas · aún no incluidas",
+        "auctionHousesShort": "Casas de subastas"
+      },
+      "asOf": "Cifras a fecha de {{date}}. Se cuentan los comerciantes que sigue Aura Historia, también los que ahora no tienen objetos en línea, por lo que la cifra puede ser mayor que la de comerciantes con objetos indexados en la página de inicio.",
+      "map": {
+        "title": "Dónde <em>buscamos.</em>",
+        "intro": "Abajo, cada país se colorea según cuántos de sus comerciantes elegibles estimados seguimos. Señale un país para ver más información.",
+        "typeLabel": "Tipo de proveedor",
+        "types": {
+          "DEALER": "Comerciantes",
+          "AUCTION_HOUSE": "Casas de subastas"
+        },
+        "typeNotCovered": {
+          "DEALER": {
+            "title": "Aún no se incluyen comerciantes.",
+            "text": "Este mapa los mostrará a medida que se añadan."
+          },
+          "AUCTION_HOUSE": {
+            "title": "Aún no se incluyen casas de subastas.",
+            "text": "Aura Historia indexa hoy comerciantes. Las casas de subastas y sus catálogos llegarán después; este mapa las mostrará a medida que se añadan."
+          }
+        },
+        "showDealers": "Ver comerciantes"
+      },
+      "countries": {
+        "title": {
+          "DEALER": "Comerciantes por <em>país.</em>",
+          "AUCTION_HOUSE": "Casas de subastas por <em>país.</em>"
+        },
+        "meta": {
+          "DEALER": "{{countries}} · primero los que tienen más comerciantes · con nuestra estimación de comerciantes elegibles",
+          "AUCTION_HOUSE": "{{countries}} · primero los que tienen más casas de subastas · con nuestra estimación de casas de subastas elegibles"
+        },
+        "count_one": "{{value}} país",
+        "count_other": "{{value}} países",
+        "estimate": "~{{value}} est.",
+        "noEstimate": "Sin estimación",
+        "showAll_one": "Ver los {{value}} países",
+        "showAll_other": "Ver los {{value}} países",
+        "note": {
+          "DEALER": "Solo figuran los comerciantes cuyos anuncios seguimos actualmente. Cada uno cuenta una vez, en el país donde está ubicado.",
+          "AUCTION_HOUSE": "Solo figuran las casas de subastas cuyos anuncios seguimos actualmente. Cada una cuenta una vez, en el país donde está ubicada."
+        },
+        "error": {
+          "title": "No se pudieron cargar las <em>cifras.</em>",
+          "text": "Vuelva a intentarlo en un momento. Más abajo puede seguir buscando comerciantes por nombre."
+        }
+      },
+      "find": {
+        "title": "Buscar un <em>comerciante.</em>",
+        "intro": "Busque por nombre para comprobar si un comerciante figura en el directorio. Cada comerciante tiene su propia página con sus objetos.",
+        "nameLabel": "Nombre del comerciante",
+        "namePlaceholder": "Por ejemplo, Galerie Meyer",
+        "countryLabel": "País",
+        "allCountries": "Todos los países",
+        "location": "{{region}}, {{country}}",
+        "results_one": "{{value}} comerciante encontrado",
+        "results_other": "{{value}} comerciantes encontrados",
+        "showMore": "Ver más comerciantes",
+        "nextPageError": "No se pudieron cargar los siguientes comerciantes. Vuelva a intentarlo.",
+        "fromStart": "Ver los primeros comerciantes",
+        "noMatch": {
+          "title": "Ningún comerciante <em>coincide.</em>",
+          "text": "Ningún nombre de comerciante contiene «{{query}}». Puede que aún no figure.",
+          "textCountry": "Aún no figura ningún comerciante de este país: {{country}}.",
+          "textNameCountry": "Ningún nombre de comerciante contiene «{{query}}» en este país: {{country}}. Puede que aún no figure.",
+          "textNone": "Aquí aún no figura ningún comerciante.",
+          "action": "Sugerir este comerciante"
+        },
+        "error": {
+          "title": "No se pudo cargar el <em>directorio.</em>",
+          "text": "Vuelva a intentarlo en un momento."
+        }
+      },
+      "missing": {
+        "title": "¿Falta algún <em>comerciante?</em>",
+        "text": "Aún no figuran todos los comerciantes. Indíquenos uno cuyos objetos le gustaría encontrar aquí, o solicite ser socio si se trata de su propio negocio.",
+        "suggest": "Sugerir un comerciante",
+        "apply": "Solicitar ser socio",
+        "writeTo": "O escriba a {{email}}"
+      },
+      "suggestion": {
+        "subject": "Sugerencia de comerciante",
+        "body": "Nombre del comerciante: {{name}}\nSitio web: \nPaís: {{country}}"
+      }
+    }
   }
 }

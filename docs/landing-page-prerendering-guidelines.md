@@ -16,7 +16,7 @@ Public landing pages may be prerendered, with these exceptions.
 
 ## Public Listing-Source Discovery
 
-- Keep `/$lng/search/shops` out of static prerendering: its source results are fetched from the public search endpoint and can change independently of a deployment.
+- `/$lng/search/shops` only redirects (301) to the provider directory, `/$lng/providers`, keeping `q`; the directory is server-rendered on every request, never prerendered.
 - Keep `/$lng/shops/$shopSlugId` as request-time SSR with the exact public slug lookup. The source set is dynamic and the public API does not provide a build-time sitemap feed.
 - Keep those dynamic profiles out of the static sitemap until a public source sitemap is available. Never enumerate sources through admin search to build public pages.
 - Do not render source totals, dealer or auction classifications, partner status, addresses, or private operator details; they are absent from the public source contract.

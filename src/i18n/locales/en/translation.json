@@ -71,9 +71,9 @@
       "title": "Terms & Conditions | Aura Historia",
       "description": "Terms and conditions for using Aura Historia, including information on paid services and payment processing."
     },
-    "searchShops": {
-      "title": "Search Shops | Aura Historia",
-      "description": "Search and discover trusted shops, auction houses, and dealers on Aura Historia."
+    "providers": {
+      "title": "Provider directory: dealers by country | Aura Historia",
+      "description": "Every dealer Aura Historia monitors, country by country: the coverage map, the dealers in each country and a search by name."
     },
     "searchFilters": {
       "title": "My Search Filters | Aura Historia"
@@ -218,13 +218,12 @@
     "closeMenu": "Close menu",
     "menu": "Menu",
     "searchLabel": "Search the global market",
-    "searchPlaceholder": "Search objects or providers — era, maker, style…",
+    "searchPlaceholder": "Search objects — era, maker, style…",
     "searchSubmit": "Search",
     "language": "Language",
     "currency": "Currency",
     "preferences": "Language, currency and units",
-    "searchPlaceholderShort": "Search objects or providers",
-    "searchProvidersPlaceholder": "Search providers by name"
+    "searchPlaceholderShort": "Search objects"
   },
   "footer": {
     "about": "About Us",
@@ -258,6 +257,7 @@
     "tagline": "The global art and antiques market, in a single search.",
     "socialNavigation": "Social media",
     "aiAgents": "AI agents",
+    "providerDirectory": "Provider directory",
     "press": "Press & Brand"
   },
   "aboutPage": {
@@ -336,7 +336,7 @@
           "title": "The sale stays with the seller",
           "figure": "0%",
           "figureLabel": "Commission on partner sales",
-          "description": "Purchases happen on the seller’s own website; we never handle the sale. Partner shops pay no set-up, listing or sales fees, whereas a marketplace such as Catawiki charges sellers a 12.5% success fee plus a fixed amount per sale.",
+          "description": "Purchases happen on the seller’s own website; we never handle the sale. Partners pay no set-up, listing or sales fees, whereas a marketplace such as Catawiki charges sellers a 12.5% success fee plus a fixed amount per sale.",
           "source": "Source: Catawiki seller help centre"
         }
       }
@@ -361,7 +361,7 @@
             "dealers": "Art and antiques dealers and galleries sourcing stock and following asking prices",
             "auctionHouses": "Auction-house specialists and cataloguers checking comparable offers",
             "researchers": "Market researchers and analysts following prices and availability over time",
-            "partners": "Dealers and auction houses that list their inventory as partner shops"
+            "partners": "Dealers and auction houses that list their inventory as partners"
           }
         }
       }
@@ -727,8 +727,7 @@
     "messages": {
       "error": {
         "description": "The search results could not be loaded. Please try again later.",
-        "headline": "Error loading <em>results.</em>",
-        "retry": "Try again"
+        "headline": "Error loading <em>results.</em>"
       },
       "noResults": {
         "description": "Try adjusting your search term or filters.",
@@ -766,11 +765,6 @@
     "totalObjects_one": "{{formattedCount}} object",
     "totalObjects_other": "{{formattedCount}} objects",
     "liveFiltersHint": "Filters apply as you change them",
-    "type": {
-      "label": "Search type",
-      "objects": "Objects",
-      "providers": "Providers"
-    },
     "activeFilters": "Active filters",
     "chip": {
       "price": "Price",
@@ -791,25 +785,9 @@
     "saveSearch": "Save search",
     "scrollToTop": "Back to top",
     "providers": {
-      "resultsAll": "All <em>providers</em>",
-      "hint": "Dealers, galleries and auction houses, matched by name",
-      "filterNote": "Providers are found by name. Filters for era, price, condition or provider apply to objects.",
-      "searchObjectsFor": "Search objects for “{{query}}”",
-      "browseObjects": "Browse all objects",
-      "showAll": "Show all providers",
       "viewProvider": "View provider",
       "website": "Website",
-      "websiteOf": "Visit the website of {{shop}} (opens in a new tab)",
-      "loading": "Loading providers",
-      "loadingMore": "Loading more providers…",
-      "allLoaded": "You have seen every provider.",
-      "allLoadedForQuery": "You have seen every provider matching “{{query}}”.",
-      "loadMoreError": "More providers could not be loaded.",
-      "noResults": {
-        "headline": "No providers <em>found.</em>",
-        "description": "No provider name contains “{{query}}”. Check the spelling, or search the objects themselves.",
-        "descriptionAll": "There are no providers to show right now."
-      }
+      "websiteOf": "Visit the website of {{shop}} (opens in a new tab)"
     },
     "ranking": {
       "trigger": "How results are ordered",
@@ -1308,19 +1286,19 @@
       "title": "From curiosity to <em>considered acquisition.</em>",
       "step1": {
         "title": "Describe the object",
-        "description": "Search by era, style, category, artist, region, or simply by an idea — in the language that feels natural to you."
+        "description": "Search by era, style, category, artist, region, or simply by an idea — in your own language."
       },
       "step2": {
-        "title": "Read the market",
-        "description": "Compare current offers from dealers, auction houses, and marketplaces in one calm, curated view."
+        "title": "Search the market",
+        "description": "Compare offers from dealers, auction houses, and marketplaces in one clear view."
       },
       "step3": {
-        "title": "Keep watch",
+        "title": "Watch objects & save searches",
         "description": "Add promising objects to your private watchlist and create search alerts for future matches."
       },
       "step4": {
         "title": "Act in time",
-        "description": "We surface price and status changes plus new matching objects — you open the source directly and decide there whether to buy, bid, or enquire."
+        "description": "We surface price and status changes plus new matching objects — you open the listing on the seller’s site and decide there whether to buy or bid."
       },
       "eyebrow": "IV — How it works"
     },
@@ -1348,7 +1326,7 @@
         },
         "directPurchase": {
           "question": "Can I buy directly through Aura Historia?",
-          "answer": "Purchases take place with the original seller. Aura Historia takes you to the source listing so you can verify price, availability, shipping, condition, and payment terms directly before you buy or bid."
+          "answer": "Purchases take place with the original seller. Aura Historia takes you to the source listing so you can verify price, availability, shipping, condition, and payment terms directly with the seller before you buy or bid."
         },
         "priceAlerts": {
           "question": "What can I monitor?",
@@ -1438,7 +1416,7 @@
     },
     "hero": {
       "title": "The world's art and antiques market, <em>in a single search.</em>",
-      "lead": "Aura Historia indexes dealers, auction houses and specialist sellers worldwide — so collectors, decorators and the trade find the right piece before it disappears into another silo.",
+      "lead": "Aura Historia indexes and partners with dealers, auction houses and specialist sellers worldwide so you find the right piece before someone else buys it.",
       "searchLabel": "Search the global market",
       "searchSubmit": "Search the market",
       "stats": {
@@ -1470,7 +1448,7 @@
     "opportunity": {
       "eyebrow": "II — The opportunity",
       "title": "A $59.6 billion market, still searched <em>one website at a time.</em>",
-      "body": "Art and antiques moved online. Discovery didn't. Inventory is split across dealer websites, auction calendars, marketplaces and local shops — each with its own language, terms and short window. Aura Historia turns that scattered supply into one calm, legible view.",
+      "body": "Art and antiques are no longer found only in local shops; much of the market is now online. Finding them is another matter. Inventory is split across dealer websites, auction catalogues and marketplaces, each with its own language and terms, and an object is often available only for a short time. Aura Historia brings that scattered supply together in one clear view.",
       "cta": "Search the market",
       "market": {
         "label": "Global art & antiques sales · 2025",
@@ -1503,14 +1481,14 @@
     "platform": {
       "eyebrow": "III — The platform",
       "title": "Built for people who <em>look closer.</em>",
-      "intro": "One disciplined workspace for collectors, decorators and the trade — for a market too large, too local and too fragmented to follow by habit.",
+      "intro": "One place for collectors, decorators and dealers — for a market too large, too local and too fragmented to follow by habit.",
       "moreTools": "More tools · {{count}}",
       "moreToolsLabel": "More platform tools",
       "agent": {
-        "kicker": "Search instructions",
-        "title": "Describe it once. Your search alert keeps watching.",
-        "body": "With Ultimate, add instructions in your own words to a search alert — era, form, scale, condition, budget, intended use. New listings are matched using their text and photos, and we notify you of matches.",
-        "demoLabel": "Example search instructions for a search alert and its two latest matches",
+        "kicker": "Detailed search instructions",
+        "title": "Describe what you’re looking for once, and we watch the market for you.",
+        "body": "Add instructions for our AI agent to a search alert, in your own words: era, form, scale, condition, intended use. Every listing is matched using its text and photos, and we notify you of matches.",
+        "demoLabel": "Example detailed search instructions for a search alert and its two latest matches",
         "review": "Review",
         "examples": {
           "gustavian": {
@@ -1572,7 +1550,7 @@
       "watchlist": {
         "kicker": "Private watchlist",
         "title": "Never lose sight of a find.",
-        "body": "Save discreetly. Return when price, status or availability makes a second look worthwhile.",
+        "body": "Save individual objects to your watchlist and come back when a second look is worthwhile. We notify you when price or availability changes.",
         "demoLabel": "Three saved objects with recent changes: price lowered, relisted, and sold",
         "items": {
           "vanity": "French vanity, c. 1800",
@@ -1588,7 +1566,7 @@
       "timeline": {
         "kicker": "Item timeline",
         "title": "The full commercial life of an object.",
-        "body": "Indexed, auctioned, sold, removed, relisted, repriced — every market event stays visible after the first discovery.",
+        "body": "Indexed, auctioned, sold, removed, relisted, repriced — every market event stays visible after the first discovery. This is especially useful when judging a price.",
         "demoLabel": "A listing timeline: indexed, offered at auction and unsold, relisted by a dealer",
         "events": {
           "indexed": {
@@ -1608,7 +1586,7 @@
       "marketWatch": {
         "kicker": "Market watch",
         "title": "See the market move, not just the listing.",
-        "body": "New objects, price movements and availability changes are tracked continuously — so meaningful opportunities are easier to see, and easier to act on in time.",
+        "body": "New objects, price movements and availability changes are tracked continuously — so relevant listings are easier for you to spot.",
         "demoLabel": "Price history chart showing median asking prices drifting down over twelve months",
         "measure": "Median asking price",
         "period": "12 mo"
@@ -1617,7 +1595,7 @@
     "dealers": {
       "eyebrow": "VI — For dealers & auction houses",
       "title": "Put your inventory where the world's collectors <em>already search.</em>",
-      "body": "Aura Historia doesn't replace your shop — it sends qualified buyers to it. Connect once, and your objects appear in front of collectors searching in their own language.",
+      "body": "Aura Historia doesn’t replace your shop — we send qualified buyers to it. Become a partner, connect your shop, and your objects appear in front of everyone already searching for them.",
       "apply": "Apply for admission",
       "overview": "Partner overview",
       "newTab": "(opens in a new tab)",
@@ -1631,7 +1609,7 @@
           "description": "Sync listings from your WooCommerce store on WordPress."
         },
         "custom": {
-          "title": "Custom integration",
+          "title": "Custom integration via REST API",
           "description": "For auction houses and larger catalogues."
         },
         "dashboard": {
@@ -1672,14 +1650,14 @@
   "partnerProgram": {
     "hero": {
       "title": "A selected circle of dealers and <em>auction houses.</em>",
-      "subtitle": "Aura Historia partners are admitted by review, not by sign-up. We read every application ourselves and admit the specialist dealers and auction houses we are glad to stand beside. Once admitted, you connect your shop in minutes, and buyers continue on your own website.",
+      "subtitle": "Aura Historia partners are admitted only after careful review. We read every application and admit the specialist dealers and auction houses that enrich our platform. Once admitted, you connect your shop in minutes through a ready-made integration or our REST API, while customers continue to buy on your own website.",
       "primaryCta": "Apply for admission",
       "secondaryCta": "How admission works",
       "eyebrow": "Partner program · Admission by review",
       "preview": {
         "caption": "How your pieces appear",
         "sample": "Sample",
-        "badge": "Partner shop",
+        "partnerBadge": "Partner",
         "title": "Harbour scene, oil on canvas",
         "seller": "Your shop",
         "cta": "Go to your shop"
@@ -1700,13 +1678,13 @@
         },
         "review": {
           "value": "By review",
-          "label": "Every application, read by our team"
+          "label": "Every application reviewed by our team"
         }
       }
     },
     "motivation": {
       "title": "Collectors are already searching. <em>Be among those they find.</em>",
-      "subtitle": "Partners are a selected group of dealers and auction houses. Collectors find their pieces in our search and continue to their shops, and we take no commission on what they buy.",
+      "subtitle": "Partners are highlighted as especially trustworthy, which helps potential new customers trust you.",
       "items": {
         "audience": {
           "title": "A global collector community",
@@ -1738,10 +1716,10 @@
     "discovery": {
       "eyebrow": "Search is changing",
       "title": "Be discoverable as search <em>evolves.</em>",
-      "subtitle": "More people now explore products through AI answers and assistants, not only a list of links. Aura Historia is building for these journeys with structured catalogue data and open access for AI tools, so the pieces you list with us can be found in more ways.",
+      "subtitle": "More people now discover products through AI answers and assistants rather than classic search. Aura Historia is building for these journeys with structured catalogue data and open access for AI tools, so the pieces you list with us can be found in more ways.",
       "shift": {
         "label": "From search to agents · The shift in figures",
-        "title": "Discovery is moving from result lists to AI answers and assistants, <em>including for high-value pieces.</em>",
+        "title": "Search and discovery are moving from classic search results to AI answers and assistants, <em>including for high-value pieces.</em>",
         "items": {
           "search": {
             "stage": "Search",
@@ -1788,11 +1766,11 @@
         "items": {
           "aura": {
             "title": "Aura Historia search",
-            "description": "Collectors search dealers and auction houses in many countries at once, in their own language, and get alerts when a new piece matches."
+            "description": "Collectors search dealers and auction houses in their own language and get alerts when a new piece matches what they are looking for."
           },
           "engines": {
             "title": "Search engines",
-            "description": "Each listing gets its own public page with structured product data, open to search engines and their AI features."
+            "description": "Each listing gets its own page with structured product data, open to search engines and their AI features."
           },
           "assistants": {
             "title": "AI assistants and agents",
@@ -1837,7 +1815,7 @@
       },
       "customApi": {
         "title": "Custom API integration",
-        "description": "Synchronize listings with a scoped access token and synchronous batches of up to 100 entries.",
+        "description": "Synchronize listings with an access token in batches of up to 100 entries.",
         "cta": "View API docs",
         "badge": "For developers",
         "kicker": "REST API · Access token",
@@ -1849,8 +1827,8 @@
       "trademarks": "Shopify is a trademark of Shopify Inc. WooCommerce® and its associated designs are trademarks of Automattic Inc. WordPress is a trademark of the WordPress Foundation."
     },
     "howEasy": {
-      "title": "Admission is selective. <em>Connecting is not.</em>",
-      "subtitle": "We admit dealers and auction houses one application at a time, by the standards below. Once you are admitted, a Shopify or WooCommerce shop connects without code.",
+      "title": "Anyone can apply. <em>Not everyone gets in.</em>",
+      "subtitle": "We admit dealers and auction houses only after careful review against the standards below. Once admitted, connect your shop without code through the Shopify or WooCommerce integration, or through our REST API.",
       "steps": {
         "connect": {
           "title": "Connect",
@@ -1878,7 +1856,7 @@
           },
           "descriptions": {
             "title": "Careful descriptions",
-            "description": "Attribution, dating and condition are described with care, so collectors can judge a piece before they enquire."
+            "description": "Attribution, dating and condition are described with care, so collectors can judge a piece."
           },
           "business": {
             "title": "A business of your own",
@@ -1904,7 +1882,7 @@
         },
         "technical": {
           "question": "Do I need technical skills?",
-          "answer": "No. For WooCommerce and Shopify, a single click installs everything. Our extension handles the rest. Only the custom API integration benefits from development experience."
+          "answer": "No. For WooCommerce and Shopify, a single click installs everything. Our integration handles the rest. Only the custom API integration benefits from development experience."
         },
         "exclusivity": {
           "question": "Do I have to sell exclusively through Aura Historia?",
@@ -1924,7 +1902,7 @@
         },
         "admission": {
           "question": "Who is admitted?",
-          "answer": "Dealers, auction houses and platforms that sell art, antiques, design objects or collectibles of historical interest, describe their pieces with care and sell through their own website. A member of our team reviews every application individually, and not every application is accepted."
+          "answer": "Dealers, auction houses and platforms that sell art, antiques, design objects or collectibles of historical interest, describe their pieces with care and sell through their own website."
         },
         "review": {
           "question": "How long does the review take?",
@@ -1937,7 +1915,7 @@
     "customIntegrationPage": {
       "hero": {
         "title": "Connect your shop with <em>our API.</em>",
-        "subtitle": "Send listing batches for a provider you have access to. Asynchronous batches, the recommended way, are admitted at once and processed for you; synchronous batches return completed write results.",
+        "subtitle": "Send listing batches for your shop, either asynchronously or synchronously. We recommend asynchronous batches: they are accepted at once and processed for you in the background.",
         "primaryCta": "Manage access tokens",
         "secondaryCta": "Open API documentation",
         "breadcrumb": "Partner program",
@@ -1946,7 +1924,7 @@
       },
       "concept": {
         "title": "Two ways to <em>send a batch.</em>",
-        "description": "Both modes take the same listing batches for the same provider: up to 100 entries, POST to create, PATCH to update, PUT to upsert and DELETE to withdraw. They differ in what the response confirms; asynchronous is the recommended default.",
+        "description": "Both modes take the same listing batches for the same provider: up to 100 entries, POST to create, PATCH to update, PUT to upsert and DELETE to remove.",
         "flowLabel": "Typical flow",
         "flow": {
           "send": "Send up to 100 entries",
@@ -1960,25 +1938,25 @@
         "eyebrow": "How batches work",
         "flowCaption": "Two modes",
         "choose": {
-          "async": "Send the batch and move on: admitted entries are processed for you, with nothing to poll or confirm.",
+          "async": "Choose this mode if your system should simply send batches: we process admitted entries for you, with nothing to poll or check afterwards.",
           "sync": "Choose it when your system needs each entry's write result before it continues."
         }
       },
       "summary": {
         "title": "What you need for the first batch",
-        "subtitle": "These pieces are enough to send a first, easy-to-check batch in either mode.",
+        "subtitle": "These pieces are enough to send a first batch in either mode.",
         "items": {
           "accessToken": {
             "title": "A scoped access token",
-            "description": "Use product-listings:write with a current grant for the target provider; both modes accept it. Keep credentials in your server environment."
+            "description": "Use an access token with product-listings:write; both modes accept it. Keep credentials secure in your server environment."
           },
           "listingSourceId": {
             "title": "Provider ID (listingSourceId)",
-            "description": "Both modes use the provider's canonical ID in the request path and your own sourceListingId for each listing."
+            "description": "Both modes use the provider’s canonical listingSourceId (the ID we assign to you) in the path, and your own sourceListingId (the ID a listing has in the shop on your website) for each listing."
           },
           "listingBatch": {
-            "title": "A small listing batch",
-            "description": "Start with a few entries and inspect the response. Every method, in both modes, accepts at most 100 entries and allows []."
+            "title": "A listing batch",
+            "description": "Start with a few entries and inspect the response. Every method, in both modes, accepts at most 100 entries."
           },
           "idempotencyKey": {
             "title": "An idempotency key",
@@ -1990,15 +1968,15 @@
       },
       "guide": {
         "title": "From access token to <em>first listing batch.</em>",
-        "subtitle": "A practical setup flow for connecting a custom shop system to Aura Historia, in either mode.",
+        "subtitle": "How to connect your own shop system to Aura Historia, in either mode.",
         "stepLabel": "Step {{number}}",
         "endpointLabel": "Relevant endpoints",
         "focusLabel": "What to check",
         "steps": {
           "selectSource": {
             "title": "Select a provider you can access",
-            "description": "Select a provider you currently have access to for this integration. Access does not establish ownership or permission to edit provider details.",
-            "focus": "Use the provider's canonical ID for the integration; both modes use the same one.",
+            "description": "Select a provider you currently have access to for this integration.",
+            "focus": "Use the provider’s canonical listingSourceId for the integration; both modes use the same one.",
             "signInCta": "Sign in and check provider access",
             "loadError": "Provider access could not be verified.",
             "retryCta": "Try again",
@@ -2008,10 +1986,10 @@
             "signInHint": "Sign in to see the providers your account can access."
           },
           "requestKey": {
-            "title": "Create a user access token",
-            "description": "Create a user access token with product-listings:write for an account currently granted access to the target provider. The same token works for both modes.",
+            "title": "Create an access token",
+            "description": "Create an access token with product-listings:write. The same token works for both modes.",
             "focus": "Copy the token immediately: it is shown only once. Store it securely and send it as a Bearer token with every API request.",
-            "cta": "Create user access token",
+            "cta": "Create access token",
             "defaultTokenName": "Custom API product sync",
             "summary": {
               "name": "Name",
@@ -2022,7 +2000,7 @@
           },
           "preparePayload": {
             "title": "Prepare and send your first product request",
-            "description": "Asynchronous is selected; switch to synchronous if you need write results in the response. The URL uses the selected provider's listingSourceId. Replace YOUR_USER_ACCESS_TOKEN on your server, for async also YOUR_BATCH_KEY, and POST the example batch.",
+            "description": "Asynchronous is selected by default; switch to synchronous if you prefer your listings to be processed directly. The URL uses the selected provider's listingSourceId. Replace YOUR_USER_ACCESS_TOKEN on your server, for async also YOUR_BATCH_KEY, and POST the example batch.",
             "focus": "Asynchronous: check HTTP 202, acceptedCount and failures; admitted entries are then processed for you. Synchronous: check HTTP 200 and the failure array.",
             "copy": "Copy",
             "copied": "Copied",
@@ -2034,8 +2012,8 @@
           },
           "verifyResults": {
             "title": "Read the result for your mode",
-            "description": "Asynchronous: acceptedCount plus failures equals the entries sent, each failure at its original index; admitted entries need no follow-up. Synchronous: [] means every entry completed; a partial result names only failed entries; an all-failure batch returns a problem response.",
-            "focus": "Store responses securely. Resend an uncertain asynchronous batch unchanged under the same key; resend only synchronous failures that can be corrected.",
+            "description": "Asynchronous: acceptedCount plus failures equals the number of entries sent, each failure at its listing’s original index. Synchronous: [] means every entry was processed; a partial result names only failed entries; an all-failure batch returns a problem response.",
+            "focus": "If in doubt, resend an asynchronous batch unchanged under the same key; resend only synchronous failures that can be corrected.",
             "outcomes": {
               "allWritten": "All written",
               "partial": "Partial",
@@ -2054,49 +2032,15 @@
       },
       "endpoints": {
         "title": "Partner product <em>API reference.</em>",
-        "subtitle": "The rules each method follows in both modes, then the embedded OpenAPI reference for the asynchronous and synchronous batch endpoints, shipping profiles and listing delivery.",
+        "subtitle": "The embedded OpenAPI reference for the asynchronous and synchronous batch endpoints, shipping profiles and listing delivery.",
         "embedTitle": "Partner product API reference",
         "eyebrow": "Reference",
         "frameLabel": "OpenAPI · Partner products",
         "fullDocs": "Full docs"
       },
-      "contract": {
-        "asyncAdmission": {
-          "title": "Admission outcomes",
-          "description": "POST, PATCH, PUT and DELETE on /product-listings/async take the same entries, maxItems 100. HTTP 202 means at least one entry was confirmed admitted, or the batch was empty; admitted entries are then processed for you, with nothing to poll. The report is { submissionId, acceptedCount, failures }: acceptedCount plus failures equals the entries sent, and each failure has index, error, retryable and, when safe to echo, sourceListingId. With nothing admitted: 503 for unconfirmed, retryable or blocked sends; otherwise 500 for internal failures; 413 when only size failed; otherwise 400. Listing existence, auctions and provider authority are checked during processing."
-        },
-        "asyncIdempotency": {
-          "title": "Idempotency and retries",
-          "description": "Send one Idempotency-Key header: 1–128 visible ASCII characters, no comma. Without one, a key is generated and echoed on the report; if that response is lost, the key cannot be recovered. After a lost or uncertain response, resend the exact batch, unchanged and in the same order, with the same key, rejected entries included. retryable marks failures where that resend is appropriate (ENQUEUE_UNCONFIRMED may already be queued); validation and size errors are not retryable. Correct invalid entries in a new request with a new key, leaving out admitted and uncertain ones. submissionId is for correlation only. To look at listings yourself, use GET on /product-listings; delegated tokens also need product-listings:read."
-        },
-        "syncOutcomes": {
-          "description": "POST, PATCH, PUT and DELETE on /product-listings: maxItems 100; [] returns HTTP 200 with []. Each entry runs in its own transaction. On partial success, HTTP 200 returns only failures as { listingSourceId, sourceListingId, error }. If every non-empty entry fails, the first failure becomes an application/problem+json response. Do not replay successful entries.",
-          "title": "Completed-write outcomes"
-        },
-        "create": {
-          "title": "Create fields and prices",
-          "description": "POST requires sourceListingId, url and images; include localized title and description when available (the current contract allows omission or null). Seller and address fields are not supported. Availability is nullable. Asking price is { type: MONETARY, currency: EUR, amount: 420000 } in minor currency units, a range { type: RANGE, currency: EUR, min: 100000, max: 150000 } whose min is below its max, or { type: ON_REQUEST }; null records no price."
-        },
-        "patch": {
-          "title": "Preserve or clear",
-          "description": "Omitted members preserve existing facts. null clears title, description, availability, price and each price estimate. url: null, images: null and auction: null are invalid (400 BAD_BODY_VALUE). images: [] clears images. The complete batch contract is validated before entry transactions begin."
-        },
-        "put": {
-          "title": "Upsert semantics",
-          "description": "For existing listings, omit title, description, availability or prices to preserve, send null to clear or a value to set. Omit images to preserve, [] to clear, or an array to replace; null is invalid. Omit url or send null to preserve; a URL replaces it. New listings require sourceListingId, url and images; omitted/null title, description, availability and prices record no value."
-        },
-        "auction": {
-          "title": "Auction membership and lot timing",
-          "description": "Omit auction to preserve its context; auction: null is invalid. Within auction, auctionId must identify an existing auction for the same provider: omit to preserve membership, null to clear, an ID to set. For lotNumber, cataloguePosition and each timing leaf (biddingOpens, scheduledCloses, reportedClosedAt), omit to preserve, null to clear, or supply a value to set. Timing values are RFC3339 instants."
-        },
-        "withdrawal": {
-          "title": "Batch withdrawal and restoration",
-          "description": "DELETE takes an array of { sourceListingId } on either path. It withdraws listings, which is reversible, and preserves their history; PUT restores a withdrawn listing before applying current facts. Read the outcome by your mode: the admission report for asynchronous, failed entries for synchronous."
-        }
-      },
       "modes": {
         "recommended": "Recommended",
-        "endpoint": "Endpoint · POST · PATCH · PUT · DELETE",
+        "endpoint": "POST · PATCH · PUT · DELETE",
         "rows": {
           "response": "The response",
           "failures": "When entries fail",
@@ -2106,20 +2050,20 @@
         "async": {
           "label": "Asynchronous",
           "status": "Admitted",
-          "title": "Admitted now, <em>processed for you.</em>",
+          "title": "Direct response",
           "response": "HTTP 202 returns an admission report: <code>submissionId</code>, <code>acceptedCount</code> and one failure for each entry not confirmed admitted.",
-          "failures": "Admitted entries go ahead. Listing existence, auctions and provider authority are checked during processing, not in the response. With nothing admitted, 400, 413, 500 or 503 returns the same report.",
+          "failures": "Admitted entries are processed asynchronously in the background, so all invariants are checked during processing and do not appear in the response. If at least one listing is admitted, the response is HTTP 202. If none is admitted, we respond with HTTP 400, 413, 500 or 503 and the same report.",
           "retry": "After a lost or uncertain response, resend the unchanged batch with the same Idempotency-Key. Fix invalid entries in a new batch with a new key.",
           "afterwards": "Nothing to poll: once admitted, an entry is in our hands and processed for you. To look anyway, read listings back with GET; delegated tokens also need <code>product-listings:read</code>."
         },
         "sync": {
           "label": "Synchronous",
           "status": "Completed",
-          "title": "Completed writes, <em>in the response.</em>",
+          "title": "Direct processing",
           "response": "HTTP 200 lists failed entries only; [] means every entry completed, an empty batch included.",
-          "failures": "Each entry has its own transaction, so completed writes stay committed. If every entry fails, a problem response is returned instead.",
+          "failures": "Each entry has its own transaction, so completed writes stay committed and failures are listed in the response. If every entry fails, you receive a problem response.",
           "retry": "Correct and resend only the failed entries.",
-          "afterwards": "Search visibility follows separately; a completed write is not yet visible in search."
+          "afterwards": "Your listings are first checked in the background, so they appear in search with a short delay. The listings themselves are available straight away."
         }
       }
     },
@@ -2133,7 +2077,7 @@
     "ownership": {
       "eyebrow": "What stays yours",
       "title": "We bring the collectors. <em>Your shop stays yours.</em>",
-      "subtitle": "Aura Historia adds discovery and traffic. It does not stand between you and your buyers.",
+      "subtitle": "Aura Historia helps you with discoverability and potential buyers. It does not stand between you and your buyers.",
       "items": {
         "customers": {
           "label": "Customer relationship",
@@ -2158,12 +2102,12 @@
         "data": {
           "label": "Product data",
           "value": "Public details only",
-          "detail": "We sync publicly visible product information to make it discoverable. You keep full control."
+          "detail": "We sync publicly visible product information to make it easier to find. You can remove it at any time."
         },
         "partnership": {
           "label": "Partnership",
           "value": "End it any time",
-          "detail": "No notice and no reason needed. We remove your products on request right away."
+          "detail": "No notice and no reason needed. We remove all your products on request right away."
         }
       }
     }
@@ -2650,7 +2594,7 @@
       "description": "We email you when new objects match.",
       "criteriaLabel": "Saved criteria",
       "queryCriterion": "“{{query}}”",
-      "aiDescription": "AI description",
+      "aiDescription": "Detailed search instructions",
       "optional": "(optional)",
       "ultimateBadge": "Ultimate",
       "restrictedEyebrow": "Pro & Ultimate",
@@ -8162,7 +8106,7 @@
       "translationMeta": "Active saved searches",
       "translationPending": "waiting for an English intent",
       "translationFailed": "failed since the last edit",
-      "translationNote": "Searches with a text query or an enhanced description need an English intent before they can match. Failed ones are retried when the user edits the search.",
+      "translationNote": "Searches with a text query or detailed search instructions need an English intent before they can match. Failed ones are retried when the user edits the search.",
       "perUser": "Active saved searches per user",
       "perUserRow": "Saved searches",
       "quotaNote": "Users whose active saved searches reach their tier’s limit.",
@@ -8171,7 +8115,7 @@
       "criteriaNote": "A saved search counts once for each criterion it uses. An empty list or a range without bounds is not used.",
       "criteriaKeys": {
         "text": "Text query",
-        "enhancedDescription": "Enhanced description",
+        "enhancedDescription": "Detailed search instructions",
         "price": "Price",
         "availability": "Availability",
         "geography": "Location",
@@ -8497,5 +8441,202 @@
     "accessEndedHeading": "You can no longer <em>manage these locations.</em>",
     "accessEndedDescription": "Your access has ended, or the organization is no longer available. The locations shown before have been removed from this page.",
     "backToOrganizations": "Back to your organizations"
+  },
+  "providerDirectory": {
+    "coverageMap": {
+      "areaLabel": "Map area",
+      "areas": {
+        "world": "World",
+        "europe": "Europe",
+        "northAmerica": "North America",
+        "southAmerica": "South America",
+        "asia": "Asia",
+        "africa": "Africa",
+        "oceania": "Oceania"
+      },
+      "asOf": "As of {{date}}",
+      "counts": {
+        "DEALER_one": "{{value}} dealer",
+        "DEALER_other": "{{value}} dealers",
+        "AUCTION_HOUSE_one": "{{value}} auction house",
+        "AUCTION_HOUSE_other": "{{value}} auction houses",
+        "countries_one": "{{value}} country",
+        "countries_other": "{{value}} countries"
+      },
+      "mapLabel": {
+        "DEALER": "Dealers by country: {{sources}} in {{countries}}",
+        "AUCTION_HOUSE": "Auction houses by country: {{sources}} in {{countries}}"
+      },
+      "mapLabelNone": {
+        "DEALER": "Dealers by country: none covered yet",
+        "AUCTION_HOUSE": "Auction houses by country: none covered yet"
+      },
+      "mapLabelEmpty": "World map of the countries Aura Historia covers",
+      "countryLabel": {
+        "covered": {
+          "DEALER": "{{country}}: {{sources}} of about {{estimated}} estimated",
+          "AUCTION_HOUSE": "{{country}}: {{sources}} of about {{estimated}} estimated"
+        },
+        "noEstimate": "{{country}}: {{sources}}, no estimate yet",
+        "notCovered": "{{country}}: not covered yet"
+      },
+      "panel": {
+        "kicker": {
+          "DEALER": "Dealers",
+          "AUCTION_HOUSE": "Auction houses"
+        },
+        "monitored": {
+          "DEALER": "Dealers monitored",
+          "AUCTION_HOUSE": "Auction houses monitored"
+        },
+        "estimated": {
+          "DEALER": "Estimated eligible",
+          "AUCTION_HOUSE": "Estimated eligible"
+        },
+        "estimateValue": "~{{value}}",
+        "noEstimate": "No estimate yet",
+        "show": {
+          "DEALER": "Show dealers: {{country}}",
+          "AUCTION_HOUSE": "Show auction houses: {{country}}"
+        },
+        "notListed": {
+          "DEALER": "No dealers listed here yet. Know one we should add?",
+          "AUCTION_HOUSE": "No auction houses listed here yet. Know one we should add?"
+        },
+        "estimatedEligible": {
+          "DEALER": "Estimated eligible dealers: {{value}}",
+          "AUCTION_HOUSE": "Estimated eligible auction houses: {{value}}"
+        },
+        "suggest": {
+          "DEALER": "Suggest a dealer",
+          "AUCTION_HOUSE": "Suggest an auction house"
+        },
+        "suggestSubject": {
+          "DEALER": "Dealer suggestion: {{country}}",
+          "AUCTION_HOUSE": "Auction house suggestion: {{country}}"
+        },
+        "suggestBody": {
+          "DEALER": "Dealer name: \nWebsite: ",
+          "AUCTION_HOUSE": "Auction house name: \nWebsite: "
+        },
+        "typeNotCovered": {
+          "DEALER": "Aura Historia does not list any dealers yet.",
+          "AUCTION_HOUSE": "Aura Historia does not index auction houses yet. Dealers are listed in {{countries}}."
+        }
+      },
+      "legend": {
+        "label": "Legend",
+        "notCovered": "Not covered yet",
+        "share": {
+          "DEALER": "Share of estimated dealers",
+          "AUCTION_HOUSE": "Share of estimated auction houses"
+        },
+        "low": "Low",
+        "full": "Full",
+        "noEstimate": "No estimate yet"
+      },
+      "footnote": {
+        "DEALER": "Only dealers whose listings we currently monitor are counted",
+        "AUCTION_HOUSE": "Only auction houses whose listings we currently monitor are counted"
+      }
+    },
+    "page": {
+      "eyebrow": "Provider directory",
+      "title": "Every provider we search, <em>country by country.</em>",
+      "lead": "Aura Historia monitors the steadily growing online stock of {{dealers}} in {{countries}}. We keep adding more countries and providers.",
+      "leadFallback": "Aura Historia monitors the online stock of dealers country by country.",
+      "dealersCount_one": "{{value}} dealer",
+      "dealersCount_other": "{{value}} dealers",
+      "figures": {
+        "dealers": "Dealers monitored",
+        "dealersShort": "Monitored",
+        "countries": "Countries",
+        "auctionHouses": "Auction houses monitored",
+        "auctionHousesNone": "Auction houses · not covered yet",
+        "auctionHousesShort": "Auction houses"
+      },
+      "asOf": "Figures as of {{date}}. Counted are the dealers Aura Historia monitors, including those with no objects online right now, so this can be higher than the number of dealers with indexed objects on the home page.",
+      "map": {
+        "title": "Where we <em>search.</em>",
+        "intro": "Below, each country is coloured by how many of its estimated eligible dealers we monitor. Point at a country for more information.",
+        "typeLabel": "Provider type",
+        "types": {
+          "DEALER": "Dealers",
+          "AUCTION_HOUSE": "Auction houses"
+        },
+        "typeNotCovered": {
+          "DEALER": {
+            "title": "Dealers are not covered yet.",
+            "text": "This map will show them as they are added."
+          },
+          "AUCTION_HOUSE": {
+            "title": "Auction houses are not covered yet.",
+            "text": "Aura Historia indexes dealers today. Auction houses and their catalogues follow; this map will show them as they are added."
+          }
+        },
+        "showDealers": "Show dealers"
+      },
+      "countries": {
+        "title": {
+          "DEALER": "Dealers by <em>country.</em>",
+          "AUCTION_HOUSE": "Auction houses by <em>country.</em>"
+        },
+        "meta": {
+          "DEALER": "{{countries}} · most dealers first · with our estimate of eligible dealers",
+          "AUCTION_HOUSE": "{{countries}} · most auction houses first · with our estimate of eligible auction houses"
+        },
+        "count_one": "{{value}} country",
+        "count_other": "{{value}} countries",
+        "estimate": "~{{value}} est.",
+        "noEstimate": "No estimate",
+        "showAll_one": "Show all {{value}} countries",
+        "showAll_other": "Show all {{value}} countries",
+        "note": {
+          "DEALER": "Only dealers whose listings we currently monitor are listed. Each counts once, in the country it is located in.",
+          "AUCTION_HOUSE": "Only auction houses whose listings we currently monitor are listed. Each counts once, in the country it is located in."
+        },
+        "error": {
+          "title": "The figures could not be <em>loaded.</em>",
+          "text": "Please try again in a moment. You can still find a dealer by name below."
+        }
+      },
+      "find": {
+        "title": "Find a <em>dealer.</em>",
+        "intro": "Search by name to check whether a dealer is listed. Every listed dealer has its own page with its objects.",
+        "nameLabel": "Dealer name",
+        "namePlaceholder": "For example Galerie Meyer",
+        "countryLabel": "Country",
+        "allCountries": "All countries",
+        "location": "{{region}}, {{country}}",
+        "results_one": "{{value}} dealer found",
+        "results_other": "{{value}} dealers found",
+        "showMore": "Show more dealers",
+        "nextPageError": "The next dealers could not be loaded. Please try again.",
+        "fromStart": "Show the first dealers",
+        "noMatch": {
+          "title": "No listed dealer <em>matches.</em>",
+          "text": "No dealer name contains “{{query}}”. It may not be listed yet.",
+          "textCountry": "No dealer is listed for this country yet: {{country}}.",
+          "textNameCountry": "No dealer name contains “{{query}}” in this country: {{country}}. It may not be listed yet.",
+          "textNone": "No dealer is listed here yet.",
+          "action": "Suggest this dealer"
+        },
+        "error": {
+          "title": "The directory could not be <em>loaded.</em>",
+          "text": "Please try again in a moment."
+        }
+      },
+      "missing": {
+        "title": "Is a dealer <em>missing?</em>",
+        "text": "Not every dealer is listed yet. Tell us about one whose objects you would like to find here, or apply as a partner if it is your own business.",
+        "suggest": "Suggest a dealer",
+        "apply": "Apply as a partner",
+        "writeTo": "Or write to {{email}}"
+      },
+      "suggestion": {
+        "subject": "Dealer suggestion",
+        "body": "Dealer name: {{name}}\nWebsite: \nCountry: {{country}}"
+      }
+    }
   }
 }

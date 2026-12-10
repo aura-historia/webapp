@@ -35,13 +35,13 @@ function ListingPreview() {
                     />
                     <span className="absolute top-2.5 left-2.5 hidden items-center gap-1.5 rounded-sm bg-chip-on-image px-2 py-1 font-mono text-tag text-[#170D0E] uppercase lg:inline-flex">
                         <BadgeCheck aria-hidden="true" className="size-[11px]" strokeWidth={2.2} />
-                        {t("partnerProgram.hero.preview.badge")}
+                        {t("partnerProgram.hero.preview.partnerBadge")}
                     </span>
                 </div>
                 <div className="flex min-w-0 flex-col gap-1.5 lg:px-1.5">
                     <span className="inline-flex items-center gap-1 font-mono text-tag text-ink-muted uppercase lg:hidden">
                         <BadgeCheck aria-hidden="true" className="size-[11px]" strokeWidth={2.2} />
-                        {t("partnerProgram.hero.preview.badge")}
+                        {t("partnerProgram.hero.preview.partnerBadge")}
                     </span>
                     <span className="font-serif text-object-title-sm lg:text-object-title">
                         {t("partnerProgram.hero.preview.title")}

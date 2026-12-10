@@ -12,6 +12,7 @@ export type FooterRoute =
     | "/$lng/partners/applications"
     | "/$lng/partner-program/custom-integration"
     | "/$lng/about-us"
+    | "/$lng/providers"
     | "/$lng/press"
     | "/$lng/ai-agents"
     | "/$lng/imprint"
@@ -63,6 +64,11 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
                 kind: "landing",
                 translationKey: "footer.landingPageLinks.discover",
                 fragment: LANDING_PAGE_FRAGMENTS.platform,
+            },
+            {
+                kind: "route",
+                translationKey: "footer.providerDirectory",
+                to: "/$lng/providers",
             },
             { kind: "route", translationKey: "footer.aiAgents", to: "/$lng/ai-agents" },
             {

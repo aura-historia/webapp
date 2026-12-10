@@ -1558,6 +1558,27 @@
     }
   },
   {
+    "name": "getPublicListingSourceCoverage",
+    "description": "Count the providers Aura Historia monitors (those searchPublicListingSources returns with ingested true) by type and by where they are located: in total, per country (ISO 3166-1 alpha-2) and, within each country, per subdivision (ISO 3166-2), each with the providers whose location is not known at that level. Every type is present, zeros included. A country with an estimate also carries estimatedEligible, Aura Historia's estimate of how many eligible providers of each type it has, with a type omitted while it is not estimated, and estimatedAt; both are omitted for a country without one. A count divided by a nonzero estimate is the share covered and can exceed 1; an estimate of 0 has no share. Only countries with at least one provider or an estimate, and subdivisions with at least one provider, are listed. Each count equals the total of searchPublicListingSources with ingested true and the same type, country and, for a subdivision, subdivision, as of asOf; a provider whose location gives a subdivision but no country counts as without country. Takes no arguments.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "title": "CoverageArguments",
+      "type": "object"
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "_meta": {
+      "aura.historia/access": "public",
+      "aura.historia/operationId": "getPublicListingSourceCoverage",
+      "aura.historia/requiredScopes": []
+    }
+  },
+  {
     "name": "getPublicOverview",
     "description": "Get the latest calculated statistics of the Aura Historia catalogue: live listings, listings added in the last seven days, countries, languages and indexed providers by type, with the time they were calculated. Takes no arguments.",
     "inputSchema": {
@@ -2658,7 +2679,7 @@
   },
   {
     "name": "searchPublicListingSources",
-    "description": "Search the providers whose listings Aura Historia indexes (dealers, auction houses, marketplaces and auction platforms) by name, and narrow them by type and by the country or subdivision where they are located. Without a query it browses all providers alphabetically; a query too short to match returns no results. Each provider has its type and, when known, its country and subdivision. Returns 1 to 50 providers per page (default 21); pass the returned searchAfter unchanged, with the same query, filters and size, to get the next page. Each result's `viewLink.url` is the provider link meant to be shared with people: it carries Aura Historia's referral tagging, which is lost when its query parameters are changed. `viewLink.affiliate` is `true` when that link is an affiliate link, which can earn Aura Historia a commission. `url` is the provider's untagged address.",
+    "description": "Search the providers whose listings Aura Historia indexes (dealers, auction houses, marketplaces and auction platforms) by name, and narrow them by type, by the country or subdivision where they are located and, with ingested true, to the providers Aura Historia monitors (false: only those it does not). Without a query it browses all providers alphabetically; a query too short to match returns no results. Each provider has its type and, when known, its country and subdivision. Returns 1 to 50 providers per page (default 21) and total, the exact number of matching providers on all pages; pass the returned searchAfter unchanged, with the same query, filters and size, to get the next page. Each result's `viewLink.url` is the provider link meant to be shared with people: it carries Aura Historia's referral tagging, which is lost when its query parameters are changed. `viewLink.affiliate` is `true` when that link is an affiliate link, which can earn Aura Historia a commission. `url` is the provider's untagged address.",
     "inputSchema": {
       "$defs": {
         "ListingSourceTypeData": {
@@ -2696,6 +2717,14 @@
           "pattern": "^[A-Z]{2}$",
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "ingested": {
+          "default": null,
+          "description": "`true` for only the providers Aura Historia monitors, those with an ingestion method configured, whether or not they have listings right now; `false` for only those without one. Omitted includes both.",
+          "type": [
+            "boolean",
             "null"
           ]
         },

@@ -129,7 +129,7 @@ describe("PricingSection", () => {
     it("renders the section subtitle", () => {
         expect(
             screen.getByText(
-                "Starten Sie kostenlos. Wechseln Sie, sobald Merklisten, Suchaufträge und Marktbeobachtung zu Ihrer regelmäßigen Recherche gehören.",
+                "Starten Sie kostenlos und wechseln Sie, sobald Merkliste, Suchaufträge und Marktbeobachtung zu Ihrer regelmäßigen Recherche gehören.",
             ),
         ).toBeInTheDocument();
     });
@@ -485,7 +485,7 @@ describe("PricingSection calls to action for a signed-in visitor", () => {
 
 describe("Pricing and search-instruction copy", () => {
     it.each(["de", "en", "es", "fr", "it"])(
-        "promises no notification timing or priority, and names an agent only on the Ultimate row, in %s",
+        "promises no notification timing or priority, and names an agent only on the Ultimate plan row, in %s",
         async (lng) => {
             const { default: translation } = await import(`@/i18n/locales/${lng}/translation.json`);
             const copy = JSON.stringify([
@@ -503,7 +503,9 @@ describe("Pricing and search-instruction copy", () => {
                 translation.landingPage.pricing.ultimate.features.searchInstructions,
             ).slice(1, -1);
             expect(agentRow).toMatch(/agent/i);
-            expect(copy.replace(agentRow, "")).not.toMatch(/agent/i);
+            // The platform section may name the agent; among the plans, only Ultimate does.
+            const plans = JSON.stringify(translation.landingPage.pricing);
+            expect(plans.replace(agentRow, "")).not.toMatch(/agent/i);
         },
     );
 });

@@ -23,11 +23,11 @@ describe("PartnerProgramPage", () => {
         for (const name of [
             "Sammler suchen bereits. Gehören Sie zu denen, die gefunden werden.",
             "Auffindbar bleiben, wenn sich die Suche wandelt.",
-            "Die Aufnahme ist selektiv. Die Anbindung nicht.",
+            "Jeder kann sich bewerben. Nicht jeder kommt rein.",
             "Ihren Bestand anbinden.",
             "Wir bringen die Sammler. Ihr Shop bleibt Ihrer.",
             "Was Partner am häufigsten fragen.",
-            "Ihre Stücke, in ausgewählter Gesellschaft.",
+            "Ihre Objekte, in ausgewählter Gesellschaft.",
         ]) {
             expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
         }
@@ -58,7 +58,7 @@ describe("PartnerProgramPage", () => {
             .getAllByRole("term")
             .map((term) => term.textContent);
         expect(labels).toEqual([
-            "Jede Bewerbung, von unserem Team gelesen",
+            "Jede Bewerbung wird von unserem Team überprüft",
             "Provision auf Verkäufe",
             "Ihres Umsatzes bleiben bei Ihnen",
             "Ohne Frist aussteigen",
@@ -71,7 +71,7 @@ describe("PartnerProgramPage", () => {
         const section = screen
             .getByRole("heading", {
                 level: 2,
-                name: "Die Aufnahme ist selektiv. Die Anbindung nicht.",
+                name: "Jeder kann sich bewerben. Nicht jeder kommt rein.",
             })
             .closest("section") as HTMLElement;
         const headings = within(section)
