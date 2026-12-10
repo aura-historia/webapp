@@ -172,6 +172,15 @@ class GenerateGeographyReferenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 generator.subdivision_parents(records)
 
+    def test_rejects_nesting_deeper_than_place_urls_allow(self):
+        records = generator.load_records()
+        # FR-67 lies in FR-6AE, which lies in FR-GES: a fourth level is one too many.
+        records["2"] = [
+            {**row, "parent": "FR-67"} if row["code"] == "FR-68" else row for row in records["2"]
+        ]
+        with self.assertRaises(ValueError):
+            generator.subdivision_parents(records)
+
     def test_rejects_cyclic_parents(self):
         records = generator.load_records()
         records["2"] = [

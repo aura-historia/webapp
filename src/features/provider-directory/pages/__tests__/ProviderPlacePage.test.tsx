@@ -13,6 +13,7 @@ import {
     countryPlacesQueryOptions,
     subdivisionPlacesQueryOptions,
 } from "@/features/geography/api/placeQueries.ts";
+import { providerCoverageQueryOptions } from "@/features/provider-directory/api/providerDirectoryQueries.ts";
 import {
     type PlaceTrail,
     resolveCountrySlug,
@@ -172,6 +173,8 @@ async function trailOf(path: string): Promise<PlaceTrail> {
 
 async function renderPlace(path: string, search: ProviderPlaceSearch = {}) {
     const trail = await trailOf(path);
+    // The route loader waits for the snapshot before the page renders.
+    await queryClient.prefetchQuery(providerCoverageQueryOptions());
     render(
         <QueryClientProvider client={queryClient}>
             <ProviderPlacePage
@@ -343,6 +346,41 @@ describe("ProviderPlacePage", () => {
         expect(listRequests()[0].searchParams.get("subdivision")).toBe("FR-IDF");
     });
 
+    it("lists no dealers of its own for a region whose dealers all sit in nested places", async () => {
+        const nestedOnly = {
+            ...COVERAGE,
+            // The snapshot's parts must add up: France loses the 152 dealers of Île-de-France.
+            total: counts(651 - 152),
+            byCountry: COVERAGE.byCountry.map((entry) =>
+                entry.country === "FR"
+                    ? {
+                          ...entry,
+                          sources: counts(52),
+                          bySubdivision: [
+                              { subdivision: "FR-75C", sources: counts(7) },
+                              { subdivision: "FR-BRE", sources: counts(45) },
+                          ],
+                      }
+                    : entry,
+            ),
+        };
+        fetchMock.mockImplementation(async (request) =>
+            new URL(request.url).pathname.endsWith("/coverage")
+                ? json(nestedOnly)
+                : json(page([], 0)),
+        );
+        await renderPlace("frankreich/ile-de-france");
+
+        expect(await screen.findByRole("link", { name: "Paris: 7 Händler" })).toBeInTheDocument();
+        expect(screen.queryByRole("heading", { name: /Alle Händler/ })).not.toBeInTheDocument();
+        expect(listRequests()).toHaveLength(0);
+        expect(
+            within(screen.getByRole("navigation", { name: "Weitere Regionen" })).getByRole("link", {
+                name: "Bretagne: 45 Händler",
+            }),
+        ).toBeInTheDocument();
+    });
+
     it("says a place has no dealers yet and lists none", async () => {
         await renderPlace("italien");
 
@@ -361,6 +399,27 @@ describe("ProviderPlacePage", () => {
         );
         expect(screen.queryByRole("heading", { name: /Alle Händler/ })).not.toBeInTheDocument();
         expect(listRequests()).toHaveLength(0);
+    });
+
+    it("still lists the dealers when the figures cannot be loaded", async () => {
+        fetchMock.mockImplementation(async (request) => {
+            const url = new URL(request.url);
+            if (url.pathname === "/v1/listing-sources/coverage") return json({}, 503);
+            return json(page([source("Antik & Stil")], 1));
+        });
+        await renderPlace("deutschland");
+
+        expect(await screen.findByText("Antik & Stil")).toBeInTheDocument();
+        expect(
+            await screen.findByRole("heading", {
+                name: "Die Zahlen konnten nicht geladen werden.",
+            }),
+        ).toBeInTheDocument();
+        expect(
+            screen.getByText(
+                "Alle Händler hier, deren Online-Angebot Aura Historia erfasst, von A bis Z.",
+            ),
+        ).toBeInTheDocument();
     });
 
     it("names the place when a name matches no dealer there", async () => {
@@ -389,5 +448,21 @@ describe("ProviderPlacePage", () => {
         expect(await screen.findByText("Zeitlos")).toBeInTheDocument();
         expect(listRequests().at(-1)?.searchParams.get("searchAfter")).toBe("cursor-2");
         expect(listRequests().at(-1)?.searchParams.get("country")).toBe("DE");
+    });
+
+    it("keeps a region page's next dealers in its region", async () => {
+        respond((url) =>
+            url.searchParams.get("searchAfter") === "cursor-2"
+                ? json(page([source("Zeitlos")], 2))
+                : json(page([source("Antik & Stil")], 2, "cursor-2")),
+        );
+        await renderPlace("deutschland/bayern");
+
+        fireEvent.click(await screen.findByRole("link", { name: "Weitere Händler anzeigen" }));
+
+        expect(await screen.findByText("Zeitlos")).toBeInTheDocument();
+        const next = listRequests().at(-1);
+        expect(next?.searchParams.get("searchAfter")).toBe("cursor-2");
+        expect(next?.searchParams.get("subdivision")).toBe("DE-BY");
     });
 });

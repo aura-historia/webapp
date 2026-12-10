@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useCallback } from "react";
+import type { PublicListingSourceCoverageData } from "@/client";
 import { mapToListingSourceCoverage } from "@/data/internal/shop/ListingSourceCoverage.ts";
 import { mapPublicListingSourcePage } from "@/data/internal/shop/PublicListingSource.ts";
 import {
@@ -59,18 +60,6 @@ export const Route = createFileRoute("/$lng/providers/$")({
         if (!regions) throw notFound();
         const trail: PlaceTrail = { country, regions };
 
-        // The snapshot decides whether the place is indexed, so the head waits for it; it is
-        // shared with the directory and cached for five minutes. A failed or unreadable one
-        // renders its own error state, and the page stays out of search results meanwhile.
-        const coverage = await queryClient
-            .ensureQueryData(providerCoverageQueryOptions())
-            .then(mapToListingSourceCoverage)
-            .catch(() => undefined);
-        const directory = coverage
-            ? buildPlaceDirectory(coverage, trail, subdivisions, countries)
-            : undefined;
-
-        // Prefetches never throw: a failed list renders its own error state.
         const search = validateProviderPlaceSearch(location.search as Record<string, unknown>);
         const region = regions.at(-1);
         const listOptions = providerDirectoryListQueryOptions(
@@ -80,8 +69,28 @@ export const Route = createFileRoute("/$lng/providers/$")({
             }),
             search.after,
         );
+        const coverageOptions = providerCoverageQueryOptions();
+        const directoryOf = (data: PublicListingSourceCoverageData | undefined) => {
+            if (!data) return undefined;
+            try {
+                return buildPlaceDirectory(
+                    mapToListingSourceCoverage(data),
+                    trail,
+                    subdivisions,
+                    countries,
+                );
+            } catch {
+                // An unreadable snapshot is the page's error state, as a failed one.
+                return undefined;
+            }
+        };
+
+        // The list starts with the snapshot, not after it: only a snapshot already cached can
+        // say that the place lists no dealer of its own (a region whose dealers all sit in its
+        // nested places, or a place without any). Prefetches never throw: a failed list renders
+        // its own error state.
         const list =
-            directory && directory.listed === 0
+            directoryOf(queryClient.getQueryData(coverageOptions.queryKey))?.listed === 0
                 ? Promise.resolve()
                 : queryClient
                       .prefetchInfiniteQuery(listOptions)
@@ -98,6 +107,14 @@ export const Route = createFileRoute("/$lng/providers/$")({
                           );
                       })
                       .catch(() => undefined);
+
+        // The snapshot decides whether the place is indexed, so the head waits for it; it is
+        // shared with the directory and cached for five minutes. A failed or unreadable one
+        // renders its own error state, and the page stays out of search results meanwhile.
+        const directory = directoryOf(
+            await queryClient.ensureQueryData(coverageOptions).catch(() => undefined),
+        );
+
         // hreflang names each language's own slugs, which means all five slug tables: read them
         // on the server only, where crawlers read the head, not on every client navigation.
         const alternates =

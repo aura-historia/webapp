@@ -37,6 +37,10 @@ HASHES = {
     "2": "78c90ef7fc25b5c2631aac5f089bc9ff6ec22c025c05b6ddbc087a1f1be2e46a",
 }
 
+# Place pages take a country and at most three nested subdivisions in their URL
+# (`MAX_PLACE_SEGMENTS` in src/features/provider-directory/lib/placeDirectory.ts).
+MAX_SUBDIVISION_DEPTH = 3
+
 CLDR_RELEASE = "cldr-46"
 CLDR_SOURCE = ROOT / "reference" / CLDR_RELEASE / "subdivisions"
 # The app languages (`src/i18n/languages.ts`); English is also the fallback of the others.
@@ -234,6 +238,8 @@ def subdivision_parents(records: dict) -> dict[str, str]:
             if code in seen:
                 raise ValueError(f"Subdivision parents form a cycle at {code}")
             seen.add(code)
+        if len(seen) > MAX_SUBDIVISION_DEPTH:
+            raise ValueError(f"Subdivision {code} nests deeper than place URLs allow")
     return dict(sorted(parents.items()))
 
 

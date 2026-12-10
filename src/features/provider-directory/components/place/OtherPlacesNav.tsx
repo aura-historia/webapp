@@ -32,7 +32,17 @@ export function OtherPlacesNav({
             <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                 {places.map((place) => (
                     <li key={place.code}>
-                        <PlaceLink segments={place.segments} className={CHIP_CLASS}>
+                        <PlaceLink
+                            segments={place.segments}
+                            aria-label={t("providerDirectory.place.subPlaces.rowLabel", {
+                                place: place.name,
+                                dealers: t("providerDirectory.coverageMap.counts.DEALER", {
+                                    count: place.dealers,
+                                    value: formatNumber(place.dealers, i18n.language),
+                                }),
+                            })}
+                            className={CHIP_CLASS}
+                        >
                             {place.name}
                             <span className="text-ink-muted tabular-nums">
                                 {formatNumber(place.dealers, i18n.language)}
@@ -46,6 +56,7 @@ export function OtherPlacesNav({
                             to="/$lng/providers"
                             from="/$lng"
                             params={true}
+                            activeOptions={{ exact: true }}
                             className={CHIP_CLASS}
                         >
                             {t("providerDirectory.place.others.allCountries")}

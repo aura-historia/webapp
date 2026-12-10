@@ -60,7 +60,7 @@ export type PlaceDirectory = {
 
 /**
  * The slugs of a place path (`germany/bavaria`), or `undefined` when it cannot name a place: an
- * empty segment (`germany//bavaria`, a trailing slash) or more than `MAX_PLACE_SEGMENTS`.
+ * empty segment (`germany//bavaria`; the router drops a trailing slash) or more than `MAX_PLACE_SEGMENTS`.
  */
 export function parsePlaceSegments(path: string | undefined): string[] | undefined {
     if (!path) return undefined;

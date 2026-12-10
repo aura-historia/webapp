@@ -100,7 +100,7 @@ export function ProviderPlacePage({
             <div className="bg-surface text-ink">
                 <div className={cn(PAGE_COLUMN_CLASS, "pb-24 sm:pb-30")}>
                     <PlaceBreadcrumb trail={trail} />
-                    <h1 className="pt-5 font-serif text-display-rail font-normal text-balance sm:pt-7 [&_em]:italic">
+                    <h1 className="pt-5 font-serif text-display-section font-normal text-balance sm:pt-7 [&_em]:italic">
                         <Trans
                             i18nKey="providerDirectory.place.title"
                             values={{ place: placeOf(trail).name }}
@@ -144,8 +144,10 @@ export function ProviderPlacePage({
                 )}
 
                 {/* The snapshot says whether there is a list: a region whose dealers all sit in its
-                    nested places lists none of its own. Without a snapshot the list still shows. */}
-                {!coverageQuery.isPending && directory?.listed !== 0 && (
+                    nested places lists none of its own. Without a snapshot the list still shows:
+                    the loader waits for it, so it is missing only when it failed (a failed query
+                    reads as pending again after hydration, while it refetches). */}
+                {directory?.listed !== 0 && (
                     <div className={cn(!hasSubPlaces && "pt-9 sm:pt-12")}>
                         <FindDealerSection
                             search={search}

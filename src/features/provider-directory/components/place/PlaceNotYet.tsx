@@ -49,7 +49,12 @@ export function PlaceNotYet({
                     </Link>
                 </Button>
                 <Button asChild variant="link" size="lg">
-                    <Link to="/$lng/providers" from="/$lng" params={true}>
+                    <Link
+                        to="/$lng/providers"
+                        from="/$lng"
+                        params={true}
+                        activeOptions={{ exact: true }}
+                    >
                         {coveredCountries
                             ? t("providerDirectory.place.empty.countries", {
                                   count: coveredCountries,

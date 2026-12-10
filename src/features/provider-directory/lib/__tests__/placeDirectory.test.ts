@@ -158,6 +158,21 @@ describe("subdivisionDealerCounts", () => {
     });
 });
 
+describe("three levels of regions", () => {
+    it("resolves and counts a department in a collectivity in a region", () => {
+        const regions = resolveRegionSlugs(["grand-est", "alsace", "bas-rhin"], french);
+        expect(regions?.map((region) => region.code)).toEqual(["FR-GES", "FR-6AE", "FR-67"]);
+
+        const counts = subdivisionDealerCounts(
+            countryCoverage("FR", { "FR-GES": 40, "FR-67": 9, "FR-68": 2 }),
+            french,
+        );
+        expect(counts.get("FR-GES" as SubdivisionCode)).toEqual({ own: 40, total: 51 });
+        expect(counts.get("FR-6AE" as SubdivisionCode)).toEqual({ own: 0, total: 11 });
+        expect(counts.get("FR-67" as SubdivisionCode)).toEqual({ own: 9, total: 9 });
+    });
+});
+
 describe("buildPlaceDirectory", () => {
     const snapshot = coverage(
         countryCoverage("DE", { "DE-BY": 136, "DE-BE": 86, "DE-HB": 16 }, 2, 1035),

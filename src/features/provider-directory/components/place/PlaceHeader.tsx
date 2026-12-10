@@ -8,6 +8,7 @@ import {
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
 import { PlaceLink } from "@/features/provider-directory/components/place/PlaceLink.tsx";
+import { Figure } from "@/features/provider-directory/components/ProviderDirectoryHeader.tsx";
 import { coverageColor } from "@/features/provider-directory/lib/coverageColor.ts";
 import {
     type PlaceDirectory,
@@ -17,6 +18,9 @@ import {
     placeSegments,
 } from "@/features/provider-directory/lib/placeDirectory.ts";
 import { cn, formatNumber } from "@/lib/utils.ts";
+
+/** Ancestors are not the current page: only an exact match marks a link active. */
+const EXACT = { exact: true } as const;
 
 /** The share bar's least width, so a small share stays visible, as on the map's panel. */
 const MIN_BAR_PERCENT = 2;
@@ -31,37 +35,6 @@ const FIGURE_COLUMNS: Readonly<Record<number, string>> = {
 /** The anchor of the note under the page that says how the estimate is made. */
 export const PLACE_ESTIMATE_NOTE_ID = "how-we-estimate";
 
-function Figure({
-    label,
-    shortLabel = label,
-    value,
-    muted = false,
-}: {
-    readonly label: string;
-    /** The label on phones, where the figures share one row. */
-    readonly shortLabel?: string;
-    readonly value: string;
-    readonly muted?: boolean;
-}) {
-    // Values line up at the top even when a label wraps to two lines.
-    return (
-        <div className="flex flex-col-reverse justify-end gap-0.5 sm:gap-1">
-            <MonoLabel as="dt" size="label" className="text-ink-muted">
-                <span className="sm:hidden">{shortLabel}</span>
-                <span className="max-sm:hidden">{label}</span>
-            </MonoLabel>
-            <dd
-                className={cn(
-                    "m-0 font-serif text-stat sm:text-display-rail",
-                    muted && "text-ink-muted",
-                )}
-            >
-                {value}
-            </dd>
-        </div>
-    );
-}
-
 /**
  * The breadcrumb from the directory to the page's place; the place itself is the current page.
  * The route's breadcrumb structured data lists the same items.
@@ -75,6 +48,7 @@ export function PlaceBreadcrumb({ trail }: { readonly trail: PlaceTrail }) {
                     to="/$lng/providers"
                     from="/$lng"
                     params={true}
+                    activeOptions={EXACT}
                     className={breadcrumbLinkClass()}
                 >
                     {t("providerDirectory.page.eyebrow")}
@@ -156,38 +130,45 @@ export function PlaceHeader({
                     </p>
                 </div>
                 {directory && (
-                    <dl
-                        className={cn(
-                            "m-0 grid gap-3 border-t border-line pt-4 sm:gap-6 sm:pt-5",
-                            FIGURE_COLUMNS[(isCountry ? 2 : 1) + (regions > 0 ? 1 : 0)],
-                        )}
-                    >
-                        <Figure
-                            label={t("providerDirectory.page.figures.dealers")}
-                            shortLabel={t("providerDirectory.page.figures.dealersShort")}
-                            value={format(directory.dealers)}
-                        />
-                        {isCountry && (
+                    <div className="flex flex-col gap-3 border-t border-line pt-4 sm:gap-5 sm:pt-5">
+                        <dl
+                            className={cn(
+                                "m-0 grid gap-3 sm:gap-6",
+                                FIGURE_COLUMNS[(isCountry ? 2 : 1) + (regions > 0 ? 1 : 0)],
+                            )}
+                        >
                             <Figure
-                                label={t("providerDirectory.coverageMap.panel.estimated.DEALER")}
-                                value={
-                                    directory.estimated === undefined
-                                        ? t("providerDirectory.coverageMap.panel.noEstimate")
-                                        : t("providerDirectory.coverageMap.panel.estimateValue", {
-                                              value: format(directory.estimated),
-                                          })
-                                }
-                                muted={directory.estimated === undefined}
+                                label={t("providerDirectory.page.figures.dealers")}
+                                shortLabel={t("providerDirectory.page.figures.dealersShort")}
+                                value={format(directory.dealers)}
                             />
-                        )}
-                        {regions > 0 && (
-                            <Figure
-                                label={t("providerDirectory.place.figures.regions")}
-                                value={format(regions)}
-                            />
-                        )}
+                            {isCountry && (
+                                <Figure
+                                    label={t(
+                                        "providerDirectory.coverageMap.panel.estimated.DEALER",
+                                    )}
+                                    value={
+                                        directory.estimated === undefined
+                                            ? t("providerDirectory.coverageMap.panel.noEstimate")
+                                            : t(
+                                                  "providerDirectory.coverageMap.panel.estimateValue",
+                                                  {
+                                                      value: format(directory.estimated),
+                                                  },
+                                              )
+                                    }
+                                    muted={directory.estimated === undefined}
+                                />
+                            )}
+                            {regions > 0 && (
+                                <Figure
+                                    label={t("providerDirectory.place.figures.regions")}
+                                    value={format(regions)}
+                                />
+                            )}
+                        </dl>
                         {directory.share !== undefined && <ShareBar share={directory.share} />}
-                    </dl>
+                    </div>
                 )}
             </header>
         </>
@@ -199,7 +180,7 @@ function ShareBar({ share }: { readonly share: number }) {
     const { t, i18n } = useTranslation();
     const percent = Math.round(share * 100);
     return (
-        <div className="col-span-full flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1.5">
             <div
                 aria-hidden="true"
                 className="h-1.5 overflow-hidden rounded-pill bg-surface-sunken"

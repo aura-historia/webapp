@@ -5,12 +5,18 @@ import type { PublicListingSourceCoverageData } from "@/client";
 import { client } from "@/client/client.gen.ts";
 import type { CountryCode, SubdivisionCode } from "@/data/internal/geography/GeographicCodes.ts";
 import { subdivisionNamesQueryOptions } from "@/features/geography/api/placeQueries.ts";
-import { providerDirectoryListQueryOptions } from "@/features/provider-directory/api/providerDirectoryQueries.ts";
+import {
+    providerCoverageQueryOptions,
+    providerDirectoryListQueryOptions,
+} from "@/features/provider-directory/api/providerDirectoryQueries.ts";
 import {
     type PlacePageHeadData,
     placeAlternatePaths,
 } from "@/features/provider-directory/lib/placeHeadMeta.ts";
-import type { ProviderPlaceSearch } from "@/features/provider-directory/lib/providerDirectorySearch.ts";
+import {
+    type ProviderPlaceSearch,
+    validateProviderPlaceSearch,
+} from "@/features/provider-directory/lib/providerDirectorySearch.ts";
 
 vi.mock("@/env", () => ({ env: { VITE_APP_URL: "https://aura-historia.test" } }));
 vi.mock("@/env.ts", () => ({ env: { VITE_APP_URL: "https://aura-historia.test" } }));
@@ -190,15 +196,32 @@ describe("the provider place route", () => {
         const data = await load("en", "germany/berlin");
 
         expect(data.indexable).toBe(false);
-        // Nothing to list: the API is not asked.
+    });
+
+    it("asks for no list the cached snapshot shows to be empty", async () => {
+        await queryClient.prefetchQuery(providerCoverageQueryOptions());
+        fetchMock.mockClear();
+
+        expect((await load("en", "germany/berlin")).indexable).toBe(false);
+        // A region whose dealers all sit in its nested places lists none of its own.
+        expect((await load("en", "france/ile-de-france")).indexable).toBe(true);
         expect(listRequests()).toHaveLength(0);
     });
 
-    it("lists nothing for a region whose dealers all sit in its nested places", async () => {
-        const data = await load("en", "france/ile-de-france");
+    it("loads the list alongside the snapshot, not after it", async () => {
+        let release: (response: Response) => void = () => {};
+        fetchMock.mockImplementation((request) =>
+            new URL(request.url).pathname.endsWith("/coverage")
+                ? new Promise((resolve) => {
+                      release = resolve;
+                  })
+                : Promise.resolve(json(LIST)),
+        );
+        const loading = load("en", "germany");
+        await vi.waitFor(() => expect(listRequests()).toHaveLength(1));
+        release(json(COVERAGE));
 
-        expect(data.indexable).toBe(true);
-        expect(listRequests()).toHaveLength(0);
+        expect((await loading).indexable).toBe(true);
     });
 
     it("keeps a page whose figures cannot be read out of the index, and still renders it", async () => {
@@ -264,6 +287,16 @@ describe("the provider place head", () => {
                 },
             ]),
         );
+    });
+
+    it("stays indexable when the URL carries a parameter the page drops", async () => {
+        const result = await headOf(
+            "en",
+            "germany",
+            validateProviderPlaceSearch({ country: "FR", page: "2" }),
+        );
+
+        expect(result.meta).not.toContainEqual(expect.objectContaining({ name: "robots" }));
     });
 
     it("describes the visible breadcrumb as structured data", async () => {
