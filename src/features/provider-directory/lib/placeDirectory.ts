@@ -65,7 +65,7 @@ export type PlaceDirectory = {
 export function parsePlaceSegments(path: string | undefined): string[] | undefined {
     if (!path) return undefined;
     const segments = path.split("/");
-    if (segments.length > MAX_PLACE_SEGMENTS || segments.some((segment) => segment === "")) {
+    if (segments.length > MAX_PLACE_SEGMENTS || segments.includes("")) {
         return undefined;
     }
     return segments;

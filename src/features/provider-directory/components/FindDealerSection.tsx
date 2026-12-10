@@ -118,10 +118,7 @@ export function FindDealerSection({
     const settled = list.data !== undefined && !list.isPlaceholderData;
     const locationOf = useLocationLabel(sources, places);
     const options = scope ? [] : dealerCountryOptions(coverage, places, search.country);
-    // The place the list is narrowed to, in the no-match text and the suggestion's subject.
-    const countryName =
-        scope?.label ??
-        (search.country ? (places.get(search.country)?.name ?? search.country) : undefined);
+    const countryName = narrowedPlaceName(search, scope, places);
 
     const nameInput = useRef<HTMLInputElement>(null);
     const cards = useRef<HTMLUListElement>(null);
@@ -193,23 +190,10 @@ export function FindDealerSection({
                     id={FIND_DEALER_HEADING_ID}
                     className="font-serif text-title-md font-normal sm:text-title-lg [&_em]:italic"
                 >
-                    <Trans
-                        i18nKey={
-                            scope
-                                ? "providerDirectory.place.list.title"
-                                : "providerDirectory.page.find.title"
-                        }
-                        components={HEADLINE_COMPONENTS}
-                    />
+                    <Trans i18nKey={headingKeys(scope).title} components={HEADLINE_COMPONENTS} />
                 </h2>
                 <p className={cn("text-body-sm text-ink-secondary", !scope && "max-sm:hidden")}>
-                    {scope
-                        ? t(
-                              scope.nested
-                                  ? "providerDirectory.place.list.introNested"
-                                  : "providerDirectory.place.list.intro",
-                          )
-                        : t("providerDirectory.page.find.intro")}
+                    {t(headingKeys(scope).intro)}
                 </p>
             </div>
 
@@ -375,6 +359,33 @@ export function FindDealerSection({
             )}
         </section>
     );
+}
+
+/** The place the list is narrowed to, for the no-match text and the suggestion's subject. */
+function narrowedPlaceName(
+    search: ProviderDirectorySearch,
+    scope: DealerListScope | undefined,
+    places: ReadonlyMap<CountryCode, Place<CountryCode>>,
+): string | undefined {
+    if (scope) return scope.label;
+    if (!search.country) return undefined;
+    return places.get(search.country)?.name ?? search.country;
+}
+
+/** The section's heading and intro: "Find a dealer" on the directory, the A–Z list on a place. */
+function headingKeys(scope: DealerListScope | undefined) {
+    if (!scope) {
+        return {
+            title: "providerDirectory.page.find.title",
+            intro: "providerDirectory.page.find.intro",
+        } as const;
+    }
+    return {
+        title: "providerDirectory.place.list.title",
+        intro: scope.nested
+            ? "providerDirectory.place.list.introNested"
+            : "providerDirectory.place.list.intro",
+    } as const;
 }
 
 /**

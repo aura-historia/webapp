@@ -98,17 +98,18 @@ export function PlaceHeader({
         count: directory?.dealers ?? 0,
         value: format(directory?.dealers ?? 0),
     });
-    const lead = !directory
-        ? t("providerDirectory.place.lead.fallback")
-        : regions > 0
-          ? t("providerDirectory.place.lead.withRegions", {
-                dealers,
-                regions: t("providerDirectory.place.regionsCount", {
-                    count: regions,
-                    value: format(regions),
-                }),
-            })
-          : t("providerDirectory.place.lead.dealers", { dealers });
+    let lead = t("providerDirectory.place.lead.fallback");
+    if (directory && regions > 0) {
+        lead = t("providerDirectory.place.lead.withRegions", {
+            dealers,
+            regions: t("providerDirectory.place.regionsCount", {
+                count: regions,
+                value: format(regions),
+            }),
+        });
+    } else if (directory) {
+        lead = t("providerDirectory.place.lead.dealers", { dealers });
+    }
 
     return (
         <>
