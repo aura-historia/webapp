@@ -152,6 +152,8 @@ describe("ListingShippingSection viewer states", () => {
         expect(within(forYouBox()).getByText(/^Abholung: /)).toHaveTextContent(
             "Abholung: Nicht angegeben",
         );
+        // Collection shows once: in the assessment, not again under the terms.
+        expect(screen.queryByText("Abholung", { selector: "dt" })).not.toBeInTheDocument();
 
         const attribution = screen.getByRole("link", { name: "Amazon Location Service" });
         expect(attribution).toHaveAttribute("href", "https://example.com/attribution");
@@ -462,6 +464,7 @@ describe("ListingShippingSection provider terms", () => {
                 "Auf Anfrage. Nach Vereinbarung. Unabhängig von der Lieferung angeboten. Den Ort nennt Ihnen der Anbieter bei der Absprache.",
             ),
         ).toBeInTheDocument();
+        expect(screen.getByText("Abholung", { selector: "dt" })).toBeInTheDocument();
     });
 
     it("says collection is not offered", async () => {

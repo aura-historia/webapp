@@ -84,7 +84,8 @@ export function ListingShippingSection({
                 <ForYou shipping={shipping} personal={personal} viewer={viewer} text={text} />
             </div>
 
-            <ProviderTerms shipping={shipping} text={text} />
+            {/* Collection shows once: in the assessment when there is one, else in the terms. */}
+            <ProviderTerms shipping={shipping} text={text} showCollection={!personal} />
 
             <p className="max-w-[820px] border-t border-line-subtle pt-4 text-meta text-ink-muted">
                 {display && `${conversionNote(display, text)} `}
@@ -573,9 +574,11 @@ function collectionTermsText(
 function ProviderTerms({
     shipping,
     text,
+    showCollection,
 }: {
     readonly shipping?: ListingShippingDetail;
     readonly text: ShippingText;
+    readonly showCollection: boolean;
 }) {
     const { t } = text;
     const terms = shipping?.terms;
@@ -706,14 +709,16 @@ function ProviderTerms({
                 </p>
             ))}
 
-            <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-t border-line-subtle pt-4 @3xl:grid-cols-[160px_minmax(0,1fr)]">
-                <dt className={cn(LEGEND_CLASS, "pt-[3px]")}>
-                    {t("product.shipping.terms.collectionLabel")}
-                </dt>
-                <dd className="text-body-sm text-ink-secondary">
-                    {collectionTermsText(terms?.collection, text)}
-                </dd>
-            </dl>
+            {showCollection && (
+                <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-t border-line-subtle pt-4 @3xl:grid-cols-[160px_minmax(0,1fr)]">
+                    <dt className={cn(LEGEND_CLASS, "pt-[3px]")}>
+                        {t("product.shipping.terms.collectionLabel")}
+                    </dt>
+                    <dd className="text-body-sm text-ink-secondary">
+                        {collectionTermsText(terms?.collection, text)}
+                    </dd>
+                </dl>
+            )}
         </div>
     );
 }
