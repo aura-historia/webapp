@@ -71,10 +71,6 @@
       "title": "Terms & Conditions | Aura Historia",
       "description": "Terms and conditions for using Aura Historia, including information on paid services and payment processing."
     },
-    "searchShops": {
-      "title": "Search Shops | Aura Historia",
-      "description": "Search and discover trusted shops, auction houses, and dealers on Aura Historia."
-    },
     "providers": {
       "title": "Provider directory: dealers by country | Aura Historia",
       "description": "Every dealer Aura Historia monitors, country by country: the coverage map, the dealers in each country and a search by name."
@@ -226,13 +222,12 @@
     "closeMenu": "Close menu",
     "menu": "Menu",
     "searchLabel": "Search the global market",
-    "searchPlaceholder": "Search objects or providers — era, maker, style…",
+    "searchPlaceholder": "Search objects — era, maker, style…",
     "searchSubmit": "Search",
     "language": "Language",
     "currency": "Currency",
     "preferences": "Language, currency and units",
-    "searchPlaceholderShort": "Search objects or providers",
-    "searchProvidersPlaceholder": "Search providers by name"
+    "searchPlaceholderShort": "Search objects"
   },
   "footer": {
     "about": "About Us",
@@ -736,8 +731,7 @@
     "messages": {
       "error": {
         "description": "The search results could not be loaded. Please try again later.",
-        "headline": "Error loading <em>results.</em>",
-        "retry": "Try again"
+        "headline": "Error loading <em>results.</em>"
       },
       "noResults": {
         "description": "Try adjusting your search term or filters.",
@@ -775,11 +769,6 @@
     "totalObjects_one": "{{formattedCount}} object",
     "totalObjects_other": "{{formattedCount}} objects",
     "liveFiltersHint": "Filters apply as you change them",
-    "type": {
-      "label": "Search type",
-      "objects": "Objects",
-      "providers": "Providers"
-    },
     "activeFilters": "Active filters",
     "chip": {
       "price": "Price",
@@ -800,25 +789,9 @@
     "saveSearch": "Save search",
     "scrollToTop": "Back to top",
     "providers": {
-      "resultsAll": "All <em>providers</em>",
-      "hint": "Dealers, galleries and auction houses, matched by name",
-      "filterNote": "Providers are found by name. Filters for era, price, condition or provider apply to objects.",
-      "searchObjectsFor": "Search objects for “{{query}}”",
-      "browseObjects": "Browse all objects",
-      "showAll": "Show all providers",
       "viewProvider": "View provider",
       "website": "Website",
-      "websiteOf": "Visit the website of {{shop}} (opens in a new tab)",
-      "loading": "Loading providers",
-      "loadingMore": "Loading more providers…",
-      "allLoaded": "You have seen every provider.",
-      "allLoadedForQuery": "You have seen every provider matching “{{query}}”.",
-      "loadMoreError": "More providers could not be loaded.",
-      "noResults": {
-        "headline": "No providers <em>found.</em>",
-        "description": "No provider name contains “{{query}}”. Check the spelling, or search the objects themselves.",
-        "descriptionAll": "There are no providers to show right now."
-      }
+      "websiteOf": "Visit the website of {{shop}} (opens in a new tab)"
     },
     "ranking": {
       "trigger": "How results are ordered",

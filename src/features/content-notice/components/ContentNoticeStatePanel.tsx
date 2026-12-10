@@ -70,8 +70,7 @@ export function ContentNoticeMissingTarget() {
                     {t("contentNotice.missing.searchListings")}
                 </Link>
                 <Link
-                    to="/$lng/search/shops"
-                    search={{ q: "" }}
+                    to="/$lng/providers"
                     params={true}
                     from="/$lng"
                     className={cn(
