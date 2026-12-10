@@ -177,7 +177,7 @@ function IntervalToggle({ value, onChange }: IntervalToggleProps) {
     );
 }
 
-/** V — Pricing: the three plans, billed monthly or yearly, in the visitor's currency. */
+/** VI — Pricing: the three plans, billed monthly or yearly, in the visitor's currency. */
 export default function PricingSection() {
     const { t, i18n } = useTranslation();
     const { preferences } = useUserPreferences();

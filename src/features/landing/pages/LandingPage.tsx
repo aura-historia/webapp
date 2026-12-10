@@ -1,4 +1,5 @@
 import PricingSection from "@/features/billing/components/PricingSection.tsx";
+import { CoverageSection } from "@/features/landing/components/coverage-section/CoverageSection.tsx";
 import { DealersSection } from "@/features/landing/components/dealers-section/DealersSection.tsx";
 import FAQSection from "@/features/landing/components/faq-section/FAQSection.tsx";
 import HeroSection from "@/features/landing/components/hero-section/HeroSection.tsx";
@@ -10,7 +11,7 @@ import NewsletterSection from "@/features/newsletter/components/NewsletterSectio
 
 /**
  * The landing page, chapter by chapter as in the design: hero, latest acquisitions,
- * I–VII, and the closing newsletter band.
+ * I–VIII, and the closing newsletter band.
  */
 export default function LandingPage() {
     return (
@@ -18,6 +19,7 @@ export default function LandingPage() {
             <HeroSection />
             <LatestAcquisitionsSection />
             <OpportunitySection />
+            <CoverageSection />
             <PlatformSection />
             <HowItWorksSection />
             <PricingSection />

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * group): Geist Mono, uppercase, in one of five styles. Colour comes from the caller
  * (`text-ink-muted` for metadata, `text-brass-ink` for eyebrows on parchment).
  *
- * - `eyebrow` 12px / 0.2em: a chapter or page opener ("III — THE PLATFORM").
+ * - `eyebrow` 12px / 0.2em: a chapter or page opener ("IV — THE PLATFORM").
  * - `kicker` 11px / 0.16em: card kickers, footer and group heads.
  * - `label` 11px / 0.14em: stat labels, figure captions, sources.
  * - `legend` 10px / 0.14em: ledger column heads, form legends, metadata and filter headings.

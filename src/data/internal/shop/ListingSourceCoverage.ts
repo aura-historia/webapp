@@ -193,6 +193,11 @@ export function mapToListingSourceCoverage(
     return { asOf: timestamp(data.asOf, "asOf"), total, withoutCountry, byCountry };
 }
 
+/** Countries with at least one monitored dealer. */
+export function countDealerCountries(coverage: ListingSourceCoverage): number {
+    return coverage.byCountry.filter(({ sources }) => sources.byType.DEALER > 0).length;
+}
+
 /**
  * The share of the estimated eligible sources that are monitored, or `undefined` when the type is
  * not estimated or estimated at 0. It can exceed 1 when the estimate was low; do not clamp it

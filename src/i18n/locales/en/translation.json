@@ -1116,7 +1116,7 @@
         "title": "Act in time",
         "description": "We surface price and status changes plus new matching objects — you open the listing on the seller’s site and decide there whether to buy or bid."
       },
-      "eyebrow": "IV — How it works"
+      "eyebrow": "V — How it works"
     },
     "newsletter": {
       "title": "The best finds, <em>before they're gone.</em>",
@@ -1173,7 +1173,7 @@
           "answer": "No. Historical auction prices can be useful, but they do not automatically show what is available now. Aura Historia focuses on current discovery, monitoring, and timely market signals."
         }
       },
-      "eyebrow": "VII — Questions",
+      "eyebrow": "VIII — Questions",
       "contact": "Something else on your mind? Write to <mail>{{email}}</mail>"
     },
     "pricing": {
@@ -1225,7 +1225,7 @@
       "currentPlan": "Current plan",
       "upgrade": "Upgrade",
       "switchPlan": "Switch plan",
-      "eyebrow": "V — Pricing",
+      "eyebrow": "VI — Pricing",
       "alwaysFree": "Always free",
       "billingInterval": "Billing interval",
       "regularPrice": "Regular monthly price:"
@@ -1294,8 +1294,23 @@
         "source": "Source: IBISWorld US 2024 · IBISWorld Europe 2025"
       }
     },
+    "coverage": {
+      "eyebrow": "III — Coverage",
+      "title": "Where Aura Historia <em>searches today.</em>",
+      "lead": "We index the online stock of dealers, country by country, and add more as we go. Auction houses follow. Check which dealers are listed in yours.",
+      "cta": "Open the provider directory",
+      "figures": {
+        "dealers": "Dealers monitored",
+        "countries": "Countries monitored",
+        "auctionHouses": "Auction houses monitored",
+        "auctionHousesNone": "Auction houses · not covered yet",
+        "auctionHousesShort": "Auction houses"
+      },
+      "caption": "Countries are coloured by how many of their estimated eligible dealers we monitor, including those with no objects online right now.",
+      "captionLink": "Figures and the full list by country"
+    },
     "platform": {
-      "eyebrow": "III — The platform",
+      "eyebrow": "IV — The platform",
       "title": "Built for people who <em>look closer.</em>",
       "intro": "One place for collectors, decorators and dealers — for a market too large, too local and too fragmented to follow by habit.",
       "moreTools": "More tools · {{count}}",
@@ -1409,7 +1424,7 @@
       }
     },
     "dealers": {
-      "eyebrow": "VI — For dealers & auction houses",
+      "eyebrow": "VII — For dealers & auction houses",
       "title": "Put your inventory where the world's collectors <em>already search.</em>",
       "body": "Aura Historia doesn’t replace your shop — we send qualified buyers to it. Become a partner, connect your shop, and your objects appear in front of everyone already searching for them.",
       "apply": "Apply for admission",

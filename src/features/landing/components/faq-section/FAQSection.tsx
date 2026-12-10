@@ -70,7 +70,7 @@ export function FaqItem({
     );
 }
 
-/** VII — Questions: serif questions between hairlines, one answer open at a time. */
+/** VIII — Questions: serif questions between hairlines, one answer open at a time. */
 export default function FAQSection() {
     const { t } = useTranslation();
     const [openIndex, setOpenIndex] = useState(0);

@@ -1116,7 +1116,7 @@
         "title": "Agisci al momento giusto",
         "description": "Mettiamo in evidenza cambi di prezzo e stato, oltre a nuovi pezzi pertinenti; apri il prodotto sul sito del venditore e decidi lì se acquistare o fare un’offerta."
       },
-      "eyebrow": "IV — Come funziona"
+      "eyebrow": "V — Come funziona"
     },
     "newsletter": {
       "title": "Le scoperte migliori, <em>prima che spariscano.</em>",
@@ -1173,7 +1173,7 @@
           "answer": "No. I prezzi storici d’asta possono essere utili, ma non mostrano automaticamente cosa è disponibile oggi. Aura Historia si concentra sulla disponibilità attuale, sull’osservazione e su segnali di mercato tempestivi."
         }
       },
-      "eyebrow": "VII — Domande",
+      "eyebrow": "VIII — Domande",
       "contact": "Hai un’altra domanda? Scrivi a <mail>{{email}}</mail>"
     },
     "pricing": {
@@ -1225,7 +1225,7 @@
       "currentPlan": "Piano attuale",
       "upgrade": "Passa a un piano superiore",
       "switchPlan": "Cambia piano",
-      "eyebrow": "V — Prezzi",
+      "eyebrow": "VI — Prezzi",
       "alwaysFree": "Sempre gratuito",
       "billingInterval": "Periodo di fatturazione",
       "regularPrice": "Prezzo mensile normale:"
@@ -1294,8 +1294,23 @@
         "source": "Fonte: IBISWorld US 2024 · IBISWorld Europe 2025"
       }
     },
+    "coverage": {
+      "eyebrow": "III — Copertura",
+      "title": "Dove cerca Aura Historia <em>oggi.</em>",
+      "lead": "Indicizziamo l’offerta online dei commercianti paese per paese e ne aggiungiamo di continuo. Le case d’asta seguiranno. Verifichi quali commercianti del Suo paese sono presenti.",
+      "cta": "Apri l’elenco dei fornitori",
+      "figures": {
+        "dealers": "Commercianti seguiti",
+        "countries": "Paesi seguiti",
+        "auctionHouses": "Case d’asta seguite",
+        "auctionHousesNone": "Case d’asta · non ancora coperte",
+        "auctionHousesShort": "Case d’asta"
+      },
+      "caption": "Ogni paese è colorato in base a quanti dei suoi commercianti idonei stimati seguiamo, compresi quelli che al momento non hanno oggetti online.",
+      "captionLink": "Dati ed elenco completo per paese"
+    },
     "platform": {
-      "eyebrow": "III — La piattaforma",
+      "eyebrow": "IV — La piattaforma",
       "title": "Pensata per chi <em>guarda più da vicino.</em>",
       "intro": "Un luogo per collezionisti, arredatori e mercanti, per un mercato troppo vasto, troppo locale e troppo frammentato da seguire per abitudine.",
       "moreTools": "Altri strumenti · {{count}}",
@@ -1409,7 +1424,7 @@
       }
     },
     "dealers": {
-      "eyebrow": "VI — Per antiquari e case d’asta",
+      "eyebrow": "VII — Per antiquari e case d’asta",
       "title": "Porta il tuo inventario dove i collezionisti di tutto il mondo <em>cercano già.</em>",
       "body": "Aura Historia non sostituisce il tuo negozio: ti inviamo acquirenti qualificati. Diventa partner, collega il tuo negozio e i tuoi oggetti appariranno a chi li sta già cercando.",
       "apply": "Richiedi l’ammissione",

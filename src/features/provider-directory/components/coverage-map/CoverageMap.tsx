@@ -246,12 +246,20 @@ export function CoverageMap(props: CoverageMapProps) {
                     hatchId={legendHatchId}
                     estimateInfo={teaser ? undefined : props.estimateInfo}
                 />
-                {model && (
+                {model ? (
                     <span className="text-meta text-ink-muted">
                         {model.monitored === 0
                             ? sourcesLabel(0)
                             : t(`providerDirectory.coverageMap.footnote.${type}`)}
                     </span>
+                ) : (
+                    teaser && (
+                        // The teaser's host loads the snapshot after mount: the hidden footnote
+                        // holds its line, so the caption keeps its height when the colours arrive.
+                        <span className="invisible text-meta text-ink-muted">
+                            {t(`providerDirectory.coverageMap.footnote.${type}`)}
+                        </span>
+                    )
                 )}
             </figcaption>
         </figure>

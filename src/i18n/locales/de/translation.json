@@ -1116,7 +1116,7 @@
         "title": "Im richtigen Moment handeln",
         "description": "Wir zeigen Preis- und Statusänderungen sowie neue passende Objekte – Sie öffnen die Produkte beim Verkäufer und entscheiden dort über Kauf oder Gebot."
       },
-      "eyebrow": "IV — So funktioniert's"
+      "eyebrow": "V — So funktioniert's"
     },
     "newsletter": {
       "title": "Die besten Funde, <em>bevor sie weg sind.</em>",
@@ -1173,7 +1173,7 @@
           "answer": "Nein. Historische Zuschlagspreise können hilfreich sein, zeigen aber nicht automatisch, was heute verfügbar ist. Aura Historia konzentriert sich auf aktuelle Verfügbarkeit, Beobachtung und rechtzeitige Marktsignale."
         }
       },
-      "eyebrow": "VII — Fragen",
+      "eyebrow": "VIII — Fragen",
       "contact": "Noch etwas auf dem Herzen? Schreiben Sie an <mail>{{email}}</mail>"
     },
     "pricing": {
@@ -1225,7 +1225,7 @@
       "currentPlan": "Aktuelles Abo",
       "upgrade": "Upgrade",
       "switchPlan": "Abo wechseln",
-      "eyebrow": "V — Preise",
+      "eyebrow": "VI — Preise",
       "alwaysFree": "Dauerhaft kostenlos",
       "billingInterval": "Abrechnungszeitraum",
       "regularPrice": "Regulärer Monatspreis:"
@@ -1294,8 +1294,23 @@
         "source": "Quelle: IBISWorld US 2024 · IBISWorld Europe 2025"
       }
     },
+    "coverage": {
+      "eyebrow": "III — Abdeckung",
+      "title": "Wo Aura Historia <em>heute sucht.</em>",
+      "lead": "Wir indexieren das Online-Angebot von Händlern Land für Land und nehmen laufend weitere auf. Auktionshäuser folgen. Sehen Sie nach, welche Händler aus Ihrem Land gelistet sind.",
+      "cta": "Anbieterverzeichnis öffnen",
+      "figures": {
+        "dealers": "Erfasste Händler",
+        "countries": "Erfasste Länder",
+        "auctionHouses": "Erfasste Auktionshäuser",
+        "auctionHousesNone": "Auktionshäuser · noch nicht erfasst",
+        "auctionHousesShort": "Auktions­häuser"
+      },
+      "caption": "Jedes Land ist danach gefärbt, wie viele der dort geschätzt infrage kommenden Händler wir erfassen, auch solche, die gerade keine Objekte online haben.",
+      "captionLink": "Zahlen und alle Länder im Überblick"
+    },
     "platform": {
-      "eyebrow": "III — Die Plattform",
+      "eyebrow": "IV — Die Plattform",
       "title": "Gemacht für alle, die <em>genauer hinsehen.</em>",
       "intro": "Ein Platz für Sammler, Dekorateure und Händler – für einen Markt, der zu groß, zu lokal und zu zersplittert ist, um ihn aus Gewohnheit zu verfolgen.",
       "moreTools": "Weitere Werkzeuge · {{count}}",
@@ -1409,7 +1424,7 @@
       }
     },
     "dealers": {
-      "eyebrow": "VI — Für Händler & Auktionshäuser",
+      "eyebrow": "VII — Für Händler & Auktionshäuser",
       "title": "Bringen Sie Ihr Angebot dorthin, wo Sammler weltweit <em>bereits suchen.</em>",
       "body": "Aura Historia ersetzt Ihren Shop nicht – wir schicken qualifizierte Käufer zu Ihnen. Werden Sie Partner, verbinden Sie Ihren Shop und Ihre Objekte erscheinen bei all denen, die bereits danach suchen.",
       "apply": "Aufnahme beantragen",

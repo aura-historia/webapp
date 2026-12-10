@@ -1116,7 +1116,7 @@
         "title": "Actúa a tiempo",
         "description": "Te mostramos cambios de precio y estado, además de nuevas piezas relevantes; abres el producto en la web del vendedor y decides allí si comprar o pujar."
       },
-      "eyebrow": "IV — Cómo funciona"
+      "eyebrow": "V — Cómo funciona"
     },
     "newsletter": {
       "title": "Los mejores hallazgos, <em>antes de que desaparezcan.</em>",
@@ -1173,7 +1173,7 @@
           "answer": "No. Los precios históricos de subastas pueden ser útiles, pero no muestran automáticamente qué está disponible hoy. Aura Historia se centra en disponibilidad actual, seguimiento y señales de mercado a tiempo."
         }
       },
-      "eyebrow": "VII — Preguntas",
+      "eyebrow": "VIII — Preguntas",
       "contact": "¿Tienes otra pregunta? Escribe a <mail>{{email}}</mail>"
     },
     "pricing": {
@@ -1225,7 +1225,7 @@
       "currentPlan": "Plan actual",
       "upgrade": "Mejorar plan",
       "switchPlan": "Cambiar de plan",
-      "eyebrow": "V — Precios",
+      "eyebrow": "VI — Precios",
       "alwaysFree": "Siempre gratis",
       "billingInterval": "Periodo de facturación",
       "regularPrice": "Precio mensual habitual:"
@@ -1294,8 +1294,23 @@
         "source": "Fuente: IBISWorld US 2024 · IBISWorld Europe 2025"
       }
     },
+    "coverage": {
+      "eyebrow": "III — Cobertura",
+      "title": "Dónde busca Aura Historia <em>hoy.</em>",
+      "lead": "Indexamos el catálogo en línea de comerciantes país por país y añadimos más de forma continua. Las casas de subastas llegarán después. Compruebe qué comerciantes de su país están incluidos.",
+      "cta": "Abrir el directorio de proveedores",
+      "figures": {
+        "dealers": "Comerciantes seguidos",
+        "countries": "Países seguidos",
+        "auctionHouses": "Casas de subastas seguidas",
+        "auctionHousesNone": "Casas de subastas · aún no incluidas",
+        "auctionHousesShort": "Casas de subastas"
+      },
+      "caption": "Cada país se colorea según cuántos de sus comerciantes elegibles estimados seguimos, también los que ahora no tienen objetos en línea.",
+      "captionLink": "Cifras y la lista completa por país"
+    },
     "platform": {
-      "eyebrow": "III — La plataforma",
+      "eyebrow": "IV — La plataforma",
       "title": "Hecha para quienes <em>miran con más atención.</em>",
       "intro": "Un lugar para coleccionistas, decoradores y comerciantes, para un mercado demasiado grande, demasiado local y demasiado fragmentado como para seguirlo por costumbre.",
       "moreTools": "Más herramientas · {{count}}",
@@ -1409,7 +1424,7 @@
       }
     },
     "dealers": {
-      "eyebrow": "VI — Para comerciantes y casas de subastas",
+      "eyebrow": "VII — Para comerciantes y casas de subastas",
       "title": "Lleva tu inventario adonde los coleccionistas del mundo <em>ya buscan.</em>",
       "body": "Aura Historia no sustituye tu tienda: te enviamos compradores cualificados. Hazte partner, conecta tu tienda y tus objetos aparecerán ante quienes ya los están buscando.",
       "apply": "Solicitar la admisión",

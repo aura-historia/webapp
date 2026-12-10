@@ -1116,7 +1116,7 @@
         "title": "Agir au bon moment",
         "description": "Nous mettons en avant les changements de prix et de statut ainsi que les nouveaux objets pertinents ; vous ouvrez le produit chez le vendeur et décidez d’acheter ou d’enchérir."
       },
-      "eyebrow": "IV — Comment ça marche"
+      "eyebrow": "V — Comment ça marche"
     },
     "newsletter": {
       "title": "Les plus belles trouvailles, <em>avant qu’elles ne disparaissent.</em>",
@@ -1173,7 +1173,7 @@
           "answer": "Non. Les prix d’adjudication historiques peuvent être utiles, mais ils ne montrent pas automatiquement ce qui est disponible aujourd’hui. Aura Historia se concentre sur la disponibilité actuelle, le suivi et les signaux de marché au bon moment."
         }
       },
-      "eyebrow": "VII — Questions",
+      "eyebrow": "VIII — Questions",
       "contact": "Une autre question ? Écrivez à <mail>{{email}}</mail>"
     },
     "pricing": {
@@ -1225,7 +1225,7 @@
       "currentPlan": "Plan actuel",
       "upgrade": "Passer au niveau supérieur",
       "switchPlan": "Changer de plan",
-      "eyebrow": "V — Tarifs",
+      "eyebrow": "VI — Tarifs",
       "alwaysFree": "Toujours gratuit",
       "billingInterval": "Période de facturation",
       "regularPrice": "Prix mensuel habituel :"
@@ -1294,8 +1294,23 @@
         "source": "Source : IBISWorld US 2024 · IBISWorld Europe 2025"
       }
     },
+    "coverage": {
+      "eyebrow": "III — Couverture",
+      "title": "Où Aura Historia <em>cherche aujourd’hui.</em>",
+      "lead": "Nous indexons le stock en ligne des marchands, pays par pays, et en ajoutons au fil du temps. Les maisons de ventes suivront. Découvrez quels marchands de votre pays sont référencés.",
+      "cta": "Ouvrir l’annuaire des fournisseurs",
+      "figures": {
+        "dealers": "Marchands suivis",
+        "countries": "Pays suivis",
+        "auctionHouses": "Maisons de ventes suivies",
+        "auctionHousesNone": "Maisons de ventes · pas encore couvertes",
+        "auctionHousesShort": "Maisons de ventes"
+      },
+      "caption": "Chaque pays est coloré selon la part de ses marchands éligibles estimés que nous suivons, y compris ceux qui n’ont aucun objet en ligne en ce moment.",
+      "captionLink": "Chiffres et liste complète par pays"
+    },
     "platform": {
-      "eyebrow": "III — La plateforme",
+      "eyebrow": "IV — La plateforme",
       "title": "Conçue pour ceux qui <em>regardent de plus près.</em>",
       "intro": "Un lieu pour collectionneurs, décorateurs et marchands, face à un marché trop vaste, trop local et trop fragmenté pour être suivi par habitude.",
       "moreTools": "Autres outils · {{count}}",
@@ -1409,7 +1424,7 @@
       }
     },
     "dealers": {
-      "eyebrow": "VI — Pour les marchands et maisons de ventes",
+      "eyebrow": "VII — Pour les marchands et maisons de ventes",
       "title": "Placez votre inventaire là où les collectionneurs du monde entier <em>cherchent déjà.</em>",
       "body": "Aura Historia ne remplace pas votre boutique : nous vous envoyons des acheteurs qualifiés. Devenez partenaire, connectez votre boutique, et vos objets apparaissent auprès de tous ceux qui les recherchent déjà.",
       "apply": "Demander l’admission",
