@@ -71,10 +71,6 @@
       "title": "AGB | Aura Historia",
       "description": "Allgemeine Geschäftsbedingungen für die Nutzung von Aura Historia sowie Informationen zu kostenpflichtigen Leistungen und Zahlungsabwicklung."
     },
-    "searchShops": {
-      "title": "Shops suchen | Aura Historia",
-      "description": "Entdecken Sie vertrauenswürdige Shops, Auktionshäuser und Händler auf Aura Historia."
-    },
     "providers": {
       "title": "Anbieterverzeichnis: Händler nach Land | Aura Historia",
       "description": "Alle Händler, die Aura Historia erfasst, Land für Land: die Abdeckungskarte, die Händler jedes Landes und eine Suche nach Namen."
@@ -222,13 +218,12 @@
     "closeMenu": "Menü schließen",
     "menu": "Menü",
     "searchLabel": "Den globalen Markt durchsuchen",
-    "searchPlaceholder": "Objekte oder Anbieter suchen – Epoche, Hersteller, Stil…",
+    "searchPlaceholder": "Objekte suchen – Epoche, Hersteller, Stil…",
     "searchSubmit": "Suchen",
     "language": "Sprache",
     "currency": "Währung",
     "preferences": "Sprache, Währung und Einheiten",
-    "searchPlaceholderShort": "Objekte oder Anbieter suchen",
-    "searchProvidersPlaceholder": "Anbieter nach Namen suchen"
+    "searchPlaceholderShort": "Objekte suchen"
   },
   "footer": {
     "about": "Über uns",
@@ -732,8 +727,7 @@
     "messages": {
       "error": {
         "description": "Die Suchergebnisse konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
-        "headline": "Fehler beim Laden der <em>Ergebnisse.</em>",
-        "retry": "Erneut versuchen"
+        "headline": "Fehler beim Laden der <em>Ergebnisse.</em>"
       },
       "noResults": {
         "description": "Versuchen Sie, Ihren Suchbegriff oder Ihre Filter anzupassen.",
@@ -771,11 +765,6 @@
     "totalObjects_one": "{{formattedCount}} Objekt",
     "totalObjects_other": "{{formattedCount}} Objekte",
     "liveFiltersHint": "Filter wirken, sobald Sie sie ändern",
-    "type": {
-      "label": "Suchart",
-      "objects": "Objekte",
-      "providers": "Anbieter"
-    },
     "activeFilters": "Aktive Filter",
     "chip": {
       "price": "Preis",
@@ -796,25 +785,9 @@
     "saveSearch": "Suche speichern",
     "scrollToTop": "Nach oben",
     "providers": {
-      "resultsAll": "Alle <em>Anbieter</em>",
-      "hint": "Händler, Galerien und Auktionshäuser, gefunden über ihren Namen",
-      "filterNote": "Anbieter werden über ihren Namen gefunden. Filter wie Epoche, Preis, Zustand oder Anbieter gelten für Objekte.",
-      "searchObjectsFor": "Objekte zu „{{query}}“ suchen",
-      "browseObjects": "Alle Objekte ansehen",
-      "showAll": "Alle Anbieter anzeigen",
       "viewProvider": "Zum Anbieter",
       "website": "Website",
-      "websiteOf": "Website von {{shop}} besuchen (öffnet in einem neuen Tab)",
-      "loading": "Anbieter werden geladen",
-      "loadingMore": "Weitere Anbieter werden geladen…",
-      "allLoaded": "Sie haben alle Anbieter gesehen.",
-      "allLoadedForQuery": "Sie haben alle Anbieter zu „{{query}}“ gesehen.",
-      "loadMoreError": "Weitere Anbieter konnten nicht geladen werden.",
-      "noResults": {
-        "headline": "Keine Anbieter <em>gefunden.</em>",
-        "description": "Kein Anbietername enthält „{{query}}“. Prüfen Sie die Schreibweise oder suchen Sie direkt nach Objekten.",
-        "descriptionAll": "Derzeit gibt es keine Anbieter anzuzeigen."
-      }
+      "websiteOf": "Website von {{shop}} besuchen (öffnet in einem neuen Tab)"
     },
     "ranking": {
       "trigger": "Wie wir sortieren",

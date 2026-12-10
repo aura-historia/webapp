@@ -6,7 +6,6 @@ import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterA
 import { MobileAppBar } from "@/features/app-shell/components/navigation/MobileAppBar.tsx";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { SaveSearchButton } from "@/features/saved-searches/components/SaveSearchButton.tsx";
-import { SearchTypeTabs } from "@/features/search/common/components/SearchTypeTabs.tsx";
 import { ScrollToTopButton } from "@/features/search/common/components/ScrollToTopButton.tsx";
 import { ActiveFilterChips } from "@/features/search/products/components/ActiveFilterChips.tsx";
 import { SearchFilterDrawer } from "@/features/search/products/components/SearchFilterDrawer.tsx";
@@ -100,14 +99,7 @@ export function ProductSearchPage({ searchArgs }: ProductSearchPageProps) {
                     <SearchFilters searchFilters={searchArgs} origin={origin} variant="sidebar" />
                 </aside>
 
-                <div className="min-w-0 flex-1 pt-0 pb-28 sm:pt-8 sm:pb-30">
-                    <SearchTypeTabs
-                        active="objects"
-                        query={searchArgs.q}
-                        objectSearch={serializeSearchParams(searchArgs)}
-                        objectCount={formattedTotal}
-                    />
-
+                <div className="min-w-0 flex-1 pt-6 pb-28 sm:pt-8 sm:pb-30">
                     <header className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 sm:mb-6">
                         <div className="flex min-w-0 flex-col gap-2.5 sm:gap-3">
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">

@@ -17,10 +17,10 @@ describe("ShopNotFound", () => {
         ).toBeInTheDocument();
     });
 
-    it("links to the provider search", async () => {
+    it("links to the provider directory", async () => {
         await act(async () => renderWithRouter(<ShopNotFound />));
 
         const link = screen.getByRole("link", { name: "Anbieter entdecken" });
-        expect(link.getAttribute("href")).toMatch(/^\/de\/search\/shops(\?|$)/);
+        expect(link.getAttribute("href")).toBe("/de/providers");
     });
 });

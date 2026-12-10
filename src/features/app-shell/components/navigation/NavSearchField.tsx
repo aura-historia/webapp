@@ -17,10 +17,9 @@ interface NavSearchFieldProps {
     readonly className?: string;
 }
 
-/** The menu field shows its label; on provider search the others ask for a provider name. */
-function placeholderKey(variant: NavSearchFieldProps["variant"], isOnShopSearch: boolean) {
+/** The menu field shows its label; the app-bar fields ask for objects. */
+function placeholderKey(variant: NavSearchFieldProps["variant"]) {
     if (variant === "menu") return "header.searchLabel";
-    if (isOnShopSearch) return "header.searchProvidersPlaceholder";
     return variant === "bar" ? "header.searchPlaceholderShort" : "header.searchPlaceholder";
 }
 
@@ -29,7 +28,7 @@ export function NavSearchField({ variant, onSubmitted, className }: NavSearchFie
     const inputId = useId();
     const inputRef = useRef<HTMLInputElement>(null);
     const { setQuery } = useSearchQueryContext();
-    const { currentQuery, isOnShopSearch, isPending, submit } = useGlobalSearchSubmit();
+    const { currentQuery, isPending, submit } = useGlobalSearchSubmit();
     const [value, setValue] = useState(currentQuery);
 
     useEffect(() => {
@@ -72,12 +71,12 @@ export function NavSearchField({ variant, onSubmitted, className }: NavSearchFie
         // Give up focus so the results are not left under an open on-screen keyboard;
         // only the landing hero search takes focus on its own.
         inputRef.current?.blur();
-        submit(query, isOnShopSearch ? "shops" : "products");
+        submit(query);
         onSubmitted?.();
     };
 
     const isMenu = variant === "menu";
-    const placeholder = t(placeholderKey(variant, isOnShopSearch));
+    const placeholder = t(placeholderKey(variant));
 
     return (
         <form

@@ -18,10 +18,9 @@ export function ShopNotFound() {
                 description={t("shop.notFound.description")}
             >
                 <Link
-                    to="/$lng/search/shops"
+                    to="/$lng/providers"
                     params={true}
                     from="/$lng"
-                    search={{ q: "" }}
                     className={buttonVariants({ variant: "primary" })}
                 >
                     {t("shop.notFound.cta")}

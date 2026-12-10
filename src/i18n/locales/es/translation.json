@@ -71,10 +71,6 @@
     "admin": {
       "title": "Panel de administración | Aura Historia"
     },
-    "searchShops": {
-      "title": "Buscar tiendas | Aura Historia",
-      "description": "Descubre tiendas, casas de subastas y distribuidores de confianza en Aura Historia."
-    },
     "providers": {
       "title": "Directorio de proveedores: comerciantes por país | Aura Historia",
       "description": "Todos los comerciantes que sigue Aura Historia, país por país: el mapa de cobertura, los comerciantes de cada país y una búsqueda por nombre."
@@ -222,13 +218,12 @@
     "closeMenu": "Cerrar menú",
     "menu": "Menú",
     "searchLabel": "Buscar en el mercado global",
-    "searchPlaceholder": "Buscar objetos o proveedores: época, autor, estilo…",
+    "searchPlaceholder": "Buscar objetos: época, autor, estilo…",
     "searchSubmit": "Buscar",
     "language": "Idioma",
     "currency": "Moneda",
     "preferences": "Idioma, moneda y unidades",
-    "searchPlaceholderShort": "Buscar objetos o proveedores",
-    "searchProvidersPlaceholder": "Buscar proveedores por nombre"
+    "searchPlaceholderShort": "Buscar objetos"
   },
   "footer": {
     "about": "Sobre nosotros",
@@ -732,8 +727,7 @@
     "messages": {
       "error": {
         "description": "Los resultados de búsqueda no se pudieron cargar. Por favor, inténtelo de nuevo más tarde.",
-        "headline": "Error al cargar los <em>resultados.</em>",
-        "retry": "Intentar de nuevo"
+        "headline": "Error al cargar los <em>resultados.</em>"
       },
       "noResults": {
         "description": "Intente ajustar su término de búsqueda o filtros.",
@@ -771,11 +765,6 @@
     "totalObjects_one": "{{formattedCount}} objeto",
     "totalObjects_other": "{{formattedCount}} objetos",
     "liveFiltersHint": "Los filtros se aplican al cambiarlos",
-    "type": {
-      "label": "Tipo de búsqueda",
-      "objects": "Objetos",
-      "providers": "Proveedores"
-    },
     "activeFilters": "Filtros activos",
     "chip": {
       "price": "Precio",
@@ -796,25 +785,9 @@
     "saveSearch": "Guardar búsqueda",
     "scrollToTop": "Volver arriba",
     "providers": {
-      "resultsAll": "Todos los <em>proveedores</em>",
-      "hint": "Anticuarios, galerías y casas de subastas, buscados por nombre",
-      "filterNote": "Los proveedores se buscan por nombre. Los filtros de época, precio, estado o proveedor se aplican a los objetos.",
-      "searchObjectsFor": "Buscar objetos para «{{query}}»",
-      "browseObjects": "Ver todos los objetos",
-      "showAll": "Mostrar todos los proveedores",
       "viewProvider": "Ver proveedor",
       "website": "Sitio web",
-      "websiteOf": "Visitar el sitio web de {{shop}} (se abre en una pestaña nueva)",
-      "loading": "Cargando proveedores",
-      "loadingMore": "Cargando más proveedores…",
-      "allLoaded": "Ha visto todos los proveedores.",
-      "allLoadedForQuery": "Ha visto todos los proveedores que coinciden con «{{query}}».",
-      "loadMoreError": "No se pudieron cargar más proveedores.",
-      "noResults": {
-        "headline": "No se encontraron <em>proveedores.</em>",
-        "description": "Ningún nombre de proveedor contiene «{{query}}». Revise la ortografía o busque directamente los objetos.",
-        "descriptionAll": "Ahora mismo no hay proveedores que mostrar."
-      }
+      "websiteOf": "Visitar el sitio web de {{shop}} (se abre en una pestaña nueva)"
     },
     "ranking": {
       "trigger": "Cómo ordenamos los resultados",
