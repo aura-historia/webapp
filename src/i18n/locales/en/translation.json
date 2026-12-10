@@ -8358,10 +8358,9 @@
     },
     "page": {
       "eyebrow": "Provider directory",
-      "title": "Every dealer we search, <em>country by country.</em>",
-      "lead": "Aura Historia monitors the online stock of {{dealers}} in {{countries}}, and the list grows as we add more.",
-      "leadMore": "Open a country to see who is listed there, or find a dealer by name.",
-      "leadFallback": "Aura Historia monitors the online stock of dealers country by country, and the list grows as we add more.",
+      "title": "Every provider we search, <em>country by country.</em>",
+      "lead": "Aura Historia monitors the steadily growing online stock of {{dealers}} in {{countries}}. We keep adding more countries and providers.",
+      "leadFallback": "Aura Historia monitors the online stock of dealers country by country.",
       "dealersCount_one": "{{value}} dealer",
       "dealersCount_other": "{{value}} dealers",
       "figures": {
@@ -8375,7 +8374,7 @@
       "asOf": "Figures as of {{date}}. Counted are the dealers Aura Historia monitors, including those with no objects online right now, so this can be higher than the number of dealers with indexed objects on the home page.",
       "map": {
         "title": "Where we <em>search.</em>",
-        "intro": "Each country is coloured by how many of its estimated eligible dealers we monitor. Point at a country, or move to it with the keyboard, to see its figures.",
+        "intro": "Below, each country is coloured by how many of its estimated eligible dealers we monitor. Point at a country for more information.",
         "typeLabel": "Provider type",
         "types": {
           "DEALER": "Dealers",
@@ -8419,7 +8418,7 @@
       },
       "find": {
         "title": "Find a <em>dealer.</em>",
-        "intro": "Search by name to check whether a dealer is listed. Every listed dealer has its own page with the objects we found.",
+        "intro": "Search by name to check whether a dealer is listed. Every listed dealer has its own page with its objects.",
         "nameLabel": "Dealer name",
         "namePlaceholder": "For example Galerie Meyer",
         "countryLabel": "Country",

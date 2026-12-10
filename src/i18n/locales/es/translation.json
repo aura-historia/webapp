@@ -8358,10 +8358,9 @@
     },
     "page": {
       "eyebrow": "Directorio de proveedores",
-      "title": "Cada comerciante que consultamos, <em>país por país.</em>",
-      "lead": "Aura Historia sigue el catálogo en línea de {{dealers}} en {{countries}}, y la lista crece a medida que añadimos más.",
-      "leadMore": "Abra un país para ver quién figura en él o busque un comerciante por su nombre.",
-      "leadFallback": "Aura Historia sigue el catálogo en línea de comerciantes país por país, y la lista crece a medida que añadimos más.",
+      "title": "Cada proveedor que consultamos, <em>país por país.</em>",
+      "lead": "Aura Historia sigue el catálogo en línea, en constante crecimiento, de {{dealers}} en {{countries}}. Añadimos continuamente más países y proveedores.",
+      "leadFallback": "Aura Historia sigue el catálogo en línea de comerciantes país por país.",
       "dealersCount_one": "{{value}} comerciante",
       "dealersCount_other": "{{value}} comerciantes",
       "figures": {
@@ -8375,7 +8374,7 @@
       "asOf": "Cifras a fecha de {{date}}. Se cuentan los comerciantes que sigue Aura Historia, también los que ahora no tienen objetos en línea, por lo que la cifra puede ser mayor que la de comerciantes con objetos indexados en la página de inicio.",
       "map": {
         "title": "Dónde <em>buscamos.</em>",
-        "intro": "Cada país se colorea según cuántos de sus comerciantes elegibles estimados seguimos. Señale un país o desplácese hasta él con el teclado para ver sus cifras.",
+        "intro": "Abajo, cada país se colorea según cuántos de sus comerciantes elegibles estimados seguimos. Señale un país para ver más información.",
         "typeLabel": "Tipo de proveedor",
         "types": {
           "DEALER": "Comerciantes",
@@ -8419,7 +8418,7 @@
       },
       "find": {
         "title": "Buscar un <em>comerciante.</em>",
-        "intro": "Busque por nombre para comprobar si un comerciante figura en el directorio. Cada comerciante tiene su propia página con los objetos que hemos encontrado.",
+        "intro": "Busque por nombre para comprobar si un comerciante figura en el directorio. Cada comerciante tiene su propia página con sus objetos.",
         "nameLabel": "Nombre del comerciante",
         "namePlaceholder": "Por ejemplo, Galerie Meyer",
         "countryLabel": "País",

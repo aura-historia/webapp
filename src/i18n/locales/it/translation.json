@@ -8358,10 +8358,9 @@
     },
     "page": {
       "eyebrow": "Elenco dei fornitori",
-      "title": "Ogni commerciante che consultiamo, <em>paese per paese.</em>",
-      "lead": "Aura Historia segue l’offerta online di {{dealers}} in {{countries}}, e l’elenco cresce man mano che ne aggiungiamo altri.",
-      "leadMore": "Apra un paese per vedere chi vi è elencato, oppure cerchi un commerciante per nome.",
-      "leadFallback": "Aura Historia segue l’offerta online dei commercianti paese per paese, e l’elenco cresce man mano che ne aggiungiamo altri.",
+      "title": "Ogni fornitore che consultiamo, <em>paese per paese.</em>",
+      "lead": "Aura Historia segue l’offerta online, in costante crescita, di {{dealers}} in {{countries}}. Aggiungiamo continuamente nuovi paesi e nuovi fornitori.",
+      "leadFallback": "Aura Historia segue l’offerta online dei commercianti paese per paese.",
       "dealersCount_one": "{{value}} commerciante",
       "dealersCount_other": "{{value}} commercianti",
       "figures": {
@@ -8375,7 +8374,7 @@
       "asOf": "Dati al {{date}}. Sono contati i commercianti seguiti da Aura Historia, anche quelli che al momento non hanno oggetti online; il numero può quindi superare quello dei commercianti con oggetti indicizzati nella pagina iniziale.",
       "map": {
         "title": "Dove <em>cerchiamo.</em>",
-        "intro": "Ogni paese è colorato in base a quanti dei suoi commercianti idonei stimati seguiamo. Punti un paese, o lo raggiunga con la tastiera, per vederne i dati.",
+        "intro": "Qui sotto ogni paese è colorato in base a quanti dei suoi commercianti idonei stimati seguiamo. Punti un paese per maggiori informazioni.",
         "typeLabel": "Tipo di fornitore",
         "types": {
           "DEALER": "Commercianti",
@@ -8419,7 +8418,7 @@
       },
       "find": {
         "title": "Trovare un <em>commerciante.</em>",
-        "intro": "Cerchi per nome per verificare se un commerciante è elencato. Ogni commerciante elencato ha una propria pagina con gli oggetti che abbiamo trovato.",
+        "intro": "Cerchi per nome per verificare se un commerciante è elencato. Ogni commerciante elencato ha una propria pagina con i suoi oggetti.",
         "nameLabel": "Nome del commerciante",
         "namePlaceholder": "Per esempio Galerie Meyer",
         "countryLabel": "Paese",

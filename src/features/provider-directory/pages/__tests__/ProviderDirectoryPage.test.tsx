@@ -160,12 +160,12 @@ describe("ProviderDirectoryPage", () => {
 
         expect(
             await screen.findByText(
-                /Aura Historia erfasst das Online-Angebot von 452 Händlern in 4 Ländern/,
+                /Aura Historia erfasst das stetig wachsende Online-Angebot von 452 Händlern in 4 Ländern/,
             ),
         ).toBeInTheDocument();
         const header = screen.getByRole("banner");
         expect(within(header).getByRole("heading", { level: 1 })).toHaveTextContent(
-            "Jeder Händler, den wir durchsuchen, Land für Land.",
+            "Alle Anbieter, die wir durchsuchen, Land für Land.",
         );
         expect(within(header).getByText("Erfasste Händler").closest("div")).toHaveTextContent(
             "452",

@@ -81,7 +81,6 @@ export function ProviderDirectoryHeader({
                               }),
                           })
                         : t("providerDirectory.page.leadFallback")}
-                    <span className="max-sm:hidden"> {t("providerDirectory.page.leadMore")}</span>
                 </p>
             </div>
             {coverage && (

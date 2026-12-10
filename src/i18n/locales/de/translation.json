@@ -8358,10 +8358,9 @@
     },
     "page": {
       "eyebrow": "Anbieterverzeichnis",
-      "title": "Jeder Händler, den wir durchsuchen, <em>Land für Land.</em>",
-      "lead": "Aura Historia erfasst das Online-Angebot von {{dealers}} in {{countries}}, und es kommen laufend weitere hinzu.",
-      "leadMore": "Öffnen Sie ein Land, um zu sehen, wer dort gelistet ist, oder finden Sie einen Händler nach Namen.",
-      "leadFallback": "Aura Historia erfasst das Online-Angebot von Händlern Land für Land, und es kommen laufend weitere hinzu.",
+      "title": "Alle Anbieter, die wir durchsuchen, <em>Land für Land.</em>",
+      "lead": "Aura Historia erfasst das stetig wachsende Online-Angebot von {{dealers}} in {{countries}}. Wir fügen kontinuierlich weitere Länder und Anbieter hinzu.",
+      "leadFallback": "Aura Historia erfasst das Online-Angebot von Händlern Land für Land.",
       "dealersCount_one": "{{value}} Händler",
       "dealersCount_other": "{{value}} Händlern",
       "figures": {
@@ -8375,7 +8374,7 @@
       "asOf": "Zahlen vom {{date}}. Gezählt sind die Händler, die Aura Historia erfasst, auch solche, die gerade keine Objekte online haben. Die Zahl kann daher höher sein als die der Händler mit indexierten Objekten auf der Startseite.",
       "map": {
         "title": "Wo wir <em>suchen.</em>",
-        "intro": "Jedes Land ist danach eingefärbt, wie viele seiner geschätzt infrage kommenden Händler wir erfassen. Zeigen Sie auf ein Land oder wählen Sie es mit der Tastatur an, um seine Zahlen zu sehen.",
+        "intro": "Unten ist jedes Land entsprechend unserer Abdeckung gegen die Anzahl der dort geschätzt infrage kommenden Händler gefärbt. Zeigen Sie für mehr Informationen auf ein Land.",
         "typeLabel": "Art des Anbieters",
         "types": {
           "DEALER": "Händler",
@@ -8419,7 +8418,7 @@
       },
       "find": {
         "title": "Einen Händler <em>finden.</em>",
-        "intro": "Suchen Sie nach Namen, um zu prüfen, ob ein Händler gelistet ist. Jeder gelistete Händler hat eine eigene Seite mit den Objekten, die wir gefunden haben.",
+        "intro": "Suchen Sie nach Namen, um zu prüfen, ob ein Händler gelistet ist. Jeder gelistete Händler hat eine eigene Seite mit seinen Objekten.",
         "nameLabel": "Name des Händlers",
         "namePlaceholder": "Zum Beispiel Galerie Meyer",
         "countryLabel": "Land",

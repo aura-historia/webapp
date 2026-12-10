@@ -8358,10 +8358,9 @@
     },
     "page": {
       "eyebrow": "Annuaire des fournisseurs",
-      "title": "Chaque marchand que nous consultons, <em>pays par pays.</em>",
-      "lead": "Aura Historia suit le stock en ligne de {{dealers}} dans {{countries}}, et la liste s’allonge à mesure que nous en ajoutons.",
-      "leadMore": "Ouvrez un pays pour voir qui y est référencé, ou trouvez un marchand par son nom.",
-      "leadFallback": "Aura Historia suit le stock en ligne des marchands pays par pays, et la liste s’allonge à mesure que nous en ajoutons.",
+      "title": "Chaque fournisseur que nous consultons, <em>pays par pays.</em>",
+      "lead": "Aura Historia suit le stock en ligne, en croissance continue, de {{dealers}} dans {{countries}}. Nous ajoutons en continu de nouveaux pays et de nouveaux fournisseurs.",
+      "leadFallback": "Aura Historia suit le stock en ligne des marchands pays par pays.",
       "dealersCount_one": "{{value}} marchand",
       "dealersCount_other": "{{value}} marchands",
       "figures": {
@@ -8375,7 +8374,7 @@
       "asOf": "Chiffres au {{date}}. Sont comptés les marchands suivis par Aura Historia, y compris ceux qui n’ont aucun objet en ligne en ce moment ; ce nombre peut donc dépasser celui des marchands aux objets indexés sur la page d’accueil.",
       "map": {
         "title": "Où nous <em>cherchons.</em>",
-        "intro": "Chaque pays est coloré selon la part de ses marchands éligibles estimés que nous suivons. Pointez un pays, ou atteignez-le au clavier, pour voir ses chiffres.",
+        "intro": "Ci-dessous, chaque pays est coloré selon la part de ses marchands éligibles estimés que nous suivons. Pointez un pays pour plus d’informations.",
         "typeLabel": "Type de fournisseur",
         "types": {
           "DEALER": "Marchands",
@@ -8419,7 +8418,7 @@
       },
       "find": {
         "title": "Trouver un <em>marchand.</em>",
-        "intro": "Cherchez par nom pour vérifier si un marchand est référencé. Chaque marchand référencé a sa propre page avec les objets que nous avons trouvés.",
+        "intro": "Cherchez par nom pour vérifier si un marchand est référencé. Chaque marchand référencé a sa propre page avec ses objets.",
         "nameLabel": "Nom du marchand",
         "namePlaceholder": "Par exemple Galerie Meyer",
         "countryLabel": "Pays",
