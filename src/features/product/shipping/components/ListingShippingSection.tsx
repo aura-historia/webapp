@@ -71,7 +71,6 @@ export function ListingShippingSection({
                 <ProductSectionHeading
                     id="listing-shipping-title"
                     title={t("product.shipping.section.title")}
-                    eyebrow={t("product.shipping.section.eyebrow")}
                 />
                 {personal && <SearchLocationChip personal={personal} text={text} />}
             </div>
