@@ -41,7 +41,6 @@ import {
 } from "@/lib/shipping/shippingText.ts";
 import { cn } from "@/lib/utils.ts";
 
-const LABEL_CLASS = cn(monoLabelVariants({ size: "label" }), "text-ink-muted");
 const LEGEND_CLASS = cn(monoLabelVariants({ size: "legend" }), "text-ink-muted");
 
 /**
@@ -596,15 +595,11 @@ function ProviderTerms({
 
     return (
         <div className="flex flex-col gap-4">
-            <h3 id="listing-shipping-terms" className={LABEL_CLASS}>
-                {t("product.shipping.terms.title")}
-            </h3>
-
             {rows.length > 0 && (
                 <section
                     // biome-ignore lint/a11y/noNoninteractiveTabindex: the scrolling table must be reachable by keyboard.
                     tabIndex={0} // NOSONAR: the scrolling table must be reachable by keyboard.
-                    aria-labelledby="listing-shipping-terms"
+                    aria-label={t("product.shipping.terms.title")}
                     className="max-w-full overflow-x-auto focus-ring"
                 >
                     <table className="w-full border-separate border-spacing-0 text-left @max-3xl:block">
