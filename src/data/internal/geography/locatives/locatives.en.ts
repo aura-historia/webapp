@@ -1,12 +1,40 @@
 // Hand-curated, not generated: English locatives ("in the Netherlands"). See `PlaceLocative.ts`.
 
-/** Names that English writes with "the" after "in" (`in the Balearic Islands`). */
-const WITH_ARTICLE =
-    /(^(Republic|Region|Province|Isle|Principality|Community|State) |(Islands|Isles|Republic|Territories|Territory|Community|Country|Region|Emirates|Netherlands|Kingdom|States|Valley)$)/u;
+/** First words of names that English writes with "the" (`in the Republic of …`). */
+const ARTICLE_HEADS = [
+    "Republic",
+    "Region",
+    "Province",
+    "Isle",
+    "Principality",
+    "Community",
+    "State",
+];
+
+/** Last words of names that English writes with "the" (`in the Balearic Islands`). */
+const ARTICLE_TAILS = [
+    "Islands",
+    "Isles",
+    "Republic",
+    "Territories",
+    "Territory",
+    "Community",
+    "Country",
+    "Region",
+    "Emirates",
+    "Netherlands",
+    "Kingdom",
+    "States",
+    "Valley",
+];
 
 /** "in {name}", or "in the {name}" for names that take the article. */
 export function locativeRule(name: string): string {
-    return WITH_ARTICLE.test(name) ? `in the |${name}` : `in |${name}`;
+    const words = name.split(" ");
+    const withArticle =
+        (words.length > 1 && ARTICLE_HEADS.includes(words[0] ?? "")) ||
+        ARTICLE_TAILS.includes(words.at(-1) ?? "");
+    return withArticle ? `in the |${name}` : `in |${name}`;
 }
 
 /** Places the rule gets wrong; `prefix|name`. */

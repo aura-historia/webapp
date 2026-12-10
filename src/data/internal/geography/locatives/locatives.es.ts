@@ -5,13 +5,20 @@
  * (`en las Islas Cook`, `en la Comunidad de Madrid`, `en el cantón de Ginebra`).
  */
 export function locativeRule(name: string): string {
-    if (/^Islas /u.test(name)) return `en las |${name}`;
-    if (/^Isla /u.test(name)) return `en la |${name}`;
-    if (/^(República|Región|Comunidad|Ciudad|Colectividad) /u.test(name)) return `en la |${name}`;
-    if (/^Provincia /u.test(name)) return `en la |p${name.slice(1)}`;
-    if (/^Cantón /u.test(name)) return `en el |c${name.slice(1)}`;
-    if (/^(Principado|Territorio|Departamento) /u.test(name)) return `en el |${name}`;
-    if (/^Territorios /u.test(name)) return `en los |${name}`;
+    const head = name.split(" ")[0] ?? "";
+    const named = head !== name;
+    if (named && head === "Islas") return `en las |${name}`;
+    if (
+        named &&
+        ["Isla", "República", "Región", "Comunidad", "Ciudad", "Colectividad"].includes(head)
+    ) {
+        return `en la |${name}`;
+    }
+    if (named && head === "Provincia") return `en la |p${name.slice(1)}`;
+    if (named && head === "Cantón") return `en el |c${name.slice(1)}`;
+    if (named && ["Principado", "Territorio", "Departamento"].includes(head))
+        return `en el |${name}`;
+    if (named && head === "Territorios") return `en los |${name}`;
     return `en |${name}`;
 }
 

@@ -1,18 +1,33 @@
 // Hand-curated, not generated: Italian locatives ("nel Regno Unito"). See `PlaceLocative.ts`.
 
+/** The article fused with "in" before names whose first word takes one. */
+const HEAD_PREFIXES: Readonly<Record<string, string>> = {
+    Isole: "nelle ",
+    Terre: "nelle ",
+    Isola: "nell’",
+    Repubblica: "nella ",
+    Regione: "nella ",
+    Comunità: "nella ",
+    Provincia: "nella ",
+    Città: "nella ",
+    Canton: "nel ",
+    Cantone: "nel ",
+    Territorio: "nel ",
+    Dipartimento: "nel ",
+    Principato: "nel ",
+    Territori: "nei ",
+    Paesi: "nei ",
+};
+
 /**
  * "in {name}" for countries and regions (`in Germania`, `in Baviera`), the article fused with
  * "in" before names that take one (`nel Canton Ticino`, `nelle Isole Cook`, `nella Repubblica
  * Dominicana`), and "a" before cities and small islands, which are curated.
  */
 export function locativeRule(name: string): string {
-    if (/^Isole /u.test(name)) return `nelle |${name}`;
-    if (/^Isola /u.test(name)) return `nell’|${name}`;
-    if (/^(Repubblica|Regione|Comunità|Provincia|Città) /u.test(name)) return `nella |${name}`;
-    if (/^(Canton|Cantone|Territorio|Dipartimento|Principato) /u.test(name)) return `nel |${name}`;
-    if (/^(Territori|Paesi) /u.test(name)) return `nei |${name}`;
-    if (/^(Terre) /u.test(name)) return `nelle |${name}`;
-    return `in |${name}`;
+    const head = name.split(" ")[0] ?? "";
+    const prefix = head === name ? undefined : HEAD_PREFIXES[head];
+    return `${prefix ?? "in "}|${name}`;
 }
 
 /** Places the rule gets wrong; `prefix|name`. */

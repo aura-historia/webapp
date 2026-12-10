@@ -9,8 +9,8 @@ export function locativeRule(name: string): string {
     if (/^(Provinz|Region|Republik|Autonome Region|Präfektur|Grafschaft) /u.test(name)) {
         return `in der |${name}`;
     }
-    if (/inseln$/u.test(name)) return `auf den |${name}`;
-    if (/insel$/u.test(name)) return `auf der |${name}`;
+    if (name.endsWith("inseln")) return `auf den |${name}`;
+    if (name.endsWith("insel")) return `auf der |${name}`;
     return `in |${name}`;
 }
 
