@@ -1294,23 +1294,8 @@
         "source": "Fuente: IBISWorld US 2024 · IBISWorld Europe 2025"
       }
     },
-    "coverage": {
-      "eyebrow": "III — Cobertura",
-      "title": "Dónde busca Aura Historia <em>hoy.</em>",
-      "lead": "Indexamos el catálogo en línea de comerciantes de arte y antigüedades país por país y añadimos más países de forma continua. Las casas de subastas y los marketplaces llegarán pronto. Comprueba qué comerciantes de tu país están incluidos y sugiérenos los que aún echas en falta.",
-      "cta": "Explorar proveedores",
-      "figures": {
-        "dealers": "Comerciantes seguidos",
-        "countries": "Países seguidos",
-        "auctionHouses": "Casas de subastas seguidas",
-        "auctionHousesNone": "Casas de subastas · aún no incluidas",
-        "auctionHousesShort": "Casas de subastas"
-      },
-      "caption": "Cada país se colorea según cuántos de sus comerciantes elegibles estimados seguimos, también los que ahora no tienen objetos en línea.",
-      "captionLink": "Cifras y la lista completa por país"
-    },
     "platform": {
-      "eyebrow": "IV — La plataforma",
+      "eyebrow": "III — La plataforma",
       "title": "Hecha para quienes <em>miran con más atención.</em>",
       "intro": "Un lugar para coleccionistas, decoradores y comerciantes, para un mercado demasiado grande, demasiado local y demasiado fragmentado como para seguirlo por costumbre.",
       "moreTools": "Más herramientas · {{count}}",
@@ -1422,6 +1407,21 @@
         "measure": "Mediana del precio de oferta",
         "period": "12 meses"
       }
+    },
+    "coverage": {
+      "eyebrow": "IV — Cobertura",
+      "title": "Dónde busca Aura Historia <em>hoy.</em>",
+      "lead": "Indexamos el catálogo en línea de comerciantes de arte y antigüedades país por país y añadimos más países de forma continua. Las casas de subastas y los marketplaces llegarán pronto. Comprueba qué comerciantes de tu país están incluidos y sugiérenos los que aún echas en falta.",
+      "cta": "Explorar proveedores",
+      "figures": {
+        "dealers": "Comerciantes seguidos",
+        "countries": "Países seguidos",
+        "auctionHouses": "Casas de subastas seguidas",
+        "auctionHousesNone": "Casas de subastas · aún no incluidas",
+        "auctionHousesShort": "Casas de subastas"
+      },
+      "caption": "Cada país se colorea según cuántos de sus comerciantes elegibles estimados seguimos, también los que ahora no tienen objetos en línea.",
+      "captionLink": "Cifras y la lista completa por país"
     },
     "dealers": {
       "eyebrow": "VII — Para comerciantes y casas de subastas",

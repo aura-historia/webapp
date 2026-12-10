@@ -1294,23 +1294,8 @@
         "source": "Source : IBISWorld US 2024 · IBISWorld Europe 2025"
       }
     },
-    "coverage": {
-      "eyebrow": "III — Couverture",
-      "title": "Où Aura Historia <em>cherche aujourd’hui.</em>",
-      "lead": "Nous indexons le stock en ligne des marchands d’art et d’antiquités, pays par pays, et ajoutons régulièrement de nouveaux pays. Les maisons de ventes et les places de marché suivront bientôt. Découvrez quels marchands de votre pays sont référencés et suggérez-nous ceux qui vous manquent encore.",
-      "cta": "Parcourir les fournisseurs",
-      "figures": {
-        "dealers": "Marchands suivis",
-        "countries": "Pays suivis",
-        "auctionHouses": "Maisons de ventes suivies",
-        "auctionHousesNone": "Maisons de ventes · pas encore couvertes",
-        "auctionHousesShort": "Maisons de ventes"
-      },
-      "caption": "Chaque pays est coloré selon la part de ses marchands éligibles estimés que nous suivons, y compris ceux qui n’ont aucun objet en ligne en ce moment.",
-      "captionLink": "Chiffres et liste complète par pays"
-    },
     "platform": {
-      "eyebrow": "IV — La plateforme",
+      "eyebrow": "III — La plateforme",
       "title": "Conçue pour ceux qui <em>regardent de plus près.</em>",
       "intro": "Un lieu pour collectionneurs, décorateurs et marchands, face à un marché trop vaste, trop local et trop fragmenté pour être suivi par habitude.",
       "moreTools": "Autres outils · {{count}}",
@@ -1422,6 +1407,21 @@
         "measure": "Prix demandé médian",
         "period": "12 mois"
       }
+    },
+    "coverage": {
+      "eyebrow": "IV — Couverture",
+      "title": "Où Aura Historia <em>cherche aujourd’hui.</em>",
+      "lead": "Nous indexons le stock en ligne des marchands d’art et d’antiquités, pays par pays, et ajoutons régulièrement de nouveaux pays. Les maisons de ventes et les places de marché suivront bientôt. Découvrez quels marchands de votre pays sont référencés et suggérez-nous ceux qui vous manquent encore.",
+      "cta": "Parcourir les fournisseurs",
+      "figures": {
+        "dealers": "Marchands suivis",
+        "countries": "Pays suivis",
+        "auctionHouses": "Maisons de ventes suivies",
+        "auctionHousesNone": "Maisons de ventes · pas encore couvertes",
+        "auctionHousesShort": "Maisons de ventes"
+      },
+      "caption": "Chaque pays est coloré selon la part de ses marchands éligibles estimés que nous suivons, y compris ceux qui n’ont aucun objet en ligne en ce moment.",
+      "captionLink": "Chiffres et liste complète par pays"
     },
     "dealers": {
       "eyebrow": "VII — Pour les marchands et maisons de ventes",

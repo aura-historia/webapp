@@ -19,8 +19,8 @@ export default function LandingPage() {
             <HeroSection />
             <LatestAcquisitionsSection />
             <OpportunitySection />
-            <CoverageSection />
             <PlatformSection />
+            <CoverageSection />
             <HowItWorksSection />
             <PricingSection />
             <DealersSection />

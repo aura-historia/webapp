@@ -1294,23 +1294,8 @@
         "source": "Fonte: IBISWorld US 2024 · IBISWorld Europe 2025"
       }
     },
-    "coverage": {
-      "eyebrow": "III — Copertura",
-      "title": "Dove cerca Aura Historia <em>oggi.</em>",
-      "lead": "Indicizziamo l’offerta online dei commercianti d’arte e antiquariato paese per paese e aggiungiamo continuamente nuovi paesi. Case d’asta e marketplace arriveranno presto. Verifica quali commercianti del tuo paese sono presenti e segnalaci quelli che ancora ti mancano.",
-      "cta": "Sfoglia i fornitori",
-      "figures": {
-        "dealers": "Commercianti seguiti",
-        "countries": "Paesi seguiti",
-        "auctionHouses": "Case d’asta seguite",
-        "auctionHousesNone": "Case d’asta · non ancora coperte",
-        "auctionHousesShort": "Case d’asta"
-      },
-      "caption": "Ogni paese è colorato in base a quanti dei suoi commercianti idonei stimati seguiamo, compresi quelli che al momento non hanno oggetti online.",
-      "captionLink": "Dati ed elenco completo per paese"
-    },
     "platform": {
-      "eyebrow": "IV — La piattaforma",
+      "eyebrow": "III — La piattaforma",
       "title": "Pensata per chi <em>guarda più da vicino.</em>",
       "intro": "Un luogo per collezionisti, arredatori e mercanti, per un mercato troppo vasto, troppo locale e troppo frammentato da seguire per abitudine.",
       "moreTools": "Altri strumenti · {{count}}",
@@ -1422,6 +1407,21 @@
         "measure": "Prezzo richiesto mediano",
         "period": "12 mesi"
       }
+    },
+    "coverage": {
+      "eyebrow": "IV — Copertura",
+      "title": "Dove cerca Aura Historia <em>oggi.</em>",
+      "lead": "Indicizziamo l’offerta online dei commercianti d’arte e antiquariato paese per paese e aggiungiamo continuamente nuovi paesi. Case d’asta e marketplace arriveranno presto. Verifica quali commercianti del tuo paese sono presenti e segnalaci quelli che ancora ti mancano.",
+      "cta": "Sfoglia i fornitori",
+      "figures": {
+        "dealers": "Commercianti seguiti",
+        "countries": "Paesi seguiti",
+        "auctionHouses": "Case d’asta seguite",
+        "auctionHousesNone": "Case d’asta · non ancora coperte",
+        "auctionHousesShort": "Case d’asta"
+      },
+      "caption": "Ogni paese è colorato in base a quanti dei suoi commercianti idonei stimati seguiamo, compresi quelli che al momento non hanno oggetti online.",
+      "captionLink": "Dati ed elenco completo per paese"
     },
     "dealers": {
       "eyebrow": "VII — Per antiquari e case d’asta",

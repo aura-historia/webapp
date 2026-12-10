@@ -109,7 +109,7 @@ export function CoverageFiguresSkeleton() {
 }
 
 /**
- * III — Coverage (Redesign, Landing Page, "Landing · III Coverage"): where Aura Historia searches
+ * IV — Coverage (Redesign, Landing Page, "Landing · IV Coverage"): where Aura Historia searches
  * today, with the monitored figures and the coverage map's teaser. The page is prerendered, so the
  * server renders the text, the figures' skeleton and the map's plain outlines; the coverage
  * snapshot loads after hydration and brings the figures and the colours. The lead names no

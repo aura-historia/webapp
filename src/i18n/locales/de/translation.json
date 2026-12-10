@@ -1294,23 +1294,8 @@
         "source": "Quelle: IBISWorld US 2024 · IBISWorld Europe 2025"
       }
     },
-    "coverage": {
-      "eyebrow": "III — Abdeckung",
-      "title": "Wo Aura Historia <em>heute sucht.</em>",
-      "lead": "Wir indexieren das Online-Angebot von Kunst- und Antiquitäten-Händlern Land für Land und fügen laufend weitere Länder hinzu. Auktionshäuser und Marktplätze folgen bald. Sehen Sie nach, welche Händler aus Ihrem Land gelistet sind und schlagen Sie uns gern all jene vor, die Sie aktuell noch vermissen.",
-      "cta": "Anbieter durchsuchen",
-      "figures": {
-        "dealers": "Erfasste Händler",
-        "countries": "Erfasste Länder",
-        "auctionHouses": "Erfasste Auktionshäuser",
-        "auctionHousesNone": "Auktionshäuser · noch nicht erfasst",
-        "auctionHousesShort": "Auktions­häuser"
-      },
-      "caption": "Jedes Land ist danach gefärbt, wie viele der dort geschätzt infrage kommenden Händler wir erfassen, auch solche, die gerade keine Objekte online haben.",
-      "captionLink": "Zahlen und alle Länder im Überblick"
-    },
     "platform": {
-      "eyebrow": "IV — Die Plattform",
+      "eyebrow": "III — Die Plattform",
       "title": "Gemacht für alle, die <em>genauer hinsehen.</em>",
       "intro": "Ein Platz für Sammler, Dekorateure und Händler – für einen Markt, der zu groß, zu lokal und zu zersplittert ist, um ihn aus Gewohnheit zu verfolgen.",
       "moreTools": "Weitere Werkzeuge · {{count}}",
@@ -1422,6 +1407,21 @@
         "measure": "Mittlerer Angebotspreis",
         "period": "12 Mon."
       }
+    },
+    "coverage": {
+      "eyebrow": "IV — Abdeckung",
+      "title": "Wo Aura Historia <em>heute sucht.</em>",
+      "lead": "Wir indexieren das Online-Angebot von Kunst- und Antiquitäten-Händlern Land für Land und fügen laufend weitere Länder hinzu. Auktionshäuser und Marktplätze folgen bald. Sehen Sie nach, welche Händler aus Ihrem Land gelistet sind und schlagen Sie uns gern all jene vor, die Sie aktuell noch vermissen.",
+      "cta": "Anbieter durchsuchen",
+      "figures": {
+        "dealers": "Erfasste Händler",
+        "countries": "Erfasste Länder",
+        "auctionHouses": "Erfasste Auktionshäuser",
+        "auctionHousesNone": "Auktionshäuser · noch nicht erfasst",
+        "auctionHousesShort": "Auktions­häuser"
+      },
+      "caption": "Jedes Land ist danach gefärbt, wie viele der dort geschätzt infrage kommenden Händler wir erfassen, auch solche, die gerade keine Objekte online haben.",
+      "captionLink": "Zahlen und alle Länder im Überblick"
     },
     "dealers": {
       "eyebrow": "VII — Für Händler & Auktionshäuser",

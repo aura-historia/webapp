@@ -1294,23 +1294,8 @@
         "source": "Source: IBISWorld US 2024 · IBISWorld Europe 2025"
       }
     },
-    "coverage": {
-      "eyebrow": "III — Coverage",
-      "title": "Where Aura Historia <em>searches today.</em>",
-      "lead": "We index the online stock of art and antiques dealers, country by country, and keep adding more countries. Auction houses and marketplaces follow soon. See which dealers from your country are listed, and tell us about any you are still missing.",
-      "cta": "Browse providers",
-      "figures": {
-        "dealers": "Dealers monitored",
-        "countries": "Countries monitored",
-        "auctionHouses": "Auction houses monitored",
-        "auctionHousesNone": "Auction houses · not covered yet",
-        "auctionHousesShort": "Auction houses"
-      },
-      "caption": "Countries are coloured by how many of their estimated eligible dealers we monitor, including those with no objects online right now.",
-      "captionLink": "Figures and the full list by country"
-    },
     "platform": {
-      "eyebrow": "IV — The platform",
+      "eyebrow": "III — The platform",
       "title": "Built for people who <em>look closer.</em>",
       "intro": "One place for collectors, decorators and dealers — for a market too large, too local and too fragmented to follow by habit.",
       "moreTools": "More tools · {{count}}",
@@ -1422,6 +1407,21 @@
         "measure": "Median asking price",
         "period": "12 mo"
       }
+    },
+    "coverage": {
+      "eyebrow": "IV — Coverage",
+      "title": "Where Aura Historia <em>searches today.</em>",
+      "lead": "We index the online stock of art and antiques dealers, country by country, and keep adding more countries. Auction houses and marketplaces follow soon. See which dealers from your country are listed, and tell us about any you are still missing.",
+      "cta": "Browse providers",
+      "figures": {
+        "dealers": "Dealers monitored",
+        "countries": "Countries monitored",
+        "auctionHouses": "Auction houses monitored",
+        "auctionHousesNone": "Auction houses · not covered yet",
+        "auctionHousesShort": "Auction houses"
+      },
+      "caption": "Countries are coloured by how many of their estimated eligible dealers we monitor, including those with no objects online right now.",
+      "captionLink": "Figures and the full list by country"
     },
     "dealers": {
       "eyebrow": "VII — For dealers & auction houses",

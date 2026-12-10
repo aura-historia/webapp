@@ -15,11 +15,11 @@ describe("MonoLabel", () => {
     it("renders the element and style it is given", () => {
         render(
             <MonoLabel as="h2" size="eyebrow">
-                IV — The platform
+                III — The platform
             </MonoLabel>,
         );
 
-        expect(screen.getByRole("heading", { name: "IV — The platform" })).toHaveClass(
+        expect(screen.getByRole("heading", { name: "III — The platform" })).toHaveClass(
             "text-eyebrow",
         );
     });
