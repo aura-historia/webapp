@@ -698,16 +698,20 @@ function ProviderTerms({
                 </section>
             )}
 
-            {notes.map((note) => (
-                <p key={note} className="flex gap-2 text-body-sm text-ink-secondary">
-                    <Info
-                        aria-hidden="true"
-                        className="mt-[3px] size-4 shrink-0 text-ink-muted"
-                        strokeWidth={1.7}
-                    />
-                    <span>{note}</span>
-                </p>
-            ))}
+            {notes.length > 0 && (
+                <ul className="flex flex-col gap-1.5">
+                    {notes.map((note) => (
+                        <li key={note} className="flex gap-2 text-body-sm text-ink-secondary">
+                            <Info
+                                aria-hidden="true"
+                                className="mt-[3px] size-4 shrink-0 text-ink-muted"
+                                strokeWidth={1.7}
+                            />
+                            <span>{note}</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
 
             {showCollection && (
                 <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-t border-line-subtle pt-4 @3xl:grid-cols-[160px_minmax(0,1fr)]">
