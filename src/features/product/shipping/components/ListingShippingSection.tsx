@@ -639,11 +639,11 @@ function ProviderTerms({
                                 </th>
                             </tr>
                         </thead>
-                        <tbody className="@max-3xl:block">
+                        <tbody className="@max-3xl:flex @max-3xl:flex-col @max-3xl:gap-2">
                             {rows.map((row) => (
                                 <tr
                                     key={row.key}
-                                    className="align-baseline @max-3xl:flex @max-3xl:flex-col @max-3xl:gap-3 @max-3xl:border-b @max-3xl:border-line-subtle @max-3xl:p-4"
+                                    className="align-baseline @max-3xl:flex @max-3xl:flex-col @max-3xl:gap-3 @max-3xl:rounded-md @max-3xl:border @max-3xl:border-line @max-3xl:p-4"
                                 >
                                     <th
                                         scope="row"
