@@ -156,6 +156,30 @@ class GenerateGeographyReferenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 generator.load_records(source)
 
+    def test_names_the_parent_of_every_nested_subdivision(self):
+        parents = generator.subdivision_parents(generator.load_records())
+        self.assertEqual("FR-IDF", parents["FR-75C"])
+        self.assertEqual("GB-ENG", parents["GB-LND"])
+        self.assertNotIn("DE-BY", parents)
+        self.assertNotIn("FR-IDF", parents)
+
+    def test_rejects_parents_of_another_country_or_unknown_codes(self):
+        for parent in ("DE-BY", "FR-XXX"):
+            records = generator.load_records()
+            records["2"] = [
+                {**row, "parent": parent} if row["code"] == "FR-75C" else row for row in records["2"]
+            ]
+            with self.assertRaises(ValueError):
+                generator.subdivision_parents(records)
+
+    def test_rejects_cyclic_parents(self):
+        records = generator.load_records()
+        records["2"] = [
+            {**row, "parent": "FR-75C"} if row["code"] == "FR-IDF" else row for row in records["2"]
+        ]
+        with self.assertRaises(ValueError):
+            generator.subdivision_parents(records)
+
     def test_rejects_subdivisions_of_unknown_countries(self):
         records = generator.load_records()
         records["2"] = [*records["2"], {"code": "QQ-01"}]

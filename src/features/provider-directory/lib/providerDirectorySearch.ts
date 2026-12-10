@@ -9,10 +9,10 @@ import type { ProviderDirectoryFilters } from "@/features/provider-directory/api
 /** The longest name search the API accepts (`query`, `maxLength: 256`). */
 export const PROVIDER_DIRECTORY_QUERY_MAX_LENGTH = 256;
 
-/** The "Find a dealer" section, which country links and "Show more dealers" scroll to. */
+/** The "Find a dealer" section (on a place page its A–Z list), a link target of its own. */
 export const FIND_DEALER_SECTION_ID = "find-dealer";
 
-/** The heading of "Find a dealer", which takes focus when a country link jumps there. */
+/** The heading of "Find a dealer", which names its section and search form. */
 export const FIND_DEALER_HEADING_ID = "provider-directory-find";
 
 /**
@@ -63,17 +63,32 @@ export function applyDirectorySearchChange(
 }
 
 /**
- * The list "Find a dealer" shows: monitored dealers, narrowed by name and country. Loader and
- * page build it from the same URL state, so they share one cache entry.
+ * The list "Find a dealer" shows: monitored dealers, narrowed by name and country, or fixed to
+ * the `scope` of a place page, whose URL holds no country. Loader and page build it from the same
+ * URL state, so they share one cache entry.
  */
 export function providerDirectoryFilters(
     search: ProviderDirectorySearch,
+    scope?: { readonly country: CountryCode; readonly subdivision?: SubdivisionCode },
 ): ProviderDirectoryFilters {
+    const country = scope?.country ?? search.country;
     return {
         types: ["DEALER"],
-        ...(search.country && { country: search.country }),
+        ...(country && { country }),
+        ...(scope?.subdivision && { subdivision: scope.subdivision }),
         ...(search.q && { query: search.q }),
     };
+}
+
+/**
+ * A place page's URL state: the directory's without the country, which the path fixes. Anything
+ * else is dropped, so a stray parameter never reaches the API.
+ */
+export type ProviderPlaceSearch = Omit<ProviderDirectorySearch, "country">;
+
+export function validateProviderPlaceSearch(search: Record<string, unknown>): ProviderPlaceSearch {
+    const { country: _country, ...rest } = validateProviderDirectorySearch(search);
+    return rest;
 }
 
 /**

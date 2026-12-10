@@ -1,0 +1,321 @@
+import { QueryClient } from "@tanstack/react-query";
+import { isNotFound } from "@tanstack/react-router";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { PublicListingSourceCoverageData } from "@/client";
+import { client } from "@/client/client.gen.ts";
+import type { CountryCode, SubdivisionCode } from "@/data/internal/geography/GeographicCodes.ts";
+import { subdivisionNamesQueryOptions } from "@/features/geography/api/placeQueries.ts";
+import { providerDirectoryListQueryOptions } from "@/features/provider-directory/api/providerDirectoryQueries.ts";
+import {
+    type PlacePageHeadData,
+    placeAlternatePaths,
+} from "@/features/provider-directory/lib/placeHeadMeta.ts";
+import type { ProviderPlaceSearch } from "@/features/provider-directory/lib/providerDirectorySearch.ts";
+
+vi.mock("@/env", () => ({ env: { VITE_APP_URL: "https://aura-historia.test" } }));
+vi.mock("@/env.ts", () => ({ env: { VITE_APP_URL: "https://aura-historia.test" } }));
+
+const { Route } = await import("@/routes/$lng.providers.$.tsx");
+
+type Loader = (options: {
+    context: { queryClient: QueryClient };
+    params: { lng: string; _splat?: string };
+    location: { search: Record<string, unknown> };
+    cause: "enter" | "stay" | "preload";
+}) => Promise<PlacePageHeadData>;
+
+type Head = (options: {
+    params: { lng: string };
+    loaderData?: PlacePageHeadData;
+    match: { search: ProviderPlaceSearch };
+}) => {
+    meta?: Array<Record<string, string>>;
+    links?: Array<Record<string, string>>;
+    scripts?: Array<{ type: string; children: string }>;
+};
+
+const loader = Route.options.loader as unknown as Loader;
+const head = Route.options.head as unknown as Head;
+
+const counts = (dealers: number) => ({
+    dealers,
+    auctionHouses: 0,
+    marketplaces: 0,
+    auctionPlatforms: 0,
+});
+
+const COVERAGE: PublicListingSourceCoverageData = {
+    asOf: "2026-12-08T12:00:00Z",
+    total: counts(369),
+    withoutCountry: counts(0),
+    byCountry: [
+        {
+            country: "DE",
+            sources: counts(138),
+            withoutSubdivision: counts(2),
+            bySubdivision: [{ subdivision: "DE-BY", sources: counts(136) }],
+            estimatedEligible: { dealers: 1035 },
+            estimatedAt: "2026-12-01T09:00:00Z",
+        },
+        {
+            country: "FR",
+            sources: counts(231),
+            withoutSubdivision: counts(0),
+            bySubdivision: [{ subdivision: "FR-75C", sources: counts(231) }],
+        },
+    ],
+};
+
+const LIST = {
+    items: [
+        {
+            listingSourceId: "ls_1",
+            listingSourceSlugId: "antik-stil",
+            name: "Antik & Stil",
+            type: "DEALER",
+            country: "DE",
+            subdivision: "DE-BY",
+            operator: { name: "Antik & Stil GmbH", partner: false },
+        },
+    ],
+    size: 1,
+    total: 1,
+    searchAfter: "cursor-2",
+};
+
+const fetchMock = vi.fn<(request: Request) => Promise<Response>>();
+const originalConfig = client.getConfig();
+let queryClient: QueryClient;
+
+function json(body: unknown): Response {
+    return new Response(JSON.stringify(body), {
+        headers: { "Content-Type": "application/json" },
+    });
+}
+
+const listRequests = () =>
+    fetchMock.mock.calls
+        .map(([request]) => new URL(request.url))
+        .filter((url) => url.pathname === "/v1/listing-sources");
+
+function load(lng: string, splat: string | undefined, search: Record<string, unknown> = {}) {
+    return loader({
+        context: { queryClient },
+        params: { lng, _splat: splat },
+        location: { search },
+        cause: "enter",
+    });
+}
+
+async function expectNotFound(promise: Promise<unknown>) {
+    const error = await promise.then(
+        () => undefined,
+        (reason: unknown) => reason,
+    );
+    expect(isNotFound(error)).toBe(true);
+}
+
+beforeEach(() => {
+    fetchMock.mockReset();
+    fetchMock.mockImplementation(async (request) =>
+        new URL(request.url).pathname.endsWith("/coverage") ? json(COVERAGE) : json(LIST),
+    );
+    client.setConfig({ baseUrl: "https://api.test", fetch: fetchMock as typeof fetch });
+    queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+});
+
+afterEach(() => {
+    client.setConfig({ baseUrl: originalConfig.baseUrl, fetch: originalConfig.fetch });
+    queryClient.clear();
+});
+
+describe("the provider place route", () => {
+    it("resolves a country page and loads its dealers, figures and region names", async () => {
+        const data = await load("de", "deutschland");
+
+        expect(data.trail.country).toEqual({
+            code: "DE",
+            name: "Deutschland",
+            slug: "deutschland",
+        });
+        expect(data.trail.regions).toEqual([]);
+        expect(data.indexable).toBe(true);
+
+        const list = providerDirectoryListQueryOptions({
+            types: ["DEALER"],
+            country: "DE" as CountryCode,
+        });
+        expect(queryClient.getQueryData(list.queryKey)?.pages).toHaveLength(1);
+        expect(
+            queryClient.getQueryData(
+                subdivisionNamesQueryOptions("de", ["DE-BY" as SubdivisionCode]).queryKey,
+            ),
+        ).toEqual({ "DE-BY": "Bayern" });
+        const [request] = listRequests();
+        expect(request.searchParams.get("ingested")).toBe("true");
+        expect(request.searchParams.getAll("type")).toEqual(["DEALER"]);
+        expect(request.searchParams.get("country")).toBe("DE");
+        expect(request.searchParams.has("subdivision")).toBe(false);
+    });
+
+    it("resolves a region page in the page language and filters the list by its code", async () => {
+        const data = await load("en", "germany/bavaria", { q: " Antik ", country: "FR" });
+
+        expect(data.trail.regions.map((region) => region.code)).toEqual(["DE-BY"]);
+        const [request] = listRequests();
+        expect(request.searchParams.get("country")).toBe("DE");
+        expect(request.searchParams.get("subdivision")).toBe("DE-BY");
+        expect(request.searchParams.get("query")).toBe("Antik");
+    });
+
+    it("resolves nested regions, one level after the other", async () => {
+        const data = await load("fr", "france/ile-de-france/paris");
+
+        expect(data.trail.regions.map((region) => region.code)).toEqual(["FR-IDF", "FR-75C"]);
+        expect(data.indexable).toBe(true);
+    });
+
+    it("answers 404 for an unknown slug, another language's slug or a place at the wrong level", async () => {
+        await expectNotFound(load("en", "atlantis"));
+        await expectNotFound(load("en", "deutschland"));
+        await expectNotFound(load("en", "germany/atlantis"));
+        await expectNotFound(load("en", "germany/ile-de-france"));
+        await expectNotFound(load("en", "france/paris"));
+        await expectNotFound(load("en", "germany//bavaria"));
+        await expectNotFound(load("en", undefined));
+        expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("keeps a place without monitored dealers out of the index", async () => {
+        const data = await load("en", "germany/berlin");
+
+        expect(data.indexable).toBe(false);
+        // Nothing to list: the API is not asked.
+        expect(listRequests()).toHaveLength(0);
+    });
+
+    it("lists nothing for a region whose dealers all sit in its nested places", async () => {
+        const data = await load("en", "france/ile-de-france");
+
+        expect(data.indexable).toBe(true);
+        expect(listRequests()).toHaveLength(0);
+    });
+
+    it("keeps a page whose figures cannot be read out of the index, and still renders it", async () => {
+        fetchMock.mockImplementation(async (request) =>
+            new URL(request.url).pathname.endsWith("/coverage")
+                ? new Response(null, { status: 503 })
+                : json(LIST),
+        );
+        const data = await load("en", "germany");
+
+        expect(data.indexable).toBe(false);
+        expect(listRequests()).toHaveLength(1);
+    });
+
+    it("loads a later page of the list under its own key", async () => {
+        await load("en", "germany", { after: "cursor-2" });
+
+        const list = providerDirectoryListQueryOptions(
+            { types: ["DEALER"], country: "DE" as CountryCode },
+            "cursor-2",
+        );
+        expect(queryClient.getQueryData(list.queryKey)).toBeDefined();
+        expect(listRequests()[0].searchParams.get("searchAfter")).toBe("cursor-2");
+    });
+});
+
+describe("the provider place head", () => {
+    async function headOf(lng: string, splat: string, search: ProviderPlaceSearch = {}) {
+        const data = await load(lng, splat);
+        const trail = data.trail;
+        // The loader reads hreflang paths on the server only; the test supplies them.
+        const loaderData = { ...data, alternates: await placeAlternatePaths(trail) };
+        return head({ params: { lng }, loaderData, match: { search } });
+    }
+
+    it("names the place, links its canonical URL and each language's own slugs", async () => {
+        const result = await headOf("de", "deutschland/bayern");
+
+        expect(result.meta).toContainEqual({
+            title: "Bayern, Deutschland: Antiquitäten- und Kunsthändler | Aura Historia",
+        });
+        expect(result.meta).not.toContainEqual(expect.objectContaining({ name: "robots" }));
+        expect(result.links).toContainEqual({
+            rel: "canonical",
+            href: "https://aura-historia.test/de/providers/deutschland/bayern",
+        });
+        expect(result.links).toEqual(
+            expect.arrayContaining([
+                {
+                    rel: "alternate",
+                    hrefLang: "en",
+                    href: "https://aura-historia.test/en/providers/germany/bavaria",
+                },
+                {
+                    rel: "alternate",
+                    hrefLang: "fr",
+                    href: "https://aura-historia.test/fr/providers/allemagne/baviere",
+                },
+                {
+                    rel: "alternate",
+                    hrefLang: "x-default",
+                    href: "https://aura-historia.test/en/providers/germany/bavaria",
+                },
+            ]),
+        );
+    });
+
+    it("describes the visible breadcrumb as structured data", async () => {
+        const result = await headOf("en", "france/ile-de-france/paris");
+        const [script] = result.scripts ?? [];
+
+        expect(JSON.parse(script.children)).toEqual({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    // Tests load the German strings only.
+                    name: "Anbieterverzeichnis",
+                    item: "https://aura-historia.test/en/providers",
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "France",
+                    item: "https://aura-historia.test/en/providers/france",
+                },
+                {
+                    "@type": "ListItem",
+                    position: 3,
+                    name: "Île-de-France",
+                    item: "https://aura-historia.test/en/providers/france/ile-de-france",
+                },
+                {
+                    "@type": "ListItem",
+                    position: 4,
+                    name: "Paris",
+                    item: "https://aura-historia.test/en/providers/france/ile-de-france/paris",
+                },
+            ],
+        });
+    });
+
+    it("is noindex, follow without hreflang for a place without dealers or a narrowed list", async () => {
+        for (const result of [
+            await headOf("en", "germany/berlin"),
+            await headOf("en", "germany", { q: "Antik" }),
+            await headOf("en", "germany", { after: "cursor-2" }),
+        ]) {
+            expect(result.meta).toContainEqual({ name: "robots", content: "noindex, follow" });
+            expect(result.links?.filter((link) => link.rel === "alternate")).toEqual([]);
+        }
+        const narrowed = await headOf("en", "germany", { q: "Antik" });
+        expect(narrowed.links).toContainEqual({
+            rel: "canonical",
+            href: "https://aura-historia.test/en/providers/germany",
+        });
+    });
+});

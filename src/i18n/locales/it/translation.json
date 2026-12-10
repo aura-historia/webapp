@@ -158,6 +158,10 @@
     },
     "partnerLocations": {
       "title": "Le tue sedi | Aura Historia"
+    },
+    "providerPlace": {
+      "title": "{{place}}: antiquari e commercianti d’arte | Aura Historia",
+      "description": "{{place}}: i commercianti di antiquariato, arte e design di cui Aura Historia segue l’offerta online, dalla A alla Z, ognuno con una pagina dei suoi oggetti."
     }
   },
   "validation": {
@@ -8453,6 +8457,52 @@
         "subject": "Suggerimento commerciante",
         "body": "Nome del commerciante: {{name}}\nSito web: \nPaese: {{country}}"
       }
+    },
+    "place": {
+      "eyebrow": "Elenco dei fornitori · {{place}}",
+      "title": "Commercianti: <em>{{place}}.</em>",
+      "lead": {
+        "withRegions": "Aura Historia segue qui l’offerta online di {{dealers}}, in {{regions}}. Apra una regione o cerchi nell’elenco qui sotto.",
+        "dealers": "Aura Historia segue qui l’offerta online di {{dealers}}. Cerchi per nome nell’elenco qui sotto.",
+        "fallback": "Tutti i commercianti di qui di cui Aura Historia segue l’offerta online, dalla A alla Z."
+      },
+      "regionsCount_one": "{{value}} regione",
+      "regionsCount_other": "{{value}} regioni",
+      "figures": {
+        "regions": "Regioni"
+      },
+      "share": "Circa il {{value}}% dei commercianti che stimiamo idonei qui.",
+      "shareFull": "Qui seguiamo almeno tanti commercianti quanti ne stimiamo idonei.",
+      "howWeEstimate": "Come stimiamo",
+      "subPlaces": {
+        "title": "Commercianti per <em>regione.</em>",
+        "listLabel": "Regioni",
+        "rowLabel": "{{place}}: {{dealers}}",
+        "unknown": "Regione non ancora nota"
+      },
+      "list": {
+        "title": "Tutti i commercianti, <em>dalla A alla Z.</em>",
+        "intro": "La pagina di ogni commerciante mostra gli oggetti trovati sul suo sito.",
+        "introNested": "I commercianti situati in uno dei luoghi qui sopra sono elencati nella pagina di quel luogo. La pagina di ogni commerciante mostra gli oggetti trovati sul suo sito."
+      },
+      "noMatch": {
+        "textPlace": "Qui non è ancora elencato alcun commerciante: {{place}}.",
+        "textNamePlace": "Nessun nome di commerciante contiene «{{query}}» qui: {{place}}. Forse non è ancora elencato."
+      },
+      "others": {
+        "countries": "Commercianti di altri paesi",
+        "regions": "Altre regioni",
+        "allCountries": "Tutti i paesi"
+      },
+      "empty": {
+        "title": "Ancora nessun <em>commerciante.</em>",
+        "text": "Aura Historia non elenca ancora alcun commerciante di qui. Se ne conosce uno di cui vorrebbe trovare qui gli oggetti, ce lo segnali. I commercianti possono anche candidarsi come partner.",
+        "countries_one": "Vedi il {{value}} paese che copriamo",
+        "countries_other": "Vedi i {{value}} paesi che copriamo",
+        "countriesFallback": "Vedi i paesi che copriamo"
+      },
+      "note": "Dati al {{date}}. Sono contati i commercianti seguiti da Aura Historia, anche quelli che al momento non hanno oggetti online. Ognuno conta una volta, nel luogo più preciso indicato dalla sua posizione.",
+      "estimateNote": "Il numero di commercianti idonei è una stima di Aura Historia: quanti commercianti del paese vendono online oggetti che potremmo seguire."
     }
   }
 }

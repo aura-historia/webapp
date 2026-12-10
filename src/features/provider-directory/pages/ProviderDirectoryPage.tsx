@@ -18,10 +18,7 @@ import {
     buildCoverageMapModel,
     type CoverageMapType,
 } from "@/features/provider-directory/lib/coverageMapModel.ts";
-import {
-    FIND_DEALER_SECTION_ID,
-    type ProviderDirectorySearch,
-} from "@/features/provider-directory/lib/providerDirectorySearch.ts";
+import type { ProviderDirectorySearch } from "@/features/provider-directory/lib/providerDirectorySearch.ts";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn, formatShortDate } from "@/lib/utils.ts";
 
@@ -34,12 +31,9 @@ type ProviderDirectoryPageProps = {
     readonly onSearchChange: (change: Pick<ProviderDirectorySearch, "q" | "country">) => void;
 };
 
-/**
- * Where a country leads: the dealers of that country in "Find a dealer", until the country pages
- * (#1476) exist, which then take this place.
- */
-export function providerCountryHref(language: string, country: CountryCode): string {
-    return `/${language}/providers?${new URLSearchParams({ country })}#${FIND_DEALER_SECTION_ID}`;
+/** Where a country leads: its page in the directory, `/{lng}/providers/{country slug}`. */
+export function providerCountryHref(language: string, place: Place<CountryCode>): string {
+    return `/${language}/providers/${place.slug}`;
 }
 
 /**
@@ -77,7 +71,7 @@ export function ProviderDirectoryPage({
         () => (model ? buildCountryDirectory(model, places) : []),
         [model, places],
     );
-    const countryHref = (place: Place<CountryCode>) => providerCountryHref(language, place.code);
+    const countryHref = (place: Place<CountryCode>) => providerCountryHref(language, place);
     const typeNotCovered = model !== undefined && model.monitored === 0;
 
     return (

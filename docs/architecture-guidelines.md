@@ -62,8 +62,29 @@ src/features/<feature-name>/
 - The list always sends `ingested=true` and `type=DEALER`; loader and page build the filters with
   `providerDirectoryFilters`, so they share one cache entry. "Show more dealers" is a real link to
   `?after=…`, which crawlers follow and which, clicked, appends the next page in place.
-- Country links lead to `?country={code}#find-dealer` (`providerCountryHref`) until the country
-  pages ([#1476](https://github.com/aura-historia/webapp/issues/1476)) replace them.
+- Country links (the map, "Dealers by country") lead to the country's page,
+  `/{lng}/providers/{country slug}` (`providerCountryHref`).
+- Place pages, `/{lng}/providers/{country}/{region}/…` (`src/routes/$lng.providers.$.tsx`, a splat
+  route over `pages/ProviderPlacePage.tsx`), share one template for a country and every
+  subdivision ISO 3166-2 nests in it. The loader resolves the path's slugs exactly, in the page
+  language, from the generated place tables (`parsePlaceSegments`, `resolveCountrySlug`,
+  `resolveRegionSlugs` in `lib/placeDirectory.ts`): each region must lie in the one before it, so
+  every place has one URL. An unknown slug, another language's slug, a place at the wrong level
+  (`/france/paris` for Paris, which lies in Île-de-France) or an empty segment throws `notFound()`
+  (HTTP 404) before any API request. The URL's search holds `q` and `after` only
+  (`validateProviderPlaceSearch`); the path fixes the country and region.
+- The place loader waits for the coverage snapshot (shared with the directory, cached five
+  minutes), because it decides whether the page is indexed, and prefetches the first page of the
+  place's dealers (`providerDirectoryFilters(search, scope)`: `ingested=true`, `type=DEALER`, the
+  country and the region's code) with the region names of its location lines. It skips the list
+  when the snapshot shows the place lists no dealer of its own. It returns the trail
+  (`PlaceTrail`: the country and the regions, each with code, name and slug), `indexable` and, on
+  the server only, `alternates`: the page's path in each language, from all five slug tables,
+  for hreflang (a client navigation does not load them; only crawlers read the head).
+- Counts on place pages come from the snapshot (`buildPlaceDirectory`): a region counts its own
+  dealers plus those of every place nested in it, while the API's `subdivision` filter is exact.
+  A region page's A–Z list therefore holds the region's own dealers, and says that dealers of the
+  places listed above it are on their pages.
 - Server markup is deterministic: figures and dates come from the snapshot (dates in UTC), names
   from the generated place tables, and lists are ordered by counts and folded names
   (`compareNames`), never with `localeCompare` or `Intl.Collator`. The Dealers | Auction houses
@@ -112,6 +133,14 @@ Exclude any routes that are only accessible through authentication or contain hi
   `?after=`) are `noindex, follow`, so crawlers reach every provider page through the directory
   without indexing each combination. It is not in `sitemap.xml`, which lists prerendered pages
   only; the footer links it on every page.
+- Place pages (`/providers/{country}/{region}/…`) are server-rendered, never prerendered, and
+  indexable while the place has monitored dealers, with the bare place path as canonical URL and
+  hreflang to each language's own slugs (`/de/providers/deutschland/bayern`,
+  `/en/providers/germany/bavaria`; `generateLocalizedHreflangLinks`). A place without dealers,
+  a page whose snapshot could not be read, and a narrowed or paged list (`?q=`, `?after=`) are
+  `noindex, follow` without hreflang. Every place page carries a BreadcrumbList with the items of
+  its visible breadcrumb (`placeHeadMeta.ts`). The directory's country list and map, the region
+  lists and the sibling chips link them, so crawlers reach every place with dealers.
 - `src/lib/seo/__tests__/robotsTxt.test.ts` keeps robots.txt, the sitemap and route `noindex`
   settings consistent.
 
@@ -162,6 +191,8 @@ raw HTML, and the helper escapes `<` so listing or source text cannot close the 
   published; Search Console reports them as optional. Shipping details will come with the
   shipping data.
 - Source profiles: a CollectionPage about the source, from its allowlisted public fields.
+- Provider directory place pages: a BreadcrumbList with the visible breadcrumb's items, from the
+  directory down to the place, each with its URL (`placeBreadcrumbJsonLd`).
 - About: see its builder in `src/features/about`. Comparison pages: one generic builder,
   `buildComparisonStructuredData` in `src/features/comparison/lib/comparisonStructuredData.ts`,
   fed by each page's definition (Article plus FAQPage from the visible strings).

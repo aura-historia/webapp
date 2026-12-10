@@ -11,7 +11,6 @@ import { useRouterClick } from "@/features/provider-directory/hooks/useRouterCli
 import { coverageColor } from "@/features/provider-directory/lib/coverageColor.ts";
 import type { CountryDirectoryRow } from "@/features/provider-directory/lib/countryDirectory.ts";
 import type { CoverageMapType } from "@/features/provider-directory/lib/coverageMapModel.ts";
-import { FIND_DEALER_HEADING_ID } from "@/features/provider-directory/lib/providerDirectorySearch.ts";
 import { cn, formatNumber } from "@/lib/utils.ts";
 
 /** Rows a phone shows before "Show all countries"; the rest are in the markup, hidden there. */
@@ -115,15 +114,7 @@ export function CountryCoverageList({
                             <a
                                 href={href}
                                 aria-label={rowLabel(row)}
-                                onClick={(event) => {
-                                    routerClick(event, href);
-                                    // The page scrolls to "Find a dealer"; focus goes with it.
-                                    if (event.defaultPrevented) {
-                                        document
-                                            .getElementById(FIND_DEALER_HEADING_ID)
-                                            ?.focus({ preventScroll: true });
-                                    }
-                                }}
+                                onClick={(event) => routerClick(event, href)}
                                 className="group focus-ring flex min-h-15 items-center gap-3 sm:min-h-14"
                             >
                                 <CountrySwatch row={row} />

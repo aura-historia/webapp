@@ -15,6 +15,9 @@ put places in their URLs render the same names everywhere instead of the runtime
 From those names and the subdivision names, the place slug tables give every country and
 subdivision a URL slug per language, unique among the countries and among the subdivisions of one
 country; names that slug alike all take their lowercase code as a suffix.
+
+The parents table names, for each subdivision that ISO 3166-2 places inside another (`FR-75C`, Paris,
+in `FR-IDF`, Île-de-France), that subdivision, so pages can nest places as deep as the release does.
 """
 import argparse
 import hashlib
@@ -217,6 +220,23 @@ def render(records: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def subdivision_parents(records: dict) -> dict[str, str]:
+    """Code → the code of the subdivision ISO 3166-2 places it in, for nested subdivisions only."""
+    codes = {row["code"] for row in records["2"]}
+    parents = {row["code"]: row["parent"] for row in records["2"] if row.get("parent")}
+    for code, parent in parents.items():
+        if parent not in codes or parent[:2] != code[:2] or parent == code:
+            raise ValueError(f"Subdivision {code} has an unknown parent {parent}")
+    for code in parents:
+        seen = {code}
+        while code in parents:
+            code = parents[code]
+            if code in seen:
+                raise ValueError(f"Subdivision parents form a cycle at {code}")
+            seen.add(code)
+    return dict(sorted(parents.items()))
+
+
 def local_subdivision_names(records: dict) -> dict[str, str]:
     """Code → official local name of the iso-codes release (`Bayern`)."""
     names = {row["code"]: " ".join(row["name"].split()) for row in records["2"]}
@@ -282,6 +302,12 @@ def render_all(records: dict, cldr: dict, cldr_countries: dict) -> dict[Path, st
     ]
     files = {
         OUTPUT: render(records),
+        OUTPUT_DIR / "subdivisionParents.gen.ts": render_names(
+            subdivision_parents(records),
+            iso_header,
+            "ISO 3166-2 code → the code of the subdivision it lies in; top-level subdivisions are absent.",
+            "SUBDIVISION_PARENTS",
+        ),
         OUTPUT_DIR / "subdivisionNames.local.gen.ts": render_names(
             local_subdivision_names(records),
             iso_header,

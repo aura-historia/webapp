@@ -1,0 +1,231 @@
+import { Link } from "@tanstack/react-router";
+import { Trans, useTranslation } from "react-i18next";
+import {
+    BreadcrumbItem,
+    Breadcrumbs,
+    breadcrumbLinkClass,
+} from "@/components/common/Breadcrumbs.tsx";
+import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
+import { MonoLabel } from "@/components/ui/mono-label.tsx";
+import { PlaceLink } from "@/features/provider-directory/components/place/PlaceLink.tsx";
+import { coverageColor } from "@/features/provider-directory/lib/coverageColor.ts";
+import {
+    type PlaceDirectory,
+    type PlaceTrail,
+    placeAncestors,
+    placeOf,
+    placeSegments,
+} from "@/features/provider-directory/lib/placeDirectory.ts";
+import { cn, formatNumber } from "@/lib/utils.ts";
+
+/** The share bar's least width, so a small share stays visible, as on the map's panel. */
+const MIN_BAR_PERCENT = 2;
+
+/** Columns of the figures row by the number of figures (Tailwind needs whole class names). */
+const FIGURE_COLUMNS: Readonly<Record<number, string>> = {
+    1: "grid-cols-1",
+    2: "grid-cols-2",
+    3: "grid-cols-3",
+};
+
+/** The anchor of the note under the page that says how the estimate is made. */
+export const PLACE_ESTIMATE_NOTE_ID = "how-we-estimate";
+
+function Figure({
+    label,
+    shortLabel = label,
+    value,
+    muted = false,
+}: {
+    readonly label: string;
+    /** The label on phones, where the figures share one row. */
+    readonly shortLabel?: string;
+    readonly value: string;
+    readonly muted?: boolean;
+}) {
+    // Values line up at the top even when a label wraps to two lines.
+    return (
+        <div className="flex flex-col-reverse justify-end gap-0.5 sm:gap-1">
+            <MonoLabel as="dt" size="label" className="text-ink-muted">
+                <span className="sm:hidden">{shortLabel}</span>
+                <span className="max-sm:hidden">{label}</span>
+            </MonoLabel>
+            <dd
+                className={cn(
+                    "m-0 font-serif text-stat sm:text-display-rail",
+                    muted && "text-ink-muted",
+                )}
+            >
+                {value}
+            </dd>
+        </div>
+    );
+}
+
+/**
+ * The breadcrumb from the directory to the page's place; the place itself is the current page.
+ * The route's breadcrumb structured data lists the same items.
+ */
+export function PlaceBreadcrumb({ trail }: { readonly trail: PlaceTrail }) {
+    const { t } = useTranslation();
+    return (
+        <Breadcrumbs className="pt-6 sm:pt-7">
+            <BreadcrumbItem>
+                <Link
+                    to="/$lng/providers"
+                    from="/$lng"
+                    params={true}
+                    className={breadcrumbLinkClass()}
+                >
+                    {t("providerDirectory.page.eyebrow")}
+                </Link>
+            </BreadcrumbItem>
+            {placeAncestors(trail).map((ancestor) => (
+                <BreadcrumbItem key={ancestor.code}>
+                    <PlaceLink segments={ancestor.segments} className={breadcrumbLinkClass()}>
+                        {ancestor.name}
+                    </PlaceLink>
+                </BreadcrumbItem>
+            ))}
+            <BreadcrumbItem>
+                <PlaceLink
+                    segments={placeSegments(trail)}
+                    aria-current="page"
+                    className={breadcrumbLinkClass(true)}
+                >
+                    {placeOf(trail).name}
+                </PlaceLink>
+            </BreadcrumbItem>
+        </Breadcrumbs>
+    );
+}
+
+/**
+ * A place page's opener (Redesign, "Provider directory · Country page" and "States" 06–07): the
+ * breadcrumb, eyebrow, "Dealers: *Bavaria.*", the lead and the figures labelled "monitored". A
+ * country page adds its estimate of eligible dealers and the share bar, coloured like the map;
+ * a region page has no map and no estimate. The place stands in label positions only (after a
+ * colon or a dot), so no language needs an article or a preposition that depends on the name.
+ * Without a snapshot the lead names no number and the figures are left out.
+ */
+export function PlaceHeader({
+    trail,
+    directory,
+}: {
+    readonly trail: PlaceTrail;
+    readonly directory: PlaceDirectory | undefined;
+}) {
+    const { t, i18n } = useTranslation();
+    const format = (value: number) => formatNumber(value, i18n.language);
+    const place = placeOf(trail).name;
+    const isCountry = trail.regions.length === 0;
+    const regions = directory?.subPlaces.length ?? 0;
+    const dealers = t("providerDirectory.page.dealersCount", {
+        count: directory?.dealers ?? 0,
+        value: format(directory?.dealers ?? 0),
+    });
+    const lead = !directory
+        ? t("providerDirectory.place.lead.fallback")
+        : regions > 0
+          ? t("providerDirectory.place.lead.withRegions", {
+                dealers,
+                regions: t("providerDirectory.place.regionsCount", {
+                    count: regions,
+                    value: format(regions),
+                }),
+            })
+          : t("providerDirectory.place.lead.dealers", { dealers });
+
+    return (
+        <>
+            <PlaceBreadcrumb trail={trail} />
+            <header className="grid grid-cols-1 items-end gap-x-[clamp(40px,6vw,96px)] gap-y-7 border-b border-line pt-5 pb-7 sm:gap-y-9 sm:pt-7 sm:pb-9 lg:grid-cols-2">
+                <div className="flex flex-col gap-4 sm:gap-5">
+                    <MonoLabel as="p" size="eyebrow" className="text-brass-ink">
+                        {t("providerDirectory.place.eyebrow", { place })}
+                    </MonoLabel>
+                    <h1 className="font-serif text-display-section font-normal text-balance [&_em]:italic">
+                        <Trans
+                            i18nKey="providerDirectory.place.title"
+                            values={{ place }}
+                            components={HEADLINE_COMPONENTS}
+                        />
+                    </h1>
+                    <p className="max-w-[600px] text-body text-pretty text-ink-secondary sm:text-body-lg">
+                        {lead}
+                    </p>
+                </div>
+                {directory && (
+                    <dl
+                        className={cn(
+                            "m-0 grid gap-3 border-t border-line pt-4 sm:gap-6 sm:pt-5",
+                            FIGURE_COLUMNS[(isCountry ? 2 : 1) + (regions > 0 ? 1 : 0)],
+                        )}
+                    >
+                        <Figure
+                            label={t("providerDirectory.page.figures.dealers")}
+                            shortLabel={t("providerDirectory.page.figures.dealersShort")}
+                            value={format(directory.dealers)}
+                        />
+                        {isCountry && (
+                            <Figure
+                                label={t("providerDirectory.coverageMap.panel.estimated.DEALER")}
+                                value={
+                                    directory.estimated === undefined
+                                        ? t("providerDirectory.coverageMap.panel.noEstimate")
+                                        : t("providerDirectory.coverageMap.panel.estimateValue", {
+                                              value: format(directory.estimated),
+                                          })
+                                }
+                                muted={directory.estimated === undefined}
+                            />
+                        )}
+                        {regions > 0 && (
+                            <Figure
+                                label={t("providerDirectory.place.figures.regions")}
+                                value={format(regions)}
+                            />
+                        )}
+                        {directory.share !== undefined && <ShareBar share={directory.share} />}
+                    </dl>
+                )}
+            </header>
+        </>
+    );
+}
+
+/** The country's share of its estimated eligible dealers, in the map's colour, with its sentence. */
+function ShareBar({ share }: { readonly share: number }) {
+    const { t, i18n } = useTranslation();
+    const percent = Math.round(share * 100);
+    return (
+        <div className="col-span-full flex flex-col gap-1.5">
+            <div
+                aria-hidden="true"
+                className="h-1.5 overflow-hidden rounded-pill bg-surface-sunken"
+            >
+                <div
+                    data-share-bar=""
+                    className="h-full rounded-pill forced-color-adjust-none"
+                    style={{
+                        width: `${Math.max(MIN_BAR_PERCENT, percent)}%`,
+                        background: coverageColor(share),
+                    }}
+                />
+            </div>
+            <p className="text-meta text-ink-secondary">
+                {share >= 1
+                    ? t("providerDirectory.place.shareFull")
+                    : t("providerDirectory.place.share", {
+                          value: formatNumber(percent, i18n.language),
+                      })}{" "}
+                <a
+                    href={`#${PLACE_ESTIMATE_NOTE_ID}`}
+                    className="focus-ring underline decoration-line-strong underline-offset-3 hover:decoration-current"
+                >
+                    {t("providerDirectory.place.howWeEstimate")}
+                </a>
+            </p>
+        </div>
+    );
+}

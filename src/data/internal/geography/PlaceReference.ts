@@ -125,6 +125,17 @@ export async function loadLocalSubdivisionNames(): Promise<Table> {
 }
 
 /**
+ * The subdivision each nested ISO 3166-2 subdivision lies in (`FR-75C` → `FR-IDF`), from the
+ * release's own hierarchy; a top-level subdivision has no entry.
+ */
+export async function loadSubdivisionParents(): Promise<
+    Readonly<Partial<Record<SubdivisionCode, SubdivisionCode>>>
+> {
+    return (await import("@/data/internal/geography/reference/subdivisionParents.gen.ts"))
+        .default as Readonly<Partial<Record<SubdivisionCode, SubdivisionCode>>>;
+}
+
+/**
  * Generated CLDR country names of the language (`DE` → `Deutschland`), keyed by alpha-2 code.
  * Unlike `formatCountryName`, which reads the runtime's `Intl` data, they do not change with the
  * server's or browser's ICU version, so names that also make URLs render alike everywhere.

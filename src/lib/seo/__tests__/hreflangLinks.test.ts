@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { generateHreflangLinks } from "../hreflangLinks.ts";
+import { generateHreflangLinks, generateLocalizedHreflangLinks } from "../hreflangLinks.ts";
 
 vi.mock("@/env", () => ({
     env: { VITE_APP_URL: "https://aura-historia.com" },
@@ -82,5 +82,56 @@ describe("generateHreflangLinks", () => {
         for (const link of links) {
             expect(link.href).not.toContain("//search");
         }
+    });
+});
+
+describe("generateLocalizedHreflangLinks", () => {
+    it("links each language's own path and points x-default at the default language", () => {
+        const links = generateLocalizedHreflangLinks({
+            de: "/providers/deutschland/bayern",
+            en: "/providers/germany/bavaria",
+            fr: "/providers/allemagne/baviere",
+            es: "/providers/alemania/baviera",
+            it: "/providers/germania/baviera",
+        });
+
+        expect(links).toEqual([
+            {
+                rel: "alternate",
+                hrefLang: "de",
+                href: "https://aura-historia.com/de/providers/deutschland/bayern",
+            },
+            {
+                rel: "alternate",
+                hrefLang: "en",
+                href: "https://aura-historia.com/en/providers/germany/bavaria",
+            },
+            {
+                rel: "alternate",
+                hrefLang: "fr",
+                href: "https://aura-historia.com/fr/providers/allemagne/baviere",
+            },
+            {
+                rel: "alternate",
+                hrefLang: "es",
+                href: "https://aura-historia.com/es/providers/alemania/baviera",
+            },
+            {
+                rel: "alternate",
+                hrefLang: "it",
+                href: "https://aura-historia.com/it/providers/germania/baviera",
+            },
+            {
+                rel: "alternate",
+                hrefLang: "x-default",
+                href: "https://aura-historia.com/en/providers/germany/bavaria",
+            },
+        ]);
+    });
+
+    it("leaves out a language without a path", () => {
+        const links = generateLocalizedHreflangLinks({ de: "/providers/deutschland" });
+
+        expect(links.map((link) => link.hrefLang)).toEqual(["de"]);
     });
 });
