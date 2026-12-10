@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { House, Info, MapPin } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
@@ -16,7 +17,6 @@ import type {
     ShippingDisplayValuation,
     ShippingOption,
 } from "@/data/internal/shipping/ListingShipping.ts";
-import { ProductSectionHeading } from "@/components/common/ProductSectionHeading.tsx";
 import { useShippingText } from "@/hooks/common/useShippingText.ts";
 import type { ShippingViewer } from "@/features/product/shipping/hooks/useShippingViewer.ts";
 import {
@@ -44,8 +44,9 @@ import { cn } from "@/lib/utils.ts";
 const LEGEND_CLASS = cn(monoLabelVariants({ size: "legend" }), "text-ink-muted");
 
 /**
- * "Delivery & collection" for a listing, shown in the details dialog (boards "Listing · Delivery & collection — section"
- * and "Listing · Delivery & collection — states"). The viewer's assessment for their search
+ * The body of "Delivery & collection" for a listing, inside the details dialog or sheet (boards
+ * "Listing · Delivery & collection — section" and "— states"), which supplies the panel and the
+ * title: `title` is its DialogTitle or DrawerTitle. The viewer's assessment for their search
  * location comes first, then the provider's advertised terms for everyone. Every price is an
  * advertised rate, never a quote or a total; converted values are the backend's.
  */
@@ -53,27 +54,33 @@ export function ListingShippingSection({
     shipping,
     personal,
     viewer,
+    title,
+    headerClassName,
 }: {
     readonly shipping?: ListingShippingDetail;
     readonly personal?: PersonalizedShippingDetail;
     readonly viewer: ShippingViewer;
+    readonly title?: ReactNode;
+    /** Room for the dialog's own close button beside the header. */
+    readonly headerClassName?: string;
 }) {
     const { t } = useTranslation();
     const text = useShippingText(needsRegionNames(shipping?.terms));
     const display = personal?.display ?? shipping?.display;
 
     return (
-        <section
-            aria-labelledby="listing-shipping-title"
-            className="@container flex flex-col gap-7 rounded-figure bg-surface-raised p-5 shadow-ring sm:p-8"
-        >
-            <div className="flex flex-col gap-4 @3xl:flex-row @3xl:items-end @3xl:justify-between">
-                <ProductSectionHeading
-                    id="listing-shipping-title"
-                    title={t("product.shipping.section.title")}
-                />
-                {personal && <SearchLocationChip personal={personal} text={text} />}
-            </div>
+        <div className="@container flex flex-col gap-7">
+            {(title || personal) && (
+                <div
+                    className={cn(
+                        "flex flex-col gap-4 @3xl:flex-row @3xl:items-center @3xl:justify-between",
+                        headerClassName,
+                    )}
+                >
+                    {title}
+                    {personal && <SearchLocationChip personal={personal} text={text} />}
+                </div>
+            )}
 
             <div className="flex flex-col gap-4 rounded-lg bg-surface-sunken p-4 @3xl:px-6 @3xl:py-5">
                 <MonoLabel as="h3" size="label" className="text-ink-muted">
@@ -89,7 +96,7 @@ export function ListingShippingSection({
                 {display && `${conversionNote(display, text)} `}
                 {t("product.shipping.footer.disclaimer")}
             </p>
-        </section>
+        </div>
     );
 }
 

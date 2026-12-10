@@ -1,8 +1,7 @@
-import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { POPOVER_MIN_WIDTH_QUERY } from "@/components/common/ResponsivePopover.tsx";
-import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog.tsx";
-import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog.tsx";
+import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer.tsx";
 import type {
     ListingShippingDetail,
     PersonalizedShippingDetail,
@@ -11,13 +10,12 @@ import { ListingShippingSection } from "@/features/product/shipping/components/L
 import type { ShippingViewer } from "@/features/product/shipping/hooks/useShippingViewer.ts";
 import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 
-const CLOSE_CLASS =
-    "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-muted transition-colors hover:text-ink focus-ring";
+const TITLE_CLASS = "text-left font-serif text-title-md font-normal";
 
 /**
  * The listing's delivery and collection details, opened from "Details" under the price (boards
  * "Listing · Delivery & collection — desktop" and "— mobile"): a dialog from 768px, a bottom
- * sheet below. The page itself shows only the summary rows.
+ * sheet below, both the house popups with their own close. The page shows only the summary rows.
  */
 export function ListingShippingDetailsDialog({
     open,
@@ -35,31 +33,20 @@ export function ListingShippingDetailsDialog({
     const { t } = useTranslation();
     const desktop = useMediaQuery(POPOVER_MIN_WIDTH_QUERY);
     const title = t("product.shipping.section.title");
-    const closeIcon = (
-        <>
-            <X aria-hidden="true" className="size-4" strokeWidth={1.8} />
-            <span className="sr-only">{t("common.close")}</span>
-        </>
-    );
-    const section = (
-        <ListingShippingSection shipping={shipping} personal={personal} viewer={viewer} />
-    );
+    const props = { shipping, personal, viewer };
 
     if (desktop) {
         return (
             <Dialog open={open} onOpenChange={onOpenChange}>
                 <DialogContent
-                    showCloseButton={false}
                     aria-describedby={undefined}
-                    className="flex max-h-[calc(100dvh-4rem)] w-[min(960px,calc(100%-3rem))] max-w-none flex-col gap-3 overflow-y-auto bg-transparent p-0 shadow-none sm:max-w-none"
+                    className="max-h-[calc(100dvh-4rem)] overflow-y-auto p-7 sm:max-w-[960px] sm:p-8"
                 >
-                    <DialogTitle className="sr-only">{title}</DialogTitle>
-                    <div className="flex justify-end">
-                        <DialogClose className={`${CLOSE_CLASS} bg-surface-raised shadow-ring`}>
-                            {closeIcon}
-                        </DialogClose>
-                    </div>
-                    {section}
+                    <ListingShippingSection
+                        {...props}
+                        title={<DialogTitle className={TITLE_CLASS}>{title}</DialogTitle>}
+                        headerClassName="pr-10"
+                    />
                 </DialogContent>
             </Dialog>
         );
@@ -69,13 +56,14 @@ export function ListingShippingDetailsDialog({
         <Drawer open={open} onOpenChange={onOpenChange}>
             <DrawerContent
                 aria-describedby={undefined}
-                className="max-h-[92dvh] rounded-t-[20px] border-0 bg-surface"
+                className="max-h-[92dvh] rounded-t-[20px] border-0 bg-surface-raised shadow-menu"
             >
-                <DrawerTitle className="sr-only">{title}</DrawerTitle>
-                <DrawerClose className={`${CLOSE_CLASS} absolute top-1 right-2`}>
-                    {closeIcon}
-                </DrawerClose>
-                <div className="mt-4 overflow-y-auto px-3 pb-6">{section}</div>
+                <div className="overflow-y-auto px-5 pt-3 pb-6">
+                    <ListingShippingSection
+                        {...props}
+                        title={<DrawerTitle className={TITLE_CLASS}>{title}</DrawerTitle>}
+                    />
+                </div>
             </DrawerContent>
         </Drawer>
     );

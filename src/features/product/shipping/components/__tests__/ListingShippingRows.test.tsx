@@ -88,7 +88,9 @@ describe("ListingShippingRows", () => {
             const dialog = await screen.findByRole("dialog", { name: "Lieferung & Abholung" });
             expect(dialog).toHaveTextContent("Melden Sie sich an");
 
-            await user.click(screen.getByRole("button", { name: "Schließen" }));
+            // The dialog has its close button; the sheet, like every sheet, closes with Escape.
+            if (wide) await user.click(screen.getByRole("button", { name: "Schließen" }));
+            else await user.keyboard("{Escape}");
             // The sheet's exit animation never ends in jsdom: closed is enough.
             await waitFor(() =>
                 expect(screen.queryByRole("dialog")?.getAttribute("data-state") ?? "closed").toBe(
