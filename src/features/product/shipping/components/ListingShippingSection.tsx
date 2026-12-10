@@ -693,7 +693,9 @@ function ProviderTerms({
             )}
 
             {notes.length > 0 && (
-                <ul className="flex flex-col gap-1.5">
+                // Equal space to the dividers around: the table's last rule above (column gap 4) and,
+                // below, the collection rule (gap 4) or the footer rule (the panel's gap 7).
+                <ul className={cn("flex flex-col gap-1.5", !showCollection && "pt-3")}>
                     {notes.map((note) => (
                         <li key={note} className="flex gap-2 text-body-sm text-ink-secondary">
                             <Info
