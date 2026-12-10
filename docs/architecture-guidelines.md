@@ -69,9 +69,13 @@ src/features/<feature-name>/
   subdivision ISO 3166-2 nests in it. The loader resolves the path's slugs exactly, in the page
   language, from the generated place tables (`parsePlaceSegments`, `resolveCountrySlug`,
   `resolveRegionSlugs` in `lib/placeDirectory.ts`): each region must lie in the one before it, so
-  every place has one URL. An unknown slug, another language's slug, a place at the wrong level
-  (`/france/paris` for Paris, which lies in Île-de-France) or an empty segment throws `notFound()`
-  (HTTP 404) before any API request. The URL's search holds `q` and `after` only
+  every place has one URL. Another language's slugs for a place redirect permanently (301,
+  replacing the history entry, the search kept) to the page language's
+  (`localizedPlacePath` in `lib/placeSlugRedirect.ts`): the language switch swaps only the
+  language prefix (`/de/providers/germany/lower-saxony` → `/de/providers/deutschland/niedersachsen`),
+  and links get shared across languages. An unknown slug, a place at the wrong level in every
+  language (`/france/paris` for Paris, which lies in Île-de-France) or an empty segment throws
+  `notFound()` (HTTP 404) before any API request. The URL's search holds `q` and `after` only
   (`validateProviderPlaceSearch`); the path fixes the country and region.
 - The place loader waits for the coverage snapshot (shared with the directory, cached five
   minutes), because it decides whether the page is indexed, and prefetches the first page of the
@@ -80,7 +84,9 @@ src/features/<feature-name>/
   when the snapshot shows the place lists no dealer of its own. It returns the trail
   (`PlaceTrail`: the country and the regions, each with code, name and slug), `indexable` and, on
   the server only, `alternates`: the page's path in each language, from all five slug tables,
-  for hreflang (a client navigation does not load them; only crawlers read the head).
+  for hreflang (a client navigation does not load them; only crawlers read the head). It also
+  returns the place's `locative` ("in der Schweiz") and its dealer count, which the head's title
+  ("Kunst- und Antiquitätenhändler in der Schweiz | Aura Historia") and description use.
 - Counts on place pages come from the snapshot (`buildPlaceDirectory`): a region counts its own
   dealers plus those of every place nested in it, while the API's `subdivision` filter is exact.
   A region page's A–Z list therefore holds the region's own dealers, and says that dealers of the

@@ -13,10 +13,13 @@ import { formatNumber } from "@/lib/utils.ts";
  */
 export function PlaceNotYet({
     place,
+    locative,
     coveredCountries,
 }: {
-    /** The place in context ("Bavaria, Germany"). */
+    /** The place in context ("Bavaria, Germany"), for the suggestion's subject. */
     readonly place: string;
+    /** The place after its preposition ("in Bavaria"). */
+    readonly locative: string;
     /** Countries with dealers; undefined while the snapshot is not known. */
     readonly coveredCountries: number | undefined;
 }) {
@@ -33,11 +36,12 @@ export function PlaceNotYet({
             >
                 <Trans
                     i18nKey="providerDirectory.place.empty.title"
+                    values={{ place: locative }}
                     components={HEADLINE_COMPONENTS}
                 />
             </h2>
             <p className="max-w-[620px] text-body text-ink-secondary">
-                {t("providerDirectory.place.empty.text")}
+                {t("providerDirectory.place.empty.text", { place: locative })}
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-3">
                 <Button asChild variant="primary" size="lg">

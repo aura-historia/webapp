@@ -1,6 +1,7 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { useCallback } from "react";
 import type { PublicListingSourceCoverageData } from "@/client";
+import { loadPlaceLocative } from "@/data/internal/geography/PlaceLocative.ts";
 import { mapToListingSourceCoverage } from "@/data/internal/shop/ListingSourceCoverage.ts";
 import { mapPublicListingSourcePage } from "@/data/internal/shop/PublicListingSource.ts";
 import {
@@ -17,6 +18,7 @@ import {
     buildPlaceDirectory,
     type PlaceTrail,
     parsePlaceSegments,
+    placeOf,
     resolveCountrySlug,
     resolveRegionSlugs,
 } from "@/features/provider-directory/lib/placeDirectory.ts";
@@ -25,6 +27,7 @@ import {
     type PlacePageHeadData,
     placeAlternatePaths,
 } from "@/features/provider-directory/lib/placeHeadMeta.ts";
+import { localizedPlacePath } from "@/features/provider-directory/lib/placeSlugRedirect.ts";
 import {
     isNarrowedDirectory,
     type ProviderDirectorySearch,
@@ -46,21 +49,36 @@ export const Route = createFileRoute("/$lng/providers/$")({
         location,
         cause,
     }): Promise<PlacePageHeadData> => {
-        // Slugs are matched exactly in the page language; an unknown one, or a place named at the
-        // wrong level (`/france/paris` for Paris, which lies in Île-de-France), is a 404.
+        // Slugs are matched exactly in the page language. Another language's slugs for a place
+        // (the language switch swaps only the prefix: `/de/providers/germany/lower-saxony`)
+        // redirect permanently to this language's; anything else, or a place named at the wrong
+        // level (`/france/paris` for Paris, which lies in Île-de-France), is a 404.
+        const search = validateProviderPlaceSearch(location.search as Record<string, unknown>);
         const segments = parsePlaceSegments(_splat);
         if (!segments) throw notFound();
+        const notHere = async (): Promise<never> => {
+            const path = await localizedPlacePath(segments, lng);
+            if (path === undefined) throw notFound();
+            throw redirect({
+                to: "/$lng/providers/$",
+                params: { lng, _splat: path },
+                search,
+                replace: true,
+                statusCode: 301,
+            });
+        };
         const countries = await queryClient.ensureQueryData(countryPlacesQueryOptions(lng));
         const country = resolveCountrySlug(segments[0], countries);
-        if (!country) throw notFound();
+        if (!country) return notHere();
         const subdivisions = await queryClient.ensureQueryData(
             subdivisionPlacesQueryOptions(lng, country.code),
         );
         const regions = resolveRegionSlugs(segments.slice(1), subdivisions);
-        if (!regions) throw notFound();
+        if (!regions) return notHere();
         const trail: PlaceTrail = { country, regions };
+        const place = placeOf(trail);
+        const locativePromise = loadPlaceLocative(lng, place.code, place.name);
 
-        const search = validateProviderPlaceSearch(location.search as Record<string, unknown>);
         const region = regions.at(-1);
         const listOptions = providerDirectoryListQueryOptions(
             providerDirectoryFilters(search, {
@@ -124,7 +142,9 @@ export const Route = createFileRoute("/$lng/providers/$")({
 
         return {
             trail,
+            locative: await locativePromise,
             indexable: directory !== undefined && directory.dealers > 0,
+            ...(directory && { dealers: directory.dealers }),
             ...(alternates && { alternates }),
         };
     },
@@ -141,7 +161,7 @@ export const Route = createFileRoute("/$lng/providers/$")({
 
 function ProviderPlaceRoute() {
     const { lng } = Route.useParams();
-    const { trail } = Route.useLoaderData();
+    const { trail, locative } = Route.useLoaderData();
     const search = Route.useSearch();
     const navigate = Route.useNavigate();
 
@@ -163,6 +183,7 @@ function ProviderPlaceRoute() {
         <ProviderPlacePage
             language={lng}
             trail={trail}
+            locative={locative}
             search={search}
             onSearchChange={handleSearchChange}
         />

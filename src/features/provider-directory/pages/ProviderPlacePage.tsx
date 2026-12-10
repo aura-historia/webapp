@@ -3,6 +3,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { ErrorState } from "@/components/common/StatePanel.tsx";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
+import type { PlaceLocative } from "@/data/internal/geography/PlaceLocative.ts";
 import {
     type Place,
     type SubdivisionPlace,
@@ -17,9 +18,11 @@ import {
 import { MissingDealerSection } from "@/features/provider-directory/components/MissingDealerSection.tsx";
 import { OtherPlacesNav } from "@/features/provider-directory/components/place/OtherPlacesNav.tsx";
 import {
+    locativePhrase,
     PLACE_ESTIMATE_NOTE_ID,
     PlaceBreadcrumb,
     PlaceHeader,
+    PlaceTitle,
 } from "@/features/provider-directory/components/place/PlaceHeader.tsx";
 import { PlaceNotYet } from "@/features/provider-directory/components/place/PlaceNotYet.tsx";
 import { SubPlaceList } from "@/features/provider-directory/components/place/SubPlaceList.tsx";
@@ -28,7 +31,6 @@ import {
     buildPlaceDirectory,
     type PlaceTrail,
     placeLabel,
-    placeOf,
 } from "@/features/provider-directory/lib/placeDirectory.ts";
 import type {
     ProviderDirectorySearch,
@@ -45,6 +47,8 @@ type ProviderPlacePageProps = {
     readonly language: string;
     /** The page's place, resolved from the URL's slugs by the route loader. */
     readonly trail: PlaceTrail;
+    /** The place after a preposition ("in Bavaria"), from the route loader. */
+    readonly locative: PlaceLocative;
     readonly search: ProviderPlaceSearch;
     readonly onSearchChange: (change: Pick<ProviderDirectorySearch, "q">) => void;
 };
@@ -61,6 +65,7 @@ type ProviderPlacePageProps = {
 export function ProviderPlacePage({
     language,
     trail,
+    locative,
     search,
     onSearchChange,
 }: ProviderPlacePageProps) {
@@ -89,6 +94,8 @@ export function ProviderPlacePage({
         country: trail.country.code,
         ...(region && { subdivision: region.code }),
         label,
+        locative: locativePhrase(locative),
+        title: locative,
         // The country filter takes in every region; a region's filter only its own dealers.
         nested: hasSubPlaces && !isCountry,
     };
@@ -100,15 +107,10 @@ export function ProviderPlacePage({
             <div className="bg-surface text-ink">
                 <div className={cn(PAGE_COLUMN_CLASS, "pb-24 sm:pb-30")}>
                     <PlaceBreadcrumb trail={trail} />
-                    <h1 className="pt-5 font-serif text-display-section font-normal text-balance sm:pt-7 [&_em]:italic">
-                        <Trans
-                            i18nKey="providerDirectory.place.title"
-                            values={{ place: placeOf(trail).name }}
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    </h1>
+                    <PlaceTitle locative={locative} className="pt-5 text-display-section sm:pt-7" />
                     <PlaceNotYet
                         place={label}
+                        locative={locativePhrase(locative)}
                         coveredCountries={coverage ? countDealerCountries(coverage) : undefined}
                     />
                     <OtherPlacesNav places={directory.others} isCountry={isCountry} />
@@ -120,7 +122,7 @@ export function ProviderPlacePage({
     return (
         <div className="bg-surface text-ink">
             <div className={cn(PAGE_COLUMN_CLASS, "pb-24 sm:pb-30")}>
-                <PlaceHeader trail={trail} directory={directory} />
+                <PlaceHeader trail={trail} locative={locative} directory={directory} />
 
                 {coverageQuery.isError && !coverage && (
                     <ErrorState
@@ -158,7 +160,7 @@ export function ProviderPlacePage({
                     </div>
                 )}
 
-                <MissingDealerSection place={label} />
+                <MissingDealerSection place={label} locative={locativePhrase(locative)} />
 
                 {directory && <OtherPlacesNav places={directory.others} isCountry={isCountry} />}
 

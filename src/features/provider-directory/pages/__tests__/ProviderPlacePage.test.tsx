@@ -9,6 +9,7 @@ import type {
 } from "@/client";
 import { client } from "@/client/client.gen.ts";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
+import { loadPlaceLocative } from "@/data/internal/geography/PlaceLocative.ts";
 import {
     countryPlacesQueryOptions,
     subdivisionPlacesQueryOptions,
@@ -173,6 +174,8 @@ async function trailOf(path: string): Promise<PlaceTrail> {
 
 async function renderPlace(path: string, search: ProviderPlaceSearch = {}) {
     const trail = await trailOf(path);
+    const place = trail.regions.at(-1) ?? trail.country;
+    const locative = await loadPlaceLocative("de", place.code, place.name);
     // The route loader waits for the snapshot before the page renders.
     await queryClient.prefetchQuery(providerCoverageQueryOptions());
     render(
@@ -180,6 +183,7 @@ async function renderPlace(path: string, search: ProviderPlaceSearch = {}) {
             <ProviderPlacePage
                 language="de"
                 trail={trail}
+                locative={locative}
                 search={search}
                 onSearchChange={vi.fn()}
             />
@@ -215,17 +219,19 @@ describe("ProviderPlacePage", () => {
             "page",
         );
         expect(
-            screen.getByRole("heading", { level: 1, name: "Händler: Deutschland." }),
+            screen.getByRole("heading", { level: 1, name: "Händler in Deutschland." }),
         ).toBeInTheDocument();
 
         expect(
             await screen.findByText(
-                "Aura Historia erfasst hier das Online-Angebot von 240 Händlern in 3 Regionen. Öffnen Sie eine Region oder durchsuchen Sie die Liste unten.",
+                "Aura Historia erfasst das Online-Angebot von 240 Händlern in Deutschland, verteilt auf 3 Regionen.",
             ),
         ).toBeInTheDocument();
         expect(screen.getByText("~1.035")).toBeInTheDocument();
         expect(
-            screen.getByText(/Etwa 23 % der Händler, die wir hier als infrage kommend schätzen\./),
+            screen.getByText(
+                /Etwa 23 % der Händler, die wir in Deutschland als infrage kommend schätzen\./,
+            ),
         ).toBeInTheDocument();
         expect(screen.getByRole("link", { name: "So schätzen wir" })).toHaveAttribute(
             "href",
@@ -247,7 +253,7 @@ describe("ProviderPlacePage", () => {
         // A country's list takes in every region's dealers.
         expect(
             screen.getByText(
-                "Die Seite jedes Händlers zeigt die Objekte, die wir auf seiner Website gefunden haben.",
+                "Von A bis Z. Die Seite jedes Händlers zeigt die Objekte, die wir auf seiner Website gefunden haben.",
             ),
         ).toBeInTheDocument();
         const [request] = listRequests();
@@ -278,12 +284,12 @@ describe("ProviderPlacePage", () => {
 
         expect(
             await screen.findByText(
-                "Aura Historia erfasst hier das Online-Angebot von 47 Händlern. Durchsuchen Sie die Liste unten nach Namen.",
+                "Aura Historia erfasst das Online-Angebot von 47 Händlern in Japan.",
             ),
         ).toBeInTheDocument();
         expect(screen.getByText("Noch keine Schätzung")).toBeInTheDocument();
         expect(screen.queryByRole("list", { name: "Regionen" })).not.toBeInTheDocument();
-        expect(screen.queryByText(/der Händler, die wir hier/)).not.toBeInTheDocument();
+        expect(screen.queryByText(/als infrage kommend schätzen/)).not.toBeInTheDocument();
         await waitFor(() => expect(listRequests()).toHaveLength(1));
     });
 
@@ -299,11 +305,11 @@ describe("ProviderPlacePage", () => {
             "/de/providers/deutschland",
         );
         expect(
-            screen.getByRole("heading", { level: 1, name: "Händler: Bayern." }),
+            screen.getByRole("heading", { level: 1, name: "Händler in Bayern." }),
         ).toBeInTheDocument();
         expect(
             await screen.findByText(
-                "Aura Historia erfasst hier das Online-Angebot von 136 Händlern. Durchsuchen Sie die Liste unten nach Namen.",
+                "Aura Historia erfasst das Online-Angebot von 136 Händlern in Bayern.",
             ),
         ).toBeInTheDocument();
         expect(screen.queryByText("~1.035")).not.toBeInTheDocument();
@@ -318,6 +324,15 @@ describe("ProviderPlacePage", () => {
             "/de/providers/deutschland/berlin",
             "/de/providers/deutschland/bremen",
         ]);
+        expect(
+            screen.getByRole("heading", { name: "Alle Händler in Bayern." }),
+        ).toBeInTheDocument();
+        expect(
+            screen.getByRole("searchbox", { name: "Einen Händler in Bayern finden" }),
+        ).toBeVisible();
+        expect(
+            screen.getByRole("heading", { name: "Fehlt ein Händler in Bayern?" }),
+        ).toBeInTheDocument();
         const suggest = screen.getByRole("link", { name: "Händler vorschlagen" });
         expect(new URL(suggest.getAttribute("href") ?? "").searchParams.get("subject")).toBe(
             "Händlervorschlag: Bayern, Deutschland",
@@ -339,7 +354,7 @@ describe("ProviderPlacePage", () => {
         ).toBeInTheDocument();
         expect(
             screen.getByText(
-                "Aura Historia erfasst hier das Online-Angebot von 159 Händlern in 1 Region. Öffnen Sie eine Region oder durchsuchen Sie die Liste unten.",
+                "Aura Historia erfasst das Online-Angebot von 159 Händlern in Île-de-France, verteilt auf 1 Region.",
             ),
         ).toBeInTheDocument();
         await waitFor(() => expect(listRequests()).toHaveLength(1));
@@ -385,10 +400,10 @@ describe("ProviderPlacePage", () => {
         await renderPlace("italien");
 
         expect(
-            await screen.findByRole("heading", { name: "Noch keine Händler gelistet." }),
+            await screen.findByRole("heading", { name: "Noch keine Händler in Italien gelistet." }),
         ).toBeInTheDocument();
         expect(
-            screen.getByRole("heading", { level: 1, name: "Händler: Italien." }),
+            screen.getByRole("heading", { level: 1, name: "Händler in Italien." }),
         ).toBeInTheDocument();
         expect(
             screen.getByRole("link", { name: "Die 4 Länder ansehen, die wir abdecken" }),
@@ -417,7 +432,7 @@ describe("ProviderPlacePage", () => {
         ).toBeInTheDocument();
         expect(
             screen.getByText(
-                "Alle Händler hier, deren Online-Angebot Aura Historia erfasst, von A bis Z.",
+                "Alle Händler in Deutschland, deren Online-Angebot Aura Historia erfasst, von A bis Z.",
             ),
         ).toBeInTheDocument();
     });
@@ -427,7 +442,7 @@ describe("ProviderPlacePage", () => {
 
         expect(
             await screen.findByText(
-                "Kein Händlername enthält „Casa“ hier: Bayern, Deutschland. Vielleicht ist er noch nicht gelistet.",
+                "Kein Händler in Bayern hat „Casa“ im Namen. Vielleicht ist er noch nicht gelistet.",
             ),
         ).toBeInTheDocument();
         expect(listRequests()[0].searchParams.get("query")).toBe("Casa");

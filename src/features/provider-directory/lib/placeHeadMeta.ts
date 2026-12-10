@@ -1,8 +1,8 @@
+import type { PlaceLocative } from "@/data/internal/geography/PlaceLocative.ts";
 import { env } from "@/env.ts";
 import {
     type PlaceTrail,
     placeAncestors,
-    placeLabel,
     placeOf,
     placeSegments,
 } from "@/features/provider-directory/lib/placeDirectory.ts";
@@ -13,10 +13,15 @@ import { loadPlaceSlugs } from "@/data/internal/geography/PlaceReference.ts";
 import { BANNER_IMAGE_URL } from "@/lib/seo/seoConstants.ts";
 import { generateLocalizedHreflangLinks } from "@/lib/seo/hreflangLinks.ts";
 import { type JsonLdScript, jsonLdScript } from "@/lib/seo/jsonLd.ts";
+import { formatNumber } from "@/lib/utils.ts";
 
 /** What a place page's `head` needs, from its loader: plain data, as SSR serializes it. */
 export type PlacePageHeadData = {
     readonly trail: PlaceTrail;
+    /** "in Bavaria", "in der Schweiz": the place after a preposition, in the page language. */
+    readonly locative: PlaceLocative;
+    /** Monitored dealers in the place, nested places included; absent without a snapshot. */
+    readonly dealers?: number;
     /**
      * Whether the place has monitored dealers by the snapshot. A place without them, or whose
      * snapshot could not be read, is kept out of search results until it has.
@@ -99,7 +104,8 @@ export function placeBreadcrumbJsonLd(trail: PlaceTrail, language: string) {
 }
 
 /**
- * Head metadata of a place page: title and description naming the place in context, the
+ * Head metadata of a place page: title and description naming the place as searched for ("Art
+ * and antique dealers in Bavaria"), with the count of dealers when the snapshot gives it, the
  * canonical URL (always the bare place path), hreflang to each language's own slugs, and the
  * breadcrumb's structured data. A place without dealers, and a narrowed or later page of its list
  * (`narrowed`), is `noindex, follow`, without hreflang.
@@ -109,9 +115,16 @@ export function generatePlaceHeadMeta(
     { language, narrowed }: { readonly language: string; readonly narrowed: boolean },
 ): HeadMeta {
     const t = i18n.getFixedT(language);
-    const place = placeLabel(data.trail);
+    // "Kunst- und Antiquitätenhändler in Sachsen-Anhalt": the words people search for.
+    const place = `${data.locative.prefix}${data.locative.name}`;
     const title = t("meta.providerPlace.title", { place });
-    const description = t("meta.providerPlace.description", { place });
+    const description = data.dealers
+        ? t("meta.providerPlace.description", {
+              place,
+              count: data.dealers,
+              value: formatNumber(data.dealers, language),
+          })
+        : t("meta.providerPlace.descriptionFallback", { place });
     const url = pageUrl(language, placePath(data.trail));
     const noIndex = narrowed || !data.indexable;
 

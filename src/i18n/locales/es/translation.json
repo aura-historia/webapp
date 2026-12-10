@@ -156,8 +156,10 @@
       "title": "Sus ubicaciones | Aura Historia"
     },
     "providerPlace": {
-      "title": "{{place}}: anticuarios y comerciantes de arte | Aura Historia",
-      "description": "{{place}}: los comerciantes de antigüedades, arte y diseño cuyo catálogo en línea sigue Aura Historia, de la A a la Z, cada uno con una página de sus objetos."
+      "title": "Anticuarios y comerciantes de arte {{place}} | Aura Historia",
+      "description_one": "Anticuarios y comerciantes de arte {{place}}: el comerciante cuyo catálogo en línea sigue Aura Historia, con una página de sus objetos.",
+      "description_other": "Anticuarios y comerciantes de arte {{place}}: los {{value}} comerciantes cuyo catálogo en línea sigue Aura Historia, de la A a la Z, cada uno con una página de sus objetos.",
+      "descriptionFallback": "Anticuarios y comerciantes de arte {{place}}, de la A a la Z, cada uno con una página de los objetos que Aura Historia encontró en su sitio web."
     }
   },
   "validation": {
@@ -8433,19 +8435,13 @@
     },
     "place": {
       "eyebrow": "Directorio de proveedores · {{place}}",
-      "title": "Comerciantes: <em>{{place}}.</em>",
-      "lead": {
-        "withRegions": "Aura Historia sigue aquí el catálogo en línea de {{dealers}}, en {{regions}}. Abra una región o busque en la lista de abajo.",
-        "dealers": "Aura Historia sigue aquí el catálogo en línea de {{dealers}}. Busque por nombre en la lista de abajo.",
-        "fallback": "Todos los comerciantes de aquí cuyo catálogo en línea sigue Aura Historia, de la A a la Z."
-      },
       "regionsCount_one": "{{value}} región",
       "regionsCount_other": "{{value}} regiones",
       "figures": {
         "regions": "Regiones"
       },
-      "share": "Alrededor del {{value}} % de los comerciantes que estimamos elegibles aquí.",
-      "shareFull": "Aquí seguimos al menos tantos comerciantes como estimamos elegibles.",
+      "share": "Alrededor del {{value}} % de los comerciantes que estimamos elegibles {{place}}.",
+      "shareFull": "Seguimos al menos tantos comerciantes {{place}} como estimamos elegibles.",
       "howWeEstimate": "Cómo estimamos",
       "subPlaces": {
         "title": "Comerciantes por <em>región.</em>",
@@ -8453,29 +8449,39 @@
         "rowLabel": "{{place}}: {{dealers}}",
         "unknown": "Región aún desconocida"
       },
-      "list": {
-        "title": "Todos los comerciantes, <em>de la A a la Z.</em>",
-        "intro": "La página de cada comerciante muestra los objetos que encontramos en su sitio web.",
-        "introNested": "Los comerciantes situados en uno de los lugares de arriba figuran en la página de ese lugar. La página de cada comerciante muestra los objetos que encontramos en su sitio web."
-      },
-      "noMatch": {
-        "textPlace": "Aquí aún no figura ningún comerciante: {{place}}.",
-        "textNamePlace": "Ningún nombre de comerciante contiene «{{query}}» aquí: {{place}}. Puede que aún no figure."
-      },
       "others": {
         "countries": "Comerciantes de otros países",
         "regions": "Otras regiones",
         "allCountries": "Todos los países"
       },
+      "note": "Cifras a fecha de {{date}}. Se cuentan los comerciantes que sigue Aura Historia, también los que ahora no tienen objetos en línea. Cada uno cuenta una vez, en el lugar más preciso que da su ubicación.",
+      "estimateNote": "El número de comerciantes elegibles es una estimación propia de Aura Historia: cuántos comerciantes del país venden en línea objetos que podríamos seguir.",
+      "title": "Comerciantes {{prefix}}<em>{{name}}.</em>",
+      "lead": {
+        "withRegions": "Aura Historia sigue el catálogo en línea de {{dealers}} {{place}}, repartidos en {{regions}}.",
+        "dealers": "Aura Historia sigue el catálogo en línea de {{dealers}} {{place}}.",
+        "fallback": "Todos los comerciantes {{place}} cuyo catálogo en línea sigue Aura Historia, de la A a la Z."
+      },
+      "list": {
+        "title": "Todos los comerciantes {{prefix}}<em>{{name}}.</em>",
+        "intro": "De la A a la Z. La página de cada comerciante muestra los objetos que encontramos en su sitio web.",
+        "introNested": "De la A a la Z. Los comerciantes situados en uno de los lugares de arriba figuran en la página de ese lugar.",
+        "nameLabel": "Buscar un comerciante {{place}}"
+      },
+      "noMatch": {
+        "textPlace": "Aún no figura ningún comerciante {{place}}.",
+        "textNamePlace": "Ningún comerciante {{place}} tiene «{{query}}» en su nombre. Puede que aún no figure."
+      },
+      "missing": {
+        "title": "¿Falta algún comerciante <em>{{place}}?</em>"
+      },
       "empty": {
-        "title": "Aún no hay <em>comerciantes.</em>",
-        "text": "Aura Historia aún no incluye ningún comerciante de aquí. Si conoce alguno cuyos objetos le gustaría encontrar aquí, díganoslo. Los comerciantes también pueden solicitar ser socios.",
+        "title": "Ningún comerciante {{place}}, <em>por ahora.</em>",
+        "text": "Aura Historia aún no incluye ningún comerciante {{place}}. Si conoce alguno cuyos objetos le gustaría encontrar aquí, díganoslo. Los comerciantes también pueden solicitar ser socios.",
         "countries_one": "Ver el {{value}} país que cubrimos",
         "countries_other": "Ver los {{value}} países que cubrimos",
         "countriesFallback": "Ver los países que cubrimos"
-      },
-      "note": "Cifras a fecha de {{date}}. Se cuentan los comerciantes que sigue Aura Historia, también los que ahora no tienen objetos en línea. Cada uno cuenta una vez, en el lugar más preciso que da su ubicación.",
-      "estimateNote": "El número de comerciantes elegibles es una estimación propia de Aura Historia: cuántos comerciantes del país venden en línea objetos que podríamos seguir."
+      }
     }
   }
 }

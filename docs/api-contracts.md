@@ -1144,6 +1144,18 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
   `subdivisionNamesQueryOptions(language, codes)` holds the names of just the given regions, for a
   page that shows a few in its first paint, so SSR dehydrates only those. A
   new CLDR or ISO release can change slugs; treat that as a URL change.
+- **Place locatives:** a sentence that puts a place after a preposition ("Dealers in Bavaria")
+  uses `loadPlaceLocative(language, code, name)` (`src/data/internal/geography/PlaceLocative.ts`),
+  which returns the preposition with any article and the name as it stands after it (`in der ` +
+  `Schweiz`, `aux ` + `Pays-Bas`, `in den ` + `Vereinigten Staaten`). The tables in
+  `src/data/internal/geography/locatives/locatives.<language>.ts` are hand-curated, not generated:
+  each language's rule (`locativeRule`, e.g. French "en" before feminine names and vowels, "au"
+  before masculine ones) and `LOCATIVES`, the places the rule gets wrong, written `prefix|name`.
+  Every country and the top-level regions of the countries with dealers or estimates (AT, CH, DE,
+  ES, FR, GB, IT, NL, plus nested places with dealers such as Paris) were checked in all five
+  languages; other regions follow the rule, which can miss an article. When a country gains
+  dealers, check its regions' phrases (`PlaceLocative.test.ts` lists samples) and add exceptions.
+  Like the slug tables, they are loaded per language and read no `Intl` data.
 - **Place hierarchy:** `subdivisionParents.gen.ts` maps each subdivision that ISO 3166-2 places
   inside another to that subdivision (`FR-75C` Paris → `FR-IDF` Île-de-France, at most two levels
   deep in `iso-codes-4.20.1`); top-level subdivisions have no entry. The generator fails on a

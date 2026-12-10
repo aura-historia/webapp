@@ -7,6 +7,7 @@ import {
 } from "@/components/common/Breadcrumbs.tsx";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
+import type { PlaceLocative } from "@/data/internal/geography/PlaceLocative.ts";
 import { PlaceLink } from "@/features/provider-directory/components/place/PlaceLink.tsx";
 import { Figure } from "@/features/provider-directory/components/ProviderDirectoryHeader.tsx";
 import { coverageColor } from "@/features/provider-directory/lib/coverageColor.ts";
@@ -74,19 +75,45 @@ export function PlaceBreadcrumb({ trail }: { readonly trail: PlaceTrail }) {
     );
 }
 
+/** "Dealers in *Bavaria.*", "Händler in der *Schweiz.*": the page's headline. */
+export function PlaceTitle({
+    locative,
+    className,
+}: {
+    readonly locative: PlaceLocative;
+    readonly className?: string;
+}) {
+    return (
+        <h1 className={cn("font-serif font-normal text-balance [&_em]:italic", className)}>
+            <Trans
+                i18nKey="providerDirectory.place.title"
+                values={{ prefix: locative.prefix, name: locative.name }}
+                components={HEADLINE_COMPONENTS}
+            />
+        </h1>
+    );
+}
+
+/** "in Bavaria", "aux Pays-Bas": the locative as one phrase, for sentences. */
+export function locativePhrase(locative: PlaceLocative): string {
+    return `${locative.prefix}${locative.name}`;
+}
+
 /**
  * A place page's opener (Redesign, "Provider directory · Country page" and "States" 06–07): the
- * breadcrumb, eyebrow, "Dealers: *Bavaria.*", the lead and the figures labelled "monitored". A
+ * breadcrumb, eyebrow, "Dealers in *Bavaria.*", the lead and the figures labelled "monitored". A
  * country page adds its estimate of eligible dealers and the share bar, coloured like the map;
- * a region page has no map and no estimate. The place stands in label positions only (after a
- * colon or a dot), so no language needs an article or a preposition that depends on the name.
- * Without a snapshot the lead names no number and the figures are left out.
+ * a region page has no map and no estimate. The place follows its preposition as each language
+ * has it ("in der Schweiz", "aux Pays-Bas"; `loadPlaceLocative`). Without a snapshot the lead names
+ * no number and the figures are left out.
  */
 export function PlaceHeader({
     trail,
+    locative,
     directory,
 }: {
     readonly trail: PlaceTrail;
+    readonly locative: PlaceLocative;
     readonly directory: PlaceDirectory | undefined;
 }) {
     const { t, i18n } = useTranslation();
@@ -98,9 +125,11 @@ export function PlaceHeader({
         count: directory?.dealers ?? 0,
         value: format(directory?.dealers ?? 0),
     });
-    let lead = t("providerDirectory.place.lead.fallback");
+    const inPlace = locativePhrase(locative);
+    let lead = t("providerDirectory.place.lead.fallback", { place: inPlace });
     if (directory && regions > 0) {
         lead = t("providerDirectory.place.lead.withRegions", {
+            place: inPlace,
             dealers,
             regions: t("providerDirectory.place.regionsCount", {
                 count: regions,
@@ -108,7 +137,7 @@ export function PlaceHeader({
             }),
         });
     } else if (directory) {
-        lead = t("providerDirectory.place.lead.dealers", { dealers });
+        lead = t("providerDirectory.place.lead.dealers", { place: inPlace, dealers });
     }
 
     return (
@@ -119,13 +148,7 @@ export function PlaceHeader({
                     <MonoLabel as="p" size="eyebrow" className="text-brass-ink">
                         {t("providerDirectory.place.eyebrow", { place })}
                     </MonoLabel>
-                    <h1 className="font-serif text-display-section font-normal text-balance [&_em]:italic">
-                        <Trans
-                            i18nKey="providerDirectory.place.title"
-                            values={{ place }}
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    </h1>
+                    <PlaceTitle locative={locative} className="text-display-section" />
                     <p className="max-w-[600px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                         {lead}
                     </p>
@@ -168,7 +191,9 @@ export function PlaceHeader({
                                 />
                             )}
                         </dl>
-                        {directory.share !== undefined && <ShareBar share={directory.share} />}
+                        {directory.share !== undefined && (
+                            <ShareBar share={directory.share} place={inPlace} />
+                        )}
                     </div>
                 )}
             </header>
@@ -177,7 +202,7 @@ export function PlaceHeader({
 }
 
 /** The country's share of its estimated eligible dealers, in the map's colour, with its sentence. */
-function ShareBar({ share }: { readonly share: number }) {
+function ShareBar({ share, place }: { readonly share: number; readonly place: string }) {
     const { t, i18n } = useTranslation();
     const percent = Math.round(share * 100);
     return (
@@ -197,8 +222,9 @@ function ShareBar({ share }: { readonly share: number }) {
             </div>
             <p className="text-meta text-ink-secondary">
                 {share >= 1
-                    ? t("providerDirectory.place.shareFull")
+                    ? t("providerDirectory.place.shareFull", { place })
                     : t("providerDirectory.place.share", {
+                          place,
                           value: formatNumber(percent, i18n.language),
                       })}{" "}
                 <a

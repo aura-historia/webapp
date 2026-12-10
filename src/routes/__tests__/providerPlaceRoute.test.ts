@@ -1,5 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
-import { isNotFound } from "@tanstack/react-router";
+import { isNotFound, isRedirect } from "@tanstack/react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PublicListingSourceCoverageData } from "@/client";
 import { client } from "@/client/client.gen.ts";
@@ -181,15 +181,58 @@ describe("the provider place route", () => {
         expect(data.indexable).toBe(true);
     });
 
-    it("answers 404 for an unknown slug, another language's slug or a place at the wrong level", async () => {
+    it("answers 404 for an unknown slug or a place at the wrong level", async () => {
         await expectNotFound(load("en", "atlantis"));
-        await expectNotFound(load("en", "deutschland"));
         await expectNotFound(load("en", "germany/atlantis"));
+        await expectNotFound(load("en", "deutschland/ile-de-france"));
         await expectNotFound(load("en", "germany/ile-de-france"));
         await expectNotFound(load("en", "france/paris"));
         await expectNotFound(load("en", "germany//bavaria"));
         await expectNotFound(load("en", undefined));
         expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("redirects another language's slugs to this language's, keeping the search", async () => {
+        for (const [lng, splat, target] of [
+            ["de", "germany/lower-saxony", "deutschland/niedersachsen"],
+            ["en", "deutschland", "germany"],
+            ["fr", "france/ile-de-france/paris", "france/ile-de-france/paris"],
+            ["it", "frankreich/ile-de-france/paris", "francia/ile-de-france/parigi"],
+        ] as const) {
+            const error = await load(lng, splat, { q: "Antik", country: "FR" }).then(
+                () => undefined,
+                (reason: unknown) => reason,
+            );
+            if (splat === target) {
+                // Already this language's slugs: no redirect.
+                expect(error).toBeUndefined();
+                continue;
+            }
+            expect(isRedirect(error)).toBe(true);
+            const options = (error as { options: Record<string, unknown> }).options;
+            expect(options).toMatchObject({
+                to: "/$lng/providers/$",
+                params: { lng, _splat: target },
+                search: { q: "Antik" },
+                statusCode: 301,
+                replace: true,
+            });
+        }
+    });
+
+    it("names the place after its preposition, in the page language", async () => {
+        expect((await load("de", "schweiz")).locative).toEqual({
+            prefix: "in der ",
+            name: "Schweiz",
+        });
+        expect((await load("fr", "pays-bas")).locative).toEqual({
+            prefix: "aux ",
+            name: "Pays-Bas",
+        });
+        expect((await load("en", "germany/bavaria")).locative).toEqual({
+            prefix: "in ",
+            name: "Bavaria",
+        });
     });
 
     it("keeps a place without monitored dealers out of the index", async () => {
@@ -261,7 +304,12 @@ describe("the provider place head", () => {
         const result = await headOf("de", "deutschland/bayern");
 
         expect(result.meta).toContainEqual({
-            title: "Bayern, Deutschland: Antiquitäten- und Kunsthändler | Aura Historia",
+            title: "Kunst- und Antiquitätenhändler in Bayern | Aura Historia",
+        });
+        expect(result.meta).toContainEqual({
+            name: "description",
+            content:
+                "Kunst- und Antiquitätenhändler in Bayern: 136 Händler, deren Online-Angebot Aura Historia erfasst, von A bis Z, jeder mit einer Seite seiner Objekte.",
         });
         expect(result.meta).not.toContainEqual(expect.objectContaining({ name: "robots" }));
         expect(result.links).toContainEqual({

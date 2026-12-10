@@ -50,8 +50,12 @@ export type DealerListScope = {
     readonly country: CountryCode;
     /** The region the list is fixed to; the API matches it exactly, never its nested places. */
     readonly subdivision?: SubdivisionCode;
-    /** The place in context ("Bavaria, Germany"), for the no-match text and the suggestion. */
+    /** The place in context ("Bavaria, Germany"), for the suggestion's subject. */
     readonly label: string;
+    /** The place after its preposition ("in Bavaria"), for the heading, field and no-match text. */
+    readonly locative: string;
+    /** The heading's preposition and place, the place set in italics ("All dealers in *Bavaria.*"). */
+    readonly title: { readonly prefix: string; readonly name: string };
     /** Whether places nested in this one, listed above the list, have dealers of their own. */
     readonly nested?: boolean;
 };
@@ -190,7 +194,11 @@ export function FindDealerSection({
                     id={FIND_DEALER_HEADING_ID}
                     className="font-serif text-title-md font-normal sm:text-title-lg [&_em]:italic"
                 >
-                    <Trans i18nKey={headingKeys(scope).title} components={HEADLINE_COMPONENTS} />
+                    <Trans
+                        i18nKey={headingKeys(scope).title}
+                        values={scope?.title}
+                        components={HEADLINE_COMPONENTS}
+                    />
                 </h2>
                 <p className={cn("text-body-sm text-ink-secondary", !scope && "max-sm:hidden")}>
                     {t(headingKeys(scope).intro)}
@@ -205,7 +213,11 @@ export function FindDealerSection({
                 className="flex flex-wrap items-end gap-3"
             >
                 <Field
-                    label={t("providerDirectory.page.find.nameLabel")}
+                    label={
+                        scope
+                            ? t("providerDirectory.place.list.nameLabel", { place: scope.locative })
+                            : t("providerDirectory.page.find.nameLabel")
+                    }
                     className={cn("flex-[1_1_360px]", scope && "sm:max-w-[480px]")}
                 >
                     <span className="relative flex items-center">
@@ -304,7 +316,7 @@ export function FindDealerSection({
                             components={HEADLINE_COMPONENTS}
                         />
                     }
-                    description={noMatchText(t, search.q, countryName, scope !== undefined)}
+                    description={noMatchText(t, search.q, countryName, scope)}
                     className="rounded-panel bg-surface shadow-ring sm:py-16"
                 >
                     <Button asChild variant="primary">
@@ -396,12 +408,12 @@ function noMatchText(
     t: TFunction,
     query: string | undefined,
     country: string | undefined,
-    isPlace: boolean,
+    scope: DealerListScope | undefined,
 ) {
-    if (isPlace && query) {
-        return t("providerDirectory.place.noMatch.textNamePlace", { query, place: country });
+    if (scope && query) {
+        return t("providerDirectory.place.noMatch.textNamePlace", { query, place: scope.locative });
     }
-    if (isPlace) return t("providerDirectory.place.noMatch.textPlace", { place: country });
+    if (scope) return t("providerDirectory.place.noMatch.textPlace", { place: scope.locative });
     if (query && country) {
         return t("providerDirectory.page.find.noMatch.textNameCountry", { query, country });
     }
