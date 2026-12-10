@@ -1297,8 +1297,8 @@
     "coverage": {
       "eyebrow": "III — Coverage",
       "title": "Where Aura Historia <em>searches today.</em>",
-      "lead": "We index the online stock of dealers, country by country, and add more as we go. Auction houses follow. Check which dealers are listed in yours.",
-      "cta": "Open the provider directory",
+      "lead": "We index the online stock of art and antiques dealers, country by country, and keep adding more countries. Auction houses and marketplaces follow soon. See which dealers from your country are listed, and tell us about any you are still missing.",
+      "cta": "Browse providers",
       "figures": {
         "dealers": "Dealers monitored",
         "countries": "Countries monitored",

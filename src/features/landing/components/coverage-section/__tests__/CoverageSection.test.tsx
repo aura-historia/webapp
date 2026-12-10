@@ -113,11 +113,14 @@ describe("CoverageSection", () => {
         const chapter = screen.getByRole("region", { name: "Wo Aura Historia heute sucht." });
         expect(within(chapter).getByText("III — Abdeckung")).toBeInTheDocument();
         expect(
-            within(chapter).getByText(/^Wir indexieren das Online-Angebot von Händlern/),
+            within(chapter).getByText(
+                /^Wir indexieren das Online-Angebot von Kunst- und Antiquitäten-Händlern/,
+            ),
         ).not.toHaveTextContent(/\d/);
-        expect(
-            within(chapter).getByRole("link", { name: "Anbieterverzeichnis öffnen" }),
-        ).toHaveAttribute("href", "/de/providers");
+        expect(within(chapter).getByRole("link", { name: "Anbieter durchsuchen" })).toHaveAttribute(
+            "href",
+            "/de/providers",
+        );
         expect(
             within(chapter).getByRole("link", { name: "Zahlen und alle Länder im Überblick" }),
         ).toHaveAttribute("href", "/de/providers");
