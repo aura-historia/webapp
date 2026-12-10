@@ -422,8 +422,12 @@ function Price({
                 {price ?? text.t("product.shipping.price.notStated")}
             </strong>
             {source && (
+                // The advertised price, bare on screen; screen readers hear "Listed at …".
                 <span className="font-mono text-tag text-ink-muted uppercase @3xl:whitespace-nowrap">
-                    {source}
+                    <span aria-hidden="true">{source}</span>
+                    <span className="sr-only">
+                        {text.t("product.shipping.price.listedAt", { price: source })}
+                    </span>
                 </span>
             )}
         </span>

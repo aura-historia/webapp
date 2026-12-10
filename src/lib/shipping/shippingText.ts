@@ -74,7 +74,7 @@ export function formatPriceWithBasis(
 
 /**
  * A rate as shown: the backend's requested-currency `displayPrice` when it converted the amount,
- * with the advertised source price as "Listed at …"; the source price alone otherwise. Never a
+ * with the advertised source price beneath it; the source price alone otherwise. Never a
  * client-side conversion.
  */
 export function formatRate(
@@ -85,9 +85,7 @@ export function formatRate(
     if (!rate.displayPrice) return { price: shown };
     return {
         price: shown,
-        source: text.t("product.shipping.price.listedAt", {
-            price: formatPriceWithBasis(rate.price, rate.basis, text),
-        }),
+        source: formatPriceWithBasis(rate.price, rate.basis, text),
     };
 }
 

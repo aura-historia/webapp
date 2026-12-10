@@ -82,7 +82,7 @@ describe("formatRate", () => {
         expect(rate.source).toBeUndefined();
     });
 
-    it("shows the backend's display price with the advertised price as 'Listed at'", () => {
+    it("shows the backend's display price with the advertised price as the source", () => {
         const rate = formatRate(
             {
                 price: { kind: "FIXED", amount: { amountMinor: 2000, currency: "GBP" } },
@@ -92,7 +92,7 @@ describe("formatRate", () => {
             text,
         );
         expect(plain(rate.price)).toBe("23,50 € pro Sendung");
-        expect(plain(rate.source)).toBe("Angegeben: 20,00 £ pro Sendung");
+        expect(plain(rate.source)).toBe("20,00 £ pro Sendung");
     });
 });
 
