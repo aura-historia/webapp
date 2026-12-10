@@ -1,13 +1,11 @@
 import { Trans, useTranslation } from "react-i18next";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
-import type { ListingSourceCoverage } from "@/data/internal/shop/ListingSourceCoverage.ts";
+import {
+    countDealerCountries,
+    type ListingSourceCoverage,
+} from "@/data/internal/shop/ListingSourceCoverage.ts";
 import { cn, formatNumber } from "@/lib/utils.ts";
-
-/** Countries with at least one monitored dealer. */
-export function countDealerCountries(coverage: ListingSourceCoverage): number {
-    return coverage.byCountry.filter(({ sources }) => sources.byType.DEALER > 0).length;
-}
 
 function Figure({
     label,

@@ -14,6 +14,12 @@ Public landing pages may be prerendered, with these exceptions.
 - Keep the hero stat strip client-only. The public overview counts are recalculated every few hours, so they never go into prerendered or build-time HTML.
 - Prerender the strip's skeleton to reserve its height, and load the counts after mount.
 
+## Coverage Chapter
+
+- Keep the coverage chapter's figures and map colours client-only. The coverage snapshot (`providerCoverageQueryOptions`, shared with the provider directory) changes independently of a deployment, so no monitored count or colour goes into prerendered or build-time HTML, and the lead names no figure.
+- Prerender the text, the figures' skeleton and the map's outlines (build-time SVG paths). `CoverageSection` reads the snapshot only after hydration (`useHydrated`), so the browser's first render matches the prerendered HTML even when the cache already holds a snapshot.
+- Reserve the figures' row (a figure and two label lines) and the teaser footnote's line, so the figures and colours arrive without a layout shift. A failed read leaves the figures out and the outlines plain.
+
 ## Public Listing-Source Discovery
 
 - `/$lng/search/shops` only redirects (301) to the provider directory, `/$lng/providers`, keeping `q`; the directory is server-rendered on every request, never prerendered.

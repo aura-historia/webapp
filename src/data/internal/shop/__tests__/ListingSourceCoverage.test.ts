@@ -5,6 +5,7 @@ import type {
 } from "@/client";
 import { describe, expect, it } from "vitest";
 import {
+    countDealerCountries,
     estimatedCoverageShare,
     InvalidListingSourceCoverageError,
     mapToListingSourceCoverage,
@@ -216,6 +217,27 @@ describe("mapToListingSourceCoverage", () => {
         ],
     ])("rejects %s", (_reason, data) => {
         expect(() => mapToListingSourceCoverage(data)).toThrow(InvalidListingSourceCoverageError);
+    });
+});
+
+describe("countDealerCountries", () => {
+    it("counts only countries with a monitored dealer", () => {
+        // DE and GB have dealers; IT has only an estimate; FR only auction houses.
+        const snapshot = coverage({
+            total: counts(9, 3, 1),
+            byCountry: [
+                germany(),
+                {
+                    country: "FR",
+                    sources: counts(0, 1),
+                    withoutSubdivision: counts(0, 1),
+                    bySubdivision: [],
+                },
+                ...coverage().byCountry.slice(1),
+            ],
+        });
+
+        expect(countDealerCountries(mapToListingSourceCoverage(snapshot))).toBe(2);
     });
 });
 

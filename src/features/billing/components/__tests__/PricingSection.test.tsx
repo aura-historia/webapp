@@ -120,7 +120,7 @@ describe("PricingSection", () => {
     });
 
     it("renders the chapter heading with its italic closing phrase", () => {
-        expect(screen.getByText("V — Preise")).toBeInTheDocument();
+        expect(screen.getByText("VI — Preise")).toBeInTheDocument();
         const heading = screen.getByRole("heading", { level: 2 });
         expect(heading).toHaveTextContent("Wählen Sie Ihren Zugang.");
         expect(heading.querySelector("em")).toHaveTextContent("Zugang.");
