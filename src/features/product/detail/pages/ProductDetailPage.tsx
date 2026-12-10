@@ -9,7 +9,6 @@ import { ProductInfo } from "@/features/product/detail/components/ProductInfo.ts
 import { ProductActionBar } from "@/features/product/detail/components/ProductListingActions.tsx";
 import { ProductSimilar } from "@/features/product/detail/components/similar/ProductSimilar.tsx";
 import { ProductDealerItems } from "@/features/product/detail/components/dealer/ProductDealerItems.tsx";
-import { ListingShippingSection } from "@/features/product/shipping/components/ListingShippingSection.tsx";
 import { useShippingViewer } from "@/features/product/shipping/hooks/useShippingViewer.ts";
 import { productListingQueryKeys } from "@/data/internal/product/ProductListingQueryKeys.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
@@ -48,20 +47,6 @@ export function ProductDetailPage({
                     loadedAt={loadedAt}
                     shippingViewer={shippingViewer}
                 />
-
-                {!withdrawn && (
-                    <div className="mt-14 sm:mt-24">
-                        <ListingShippingSection
-                            shipping={product.shipping}
-                            personal={
-                                shippingViewer === "assessed"
-                                    ? product.userState?.shipping
-                                    : undefined
-                            }
-                            viewer={shippingViewer}
-                        />
-                    </div>
-                )}
 
                 <div className="mt-14 sm:mt-24">
                     <ProductPriceChart

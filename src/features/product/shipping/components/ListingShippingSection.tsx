@@ -41,14 +41,11 @@ import {
 } from "@/lib/shipping/shippingText.ts";
 import { cn } from "@/lib/utils.ts";
 
-/** The section's anchor, linked from the summary rows under the price. */
-export const LISTING_SHIPPING_SECTION_ID = "delivery";
-
 const LABEL_CLASS = cn(monoLabelVariants({ size: "label" }), "text-ink-muted");
 const LEGEND_CLASS = cn(monoLabelVariants({ size: "legend" }), "text-ink-muted");
 
 /**
- * "Delivery & collection" on the listing page (boards "Listing · Delivery & collection — section"
+ * "Delivery & collection" for a listing, shown in the details dialog (boards "Listing · Delivery & collection — section"
  * and "Listing · Delivery & collection — states"). The viewer's assessment for their search
  * location comes first, then the provider's advertised terms for everyone. Every price is an
  * advertised rate, never a quote or a total; converted values are the backend's.
@@ -68,7 +65,6 @@ export function ListingShippingSection({
 
     return (
         <section
-            id={LISTING_SHIPPING_SECTION_ID}
             aria-labelledby="listing-shipping-title"
             className="@container flex flex-col gap-7 rounded-figure bg-surface-raised p-5 shadow-ring sm:p-8"
         >

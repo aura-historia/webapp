@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -15,7 +16,7 @@ import {
     summaryCollectionText,
     summaryDeliveryRow,
 } from "@/lib/shipping/shippingFacts.ts";
-import { LISTING_SHIPPING_SECTION_ID } from "@/features/product/shipping/components/ListingShippingSection.tsx";
+import { ListingShippingDetailsDialog } from "@/features/product/shipping/components/ListingShippingDetailsDialog.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const ROW_CLASS =
@@ -24,8 +25,8 @@ const TERM_CLASS = cn(monoLabelVariants({ size: "label" }), "text-ink-muted");
 
 /**
  * The Delivery and Collection rows under the listing price (board "Listing · Delivery &
- * collection — desktop"). They summarize the section below and link to it; a private assessment
- * shows only once the browser has it.
+ * collection — desktop"). They summarize delivery and collection; "Details" opens the full
+ * assessment and terms in a dialog. A private assessment shows only once the browser has it.
  */
 export function ListingShippingRows({
     shipping,
@@ -38,6 +39,7 @@ export function ListingShippingRows({
 }) {
     const { t } = useTranslation();
     const text = useShippingText();
+    const [detailsOpen, setDetailsOpen] = useState(false);
     const checking = viewer === "checking" && !personal;
     const delivery = summaryDeliveryRow(shipping, personal, text);
     const collection = summaryCollectionText(
@@ -84,15 +86,17 @@ export function ListingShippingRows({
                         </>
                     )}
                 </dd>
-                <a
-                    href={`#${LISTING_SHIPPING_SECTION_ID}`}
+                <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={() => setDetailsOpen(true)}
                     className={cn(
-                        "col-start-2 row-start-1 inline-flex min-h-6 items-center justify-self-end text-meta text-ink-secondary underline decoration-line-strong underline-offset-3 hover:text-brass-ink sm:col-start-3",
+                        "col-start-2 row-start-1 inline-flex min-h-6 cursor-pointer items-center justify-self-end text-meta text-ink-secondary underline decoration-line-strong underline-offset-3 hover:text-brass-ink sm:col-start-3",
                         "focus-ring",
                     )}
                 >
                     {t("product.shipping.summary.details")}
-                </a>
+                </button>
             </div>
             <div className={ROW_CLASS}>
                 <dt className={TERM_CLASS}>{t("product.shipping.summary.collection")}</dt>
@@ -100,6 +104,13 @@ export function ListingShippingRows({
                     {collection}
                 </dd>
             </div>
+            <ListingShippingDetailsDialog
+                open={detailsOpen}
+                onOpenChange={setDetailsOpen}
+                shipping={shipping}
+                personal={personal}
+                viewer={viewer}
+            />
         </dl>
     );
 }

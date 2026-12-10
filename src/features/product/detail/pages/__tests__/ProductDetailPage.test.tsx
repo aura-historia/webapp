@@ -94,11 +94,14 @@ describe("ProductDetailPage", () => {
         return { ...view, invalidate, rerenderPage };
     }
 
-    it("renders the delivery section for an active listing", () => {
+    it("keeps the full delivery section off the page and reads the search location", () => {
         mocks.user = { userId: "user-1" };
         renderPage(mockProduct);
 
-        expect(screen.getByRole("heading", { name: "Lieferung & Abholung" })).toBeInTheDocument();
+        // The summary rows (in ProductInfo) open the section in a dialog.
+        expect(
+            screen.queryByRole("heading", { name: "Lieferung & Abholung" }),
+        ).not.toBeInTheDocument();
         expect(mocks.getBrowsingDestination).toHaveBeenCalledTimes(1);
     });
 
@@ -109,7 +112,6 @@ describe("ProductDetailPage", () => {
         expect(
             screen.queryByRole("heading", { name: "Lieferung & Abholung" }),
         ).not.toBeInTheDocument();
-        expect(document.getElementById("delivery")).toBeNull();
         expect(mocks.getBrowsingDestination).not.toHaveBeenCalled();
     });
 
