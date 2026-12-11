@@ -8575,11 +8575,11 @@
       "lead": "Ogni paese è colorato in base alla quota dei suoi commercianti idonei che seguiamo.",
       "monitored": {
         "term": "Commercianti seguiti",
-        "text": "Un commerciante conta non appena siamo in grado di raccogliere i suoi annunci, anche se al momento non ha oggetti online. Per questo queste cifre possono superare quelle della nostra home page, che conta solo i fornitori con oggetti online."
+        "text": "Un commerciante conta non appena siamo in grado di raccogliere i suoi annunci, anche se al momento non ha oggetti online. Per questo le cifre possono superare il numero di commercianti in cima alla nostra home page, che conta solo i fornitori con oggetti online."
       },
       "eligible": {
         "term": "Commercianti idonei",
-        "text": "Attività indipendenti che vendono il proprio stock, soprattutto antiquariato, pezzi vintage e arte storica, e lo mostrano online pezzo per pezzo, con foto e descrizioni. Marketplace, case d’asta e gallerie d’arte contemporanea non vengono contati."
+        "text": "Attività indipendenti che vendono il proprio inventario, soprattutto antiquariato, pezzi vintage e arte storica, e lo mostrano online pezzo per pezzo, con foto e descrizioni. Marketplace, case d’asta e gallerie d’arte contemporanea non vengono contati."
       },
       "estimate": {
         "term": "La stima",
@@ -8587,9 +8587,8 @@
       },
       "share": {
         "term": "La quota",
-        "text": "Commercianti seguiti divisi per la stima, fino al 100%. I commercianti che abbiamo trovato ma non ancora collegato contano non appena li seguiamo. Un paese senza stima mostra «Ancora nessuna stima»; le regioni mostrano solo i conteggi."
+        "text": "Commercianti seguiti divisi per la stima, fino al 100%. Una quota bassa spesso significa che stiamo ancora collegando commercianti già trovati; ciascuno conta non appena lo seguiamo. Un paese senza stima mostra «Ancora nessuna stima»; le regioni mostrano solo i conteggi."
       },
-      "datedMap": "Ogni stima è datata nella pagina del suo paese.",
       "datedCountry": "{{country}}: stima di {{date}}.",
       "revised": "Rivediamo ogni stima man mano che la nostra ricerca prosegue."
     },

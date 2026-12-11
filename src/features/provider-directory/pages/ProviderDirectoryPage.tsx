@@ -111,7 +111,10 @@ export function ProviderDirectoryPage({
                         coverage={coverage}
                         type={type}
                         countryHref={countryHref}
-                        estimateInfo={<CoverageEstimateInfo layout="legend" />}
+                        // The explainer speaks of dealers; auction houses have no estimate yet.
+                        estimateInfo={
+                            type === "DEALER" ? <CoverageEstimateInfo layout="legend" /> : undefined
+                        }
                     />
 
                     {/* Mounted before it has content, so the change of type is announced. */}

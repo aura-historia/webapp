@@ -67,12 +67,7 @@ function PanelHeading({ titleId, mobile }: { readonly titleId: string; readonly 
  */
 function CoverageEstimateSections({ estimate }: { readonly estimate?: CoverageEstimateDate }) {
     const { t, i18n } = useTranslation();
-    const dated = estimate
-        ? t("providerDirectory.estimateInfo.datedCountry", {
-              country: estimate.country,
-              date: formatEstimateMonth(estimate.estimatedAt, i18n.language),
-          })
-        : t("providerDirectory.estimateInfo.datedMap");
+    const revised = t("providerDirectory.estimateInfo.revised");
 
     return (
         <>
@@ -100,13 +95,21 @@ function CoverageEstimateSections({ estimate }: { readonly estimate?: CoverageEs
                     strokeWidth={1.8}
                     className="mt-px size-[18px] shrink-0 text-brass-ink"
                 />
-                <div className="flex flex-col gap-1">
-                    <p data-testid="coverage-estimate-dated" className="text-meta font-semibold">
-                        {dated}
-                    </p>
-                    <p className="text-meta text-ink-secondary">
-                        {t("providerDirectory.estimateInfo.revised")}
-                    </p>
+                {/* A country page dates its estimate; from the map no single country is in view. */}
+                <div className="flex flex-col gap-1" data-testid="coverage-estimate-note">
+                    {estimate ? (
+                        <>
+                            <p className="text-meta font-semibold">
+                                {t("providerDirectory.estimateInfo.datedCountry", {
+                                    country: estimate.country,
+                                    date: formatEstimateMonth(estimate.estimatedAt, i18n.language),
+                                })}
+                            </p>
+                            <p className="text-meta text-ink-secondary">{revised}</p>
+                        </>
+                    ) : (
+                        <p className="text-meta font-semibold">{revised}</p>
+                    )}
                 </div>
             </div>
         </>

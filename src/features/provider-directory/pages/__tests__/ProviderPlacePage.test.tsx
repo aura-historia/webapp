@@ -240,10 +240,11 @@ describe("ProviderPlacePage", () => {
         // "How we estimate" opens the explainer, dated with the country's estimate.
         await userEvent.click(screen.getByRole("button", { name: "So schätzen wir" }));
         const explainer = await screen.findByRole("dialog", { name: "So schätzen wir." });
-        expect(within(explainer).getByTestId("coverage-estimate-dated")).toHaveTextContent(
+        expect(within(explainer).getByTestId("coverage-estimate-note")).toHaveTextContent(
             "Deutschland: geschätzt im Dezember 2026.",
         );
         await userEvent.keyboard("{Escape}");
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
         const regions = within(screen.getByRole("list", { name: "Regionen" }));
         expect(regions.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([

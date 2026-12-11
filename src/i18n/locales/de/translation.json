@@ -8575,7 +8575,7 @@
       "lead": "Jedes Land ist nach dem Anteil seiner infrage kommenden Händler gefärbt, die wir erfassen.",
       "monitored": {
         "term": "Erfasste Händler",
-        "text": "Ein Händler zählt, sobald wir seine Angebote erfassen können, auch wenn er gerade keine Objekte online hat. Deshalb können diese Zahlen höher sein als auf unserer Startseite, die nur Anbieter mit Objekten online zählt."
+        "text": "Ein Händler zählt, sobald wir seine Angebote erfassen können, auch wenn er gerade keine Objekte online hat. Deshalb können diese Zahlen höher sein als die Händlerzahl oben auf unserer Startseite, die nur Anbieter mit Objekten online zählt."
       },
       "eligible": {
         "term": "Infrage kommende Händler",
@@ -8587,9 +8587,8 @@
       },
       "share": {
         "term": "Der Anteil",
-        "text": "Erfasste Händler geteilt durch die Schätzung, höchstens 100 %. Händler, die wir gefunden, aber noch nicht angebunden haben, zählen, sobald wir sie erfassen. Länder ohne Schätzung zeigen „Noch keine Schätzung“; Regionen zeigen nur Anzahlen."
+        "text": "Erfasste Händler geteilt durch die Schätzung, höchstens 100 %. Ein geringer Anteil bedeutet oft, dass wir bereits gefundene Händler noch anbinden; jeder zählt, sobald wir ihn erfassen. Länder ohne Schätzung zeigen „Noch keine Schätzung“; Regionen zeigen nur Anzahlen."
       },
-      "datedMap": "Jede Schätzung ist auf der Seite ihres Landes datiert.",
       "datedCountry": "{{country}}: geschätzt im {{date}}.",
       "revised": "Wir überarbeiten jede Schätzung, während unsere Recherche weitergeht."
     },

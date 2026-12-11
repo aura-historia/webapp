@@ -429,6 +429,12 @@ describe("ProviderDirectoryPage", () => {
 
         expect(auctionHouses).toHaveAttribute("aria-pressed", "true");
         expect(screen.getByText("Auktionshäuser sind noch nicht erfasst.")).toBeInTheDocument();
+        // The explainer speaks of dealers only, so the auction-house legend leaves it out.
+        expect(
+            within(screen.getByRole("list", { name: "Legende" })).queryByRole("button", {
+                name: "So schätzen wir",
+            }),
+        ).not.toBeInTheDocument();
         expect(
             screen.queryByRole("heading", { name: "Händler nach Land." }),
         ).not.toBeInTheDocument();

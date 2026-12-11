@@ -4,11 +4,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { stubMatchMedia } from "@/test/utils.tsx";
 import { CoverageEstimateInfo } from "../CoverageEstimateInfo.tsx";
 
+const ORIGINAL_TZ = process.env.TZ;
 const GERMANY = { country: "Deutschland", estimatedAt: new Date("2026-12-10T09:00:00Z") };
 
 describe("CoverageEstimateInfo", () => {
     afterEach(() => {
         vi.unstubAllGlobals();
+        process.env.TZ = ORIGINAL_TZ;
     });
 
     it("opens the explainer as a popover from 768px and returns focus when closed", async () => {
@@ -30,9 +32,9 @@ describe("CoverageEstimateInfo", () => {
         expect(
             within(dialog).getByText(/Es ist eine Schätzung, keine Vollerhebung\./),
         ).toBeInTheDocument();
-        // From the map no single country is in view: the note points to the country pages.
-        expect(within(dialog).getByTestId("coverage-estimate-dated")).toHaveTextContent(
-            "Jede Schätzung ist auf der Seite ihres Landes datiert.",
+        // From the map no single country is in view, so the note gives no date.
+        expect(within(dialog).getByTestId("coverage-estimate-note")).toHaveTextContent(
+            /^Wir überarbeiten jede Schätzung, während unsere Recherche weitergeht\.$/,
         );
 
         await userEvent.click(within(dialog).getByRole("button", { name: "Schließen" }));
@@ -54,17 +56,19 @@ describe("CoverageEstimateInfo", () => {
     });
 
     it("dates a country's estimate by its month, in UTC", async () => {
+        // A zone east of UTC, where the last minute of November is already December.
+        process.env.TZ = "Pacific/Kiritimati";
+        expect(new Date("2026-11-30T23:59:00Z").getDate()).toBe(1);
         stubMatchMedia(() => true);
         render(
             <CoverageEstimateInfo
                 layout="inline"
-                // The last minute of November in UTC is already December east of it.
                 estimate={{ ...GERMANY, estimatedAt: new Date("2026-11-30T23:59:00Z") }}
             />,
         );
 
         await userEvent.click(screen.getByRole("button", { name: "So schätzen wir" }));
-        expect(screen.getByTestId("coverage-estimate-dated")).toHaveTextContent(
+        expect(screen.getByTestId("coverage-estimate-note")).toHaveTextContent(
             "Deutschland: geschätzt im November 2026.",
         );
     });
@@ -76,7 +80,7 @@ describe("CoverageEstimateInfo", () => {
         await userEvent.click(screen.getByRole("button", { name: "So schätzen wir" }));
         const sheet = await screen.findByRole("dialog", { name: "So schätzen wir." });
         expect(within(sheet).getAllByRole("term")).toHaveLength(4);
-        expect(within(sheet).getByTestId("coverage-estimate-dated")).toHaveTextContent(
+        expect(within(sheet).getByTestId("coverage-estimate-note")).toHaveTextContent(
             "Deutschland: geschätzt im Dezember 2026.",
         );
         expect(

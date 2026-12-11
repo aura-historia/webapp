@@ -8575,7 +8575,7 @@
       "lead": "Cada país se colorea según la proporción de sus comerciantes elegibles que seguimos.",
       "monitored": {
         "term": "Comerciantes seguidos",
-        "text": "Un comerciante cuenta en cuanto podemos recoger sus anuncios, aunque ahora no tenga objetos en línea. Por eso estas cifras pueden ser mayores que las de nuestra página de inicio, que solo cuenta proveedores con objetos en línea."
+        "text": "Un comerciante cuenta en cuanto podemos recoger sus anuncios, aunque ahora no tenga objetos en línea. Por eso estas cifras pueden ser mayores que el número de comerciantes al principio de nuestra página de inicio, que solo cuenta proveedores con objetos en línea."
       },
       "eligible": {
         "term": "Comerciantes elegibles",
@@ -8587,10 +8587,9 @@
       },
       "share": {
         "term": "La proporción",
-        "text": "Comerciantes seguidos divididos por la estimación, hasta el 100 %. Los comerciantes que hemos encontrado pero aún no hemos conectado cuentan en cuanto los seguimos. Un país sin estimación muestra «Aún sin estimación»; las regiones solo muestran recuentos."
+        "text": "Comerciantes seguidos divididos por la estimación, hasta el 100 %. Una proporción baja a menudo indica que aún estamos conectando comerciantes que ya hemos encontrado; cada uno cuenta en cuanto lo seguimos. Un país sin estimación muestra «Aún sin estimación»; las regiones solo muestran recuentos."
       },
-      "datedMap": "Cada estimación lleva su fecha en la página de su país.",
-      "datedCountry": "{{country}}: estimado en {{date}}.",
+      "datedCountry": "{{country}}: estimación de {{date}}.",
       "revised": "Revisamos cada estimación a medida que avanza nuestra investigación."
     },
     "page": {

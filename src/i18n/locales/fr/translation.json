@@ -8575,7 +8575,7 @@
       "lead": "Chaque pays est coloré selon la part de ses marchands éligibles que nous suivons.",
       "monitored": {
         "term": "Marchands suivis",
-        "text": "Un marchand compte dès que nous sommes en mesure de collecter ses annonces, même s’il n’a aucun objet en ligne en ce moment. C’est pourquoi ces chiffres peuvent dépasser ceux de notre page d’accueil, qui ne compte que les fournisseurs ayant des objets en ligne."
+        "text": "Un marchand compte dès que nous sommes en mesure de collecter ses annonces, même s’il n’a aucun objet en ligne en ce moment. C’est pourquoi ces chiffres peuvent dépasser le nombre de marchands affiché en haut de notre page d’accueil, qui ne compte que les fournisseurs ayant des objets en ligne."
       },
       "eligible": {
         "term": "Marchands éligibles",
@@ -8583,13 +8583,12 @@
       },
       "estimate": {
         "term": "L’estimation",
-        "text": "Nos recherches fixent un chiffre par pays. Elles explorent chaque marché à nouveau et vérifient combien des marchands éligibles trouvés nous connaissons déjà. Cela indique à quel point notre liste est complète, et donc combien de marchands éligibles il y a vraisemblablement. C’est une estimation, pas un recensement."
+        "text": "Nos recherches fixent un chiffre par pays. Elles explorent à nouveau chaque marché et vérifient, parmi les marchands éligibles trouvés, combien nous connaissons déjà. Cela indique à quel point notre liste est complète, et donc combien de marchands éligibles il y a vraisemblablement. C’est une estimation, pas un recensement."
       },
       "share": {
         "term": "La part",
-        "text": "Les marchands suivis divisés par l’estimation, jusqu’à 100 %. Les marchands trouvés mais pas encore connectés comptent dès que nous les suivons. Un pays sans estimation affiche « Pas encore d’estimation » ; les régions n’affichent que des nombres."
+        "text": "Les marchands suivis divisés par l’estimation, jusqu’à 100 %. Une part faible signifie souvent que des marchands déjà trouvés sont en cours d’intégration ; chacun compte dès que nous le suivons. Un pays sans estimation affiche « Pas encore d’estimation » ; les régions n’affichent que des nombres."
       },
-      "datedMap": "Chaque estimation est datée sur la page de son pays.",
       "datedCountry": "{{country}} : estimation de {{date}}.",
       "revised": "Nous révisons chaque estimation au fil de nos recherches."
     },

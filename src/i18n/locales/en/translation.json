@@ -8575,7 +8575,7 @@
       "lead": "Each country is coloured by the share of its eligible dealers that we monitor.",
       "monitored": {
         "term": "Dealers monitored",
-        "text": "A dealer counts once we are set up to collect its listings, even if it has no objects online right now. That is why these figures can be higher than those on our home page, which count only providers with objects online."
+        "text": "A dealer counts once we are set up to collect its listings, even if it has no objects online right now. That is why these figures can be higher than the dealer count at the top of our home page, which includes only providers with objects online."
       },
       "eligible": {
         "term": "Eligible dealers",
@@ -8587,9 +8587,8 @@
       },
       "share": {
         "term": "The share",
-        "text": "Dealers monitored divided by the estimate, up to 100%. Dealers we have found but not yet connected count once we monitor them. A country without an estimate shows “No estimate yet”; regions show counts only."
+        "text": "Dealers monitored divided by the estimate, up to 100%. A low share often means that dealers we have already found are still being connected; each counts once we monitor it. A country without an estimate shows “No estimate yet”; regions show counts only."
       },
-      "datedMap": "Each estimate is dated on its country’s page.",
       "datedCountry": "{{country}}: estimated in {{date}}.",
       "revised": "We revise each estimate as our research continues."
     },
