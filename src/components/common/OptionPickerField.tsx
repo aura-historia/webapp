@@ -1,68 +1,19 @@
 import { ChevronDown } from "lucide-react";
-import { type ReactNode, useMemo } from "react";
-import { useTranslation } from "react-i18next";
-import { CURRENCIES, CURRENCY_SYMBOLS } from "@/data/internal/common/Currency.ts";
-import { LANGUAGES } from "@/data/internal/common/Language.ts";
-import { UNIT_SYSTEMS, type UnitSystem } from "@/data/internal/common/UnitSystem.ts";
-import {
-    type PreferenceOption,
-    PreferencePicker,
-} from "@/features/app-shell/components/navigation/PreferencePicker.tsx";
+import type { ReactNode } from "react";
+import { OptionPicker, type PickerOption } from "@/components/common/OptionPicker.tsx";
 import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
-
-const UNIT_DETAILS: Record<UnitSystem, string> = {
-    METRIC: "cm · kg",
-    IMPERIAL: "in · lb",
-};
 
 const PICKER_TRIGGER_CLASS = cn(
     "flex min-h-12 w-full min-w-0 items-center gap-2 rounded-md py-2 pr-3 pl-3.5 text-left text-body text-ink shadow-field data-[state=open]:shadow-[inset_0_0_0_1.5px_var(--ink)]",
     "focus-ring",
 );
 
-/** Language, currency and unit options for the preference fields, in the current language. */
-export function usePreferenceOptions() {
-    const { t, i18n } = useTranslation();
-
-    const languageOptions = useMemo<PreferenceOption[]>(
-        () =>
-            LANGUAGES.map((language) => ({
-                value: language,
-                label: t(`auth.languages.${language}`),
-                detail: language,
-            })),
-        [t],
-    );
-
-    const currencyOptions = useMemo<PreferenceOption[]>(() => {
-        const currencyNames = new Intl.DisplayNames([i18n.language], { type: "currency" });
-        return CURRENCIES.map((currency) => ({
-            value: currency,
-            code: currency,
-            label: currencyNames.of(currency) ?? currency,
-            detail: CURRENCY_SYMBOLS[currency],
-        }));
-    }, [i18n.language]);
-
-    const unitOptions = useMemo<PreferenceOption[]>(
-        () =>
-            UNIT_SYSTEMS.map((unitSystem) => ({
-                value: unitSystem,
-                label: t(`auth.unitSystems.${unitSystem}`),
-                detail: UNIT_DETAILS[unitSystem],
-            })),
-        [t],
-    );
-
-    return { languageOptions, currencyOptions, unitOptions };
-}
-
-interface PreferenceFieldProps {
+interface OptionPickerFieldProps {
     readonly label: string;
     readonly placeholder: string;
     readonly value: string | undefined;
-    readonly options: readonly PreferenceOption[];
+    readonly options: readonly PickerOption[];
     readonly onChange: (value: string) => void;
     readonly search?: { label: string; placeholder: string; emptyMessage: string };
     readonly menuClassName?: string;
@@ -79,8 +30,8 @@ interface PreferenceFieldProps {
     readonly footer?: ReactNode;
 }
 
-/** A form field that opens the shared preference picker (language, currency, units). */
-export function PreferenceField({
+/** A labelled form field that opens the shared `OptionPicker`, with an error or hint line. */
+export function OptionPickerField({
     label,
     placeholder,
     value,
@@ -95,7 +46,7 @@ export function PreferenceField({
     error,
     hint,
     footer,
-}: PreferenceFieldProps) {
+}: OptionPickerFieldProps) {
     const selected = options.find((option) => option.value === value);
     // A two-line option (an address) shows its second line in the trigger instead of its tag.
     const code = selected?.description
@@ -108,7 +59,7 @@ export function PreferenceField({
             <span aria-hidden="true" data-error={Boolean(error)} className={FIELD_LABEL_CLASS}>
                 {label}
             </span>
-            <PreferencePicker
+            <OptionPicker
                 label={label}
                 displayValue={selected?.label ?? placeholder}
                 value={value ?? ""}

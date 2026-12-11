@@ -32,10 +32,7 @@ import {
 } from "@/data/internal/search/SearchLocation.ts";
 import { NotLocatedMark } from "@/features/account-management/components/addresses/SavedAddressRow.tsx";
 import { useUserAddressList } from "@/features/account-management/hooks/useUserAddresses.ts";
-import {
-    type PreferenceOption,
-    PreferencePicker,
-} from "@/features/app-shell/components/navigation/PreferencePicker.tsx";
+import { type PickerOption, OptionPicker } from "@/components/common/OptionPicker.tsx";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { formatCountryName } from "@/features/geography/lib/formatGeography.ts";
 import { useSubdivisionNames } from "@/features/geography/hooks/useSubdivisionNames.ts";
@@ -673,7 +670,7 @@ function NearField({
     const addresses = useUserAddressList(user?.userId ?? "", Boolean(user));
     const addressItems = addresses.data?.pages.flatMap((page) => page.items) ?? [];
 
-    const options: PreferenceOption[] = [
+    const options: PickerOption[] = [
         {
             value: EVERYWHERE,
             label: t("search.location.everywhere"),
@@ -698,7 +695,7 @@ function NearField({
         ...(near?.kind === "CURRENT"
             ? [{ value: CURRENT, label: t("search.location.currentLocation") }]
             : []),
-        ...addressItems.map((address): PreferenceOption => {
+        ...addressItems.map((address): PickerOption => {
             const located = isLocated(address);
             return {
                 value: address.preferred ? "search-location" : `address:${address.addressId}`,
@@ -710,7 +707,7 @@ function NearField({
         }),
     ];
     // The account's search location comes first, after Everywhere.
-    const searchLocationFirst = (option: PreferenceOption) =>
+    const searchLocationFirst = (option: PickerOption) =>
         option.value === "search-location" ? 0 : 1;
     options.sort((a, b) => searchLocationFirst(a) - searchLocationFirst(b));
     const everywhere = options.findIndex((option) => option.value === EVERYWHERE);
@@ -799,7 +796,7 @@ function NearField({
                     sheet ? "h-12" : "h-10",
                 )}
             >
-                <PreferencePicker
+                <OptionPicker
                     label={t("search.location.near")}
                     displayValue={display.label}
                     value={value}
@@ -869,7 +866,7 @@ function addressDetail(
     preferred: boolean,
     located: boolean,
     t: (key: string) => string,
-): Pick<PreferenceOption, "detail" | "detailMark" | "labelMark"> {
+): Pick<PickerOption, "detail" | "detailMark" | "labelMark"> {
     return {
         ...(preferred
             ? {
@@ -1099,36 +1096,43 @@ function RadiusField({
                         )}
                     />
                 </span>
-                <span className={cn(fieldClass, "relative")}>
-                    <select
-                        aria-label={t("search.location.unitLabel")}
-                        value={radius.unit}
-                        onChange={(event) => {
-                            apply.cancel();
-                            const unit = event.target.value as DistanceUnit;
-                            const problem = validateRadius(text, unit);
-                            setError(problem);
-                            if (!problem) {
-                                onChange({ amount: Number(text.trim().replace(",", ".")), unit });
-                            }
-                        }}
-                        className={cn(
-                            "h-full w-full cursor-pointer appearance-none border-0 bg-transparent pr-8 pl-3 text-ink outline-none",
-                            sheet ? "text-body" : "text-body-sm",
-                        )}
-                    >
-                        {units.map((unit) => (
-                            <option key={unit} value={unit}>
-                                {formatUnitLabel(unit, i18n.language, t)}
-                            </option>
-                        ))}
-                    </select>
-                    <ChevronDown
-                        aria-hidden="true"
-                        className="pointer-events-none absolute right-2.5 size-3.5 text-ink-muted"
-                        strokeWidth={1.8}
-                    />
-                </span>
+                <OptionPicker
+                    label={t("search.location.unitLabel")}
+                    displayValue={formatUnitLabel(radius.unit, i18n.language, t)}
+                    value={radius.unit}
+                    options={units.map((unit) => ({
+                        value: unit,
+                        label: formatUnitLabel(unit, i18n.language, t),
+                    }))}
+                    onChange={(value) => {
+                        apply.cancel();
+                        const unit = value as DistanceUnit;
+                        const problem = validateRadius(text, unit);
+                        setError(problem);
+                        if (!problem) {
+                            onChange({ amount: Number(text.trim().replace(",", ".")), unit });
+                        }
+                    }}
+                    className="w-48"
+                    triggerClassName={cn(
+                        fieldClass,
+                        "w-full gap-2 pr-2.5 pl-3 text-left text-ink hover:shadow-[inset_0_0_0_1px_var(--line-strong)] data-[state=open]:shadow-[inset_0_0_0_1.5px_var(--ink)]",
+                        sheet ? "text-body" : "text-body-sm",
+                        "focus-ring",
+                    )}
+                    triggerContent={
+                        <>
+                            <span className="min-w-0 flex-1 truncate">
+                                {formatUnitLabel(radius.unit, i18n.language, t)}
+                            </span>
+                            <ChevronDown
+                                aria-hidden="true"
+                                className="size-3.5 shrink-0 text-ink-muted"
+                                strokeWidth={1.8}
+                            />
+                        </>
+                    }
+                />
             </div>
             {error && (
                 <p id={errorId} className={cn(MESSAGE_CLASS, "text-oxblood")}>

@@ -49,8 +49,9 @@ render it with `size="lg"` and `w-full`).
 | --- | --- | --- |
 | `Field`, `Input`, `Textarea` | `src/components/ui/field.tsx` | Every labelled text field. `Field` takes `label`, `hint`, `error` (translated), `optional` (adds "(optional)") and `required`; `Input` and `Textarea` take `size` (`md` 44px, `lg` 48px) and `ground` (`surface` on a raised card or dialog, `raised` on the parchment page). `Field` wires the id, `aria-describedby` (hint always, error only while shown) and `aria-invalid` into its control. With react-hook-form, spread `register(...)` onto `Input`. |
 | `useFieldControl` | `src/components/ui/field.tsx` | Wires another control (a picker trigger, a combobox) into the surrounding `Field`. |
-| `PreferencePicker`, `PreferenceOption` | `src/features/app-shell/components/navigation/PreferencePicker.tsx` | Every dropdown choice: a parchment popover anchored to its trigger from 768px, a bottom sheet below, a mono title, an optional search field and a listbox with an oxblood check on the selected row. Options take a mono `code`, a `detail`, a `description` line and `disabled`; `triggerContent` styles the trigger as a field. Never a native `<select>`, whose option list is unthemed. |
-| `PreferenceField`, `usePreferenceOptions` | `src/features/account-management/components/PreferenceField.tsx` | A labelled form field that opens `PreferencePicker`, with error and hint lines; `usePreferenceOptions` gives the language, currency and unit options in the page language. |
+| `OptionPicker`, `PickerOption` | `src/components/common/OptionPicker.tsx` | Every dropdown choice: a parchment popover anchored to its trigger from 768px, a bottom sheet below, a mono title, an optional search field and a listbox with an oxblood check on the selected row. Options take a mono `code`, a `detail`, a `description` line and `disabled`; `triggerContent` styles the trigger as a field. Never a native `<select>`, whose option list is unthemed. |
+| `OptionPickerField` | `src/components/common/OptionPickerField.tsx` | A labelled form field that opens `OptionPicker`, with error and hint lines. |
+| `usePreferenceOptions` | `src/features/account-management/hooks/usePreferenceOptions.ts` | The language, currency and unit options in the page language, for `OptionPicker` or `OptionPickerField`. |
 | `FieldError` | `src/components/ui/field.tsx` | An error message outside a `Field` (a radio group, a fieldset): oxblood text after an alert icon. |
 | `inputVariants`, `textareaVariants`, `FIELD_LABEL_CLASS`, `FIELD_ERROR_CLASS` | `src/components/ui/field.tsx` | The same looks for markup that cannot use the components yet, such as react-hook-form's `FormControl`, which passes its own id and ARIA. |
 | `PasswordInput` | `src/components/common/PasswordInput.tsx` | Every password field: a 48px `Input` with a "Show password" toggle that keeps its name and states whether the password shows through `aria-pressed`; `ground` as for `Input`. Works as the direct child of `FormControl`. |
@@ -94,7 +95,7 @@ Errors are not live regions: after a failed submit, focus moves to the first inv
 
 Radix-based primitives restyled to the design system: `dialog`, `alert-dialog`, `drawer` (the
 bottom sheet below 768px), `popover`, `dropdown-menu`, `select` (a short list in a toolbar, such
-as the sort menu; any other choice uses `PreferencePicker`), `tooltip`, `collapsible`,
+as the sort menu; any other choice uses `OptionPicker`), `tooltip`, `collapsible`,
 `multi-select`, `tag-input`, `input-otp`, `label`, `form` (react-hook-form bindings), `calendar`,
 `carousel`, `timeline`. Floating surfaces share one frame; see "Floating surfaces" in
 `docs/design-guidelines.md`.

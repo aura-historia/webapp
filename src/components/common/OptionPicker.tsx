@@ -19,7 +19,7 @@ import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { cn } from "@/lib/utils.ts";
 import { isImeConfirm } from "@/lib/ui/imeComposition.ts";
 
-export interface PreferenceOption {
+export interface PickerOption {
     readonly value: string;
     readonly label: string;
     /** Mono code column before the label (currency codes). */
@@ -37,11 +37,11 @@ export interface PreferenceOption {
     readonly disabled?: boolean;
 }
 
-interface PreferencePickerProps {
+interface OptionPickerProps {
     readonly label: string;
     readonly displayValue: string;
     readonly value: string;
-    readonly options: readonly PreferenceOption[];
+    readonly options: readonly PickerOption[];
     readonly onChange: (value: string) => void;
     readonly triggerClassName: string;
     /** Trigger content in place of the plain display value (form fields). */
@@ -65,19 +65,19 @@ interface PreferencePickerProps {
     readonly onOpenChange?: (open: boolean) => void;
 }
 
-function matches(option: PreferenceOption, query: string): boolean {
+function matches(option: PickerOption, query: string): boolean {
     return [option.value, option.label, option.code, option.detail, ...(option.searchTerms ?? [])]
         .filter((term): term is string => Boolean(term))
         .some((term) => term.toLocaleLowerCase().includes(query));
 }
 
 /**
- * A locale preference picker: a parchment popover anchored to the trigger from 768px, a bottom
+ * The app's themed dropdown (never a native select): a parchment popover anchored to the trigger from 768px, a bottom
  * sheet below, each with a mono title, an optional search field and a listbox whose selected row
  * carries an oxblood check. The popover puts focus in the search field; the sheet puts it on the
  * list, so a phone's keyboard only opens when the search field is tapped.
  */
-export function PreferencePicker({
+export function OptionPicker({
     label,
     displayValue,
     value,
@@ -94,7 +94,7 @@ export function PreferencePicker({
     footer,
     open: controlledOpen,
     onOpenChange,
-}: PreferencePickerProps) {
+}: OptionPickerProps) {
     const { t } = useTranslation();
     const desktop = useMediaQuery(POPOVER_MIN_WIDTH_QUERY);
     const sheet = !desktop;
@@ -121,7 +121,7 @@ export function PreferencePicker({
         [normalizedQuery, options],
     );
     const highlightedOption = visibleOptions[highlighted];
-    const optionId = (option: PreferenceOption) => `${optionIdPrefix}-${option.value}`;
+    const optionId = (option: PickerOption) => `${optionIdPrefix}-${option.value}`;
 
     useEffect(() => {
         if (!open || !highlightedOption) return;
@@ -143,7 +143,7 @@ export function PreferencePicker({
         }
     };
 
-    const select = (option: PreferenceOption) => {
+    const select = (option: PickerOption) => {
         if (option.disabled) return;
         if (option.value !== value) {
             onChange(option.value);
@@ -338,16 +338,16 @@ interface PreferenceListProps {
     readonly listboxRef: RefObject<HTMLDivElement | null>;
     readonly listboxId: string;
     readonly label: string;
-    readonly options: readonly PreferenceOption[];
+    readonly options: readonly PickerOption[];
     readonly value: string;
     readonly highlighted: number;
-    readonly optionId: (option: PreferenceOption) => string;
+    readonly optionId: (option: PickerOption) => string;
     /** Whether the list is in the tab order and handles the arrow keys itself. */
     readonly ownsKeys: boolean;
     readonly activeDescendant: string | undefined;
     readonly sheet: boolean;
     readonly onKeyDown: (event: KeyboardEvent<HTMLElement>) => void;
-    readonly onSelect: (option: PreferenceOption) => void;
+    readonly onSelect: (option: PickerOption) => void;
     readonly onHighlight: (index: number) => void;
 }
 

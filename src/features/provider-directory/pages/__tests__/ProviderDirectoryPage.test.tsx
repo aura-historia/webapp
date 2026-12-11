@@ -8,6 +8,7 @@ import type {
     PublicListingSourceSearchCollectionData,
 } from "@/client";
 import { client } from "@/client/client.gen.ts";
+import { stubMatchMedia } from "@/test/utils.tsx";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import { DEALER_SEARCH_DEBOUNCE_MS } from "@/features/provider-directory/components/FindDealerSection.tsx";
 import type { ProviderDirectorySearch } from "@/features/provider-directory/lib/providerDirectorySearch.ts";
@@ -330,14 +331,19 @@ describe("ProviderDirectoryPage", () => {
         expect(onSearchChange).toHaveBeenCalledWith({ q: "Galerie" });
         vi.useRealTimers();
 
-        const select = screen.getByRole("combobox", { name: "Land" });
-        expect(
-            within(select)
-                .getAllByRole("option")
-                .map((option) => option.textContent),
-        ).toEqual(["Alle Länder", "Deutschland", "Frankreich", "Japan", "Schweiz"]);
-        fireEvent.change(select, { target: { value: "FR" } });
+        stubMatchMedia(() => true);
+        fireEvent.click(screen.getByRole("button", { name: "Land: Alle Länder" }));
+        const options = await screen.findAllByRole("option");
+        expect(options.map((option) => option.textContent?.replace(/[A-Z]{2}$/, ""))).toEqual([
+            "Alle Länder",
+            "Deutschland",
+            "Frankreich",
+            "Japan",
+            "Schweiz",
+        ]);
+        fireEvent.click(screen.getByRole("option", { name: /^Frankreich/ }));
         expect(onSearchChange).toHaveBeenLastCalledWith({ country: "FR" });
+        vi.unstubAllGlobals();
     });
 
     it("says when no listed dealer matches and offers to suggest it", async () => {

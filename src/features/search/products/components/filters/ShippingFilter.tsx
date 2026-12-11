@@ -24,11 +24,8 @@ import {
     type ShippingSearchMaximum,
     validateShippingSearch,
 } from "@/data/internal/shipping/ShippingSearch.ts";
-import { usePreferenceOptions } from "@/features/account-management/components/PreferenceField.tsx";
-import {
-    type PreferenceOption,
-    PreferencePicker,
-} from "@/features/app-shell/components/navigation/PreferencePicker.tsx";
+import { usePreferenceOptions } from "@/features/account-management/hooks/usePreferenceOptions.ts";
+import { type PickerOption, OptionPicker } from "@/components/common/OptionPicker.tsx";
 import { formatCountryName } from "@/features/geography/lib/formatGeography.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { FilterCard } from "@/features/search/common/components/filters/FilterCard.tsx";
@@ -166,7 +163,7 @@ export function ShippingFilter({ searchArgs, variant }: ShippingFilterProps) {
     }, INPUT_DELAY_MS);
 
     const { currencyOptions } = usePreferenceOptions();
-    const countryOptions = useMemo<PreferenceOption[]>(
+    const countryOptions = useMemo<PickerOption[]>(
         () => [
             { value: ANY_COUNTRY, label: t("search.shipping.anyCountry") },
             ...listCountryCodes()
@@ -205,7 +202,7 @@ export function ShippingFilter({ searchArgs, variant }: ShippingFilterProps) {
                     <label htmlFor={countryId} className={LABEL_CLASS}>
                         {t("search.shipping.deliversTo")}
                     </label>
-                    <PreferencePicker
+                    <OptionPicker
                         label={t("search.shipping.deliversTo")}
                         displayValue={
                             country
@@ -215,9 +212,9 @@ export function ShippingFilter({ searchArgs, variant }: ShippingFilterProps) {
                         value={country ?? ANY_COUNTRY}
                         options={countryOptions}
                         search={{
-                            label: t("search.shipping.countrySearch"),
-                            placeholder: t("search.shipping.countrySearch"),
-                            emptyMessage: t("search.shipping.countrySearchEmpty"),
+                            label: t("common.countrySearch"),
+                            placeholder: t("common.countrySearch"),
+                            emptyMessage: t("common.countrySearchEmpty"),
                         }}
                         triggerId={countryId}
                         className="w-[min(20rem,calc(100vw-2rem))]"
@@ -301,7 +298,7 @@ export function ShippingFilter({ searchArgs, variant }: ShippingFilterProps) {
                                     )}
                                 />
                             </span>
-                            <PreferencePicker
+                            <OptionPicker
                                 label={t("search.shipping.currencyLabel")}
                                 displayValue={currency}
                                 value={currency}
