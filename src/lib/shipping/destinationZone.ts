@@ -1,4 +1,7 @@
-import { getSubdivisionCountry } from "@/data/internal/geography/GeographicCodes.ts";
+import {
+    getSubdivisionCountry,
+    type SubdivisionCode,
+} from "@/data/internal/geography/GeographicCodes.ts";
 import type {
     ListingShippingArea,
     ListingShippingCoverage,
@@ -12,22 +15,33 @@ type Match = "yes" | "no" | "maybe";
  * Whether an area holds the destination, from the facts the browser has. The dispatch origin is
  * never disclosed, so DOMESTIC stays open, and postal rules are left to the backend.
  */
+function exactMatch(area: string, destination: string | undefined): Match {
+    if (!destination) return "maybe";
+    return area === destination ? "yes" : "no";
+}
+
+function subdivisionMatch(area: SubdivisionCode, destination: ShippingDestination): Match {
+    if (destination.subdivision) return exactMatch(area, destination.subdivision);
+    // Without the destination's subdivision, only another country rules the area out.
+    const otherCountry =
+        destination.country !== undefined && getSubdivisionCountry(area) !== destination.country;
+    return otherCountry ? "no" : "maybe";
+}
+
+/**
+ * Whether an area holds the destination, from the facts the browser has. The dispatch origin is
+ * never disclosed, so DOMESTIC stays open, and postal rules are left to the backend.
+ */
 function areaMatch(area: ListingShippingArea, destination: ShippingDestination): Match {
     switch (area.kind) {
         case "ANYWHERE":
             return "yes";
         case "COUNTRY":
-            if (!destination.country) return "maybe";
-            return area.code === destination.country ? "yes" : "no";
+            return exactMatch(area.code, destination.country);
         case "SUBDIVISION":
-            if (destination.subdivision)
-                return area.code === destination.subdivision ? "yes" : "no";
-            if (destination.country && getSubdivisionCountry(area.code) !== destination.country) {
-                return "no";
-            }
-            return "maybe";
+            return subdivisionMatch(area.code, destination);
         case "POSTAL":
-            return destination.country && area.country !== destination.country ? "no" : "maybe";
+            return exactMatch(area.country, destination.country) === "no" ? "no" : "maybe";
         case "UNSUPPORTED":
             return "no";
         default:
@@ -36,9 +50,9 @@ function areaMatch(area: ListingShippingArea, destination: ShippingDestination):
 }
 
 function zoneMatch(areas: readonly ListingShippingArea[], destination: ShippingDestination): Match {
-    const matches = areas.map((area) => areaMatch(area, destination));
-    if (matches.includes("yes")) return "yes";
-    return matches.includes("maybe") ? "maybe" : "no";
+    const matches = new Set(areas.map((area) => areaMatch(area, destination)));
+    if (matches.has("yes")) return "yes";
+    return matches.has("maybe") ? "maybe" : "no";
 }
 
 /**
