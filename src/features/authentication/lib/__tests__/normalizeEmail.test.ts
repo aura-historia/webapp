@@ -68,9 +68,11 @@ describe("normalizeEmail", () => {
     });
 
     it("lowercases an international domain by the IDNA mapping, not toLowerCase", () => {
-        // toLowerCase() would turn the final Σ into ς and ẞ into ß.
+        // toLowerCase() first would turn the final Σ into ς: xn--1-ylb5c.gr.
         expect(normalizeEmail("jane@ΑΣ1.gr")).toBe("jane@xn--1-ylb8c.gr");
-        expect(normalizeEmail("jane@ẞ.de")).toBe("jane@ss.de");
+        // How ẞ maps depends on the Unicode version of the IDNA tables (ss before 15.1, ß
+        // since), so it is compared with the runtime's own host parser.
+        expect(normalizeEmail("jane@ẞ.de")).toBe(`jane@${new URL("http://ẞ.de").hostname}`);
     });
 
     it("only trims and lowercases an ASCII address", () => {
