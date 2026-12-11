@@ -8571,6 +8571,30 @@
         "AUCTION_HOUSE": "Seules les maisons de ventes dont nous suivons actuellement les annonces sont comptées"
       }
     },
+    "estimateInfo": {
+      "trigger": "Notre estimation",
+      "eyebrow": "Couverture",
+      "title": "Notre <em>estimation.</em>",
+      "lead": "Chaque pays est coloré selon la part de ses marchands éligibles que nous suivons.",
+      "monitored": {
+        "term": "Marchands suivis",
+        "text": "Un marchand compte dès que nous sommes en mesure de collecter ses annonces, même s’il n’a aucun objet en ligne en ce moment. C’est pourquoi ces chiffres peuvent dépasser le nombre de marchands affiché en haut de notre page d’accueil, qui ne compte que les fournisseurs ayant des objets en ligne."
+      },
+      "eligible": {
+        "term": "Marchands éligibles",
+        "text": "Des entreprises indépendantes qui vendent leur propre stock, principalement des antiquités, des pièces vintage et de l’art ancien, et le présentent en ligne pièce par pièce, avec photos et descriptions. Les places de marché, les maisons de ventes et les galeries d’art contemporain ne sont pas comptées."
+      },
+      "estimate": {
+        "term": "L’estimation",
+        "text": "Nos recherches fixent un chiffre par pays. Elles explorent à nouveau chaque marché et vérifient, parmi les marchands éligibles trouvés, combien nous connaissons déjà. Cela indique à quel point notre liste est complète, et donc combien de marchands éligibles il y a vraisemblablement. C’est une estimation, pas un recensement."
+      },
+      "share": {
+        "term": "La part",
+        "text": "Les marchands suivis divisés par l’estimation, jusqu’à 100 %. Une part faible signifie souvent que des marchands déjà trouvés sont en cours d’intégration ; chacun compte dès que nous le suivons. Un pays sans estimation affiche « Pas encore d’estimation » ; les régions n’affichent que des nombres."
+      },
+      "datedCountry": "{{country}} : estimation de {{date}}.",
+      "revised": "Nous révisons chaque estimation au fil de nos recherches."
+    },
     "page": {
       "eyebrow": "Annuaire des fournisseurs",
       "title": "Chaque fournisseur que nous consultons, <em>pays par pays.</em>",
@@ -8678,7 +8702,6 @@
       },
       "share": "Environ {{value}} % des marchands que nous estimons éligibles {{place}}.",
       "shareFull": "Nous suivons {{place}} au moins autant de marchands que nous en estimons éligibles.",
-      "howWeEstimate": "Notre estimation",
       "subPlaces": {
         "title": "Marchands par <em>région.</em>",
         "listLabel": "Régions",

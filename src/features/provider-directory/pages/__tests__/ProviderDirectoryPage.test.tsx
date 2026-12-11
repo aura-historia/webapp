@@ -175,6 +175,12 @@ describe("ProviderDirectoryPage", () => {
             within(header).getByText("Auktionshäuser · noch nicht erfasst").closest("div"),
         ).toHaveTextContent("0");
         expect(screen.getByText(/Zahlen vom 8\. Dez\. 2026/)).toBeInTheDocument();
+        // The map's legend ends with the explainer.
+        expect(
+            within(screen.getByRole("list", { name: "Legende" })).getByRole("button", {
+                name: "So schätzen wir",
+            }),
+        ).toHaveAttribute("aria-haspopup", "dialog");
     });
 
     it("lists the countries with dealers, most first, linking to their pages", async () => {
@@ -423,6 +429,12 @@ describe("ProviderDirectoryPage", () => {
 
         expect(auctionHouses).toHaveAttribute("aria-pressed", "true");
         expect(screen.getByText("Auktionshäuser sind noch nicht erfasst.")).toBeInTheDocument();
+        // The explainer speaks of dealers only, so the auction-house legend leaves it out.
+        expect(
+            within(screen.getByRole("list", { name: "Legende" })).queryByRole("button", {
+                name: "So schätzen wir",
+            }),
+        ).not.toBeInTheDocument();
         expect(
             screen.queryByRole("heading", { name: "Händler nach Land." }),
         ).not.toBeInTheDocument();

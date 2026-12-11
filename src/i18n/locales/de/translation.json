@@ -8571,6 +8571,30 @@
         "AUCTION_HOUSE": "Gezählt werden nur Auktionshäuser, deren Angebote wir derzeit erfassen"
       }
     },
+    "estimateInfo": {
+      "trigger": "So schätzen wir",
+      "eyebrow": "Abdeckung",
+      "title": "So <em>schätzen wir.</em>",
+      "lead": "Jedes Land ist nach dem Anteil seiner infrage kommenden Händler gefärbt, die wir erfassen.",
+      "monitored": {
+        "term": "Erfasste Händler",
+        "text": "Ein Händler zählt, sobald wir seine Angebote erfassen können, auch wenn er gerade keine Objekte online hat. Deshalb können diese Zahlen höher sein als die Händlerzahl oben auf unserer Startseite, die nur Anbieter mit Objekten online zählt."
+      },
+      "eligible": {
+        "term": "Infrage kommende Händler",
+        "text": "Eigenständige Unternehmen, die ihren eigenen Bestand verkaufen, vor allem Antiquitäten, Vintage und historische Kunst, und ihn online Stück für Stück zeigen, mit Fotos und Beschreibungen. Marktplätze, Auktionshäuser und Galerien für zeitgenössische Kunst zählen nicht dazu."
+      },
+      "estimate": {
+        "term": "Die Schätzung",
+        "text": "Unsere Recherche legt je Land eine Zahl fest. Sie durchsucht jeden Markt neu und prüft, wie viele der infrage kommenden Händler, die sie findet, wir bereits kennen. Daraus ergibt sich, wie vollständig unsere Liste ist, und damit, wie viele infrage kommende Händler es voraussichtlich gibt. Es ist eine Schätzung, keine Vollerhebung."
+      },
+      "share": {
+        "term": "Der Anteil",
+        "text": "Erfasste Händler geteilt durch die Schätzung, höchstens 100 %. Ein geringer Anteil bedeutet oft, dass wir bereits gefundene Händler noch anbinden; jeder zählt, sobald wir ihn erfassen. Länder ohne Schätzung zeigen „Noch keine Schätzung“; Regionen zeigen nur Anzahlen."
+      },
+      "datedCountry": "{{country}}: geschätzt im {{date}}.",
+      "revised": "Wir überarbeiten jede Schätzung, während unsere Recherche weitergeht."
+    },
     "page": {
       "eyebrow": "Anbieterverzeichnis",
       "title": "Alle Anbieter, die wir durchsuchen, <em>Land für Land.</em>",
@@ -8678,7 +8702,6 @@
       },
       "share": "Etwa {{value}} % der Händler, die wir {{place}} als infrage kommend schätzen.",
       "shareFull": "Wir erfassen {{place}} mindestens so viele Händler, wie wir als infrage kommend schätzen.",
-      "howWeEstimate": "So schätzen wir",
       "subPlaces": {
         "title": "Händler nach <em>Region.</em>",
         "listLabel": "Regionen",

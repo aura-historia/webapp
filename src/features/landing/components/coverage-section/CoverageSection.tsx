@@ -14,6 +14,7 @@ import {
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { providerCoverageQueryOptions } from "@/features/provider-directory/api/providerDirectoryQueries.ts";
 import { CoverageMap } from "@/features/provider-directory/components/coverage-map/CoverageMap.tsx";
+import { CoverageEstimateInfo } from "@/features/provider-directory/components/CoverageEstimateInfo.tsx";
 import { cn, formatNumber } from "@/lib/utils.ts";
 
 // The figures and their skeleton share one ruled row whose height holds a figure and two label
@@ -162,7 +163,8 @@ export function CoverageSection() {
             <CoverageMap variant="teaser" type="DEALER" coverage={coverage} />
 
             <p className="text-meta text-pretty text-ink-muted">
-                {t("landingPage.coverage.caption")}{" "}
+                {t("landingPage.coverage.caption")} <CoverageEstimateInfo layout="inline" />
+                {" · "}
                 <Link to="/$lng/providers" from="/$lng" params={true} className={INLINE_LINK_CLASS}>
                     {t("landingPage.coverage.captionLink")}
                 </Link>

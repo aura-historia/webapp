@@ -124,6 +124,11 @@ describe("CoverageSection", () => {
         expect(
             within(chapter).getByRole("link", { name: "Zahlen und alle Länder im Überblick" }),
         ).toHaveAttribute("href", "/de/providers");
+        // The teaser is hidden from assistive technology, so the caption carries the explainer.
+        expect(within(chapter).getByRole("button", { name: "So schätzen wir" })).toHaveAttribute(
+            "aria-haspopup",
+            "dialog",
+        );
         expect(chapter.querySelector("#coverage")).not.toBeNull();
     });
 

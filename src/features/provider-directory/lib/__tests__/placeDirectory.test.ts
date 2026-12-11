@@ -187,6 +187,7 @@ describe("buildPlaceDirectory", () => {
         expect(directory.dealers).toBe(240);
         expect(directory.listed).toBe(240);
         expect(directory.estimated).toBe(1035);
+        expect(directory.estimatedAt).toEqual(new Date("2026-12-01"));
         expect(directory.share).toBeCloseTo(240 / 1035);
         expect(directory.withoutRegion).toBe(2);
         expect(directory.subPlaces).toEqual([
@@ -215,6 +216,7 @@ describe("buildPlaceDirectory", () => {
         expect(directory.dealers).toBe(323);
         expect(directory.listed).toBe(316);
         expect(directory.estimated).toBeUndefined();
+        expect(directory.estimatedAt).toBeUndefined();
         expect(directory.share).toBeUndefined();
         expect(directory.withoutRegion).toBe(0);
         expect(directory.subPlaces).toEqual([

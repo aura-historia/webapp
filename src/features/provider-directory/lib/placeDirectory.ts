@@ -47,6 +47,8 @@ export type PlaceDirectory = {
     /** Country pages only: the estimate of eligible dealers above 0, and the capped share. */
     readonly estimated?: number;
     readonly share?: number;
+    /** Country pages with an estimate: when an estimated value of the country last changed. */
+    readonly estimatedAt?: Date;
     /** The places one level down with dealers, most first, alphabetically on a tie. */
     readonly subPlaces: readonly PlaceLink[];
     /** Country pages only: dealers whose region is not known. */
@@ -211,7 +213,10 @@ export function buildPlaceDirectory(
         return {
             dealers,
             listed: dealers,
-            ...(estimate && { estimated: estimate }),
+            ...(estimate && {
+                estimated: estimate,
+                estimatedAt: countryCoverage?.estimate?.estimatedAt,
+            }),
             ...(share !== undefined && { share }),
             subPlaces: placesInside(undefined, subdivisions, counts, segments),
             withoutRegion: countryCoverage?.withoutSubdivision.byType.DEALER ?? 0,

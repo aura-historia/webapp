@@ -8571,6 +8571,30 @@
         "AUCTION_HOUSE": "Contiamo solo le case d’asta di cui seguiamo attualmente gli annunci"
       }
     },
+    "estimateInfo": {
+      "trigger": "Come stimiamo",
+      "eyebrow": "Copertura",
+      "title": "Come <em>stimiamo.</em>",
+      "lead": "Ogni paese è colorato in base alla quota dei suoi commercianti idonei che seguiamo.",
+      "monitored": {
+        "term": "Commercianti seguiti",
+        "text": "Un commerciante conta non appena siamo in grado di raccogliere i suoi annunci, anche se al momento non ha oggetti online. Per questo le cifre possono superare il numero di commercianti in cima alla nostra home page, che conta solo i fornitori con oggetti online."
+      },
+      "eligible": {
+        "term": "Commercianti idonei",
+        "text": "Attività indipendenti che vendono il proprio inventario, soprattutto antiquariato, pezzi vintage e arte storica, e lo mostrano online pezzo per pezzo, con foto e descrizioni. Marketplace, case d’asta e gallerie d’arte contemporanea non vengono contati."
+      },
+      "estimate": {
+        "term": "La stima",
+        "text": "La nostra ricerca fissa una cifra per paese. Esplora di nuovo ogni mercato e verifica quanti dei commercianti idonei che trova conosciamo già. Questo indica quanto è completo il nostro elenco e quindi quanti commercianti idonei è probabile che ci siano. È una stima, non un censimento."
+      },
+      "share": {
+        "term": "La quota",
+        "text": "Commercianti seguiti divisi per la stima, fino al 100%. Una quota bassa spesso significa che stiamo ancora collegando commercianti già trovati; ciascuno conta non appena lo seguiamo. Un paese senza stima mostra «Ancora nessuna stima»; le regioni mostrano solo i conteggi."
+      },
+      "datedCountry": "{{country}}: stima di {{date}}.",
+      "revised": "Rivediamo ogni stima man mano che la nostra ricerca prosegue."
+    },
     "page": {
       "eyebrow": "Elenco dei fornitori",
       "title": "Ogni fornitore che consultiamo, <em>paese per paese.</em>",
@@ -8678,7 +8702,6 @@
       },
       "share": "Circa il {{value}}% dei commercianti che stimiamo idonei {{place}}.",
       "shareFull": "Seguiamo almeno tanti commercianti {{place}} quanti ne stimiamo idonei.",
-      "howWeEstimate": "Come stimiamo",
       "subPlaces": {
         "title": "Commercianti per <em>regione.</em>",
         "listLabel": "Regioni",
