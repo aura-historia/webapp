@@ -1,11 +1,13 @@
 import { useNavigate } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { type ReactNode, useEffect, useId, useMemo, useState } from "react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { useDebouncedCallback } from "use-debounce";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { type Currency, isCurrency } from "@/data/internal/common/Currency.ts";
 import {
+    type CountryCode,
     GEOGRAPHIC_REFERENCE_RELEASE,
     listCountryCodes,
     parseCountryCode,
@@ -19,6 +21,7 @@ import {
 } from "@/data/internal/search/SearchShipping.ts";
 import {
     type ShippingSearch,
+    type ShippingSearchMaximum,
     validateShippingSearch,
 } from "@/data/internal/shipping/ShippingSearch.ts";
 import { usePreferenceOptions } from "@/features/account-management/components/PreferenceField.tsx";
@@ -56,8 +59,8 @@ type ShippingFilterProps = {
  * always compares advertised prices in any currency after conversion into its own currency.
  */
 function buildShipping(parts: {
-    readonly country?: ShippingSearch["country"];
-    readonly maximumPerItem?: ShippingSearch["maximumPerItem"];
+    readonly country: CountryCode | undefined;
+    readonly maximumPerItem: ShippingSearchMaximum | undefined;
     readonly pickup: boolean;
 }): ShippingSearch | undefined {
     const offer = parts.country !== undefined;
@@ -70,6 +73,15 @@ function buildShipping(parts: {
         ...(parts.pickup ? { collectionOffered: true as const } : {}),
     };
     return validateShippingSearch(search) === undefined ? search : undefined;
+}
+
+/** Why a typed maximum cannot be used: not a number, or more decimals than its currency has. */
+function maximumErrorMessage(error: MaximumError, currency: Currency, t: TFunction): string {
+    if (error === "number") return t("search.shipping.validation.number");
+    const digits = currencyMinorUnitDigits(currency);
+    return digits === 0
+        ? t("search.shipping.validation.wholeAmounts", { currency })
+        : t("search.shipping.validation.decimals", { count: digits, currency });
 }
 
 /** Reads a typed maximum; a comma is the decimal mark too. An empty field is no maximum. */
@@ -318,14 +330,7 @@ export function ShippingFilter({ searchArgs, variant }: ShippingFilterProps) {
                         </div>
                         {maximumError && (
                             <p id={maximumErrorId} className="text-meta text-oxblood">
-                                {maximumError === "number"
-                                    ? t("search.shipping.validation.number")
-                                    : currencyMinorUnitDigits(currency) === 0
-                                      ? t("search.shipping.validation.wholeAmounts", { currency })
-                                      : t("search.shipping.validation.decimals", {
-                                            count: currencyMinorUnitDigits(currency),
-                                            currency,
-                                        })}
+                                {maximumErrorMessage(maximumError, currency, t)}
                             </p>
                         )}
                         <p className={HINT_CLASS}>

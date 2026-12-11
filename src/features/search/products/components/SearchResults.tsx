@@ -187,44 +187,13 @@ export function SearchResults({
         );
     }
 
-    // Absence never proves that a listing does not deliver: many providers publish no terms.
-    if (allProducts.length === 0 && searchFilters.shipping) {
-        return (
-            <StatePanel
-                icon={SearchX}
-                title={
-                    <Trans
-                        i18nKey="search.shipping.noResults.headline"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
-                description={t("search.shipping.noResults.description")}
-            >
-                <Button onClick={removeShipping} variant="secondary">
-                    {t("search.shipping.noResults.remove")}
-                </Button>
-                <SaveSearchButton searchArgs={searchFilters} size="md" />
-            </StatePanel>
-        );
-    }
-
     if (allProducts.length === 0) {
         return (
-            <StatePanel
-                icon={SearchX}
-                title={
-                    <Trans
-                        i18nKey="search.messages.noResults.headline"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
-                description={`${t("search.messages.noResults.description")} ${t("search.messages.noResults.saveHint")}`}
-            >
-                <Button onClick={onResetFilters} variant="secondary">
-                    {t("search.resetAllFilters")}
-                </Button>
-                <SaveSearchButton searchArgs={searchFilters} size="md" />
-            </StatePanel>
+            <EmptyResults
+                searchFilters={searchFilters}
+                onResetFilters={onResetFilters}
+                onRemoveShipping={removeShipping}
+            />
         );
     }
 
@@ -258,5 +227,47 @@ export function SearchResults({
 
             {hasNextPage && <div ref={sentinelRef} aria-hidden className="h-px w-full" />}
         </div>
+    );
+}
+
+/**
+ * No results. With a delivery filter it says that missing listings do not prove a provider does
+ * not deliver (many publish no terms) and offers to remove that filter.
+ */
+function EmptyResults({
+    searchFilters,
+    onResetFilters,
+    onRemoveShipping,
+}: {
+    readonly searchFilters: SearchFilterArguments;
+    readonly onResetFilters: () => void;
+    readonly onRemoveShipping: () => void;
+}) {
+    const { t } = useTranslation();
+    const shipping = searchFilters.shipping !== undefined;
+    return (
+        <StatePanel
+            icon={SearchX}
+            title={
+                <Trans
+                    i18nKey={
+                        shipping
+                            ? "search.shipping.noResults.headline"
+                            : "search.messages.noResults.headline"
+                    }
+                    components={HEADLINE_COMPONENTS}
+                />
+            }
+            description={
+                shipping
+                    ? t("search.shipping.noResults.description")
+                    : `${t("search.messages.noResults.description")} ${t("search.messages.noResults.saveHint")}`
+            }
+        >
+            <Button onClick={shipping ? onRemoveShipping : onResetFilters} variant="secondary">
+                {shipping ? t("search.shipping.noResults.remove") : t("search.resetAllFilters")}
+            </Button>
+            <SaveSearchButton searchArgs={searchFilters} size="md" />
+        </StatePanel>
     );
 }
