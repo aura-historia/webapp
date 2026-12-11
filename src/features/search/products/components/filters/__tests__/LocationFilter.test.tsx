@@ -215,7 +215,8 @@ describe("LocationFilter", () => {
             await user.type(radius, "120{Enter}");
             await waitFor(() => expect(router.state.location.search.radius).toBe(120));
 
-            await user.selectOptions(screen.getByLabelText("Entfernungseinheit"), "MILES");
+            await user.click(screen.getByRole("button", { name: "Entfernungseinheit: km" }));
+            await user.click(await screen.findByRole("option", { name: /^Meilen/ }));
             await waitFor(() => expect(router.state.location.search.unit).toBe("MILES"));
         });
 

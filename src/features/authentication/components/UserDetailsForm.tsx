@@ -10,10 +10,8 @@ import { parseLanguage } from "@/data/internal/common/Language.ts";
 import type { UserAccountData } from "@/data/internal/account/UserAccountData.ts";
 import { getAccountEditSchema } from "@/features/account-management/lib/validation.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import {
-    PreferenceField,
-    usePreferenceOptions,
-} from "@/features/account-management/components/PreferenceField.tsx";
+import { OptionPickerField } from "@/components/common/OptionPickerField.tsx";
+import { usePreferenceOptions } from "@/features/account-management/hooks/usePreferenceOptions.ts";
 import { useRegistrationAccount } from "@/features/authentication/hooks/useRegistrationAccount.ts";
 import { useRegistrationPreferences } from "@/features/authentication/hooks/useRegistrationPreferences.ts";
 import { useFederatedIdentity } from "@/features/authentication/hooks/useFederatedIdentity.ts";
@@ -237,7 +235,7 @@ function UserDetailsFormContent({
                                 control={form.control}
                                 name="currency"
                                 render={({ field }) => (
-                                    <PreferenceField
+                                    <OptionPickerField
                                         label={t("auth.signUp.currency")}
                                         placeholder={t("auth.signUp.pleaseSelect")}
                                         value={field.value}
@@ -258,7 +256,7 @@ function UserDetailsFormContent({
                                 control={form.control}
                                 name="language"
                                 render={({ field }) => (
-                                    <PreferenceField
+                                    <OptionPickerField
                                         label={t("auth.signUp.language")}
                                         placeholder={t("auth.signUp.pleaseSelect")}
                                         value={field.value}
@@ -272,7 +270,7 @@ function UserDetailsFormContent({
                                 control={form.control}
                                 name="unitSystem"
                                 render={({ field }) => (
-                                    <PreferenceField
+                                    <OptionPickerField
                                         label={t("auth.signUp.unitSystem")}
                                         placeholder={t("auth.signUp.pleaseSelect")}
                                         value={field.value}

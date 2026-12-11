@@ -5,6 +5,8 @@
     "currencySearchPlaceholder": "Search currencies…",
     "close": "Close",
     "currencySearchEmpty": "No currencies found.",
+    "countrySearch": "Search countries",
+    "countrySearchEmpty": "No country found",
     "clipboard": {
       "copy": "Copy",
       "copied": "Copied",
@@ -896,8 +898,6 @@
       "reset": "Reset delivery filter",
       "deliversTo": "Delivers to",
       "anyCountry": "Any country",
-      "countrySearch": "Search countries",
-      "countrySearchEmpty": "No country found",
       "maximum": "Most per item",
       "maximumPlaceholder": "Any",
       "currencyLabel": "Currency of the maximum",

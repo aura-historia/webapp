@@ -5,6 +5,8 @@
     "currencySearchPlaceholder": "Cerca valute…",
     "close": "Chiudi",
     "currencySearchEmpty": "Nessuna valuta trovata.",
+    "countrySearch": "Cerca un paese",
+    "countrySearchEmpty": "Nessun paese trovato",
     "clipboard": {
       "copy": "Copia",
       "copied": "Copiato",
@@ -896,8 +898,6 @@
       "reset": "Reimposta il filtro di consegna",
       "deliversTo": "Consegna in",
       "anyCountry": "Qualsiasi paese",
-      "countrySearch": "Cerca un paese",
-      "countrySearchEmpty": "Nessun paese trovato",
       "maximum": "Al massimo per oggetto",
       "maximumPlaceholder": "Qualsiasi",
       "currencyLabel": "Valuta dell’importo massimo",

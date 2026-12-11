@@ -7,7 +7,7 @@ import { useLanguageSwitch } from "@/features/preferences/hooks/useLanguageSwitc
 import { useUnitSystemPreference } from "@/features/preferences/hooks/useUnitSystemPreference.ts";
 import { SUPPORTED_LANGUAGES } from "@/i18n/languages.ts";
 import { cn } from "@/lib/utils.ts";
-import { PreferencePicker } from "./PreferencePicker.tsx";
+import { OptionPicker } from "@/components/common/OptionPicker.tsx";
 
 type LocaleSwitchVariant = "pill" | "plain" | "responsive";
 
@@ -65,7 +65,7 @@ export function LocaleSwitch({ variant, className }: LocaleSwitchProps) {
             )}
         >
             <legend className="sr-only">{t("header.preferences")}</legend>
-            <PreferencePicker
+            <OptionPicker
                 label={t("header.language")}
                 displayValue={currentLanguage?.name ?? language}
                 value={language}
@@ -79,7 +79,7 @@ export function LocaleSwitch({ variant, className }: LocaleSwitchProps) {
                 }}
                 triggerClassName={triggerClassName}
             />
-            <PreferencePicker
+            <OptionPicker
                 label={t("header.currency")}
                 displayValue={`${currency} ${CURRENCY_SYMBOLS[currency]}`}
                 value={currency}
@@ -98,7 +98,7 @@ export function LocaleSwitch({ variant, className }: LocaleSwitchProps) {
                 triggerClassName={triggerClassName}
                 className="w-[min(20rem,calc(100vw-2rem))]"
             />
-            <PreferencePicker
+            <OptionPicker
                 label={t("common.unitSystemPrefix")}
                 displayValue={t(`auth.unitSystems.${unitSystem}`)}
                 value={unitSystem}

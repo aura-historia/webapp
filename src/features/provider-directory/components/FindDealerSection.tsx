@@ -5,6 +5,7 @@ import type { TFunction } from "i18next";
 import { type FormEvent, type MouseEvent, useEffect, useMemo, useRef } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useDebouncedCallback } from "use-debounce";
+import { OptionPicker, type PickerOption } from "@/components/common/OptionPicker.tsx";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 import { Button, buttonVariants } from "@/components/ui/button.tsx";
@@ -422,7 +423,10 @@ function noMatchText(
     return t("providerDirectory.page.find.noMatch.textNone");
 }
 
-/** The native country select inside its `Field`, drawn like the kit's inputs with a chevron. */
+/**
+ * The country choice inside its `Field`: the shared `OptionPicker` with a search field, its
+ * trigger drawn like the kit's inputs. A hidden input keeps the value in the GET form.
+ */
 function CountrySelect({
     value,
     options,
@@ -433,31 +437,52 @@ function CountrySelect({
     readonly onChange: (country: CountryCode | undefined) => void;
 }) {
     const { t } = useTranslation();
-    const control = useFieldControl({});
+    const control = useFieldControl<{ id?: string; "aria-describedby"?: string }>({});
+    const allCountries = t("providerDirectory.page.find.allCountries");
+    const pickerOptions = useMemo<PickerOption[]>(
+        () => [
+            { value: "", label: allCountries },
+            ...options.map((place) => ({
+                value: place.code,
+                label: place.name,
+                detail: place.code,
+            })),
+        ],
+        [options, allCountries],
+    );
+    const selected = options.find((place) => place.code === value)?.name ?? allCountries;
     return (
-        <span className="relative flex items-center">
-            <select
-                {...control}
-                name="country"
+        <>
+            <input type="hidden" name="country" value={value ?? ""} />
+            <OptionPicker
+                label={t("providerDirectory.page.find.countryLabel")}
+                displayValue={selected}
                 value={value ?? ""}
-                onChange={(event) => onChange(parseCountryCode(event.target.value))}
-                className={cn(
+                options={pickerOptions}
+                onChange={(next) => onChange(parseCountryCode(next))}
+                search={{
+                    label: t("common.countrySearch"),
+                    placeholder: t("common.countrySearch"),
+                    emptyMessage: t("common.countrySearchEmpty"),
+                }}
+                triggerId={control.id}
+                describedBy={control["aria-describedby"]}
+                className="w-[min(20rem,calc(100vw-2rem))]"
+                triggerClassName={cn(
                     inputVariants({ size: "lg", ground: "raised" }),
-                    "cursor-pointer appearance-none pr-10",
+                    "flex items-center gap-2 pr-3.5 text-left data-[state=open]:shadow-[inset_0_0_0_1.5px_var(--ink)]",
                 )}
-            >
-                <option value="">{t("providerDirectory.page.find.allCountries")}</option>
-                {options.map((place) => (
-                    <option key={place.code} value={place.code}>
-                        {place.name}
-                    </option>
-                ))}
-            </select>
-            <ChevronDown
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3.5 size-4 text-ink-muted"
-                strokeWidth={1.8}
+                triggerContent={
+                    <>
+                        <span className="min-w-0 flex-1 truncate">{selected}</span>
+                        <ChevronDown
+                            aria-hidden="true"
+                            className="size-4 shrink-0 text-ink-muted"
+                            strokeWidth={1.8}
+                        />
+                    </>
+                }
             />
-        </span>
+        </>
     );
 }

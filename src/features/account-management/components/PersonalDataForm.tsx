@@ -13,10 +13,8 @@ import {
     FormMessage,
 } from "@/components/ui/form";
 import { Spinner } from "@/components/ui/spinner";
-import {
-    PreferenceField,
-    usePreferenceOptions,
-} from "@/features/account-management/components/PreferenceField.tsx";
+import { OptionPickerField } from "@/components/common/OptionPickerField.tsx";
+import { usePreferenceOptions } from "@/features/account-management/hooks/usePreferenceOptions.ts";
 import { PersonalDataFormSkeleton } from "@/features/account-management/components/PersonalDataFormSkeleton.tsx";
 import { useUpdateUserAccount } from "@/features/account-management/hooks/usePatchUserAccount.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
@@ -186,7 +184,7 @@ export function PersonalDataForm() {
                                 control={accountEditForm.control}
                                 name="language"
                                 render={({ field }) => (
-                                    <PreferenceField
+                                    <OptionPickerField
                                         label={t("account.personalData.languageLabel")}
                                         placeholder={t("account.personalData.languagePlaceholder")}
                                         value={field.value}
@@ -199,7 +197,7 @@ export function PersonalDataForm() {
                                 control={accountEditForm.control}
                                 name="currency"
                                 render={({ field }) => (
-                                    <PreferenceField
+                                    <OptionPickerField
                                         label={t("account.personalData.currencyLabel")}
                                         placeholder={t("account.personalData.currencyPlaceholder")}
                                         value={field.value}
@@ -218,7 +216,7 @@ export function PersonalDataForm() {
                                 control={accountEditForm.control}
                                 name="unitSystem"
                                 render={({ field }) => (
-                                    <PreferenceField
+                                    <OptionPickerField
                                         label={t("account.personalData.unitSystemLabel")}
                                         placeholder={t(
                                             "account.personalData.unitSystemPlaceholder",
