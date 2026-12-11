@@ -22,7 +22,7 @@ const DELIVERY_ICONS: Record<DeliveryFactKind, LucideIcon> = {
 const ICON_CLASS = "size-3.5 shrink-0 text-ink-muted";
 
 /**
- * The facts line beside a result card's price (boards "Result card footer · option B", "Listing ·
+ * The facts line beside a result card's price (boards "Search result card", "Listing ·
  * Delivery line on result cards" and "Search · Location in results"): in a distance search the
  * distance to the provider leads, then a hairline and the strongest known delivery fact, in short
  * wording beside its icon ("Delivery €129", "On request", "Unclear"). No place names: the chips say where the search
