@@ -477,6 +477,31 @@ describe("ListingShippingSection provider terms", () => {
         expect(screen.getByText("Nicht angegeben.")).toBeInTheDocument();
     });
 
+    it("lists the zone for the search location first, then the provider's order", async () => {
+        renderWithRouter(
+            <ListingShippingSection
+                viewer="assessed"
+                personal={assessed}
+                shipping={coverage({
+                    zones: [
+                        { areas: [country("DE")], services: [{ code: "PARCEL" }] },
+                        {
+                            areas: [country("AT")],
+                            services: [{ code: "PARCEL" }, { code: "art_courier" }],
+                        },
+                    ],
+                })}
+            />,
+        );
+
+        const table = await screen.findByRole("table");
+        expect(
+            within(table)
+                .getAllByRole("rowheader")
+                .map((cell) => cell.textContent),
+        ).toEqual(["Österreich", "Österreich", "Deutschland"]);
+    });
+
     it("draws no second rule straight under the table when no hint follows it", async () => {
         const { container } = renderWithRouter(
             <ListingShippingSection

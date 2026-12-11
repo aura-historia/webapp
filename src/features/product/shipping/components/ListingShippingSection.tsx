@@ -1,3 +1,4 @@
+import { destinationZoneIndex } from "@/lib/shipping/destinationZone.ts";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { House, Info, MapPin } from "lucide-react";
@@ -90,7 +91,12 @@ export function ListingShippingSection({
             </div>
 
             {/* Collection shows once: in the assessment when there is one, else in the terms. */}
-            <ProviderTerms shipping={shipping} text={text} showCollection={!personal} />
+            <ProviderTerms
+                shipping={shipping}
+                personal={personal}
+                text={text}
+                showCollection={!personal}
+            />
 
             {/* No second rule right under the terms table's own last row rule. */}
             <p className="max-w-[820px] border-t border-line-subtle pt-4 text-meta text-ink-muted [[data-ends-with-table]+&]:border-t-0 [[data-ends-with-table]+&]:pt-0">
@@ -481,8 +487,17 @@ function conditionPhrases(
     );
 }
 
-function termsRows(zones: readonly ListingShippingZone[], text: ShippingText): TermsRow[] {
-    return zones.flatMap((zone, zoneIndex) => {
+/** The zone for the search location, when certain, leads; the rest keep the provider's order. */
+function termsRows(
+    zones: readonly ListingShippingZone[],
+    text: ShippingText,
+    leadingZone?: number,
+): TermsRow[] {
+    const order = zones.map((_, index) => index);
+    if (leadingZone !== undefined)
+        order.sort((a, b) => Number(b === leadingZone) - Number(a === leadingZone));
+    return order.flatMap((zoneIndex) => {
+        const zone = zones[zoneIndex];
         const area = formatAreas(zone.areas, text);
         if (zone.services.length === 0) {
             return [
@@ -595,16 +610,22 @@ function collectionTermsText(
 function ProviderTerms({
     shipping,
     text,
+    personal,
     showCollection,
 }: {
     readonly shipping?: ListingShippingDetail;
+    readonly personal?: PersonalizedShippingDetail;
     readonly text: ShippingText;
     readonly showCollection: boolean;
 }) {
     const { t } = text;
     const terms = shipping?.terms;
-    const zones = terms?.shipping?.kind === "COVERAGE" ? terms.shipping.coverage.zones : [];
-    const rows = termsRows(zones, text);
+    const coverage = terms?.shipping?.kind === "COVERAGE" ? terms.shipping.coverage : undefined;
+    const rows = termsRows(
+        coverage?.zones ?? [],
+        text,
+        coverage && destinationZoneIndex(coverage, personal),
+    );
     const notes = termsNotes(shipping, text);
     const columns = {
         area: t("product.shipping.terms.columns.area"),
