@@ -46,7 +46,7 @@ describe("validateAdminProductListingSearch", () => {
         ).toEqual({});
     });
 
-    it("drops a sort without an order so the form shows the order the API applies", () => {
+    it("drops a sort without an order so the form shows the default order the request uses", () => {
         expect(validateAdminProductListingSearch({ sort: "created" })).toEqual({});
         expect(validateAdminProductListingSearch({ order: "asc" })).toEqual({});
     });

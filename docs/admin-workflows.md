@@ -131,9 +131,10 @@ Routes: `/$lng/admin/product-listings` (directory) and `/$lng/admin/product-list
   (kept only together) and `size` (1–100, default 25). The directory opens newest created first:
   the default `created desc` is left out of the URL but every request sends `sort=created&order=desc`
   explicitly, because the API's own default is `updated desc`. `updated` moves on every pipeline
-  write (enrichment, geography, shipping), so it mostly shows background processing, and without a
-  source filter the backend serves it with a slow full scan of the listings table. It stays
-  selectable and pages with the returned `searchAfter` like any other order.
+  write (enrichment, geography, shipping), so it mostly shows background processing, and once the
+  backend drops its `updated` indexes (backend#3341) a page without a source filter scans the whole
+  listings table. It stays selectable and pages with the returned `searchAfter` like any other
+  order.
   `listingSource`, `auction` and `availabilityCode` map to `listingSourceId`, `auctionId` and
   `availability`; product search declares those keys as lists. The list query key holds every
   filter, sort and size, so a changed scope starts without a cursor; `searchAfter` is resent
