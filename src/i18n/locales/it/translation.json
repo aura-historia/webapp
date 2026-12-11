@@ -2239,7 +2239,7 @@
       },
       "redirectFailure": "Non è stato possibile completare l’accesso. Riprova oppure accedi con il tuo indirizzo e-mail.",
       "redirectTooLong": "Questa richiesta è troppo lunga per continuare con questa opzione di accesso. Accedi invece con il tuo indirizzo e-mail.",
-      "emailLocalPartNotAscii": "L’indirizzo e-mail fornito dal tuo servizio di accesso contiene lettere accentate o non latine prima della @, quindi non possiamo inviargli e-mail. Registrati con un altro indirizzo e-mail.",
+      "emailLocalPartNotAscii": "L’indirizzo e-mail fornito dal tuo servizio di accesso contiene caratteri come ü, é, ß o lettere non latine prima della @, quindi non possiamo inviare e-mail a questo indirizzo. Registrati con un altro indirizzo e-mail.",
       "emailInvalid": "L’indirizzo e-mail fornito dal tuo servizio di accesso non è valido. Registrati con un altro indirizzo e-mail."
     },
     "signUp": {
@@ -2331,7 +2331,7 @@
       "InvalidParameterException": "Parametro non valido fornito.",
       "EmptySignInUsername": "Inserisci la tua e-mail.",
       "EmptySignInPassword": "Inserisci la tua password.",
-      "emailLocalPartNotAscii": "Non possiamo inviare e-mail a un indirizzo con lettere accentate o non latine prima della @. Usa un altro indirizzo e-mail."
+      "emailLocalPartNotAscii": "Non possiamo inviare e-mail a un indirizzo con caratteri come ü, é, ß o lettere non latine prima della @. Usa un altro indirizzo e-mail."
     },
     "resetPassword": {
       "title": "Password <em>dimenticata?</em>",

@@ -22,6 +22,7 @@ import {
 import { getAuthErrorMessage } from "@/features/authentication/lib/getAuthErrorMessage.ts";
 import { authEmailSchema } from "@/features/authentication/lib/authEmailSchema.ts";
 import { normalizeEmail } from "@/features/authentication/lib/normalizeEmail.ts";
+import { isAddressRefusalError } from "@/features/authentication/lib/preSignUpRefusal.ts";
 import { FederatedAuthOptions } from "@/features/authentication/components/FederatedAuthOptions.tsx";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
 import { PasswordInput } from "@/components/common/PasswordInput.tsx";
@@ -92,7 +93,12 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
             onSuccess(email, data.password);
         } catch (err) {
             const message = getAuthErrorMessage(err, t);
-            form.setError("root", { message });
+            // A refused address is the email field's error, as when the form refuses it.
+            if (isAddressRefusalError(err)) {
+                form.setError("email", { message }, { shouldFocus: true });
+            } else {
+                form.setError("root", { message });
+            }
         }
     };
 

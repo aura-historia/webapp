@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { clearViewerScopedQueries } from "@/features/authentication/lib/clearViewerScopedQueries.ts";
+import { formatEmailForDisplay } from "@/lib/emailDisplay.ts";
 
 export interface NavigationViewer {
     readonly isResolved: boolean;
@@ -40,7 +41,7 @@ export function useNavigationViewer(): NavigationViewer {
         isAuthenticated,
         isAdmin: userAccount?.role === "ADMIN",
         name,
-        email: userAccount?.email ?? "",
+        email: userAccount ? formatEmailForDisplay(userAccount.email) : "",
         initials: toInitials(userAccount?.firstName, userAccount?.lastName),
         redirect,
         signOut: async () => {

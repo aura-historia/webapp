@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { getPreSignUpRefusal } from "@/features/authentication/lib/preSignUpRefusal.ts";
+import {
+    getPreSignUpRefusal,
+    isAddressRefusal,
+    isAddressRefusalError,
+} from "@/features/authentication/lib/preSignUpRefusal.ts";
 
 describe("getPreSignUpRefusal", () => {
     it.each([
@@ -20,5 +24,47 @@ describe("getPreSignUpRefusal", () => {
         expect(getPreSignUpRefusal("PreSignUp failed with error something else.")).toBeNull();
         expect(getPreSignUpRefusal("")).toBeNull();
         expect(getPreSignUpRefusal(undefined)).toBeNull();
+    });
+});
+
+describe("isAddressRefusal", () => {
+    it("accepts only the refusals the user resolves with another address", () => {
+        expect(isAddressRefusal("localPartNotAscii")).toBe(true);
+        expect(isAddressRefusal("invalid")).toBe(true);
+        expect(isAddressRefusal("domainNotPunycode")).toBe(false);
+        expect(isAddressRefusal(undefined)).toBe(false);
+        expect(isAddressRefusal("toString")).toBe(false);
+    });
+});
+
+describe("isAddressRefusalError", () => {
+    function lambdaError(message: string, name = "UserLambdaValidationException") {
+        const error = new Error(message);
+        error.name = name;
+        return error;
+    }
+
+    it("recognises an address refusal from Cognito", () => {
+        expect(
+            isAddressRefusalError(
+                lambdaError("PreSignUp failed with error email address is invalid."),
+            ),
+        ).toBe(true);
+    });
+
+    it("ignores other refusals and other errors", () => {
+        expect(
+            isAddressRefusalError(
+                lambdaError(
+                    "PreSignUp failed with error email address domain must be in punycode form.",
+                ),
+            ),
+        ).toBe(false);
+        expect(
+            isAddressRefusalError(
+                lambdaError("email address is invalid", "InvalidParameterException"),
+            ),
+        ).toBe(false);
+        expect(isAddressRefusalError("email address is invalid")).toBe(false);
     });
 });

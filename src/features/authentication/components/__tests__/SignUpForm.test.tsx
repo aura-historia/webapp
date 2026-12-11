@@ -73,7 +73,7 @@ describe("SignUpForm", () => {
 
         expect(
             await screen.findByText(
-                "An Adressen mit Umlauten, Akzenten oder nicht-lateinischen Buchstaben vor dem @ können wir keine E-Mails senden. Bitte verwenden Sie eine andere E-Mail-Adresse.",
+                "An Adressen mit Zeichen wie ü, é, ß oder nicht-lateinischen Buchstaben vor dem @ können wir keine E-Mails senden. Bitte verwenden Sie eine andere E-Mail-Adresse.",
             ),
         ).toBeInTheDocument();
         expect(screen.getByLabelText("E-Mail")).toHaveAttribute("aria-invalid", "true");
@@ -94,9 +94,10 @@ describe("SignUpForm", () => {
 
         expect(
             await screen.findByText(
-                "An Adressen mit Umlauten, Akzenten oder nicht-lateinischen Buchstaben vor dem @ können wir keine E-Mails senden. Bitte verwenden Sie eine andere E-Mail-Adresse.",
+                "An Adressen mit Zeichen wie ü, é, ß oder nicht-lateinischen Buchstaben vor dem @ können wir keine E-Mails senden. Bitte verwenden Sie eine andere E-Mail-Adresse.",
             ),
         ).toBeInTheDocument();
+        expect(screen.getByLabelText("E-Mail")).toHaveAttribute("aria-invalid", "true");
         expect(screen.queryByText(/PreSignUp failed/)).not.toBeInTheDocument();
     });
 

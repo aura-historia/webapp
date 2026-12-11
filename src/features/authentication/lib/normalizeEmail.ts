@@ -1,10 +1,17 @@
 /**
  * Characters that are invisible when an address is pasted but still part of the string:
- * zero-width space, zero-width non-joiner and joiner, word joiner, byte order mark and
- * soft hyphen. Left in, they make an address that looks right fail validation or reach
- * Cognito as a different username.
+ * zero-width space, word joiner, byte order mark and soft hyphen. Left in, they make an
+ * address that looks right fail validation or reach Cognito as a different username.
  */
-const INVISIBLE_CHARACTERS = /\u200B|\u200C|\u200D|\u2060|\uFEFF|\u00AD/g;
+const INVISIBLE_CHARACTERS = /\u200B|\u2060|\uFEFF|\u00AD/g;
+
+/**
+ * Zero-width non-joiner and joiner. Invisible too, but part of some valid international
+ * domains (Persian, Indic scripts), so they are removed only where they cannot belong: the
+ * local part, which must be ASCII anyway, and an otherwise ASCII domain. In an international
+ * domain the host parser keeps a valid one and refuses a stray one, as the backend does.
+ */
+const JOINERS = /\u200C|\u200D/g;
 
 /** Characters that would make the URL parser read the domain as something else. */
 const UNSAFE_DOMAIN_CHARACTERS = /[/\\?#:@%\s]/;
@@ -54,18 +61,23 @@ function toAsciiDomain(domain: string): string | null {
  * validation to refuse.
  */
 export function normalizeEmail(value: string): string {
-    const email = value.replace(INVISIBLE_CHARACTERS, "").trim().toLowerCase();
+    const email = value.replace(INVISIBLE_CHARACTERS, "").trim();
     const at = email.lastIndexOf("@");
     if (at === -1) {
-        return email;
+        return email.replace(JOINERS, "").toLowerCase();
     }
 
+    const localPart = email.slice(0, at).replace(JOINERS, "").toLowerCase();
     const domain = email.slice(at + 1);
-    // An ASCII domain is already in its final form; the URL parser would only lowercase it.
-    if (!hasNonAscii(domain)) {
-        return email;
+    const asciiCandidate = domain.replace(JOINERS, "");
+    // An ASCII domain only needs lowercasing; the URL parser would do nothing else.
+    if (!hasNonAscii(asciiCandidate)) {
+        return `${localPart}@${asciiCandidate.toLowerCase()}`;
     }
 
+    // The host parser lowercases by the IDNA mapping itself, which differs from
+    // `toLowerCase()` for a few letters (final sigma, capital sharp s), so it gets the domain
+    // as typed.
     const asciiDomain = toAsciiDomain(domain);
-    return asciiDomain === null ? email : `${email.slice(0, at)}@${asciiDomain}`;
+    return `${localPart}@${asciiDomain ?? domain.toLowerCase()}`;
 }

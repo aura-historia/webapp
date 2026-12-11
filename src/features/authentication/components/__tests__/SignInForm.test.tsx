@@ -96,6 +96,22 @@ describe("SignInForm", () => {
         });
     });
 
+    it("signs in with an international domain in the punycode form it was registered with", async () => {
+        mockSignIn.mockResolvedValue({ nextStep: { signInStep: "DONE" } });
+
+        await act(async () => {
+            renderSignInForm();
+        });
+        await submitCredentials("Info@Müller.de");
+
+        await waitFor(() => {
+            expect(mockSignIn).toHaveBeenCalledWith({
+                username: "info@xn--mller-kva.de",
+                password: "Password1!",
+            });
+        });
+    });
+
     it("resends the code and requests confirmation for an unconfirmed Amplify user", async () => {
         const error = new Error("User is not confirmed.");
         error.name = "UserNotConfirmedException";

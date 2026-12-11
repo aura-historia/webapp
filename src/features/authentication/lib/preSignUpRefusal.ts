@@ -34,3 +34,19 @@ export function getPreSignUpRefusal(message: string | undefined): PreSignUpRefus
     }
     return null;
 }
+
+/** A refusal the user resolves by using another address, which the UI explains. */
+export type AddressRefusal = Extract<PreSignUpRefusal, "localPartNotAscii" | "invalid">;
+
+export function isAddressRefusal(value: unknown): value is AddressRefusal {
+    return value === "localPartNotAscii" || value === "invalid";
+}
+
+/** Whether a native Cognito call failed because the trigger refused the address itself. */
+export function isAddressRefusalError(err: unknown): boolean {
+    return (
+        err instanceof Error &&
+        err.name === "UserLambdaValidationException" &&
+        isAddressRefusal(getPreSignUpRefusal(err.message))
+    );
+}

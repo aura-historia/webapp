@@ -2239,7 +2239,7 @@
       },
       "redirectFailure": "Sign-in could not be completed. Please try again or sign in with your email address.",
       "redirectTooLong": "This request is too long to continue with this sign-in option. Please sign in with your email address instead.",
-      "emailLocalPartNotAscii": "The email address shared by your sign-in provider has accented or non-Latin letters before the @, so we can’t send emails to it. Please sign up with a different email address.",
+      "emailLocalPartNotAscii": "The email address shared by your sign-in provider has characters such as ü, é, ß or non-Latin letters before the @, so we can’t send emails to it. Please sign up with a different email address.",
       "emailInvalid": "The email address shared by your sign-in provider isn’t valid. Please sign up with a different email address."
     },
     "errors": {
@@ -2255,7 +2255,7 @@
       "InvalidParameterException": "Invalid parameter provided.",
       "EmptySignInUsername": "Please enter your email.",
       "EmptySignInPassword": "Please enter your password.",
-      "emailLocalPartNotAscii": "We can’t send emails to an address with accented or non-Latin letters before the @. Please use a different email address."
+      "emailLocalPartNotAscii": "We can’t send emails to an address with characters such as ü, é, ß or non-Latin letters before the @. Please use a different email address."
     },
     "signUp": {
       "firstName": "First name",

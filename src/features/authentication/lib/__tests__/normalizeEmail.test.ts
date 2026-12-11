@@ -41,12 +41,36 @@ describe("normalizeEmail", () => {
         ["word joiner", "2060"],
         ["byte order mark", "FEFF"],
         ["soft hyphen", "00AD"],
-    ])("removes a pasted %s anywhere in the address", (_name, code) => {
+    ])("removes a pasted %s anywhere in an ASCII address", (_name, code) => {
         const invisible = String.fromCharCode(Number.parseInt(code, 16));
         expect(
             normalizeEmail(`${invisible}ja${invisible}ne@exa${invisible}mple.com${invisible}`),
         ).toBe("jane@example.com");
+    });
+
+    it.each([
+        ["zero-width space", "200B"],
+        ["word joiner", "2060"],
+        ["byte order mark", "FEFF"],
+        ["soft hyphen", "00AD"],
+    ])("removes a pasted %s inside an international domain", (_name, code) => {
+        const invisible = String.fromCharCode(Number.parseInt(code, 16));
         expect(normalizeEmail(`jane@mül${invisible}ler.de`)).toBe("jane@xn--mller-kva.de");
+    });
+
+    it("keeps a joiner an international domain needs, as the backend does", () => {
+        // Persian: the zero-width non-joiner is part of the domain name.
+        expect(normalizeEmail("info@می\u200Cخواهم.ir")).toBe("info@xn--mgbn2ecje63gr19l.ir");
+    });
+
+    it("leaves a stray joiner in an international domain for validation to refuse", () => {
+        expect(normalizeEmail("jane@mül\u200Cler.de")).toBe("jane@mül\u200Cler.de");
+    });
+
+    it("lowercases an international domain by the IDNA mapping, not toLowerCase", () => {
+        // toLowerCase() would turn the final Σ into ς and ẞ into ß.
+        expect(normalizeEmail("jane@ΑΣ1.gr")).toBe("jane@xn--1-ylb8c.gr");
+        expect(normalizeEmail("jane@ẞ.de")).toBe("jane@ss.de");
     });
 
     it("only trims and lowercases an ASCII address", () => {

@@ -2239,7 +2239,7 @@
       },
       "redirectFailure": "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut oder melden Sie sich mit Ihrer E-Mail-Adresse an.",
       "redirectTooLong": "Diese Anfrage ist zu lang, um mit dieser Anmeldeoption fortzufahren. Bitte melden Sie sich stattdessen mit Ihrer E-Mail-Adresse an.",
-      "emailLocalPartNotAscii": "Die von Ihrem Anmeldedienst übermittelte E-Mail-Adresse enthält vor dem @ Umlaute, Akzente oder nicht-lateinische Buchstaben, daher können wir keine E-Mails an sie senden. Bitte registrieren Sie sich mit einer anderen E-Mail-Adresse.",
+      "emailLocalPartNotAscii": "Die von Ihrem Anmeldedienst übermittelte E-Mail-Adresse enthält vor dem @ Zeichen wie ü, é, ß oder nicht-lateinische Buchstaben, daher können wir keine E-Mails an sie senden. Bitte registrieren Sie sich mit einer anderen E-Mail-Adresse.",
       "emailInvalid": "Die von Ihrem Anmeldedienst übermittelte E-Mail-Adresse ist ungültig. Bitte registrieren Sie sich mit einer anderen E-Mail-Adresse."
     },
     "signUp": {
@@ -2331,7 +2331,7 @@
       "InvalidParameterException": "Ungültiger Parameter angegeben.",
       "EmptySignInUsername": "Bitte geben Sie Ihre E-Mail-Adresse ein.",
       "EmptySignInPassword": "Bitte geben Sie Ihr Passwort ein.",
-      "emailLocalPartNotAscii": "An Adressen mit Umlauten, Akzenten oder nicht-lateinischen Buchstaben vor dem @ können wir keine E-Mails senden. Bitte verwenden Sie eine andere E-Mail-Adresse."
+      "emailLocalPartNotAscii": "An Adressen mit Zeichen wie ü, é, ß oder nicht-lateinischen Buchstaben vor dem @ können wir keine E-Mails senden. Bitte verwenden Sie eine andere E-Mail-Adresse."
     },
     "resetPassword": {
       "title": "Passwort <em>vergessen?</em>",

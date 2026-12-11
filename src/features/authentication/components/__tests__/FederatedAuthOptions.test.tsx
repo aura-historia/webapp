@@ -152,4 +152,47 @@ describe("FederatedAuthOptions", () => {
         );
         expect(screen.queryByText("sensitive sdk detail")).not.toBeInTheDocument();
     });
+
+    it("explains a refused address the sign-up came back with, until a provider is tried again", async () => {
+        const user = userEvent.setup();
+        await act(async () => {
+            renderWithRouter(<FederatedAuthOptions intent="sign-up" locale="de" />, {
+                initialEntries: ["/de/test?refused=localPartNotAscii"],
+            });
+        });
+
+        const alert = await screen.findByRole("alert");
+        expect(alert).toHaveTextContent(
+            "Die von Ihrem Anmeldedienst übermittelte E-Mail-Adresse enthält vor dem @ Zeichen wie ü, é, ß oder nicht-lateinische Buchstaben",
+        );
+
+        await user.click(screen.getByRole("button", { name: "Mit Google fortfahren" }));
+
+        await waitFor(() => {
+            expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+        });
+    });
+
+    it("explains an invalid address from the sign-in provider", async () => {
+        await act(async () => {
+            renderWithRouter(<FederatedAuthOptions intent="sign-up" locale="de" />, {
+                initialEntries: ["/de/test?refused=invalid"],
+            });
+        });
+
+        expect(await screen.findByRole("alert")).toHaveTextContent(
+            "Die von Ihrem Anmeldedienst übermittelte E-Mail-Adresse ist ungültig.",
+        );
+    });
+
+    it("ignores a refusal it does not know", async () => {
+        await act(async () => {
+            renderWithRouter(<FederatedAuthOptions intent="sign-up" locale="de" />, {
+                initialEntries: ["/de/test?refused=somethingElse"],
+            });
+        });
+
+        await screen.findByRole("button", { name: "Mit Google fortfahren" });
+        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    });
 });
