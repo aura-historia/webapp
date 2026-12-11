@@ -899,18 +899,9 @@
       "maximum": "Höchstens pro Objekt",
       "maximumPlaceholder": "Beliebig",
       "currencyLabel": "Währung des Höchstbetrags",
-      "compareLabel": "Welche Lieferpreise verglichen werden",
-      "compareListed": "In {{currency}} angegeben",
-      "compareListedHint": "Nur Preise, die der Anbieter in dieser Währung nennt",
-      "compareConverted": "Jede Währung, umgerechnet in {{currency}}",
-      "compareConvertedHint": "Zum Wechselkurs Ihrer Suche",
-      "service": "Versandart",
-      "optional": "(optional)",
-      "servicePlaceholder": "z. B. standard",
-      "serviceHint": "Der eigene Code des Anbieters für die Versandart, genau abgeglichen.",
+      "maximumHint": "Preise in jeder Währung zählen, umgerechnet in {{currency}} zum Wechselkurs Ihrer Suche.",
       "pickup": "Abholung angeboten",
       "pickupHint": "Der Anbieter gibt an, dass Sie das Objekt abholen können.",
-      "explanation": "Abgeglichen werden die Lieferbedingungen, die Anbieter angeben: ein Preis pro Objekt, nicht der Gesamtbetrag, den Sie zahlen. Preise „ab“, geschätzte Preise und Preise auf Anfrage liegen nie innerhalb eines Höchstbetrags.",
       "summaryPickup": "Abholung",
       "validation": {
         "number": "Geben Sie einen Betrag ein, etwa 40.",
@@ -920,13 +911,12 @@
       "chip": {
         "deliversTo": "Liefert nach",
         "maximum": "bis {{amount}} pro Objekt",
-        "maximumConverted": "bis {{amount}} pro Objekt, umgerechnet",
         "pickup": "Abholung",
         "pickupOffered": "angeboten"
       },
       "rejected": {
         "headline": "Diese Liefersuche <em>ließ sich nicht ausführen.</em>",
-        "description": "Prüfen Sie Land, Versandart und Höchstbetrag oder setzen Sie den Lieferfilter zurück."
+        "description": "Prüfen Sie Land und Höchstbetrag oder setzen Sie den Lieferfilter zurück."
       },
       "noResults": {
         "headline": "Kein Lieferangebot <em>passt.</em>",

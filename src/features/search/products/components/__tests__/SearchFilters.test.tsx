@@ -336,16 +336,16 @@ describe("SearchFilters", () => {
             expect(screen.getByLabelText("Höchstens pro Objekt").closest("[inert]")).toBeNull();
         });
 
-        it("keeps an authored maximum in its own currency and comparison", async () => {
+        it("keeps an authored maximum in its own currency", async () => {
             const router = await renderSearchPage("/de/search?q=commode&shipTo=FR");
 
             await user.selectOptions(
                 screen.getByRole("combobox", { name: "Währung des Höchstbetrags" }),
                 "GBP",
             );
-            await user.click(
-                screen.getByRole("radio", { name: /Jede Währung, umgerechnet in GBP/ }),
-            );
+            expect(
+                screen.getByText(/Preise in jeder Währung zählen, umgerechnet in GBP/),
+            ).toBeVisible();
             await user.type(screen.getByLabelText("Höchstens pro Objekt"), "40,5");
             await user.tab();
 
@@ -354,7 +354,6 @@ describe("SearchFilters", () => {
                     shipTo: "FR",
                     shipMax: 40.5,
                     shipCurrency: "GBP",
-                    shipCompare: "converted",
                 }),
             );
         });
@@ -375,13 +374,11 @@ describe("SearchFilters", () => {
 
         it("restores a direct link and clears the offer but keeps pick-up for any country", async () => {
             const router = await renderSearchPage(
-                "/de/search?q=commode&shipTo=FR&shipService=standard&shipMax=40&shipCurrency=EUR&pickup=true",
+                "/de/search?q=commode&shipTo=FR&shipMax=40&shipCurrency=EUR&pickup=true",
             );
 
             expect(screen.getByLabelText("Liefert nach")).toHaveValue("FR");
             expect(screen.getByLabelText("Höchstens pro Objekt")).toHaveValue("40");
-            expect(screen.getByLabelText(/^Versandart/)).toHaveValue("standard");
-            expect(screen.getByRole("radio", { name: /In EUR angegeben/ })).toBeChecked();
             expect(screen.getByRole("checkbox", { name: /Abholung angeboten/ })).toBeChecked();
 
             await user.selectOptions(screen.getByLabelText("Liefert nach"), "");
@@ -390,7 +387,6 @@ describe("SearchFilters", () => {
                 const search = router.state.location.search;
                 expect(search.pickup).toBe(true);
                 expect(search.shipTo).toBeUndefined();
-                expect(search.shipService).toBeUndefined();
                 expect(search.shipMax).toBeUndefined();
             });
         });

@@ -1351,14 +1351,16 @@ promises.
   valuation. Search never sorts by shipping price, and absence from results never proves that a
   listing does not ship; the ranking disclosure is unchanged.
 - **Search page** (#1120): `SearchShipping.ts` keeps the predicate in the URL as `shipTo`,
-  `shipService`, `shipMax` (major units of `shipCurrency`, exact to the currency's minor units),
-  `shipCurrency`, `shipCompare=converted` (`WHOLE_COUNTRY_PER_ITEM_FX_V1`; absent is
-  `WHOLE_COUNTRY_PER_ITEM_V1`) and `pickup=true`, with the pinned reference release. A malformed or
-  contradictory set drops the whole predicate, never a part of it. `useSearch` sends `shipping`
-  only as a complete, valid predicate (no filter sends none; `NONE` is never sent), keys the query
-  with `shippingSearchQueryKeyPart` so any changed member restarts pagination, keeps the FX-pinned
-  continuation and maps a `400` on a `shipping` field to `ShippingSearchError`. The maximum's
-  currency is independent of the display currency. Results are never filtered client-side.
+  `shipMax` (major units of `shipCurrency`, exact to the currency's minor units), `shipCurrency`
+  and `pickup=true`, with the pinned reference release. A maximum is always sent as
+  `WHOLE_COUNTRY_PER_ITEM_FX_V1` (any advertised currency, converted into the maximum's
+  currency); without one the default `WHOLE_COUNTRY_PER_ITEM_V1` is stated. The page offers no
+  service filter. A malformed or contradictory set drops the whole predicate, never a part of
+  it. `useSearch` sends `shipping` only as a complete, valid predicate (no filter sends none;
+  `NONE` is never sent), keys the query with `shippingSearchQueryKeyPart` so any changed member
+  restarts pagination, keeps the FX-pinned continuation and maps a `400` on a `shipping` field to
+  `ShippingSearchError`. The maximum's currency is independent of the display currency. Results
+  are never filtered client-side.
 - **History.** `DELIVERY_CHANGED` maps to `{ type: "DELIVERY_CHANGED" }`, a marker without terms
   shown as "Delivery terms updated." under Details. Shared profile edits never add one.
 - **Errors** (`ShippingErrors.ts`): `classifyShippingError` groups the contract codes.

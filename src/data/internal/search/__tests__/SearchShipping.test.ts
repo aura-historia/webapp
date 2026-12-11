@@ -39,27 +39,24 @@ describe("parseSearchShipping", () => {
         expect(
             parseSearchShipping({
                 shipTo: "FR",
-                shipService: " standard ",
                 shipMax: 40,
                 shipCurrency: "GBP",
-                shipCompare: "converted",
                 pickup: true,
             }),
         ).toEqual({
             country: FR,
             referenceRelease: RELEASE,
             interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1",
-            service: "standard",
             maximumPerItem: { amount: 4000, currency: "GBP" },
             collectionOffered: true,
         });
     });
 
-    it("compares listed prices by default and finds free delivery with an explicit currency", () => {
+    it("compares any currency, converted, and finds free delivery with an explicit currency", () => {
         expect(parseSearchShipping({ shipTo: "FR", shipMax: "0", shipCurrency: "EUR" })).toEqual({
             country: FR,
             referenceRelease: RELEASE,
-            interpretation: "WHOLE_COUNTRY_PER_ITEM_V1",
+            interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1",
             maximumPerItem: { amount: 0, currency: "EUR" },
         });
     });
@@ -72,8 +69,8 @@ describe("parseSearchShipping", () => {
         });
     });
 
-    it("ignores the conversion choice without a maximum", () => {
-        expect(parseSearchShipping({ shipTo: "FR", shipCompare: "converted" })).toMatchObject({
+    it("needs no comparison without a maximum", () => {
+        expect(parseSearchShipping({ shipTo: "FR" })).toMatchObject({
             interpretation: "WHOLE_COUNTRY_PER_ITEM_V1",
         });
     });
@@ -81,14 +78,12 @@ describe("parseSearchShipping", () => {
     it.each([
         ["an unknown country", { shipTo: "XX" }],
         ["a lower-case country", { shipTo: "fr" }],
-        ["a service without a country", { shipService: "standard", pickup: true }],
         ["a maximum without a country", { shipMax: 40, shipCurrency: "EUR" }],
         ["a maximum without a currency", { shipTo: "FR", shipMax: 40 }],
         ["an unsupported currency", { shipTo: "FR", shipMax: 40, shipCurrency: "XYZ" }],
         ["too many decimals", { shipTo: "FR", shipMax: 12.345, shipCurrency: "EUR" }],
         ["a negative maximum", { shipTo: "FR", shipMax: -5, shipCurrency: "EUR" }],
         ["a text maximum", { shipTo: "FR", shipMax: "forty", shipCurrency: "EUR" }],
-        ["an unknown comparison", { shipTo: "FR", shipCompare: "cheapest" }],
         ["an unreadable pick-up value", { shipTo: "FR", pickup: "yes" }],
     ])("drops the whole filter for %s", (_case, raw) => {
         expect(parseSearchShipping(raw)).toBeUndefined();
@@ -101,17 +96,14 @@ describe("serializeSearchShipping", () => {
             country: FR,
             referenceRelease: RELEASE,
             interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1",
-            service: "standard",
             maximumPerItem: { amount: 1250, currency: "EUR" },
             collectionOffered: true,
         };
         const params = serializeSearchShipping(shipping);
         expect(params).toEqual({
             shipTo: "FR",
-            shipService: "standard",
             shipMax: 12.5,
             shipCurrency: "EUR",
-            shipCompare: "converted",
             pickup: true,
         });
         expect(parseSearchShipping(params)).toEqual(shipping);

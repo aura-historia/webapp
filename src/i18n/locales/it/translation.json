@@ -899,18 +899,9 @@
       "maximum": "Al massimo per oggetto",
       "maximumPlaceholder": "Qualsiasi",
       "currencyLabel": "Valuta dell’importo massimo",
-      "compareLabel": "Quali prezzi di consegna confrontare",
-      "compareListed": "Indicati in {{currency}}",
-      "compareListedHint": "Solo i prezzi che il fornitore indica in questa valuta",
-      "compareConverted": "Qualsiasi valuta, convertita in {{currency}}",
-      "compareConvertedHint": "Al tasso di cambio del momento della ricerca",
-      "service": "Servizio",
-      "optional": "(facoltativo)",
-      "servicePlaceholder": "ad es. standard",
-      "serviceHint": "Il codice di servizio del fornitore, confrontato esattamente.",
+      "maximumHint": "Contano i prezzi in qualsiasi valuta, convertiti in {{currency}} al tasso di cambio del momento della ricerca.",
       "pickup": "Ritiro offerto",
       "pickupHint": "Il fornitore indica che puoi ritirarlo di persona.",
-      "explanation": "Confronta le condizioni di consegna pubblicate dai fornitori: un prezzo per oggetto, non il totale che paghi. I prezzi «a partire da», stimati o su richiesta non rientrano mai in un importo massimo.",
       "summaryPickup": "Ritiro",
       "validation": {
         "number": "Inserisci un importo, ad esempio 40.",
@@ -920,13 +911,12 @@
       "chip": {
         "deliversTo": "Consegna in",
         "maximum": "fino a {{amount}} per oggetto",
-        "maximumConverted": "fino a {{amount}} per oggetto, convertito",
         "pickup": "Ritiro",
         "pickupOffered": "offerto"
       },
       "rejected": {
         "headline": "Questa ricerca per consegna <em>non è riuscita.</em>",
-        "description": "Controlla paese, servizio e importo massimo oppure reimposta il filtro di consegna."
+        "description": "Controlla paese e importo massimo oppure reimposta il filtro di consegna."
       },
       "noResults": {
         "headline": "Nessuna offerta di consegna <em>corrisponde.</em>",

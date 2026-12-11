@@ -13,41 +13,31 @@ import {
  * The search page's delivery and pick-up filter in the URL. It is independent of the item
  * location filter (`countries`, `regions`, `near`) and of the browsing destination: the country
  * is always chosen explicitly. The maximum keeps its own currency, so changing the display
- * currency never rewrites it.
+ * currency never rewrites it, and always compares advertised prices in any currency after
+ * conversion (`WHOLE_COUNTRY_PER_ITEM_FX_V1`). The search page offers no service filter.
  */
-
-/** `shipCompare` value for the any-currency comparison (`WHOLE_COUNTRY_PER_ITEM_FX_V1`). */
-export const SHIPPING_COMPARE_CONVERTED = "converted";
 
 export type SearchShippingUrlParams = {
     /** ISO 3166-1 alpha-2 destination country. */
     shipTo?: string;
-    /** Exact advertised service code. */
-    shipService?: string;
     /** Inclusive maximum per item in major units of `shipCurrency`, e.g. `40` or `12.5`. */
     shipMax?: number;
     shipCurrency?: Currency;
-    /** `converted` compares any advertised currency after conversion; absent compares as listed. */
-    shipCompare?: typeof SHIPPING_COMPARE_CONVERTED;
     /** `true` requires offered pick-up. */
     pickup?: boolean;
 };
 
 export type RawSearchShippingParams = {
     shipTo?: unknown;
-    shipService?: unknown;
     shipMax?: unknown;
     shipCurrency?: unknown;
-    shipCompare?: unknown;
     pickup?: unknown;
 };
 
 const SHIPPING_URL_KEYS = [
     "shipTo",
-    "shipService",
     "shipMax",
     "shipCurrency",
-    "shipCompare",
     "pickup",
 ] as const satisfies readonly (keyof SearchShippingUrlParams)[];
 
@@ -86,7 +76,7 @@ function parsePickup(value: unknown): boolean | undefined {
 
 /**
  * Reads the delivery filter from the URL. A malformed or contradictory set (an unknown country,
- * a maximum without currency or country, a service without country) drops the whole filter,
+ * a maximum without currency or country) drops the whole filter,
  * never one part of it: a partial predicate would match an offer the link did not ask for.
  */
 export function parseSearchShipping(raw: RawSearchShippingParams): ShippingSearch | undefined {
@@ -97,12 +87,6 @@ export function parseSearchShipping(raw: RawSearchShippingParams): ShippingSearc
     const pickup = parsePickup(raw.pickup);
     if ((raw.shipTo !== undefined && !country) || pickup === undefined) return undefined;
 
-    let service: string | undefined;
-    if (raw.shipService !== undefined) {
-        if (typeof raw.shipService !== "string") return undefined;
-        service = raw.shipService.trim() || undefined;
-    }
-
     let maximumPerItem: ShippingSearch["maximumPerItem"];
     if (raw.shipMax !== undefined) {
         const amount = parseAmount(raw.shipMax);
@@ -112,16 +96,12 @@ export function parseSearchShipping(raw: RawSearchShippingParams): ShippingSearc
         maximumPerItem = { amount: minor, currency: raw.shipCurrency };
     }
 
-    if (raw.shipCompare !== undefined && raw.shipCompare !== SHIPPING_COMPARE_CONVERTED) {
-        return undefined;
-    }
-    const converted = raw.shipCompare === SHIPPING_COMPARE_CONVERTED && maximumPerItem;
-
     const search: ShippingSearch = {
         ...(country ? { country } : {}),
         referenceRelease: GEOGRAPHIC_REFERENCE_RELEASE,
-        interpretation: converted ? "WHOLE_COUNTRY_PER_ITEM_FX_V1" : "WHOLE_COUNTRY_PER_ITEM_V1",
-        ...(service ? { service } : {}),
+        interpretation: maximumPerItem
+            ? "WHOLE_COUNTRY_PER_ITEM_FX_V1"
+            : "WHOLE_COUNTRY_PER_ITEM_V1",
         ...(maximumPerItem ? { maximumPerItem } : {}),
         ...(pickup ? { collectionOffered: true as const } : {}),
     };
@@ -136,21 +116,17 @@ export function serializeSearchShipping(
     const maximum = shipping.maximumPerItem;
     return {
         ...(shipping.country ? { shipTo: shipping.country } : {}),
-        ...(shipping.service ? { shipService: shipping.service } : {}),
         ...(maximum
             ? {
                   shipMax: toShippingMajorAmount(maximum.amount, maximum.currency),
                   shipCurrency: maximum.currency,
               }
             : {}),
-        ...(shipping.interpretation === "WHOLE_COUNTRY_PER_ITEM_FX_V1" && maximum
-            ? { shipCompare: SHIPPING_COMPARE_CONVERTED }
-            : {}),
         ...(shipping.collectionOffered ? { pickup: true } : {}),
     };
 }
 
-/** Drops the offer predicate (country, service, maximum) and keeps pick-up. */
+/** Drops the offer predicate (country and maximum) and keeps pick-up. */
 export function withoutShippingOffer(
     shipping: ShippingSearch | undefined,
 ): ShippingSearch | undefined {

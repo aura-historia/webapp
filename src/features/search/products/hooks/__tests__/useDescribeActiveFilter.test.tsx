@@ -69,29 +69,17 @@ describe("useDescribeActiveFilter (delivery)", () => {
         maximumPerItem: { amount: 4000, currency: "GBP" },
     } as const;
 
-    it("names the country, service and maximum in its own currency", () => {
-        const { result } = renderDescribe();
-        const filter: ActiveFilter = {
-            kind: "shippingOffer",
-            id: "shippingOffer",
-            shipping: { ...base, interpretation: "WHOLE_COUNTRY_PER_ITEM_V1", service: "standard" },
-        };
-        expect(result.current(filter)).toEqual({
-            key: "Liefert nach",
-            value: "Frankreich · standard · bis 40,00\u00a0£ pro Objekt",
-        });
-    });
-
-    it("marks the any-currency comparison as converted", () => {
+    it("names the country and the maximum in its own currency", () => {
         const { result } = renderDescribe();
         const filter: ActiveFilter = {
             kind: "shippingOffer",
             id: "shippingOffer",
             shipping: { ...base, interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1" },
         };
-        expect(result.current(filter).value).toBe(
-            "Frankreich · bis 40,00\u00a0£ pro Objekt, umgerechnet",
-        );
+        expect(result.current(filter)).toEqual({
+            key: "Liefert nach",
+            value: "Frankreich · bis 40,00\u00a0£ pro Objekt",
+        });
     });
 
     it("names pick-up", () => {

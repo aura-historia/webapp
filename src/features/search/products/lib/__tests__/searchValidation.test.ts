@@ -119,7 +119,7 @@ describe("validateSearchUrlParams", () => {
         "/de/search?q=chair&creationDateFrom=1900-01-01",
         "/de/search?q=chair&auctionDateTo=%222026-04-01T00%3A00%3A00.000Z%22",
         "/de/search?q=chair&priceFrom=invalid&updateDateFrom=invalid",
-        "/de/search?q=chair&shipTo=FR&shipMax=12.5&shipCurrency=EUR&shipCompare=converted&pickup=true",
+        "/de/search?q=chair&shipTo=FR&shipMax=12.5&shipCurrency=EUR&pickup=true",
         "/de/search?q=chair&shipMax=40&shipCurrency=EUR",
     ])("stops server canonical redirects after normalizing %s", async (href) => {
         const createSearchRouter = (entry: string) => {
@@ -249,22 +249,19 @@ describe("location parameters", () => {
     it("restores a direct delivery link through the URL round trip", () => {
         const validated = validateSearchUrlParams(
             defaultParseSearch(
-                "?q=vase&shipTo=FR&shipService=standard&shipMax=0&shipCurrency=JPY&pickup=true",
+                "?q=vase&shipTo=FR&shipMax=0&shipCurrency=JPY&pickup=true",
             ) as RawSearchParams,
         );
         expect(validated).toMatchObject({
             shipTo: "FR",
-            shipService: "standard",
             shipMax: 0,
             shipCurrency: "JPY",
             pickup: true,
         });
-        expect(validated).not.toHaveProperty("shipCompare", expect.anything());
         expect(validateSearchParams(validated).shipping).toEqual({
             country: "FR",
             referenceRelease: "iso-codes-4.20.1",
-            interpretation: "WHOLE_COUNTRY_PER_ITEM_V1",
-            service: "standard",
+            interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1",
             maximumPerItem: { amount: 0, currency: "JPY" },
             collectionOffered: true,
         });
@@ -299,7 +296,6 @@ describe("location parameters", () => {
             shipTo: "FR",
             shipMax: 40,
             shipCurrency: "EUR",
-            shipCompare: "converted",
         });
     });
 });

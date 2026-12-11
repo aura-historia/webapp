@@ -43,10 +43,8 @@ export type RawSearchParams = {
     radius?: number | string;
     unit?: string;
     shipTo?: string;
-    shipService?: string;
     shipMax?: number | string;
     shipCurrency?: string;
-    shipCompare?: string;
     pickup?: boolean | string;
 } & SearchSchemaInput;
 
@@ -133,10 +131,8 @@ export function serializeSearchParams(
         ? serializeSearchShipping((params as SearchFilterArguments).shipping)
         : {
               shipTo: urlParams.shipTo,
-              shipService: urlParams.shipService,
               shipMax: urlParams.shipMax,
               shipCurrency: urlParams.shipCurrency,
-              shipCompare: urlParams.shipCompare,
               pickup: urlParams.pickup,
           };
     const argumentLocation = fromArguments ? (params as SearchFilterArguments).location : undefined;

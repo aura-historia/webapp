@@ -133,8 +133,7 @@ describe("delivery and pick-up chips", () => {
     const shipping = {
         country: "FR" as CountryCode,
         referenceRelease: "iso-codes-4.20.1",
-        interpretation: "WHOLE_COUNTRY_PER_ITEM_V1",
-        service: "standard",
+        interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1",
         maximumPerItem: { amount: 4000, currency: "EUR" },
         collectionOffered: true,
     } as const satisfies ShippingSearch;
@@ -148,7 +147,7 @@ describe("delivery and pick-up chips", () => {
         expect(filters.map((filter) => filter.id)).toEqual(["place:DE", "shippingOffer", "pickup"]);
     });
 
-    it("removes country, service and maximum together and keeps pick-up", () => {
+    it("removes country and maximum together and keeps pick-up", () => {
         const args = { q: "commode", shipping };
         const offer = getActiveFilters(args).find((filter) => filter.kind === "shippingOffer");
         expect(offer && removeActiveFilter(args, offer).shipping).toEqual({
@@ -162,7 +161,10 @@ describe("delivery and pick-up chips", () => {
         const args = { q: "commode", shipping };
         const pickup = getActiveFilters(args).find((filter) => filter.kind === "pickup");
         const next = pickup && removeActiveFilter(args, pickup);
-        expect(next?.shipping).toMatchObject({ country: "FR", service: "standard" });
+        expect(next?.shipping).toMatchObject({
+            country: "FR",
+            maximumPerItem: { amount: 4000, currency: "EUR" },
+        });
         expect(next?.shipping?.collectionOffered).toBeUndefined();
     });
 });

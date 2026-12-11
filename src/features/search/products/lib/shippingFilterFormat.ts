@@ -4,7 +4,7 @@ import type { ShippingSearch } from "@/data/internal/shipping/ShippingSearch.ts"
 import { formatCountryName } from "@/features/geography/lib/formatGeography.ts";
 
 /**
- * The delivery offer as a chip value: "France · standard · up to €40.00 per item, converted".
+ * The delivery offer as a chip value: "France · up to €40.00 per item".
  * The maximum stays in its own currency with its minor units; it is never converted for display.
  */
 export function describeShippingOffer(
@@ -21,14 +21,7 @@ export function describeShippingOffer(
             { amount: maximum.amount, currency: maximum.currency },
             language,
         );
-        parts.push(
-            t(
-                shipping.interpretation === "WHOLE_COUNTRY_PER_ITEM_FX_V1"
-                    ? "search.shipping.chip.maximumConverted"
-                    : "search.shipping.chip.maximum",
-                { amount },
-            ),
-        );
+        parts.push(t("search.shipping.chip.maximum", { amount }));
     }
     return parts.join(" · ");
 }
