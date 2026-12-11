@@ -890,6 +890,49 @@
         "headline": "Cette recherche par localisation <em>n’a pas pu aboutir.</em>",
         "description": "Vérifiez les lieux et la distance, ou réinitialisez le filtre de localisation."
       }
+    },
+    "shipping": {
+      "title": "Livraison et retrait",
+      "reset": "Réinitialiser le filtre de livraison",
+      "deliversTo": "Livre vers",
+      "anyCountry": "Tous les pays",
+      "maximum": "Au plus par objet",
+      "maximumPlaceholder": "Indifférent",
+      "currencyLabel": "Devise du montant maximal",
+      "compareLabel": "Prix de livraison à comparer",
+      "compareListed": "Indiqués en {{currency}}",
+      "compareListedHint": "Seulement les prix que le fournisseur indique dans cette devise",
+      "compareConverted": "Toutes devises, converties en {{currency}}",
+      "compareConvertedHint": "Au taux de change du moment de votre recherche",
+      "service": "Service",
+      "optional": "(facultatif)",
+      "servicePlaceholder": "p. ex. standard",
+      "serviceHint": "Le code de service propre au fournisseur, comparé à l’identique.",
+      "pickup": "Retrait proposé",
+      "pickupHint": "Le fournisseur indique que vous pouvez venir le chercher.",
+      "explanation": "Compare les conditions de livraison annoncées par les fournisseurs : un prix par objet, pas le total que vous payez. Les prix « à partir de », estimés ou sur demande ne comptent jamais comme inférieurs à un maximum.",
+      "summaryPickup": "Retrait",
+      "validation": {
+        "number": "Saisissez un montant, par exemple 40.",
+        "decimals": "Au plus {{count}} décimales pour {{currency}}.",
+        "wholeAmounts": "Montant entier uniquement pour {{currency}}."
+      },
+      "chip": {
+        "deliversTo": "Livre vers",
+        "maximum": "jusqu’à {{amount}} par objet",
+        "maximumConverted": "jusqu’à {{amount}} par objet, converti",
+        "pickup": "Retrait",
+        "pickupOffered": "proposé"
+      },
+      "rejected": {
+        "headline": "Cette recherche par livraison <em>n’a pas pu aboutir.</em>",
+        "description": "Vérifiez le pays, le service et le montant maximal, ou réinitialisez le filtre de livraison."
+      },
+      "noResults": {
+        "headline": "Aucune offre de livraison <em>ne convient.</em>",
+        "description": "De nombreux fournisseurs ne publient pas leurs conditions de livraison : des annonces livrables peuvent donc manquer ici. Augmentez le maximum ou retirez le filtre de livraison.",
+        "remove": "Retirer le filtre de livraison"
+      }
     }
   },
   "product": {

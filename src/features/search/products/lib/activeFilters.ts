@@ -5,6 +5,11 @@ import {
     type SearchDistance,
     type SearchNear,
 } from "@/data/internal/search/SearchLocation.ts";
+import {
+    withoutShippingOffer,
+    withoutShippingPickup,
+} from "@/data/internal/search/SearchShipping.ts";
+import type { ShippingSearch } from "@/data/internal/shipping/ShippingSearch.ts";
 
 export type DateFilterKey = "auctionDate" | "creationDate" | "updateDate";
 
@@ -36,7 +41,10 @@ export type ActiveFilter =
           readonly id: string;
           readonly radius: SearchDistance;
           readonly near: SearchNear;
-      };
+      }
+    /** Country, service and maximum: one advertised offer, removed together. */
+    | { readonly kind: "shippingOffer"; readonly id: string; readonly shipping: ShippingSearch }
+    | { readonly kind: "pickup"; readonly id: string };
 
 const DATE_FIELDS = {
     auctionDate: ["auctionDateFrom", "auctionDateTo"],
@@ -102,6 +110,13 @@ export function getActiveFilters(args: SearchFilterArguments): ActiveFilter[] {
         });
     }
 
+    if (args.shipping?.country) {
+        filters.push({ kind: "shippingOffer", id: "shippingOffer", shipping: args.shipping });
+    }
+    if (args.shipping?.collectionOffered) {
+        filters.push({ kind: "pickup", id: "pickup" });
+    }
+
     for (const field of Object.keys(DATE_FIELDS) as DateFilterKey[]) {
         const [fromKey, toKey] = DATE_FIELDS[field];
         const from = args[fromKey] as Date | undefined;
@@ -165,5 +180,9 @@ export function removeActiveFilter(
             return { ...args, location: removeRegionPlace(args.location, filter.code) };
         case "distance":
             return { ...args, location: undefined };
+        case "shippingOffer":
+            return { ...args, shipping: withoutShippingOffer(args.shipping) };
+        case "pickup":
+            return { ...args, shipping: withoutShippingPickup(args.shipping) };
     }
 }

@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
+import type { ShippingSearch } from "@/data/internal/shipping/ShippingSearch.ts";
 import { SEARCHABLE_LISTING_AVAILABILITIES } from "@/data/internal/product/ListingAvailability.ts";
 import {
     getActiveFilters,
@@ -124,5 +126,43 @@ describe("location chips", () => {
         const filters = getActiveFilters(args);
         expect(filters.map((filter) => filter.kind)).toEqual(["distance"]);
         expect(removeActiveFilter(args, filters[0]).location).toBeUndefined();
+    });
+});
+
+describe("delivery and pick-up chips", () => {
+    const shipping = {
+        country: "FR" as CountryCode,
+        referenceRelease: "iso-codes-4.20.1",
+        interpretation: "WHOLE_COUNTRY_PER_ITEM_V1",
+        service: "standard",
+        maximumPerItem: { amount: 4000, currency: "EUR" },
+        collectionOffered: true,
+    } as const satisfies ShippingSearch;
+
+    it("lists the offer as one chip and pick-up as another, after the location", () => {
+        const filters = getActiveFilters({
+            q: "commode",
+            location: { kind: "REGION", countries: ["DE" as never], subdivisions: [] },
+            shipping,
+        });
+        expect(filters.map((filter) => filter.id)).toEqual(["place:DE", "shippingOffer", "pickup"]);
+    });
+
+    it("removes country, service and maximum together and keeps pick-up", () => {
+        const args = { q: "commode", shipping };
+        const offer = getActiveFilters(args).find((filter) => filter.kind === "shippingOffer");
+        expect(offer && removeActiveFilter(args, offer).shipping).toEqual({
+            referenceRelease: "iso-codes-4.20.1",
+            interpretation: "WHOLE_COUNTRY_PER_ITEM_V1",
+            collectionOffered: true,
+        });
+    });
+
+    it("removes pick-up and keeps the offer", () => {
+        const args = { q: "commode", shipping };
+        const pickup = getActiveFilters(args).find((filter) => filter.kind === "pickup");
+        const next = pickup && removeActiveFilter(args, pickup);
+        expect(next?.shipping).toMatchObject({ country: "FR", service: "standard" });
+        expect(next?.shipping?.collectionOffered).toBeUndefined();
     });
 });

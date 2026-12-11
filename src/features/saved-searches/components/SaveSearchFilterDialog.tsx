@@ -141,6 +141,8 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                 enhancedSearchDescription: data.enhancedSearchDescription || undefined,
                 search: args,
                 ...(savedGeography ? { geography: savedGeography } : {}),
+                // The delivery filter is saved as it is searched, never narrowed or widened.
+                ...(args.shipping ? { shipping: args.shipping } : {}),
             },
             {
                 onSuccess: () => {

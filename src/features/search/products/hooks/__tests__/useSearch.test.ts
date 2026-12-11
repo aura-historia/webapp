@@ -1,6 +1,11 @@
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import { useSearch } from "@/features/search/products/hooks/useSearch.ts";
-import { GeographySearchError } from "@/features/search/products/lib/searchErrors.ts";
+import {
+    GeographySearchError,
+    ShippingSearchError,
+} from "@/features/search/products/lib/searchErrors.ts";
+import type { ShippingSearch } from "@/data/internal/shipping/ShippingSearch.ts";
+import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createQuerySerializer } from "@/client/client/utils.gen.ts";
 import { renderHook, waitFor } from "@testing-library/react";
@@ -322,6 +327,126 @@ describe("useSearch", () => {
             });
             await waitFor(() => expect(result.current.isError).toBe(true));
             expect(result.current.error).toBeInstanceOf(GeographySearchError);
+        });
+    });
+    describe("shipping", () => {
+        const shipping: ShippingSearch = {
+            country: "FR" as CountryCode,
+            referenceRelease: "iso-codes-4.20.1",
+            interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1",
+            service: "standard",
+            maximumPerItem: { amount: 4000, currency: "GBP" },
+            collectionOffered: true,
+        };
+
+        it("sends the whole predicate as a nested deep object, apart from the display currency", async () => {
+            mockPreferences.currency = "USD";
+            renderHook(() => useSearch({ q: "commode", shipping }), {
+                wrapper: createWrapper(),
+            });
+            await waitFor(() => expect(mockSearchListings).toHaveBeenCalledTimes(1));
+
+            const options = mockSearchListings.mock.calls[0][0];
+            expect(options.query.currency).toBe("USD");
+            expect(options.query.shipping).toEqual({
+                destination: { kind: "COUNTRY", country: "FR" },
+                referenceRelease: "iso-codes-4.20.1",
+                interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1",
+                service: "standard",
+                maximumPerItem: { amount: 4000, currency: "GBP" },
+                collectionOffered: true,
+            });
+            const params = new URLSearchParams(options.querySerializer(options.query));
+            expect(params.get("shipping[destination][kind]")).toBe("COUNTRY");
+            expect(params.get("shipping[destination][country]")).toBe("FR");
+            expect(params.get("shipping[maximumPerItem][amount]")).toBe("4000");
+            expect(params.get("shipping[maximumPerItem][currency]")).toBe("GBP");
+            expect(params.get("shipping[interpretation]")).toBe("WHOLE_COUNTRY_PER_ITEM_FX_V1");
+            expect(params.get("shipping[collectionOffered]")).toBe("true");
+            expect(params.has("shipping")).toBe(false);
+        });
+
+        it("sends no shipping member without a predicate", async () => {
+            renderHook(() => useSearch({ q: "commode" }), { wrapper: createWrapper() });
+            await waitFor(() => expect(mockSearchListings).toHaveBeenCalledTimes(1));
+            const options = mockSearchListings.mock.calls[0][0];
+            expect(options.query).not.toHaveProperty("shipping");
+            expect(options.querySerializer(options.query)).not.toContain("shipping");
+        });
+
+        it("sends a pick-up-only predicate without a destination", async () => {
+            renderHook(
+                () =>
+                    useSearch({
+                        q: "",
+                        shipping: {
+                            referenceRelease: "iso-codes-4.20.1",
+                            interpretation: "WHOLE_COUNTRY_PER_ITEM_V1",
+                            collectionOffered: true,
+                        },
+                    }),
+                { wrapper: createWrapper() },
+            );
+            await waitFor(() => expect(mockSearchListings).toHaveBeenCalledTimes(1));
+            expect(mockSearchListings.mock.calls[0][0].query.shipping).toEqual({
+                referenceRelease: "iso-codes-4.20.1",
+                interpretation: "WHOLE_COUNTRY_PER_ITEM_V1",
+                collectionOffered: true,
+            });
+        });
+
+        it("keys the cache by every predicate member, so a change restarts pagination", async () => {
+            const { rerender } = renderHook(({ args }) => useSearch(args), {
+                wrapper: createWrapper(),
+                initialProps: { args: { q: "commode", shipping } as SearchFilterArguments },
+            });
+            await waitFor(() => expect(mockSearchListings).toHaveBeenCalledTimes(1));
+            rerender({
+                args: {
+                    q: "commode",
+                    shipping: { ...shipping, maximumPerItem: { amount: 4001, currency: "GBP" } },
+                },
+            });
+            await waitFor(() => expect(mockSearchListings).toHaveBeenCalledTimes(2));
+            expect(mockSearchListings.mock.calls[1][0].query.searchAfter).toBeUndefined();
+            const keys = queryClient
+                .getQueryCache()
+                .getAll()
+                .map((query) => JSON.stringify(query.queryKey));
+            expect(keys).toHaveLength(2);
+            expect(keys.some((key) => key.includes("4001"))).toBe(true);
+        });
+
+        it("keeps the first page's FX cursor when loading the next page", async () => {
+            const cursor = { fxRateId: "fx_pinned", searchAfter: ["score", "pl_9"] };
+            mockSearchListings.mockResolvedValueOnce({
+                data: { items: [], size: 30, searchAfter: cursor },
+                error: null,
+            });
+            const { result } = renderHook(() => useSearch({ q: "commode", shipping }), {
+                wrapper: createWrapper(),
+            });
+            await waitFor(() => expect(result.current.hasNextPage).toBe(true));
+            await result.current.fetchNextPage();
+            await waitFor(() => expect(mockSearchListings).toHaveBeenCalledTimes(2));
+            const next = mockSearchListings.mock.calls[1][0].query;
+            expect(JSON.parse(next.searchAfter)).toEqual(cursor);
+            expect(next.shipping.maximumPerItem).toEqual({ amount: 4000, currency: "GBP" });
+        });
+
+        it("marks a rejected shipping predicate", async () => {
+            mockSearchListings.mockResolvedValue({
+                data: undefined,
+                error: {
+                    status: 400,
+                    source: { field: "shipping[maximumPerItem]", type: "QUERY" },
+                },
+            });
+            const { result } = renderHook(() => useSearch({ q: "", shipping }), {
+                wrapper: createWrapper(),
+            });
+            await waitFor(() => expect(result.current.isError).toBe(true));
+            expect(result.current.error).toBeInstanceOf(ShippingSearchError);
         });
     });
 });

@@ -8,7 +8,11 @@ import { useSearch } from "@/features/search/products/hooks/useSearch.ts";
 import { SearchResults } from "@/features/search/products/components/SearchResults.tsx";
 import type React from "react";
 import { renderWithQueryClient } from "@/test/utils.tsx";
-import { GeographySearchError } from "@/features/search/products/lib/searchErrors.ts";
+import {
+    GeographySearchError,
+    ShippingSearchError,
+} from "@/features/search/products/lib/searchErrors.ts";
+import type { ShippingSearch } from "@/data/internal/shipping/ShippingSearch.ts";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 
@@ -236,6 +240,65 @@ describe("SearchResults", () => {
 
             await userEvent.click(screen.getByRole("button", { name: "Entfernung entfernen" }));
             expect(onChangeFilters).toHaveBeenLastCalledWith({ q: "test", location: undefined });
+        });
+    });
+
+    describe("delivery filter", () => {
+        const shipping = {
+            country: "FR",
+            referenceRelease: "iso-codes-4.20.1",
+            interpretation: "WHOLE_COUNTRY_PER_ITEM_V1",
+            maximumPerItem: { amount: 4000, currency: "EUR" },
+        } as unknown as ShippingSearch;
+
+        it("offers to reset a delivery filter the backend rejected", async () => {
+            const onChangeFilters = vi.fn();
+            setSearchMock({ error: new ShippingSearchError("rejected") });
+            renderWithQueryClient(
+                <SearchResults
+                    searchFilters={{ q: "test", shipping }}
+                    onChangeFilters={onChangeFilters}
+                    onResetFilters={vi.fn()}
+                />,
+            );
+
+            expect(screen.getByRole("alert")).toHaveTextContent(
+                "Diese Liefersuche ließ sich nicht ausführen.",
+            );
+            await userEvent.click(
+                screen.getByRole("button", { name: "Lieferfilter zurücksetzen" }),
+            );
+            expect(onChangeFilters).toHaveBeenCalledWith({ q: "test", shipping: undefined });
+        });
+
+        it("says that missing results do not prove a listing does not deliver", async () => {
+            const onChangeFilters = vi.fn();
+            setSearchMock({ products: [], total: 0 });
+            renderWithQueryClient(
+                <SearchResults
+                    searchFilters={{ q: "test", shipping }}
+                    onChangeFilters={onChangeFilters}
+                    onResetFilters={vi.fn()}
+                />,
+            );
+
+            expect(
+                screen.getByText(/Viele Anbieter veröffentlichen keine Lieferbedingungen/),
+            ).toBeVisible();
+            await userEvent.click(screen.getByRole("button", { name: "Lieferfilter entfernen" }));
+            expect(onChangeFilters).toHaveBeenCalledWith({ q: "test", shipping: undefined });
+        });
+
+        it("shows every returned card, without filtering it again", () => {
+            const products = [
+                makeProductListing({ productListingId: "pl_b" }),
+                makeProductListing({ productListingId: "pl_a" }),
+            ];
+            setSearchMock({ products, total: 2 });
+            renderWithQueryClient(
+                <SearchResults searchFilters={{ q: "test", shipping }} onResetFilters={vi.fn()} />,
+            );
+            expect(screen.getAllByRole("article")).toHaveLength(2);
         });
     });
 });

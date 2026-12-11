@@ -3,6 +3,7 @@ import type { ListingOrderability } from "@/data/internal/product/ListingOrderab
 import type { SortMode } from "@/data/internal/search/SortMode.ts";
 import type { Currency } from "@/data/internal/common/Currency.ts";
 import type { SearchLocation } from "@/data/internal/search/SearchLocation.ts";
+import type { ShippingSearch } from "@/data/internal/shipping/ShippingSearch.ts";
 
 export type SearchFilterArguments = {
     q: string;
@@ -36,4 +37,9 @@ export type SearchFilterArguments = {
      * (`UserSearchFilter.geography`) with the resolved point, never this reference.
      */
     location?: SearchLocation;
+    /**
+     * The search page's delivery and pick-up filter, independent of `location` and of the
+     * browsing destination. Saved searches store it separately (`UserSearchFilter.shipping`).
+     */
+    shipping?: ShippingSearch;
 };

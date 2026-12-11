@@ -4,6 +4,7 @@ import type React from "react";
 import { describe, expect, it } from "vitest";
 import { UserPreferencesProvider } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { useDescribeActiveFilter } from "@/features/search/products/hooks/useDescribeActiveFilter.ts";
+import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import type { ActiveFilter } from "@/features/search/products/lib/activeFilters.ts";
 
 function renderDescribe(originLabel?: string, regionNames = false) {
@@ -58,5 +59,46 @@ describe("useDescribeActiveFilter (location)", () => {
                 near: { kind: "SEARCH_LOCATION" },
             }).value,
         ).toBe("50 km um Suchstandort");
+    });
+});
+
+describe("useDescribeActiveFilter (delivery)", () => {
+    const base = {
+        country: "FR" as CountryCode,
+        referenceRelease: "iso-codes-4.20.1",
+        maximumPerItem: { amount: 4000, currency: "GBP" },
+    } as const;
+
+    it("names the country, service and maximum in its own currency", () => {
+        const { result } = renderDescribe();
+        const filter: ActiveFilter = {
+            kind: "shippingOffer",
+            id: "shippingOffer",
+            shipping: { ...base, interpretation: "WHOLE_COUNTRY_PER_ITEM_V1", service: "standard" },
+        };
+        expect(result.current(filter)).toEqual({
+            key: "Liefert nach",
+            value: "Frankreich · standard · bis 40,00\u00a0£ pro Objekt",
+        });
+    });
+
+    it("marks the any-currency comparison as converted", () => {
+        const { result } = renderDescribe();
+        const filter: ActiveFilter = {
+            kind: "shippingOffer",
+            id: "shippingOffer",
+            shipping: { ...base, interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1" },
+        };
+        expect(result.current(filter).value).toBe(
+            "Frankreich · bis 40,00\u00a0£ pro Objekt, umgerechnet",
+        );
+    });
+
+    it("names pick-up", () => {
+        const { result } = renderDescribe();
+        expect(result.current({ kind: "pickup", id: "pickup" })).toEqual({
+            key: "Abholung",
+            value: "angeboten",
+        });
     });
 });

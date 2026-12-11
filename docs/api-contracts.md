@@ -962,7 +962,7 @@ To sync a backend revision:
   | `PersonalizedShippingSummaryData`, `PersonalizedShippingDetailData` (`userState.shipping`) | `userState.shipping` of the same models (`mapCollectionListingUserState`, `mapDetailListingUserState`). Dropped from server-side detail reads and from every cached read when the search location changes or access to it is lost (`discardPrivateShipping`). Shown only to a signed-in viewer with a search location, with its attribution and conversion disclosure (`ListingShippingDisclosure` under card grids). |
   | `ListingShipping*`, `DeliveryAssessment*`, `ShippingPricePreviewData`, `ShippingDisplayData` | Mapped as parts of the four read shapes above. |
   | `ShippingMatchValuationData` (`userState.searchFilter`, match feedback response) | `ProductListingUserState.searchFilter.shippingMatchValuation` and `SearchFilterProductMatch.shippingMatchValuation`. Not shown yet. |
-  | `ShippingSearchData` (`shipping` on `simpleSearchProductListings`, saved-filter `search.shipping`) | `ShippingSearch` with `validateShippingSearch`, `mapToBackendShippingSearch` and `mapToShippingSearch`. Saved filters read, create, patch and preview it (`UserSearchFilter.shipping`); `listingGeographyQuerySerializer` serializes it. The search page and the wizard offer no shipping control yet (separate issues). |
+  | `ShippingSearchData` (`shipping` on `simpleSearchProductListings`, saved-filter `search.shipping`) | `ShippingSearch` with `validateShippingSearch`, `mapToBackendShippingSearch` and `mapToShippingSearch`. Saved filters read, create, patch and preview it (`UserSearchFilter.shipping`); `listingGeographyQuerySerializer` serializes it. The search page sends it from its Delivery & pick-up filter (`SearchFilterArguments.shipping`, #1120) and saving from search keeps it; the wizard offers no shipping control yet. |
   | `AcceptShippingDestinationData` (`acceptShippingDestination` on create and patch) | `ShippingDestinationAcceptance` on `UserSearchFilterCreateData` and `UserSearchFilterPatchData`. No screen sends it yet. |
   | `listShippingProfiles`, `createShippingProfile`, `getShippingProfile`, `replaceShippingProfile`, `retireShippingProfile`, `restoreShippingProfile` | `ShippingProfile.ts` read models and command builders. No browser screen yet; published in the partner reference (see [partner integration](partner-integration.md#shipping-profiles-and-listing-delivery)). |
   | `getShippingDefault`, `assignShippingDefault`, `clearShippingDefault` | `ShippingDefault` and its command builders; partner reference. |
@@ -1350,6 +1350,15 @@ promises.
   it. `shippingMatchValuation` keeps a match's immutable FX basis apart from the item's price
   valuation. Search never sorts by shipping price, and absence from results never proves that a
   listing does not ship; the ranking disclosure is unchanged.
+- **Search page** (#1120): `SearchShipping.ts` keeps the predicate in the URL as `shipTo`,
+  `shipService`, `shipMax` (major units of `shipCurrency`, exact to the currency's minor units),
+  `shipCurrency`, `shipCompare=converted` (`WHOLE_COUNTRY_PER_ITEM_FX_V1`; absent is
+  `WHOLE_COUNTRY_PER_ITEM_V1`) and `pickup=true`, with the pinned reference release. A malformed or
+  contradictory set drops the whole predicate, never a part of it. `useSearch` sends `shipping`
+  only as a complete, valid predicate (no filter sends none; `NONE` is never sent), keys the query
+  with `shippingSearchQueryKeyPart` so any changed member restarts pagination, keeps the FX-pinned
+  continuation and maps a `400` on a `shipping` field to `ShippingSearchError`. The maximum's
+  currency is independent of the display currency. Results are never filtered client-side.
 - **History.** `DELIVERY_CHANGED` maps to `{ type: "DELIVERY_CHANGED" }`, a marker without terms
   shown as "Delivery terms updated." under Details. Shared profile edits never add one.
 - **Errors** (`ShippingErrors.ts`): `classifyShippingError` groups the contract codes.

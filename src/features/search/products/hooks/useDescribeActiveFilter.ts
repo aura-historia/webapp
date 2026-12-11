@@ -12,6 +12,7 @@ import {
 } from "@/features/geography/lib/formatGeography.ts";
 import { useSubdivisionNames } from "@/features/geography/hooks/useSubdivisionNames.ts";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
+import { describeShippingOffer } from "@/features/search/products/lib/shippingFilterFormat.ts";
 
 /**
  * Names an applied filter as "Price" + "€800–€6,000", for chips and saved-search summaries.
@@ -69,6 +70,16 @@ export function useDescribeActiveFilter(originLabel?: string, regionNames = fals
                         value: t("search.chip.withinValue", { distance, origin }),
                     };
                 }
+                case "shippingOffer":
+                    return {
+                        key: t("search.shipping.chip.deliversTo"),
+                        value: describeShippingOffer(filter.shipping, i18n.language, t),
+                    };
+                case "pickup":
+                    return {
+                        key: t("search.shipping.chip.pickup"),
+                        value: t("search.shipping.chip.pickupOffered"),
+                    };
             }
         },
         [t, i18n.language, formatPriceRange, formatDateRange, formatSubdivisionName, originLabel],

@@ -890,6 +890,49 @@
         "headline": "Diese Standortsuche <em>ließ sich nicht ausführen.</em>",
         "description": "Prüfen Sie Orte und Entfernung oder setzen Sie den Standortfilter zurück."
       }
+    },
+    "shipping": {
+      "title": "Lieferung & Abholung",
+      "reset": "Lieferfilter zurücksetzen",
+      "deliversTo": "Liefert nach",
+      "anyCountry": "Beliebiges Land",
+      "maximum": "Höchstens pro Objekt",
+      "maximumPlaceholder": "Beliebig",
+      "currencyLabel": "Währung des Höchstbetrags",
+      "compareLabel": "Welche Lieferpreise verglichen werden",
+      "compareListed": "In {{currency}} angegeben",
+      "compareListedHint": "Nur Preise, die der Anbieter in dieser Währung nennt",
+      "compareConverted": "Jede Währung, umgerechnet in {{currency}}",
+      "compareConvertedHint": "Zum Wechselkurs Ihrer Suche",
+      "service": "Versandart",
+      "optional": "(optional)",
+      "servicePlaceholder": "z. B. standard",
+      "serviceHint": "Der eigene Code des Anbieters für die Versandart, genau abgeglichen.",
+      "pickup": "Abholung angeboten",
+      "pickupHint": "Der Anbieter gibt an, dass Sie das Objekt abholen können.",
+      "explanation": "Abgeglichen werden die Lieferbedingungen, die Anbieter angeben: ein Preis pro Objekt, nicht der Gesamtbetrag, den Sie zahlen. Preise „ab“, geschätzte Preise und Preise auf Anfrage liegen nie innerhalb eines Höchstbetrags.",
+      "summaryPickup": "Abholung",
+      "validation": {
+        "number": "Geben Sie einen Betrag ein, etwa 40.",
+        "decimals": "Für {{currency}} höchstens {{count}} Nachkommastellen.",
+        "wholeAmounts": "Für {{currency}} nur ganze Beträge."
+      },
+      "chip": {
+        "deliversTo": "Liefert nach",
+        "maximum": "bis {{amount}} pro Objekt",
+        "maximumConverted": "bis {{amount}} pro Objekt, umgerechnet",
+        "pickup": "Abholung",
+        "pickupOffered": "angeboten"
+      },
+      "rejected": {
+        "headline": "Diese Liefersuche <em>ließ sich nicht ausführen.</em>",
+        "description": "Prüfen Sie Land, Versandart und Höchstbetrag oder setzen Sie den Lieferfilter zurück."
+      },
+      "noResults": {
+        "headline": "Kein Lieferangebot <em>passt.</em>",
+        "description": "Viele Anbieter veröffentlichen keine Lieferbedingungen, daher können hier Angebote fehlen, die durchaus geliefert werden. Erhöhen Sie den Höchstbetrag oder entfernen Sie den Lieferfilter.",
+        "remove": "Lieferfilter entfernen"
+      }
     }
   },
   "product": {

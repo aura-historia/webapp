@@ -890,6 +890,49 @@
         "headline": "This location search <em>couldn’t run.</em>",
         "description": "Check the places and distance, or reset the location filter."
       }
+    },
+    "shipping": {
+      "title": "Delivery & pick-up",
+      "reset": "Reset delivery filter",
+      "deliversTo": "Delivers to",
+      "anyCountry": "Any country",
+      "maximum": "Most per item",
+      "maximumPlaceholder": "Any",
+      "currencyLabel": "Currency of the maximum",
+      "compareLabel": "Which delivery prices to compare",
+      "compareListed": "Listed in {{currency}}",
+      "compareListedHint": "Only prices the provider gives in this currency",
+      "compareConverted": "Any currency, converted to {{currency}}",
+      "compareConvertedHint": "At the exchange rate when you searched",
+      "service": "Service",
+      "optional": "(optional)",
+      "servicePlaceholder": "e.g. standard",
+      "serviceHint": "The provider’s own service code, matched exactly.",
+      "pickup": "Pick-up offered",
+      "pickupHint": "The provider states that you can collect it.",
+      "explanation": "Matches the delivery terms providers advertise: a price per item, not the total you pay. Prices given as “from”, estimated or on request never count as within a maximum.",
+      "summaryPickup": "Pick-up",
+      "validation": {
+        "number": "Enter an amount such as 40.",
+        "decimals": "Use at most {{count}} decimal places for {{currency}}.",
+        "wholeAmounts": "Use a whole amount for {{currency}}."
+      },
+      "chip": {
+        "deliversTo": "Delivers to",
+        "maximum": "up to {{amount}} per item",
+        "maximumConverted": "up to {{amount}} per item, converted",
+        "pickup": "Pick-up",
+        "pickupOffered": "offered"
+      },
+      "rejected": {
+        "headline": "This delivery search <em>couldn’t run.</em>",
+        "description": "Check the country, service and maximum, or reset the delivery filter."
+      },
+      "noResults": {
+        "headline": "No delivery offer <em>fits.</em>",
+        "description": "Many providers don’t publish delivery terms, so listings that do deliver can be missing here. Raise the maximum or remove the delivery filter.",
+        "remove": "Remove delivery filter"
+      }
     }
   },
   "product": {

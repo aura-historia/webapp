@@ -890,6 +890,49 @@
         "headline": "Questa ricerca per località <em>non è riuscita.</em>",
         "description": "Controlla luoghi e distanza oppure reimposta il filtro di località."
       }
+    },
+    "shipping": {
+      "title": "Consegna e ritiro",
+      "reset": "Reimposta il filtro di consegna",
+      "deliversTo": "Consegna in",
+      "anyCountry": "Qualsiasi paese",
+      "maximum": "Al massimo per oggetto",
+      "maximumPlaceholder": "Qualsiasi",
+      "currencyLabel": "Valuta dell’importo massimo",
+      "compareLabel": "Quali prezzi di consegna confrontare",
+      "compareListed": "Indicati in {{currency}}",
+      "compareListedHint": "Solo i prezzi che il fornitore indica in questa valuta",
+      "compareConverted": "Qualsiasi valuta, convertita in {{currency}}",
+      "compareConvertedHint": "Al tasso di cambio del momento della ricerca",
+      "service": "Servizio",
+      "optional": "(facoltativo)",
+      "servicePlaceholder": "ad es. standard",
+      "serviceHint": "Il codice di servizio del fornitore, confrontato esattamente.",
+      "pickup": "Ritiro offerto",
+      "pickupHint": "Il fornitore indica che puoi ritirarlo di persona.",
+      "explanation": "Confronta le condizioni di consegna pubblicate dai fornitori: un prezzo per oggetto, non il totale che paghi. I prezzi «a partire da», stimati o su richiesta non rientrano mai in un importo massimo.",
+      "summaryPickup": "Ritiro",
+      "validation": {
+        "number": "Inserisci un importo, ad esempio 40.",
+        "decimals": "Al massimo {{count}} decimali per {{currency}}.",
+        "wholeAmounts": "Solo importi interi per {{currency}}."
+      },
+      "chip": {
+        "deliversTo": "Consegna in",
+        "maximum": "fino a {{amount}} per oggetto",
+        "maximumConverted": "fino a {{amount}} per oggetto, convertito",
+        "pickup": "Ritiro",
+        "pickupOffered": "offerto"
+      },
+      "rejected": {
+        "headline": "Questa ricerca per consegna <em>non è riuscita.</em>",
+        "description": "Controlla paese, servizio e importo massimo oppure reimposta il filtro di consegna."
+      },
+      "noResults": {
+        "headline": "Nessuna offerta di consegna <em>corrisponde.</em>",
+        "description": "Molti fornitori non pubblicano le condizioni di consegna, quindi qui possono mancare annunci che invece consegnano. Aumenta l’importo massimo o rimuovi il filtro di consegna.",
+        "remove": "Rimuovi il filtro di consegna"
+      }
     }
   },
   "product": {

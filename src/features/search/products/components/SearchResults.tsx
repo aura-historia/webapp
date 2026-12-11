@@ -10,7 +10,10 @@ import { SaveSearchButton } from "@/features/saved-searches/components/SaveSearc
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
 import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { useSearch } from "@/features/search/products/hooks/useSearch.ts";
-import { GeographySearchError } from "@/features/search/products/lib/searchErrors.ts";
+import {
+    GeographySearchError,
+    ShippingSearchError,
+} from "@/features/search/products/lib/searchErrors.ts";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { formatGeographicDistance } from "@/features/geography/lib/formatGeography.ts";
 import { parseSearchDistance, type SearchLocation } from "@/data/internal/search/SearchLocation.ts";
@@ -65,6 +68,7 @@ export function SearchResults({
             : undefined;
     const changeLocation = (location: SearchLocation | undefined) =>
         onChangeFilters?.({ ...searchFilters, location });
+    const removeShipping = () => onChangeFilters?.({ ...searchFilters, shipping: undefined });
 
     const allProducts = data?.pages.flatMap((page: SearchResultData) => page.products) ?? [];
     const totalProducts = data?.pages[0]?.total;
@@ -100,6 +104,26 @@ export function SearchResults({
             >
                 <Button variant="secondary" onClick={() => changeLocation(undefined)}>
                     {t("search.location.reset")}
+                </Button>
+            </StatePanel>
+        );
+    }
+
+    if (error instanceof ShippingSearchError) {
+        return (
+            <StatePanel
+                icon={TriangleAlert}
+                alert
+                title={
+                    <Trans
+                        i18nKey="search.shipping.rejected.headline"
+                        components={HEADLINE_COMPONENTS}
+                    />
+                }
+                description={t("search.shipping.rejected.description")}
+            >
+                <Button variant="secondary" onClick={removeShipping}>
+                    {t("search.shipping.reset")}
                 </Button>
             </StatePanel>
         );
@@ -159,6 +183,27 @@ export function SearchResults({
                 <Button onClick={() => changeLocation(undefined)} variant="secondary">
                     {t("search.location.noResults.removeDistance")}
                 </Button>
+            </StatePanel>
+        );
+    }
+
+    // Absence never proves that a listing does not deliver: many providers publish no terms.
+    if (allProducts.length === 0 && searchFilters.shipping) {
+        return (
+            <StatePanel
+                icon={SearchX}
+                title={
+                    <Trans
+                        i18nKey="search.shipping.noResults.headline"
+                        components={HEADLINE_COMPONENTS}
+                    />
+                }
+                description={t("search.shipping.noResults.description")}
+            >
+                <Button onClick={removeShipping} variant="secondary">
+                    {t("search.shipping.noResults.remove")}
+                </Button>
+                <SaveSearchButton searchArgs={searchFilters} size="md" />
             </StatePanel>
         );
     }

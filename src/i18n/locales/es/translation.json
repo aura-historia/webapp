@@ -890,6 +890,49 @@
         "headline": "Esta búsqueda por ubicación <em>no se pudo realizar.</em>",
         "description": "Revisa los lugares y la distancia, o restablece el filtro de ubicación."
       }
+    },
+    "shipping": {
+      "title": "Envío y recogida",
+      "reset": "Restablecer el filtro de envío",
+      "deliversTo": "Envía a",
+      "anyCountry": "Cualquier país",
+      "maximum": "Como máximo por objeto",
+      "maximumPlaceholder": "Cualquiera",
+      "currencyLabel": "Moneda del importe máximo",
+      "compareLabel": "Qué precios de envío comparar",
+      "compareListed": "Indicados en {{currency}}",
+      "compareListedHint": "Solo los precios que el proveedor da en esta moneda",
+      "compareConverted": "Cualquier moneda, convertida a {{currency}}",
+      "compareConvertedHint": "Al tipo de cambio del momento de tu búsqueda",
+      "service": "Servicio",
+      "optional": "(opcional)",
+      "servicePlaceholder": "p. ej. standard",
+      "serviceHint": "El código de servicio propio del proveedor, comparado de forma exacta.",
+      "pickup": "Recogida ofrecida",
+      "pickupHint": "El proveedor indica que puedes recogerlo.",
+      "explanation": "Compara las condiciones de envío que anuncian los proveedores: un precio por objeto, no el total que pagas. Los precios «desde», estimados o a consultar nunca cuentan como dentro de un máximo.",
+      "summaryPickup": "Recogida",
+      "validation": {
+        "number": "Introduce un importe, por ejemplo 40.",
+        "decimals": "Como máximo {{count}} decimales para {{currency}}.",
+        "wholeAmounts": "Solo importes enteros para {{currency}}."
+      },
+      "chip": {
+        "deliversTo": "Envía a",
+        "maximum": "hasta {{amount}} por objeto",
+        "maximumConverted": "hasta {{amount}} por objeto, convertido",
+        "pickup": "Recogida",
+        "pickupOffered": "ofrecida"
+      },
+      "rejected": {
+        "headline": "Esta búsqueda por envío <em>no se pudo realizar.</em>",
+        "description": "Revisa el país, el servicio y el importe máximo, o restablece el filtro de envío."
+      },
+      "noResults": {
+        "headline": "Ninguna oferta de envío <em>encaja.</em>",
+        "description": "Muchos proveedores no publican sus condiciones de envío, así que aquí pueden faltar anuncios que sí se envían. Sube el importe máximo o quita el filtro de envío.",
+        "remove": "Quitar el filtro de envío"
+      }
     }
   },
   "product": {

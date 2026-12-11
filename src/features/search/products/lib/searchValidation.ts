@@ -9,6 +9,11 @@ import {
     serializeSearchLocation,
     type SearchLocationUrlParams,
 } from "@/data/internal/search/SearchLocation.ts";
+import {
+    parseSearchShipping,
+    serializeSearchShipping,
+    type SearchShippingUrlParams,
+} from "@/data/internal/search/SearchShipping.ts";
 import { SEARCH_RESULT_SORT_FIELDS, type SortMode } from "@/data/internal/search/SortMode.ts";
 import type { SearchUrlParams } from "@/features/search/products/lib/searchUrlParams.ts";
 import { formatCalendarDate, parseCalendarDate } from "@/lib/calendarDate.ts";
@@ -37,6 +42,12 @@ export type RawSearchParams = {
     near?: string;
     radius?: number | string;
     unit?: string;
+    shipTo?: string;
+    shipService?: string;
+    shipMax?: number | string;
+    shipCurrency?: string;
+    shipCompare?: string;
+    pickup?: boolean | string;
 } & SearchSchemaInput;
 
 function parseOptionalNumber(value: unknown): number | undefined {
@@ -87,6 +98,7 @@ export function validateSearchParams(
         sortField: distanceSort ? "RELEVANCE" : parseSortField(search.sortField),
         sortOrder: distanceSort ? "DESC" : parseSortOrder(search.sortOrder),
         location,
+        shipping: parseSearchShipping(search),
     };
 }
 
@@ -104,8 +116,9 @@ export function validateSearchUrlParams(search: RawSearchParams): SearchUrlParam
 export function serializeSearchParams(
     params: SearchFilterArguments | SearchUrlParams,
 ): SearchUrlParams {
-    // Validated arguments carry `location` (possibly undefined); URL state carries its flat params.
-    const fromArguments = "location" in params;
+    // Validated arguments carry `location` and `shipping` (possibly undefined); URL state carries
+    // their flat params.
+    const fromArguments = "location" in params || "shipping" in params;
     const urlParams = params as SearchUrlParams;
     const location: SearchLocationUrlParams = fromArguments
         ? serializeSearchLocation((params as SearchFilterArguments).location)
@@ -115,6 +128,16 @@ export function serializeSearchParams(
               near: urlParams.near,
               radius: urlParams.radius,
               unit: urlParams.unit,
+          };
+    const shipping: SearchShippingUrlParams = fromArguments
+        ? serializeSearchShipping((params as SearchFilterArguments).shipping)
+        : {
+              shipTo: urlParams.shipTo,
+              shipService: urlParams.shipService,
+              shipMax: urlParams.shipMax,
+              shipCurrency: urlParams.shipCurrency,
+              shipCompare: urlParams.shipCompare,
+              pickup: urlParams.pickup,
           };
     const argumentLocation = fromArguments ? (params as SearchFilterArguments).location : undefined;
     const distanceOrder =
@@ -139,5 +162,6 @@ export function serializeSearchParams(
         sortField: distanceOrder ? DISTANCE_SORT_FIELD : params.sortField,
         sortOrder: distanceOrder ?? params.sortOrder,
         ...location,
+        ...shipping,
     };
 }
