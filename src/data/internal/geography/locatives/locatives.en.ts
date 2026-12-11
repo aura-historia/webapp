@@ -1,7 +1,7 @@
 // Hand-curated, not generated: English locatives ("in the Netherlands"). See `PlaceLocative.ts`.
 
 /** First words of names that English writes with "the" (`in the Republic of …`). */
-const ARTICLE_HEADS = [
+const ARTICLE_HEADS: ReadonlySet<string> = new Set([
     "Republic",
     "Region",
     "Province",
@@ -9,10 +9,10 @@ const ARTICLE_HEADS = [
     "Principality",
     "Community",
     "State",
-];
+]);
 
 /** Last words of names that English writes with "the" (`in the Balearic Islands`). */
-const ARTICLE_TAILS = [
+const ARTICLE_TAILS: ReadonlySet<string> = new Set([
     "Islands",
     "Isles",
     "Republic",
@@ -26,14 +26,14 @@ const ARTICLE_TAILS = [
     "Kingdom",
     "States",
     "Valley",
-];
+]);
 
 /** "in {name}", or "in the {name}" for names that take the article. */
 export function locativeRule(name: string): string {
     const words = name.split(" ");
     const withArticle =
-        (words.length > 1 && ARTICLE_HEADS.includes(words[0] ?? "")) ||
-        ARTICLE_TAILS.includes(words.at(-1) ?? "");
+        (words.length > 1 && ARTICLE_HEADS.has(words[0] ?? "")) ||
+        ARTICLE_TAILS.has(words.at(-1) ?? "");
     return withArticle ? `in the |${name}` : `in |${name}`;
 }
 

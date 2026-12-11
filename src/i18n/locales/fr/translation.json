@@ -8438,7 +8438,7 @@
       },
       "missing": {
         "title": "Il manque un <em>marchand ?</em>",
-        "text": "Tous les marchands ne sont pas encore référencés. Indiquez-nous celui dont vous aimeriez trouver les objets ici, ou devenez partenaire s’il s’agit de votre propre commerce.",
+        "text": "Nous n’avons peut-être pas encore référencé tous les marchands. Si vous en trouvez un que nous ne couvrons pas encore, n’hésitez pas à nous le suggérer.",
         "suggest": "Suggérer un marchand",
         "apply": "Devenir partenaire",
         "writeTo": "Ou écrivez à {{email}}"

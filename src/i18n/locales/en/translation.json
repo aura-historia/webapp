@@ -8438,7 +8438,7 @@
       },
       "missing": {
         "title": "Is a dealer <em>missing?</em>",
-        "text": "Not every dealer is listed yet. Tell us about one whose objects you would like to find here, or apply as a partner if it is your own business.",
+        "text": "We may not have listed every dealer yet. If you find one we don’t cover yet, feel free to suggest it to us.",
         "suggest": "Suggest a dealer",
         "apply": "Apply as a partner",
         "writeTo": "Or write to {{email}}"

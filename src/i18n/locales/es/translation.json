@@ -8438,7 +8438,7 @@
       },
       "missing": {
         "title": "¿Falta algún <em>comerciante?</em>",
-        "text": "Aún no figuran todos los comerciantes. Indíquenos uno cuyos objetos le gustaría encontrar aquí, o solicite ser socio si se trata de su propio negocio.",
+        "text": "Puede que aún no hayamos incluido a todos los comerciantes. Si encuentra alguno que todavía no cubrimos, no dude en sugerírnoslo.",
         "suggest": "Sugerir un comerciante",
         "apply": "Solicitar ser socio",
         "writeTo": "O escriba a {{email}}"

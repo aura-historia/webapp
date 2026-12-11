@@ -8438,7 +8438,7 @@
       },
       "missing": {
         "title": "Manca un <em>commerciante?</em>",
-        "text": "Non tutti i commercianti sono ancora elencati. Ci segnali quello di cui vorrebbe trovare qui gli oggetti, oppure si candidi come partner se si tratta della sua attività.",
+        "text": "Potremmo non aver ancora elencato tutti i commercianti. Se ne trova uno che non copriamo ancora, ce lo suggerisca pure.",
         "suggest": "Suggerisci un commerciante",
         "apply": "Candidati come partner",
         "writeTo": "Oppure scriva a {{email}}"
