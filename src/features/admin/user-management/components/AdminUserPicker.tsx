@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { useDebounce } from "use-debounce";
 import type { AdminUserSummary } from "@/data/internal/admin/AdminUser.ts";
 import { useAdminUsers } from "../api/useAdminUsers.ts";
-import { DEFAULT_ADMIN_USER_FILTERS } from "../lib/adminUserSearch.ts";
 import {
     EntityDescription,
     PickedEntity,
@@ -51,8 +50,9 @@ export function AdminUserPicker({
     const [focusSearch, setFocusSearch] = useState(false);
     const trimmedQuery = query.trim();
     const [debouncedQuery] = useDebounce(trimmedQuery, SEARCH_DEBOUNCE_MS);
+    // A lookup lists matches alphabetically, not by the directory's newest-first default.
     const usersQuery = useAdminUsers(
-        { ...DEFAULT_ADMIN_USER_FILTERS, query: debouncedQuery },
+        { sort: "name", order: "asc", query: debouncedQuery },
         debouncedQuery.length > 0,
     );
     const users = usersQuery.data?.pages.flatMap((page) => page.items) ?? [];

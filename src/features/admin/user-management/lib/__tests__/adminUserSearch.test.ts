@@ -48,7 +48,17 @@ describe("admin user search", () => {
         });
     });
 
-    it("defaults to name sorting and drops malformed filter values without parsing opaque IDs", () => {
+    it("defaults to the most recently created accounts first", () => {
+        expect(DEFAULT_ADMIN_USER_FILTERS).toMatchObject({ sort: "created", order: "desc" });
+        expect(validateAdminUserSearch({})).toMatchObject({ sort: "created", order: "desc" });
+        expect(mapToAdminUserSearchQuery(DEFAULT_ADMIN_USER_FILTERS)).toEqual({
+            size: 21,
+            sort: "created",
+            order: "desc",
+        });
+    });
+
+    it("drops malformed filter values without parsing opaque IDs", () => {
         const search = validateAdminUserSearch({
             userId: "usr_custom/id+part",
             sort: "score",
@@ -58,13 +68,28 @@ describe("admin user search", () => {
         });
 
         expect(search.userId).toBe("usr_custom/id+part");
-        expect(search.sort).toBe("name");
-        expect(search.order).toBe("asc");
+        expect(search.sort).toBe("created");
+        expect(search.order).toBe("desc");
         expect(search.createdFrom).toBeUndefined();
         expect(search.role).toEqual(["ADMIN"]);
-        expect(mapToAdminUserSearchQuery(DEFAULT_ADMIN_USER_FILTERS)).toEqual({
-            size: 21,
+    });
+
+    it("honours an explicit sort and direction, and reads a field without a direction as ascending", () => {
+        expect(validateAdminUserSearch({ sort: "name", order: "desc" })).toMatchObject({
             sort: "name",
+            order: "desc",
+        });
+        expect(validateAdminUserSearch({ sort: "created", order: "asc" })).toMatchObject({
+            sort: "created",
+            order: "asc",
+        });
+        // Links written before the default changed name a field alone and meant ascending.
+        expect(validateAdminUserSearch({ sort: "email" })).toMatchObject({
+            sort: "email",
+            order: "asc",
+        });
+        expect(validateAdminUserSearch({ order: "asc" })).toMatchObject({
+            sort: "created",
             order: "asc",
         });
     });
@@ -88,10 +113,10 @@ describe("admin user search", () => {
         expect(hasActiveAdminUserFilters(DEFAULT_ADMIN_USER_FILTERS)).toBe(false);
         const filtered = {
             ...DEFAULT_ADMIN_USER_FILTERS,
-            order: "desc" as const,
+            order: "asc" as const,
             tier: ["PRO" as const],
         };
         expect(hasActiveAdminUserFilters(filtered)).toBe(true);
-        expect(clearAdminUserFilters(filtered)).toEqual({ sort: "name", order: "desc" });
+        expect(clearAdminUserFilters(filtered)).toEqual({ sort: "created", order: "asc" });
     });
 });
