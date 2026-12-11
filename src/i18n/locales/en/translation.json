@@ -1115,7 +1115,7 @@
           "ORDER_CONFIRMATION": "after the order is confirmed",
           "PAYMENT": "after payment",
           "DISPATCH": "after dispatch",
-          "READY_FOR_COLLECTION": "after it is ready for collection"
+          "READY_FOR_COLLECTION": "after it is ready for pick-up"
         },
         "handling": "Dispatch within {{duration}}",
         "transit": "{{duration}} in transit",
@@ -1161,20 +1161,20 @@
         "delivers": "Delivers to you",
         "onRequest": "Delivery to you on request",
         "notToYou": "No delivery to you",
-        "notToYouCollection": "No delivery to you · collection possible",
+        "notToYouCollection": "No delivery to you · pick-up possible",
         "notDelivered": "Not delivered",
-        "notDeliveredCollection": "Collection only",
-        "collectionPossible": "Collection possible",
+        "notDeliveredCollection": "Pick-up only",
+        "collectionPossible": "Pick-up possible",
         "unclear": "Delivery to you not clear",
         "withPrice": "{{text}}, {{price}}",
-        "notToYouCollectionOnRequest": "No delivery to you · collection on request",
-        "notDeliveredCollectionOnRequest": "Not delivered · collection on request",
-        "collectionOnRequest": "Collection on request"
+        "notToYouCollectionOnRequest": "No delivery to you · pick-up on request",
+        "notDeliveredCollectionOnRequest": "Not delivered · pick-up on request",
+        "collectionOnRequest": "Pick-up on request"
       },
       "summary": {
-        "label": "Delivery and collection",
+        "label": "Delivery and pick-up",
         "delivery": "Delivery",
-        "collection": "Collection",
+        "collection": "Pick-up",
         "details": "Details",
         "notDelivered": "Not delivered",
         "to": "To {{place}}",
@@ -1197,7 +1197,7 @@
         "unclear": "Not clear"
       },
       "section": {
-        "title": "Delivery & collection"
+        "title": "Delivery & pick-up"
       },
       "chip": {
         "label": "Your search location",
@@ -1220,7 +1220,7 @@
         "askProvider": "Ask the provider before you buy.",
         "optionsLabel": "Delivery options for your search location",
         "confirmedByProvider": "Confirmed by the provider",
-        "collection": "Collection: {{collection}}",
+        "collection": "Pick-up: {{collection}}",
         "attribution": "Area matching uses data from <providerLink>{{provider}}</providerLink>",
         "noTerms": "The provider has published no delivery terms for this listing, so we can’t check delivery to your search location. Ask the provider before you buy.",
         "charge": "Charge for this listing: {{price}}"
@@ -1245,7 +1245,7 @@
         "noTerms": "No delivery terms published for this listing.",
         "prohibited": "The provider does not ship this object.",
         "unsupported": "Part of these terms uses a form we can’t show yet. See the provider’s page.",
-        "collectionLabel": "Collection",
+        "collectionLabel": "Pick-up",
         "collectionNotStated": "Not stated.",
         "collectionNotOffered": "Not offered.",
         "collectionOnRequest": "On request.",
