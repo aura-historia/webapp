@@ -59,7 +59,8 @@ describe("SearchResultCard facts line", () => {
         );
 
         const { text } = await factsLine();
-        expect(text).toContain("etwa 40 km bis zum erfassten Standort des Anbieters");
+        expect(text).toContain("40 km bis zum erfassten Standort des Anbieters");
+        expect(text).not.toContain("etwa");
         expect(text).not.toContain("Deutschland");
     });
 

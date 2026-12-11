@@ -49,11 +49,8 @@ export function ListingCardFactsLine({
                   i18n.language,
               )
             : undefined;
-    const distance =
-        evidence &&
-        (evidence.approximate
-            ? t("search.location.card.approximate", { distance: evidence.text })
-            : evidence.text);
+    // Rounded to the location's precision, without "about": the rounding says it already.
+    const distance = evidence?.text;
     const delivery = cardDeliveryFact(shipping, personalShipping, text);
     if (!distance && !delivery) return null;
 

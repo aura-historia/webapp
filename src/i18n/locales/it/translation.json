@@ -872,7 +872,6 @@
         "approximate": "Contano anche i fornitori di cui si conosce solo la via, la località o la regione, quindi le loro distanze possono variare di diversi chilometri."
       },
       "card": {
-        "approximate": "circa {{distance}}",
         "distanceOnlyLabel": "{{distance}} dal luogo registrato del fornitore"
       },
       "noResults": {

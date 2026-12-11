@@ -872,7 +872,6 @@
         "approximate": "Providers known only to the street, town or region count too, so their distances can be off by several kilometres."
       },
       "card": {
-        "approximate": "about {{distance}}",
         "distanceOnlyLabel": "{{distance}} to where the provider is recorded"
       },
       "noResults": {

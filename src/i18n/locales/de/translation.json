@@ -872,7 +872,6 @@
         "approximate": "Anbieter, von denen nur Straße, Ort oder Region bekannt sind, zählen ebenfalls; ihre Entfernungen können daher um mehrere Kilometer abweichen."
       },
       "card": {
-        "approximate": "etwa {{distance}}",
         "distanceOnlyLabel": "{{distance}} bis zum erfassten Standort des Anbieters"
       },
       "noResults": {

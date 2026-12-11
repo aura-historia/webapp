@@ -872,7 +872,6 @@
         "approximate": "También cuentan los proveedores de los que solo se conoce la calle, la localidad o la región, por lo que sus distancias pueden variar varios kilómetros."
       },
       "card": {
-        "approximate": "unos {{distance}}",
         "distanceOnlyLabel": "{{distance}} hasta donde está registrado el proveedor"
       },
       "noResults": {
