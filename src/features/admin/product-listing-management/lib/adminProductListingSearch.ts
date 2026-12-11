@@ -8,8 +8,8 @@ import { LISTING_AVAILABILITIES } from "@/data/internal/product/ProductListingDo
 type AdminProductListingSearchQuery = NonNullable<SearchAdminProductListingsData["query"]>;
 
 export const ADMIN_PRODUCT_LISTING_SORT_FIELDS = [
-    "updated",
     "created",
+    "updated",
 ] as const satisfies readonly NonNullable<AdminProductListingSearchQuery["sort"]>[];
 export const ADMIN_PRODUCT_LISTING_LIFECYCLES = [
     "ACTIVE",
@@ -44,12 +44,28 @@ export type AdminProductListingFilters = {
     readonly size?: number;
 };
 
-/** The backend default ordering; it applies whenever sort and order are not both sent. */
-export const DEFAULT_ADMIN_PRODUCT_LISTING_SORT = { sort: "updated", order: "desc" } as const;
+/**
+ * The directory's default ordering: newest listings first. `updated` moves on every pipeline write
+ * (enrichment, geography, shipping), so it mostly shows background processing, and without a
+ * source filter the backend serves it from a full scan. The API default is still `updated desc`,
+ * so this ordering is always sent explicitly rather than left to the API.
+ */
+export const DEFAULT_ADMIN_PRODUCT_LISTING_SORT = { sort: "created", order: "desc" } as const;
 
 const validSorts = new Set<string>(ADMIN_PRODUCT_LISTING_SORT_FIELDS);
 const validLifecycles = new Set<string>(ADMIN_PRODUCT_LISTING_LIFECYCLES);
 const validAvailabilities = new Set<string>(ADMIN_PRODUCT_LISTING_AVAILABILITIES);
+
+/** The ordering a directory request uses: the chosen one, or the default unless both are set. */
+export function resolveAdminProductListingSort({
+    sort,
+    order,
+}: Pick<AdminProductListingFilters, "sort" | "order">): {
+    readonly sort: AdminProductListingSortField;
+    readonly order: AdminProductListingSortOrder;
+} {
+    return sort && order ? { sort, order } : DEFAULT_ADMIN_PRODUCT_LISTING_SORT;
+}
 
 export function isWithinFilterByteLimit(value: string): boolean {
     return new TextEncoder().encode(value.trim()).length <= ADMIN_PRODUCT_LISTING_FILTER_MAX_BYTES;
@@ -128,7 +144,7 @@ export function validateAdminProductListingSearch(
             validAvailabilities,
         ),
         auction: searchString(search, "auction"),
-        // The API only honours a sort override when both values are sent.
+        // The API only honours a sort when both values are sent, so a lone one is dropped.
         ...(sort && order && { sort, order }),
         size: searchPageSize(search),
     });
@@ -178,7 +194,8 @@ export function mapToAdminProductListingSearchQuery(
         ...(filters.lifecycle && { lifecycle: filters.lifecycle }),
         ...(filters.availability && { availability: filters.availability }),
         ...(auctionId && { auctionId }),
-        ...(filters.sort && filters.order && { sort: filters.sort, order: filters.order }),
+        // Sent on every request: the API's own default would be the slow `updated` ordering.
+        ...resolveAdminProductListingSort(filters),
         size: isAdminProductListingPageSize(filters.size)
             ? filters.size
             : ADMIN_PRODUCT_LISTING_PAGE_SIZE,

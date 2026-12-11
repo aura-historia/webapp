@@ -184,7 +184,9 @@ describe("AdminProductListingsPage", () => {
         expect(row.getByText(t("adminProductListings.priceOptions.ON_REQUEST"))).toBeVisible();
         expect(row.getByText(t("adminProductListings.fields.notAsserted"))).toBeVisible();
         expect(api.searchAdminProductListings).toHaveBeenLastCalledWith(
-            expect.objectContaining({ query: { size: 25, searchAfter: "cursor-1" } }),
+            expect.objectContaining({
+                query: { sort: "created", order: "desc", size: 25, searchAfter: "cursor-1" },
+            }),
         );
         expect(screen.getByText(t("adminCommon.result.loaded", { loaded: "2" }))).toBeVisible();
         expect(screen.getByText(t("adminProductListings.list.end"))).toBeInTheDocument();
@@ -277,6 +279,22 @@ describe("AdminProductListingsPage", () => {
         expect(onFiltersChange).not.toHaveBeenCalled();
     });
 
+    it("opens newest created first and lists Newest first as the chosen order", async () => {
+        api.searchAdminProductListings.mockResolvedValue(ok({ items: [detailDto], size: 1 }));
+        renderWithClient(
+            <AdminProductListingsPage language="en" filters={{}} onFiltersChange={vi.fn()} />,
+        );
+        await screen.findByText("Walnut cabinet");
+
+        expect(api.searchAdminProductListings).toHaveBeenCalledTimes(1);
+        expect(api.searchAdminProductListings).toHaveBeenCalledWith(
+            expect.objectContaining({ query: { sort: "created", order: "desc", size: 25 } }),
+        );
+        expect(screen.getByRole("combobox", { name: t("adminCommon.sort") })).toHaveTextContent(
+            t("adminProductListings.sort.created_desc"),
+        );
+    });
+
     it("sorts and shows active filters as chips", async () => {
         api.searchAdminProductListings.mockResolvedValue(ok({ items: [detailDto], size: 1 }));
         const user = userEvent.setup();
@@ -293,12 +311,12 @@ describe("AdminProductListingsPage", () => {
         await chooseSelectOption(
             user,
             screen.getByRole("combobox", { name: t("adminCommon.sort") }),
-            t("adminProductListings.sort.created_desc"),
+            t("adminProductListings.sort.updated_desc"),
         );
         expect(onFiltersChange).toHaveBeenLastCalledWith({
             availability: "SOLD_OUT",
             auctionId: "auc_01",
-            sort: "created",
+            sort: "updated",
             order: "desc",
         });
 
@@ -315,6 +333,29 @@ describe("AdminProductListingsPage", () => {
             availability: "SOLD_OUT",
             auctionId: undefined,
         });
+    });
+
+    it("keeps Updated selectable and returns to the default without leaving a sort in the URL", async () => {
+        api.searchAdminProductListings.mockResolvedValue(ok({ items: [detailDto], size: 1 }));
+        const user = userEvent.setup();
+        const onFiltersChange = vi.fn();
+        renderWithClient(
+            <AdminProductListingsPage
+                language="en"
+                filters={{ sort: "updated", order: "desc" }}
+                onFiltersChange={onFiltersChange}
+            />,
+        );
+        await screen.findByText("Walnut cabinet");
+
+        expect(api.searchAdminProductListings).toHaveBeenCalledWith(
+            expect.objectContaining({ query: { sort: "updated", order: "desc", size: 25 } }),
+        );
+        const sort = screen.getByRole("combobox", { name: t("adminCommon.sort") });
+        expect(sort).toHaveTextContent(t("adminProductListings.sort.updated_desc"));
+
+        await chooseSelectOption(user, sort, t("adminProductListings.sort.created_desc"));
+        expect(onFiltersChange).toHaveBeenLastCalledWith({ sort: undefined, order: undefined });
     });
 
     it("offers to reset filters when nothing matches", async () => {
