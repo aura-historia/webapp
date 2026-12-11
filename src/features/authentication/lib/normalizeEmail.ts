@@ -3,13 +3,15 @@
  * zero-width space, word joiner, byte order mark and soft hyphen. Left in, they make an
  * address that looks right fail validation or reach Cognito as a different username.
  */
-const INVISIBLE_CHARACTERS = /\u200B|\u2060|\uFEFF|\u00AD/g;
+const INVISIBLE_CHARACTERS = /[\u200B\u2060\uFEFF\u00AD]/g;
 
 /**
  * Zero-width non-joiner and joiner. Invisible too, but part of some valid international
  * domains (Persian, Indic scripts), so they are removed only where they cannot belong: the
  * local part, which must be ASCII anyway, and an otherwise ASCII domain. In an international
  * domain the host parser keeps a valid one and refuses a stray one, as the backend does.
+ * An alternation, not a character class: a joiner in a class reads as joining its neighbours
+ * (Biome `noMisleadingCharacterClass`).
  */
 const JOINERS = /\u200C|\u200D/g;
 
