@@ -9,6 +9,7 @@ import {
     loadCountryNames,
     loadPlaceSlugs,
     loadSubdivisionNames,
+    loadSubdivisionParents,
     placeLanguage,
 } from "@/data/internal/geography/PlaceReference.ts";
 
@@ -18,6 +19,12 @@ export type Place<Code extends string> = {
     readonly name: string;
     readonly slug: string;
 };
+
+/**
+ * A subdivision with its name and slug, and the subdivision ISO 3166-2 places it in (`FR-75C`,
+ * Paris, lies in `FR-IDF`, Île-de-France); a top-level subdivision has no `parent`.
+ */
+export type SubdivisionPlace = Place<SubdivisionCode> & { readonly parent?: SubdivisionCode };
 
 /** Generated tables change only with a deployment. */
 const FOREVER = { staleTime: Number.POSITIVE_INFINITY, gcTime: Number.POSITIVE_INFINITY };
@@ -61,20 +68,27 @@ export function countryPlacesQueryOptions(language: string) {
     });
 }
 
-/** The subdivisions of `country` with their names and slugs in `language`, in code order. */
+/**
+ * The subdivisions of `country` with their names, slugs and parents in `language`, in code order.
+ */
 export function subdivisionPlacesQueryOptions(language: string, country: CountryCode) {
     return queryOptions({
         queryKey: placeQueryKeys.subdivisions(language, country),
-        queryFn: async (): Promise<readonly Place<SubdivisionCode>[]> => {
-            const [slugs, names] = await Promise.all([
+        queryFn: async (): Promise<readonly SubdivisionPlace[]> => {
+            const [slugs, names, parents] = await Promise.all([
                 loadPlaceSlugs(language),
                 loadSubdivisionNames(language),
+                loadSubdivisionParents(),
             ]);
-            return listSubdivisionCodes(country).map((code) => ({
-                code,
-                name: names[code] ?? code,
-                slug: slugs.subdivisionSlug(code),
-            }));
+            return listSubdivisionCodes(country).map((code) => {
+                const parent = parents[code];
+                return {
+                    code,
+                    name: names[code] ?? code,
+                    slug: slugs.subdivisionSlug(code),
+                    ...(parent && { parent }),
+                };
+            });
         },
         ...FOREVER,
     });

@@ -1144,6 +1144,25 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
   `subdivisionNamesQueryOptions(language, codes)` holds the names of just the given regions, for a
   page that shows a few in its first paint, so SSR dehydrates only those. A
   new CLDR or ISO release can change slugs; treat that as a URL change.
+- **Place locatives:** a sentence that puts a place after a preposition ("Dealers in Bavaria")
+  uses `loadPlaceLocative(language, code, name)` (`src/data/internal/geography/PlaceLocative.ts`),
+  which returns the preposition with any article and the name as it stands after it (`in der ` +
+  `Schweiz`, `aux ` + `Pays-Bas`, `in den ` + `Vereinigten Staaten`). The tables in
+  `src/data/internal/geography/locatives/locatives.<language>.ts` are hand-curated, not generated:
+  each language's rule (`locativeRule`, e.g. French "en" before feminine names and vowels, "au"
+  before masculine ones) and `LOCATIVES`, the places the rule gets wrong, written `prefix|name`.
+  Every country and the top-level regions of the countries with dealers or estimates (AT, CH, DE,
+  ES, FR, GB, IT, NL, plus nested places with dealers such as Paris) were checked in all five
+  languages; other regions follow the rule, which can miss an article. When a country gains
+  dealers, check its regions' phrases (`PlaceLocative.test.ts` lists samples) and add exceptions.
+  Like the slug tables, they are loaded per language and read no `Intl` data.
+- **Place hierarchy:** `subdivisionParents.gen.ts` maps each subdivision that ISO 3166-2 places
+  inside another to that subdivision (`FR-75C` Paris → `FR-IDF` Île-de-France, at most two levels
+  deep in `iso-codes-4.20.1`); top-level subdivisions have no entry. The generator fails on a
+  parent of another country, an unknown code or a cycle. `subdivisionPlacesQueryOptions` gives
+  each subdivision its `parent` (`SubdivisionPlace`), so place pages nest their URLs
+  (`/fr/providers/france/ile-de-france/paris`) and add a nested region's counts to the regions it
+  lies in.
 - **Country outlines:** the coverage map draws countries from
   `src/data/internal/geography/reference/countryShapes.gen.ts`, one SVG path per ISO 3166-1
   alpha-2 code, read through `WORLD_COUNTRY_SHAPES` (`CountryShapes.ts`). `node
@@ -1269,6 +1288,11 @@ layer ([#1474](https://github.com/aura-historia/webapp/issues/1474)).
   Both requests are anonymous, also for signed-in visitors (the list passes `security: []`, since
   the generated operation would attach the bearer and so make the response private), and are
   edge-cached for five minutes, which is their `staleTime`.
+- **Subdivision filter:** `subdivision` matches the source's own subdivision exactly, never the
+  subdivisions ISO nests in it: `subdivision=FR-IDF` leaves out sources located in `FR-75C`
+  (Paris). The coverage counts each source once, in its own subdivision, likewise. Place pages
+  therefore add nested regions' counts to their region themselves (`buildPlaceDirectory`) and list
+  a region's own sources only, with its nested places linked above the list.
 
 ### Shipping
 

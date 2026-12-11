@@ -40,3 +40,31 @@ export function generateHreflangLinks(path: string): HreflangLink[] {
         },
     ];
 }
+
+/**
+ * Like `generateHreflangLinks`, for a page whose path differs by language, such as a place page
+ * with localised slugs (`/de/providers/deutschland`, `/en/providers/germany`). `pathByLanguage`
+ * holds each supported language's path without its language prefix; a language it leaves out gets
+ * no link.
+ */
+export function generateLocalizedHreflangLinks(
+    pathByLanguage: Readonly<Record<string, string>>,
+): HreflangLink[] {
+    const baseUrl = (env.VITE_APP_URL ?? "https://aura-historia.com").replace(/\/$/, "");
+    const link = (hrefLang: string, language: string): HreflangLink[] => {
+        const path = pathByLanguage[language];
+        return path === undefined
+            ? []
+            : [
+                  {
+                      rel: "alternate",
+                      hrefLang,
+                      href: `${baseUrl}${localizePathname(path, language)}`,
+                  },
+              ];
+    };
+    return [
+        ...SUPPORTED_LANGUAGES.flatMap(({ code }) => link(code, code)),
+        ...link("x-default", DEFAULT_LANGUAGE),
+    ];
+}

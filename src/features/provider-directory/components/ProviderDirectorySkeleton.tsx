@@ -28,3 +28,30 @@ export function ProviderDirectorySkeleton() {
         </div>
     );
 }
+
+/**
+ * A place page while a client navigation loads it (Redesign, "Provider directory · States" 09):
+ * the header and the list, without the map, which only the directory's front page has.
+ */
+export function ProviderPlaceSkeleton() {
+    const { t } = useTranslation();
+    return (
+        <div aria-busy="true" className="bg-surface text-ink">
+            <output className="sr-only">{t("common.loading")}</output>
+            <div className={cn(PAGE_COLUMN_CLASS, "flex flex-col gap-8 pt-9 pb-24 sm:pt-12")}>
+                <Skeleton className="h-4 w-48 rounded-xs" />
+                <div className="flex flex-col gap-4">
+                    <Skeleton className="h-3 w-40 rounded-xs" />
+                    <Skeleton className="h-12 w-full max-w-xl rounded-xs" />
+                    <Skeleton className="h-4 w-full max-w-lg rounded-xs" />
+                </div>
+                <div className="grid grid-cols-2 gap-x-6 gap-y-4 lg:grid-cols-4">
+                    <Skeleton className="h-4.5 rounded-xs" />
+                    <Skeleton className="h-4.5 rounded-xs" />
+                    <Skeleton className="h-4.5 rounded-xs" />
+                    <Skeleton className="h-4.5 rounded-xs" />
+                </div>
+            </div>
+        </div>
+    );
+}

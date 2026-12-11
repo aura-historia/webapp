@@ -47,6 +47,20 @@ describe("place queries", () => {
         });
     });
 
+    it("name the subdivision a nested subdivision lies in", async () => {
+        const subdivisions = await queryClient.fetchQuery(
+            subdivisionPlacesQueryOptions("fr", "FR" as CountryCode),
+        );
+
+        expect(subdivisions.find((place) => place.code === "FR-75C")).toEqual({
+            code: "FR-75C",
+            name: "Paris",
+            slug: "paris",
+            parent: "FR-IDF",
+        });
+        expect(subdivisions.find((place) => place.code === "FR-IDF")?.parent).toBeUndefined();
+    });
+
     it("key by the language whose tables serve the page", () => {
         expect(placeQueryKeys.countries("de-AT")).toEqual(placeQueryKeys.countries("de"));
         expect(placeQueryKeys.subdivisions("pt", DE)).toEqual([

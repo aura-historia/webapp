@@ -154,6 +154,12 @@
     },
     "partnerLocations": {
       "title": "Sus ubicaciones | Aura Historia"
+    },
+    "providerPlace": {
+      "title": "Anticuarios y comerciantes de arte {{place}} | Aura Historia",
+      "description_one": "Anticuarios y comerciantes de arte {{place}}: el comerciante cuyo catálogo en línea sigue Aura Historia, con una página de sus objetos.",
+      "description_other": "Anticuarios y comerciantes de arte {{place}}: los {{value}} comerciantes cuyo catálogo en línea sigue Aura Historia, de la A a la Z, cada uno con una página de sus objetos.",
+      "descriptionFallback": "Anticuarios y comerciantes de arte {{place}}, de la A a la Z, cada uno con una página de los objetos que Aura Historia encontró en su sitio web."
     }
   },
   "validation": {
@@ -8432,7 +8438,7 @@
       },
       "missing": {
         "title": "¿Falta algún <em>comerciante?</em>",
-        "text": "Aún no figuran todos los comerciantes. Indíquenos uno cuyos objetos le gustaría encontrar aquí, o solicite ser socio si se trata de su propio negocio.",
+        "text": "Puede que aún no hayamos incluido a todos los comerciantes. Si encuentra alguno que todavía no cubrimos, no dude en sugerírnoslo.",
         "suggest": "Sugerir un comerciante",
         "apply": "Solicitar ser socio",
         "writeTo": "O escriba a {{email}}"
@@ -8440,6 +8446,56 @@
       "suggestion": {
         "subject": "Sugerencia de comerciante",
         "body": "Nombre del comerciante: {{name}}\nSitio web: \nPaís: {{country}}"
+      }
+    },
+    "place": {
+      "eyebrow": "Directorio de proveedores · {{place}}",
+      "regionsCount_one": "{{value}} región",
+      "regionsCount_other": "{{value}} regiones",
+      "figures": {
+        "regions": "Regiones"
+      },
+      "share": "Alrededor del {{value}} % de los comerciantes que estimamos elegibles {{place}}.",
+      "shareFull": "Seguimos al menos tantos comerciantes {{place}} como estimamos elegibles.",
+      "howWeEstimate": "Cómo estimamos",
+      "subPlaces": {
+        "title": "Comerciantes por <em>región.</em>",
+        "listLabel": "Regiones",
+        "rowLabel": "{{place}}: {{dealers}}",
+        "unknown": "Región aún desconocida"
+      },
+      "others": {
+        "countries": "Comerciantes de otros países",
+        "regions": "Otras regiones",
+        "allCountries": "Todos los países"
+      },
+      "note": "Cifras a fecha de {{date}}. Se cuentan los comerciantes que sigue Aura Historia, también los que ahora no tienen objetos en línea. Cada uno cuenta una vez, en el lugar más preciso que da su ubicación.",
+      "estimateNote": "El número de comerciantes elegibles es una estimación propia de Aura Historia: cuántos comerciantes del país venden en línea objetos que podríamos seguir.",
+      "title": "Comerciantes {{prefix}}<em>{{name}}.</em>",
+      "lead": {
+        "withRegions": "Aura Historia sigue el catálogo en línea de {{dealers}} {{place}}, repartidos en {{regions}}.",
+        "dealers": "Aura Historia sigue el catálogo en línea de {{dealers}} {{place}}.",
+        "fallback": "Todos los comerciantes {{place}} cuyo catálogo en línea sigue Aura Historia, de la A a la Z."
+      },
+      "list": {
+        "title": "Todos los comerciantes {{prefix}}<em>{{name}}.</em>",
+        "intro": "De la A a la Z. La página de cada comerciante muestra los objetos que encontramos en su sitio web.",
+        "introNested": "De la A a la Z. Los comerciantes situados en uno de los lugares de arriba figuran en la página de ese lugar.",
+        "nameLabel": "Buscar un comerciante {{place}}"
+      },
+      "noMatch": {
+        "textPlace": "Aún no figura ningún comerciante {{place}}.",
+        "textNamePlace": "Ningún comerciante {{place}} tiene «{{query}}» en su nombre. Puede que aún no figure."
+      },
+      "missing": {
+        "title": "¿Falta algún comerciante <em>{{place}}?</em>"
+      },
+      "empty": {
+        "title": "Ningún comerciante {{place}}, <em>por ahora.</em>",
+        "text": "Aura Historia aún no incluye ningún comerciante {{place}}. Si conoce alguno cuyos objetos le gustaría encontrar aquí, díganoslo. Los comerciantes también pueden solicitar ser socios.",
+        "countries_one": "Ver el {{value}} país que cubrimos",
+        "countries_other": "Ver los {{value}} países que cubrimos",
+        "countriesFallback": "Ver los países que cubrimos"
       }
     }
   }

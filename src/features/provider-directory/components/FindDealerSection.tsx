@@ -10,7 +10,11 @@ import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Field, Input, inputVariants, useFieldControl } from "@/components/ui/field.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
-import { type CountryCode, parseCountryCode } from "@/data/internal/geography/GeographicCodes.ts";
+import {
+    type CountryCode,
+    parseCountryCode,
+    type SubdivisionCode,
+} from "@/data/internal/geography/GeographicCodes.ts";
 import type { ListingSourceCoverage } from "@/data/internal/shop/ListingSourceCoverage.ts";
 import type { PublicListingSource } from "@/data/internal/shop/PublicListingSource.ts";
 import { type Place, subdivisionNamesQueryOptions } from "@/features/geography/api/placeQueries.ts";
@@ -38,9 +42,30 @@ const GRID_CLASS = "grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-10 lg:g
 
 const SKELETON_KEYS = ["a", "b", "c", "d", "e", "f"] as const;
 
+/**
+ * The one place a list is fixed to, on a place page: no country select, and the place named where
+ * the directory would name the chosen country.
+ */
+export type DealerListScope = {
+    readonly country: CountryCode;
+    /** The region the list is fixed to; the API matches it exactly, never its nested places. */
+    readonly subdivision?: SubdivisionCode;
+    /** The place in context ("Bavaria, Germany"), for the suggestion's subject. */
+    readonly label: string;
+    /** The place after its preposition ("in Bavaria"), for the heading, field and no-match text. */
+    readonly locative: string;
+    /** The heading's preposition and place, the place set in italics ("All dealers in *Bavaria.*"). */
+    readonly title: { readonly prefix: string; readonly name: string };
+    /** Whether places nested in this one, listed above the list, have dealers of their own. */
+    readonly nested?: boolean;
+};
+
 type FindDealerSectionProps = {
     readonly search: ProviderDirectorySearch;
-    readonly coverage: ListingSourceCoverage | undefined;
+    /** The snapshot the country select offers its countries from; unused with a `scope`. */
+    readonly coverage?: ListingSourceCoverage;
+    /** Fixes the list to one place (a place page); without it the directory's country select. */
+    readonly scope?: DealerListScope;
     readonly places: ReadonlyMap<CountryCode, Place<CountryCode>>;
     /** Applies a new name or country; the list then starts from its first page again. */
     readonly onSearchChange: (change: Pick<ProviderDirectorySearch, "q" | "country">) => void;
@@ -74,16 +99,18 @@ function useLocationLabel(
  * name search over the monitored dealers with the country select, the provider cards with their
  * location, and "Show more dealers", a real link to the next page (`?after=`) that crawlers
  * follow and that, clicked, adds the next page in place. A GET form, so the search also works
- * before the page has hydrated.
+ * before the page has hydrated. With a `scope` it is a place page's A–Z list ("Provider
+ * directory · Country page"): the same search and cards, fixed to that place.
  */
 export function FindDealerSection({
     search,
     coverage,
+    scope,
     places,
     onSearchChange,
 }: FindDealerSectionProps) {
     const { t, i18n } = useTranslation();
-    const filters = providerDirectoryFilters(search);
+    const filters = providerDirectoryFilters(search, scope);
     const list = useProviderDirectoryList(filters, search.after);
     const sources = useMemo(
         () => list.data?.pages.flatMap((page) => page.sources) ?? [],
@@ -94,10 +121,8 @@ export function FindDealerSection({
     // Data kept from the previous name or country only stands in until the new answer arrives.
     const settled = list.data !== undefined && !list.isPlaceholderData;
     const locationOf = useLocationLabel(sources, places);
-    const options = dealerCountryOptions(coverage, places, search.country);
-    const countryName = search.country
-        ? (places.get(search.country)?.name ?? search.country)
-        : undefined;
+    const options = scope ? [] : dealerCountryOptions(coverage, places, search.country);
+    const countryName = narrowedPlaceName(search, scope, places);
 
     const nameInput = useRef<HTMLInputElement>(null);
     const cards = useRef<HTMLUListElement>(null);
@@ -167,16 +192,16 @@ export function FindDealerSection({
             <div className="flex flex-col gap-2">
                 <h2
                     id={FIND_DEALER_HEADING_ID}
-                    tabIndex={-1}
-                    className="font-serif text-title-md font-normal outline-none sm:text-title-lg [&_em]:italic"
+                    className="font-serif text-title-md font-normal sm:text-title-lg [&_em]:italic"
                 >
                     <Trans
-                        i18nKey="providerDirectory.page.find.title"
+                        i18nKey={headingKeys(scope).title}
+                        values={scope?.title}
                         components={HEADLINE_COMPONENTS}
                     />
                 </h2>
-                <p className="text-body-sm text-ink-secondary max-sm:hidden">
-                    {t("providerDirectory.page.find.intro")}
+                <p className={cn("text-body-sm text-ink-secondary", !scope && "max-sm:hidden")}>
+                    {t(headingKeys(scope).intro)}
                 </p>
             </div>
 
@@ -188,8 +213,12 @@ export function FindDealerSection({
                 className="flex flex-wrap items-end gap-3"
             >
                 <Field
-                    label={t("providerDirectory.page.find.nameLabel")}
-                    className="flex-[1_1_360px]"
+                    label={
+                        scope
+                            ? t("providerDirectory.place.list.nameLabel", { place: scope.locative })
+                            : t("providerDirectory.page.find.nameLabel")
+                    }
+                    className={cn("flex-[1_1_360px]", scope && "sm:max-w-[480px]")}
                 >
                     <span className="relative flex items-center">
                         <Search
@@ -216,16 +245,18 @@ export function FindDealerSection({
                         />
                     </span>
                 </Field>
-                <Field
-                    label={t("providerDirectory.page.find.countryLabel")}
-                    className="flex-[1_1_100%] sm:flex-[0_1_260px]"
-                >
-                    <CountrySelect
-                        value={search.country}
-                        options={options}
-                        onChange={(country) => onSearchChange({ country })}
-                    />
-                </Field>
+                {!scope && (
+                    <Field
+                        label={t("providerDirectory.page.find.countryLabel")}
+                        className="flex-[1_1_100%] sm:flex-[0_1_260px]"
+                    >
+                        <CountrySelect
+                            value={search.country}
+                            options={options}
+                            onChange={(country) => onSearchChange({ country })}
+                        />
+                    </Field>
+                )}
             </form>
 
             <output className="sr-only">
@@ -263,9 +294,7 @@ export function FindDealerSection({
                         // the same search from its first dealer.
                         <Button asChild variant="link">
                             <Link
-                                to="/$lng/providers"
-                                from="/$lng"
-                                params={true}
+                                to="."
                                 search={{
                                     ...(search.q && { q: search.q }),
                                     ...(search.country && { country: search.country }),
@@ -287,7 +316,7 @@ export function FindDealerSection({
                             components={HEADLINE_COMPONENTS}
                         />
                     }
-                    description={noMatchText(t, search.q, countryName)}
+                    description={noMatchText(t, search.q, countryName, scope)}
                     className="rounded-panel bg-surface shadow-ring sm:py-16"
                 >
                     <Button asChild variant="primary">
@@ -326,9 +355,7 @@ export function FindDealerSection({
                         </p>
                     )}
                     <Link
-                        to="/$lng/providers"
-                        from="/$lng"
-                        params={true}
+                        to="."
                         search={{ ...search, after: nextAfter }}
                         resetScroll={false}
                         onClick={(event) => void showMore(event)}
@@ -346,8 +373,47 @@ export function FindDealerSection({
     );
 }
 
-/** Why nothing is listed: the name searched for, the country chosen, both or neither. */
-function noMatchText(t: TFunction, query: string | undefined, country: string | undefined) {
+/** The place the list is narrowed to, for the no-match text and the suggestion's subject. */
+function narrowedPlaceName(
+    search: ProviderDirectorySearch,
+    scope: DealerListScope | undefined,
+    places: ReadonlyMap<CountryCode, Place<CountryCode>>,
+): string | undefined {
+    if (scope) return scope.label;
+    if (!search.country) return undefined;
+    return places.get(search.country)?.name ?? search.country;
+}
+
+/** The section's heading and intro: "Find a dealer" on the directory, the A–Z list on a place. */
+function headingKeys(scope: DealerListScope | undefined) {
+    if (!scope) {
+        return {
+            title: "providerDirectory.page.find.title",
+            intro: "providerDirectory.page.find.intro",
+        } as const;
+    }
+    return {
+        title: "providerDirectory.place.list.title",
+        intro: scope.nested
+            ? "providerDirectory.place.list.introNested"
+            : "providerDirectory.place.list.intro",
+    } as const;
+}
+
+/**
+ * Why nothing is listed: the name searched for, the country chosen (or the page's place), both or
+ * neither.
+ */
+function noMatchText(
+    t: TFunction,
+    query: string | undefined,
+    country: string | undefined,
+    scope: DealerListScope | undefined,
+) {
+    if (scope && query) {
+        return t("providerDirectory.place.noMatch.textNamePlace", { query, place: scope.locative });
+    }
+    if (scope) return t("providerDirectory.place.noMatch.textPlace", { place: scope.locative });
     if (query && country) {
         return t("providerDirectory.page.find.noMatch.textNameCountry", { query, country });
     }

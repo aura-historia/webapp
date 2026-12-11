@@ -8,6 +8,7 @@ import type {
     PublicListingSourceSearchCollectionData,
 } from "@/client";
 import { client } from "@/client/client.gen.ts";
+import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import { DEALER_SEARCH_DEBOUNCE_MS } from "@/features/provider-directory/components/FindDealerSection.tsx";
 import type { ProviderDirectorySearch } from "@/features/provider-directory/lib/providerDirectorySearch.ts";
 import { ProviderDirectoryPage, providerCountryHref } from "../ProviderDirectoryPage.tsx";
@@ -176,7 +177,7 @@ describe("ProviderDirectoryPage", () => {
         expect(screen.getByText(/Zahlen vom 8\. Dez\. 2026/)).toBeInTheDocument();
     });
 
-    it("lists the countries with dealers, most first, linking to their dealers", async () => {
+    it("lists the countries with dealers, most first, linking to their pages", async () => {
         respond({ list: () => json(page([], 0)) });
         renderPage();
 
@@ -190,14 +191,13 @@ describe("ProviderDirectoryPage", () => {
             expect.stringMatching(/^Schweiz.*ca\. 40 geschätzt.*56/),
             expect.stringMatching(/^Japan.*Keine Schätzung.*47/),
         ]);
-        expect(rows[0]).toHaveAttribute("href", "/de/providers?country=DE#find-dealer");
+        expect(rows[0]).toHaveAttribute("href", "/de/providers/deutschland");
         expect(rows[0]).toHaveAccessibleName("Deutschland: 200 Händler von geschätzt rund 1.000");
         expect(rows[3]).toHaveAccessibleName("Japan: 47 Händler, noch ohne Schätzung");
         expect(rows[3].querySelector("[data-swatch]")).toHaveAttribute("data-swatch", "noEstimate");
 
         fireEvent.click(rows[1]);
-        expect(navigate).toHaveBeenCalledWith({ href: "/de/providers?country=FR#find-dealer" });
-        expect(screen.getByRole("heading", { name: "Einen Händler finden." })).toHaveFocus();
+        expect(navigate).toHaveBeenCalledWith({ href: "/de/providers/frankreich" });
     });
 
     it("shows the monitored dealers with their location and a crawlable next page", async () => {
@@ -228,7 +228,7 @@ describe("ProviderDirectoryPage", () => {
         expect(first.searchParams.getAll("type")).toEqual(["DEALER"]);
 
         const more = screen.getByRole("link", { name: "Weitere Händler anzeigen" });
-        expect(more).toHaveAttribute("href", "/$lng/providers?after=cursor-2");
+        expect(more).toHaveAttribute("href", ".?after=cursor-2");
         fireEvent.click(more);
 
         expect(await screen.findByText("Zeitlos")).toBeInTheDocument();
@@ -284,7 +284,7 @@ describe("ProviderDirectoryPage", () => {
         const alert = await screen.findByRole("alert");
         expect(
             within(alert).getByRole("link", { name: "Die ersten Händler anzeigen" }),
-        ).toHaveAttribute("href", "/$lng/providers?q=Antik");
+        ).toHaveAttribute("href", ".?q=Antik");
         // A 4xx is not retried: one request only.
         expect(listRequests()).toHaveLength(1);
     });
@@ -457,9 +457,13 @@ describe("ProviderDirectoryPage", () => {
 });
 
 describe("providerCountryHref", () => {
-    it("leads to the country's dealers in Find a dealer", () => {
-        expect(providerCountryHref("en", "US" as never)).toBe(
-            "/en/providers?country=US#find-dealer",
-        );
+    it("leads to the country's page, by its slug in the page language", () => {
+        expect(
+            providerCountryHref("en", {
+                code: "US" as CountryCode,
+                name: "United States",
+                slug: "united-states",
+            }),
+        ).toBe("/en/providers/united-states");
     });
 });

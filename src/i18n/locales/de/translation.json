@@ -154,6 +154,12 @@
     },
     "partnerLocations": {
       "title": "Ihre Standorte | Aura Historia"
+    },
+    "providerPlace": {
+      "title": "Kunst- und Antiquitätenhändler {{place}} | Aura Historia",
+      "description_one": "Kunst- und Antiquitätenhändler {{place}}: {{value}} Händler, dessen Online-Angebot Aura Historia erfasst, mit einer Seite seiner Objekte.",
+      "description_other": "Kunst- und Antiquitätenhändler {{place}}: {{value}} Händler, deren Online-Angebot Aura Historia erfasst, von A bis Z, jeder mit einer Seite seiner Objekte.",
+      "descriptionFallback": "Kunst- und Antiquitätenhändler {{place}}, von A bis Z, jeder mit einer Seite der Objekte, die Aura Historia auf seiner Website gefunden hat."
     }
   },
   "validation": {
@@ -8432,7 +8438,7 @@
       },
       "missing": {
         "title": "Fehlt ein <em>Händler?</em>",
-        "text": "Noch ist nicht jeder Händler gelistet. Nennen Sie uns einen, dessen Objekte Sie hier finden möchten, oder bewerben Sie sich als Partner, wenn es Ihr eigenes Geschäft ist.",
+        "text": "Wir haben möglicherweise noch nicht alle Händler gelistet. Falls Sie einen finden, den wir noch nicht unterstützen, schlagen Sie uns diesen gerne vor.",
         "suggest": "Händler vorschlagen",
         "apply": "Als Partner bewerben",
         "writeTo": "Oder schreiben Sie an {{email}}"
@@ -8440,6 +8446,56 @@
       "suggestion": {
         "subject": "Händlervorschlag",
         "body": "Name des Händlers: {{name}}\nWebsite: \nLand: {{country}}"
+      }
+    },
+    "place": {
+      "eyebrow": "Anbieterverzeichnis · {{place}}",
+      "regionsCount_one": "{{value}} Region",
+      "regionsCount_other": "{{value}} Regionen",
+      "figures": {
+        "regions": "Regionen"
+      },
+      "share": "Etwa {{value}} % der Händler, die wir {{place}} als infrage kommend schätzen.",
+      "shareFull": "Wir erfassen {{place}} mindestens so viele Händler, wie wir als infrage kommend schätzen.",
+      "howWeEstimate": "So schätzen wir",
+      "subPlaces": {
+        "title": "Händler nach <em>Region.</em>",
+        "listLabel": "Regionen",
+        "rowLabel": "{{place}}: {{dealers}}",
+        "unknown": "Region noch nicht bekannt"
+      },
+      "others": {
+        "countries": "Händler in anderen Ländern",
+        "regions": "Weitere Regionen",
+        "allCountries": "Alle Länder"
+      },
+      "note": "Zahlen vom {{date}}. Gezählt sind die Händler, die Aura Historia erfasst, auch solche, die gerade keine Objekte online haben. Jeder zählt einmal, am genauesten Ort, den sein Standort angibt.",
+      "estimateNote": "Die Zahl der infrage kommenden Händler ist eine eigene Schätzung von Aura Historia: wie viele Händler im Land Objekte online anbieten, die wir erfassen könnten.",
+      "title": "Händler {{prefix}}<em>{{name}}.</em>",
+      "lead": {
+        "withRegions": "Aura Historia erfasst das Online-Angebot von {{dealers}} {{place}}, verteilt auf {{regions}}.",
+        "dealers": "Aura Historia erfasst das Online-Angebot von {{dealers}} {{place}}.",
+        "fallback": "Alle Händler {{place}}, deren Online-Angebot Aura Historia erfasst, von A bis Z."
+      },
+      "list": {
+        "title": "Alle Händler {{prefix}}<em>{{name}}.</em>",
+        "intro": "Von A bis Z. Die Seite jedes Händlers zeigt die Objekte, die wir auf seiner Website gefunden haben.",
+        "introNested": "Von A bis Z. Händler, die in einem der Orte oben ansässig sind, stehen auf der Seite dieses Ortes.",
+        "nameLabel": "Einen Händler {{place}} finden"
+      },
+      "noMatch": {
+        "textPlace": "Noch ist kein Händler {{place}} gelistet.",
+        "textNamePlace": "Kein Händler {{place}} hat „{{query}}“ im Namen. Vielleicht ist er noch nicht gelistet."
+      },
+      "missing": {
+        "title": "Fehlt ein Händler <em>{{place}}?</em>"
+      },
+      "empty": {
+        "title": "Noch keine Händler {{place}} <em>gelistet.</em>",
+        "text": "Aura Historia listet bisher keinen Händler {{place}}. Wenn Sie einen kennen, dessen Objekte Sie hier finden möchten, sagen Sie es uns. Händler können sich auch als Partner bewerben.",
+        "countries_one": "Das {{value}} Land ansehen, das wir abdecken",
+        "countries_other": "Die {{value}} Länder ansehen, die wir abdecken",
+        "countriesFallback": "Die Länder ansehen, die wir abdecken"
       }
     }
   }

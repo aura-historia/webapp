@@ -154,6 +154,12 @@
     },
     "partnerLocations": {
       "title": "Your locations | Aura Historia"
+    },
+    "providerPlace": {
+      "title": "Art and antique dealers {{place}} | Aura Historia",
+      "description_one": "Art and antique dealers {{place}}: the {{value}} dealer whose online stock Aura Historia monitors, with a page of its objects.",
+      "description_other": "Art and antique dealers {{place}}: the {{value}} dealers whose online stock Aura Historia monitors, from A to Z, each with a page of its objects.",
+      "descriptionFallback": "Art and antique dealers {{place}}, from A to Z, each with a page of the objects Aura Historia found on its website."
     }
   },
   "validation": {
@@ -8432,7 +8438,7 @@
       },
       "missing": {
         "title": "Is a dealer <em>missing?</em>",
-        "text": "Not every dealer is listed yet. Tell us about one whose objects you would like to find here, or apply as a partner if it is your own business.",
+        "text": "We may not have listed every dealer yet. If you find one we don’t cover yet, feel free to suggest it to us.",
         "suggest": "Suggest a dealer",
         "apply": "Apply as a partner",
         "writeTo": "Or write to {{email}}"
@@ -8440,6 +8446,56 @@
       "suggestion": {
         "subject": "Dealer suggestion",
         "body": "Dealer name: {{name}}\nWebsite: \nCountry: {{country}}"
+      }
+    },
+    "place": {
+      "eyebrow": "Provider directory · {{place}}",
+      "regionsCount_one": "{{value}} region",
+      "regionsCount_other": "{{value}} regions",
+      "figures": {
+        "regions": "Regions"
+      },
+      "share": "About {{value}}% of the dealers we estimate are eligible {{place}}.",
+      "shareFull": "We monitor at least as many dealers {{place}} as we estimate are eligible.",
+      "howWeEstimate": "How we estimate",
+      "subPlaces": {
+        "title": "Dealers by <em>region.</em>",
+        "listLabel": "Regions",
+        "rowLabel": "{{place}}: {{dealers}}",
+        "unknown": "Region not known yet"
+      },
+      "others": {
+        "countries": "Dealers in other countries",
+        "regions": "Other regions",
+        "allCountries": "All countries"
+      },
+      "note": "Figures as of {{date}}. Counted are the dealers Aura Historia monitors, including those with no objects online right now. Each counts once, in the most precise place its location gives.",
+      "estimateNote": "The estimate of eligible dealers is Aura Historia’s own estimate of how many dealers in the country sell objects online that we could monitor.",
+      "title": "Dealers {{prefix}}<em>{{name}}.</em>",
+      "lead": {
+        "withRegions": "Aura Historia monitors the online stock of {{dealers}} {{place}}, across {{regions}}.",
+        "dealers": "Aura Historia monitors the online stock of {{dealers}} {{place}}.",
+        "fallback": "Every dealer {{place}} whose online stock Aura Historia monitors, from A to Z."
+      },
+      "list": {
+        "title": "All dealers {{prefix}}<em>{{name}}.</em>",
+        "intro": "A to Z. Each dealer’s page shows the objects we found on its website.",
+        "introNested": "A to Z. Dealers located in one of the places above are listed on that place’s page.",
+        "nameLabel": "Find a dealer {{place}}"
+      },
+      "noMatch": {
+        "textPlace": "No dealer is listed {{place}} yet.",
+        "textNamePlace": "No dealer {{place}} has “{{query}}” in its name. It may not be listed yet."
+      },
+      "missing": {
+        "title": "Is a dealer {{place}} <em>missing?</em>"
+      },
+      "empty": {
+        "title": "No dealers listed {{place}} <em>yet.</em>",
+        "text": "Aura Historia does not list any dealer {{place}} so far. If you know one whose objects you would like to find here, tell us. Dealers can also apply as partners.",
+        "countries_one": "See the {{value}} country we cover",
+        "countries_other": "See the {{value}} countries we cover",
+        "countriesFallback": "See the countries we cover"
       }
     }
   }

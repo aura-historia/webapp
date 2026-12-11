@@ -8,6 +8,7 @@ import {
     providerDirectoryFilters,
     regionCodesOf,
     validateProviderDirectorySearch,
+    validateProviderPlaceSearch,
 } from "../providerDirectorySearch.ts";
 
 const DE = "DE" as CountryCode;
@@ -93,5 +94,27 @@ describe("regionCodesOf", () => {
                 makePublicListingSource({ subdivision: undefined }),
             ]),
         ).toEqual(["DE-BY"]);
+    });
+});
+
+describe("place pages", () => {
+    it("keep the name and the continuation, never a country, which the path fixes", () => {
+        expect(
+            validateProviderPlaceSearch({
+                q: " Antik ",
+                country: "FR",
+                after: "abc_-1=",
+                page: "2",
+            }),
+        ).toEqual({ q: "Antik", after: "abc_-1=" });
+    });
+
+    it("fix the list to the page's country and region", () => {
+        expect(
+            providerDirectoryFilters(
+                { q: "Antik", country: "FR" as CountryCode },
+                { country: "DE" as CountryCode, subdivision: "DE-BY" as SubdivisionCode },
+            ),
+        ).toEqual({ types: ["DEALER"], country: "DE", subdivision: "DE-BY", query: "Antik" });
     });
 });

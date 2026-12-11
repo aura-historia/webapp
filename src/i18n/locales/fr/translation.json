@@ -154,6 +154,12 @@
     },
     "partnerLocations": {
       "title": "Vos sites | Aura Historia"
+    },
+    "providerPlace": {
+      "title": "Antiquaires et marchands d’art {{place}} | Aura Historia",
+      "description_one": "Antiquaires et marchands d’art {{place}} : le marchand dont Aura Historia suit le stock en ligne, avec une page de ses objets.",
+      "description_other": "Antiquaires et marchands d’art {{place}} : les {{value}} marchands dont Aura Historia suit le stock en ligne, de A à Z, chacun avec une page de ses objets.",
+      "descriptionFallback": "Antiquaires et marchands d’art {{place}}, de A à Z, chacun avec une page des objets qu’Aura Historia a trouvés sur son site."
     }
   },
   "validation": {
@@ -8432,7 +8438,7 @@
       },
       "missing": {
         "title": "Il manque un <em>marchand ?</em>",
-        "text": "Tous les marchands ne sont pas encore référencés. Indiquez-nous celui dont vous aimeriez trouver les objets ici, ou devenez partenaire s’il s’agit de votre propre commerce.",
+        "text": "Nous n’avons peut-être pas encore référencé tous les marchands. Si vous en trouvez un que nous ne couvrons pas encore, n’hésitez pas à nous le suggérer.",
         "suggest": "Suggérer un marchand",
         "apply": "Devenir partenaire",
         "writeTo": "Ou écrivez à {{email}}"
@@ -8440,6 +8446,56 @@
       "suggestion": {
         "subject": "Suggestion de marchand",
         "body": "Nom du marchand : {{name}}\nSite web : \nPays : {{country}}"
+      }
+    },
+    "place": {
+      "eyebrow": "Annuaire des fournisseurs · {{place}}",
+      "regionsCount_one": "{{value}} région",
+      "regionsCount_other": "{{value}} régions",
+      "figures": {
+        "regions": "Régions"
+      },
+      "share": "Environ {{value}} % des marchands que nous estimons éligibles {{place}}.",
+      "shareFull": "Nous suivons {{place}} au moins autant de marchands que nous en estimons éligibles.",
+      "howWeEstimate": "Notre estimation",
+      "subPlaces": {
+        "title": "Marchands par <em>région.</em>",
+        "listLabel": "Régions",
+        "rowLabel": "{{place}} : {{dealers}}",
+        "unknown": "Région pas encore connue"
+      },
+      "others": {
+        "countries": "Marchands d’autres pays",
+        "regions": "Autres régions",
+        "allCountries": "Tous les pays"
+      },
+      "note": "Chiffres au {{date}}. Sont comptés les marchands suivis par Aura Historia, y compris ceux qui n’ont aucun objet en ligne en ce moment. Chacun compte une fois, dans le lieu le plus précis que donne sa localisation.",
+      "estimateNote": "Le nombre de marchands éligibles est une estimation propre à Aura Historia : combien de marchands du pays vendent en ligne des objets que nous pourrions suivre.",
+      "title": "Marchands {{prefix}}<em>{{name}}.</em>",
+      "lead": {
+        "withRegions": "Aura Historia suit le stock en ligne de {{dealers}} {{place}}, répartis dans {{regions}}.",
+        "dealers": "Aura Historia suit le stock en ligne de {{dealers}} {{place}}.",
+        "fallback": "Tous les marchands {{place}} dont Aura Historia suit le stock en ligne, de A à Z."
+      },
+      "list": {
+        "title": "Tous les marchands {{prefix}}<em>{{name}}.</em>",
+        "intro": "De A à Z. La page de chaque marchand montre les objets trouvés sur son site.",
+        "introNested": "De A à Z. Les marchands situés dans l’un des lieux ci-dessus figurent sur la page de ce lieu.",
+        "nameLabel": "Trouver un marchand {{place}}"
+      },
+      "noMatch": {
+        "textPlace": "Aucun marchand n’est encore référencé {{place}}.",
+        "textNamePlace": "Aucun marchand {{place}} n’a « {{query}} » dans son nom. Il n’est peut-être pas encore référencé."
+      },
+      "missing": {
+        "title": "Il manque un marchand <em>{{place}} ?</em>"
+      },
+      "empty": {
+        "title": "Aucun marchand {{place}} <em>pour l’instant.</em>",
+        "text": "Aura Historia ne référence encore aucun marchand {{place}}. Si vous en connaissez un dont vous aimeriez trouver les objets ici, dites-le-nous. Les marchands peuvent aussi devenir partenaires.",
+        "countries_one": "Voir le {{value}} pays que nous couvrons",
+        "countries_other": "Voir les {{value}} pays que nous couvrons",
+        "countriesFallback": "Voir les pays que nous couvrons"
       }
     }
   }

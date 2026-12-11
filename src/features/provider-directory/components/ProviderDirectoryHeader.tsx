@@ -7,20 +7,24 @@ import {
 } from "@/data/internal/shop/ListingSourceCoverage.ts";
 import { cn, formatNumber } from "@/lib/utils.ts";
 
-function Figure({
+/**
+ * A figure of a directory header: the serif value over its mono label. Values line up at the top
+ * even when a label wraps to two lines.
+ */
+export function Figure({
     label,
-    shortLabel,
+    shortLabel = label,
     value,
     muted = false,
 }: {
     readonly label: string;
-    /** The label on phones, where three labels share one row. */
-    readonly shortLabel: string;
+    /** The label on phones, where the figures share one row; the full label by default. */
+    readonly shortLabel?: string;
     readonly value: string;
     readonly muted?: boolean;
 }) {
     return (
-        <div className="flex flex-col-reverse gap-0.5 sm:gap-1">
+        <div className="flex flex-col-reverse justify-end gap-0.5 sm:gap-1">
             <MonoLabel as="dt" size="label" className="text-ink-muted">
                 <span className="sm:hidden">{shortLabel}</span>
                 <span className="max-sm:hidden">{label}</span>
