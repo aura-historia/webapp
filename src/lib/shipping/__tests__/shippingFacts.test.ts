@@ -150,10 +150,10 @@ describe("cardDeliveryFact", () => {
     it("calls an undetermined personal outcome unclear", () => {
         expect(
             cardDeliveryFact({ eligibility: "OFFERED" }, { requiredInputs: ["POSTAL_CODE"] }, text),
-        ).toEqual({ kind: "unclear", text: "Lieferung zu Ihnen unklar" });
+        ).toEqual({ kind: "unclear", text: "Versand unklar" });
         expect(
             cardDeliveryFact(undefined, { explanations: [{ code: "INCOMPLETE_COVERAGE" }] }, text),
-        ).toEqual({ kind: "unclear", text: "Lieferung zu Ihnen unklar" });
+        ).toEqual({ kind: "unclear", text: "Versand unklar" });
     });
 
     it("falls back to public facts when the personal outcome says nothing", () => {

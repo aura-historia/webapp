@@ -75,6 +75,7 @@ export function ListingCardFactsLine({
     return (
         <p
             data-testid="listing-card-facts"
+            // Set like the availability status above it: same size, weight and ink.
             className={cn(
                 "flex min-w-0 items-center gap-1.5 text-meta",
                 delivery?.kind === "none" ? "text-ink-muted" : "text-ink-secondary",
@@ -85,9 +86,7 @@ export function ListingCardFactsLine({
                 {distance && (
                     <>
                         <MapPin className={ICON_CLASS} strokeWidth={1.8} />
-                        <strong className="shrink-0 font-medium whitespace-nowrap text-ink tabular-nums">
-                            {distance}
-                        </strong>
+                        <span className="shrink-0 whitespace-nowrap tabular-nums">{distance}</span>
                     </>
                 )}
                 {distance && delivery && <span className="mx-1 h-3 w-px shrink-0 bg-line-strong" />}
@@ -99,9 +98,7 @@ export function ListingCardFactsLine({
                             {delivery.price && (
                                 <>
                                     <span className="text-ink-muted"> · </span>
-                                    <strong className="font-medium text-ink tabular-nums">
-                                        {delivery.price}
-                                    </strong>
+                                    <span className="tabular-nums">{delivery.price}</span>
                                 </>
                             )}
                         </span>

@@ -390,7 +390,7 @@ describe("ListingShippingSection provider terms", () => {
 
         expect(
             await screen.findByText(
-                "Der Anbieter nennt nur diese Gebiete. Für andere Ziele ist die Lieferung nicht angegeben.",
+                "Der Anbieter nennt nur diese Gebiete. Für andere Ziele sind keine Versandinformationen angegeben.",
             ),
         ).toBeInTheDocument();
     });
