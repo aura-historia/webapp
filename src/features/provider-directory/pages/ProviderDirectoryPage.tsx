@@ -9,6 +9,7 @@ import { type Place, useCountryPlaces } from "@/features/geography/api/placeQuer
 import { useProviderCoverage } from "@/features/provider-directory/api/providerDirectoryQueries.ts";
 import { CountryCoverageList } from "@/features/provider-directory/components/CountryCoverageList.tsx";
 import { CoverageMap } from "@/features/provider-directory/components/coverage-map/CoverageMap.tsx";
+import { CoverageEstimateInfo } from "@/features/provider-directory/components/CoverageEstimateInfo.tsx";
 import { FindDealerSection } from "@/features/provider-directory/components/FindDealerSection.tsx";
 import { MissingDealerSection } from "@/features/provider-directory/components/MissingDealerSection.tsx";
 import { ProviderDirectoryHeader } from "@/features/provider-directory/components/ProviderDirectoryHeader.tsx";
@@ -106,7 +107,12 @@ export function ProviderDirectoryPage({
                         />
                     </div>
 
-                    <CoverageMap coverage={coverage} type={type} countryHref={countryHref} />
+                    <CoverageMap
+                        coverage={coverage}
+                        type={type}
+                        countryHref={countryHref}
+                        estimateInfo={<CoverageEstimateInfo layout="legend" />}
+                    />
 
                     {/* Mounted before it has content, so the change of type is announced. */}
                     <output className="block">

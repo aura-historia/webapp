@@ -19,7 +19,6 @@ import { MissingDealerSection } from "@/features/provider-directory/components/M
 import { OtherPlacesNav } from "@/features/provider-directory/components/place/OtherPlacesNav.tsx";
 import {
     locativePhrase,
-    PLACE_ESTIMATE_NOTE_ID,
     PlaceBreadcrumb,
     PlaceHeader,
     PlaceTitle,
@@ -165,10 +164,7 @@ export function ProviderPlacePage({
                 {directory && <OtherPlacesNav places={directory.others} isCountry={isCountry} />}
 
                 {coverage && (
-                    <div
-                        id={PLACE_ESTIMATE_NOTE_ID}
-                        className="mt-9 flex max-w-[760px] scroll-mt-24 flex-col gap-2 text-meta text-ink-muted"
-                    >
+                    <div className="mt-9 flex max-w-[760px] flex-col gap-2 text-meta text-ink-muted">
                         <p>
                             {t("providerDirectory.place.note", {
                                 date: formatShortDate(coverage.asOf, language, "UTC"),

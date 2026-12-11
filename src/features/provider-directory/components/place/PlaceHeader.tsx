@@ -8,6 +8,10 @@ import {
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
 import type { PlaceLocative } from "@/data/internal/geography/PlaceLocative.ts";
+import {
+    type CoverageEstimateDate,
+    CoverageEstimateInfo,
+} from "@/features/provider-directory/components/CoverageEstimateInfo.tsx";
 import { PlaceLink } from "@/features/provider-directory/components/place/PlaceLink.tsx";
 import { Figure } from "@/features/provider-directory/components/ProviderDirectoryHeader.tsx";
 import { coverageColor } from "@/features/provider-directory/lib/coverageColor.ts";
@@ -32,9 +36,6 @@ const FIGURE_COLUMNS: Readonly<Record<number, string>> = {
     2: "grid-cols-2",
     3: "grid-cols-3",
 };
-
-/** The anchor of the note under the page that says how the estimate is made. */
-export const PLACE_ESTIMATE_NOTE_ID = "how-we-estimate";
 
 /**
  * The breadcrumb from the directory to the page's place; the place itself is the current page.
@@ -192,7 +193,16 @@ export function PlaceHeader({
                             )}
                         </dl>
                         {directory.share !== undefined && (
-                            <ShareBar share={directory.share} place={inPlace} />
+                            <ShareBar
+                                share={directory.share}
+                                place={inPlace}
+                                estimate={
+                                    directory.estimatedAt && {
+                                        country: place,
+                                        estimatedAt: directory.estimatedAt,
+                                    }
+                                }
+                            />
                         )}
                     </div>
                 )}
@@ -201,8 +211,19 @@ export function PlaceHeader({
     );
 }
 
-/** The country's share of its estimated eligible dealers, in the map's colour, with its sentence. */
-function ShareBar({ share, place }: { readonly share: number; readonly place: string }) {
+/**
+ * The country's share of its estimated eligible dealers, in the map's colour, with its sentence
+ * and "How we estimate", whose panel gives the estimate's date.
+ */
+function ShareBar({
+    share,
+    place,
+    estimate,
+}: {
+    readonly share: number;
+    readonly place: string;
+    readonly estimate?: CoverageEstimateDate;
+}) {
     const { t, i18n } = useTranslation();
     const percent = Math.round(share * 100);
     return (
@@ -227,12 +248,7 @@ function ShareBar({ share, place }: { readonly share: number; readonly place: st
                           place,
                           value: formatNumber(percent, i18n.language),
                       })}{" "}
-                <a
-                    href={`#${PLACE_ESTIMATE_NOTE_ID}`}
-                    className="focus-ring underline decoration-line-strong underline-offset-3 hover:decoration-current"
-                >
-                    {t("providerDirectory.place.howWeEstimate")}
-                </a>
+                <CoverageEstimateInfo layout="inline" estimate={estimate} />
             </p>
         </div>
     );

@@ -8568,6 +8568,31 @@
         "AUCTION_HOUSE": "Only auction houses whose listings we currently monitor are counted"
       }
     },
+    "estimateInfo": {
+      "trigger": "How we estimate",
+      "eyebrow": "Coverage",
+      "title": "How we <em>estimate.</em>",
+      "lead": "Each country is coloured by the share of its eligible dealers that we monitor.",
+      "monitored": {
+        "term": "Dealers monitored",
+        "text": "A dealer counts once we are set up to collect its listings, even if it has no objects online right now. That is why these figures can be higher than those on our home page, which count only providers with objects online."
+      },
+      "eligible": {
+        "term": "Eligible dealers",
+        "text": "Independent businesses that sell their own stock, mainly antiques, vintage pieces and historic art, and show it online piece by piece, with photos and descriptions. Marketplaces, auction houses and contemporary art galleries are not counted."
+      },
+      "estimate": {
+        "term": "The estimate",
+        "text": "Our research sets one figure per country. It searches each market afresh and checks how many of the eligible dealers it finds we already know. That shows how complete our list is, and so how many eligible dealers there are likely to be. It is an estimate, not a census."
+      },
+      "share": {
+        "term": "The share",
+        "text": "Dealers monitored divided by the estimate, up to 100%. Dealers we have found but not yet connected count once we monitor them. A country without an estimate shows “No estimate yet”; regions show counts only."
+      },
+      "datedMap": "Each estimate is dated on its country’s page.",
+      "datedCountry": "{{country}}: estimated in {{date}}.",
+      "revised": "We revise each estimate as our research continues."
+    },
     "page": {
       "eyebrow": "Provider directory",
       "title": "Every provider we search, <em>country by country.</em>",
@@ -8675,7 +8700,6 @@
       },
       "share": "About {{value}}% of the dealers we estimate are eligible {{place}}.",
       "shareFull": "We monitor at least as many dealers {{place}} as we estimate are eligible.",
-      "howWeEstimate": "How we estimate",
       "subPlaces": {
         "title": "Dealers by <em>region.</em>",
         "listLabel": "Regions",

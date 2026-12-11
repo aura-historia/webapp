@@ -8568,6 +8568,31 @@
         "AUCTION_HOUSE": "Solo se cuentan las casas de subastas cuyos anuncios seguimos actualmente"
       }
     },
+    "estimateInfo": {
+      "trigger": "Cómo estimamos",
+      "eyebrow": "Cobertura",
+      "title": "Cómo <em>estimamos.</em>",
+      "lead": "Cada país se colorea según la proporción de sus comerciantes elegibles que seguimos.",
+      "monitored": {
+        "term": "Comerciantes seguidos",
+        "text": "Un comerciante cuenta en cuanto podemos recoger sus anuncios, aunque ahora no tenga objetos en línea. Por eso estas cifras pueden ser mayores que las de nuestra página de inicio, que solo cuenta proveedores con objetos en línea."
+      },
+      "eligible": {
+        "term": "Comerciantes elegibles",
+        "text": "Negocios independientes que venden su propio inventario, sobre todo antigüedades, piezas vintage y arte histórico, y lo muestran en línea pieza a pieza, con fotos y descripciones. No se cuentan los marketplaces, las casas de subastas ni las galerías de arte contemporáneo."
+      },
+      "estimate": {
+        "term": "La estimación",
+        "text": "Nuestra investigación fija una cifra por país. Vuelve a explorar cada mercado y comprueba cuántos de los comerciantes elegibles que encuentra ya conocemos. Eso muestra lo completa que está nuestra lista y, con ello, cuántos comerciantes elegibles es probable que haya. Es una estimación, no un censo."
+      },
+      "share": {
+        "term": "La proporción",
+        "text": "Comerciantes seguidos divididos por la estimación, hasta el 100 %. Los comerciantes que hemos encontrado pero aún no hemos conectado cuentan en cuanto los seguimos. Un país sin estimación muestra «Aún sin estimación»; las regiones solo muestran recuentos."
+      },
+      "datedMap": "Cada estimación lleva su fecha en la página de su país.",
+      "datedCountry": "{{country}}: estimado en {{date}}.",
+      "revised": "Revisamos cada estimación a medida que avanza nuestra investigación."
+    },
     "page": {
       "eyebrow": "Directorio de proveedores",
       "title": "Cada proveedor que consultamos, <em>país por país.</em>",
@@ -8675,7 +8700,6 @@
       },
       "share": "Alrededor del {{value}} % de los comerciantes que estimamos elegibles {{place}}.",
       "shareFull": "Seguimos al menos tantos comerciantes {{place}} como estimamos elegibles.",
-      "howWeEstimate": "Cómo estimamos",
       "subPlaces": {
         "title": "Comerciantes por <em>región.</em>",
         "listLabel": "Regiones",

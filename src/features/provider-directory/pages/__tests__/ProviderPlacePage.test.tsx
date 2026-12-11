@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import type React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type {
@@ -21,6 +22,7 @@ import {
     resolveRegionSlugs,
 } from "@/features/provider-directory/lib/placeDirectory.ts";
 import type { ProviderPlaceSearch } from "@/features/provider-directory/lib/providerDirectorySearch.ts";
+import { stubMatchMedia } from "@/test/utils.tsx";
 import { ProviderPlacePage } from "../ProviderPlacePage.tsx";
 
 vi.mock("@tanstack/react-router", async (importOriginal) => {
@@ -201,6 +203,7 @@ beforeEach(() => {
 afterEach(() => {
     client.setConfig({ baseUrl: originalConfig.baseUrl, fetch: originalConfig.fetch });
     queryClient.clear();
+    vi.unstubAllGlobals();
 });
 
 describe("ProviderPlacePage", () => {
@@ -208,6 +211,7 @@ describe("ProviderPlacePage", () => {
         respond(() =>
             json(page([source("Antik & Stil", { country: "DE", subdivision: "DE-BY" })], 240)),
         );
+        stubMatchMedia(() => true);
         await renderPlace("deutschland");
 
         const breadcrumb = screen.getByRole("navigation", { name: "Brotkrümelnavigation" });
@@ -233,10 +237,13 @@ describe("ProviderPlacePage", () => {
                 /Etwa 23 % der Händler, die wir in Deutschland als infrage kommend schätzen\./,
             ),
         ).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: "So schätzen wir" })).toHaveAttribute(
-            "href",
-            "#how-we-estimate",
+        // "How we estimate" opens the explainer, dated with the country's estimate.
+        await userEvent.click(screen.getByRole("button", { name: "So schätzen wir" }));
+        const explainer = await screen.findByRole("dialog", { name: "So schätzen wir." });
+        expect(within(explainer).getByTestId("coverage-estimate-dated")).toHaveTextContent(
+            "Deutschland: geschätzt im Dezember 2026.",
         );
+        await userEvent.keyboard("{Escape}");
 
         const regions = within(screen.getByRole("list", { name: "Regionen" }));
         expect(regions.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([

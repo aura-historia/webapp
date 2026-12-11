@@ -175,6 +175,12 @@ describe("ProviderDirectoryPage", () => {
             within(header).getByText("Auktionshäuser · noch nicht erfasst").closest("div"),
         ).toHaveTextContent("0");
         expect(screen.getByText(/Zahlen vom 8\. Dez\. 2026/)).toBeInTheDocument();
+        // The map's legend ends with the explainer.
+        expect(
+            within(screen.getByRole("list", { name: "Legende" })).getByRole("button", {
+                name: "So schätzen wir",
+            }),
+        ).toHaveAttribute("aria-haspopup", "dialog");
     });
 
     it("lists the countries with dealers, most first, linking to their pages", async () => {
