@@ -2634,6 +2634,18 @@
       "headline": "Anbieter <em>nicht gefunden.</em>",
       "description": "Diese Anbieterseite existiert nicht oder ist nicht mehr auf Aura Historia gelistet.",
       "cta": "Anbieter entdecken"
+    },
+    "location": {
+      "label": "Standort:",
+      "place": "<region>{{region}}</region>, <country>{{country}}</country>",
+      "map": {
+        "heading": "Geschäftsräume",
+        "open": "In Google Maps öffnen",
+        "title": "Karte: Standort von {{provider}}",
+        "load": "Karte laden",
+        "consentNote": "Damit erlauben Sie externe Karten auf allen Seiten. Ändern können Sie das in den <settings>Cookie-Einstellungen</settings>.",
+        "source": "Wie vom Anbieter veröffentlicht."
+      }
     }
   },
   "searchFilter": {

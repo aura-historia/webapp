@@ -86,6 +86,19 @@ export function ConsentBanner() {
     const [externalMapsSelected, setExternalMapsSelected] = useState(
         preferences.externalMapConsent === true,
     );
+    // A choice made elsewhere while the banner is open (the stored choices restored after
+    // hydration, or "Load map" on a provider page) moves its switch, so saving the selection never
+    // undoes it.
+    const [shownTracking, setShownTracking] = useState(preferences.trackingConsent);
+    const [shownMaps, setShownMaps] = useState(preferences.externalMapConsent);
+    if (preferences.trackingConsent !== shownTracking) {
+        setShownTracking(preferences.trackingConsent);
+        setAnalyticsSelected(preferences.trackingConsent === true);
+    }
+    if (preferences.externalMapConsent !== shownMaps) {
+        setShownMaps(preferences.externalMapConsent);
+        setExternalMapsSelected(preferences.externalMapConsent === true);
+    }
     const leaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
     // Render nothing on the server and in the first client render, so hydration matches;

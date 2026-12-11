@@ -2560,6 +2560,18 @@
       "headline": "Proveedor <em>no encontrado.</em>",
       "description": "Esta página de proveedor no existe o ya no figura en Aura Historia.",
       "cta": "Explorar proveedores"
+    },
+    "location": {
+      "label": "Ubicación:",
+      "place": "<region>{{region}}</region>, <country>{{country}}</country>",
+      "map": {
+        "heading": "Local comercial",
+        "open": "Abrir en Google Maps",
+        "title": "Mapa: ubicación de {{provider}}",
+        "load": "Cargar mapa",
+        "consentNote": "Así permites los mapas externos en todas las páginas. Puedes cambiarlo en la <settings>configuración de cookies</settings>.",
+        "source": "Según lo publicado por el proveedor."
+      }
     }
   },
   "notifications": {

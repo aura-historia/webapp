@@ -1,8 +1,16 @@
+import type { ReactElement } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import type { PublicListingSource } from "@/data/internal/shop/PublicListingSource.ts";
 import { makePublicListingSource } from "@/test/fixtures.ts";
 import { ShopProfilePage } from "../ShopProfilePage.tsx";
+
+function renderWithQueryClient(ui: ReactElement) {
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    return render(<QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>);
+}
 
 vi.mock("@tanstack/react-router", () => ({
     Link: ({ children }: { children: React.ReactNode }) => <a href="/">{children}</a>,
@@ -27,9 +35,25 @@ vi.mock("@/features/shop/profile/components/ShopListings.tsx", () => ({
     ),
 }));
 
+const config = vi.hoisted(() => ({ embedKey: "browser-key" as string | undefined }));
+
+vi.mock("@/env.ts", () => ({
+    env: {
+        get VITE_GOOGLE_MAPS_EMBED_KEY() {
+            return config.embedKey;
+        },
+    },
+}));
+
+vi.mock("@/features/shop/profile/components/ShopLocationMap.tsx", () => ({
+    ShopLocationMap: ({ point }: { point: { latitude: number; longitude: number } }) => (
+        <section data-testid="shop-location-map">{`${point.latitude},${point.longitude}`}</section>
+    ),
+}));
+
 describe("ShopProfilePage", () => {
     it("composes the header and the source-scoped listings", () => {
-        render(
+        renderWithQueryClient(
             <ShopProfilePage
                 shop={makePublicListingSource()}
                 query="vase"
@@ -44,7 +68,7 @@ describe("ShopProfilePage", () => {
     });
 
     it("sends visitors to the source's view link", () => {
-        render(
+        renderWithQueryClient(
             <ShopProfilePage shop={makePublicListingSource()} query="" onQueryChange={vi.fn()} />,
         );
 
@@ -55,7 +79,7 @@ describe("ShopProfilePage", () => {
     });
 
     it("falls back to the raw url when the source has no view link", () => {
-        render(
+        renderWithQueryClient(
             <ShopProfilePage
                 shop={makePublicListingSource({ viewLink: undefined })}
                 query=""
@@ -70,7 +94,7 @@ describe("ShopProfilePage", () => {
     });
 
     it("offers no website link for a source without a url", () => {
-        render(
+        renderWithQueryClient(
             <ShopProfilePage
                 shop={makePublicListingSource({ url: undefined, viewLink: undefined })}
                 query=""
@@ -83,7 +107,7 @@ describe("ShopProfilePage", () => {
 
     it("forwards query changes from the listings", () => {
         const onQueryChange = vi.fn();
-        render(
+        renderWithQueryClient(
             <ShopProfilePage
                 shop={makePublicListingSource()}
                 query=""
@@ -94,5 +118,56 @@ describe("ShopProfilePage", () => {
         fireEvent.click(screen.getByRole("button", { name: "search" }));
 
         expect(onQueryChange).toHaveBeenCalledWith("lamp");
+    });
+
+    describe("location map (#1382)", () => {
+        const premises = {
+            country: "DE" as CountryCode,
+            roles: ["BUSINESS_PREMISES"] as const,
+            point: { latitude: 48.137, longitude: 11.575 },
+        };
+
+        it("shows the map of the business premises between the header and the listings", () => {
+            config.embedKey = "browser-key";
+            renderWithQueryClient(
+                <ShopProfilePage
+                    shop={makePublicListingSource({ location: { ...premises } })}
+                    query=""
+                    onQueryChange={vi.fn()}
+                />,
+            );
+
+            const map = screen.getByTestId("shop-location-map");
+            expect(map).toHaveTextContent("48.137,11.575");
+            expect(
+                map.compareDocumentPosition(screen.getByTestId("shop-listings")) &
+                    Node.DOCUMENT_POSITION_FOLLOWING,
+            ).toBeTruthy();
+        });
+
+        it("shows no map without a point or without an embed key", () => {
+            config.embedKey = "browser-key";
+            const { unmount } = renderWithQueryClient(
+                <ShopProfilePage
+                    shop={makePublicListingSource({
+                        location: { country: "DE" as CountryCode, roles: ["REGISTERED_ADDRESS"] },
+                    })}
+                    query=""
+                    onQueryChange={vi.fn()}
+                />,
+            );
+            expect(screen.queryByTestId("shop-location-map")).not.toBeInTheDocument();
+            unmount();
+
+            config.embedKey = undefined;
+            renderWithQueryClient(
+                <ShopProfilePage
+                    shop={makePublicListingSource({ location: { ...premises } })}
+                    query=""
+                    onQueryChange={vi.fn()}
+                />,
+            );
+            expect(screen.queryByTestId("shop-location-map")).not.toBeInTheDocument();
+        });
     });
 });

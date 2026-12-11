@@ -74,6 +74,23 @@ describe("ConsentBanner", () => {
         ).toBe("false");
     });
 
+    it("follows a choice made elsewhere while it is open, so saving keeps it (#1382)", () => {
+        const { rerender } = render(<ConsentBanner />);
+        const maps = () => screen.getByRole("switch", { name: "consent.externalMapsLabel" });
+        expect(maps().getAttribute("aria-checked")).toBe("false");
+
+        // "Load map" on a provider page allows external maps; analytics stays undecided.
+        mockPreferences({ trackingConsent: undefined, externalMapConsent: true });
+        rerender(<ConsentBanner />);
+        expect(maps().getAttribute("aria-checked")).toBe("true");
+
+        fireEvent.click(screen.getByRole("button", { name: "consent.saveSelection" }));
+        expect(mockUpdatePreferences).toHaveBeenCalledWith({
+            trackingConsent: false,
+            externalMapConsent: true,
+        });
+    });
+
     it("saves the selected consent purposes", () => {
         render(<ConsentBanner />);
         fireEvent.click(screen.getByRole("switch", { name: "consent.externalMapsLabel" }));

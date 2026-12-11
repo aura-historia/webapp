@@ -183,9 +183,12 @@ admin workflows in [admin workflows](admin-workflows.md).
     /v1/party-locations`): `PublicPartyLocationData` drops `label` and adds required `roles` and an
     optional `attribution`; `getPublicListingSourceBySlug` returns `PublicListingSourceProfileData`,
     the card plus an optional `location`. Decisions: `mapToPublicPartyLocation` no longer maps a
-    label (nothing showed it) and maps `roles`, dropping values it does not know. `attribution` and
-    the profile `location` are generated only; a screen that shows such geography must show its
-    attribution beside it.
+    label (nothing showed it) and maps `roles`, dropping values it does not know. The profile
+    `location` is mapped by `mapPublicListingSourceProfile` for the provider page (#1382): roles in
+    display order, unknown ones dropped; the country derived from the subdivision when it is
+    missing, a contradicting subdivision dropped, and a location without either dropped; the point
+    kept only with `PREMISES` precision on business premises; `attribution` through
+    `mapToGeographyAttribution`, shown beside the geography.
   - **Public listing source filters** (backend#3185): `searchPublicListingSources` accepts
     repeatable `type` and single `country` and `subdivision`, and `PublicListingSourceData` carries a
     required `type` and optional `country` and `subdivision`. Generated only: the provider search

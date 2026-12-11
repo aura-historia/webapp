@@ -2560,6 +2560,18 @@
       "headline": "Fournisseur <em>introuvable.</em>",
       "description": "Cette page de fournisseur n’existe pas ou n’est plus référencée sur Aura Historia.",
       "cta": "Parcourir les fournisseurs"
+    },
+    "location": {
+      "label": "Localisation :",
+      "place": "<region>{{region}}</region>, <country>{{country}}</country>",
+      "map": {
+        "heading": "Locaux commerciaux",
+        "open": "Ouvrir dans Google Maps",
+        "title": "Carte : emplacement de {{provider}}",
+        "load": "Charger la carte",
+        "consentNote": "Cela autorise les cartes externes sur toutes les pages. Vous pouvez le modifier dans les <settings>paramètres des cookies</settings>.",
+        "source": "Tel que publié par le fournisseur."
+      }
     }
   },
   "notifications": {

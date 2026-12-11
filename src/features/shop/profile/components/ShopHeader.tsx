@@ -9,9 +9,17 @@ import { contentNoticeSearchForProvider } from "@/features/content-notice/lib/co
 import { outboundLinkRel } from "@/lib/ui/outboundLinkRel.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
+import { GeographyAttribution } from "@/features/geography/components/GeographyAttribution.tsx";
+import { useShopPlaces } from "@/features/shop/profile/api/shopPlaceQueries.ts";
+import { ShopLocationLine } from "@/features/shop/profile/components/ShopLocationLine.tsx";
 
 type ShopHeaderProps = {
     readonly shop: PublicListingSource;
+    /**
+     * Whether the page shows the location map, which then carries the location's attribution;
+     * without it the attribution sits under the location line.
+     */
+    readonly showsMap?: boolean;
 };
 
 /** First letter of the name, shown on the image ground when the provider has no image. */
@@ -20,15 +28,18 @@ function initialOf(name: string): string {
 }
 
 /**
- * Provider header: image tile, eyebrow, name, operator, buying note, the website link and a quiet
- * "Apply as a partner" link that opens the new application dialog with this provider chosen.
+ * Provider header: image tile, eyebrow, name, operator, the location line (#1382), buying note, the
+ * website link and a quiet "Apply as a partner" link that opens the new application dialog with
+ * this provider chosen.
  *
  * All parts are grid items of one grid. On phones the tile and eyebrow share the first row and the
  * rest stacks below; from 768px the tile and the actions column span the text rows, and the first
  * row takes any spare height so the text stays aligned with the bottom of the tile.
  */
-export function ShopHeader({ shop }: ShopHeaderProps) {
+export function ShopHeader({ shop, showsMap = false }: ShopHeaderProps) {
     const { t } = useTranslation();
+    const places = useShopPlaces(shop.location);
+    const attribution = showsMap ? undefined : shop.location?.attribution;
     const noticeSearch = contentNoticeSearchForProvider(shop.slugId);
     // `viewLink` carries the referral or UTM tagging; `url` is only the fallback for a response without it.
     const websiteUrl = shop.viewLink?.url ?? shop.url;
@@ -65,9 +76,17 @@ export function ShopHeader({ shop }: ShopHeaderProps) {
                 {shop.name}
             </h1>
 
-            <p className="col-span-2 text-body-sm text-ink-secondary md:col-span-1 md:col-start-2 md:row-start-3 md:text-body">
-                {t("shop.header.operator", { operator: shop.operatorName })}
-            </p>
+            <div className="col-span-2 flex flex-col gap-4 md:col-span-1 md:col-start-2 md:row-start-3">
+                <p className="text-body-sm text-ink-secondary md:text-body">
+                    {t("shop.header.operator", { operator: shop.operatorName })}
+                </p>
+                {places && shop.location && (
+                    <div className="flex flex-col gap-2">
+                        <ShopLocationLine places={places} roles={shop.location.roles} />
+                        {attribution && <GeographyAttribution attribution={attribution} />}
+                    </div>
+                )}
+            </div>
 
             {shop.partner ? (
                 <p className="col-span-2 text-meta text-ink-muted md:col-span-1 md:col-start-2 md:row-start-4 md:max-w-[560px] md:text-body-sm">

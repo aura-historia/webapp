@@ -2634,6 +2634,18 @@
       "headline": "Provider <em>not found.</em>",
       "description": "This provider page does not exist or is no longer listed on Aura Historia.",
       "cta": "Browse providers"
+    },
+    "location": {
+      "label": "Location:",
+      "place": "<region>{{region}}</region>, <country>{{country}}</country>",
+      "map": {
+        "heading": "Business premises",
+        "open": "Open in Google Maps",
+        "title": "Map: location of {{provider}}",
+        "load": "Load map",
+        "consentNote": "This allows external maps on every page. You can change it in the <settings>cookie settings</settings>.",
+        "source": "As published by the provider."
+      }
     }
   },
   "searchFilter": {
