@@ -78,7 +78,34 @@ describe("createFederatedAuthRedirectTracker", () => {
         tracker.handleAuthEvent("signInWithRedirect");
 
         expect(subscriber).toHaveBeenCalledTimes(1);
-        expect(subscriber).toHaveBeenCalledWith({ status: "failure" });
+        expect(subscriber).toHaveBeenCalledWith({ status: "failure", refusal: null });
+    });
+
+    it("keeps the reason when the pre-sign-up trigger refused the address", () => {
+        const tracker = createFederatedAuthRedirectTracker();
+        const subscriber = vi.fn();
+        tracker.subscribe(subscriber);
+
+        tracker.handleAuthEvent("signInWithRedirect_failure", {
+            error: new Error(
+                "PreSignUp failed with error email address must use only ASCII characters before the @. ",
+            ),
+        });
+
+        expect(subscriber).toHaveBeenCalledWith({
+            status: "failure",
+            refusal: "localPartNotAscii",
+        });
+    });
+
+    it("reports no reason when the failure carries no error", () => {
+        const tracker = createFederatedAuthRedirectTracker();
+        const subscriber = vi.fn();
+        tracker.subscribe(subscriber);
+
+        tracker.handleAuthEvent("signInWithRedirect_failure", { error: "not an error" });
+
+        expect(subscriber).toHaveBeenCalledWith({ status: "failure", refusal: null });
     });
 
     it("stops delivering after unsubscribe", () => {

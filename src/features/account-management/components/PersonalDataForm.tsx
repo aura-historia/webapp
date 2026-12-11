@@ -38,6 +38,7 @@ import {
 } from "@/components/ui/field.tsx";
 import { CheckboxCard } from "@/components/ui/checkbox.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
+import { formatEmailForDisplay } from "@/lib/emailDisplay.ts";
 
 function FieldGroup({ label, children }: { readonly label: string; readonly children: ReactNode }) {
     const labelId = useId();
@@ -116,7 +117,9 @@ export function PersonalDataForm() {
                                 <input
                                     id={emailId}
                                     type="email"
-                                    value={userAccount?.email ?? ""}
+                                    value={
+                                        userAccount ? formatEmailForDisplay(userAccount.email) : ""
+                                    }
                                     readOnly
                                     className={cn(
                                         inputVariants({ size: "lg" }),

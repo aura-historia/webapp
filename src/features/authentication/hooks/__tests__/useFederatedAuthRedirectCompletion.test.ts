@@ -159,15 +159,50 @@ describe("useFederatedAuthRedirectCompletion", () => {
     it("returns to the localized login page with a generic error on failure", async () => {
         const consoleError = vi.spyOn(console, "error");
 
-        emit({ status: "failure" });
+        emit({ status: "failure", refusal: null });
 
         await waitFor(() => {
             expect(mockNavigate).toHaveBeenCalledWith({ href: "/de/login", replace: true });
         });
         expect(mockToastError).toHaveBeenCalledWith(
             "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut oder melden Sie sich mit Ihrer E-Mail-Adresse an.",
+            { duration: 10_000 },
         );
         expect(consoleError).not.toHaveBeenCalled();
         expect(mockReadFederatedIdentity).not.toHaveBeenCalled();
+    });
+
+    it("explains an address the pre-sign-up trigger refused", async () => {
+        emit({ status: "failure", refusal: "localPartNotAscii" });
+
+        await waitFor(() => {
+            expect(mockNavigate).toHaveBeenCalledWith({ href: "/de/login", replace: true });
+        });
+        expect(mockToastError).toHaveBeenCalledWith(
+            expect.stringContaining("vor dem @ Umlaute, Akzente oder nicht-lateinische Buchstaben"),
+            { duration: 10_000 },
+        );
+    });
+
+    it("explains an invalid address from the sign-in provider", async () => {
+        emit({ status: "failure", refusal: "invalid" });
+
+        await waitFor(() => {
+            expect(mockToastError).toHaveBeenCalledWith(
+                "Die von Ihrem Anmeldedienst übermittelte E-Mail-Adresse ist ungültig. Bitte registrieren Sie sich mit einer anderen E-Mail-Adresse.",
+                { duration: 10_000 },
+            );
+        });
+    });
+
+    it("keeps the generic message for an unconverted international domain", async () => {
+        emit({ status: "failure", refusal: "domainNotPunycode" });
+
+        await waitFor(() => {
+            expect(mockToastError).toHaveBeenCalledWith(
+                expect.stringContaining("Die Anmeldung konnte nicht abgeschlossen werden."),
+                { duration: 10_000 },
+            );
+        });
     });
 });

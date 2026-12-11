@@ -7,6 +7,7 @@ import {
     type FederatedAuthRedirectResult,
     federatedAuthRedirect,
 } from "@/features/authentication/lib/federatedAuthRedirect.ts";
+import type { PreSignUpRefusal } from "@/features/authentication/lib/preSignUpRefusal.ts";
 import { readFederatedIdentity } from "@/features/authentication/lib/federatedIdentity.ts";
 import { localizeHref } from "@/i18n/routing.ts";
 import { ONBOARDING_STEPS } from "@/features/authentication/lib/onboardingSteps.ts";
@@ -17,12 +18,29 @@ type CompletionContext = {
     language: string;
 };
 
+/**
+ * A refused address gets its reason; everything else, including an international domain the
+ * provider did not convert (an existing account can still sign in with its email address),
+ * gets the generic message.
+ */
+function failureMessageKey(refusal: PreSignUpRefusal | null) {
+    switch (refusal) {
+        case "localPartNotAscii":
+            return "auth.federated.emailLocalPartNotAscii";
+        case "invalid":
+            return "auth.federated.emailInvalid";
+        default:
+            return "auth.federated.redirectFailure";
+    }
+}
+
 async function completeFederatedAuthRedirect(
     result: FederatedAuthRedirectResult,
     { navigate, t, language }: CompletionContext,
 ) {
     if (result.status === "failure") {
-        toast.error(t("auth.federated.redirectFailure"));
+        // Every failure asks the user to act, so it stays long enough to read.
+        toast.error(t(failureMessageKey(result.refusal)), { duration: 10_000 });
         await navigate({ href: `/${language}/login`, replace: true });
         return;
     }

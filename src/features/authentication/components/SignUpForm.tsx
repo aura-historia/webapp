@@ -20,6 +20,7 @@ import {
     PasswordPolicyFormControl,
 } from "@/components/common/PasswordPolicyChecklist.tsx";
 import { getAuthErrorMessage } from "@/features/authentication/lib/getAuthErrorMessage.ts";
+import { authEmailSchema } from "@/features/authentication/lib/authEmailSchema.ts";
 import { normalizeEmail } from "@/features/authentication/lib/normalizeEmail.ts";
 import { FederatedAuthOptions } from "@/features/authentication/components/FederatedAuthOptions.tsx";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
@@ -34,7 +35,7 @@ import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 const signUpSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
     z
         .object({
-            email: z.email(t("validation.email.invalid")),
+            email: authEmailSchema(t, { explainNonAsciiLocalPart: true }),
             password: z
                 .string()
                 .min(8, t("amplify.passwordMustHaveAtLeast8Chars"))

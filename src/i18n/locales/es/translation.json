@@ -2238,7 +2238,9 @@
         "continue": "Continuar con Facebook"
       },
       "redirectFailure": "No se pudo completar el inicio de sesión. Inténtelo de nuevo o inicie sesión con su correo electrónico.",
-      "redirectTooLong": "Esta solicitud es demasiado larga para continuar con esta opción de inicio de sesión. Inicie sesión con su correo electrónico."
+      "redirectTooLong": "Esta solicitud es demasiado larga para continuar con esta opción de inicio de sesión. Inicie sesión con su correo electrónico.",
+      "emailLocalPartNotAscii": "La dirección de correo electrónico que ha facilitado su proveedor de inicio de sesión contiene letras acentuadas o no latinas antes de la @, por lo que no podemos enviarle correos. Regístrese con otra dirección de correo electrónico.",
+      "emailInvalid": "La dirección de correo electrónico que ha facilitado su proveedor de inicio de sesión no es válida. Regístrese con otra dirección de correo electrónico."
     },
     "signUp": {
       "firstName": "Nombre",
@@ -2328,7 +2330,8 @@
       "UserNotConfirmedException": "El usuario no está confirmado.",
       "InvalidParameterException": "Parámetro proporcionado no válido.",
       "EmptySignInUsername": "Por favor introduce tu correo electrónico.",
-      "EmptySignInPassword": "Por favor introduce tu contraseña."
+      "EmptySignInPassword": "Por favor introduce tu contraseña.",
+      "emailLocalPartNotAscii": "No podemos enviar correos a una dirección con letras acentuadas o no latinas antes de la @. Usa otra dirección de correo electrónico."
     },
     "resetPassword": {
       "title": "¿Olvidaste tu <em>contraseña?</em>",

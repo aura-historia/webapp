@@ -9,6 +9,7 @@ import { useUserAccount } from "@/features/account-management/hooks/useUserAccou
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
+import { formatEmailForDisplay } from "@/lib/emailDisplay.ts";
 
 const SECTIONS = [
     { id: "personal-data", titleKey: "account.personalData.title" },
@@ -35,7 +36,7 @@ export function AccountPage() {
                     <p className="text-body-sm text-ink-muted wrap-anywhere">
                         <Trans
                             i18nKey="account.signedInAs"
-                            values={{ email: userAccount.email }}
+                            values={{ email: formatEmailForDisplay(userAccount.email) }}
                             components={{ email: <span className="text-ink" /> }}
                         />
                     </p>

@@ -49,6 +49,57 @@ describe("SignUpForm", () => {
         expect(onSuccess).toHaveBeenCalledWith("user@example.com", "Password1!");
     });
 
+    it("registers an international domain in punycode", async () => {
+        const user = userEvent.setup();
+        const onSuccess = vi.fn();
+        await renderSignUpForm(onSuccess);
+
+        await fillCredentials(user, "Info@Müller-Antiquitäten.de");
+        await user.click(screen.getByRole("button", { name: "Konto erstellen" }));
+
+        await waitFor(() => {
+            expect(mockSignUp).toHaveBeenCalledWith(
+                expect.objectContaining({ username: "info@xn--mller-antiquitten-3qb65b.de" }),
+            );
+        });
+    });
+
+    it("explains a non-ASCII local part without calling Cognito", async () => {
+        const user = userEvent.setup();
+        await renderSignUpForm();
+
+        await fillCredentials(user, "jürgen@gmx.de");
+        await user.click(screen.getByRole("button", { name: "Konto erstellen" }));
+
+        expect(
+            await screen.findByText(
+                "An Adressen mit Umlauten, Akzenten oder nicht-lateinischen Buchstaben vor dem @ können wir keine E-Mails senden. Bitte verwenden Sie eine andere E-Mail-Adresse.",
+            ),
+        ).toBeInTheDocument();
+        expect(screen.getByLabelText("E-Mail")).toHaveAttribute("aria-invalid", "true");
+        expect(mockSignUp).not.toHaveBeenCalled();
+    });
+
+    it("shows the same explanation when Cognito refuses the address", async () => {
+        const refusal = new Error(
+            "PreSignUp failed with error email address must use only ASCII characters before the @.",
+        );
+        refusal.name = "UserLambdaValidationException";
+        mockSignUp.mockRejectedValue(refusal);
+        const user = userEvent.setup();
+        await renderSignUpForm();
+
+        await fillCredentials(user);
+        await user.click(screen.getByRole("button", { name: "Konto erstellen" }));
+
+        expect(
+            await screen.findByText(
+                "An Adressen mit Umlauten, Akzenten oder nicht-lateinischen Buchstaben vor dem @ können wir keine E-Mails senden. Bitte verwenden Sie eine andere E-Mail-Adresse.",
+            ),
+        ).toBeInTheDocument();
+        expect(screen.queryByText(/PreSignUp failed/)).not.toBeInTheDocument();
+    });
+
     async function renderSignUpForm(onSuccess = vi.fn()) {
         await act(async () => {
             renderWithRouter(
