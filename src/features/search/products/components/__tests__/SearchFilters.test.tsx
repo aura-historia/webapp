@@ -3,7 +3,7 @@ import { NavSearchField } from "@/features/app-shell/components/navigation/NavSe
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { expandFilterCard, renderWithRouter } from "@/test/utils.tsx";
+import { expandFilterCard, renderWithRouter, stubMatchMedia } from "@/test/utils.tsx";
 import { SEARCHABLE_LISTING_AVAILABILITIES } from "@/data/internal/product/ListingAvailability.ts";
 import {
     Outlet,
@@ -321,6 +321,14 @@ describe("SearchFilters", () => {
         });
     });
     describe("delivery and pick-up", () => {
+        beforeEach(() => stubMatchMedia(() => true));
+        afterEach(() => vi.unstubAllGlobals());
+
+        const pick = async (trigger: RegExp, option: RegExp) => {
+            await user.click(screen.getByRole("button", { name: trigger }));
+            await user.click(await screen.findByRole("option", { name: option }));
+        };
+
         it("waits for a country before the maximum and service, then sends the country", async () => {
             const router = await renderSearchPage("/de/search?q=commode");
 
@@ -328,7 +336,7 @@ describe("SearchFilters", () => {
                 screen.getByLabelText("Höchstens pro Objekt").closest("[aria-disabled]"),
             ).toHaveAttribute("aria-disabled", "true");
 
-            await user.selectOptions(screen.getByLabelText("Liefert nach"), "FR");
+            await pick(/^Liefert nach: Beliebiges Land/, /^Frankreich/);
 
             await waitFor(() =>
                 expect(router.state.location.search).toMatchObject({ shipTo: "FR" }),
@@ -339,10 +347,7 @@ describe("SearchFilters", () => {
         it("keeps an authored maximum in its own currency", async () => {
             const router = await renderSearchPage("/de/search?q=commode&shipTo=FR");
 
-            await user.selectOptions(
-                screen.getByRole("combobox", { name: "Währung des Höchstbetrags" }),
-                "GBP",
-            );
+            await pick(/^Währung des Höchstbetrags: EUR/, /^GBP/);
             expect(
                 screen.getByText(/Preise in jeder Währung zählen, umgerechnet in GBP/),
             ).toBeVisible();
@@ -377,11 +382,11 @@ describe("SearchFilters", () => {
                 "/de/search?q=commode&shipTo=FR&shipMax=40&shipCurrency=EUR&pickup=true",
             );
 
-            expect(screen.getByLabelText("Liefert nach")).toHaveValue("FR");
+            expect(screen.getByRole("button", { name: "Liefert nach: Frankreich" })).toBeVisible();
             expect(screen.getByLabelText("Höchstens pro Objekt")).toHaveValue("40");
             expect(screen.getByRole("checkbox", { name: /Abholung angeboten/ })).toBeChecked();
 
-            await user.selectOptions(screen.getByLabelText("Liefert nach"), "");
+            await pick(/^Liefert nach: Frankreich/, /^Beliebiges Land/);
 
             await waitFor(() => {
                 const search = router.state.location.search;

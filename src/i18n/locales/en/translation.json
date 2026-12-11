@@ -896,6 +896,8 @@
       "reset": "Reset delivery filter",
       "deliversTo": "Delivers to",
       "anyCountry": "Any country",
+      "countrySearch": "Search countries",
+      "countrySearchEmpty": "No country found",
       "maximum": "Most per item",
       "maximumPlaceholder": "Any",
       "currencyLabel": "Currency of the maximum",

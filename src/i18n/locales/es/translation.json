@@ -896,6 +896,8 @@
       "reset": "Restablecer el filtro de envío",
       "deliversTo": "Envía a",
       "anyCountry": "Cualquier país",
+      "countrySearch": "Buscar un país",
+      "countrySearchEmpty": "No se encontró ningún país",
       "maximum": "Como máximo por objeto",
       "maximumPlaceholder": "Cualquiera",
       "currencyLabel": "Moneda del importe máximo",

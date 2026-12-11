@@ -896,6 +896,8 @@
       "reset": "Réinitialiser le filtre de livraison",
       "deliversTo": "Livre vers",
       "anyCountry": "Tous les pays",
+      "countrySearch": "Rechercher un pays",
+      "countrySearchEmpty": "Aucun pays trouvé",
       "maximum": "Au plus par objet",
       "maximumPlaceholder": "Indifférent",
       "currencyLabel": "Devise du montant maximal",

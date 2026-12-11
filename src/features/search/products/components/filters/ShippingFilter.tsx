@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDebouncedCallback } from "use-debounce";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
-import { CURRENCIES, type Currency } from "@/data/internal/common/Currency.ts";
+import { type Currency, isCurrency } from "@/data/internal/common/Currency.ts";
 import {
     GEOGRAPHIC_REFERENCE_RELEASE,
     listCountryCodes,
@@ -21,6 +21,11 @@ import {
     type ShippingSearch,
     validateShippingSearch,
 } from "@/data/internal/shipping/ShippingSearch.ts";
+import { usePreferenceOptions } from "@/features/account-management/components/PreferenceField.tsx";
+import {
+    type PreferenceOption,
+    PreferencePicker,
+} from "@/features/app-shell/components/navigation/PreferencePicker.tsx";
 import { formatCountryName } from "@/features/geography/lib/formatGeography.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { FilterCard } from "@/features/search/common/components/filters/FilterCard.tsx";
@@ -32,6 +37,10 @@ import { cn } from "@/lib/utils.ts";
 const LABEL_CLASS = "text-meta text-ink-secondary";
 const HINT_CLASS = "text-meta text-ink-muted";
 const ANY_COUNTRY = "";
+const PICKER_TRIGGER_CLASS = cn(
+    "w-full gap-2 pr-2.5 pl-3 text-left hover:shadow-[inset_0_0_0_1px_var(--line-strong)] data-[state=open]:shadow-[inset_0_0_0_1.5px_var(--ink)]",
+    "focus-ring",
+);
 const INPUT_DELAY_MS = 500;
 
 type Variant = "sidebar" | "sheet";
@@ -144,12 +153,19 @@ export function ShippingFilter({ searchArgs, variant }: ShippingFilterProps) {
         );
     }, INPUT_DELAY_MS);
 
-    const countryOptions = useMemo(
-        () =>
-            listCountryCodes()
-                .map((code) => ({ code, name: formatCountryName(code, i18n.language) }))
-                .sort((left, right) => left.name.localeCompare(right.name, i18n.language)),
-        [i18n.language],
+    const { currencyOptions } = usePreferenceOptions();
+    const countryOptions = useMemo<PreferenceOption[]>(
+        () => [
+            { value: ANY_COUNTRY, label: t("search.shipping.anyCountry") },
+            ...listCountryCodes()
+                .map((code) => ({
+                    value: code,
+                    label: formatCountryName(code, i18n.language),
+                    detail: code,
+                }))
+                .sort((left, right) => left.label.localeCompare(right.label, i18n.language)),
+        ],
+        [i18n.language, t],
     );
 
     const fieldClass = cn(
@@ -177,45 +193,57 @@ export function ShippingFilter({ searchArgs, variant }: ShippingFilterProps) {
                     <label htmlFor={countryId} className={LABEL_CLASS}>
                         {t("search.shipping.deliversTo")}
                     </label>
-                    <SelectField className={fieldClass}>
-                        <select
-                            id={countryId}
-                            value={country ?? ANY_COUNTRY}
-                            onChange={(event) => {
-                                applyMaximum.cancel();
-                                const next = parseCountryCode(event.target.value);
-                                if (!next) {
-                                    // The maximum belongs to the country's offer.
-                                    setMaximumError(undefined);
-                                    setShipping(withoutShippingOffer(shipping));
-                                    return;
-                                }
-                                const typed = parseMaximumInput(maximumText, currency);
-                                setShipping(
-                                    buildShipping({
-                                        country: next,
-                                        maximumPerItem:
-                                            typed.amount === undefined || typed.error
-                                                ? undefined
-                                                : { amount: typed.amount, currency },
-                                        pickup,
-                                    }),
-                                );
-                            }}
-                            className={cn(
-                                "h-full w-full cursor-pointer appearance-none border-0 bg-transparent pr-8 pl-3 outline-none",
-                                controlTextClass,
-                                country ? "text-ink" : "text-ink-secondary",
-                            )}
-                        >
-                            <option value={ANY_COUNTRY}>{t("search.shipping.anyCountry")}</option>
-                            {countryOptions.map((option) => (
-                                <option key={option.code} value={option.code}>
-                                    {option.name}
-                                </option>
-                            ))}
-                        </select>
-                    </SelectField>
+                    <PreferencePicker
+                        label={t("search.shipping.deliversTo")}
+                        displayValue={
+                            country
+                                ? formatCountryName(country, i18n.language)
+                                : t("search.shipping.anyCountry")
+                        }
+                        value={country ?? ANY_COUNTRY}
+                        options={countryOptions}
+                        search={{
+                            label: t("search.shipping.countrySearch"),
+                            placeholder: t("search.shipping.countrySearch"),
+                            emptyMessage: t("search.shipping.countrySearchEmpty"),
+                        }}
+                        triggerId={countryId}
+                        className="w-[min(20rem,calc(100vw-2rem))]"
+                        triggerClassName={cn(
+                            fieldClass,
+                            PICKER_TRIGGER_CLASS,
+                            controlTextClass,
+                            country ? "text-ink" : "text-ink-secondary",
+                        )}
+                        triggerContent={
+                            <PickerTriggerContent>
+                                {country
+                                    ? formatCountryName(country, i18n.language)
+                                    : t("search.shipping.anyCountry")}
+                            </PickerTriggerContent>
+                        }
+                        onChange={(value) => {
+                            applyMaximum.cancel();
+                            const next = parseCountryCode(value);
+                            if (!next) {
+                                // The maximum belongs to the country's offer.
+                                setMaximumError(undefined);
+                                setShipping(withoutShippingOffer(shipping));
+                                return;
+                            }
+                            const typed = parseMaximumInput(maximumText, currency);
+                            setShipping(
+                                buildShipping({
+                                    country: next,
+                                    maximumPerItem:
+                                        typed.amount === undefined || typed.error
+                                            ? undefined
+                                            : { amount: typed.amount, currency },
+                                    pickup,
+                                }),
+                            );
+                        }}
+                    />
                 </div>
 
                 <div
@@ -261,28 +289,32 @@ export function ShippingFilter({ searchArgs, variant }: ShippingFilterProps) {
                                     )}
                                 />
                             </span>
-                            <SelectField className={fieldClass}>
-                                <select
-                                    aria-label={t("search.shipping.currencyLabel")}
-                                    value={currency}
-                                    onChange={(event) => {
-                                        const next = event.target.value as Currency;
-                                        setCurrency(next);
-                                        applyMaximum(maximumText, next);
-                                        applyMaximum.flush();
-                                    }}
-                                    className={cn(
-                                        "h-full w-full cursor-pointer appearance-none border-0 bg-transparent pr-8 pl-3 text-ink outline-none",
-                                        controlTextClass,
-                                    )}
-                                >
-                                    {CURRENCIES.map((code) => (
-                                        <option key={code} value={code}>
-                                            {code}
-                                        </option>
-                                    ))}
-                                </select>
-                            </SelectField>
+                            <PreferencePicker
+                                label={t("search.shipping.currencyLabel")}
+                                displayValue={currency}
+                                value={currency}
+                                options={currencyOptions}
+                                search={{
+                                    label: t("common.currencySearchPlaceholder"),
+                                    placeholder: t("common.currencySearchPlaceholder"),
+                                    emptyMessage: t("common.currencySearchEmpty"),
+                                }}
+                                triggerClassName={cn(
+                                    fieldClass,
+                                    PICKER_TRIGGER_CLASS,
+                                    controlTextClass,
+                                    "text-ink",
+                                )}
+                                triggerContent={
+                                    <PickerTriggerContent>{currency}</PickerTriggerContent>
+                                }
+                                onChange={(value) => {
+                                    if (!isCurrency(value)) return;
+                                    setCurrency(value);
+                                    applyMaximum(maximumText, value);
+                                    applyMaximum.flush();
+                                }}
+                            />
                         </div>
                         {maximumError && (
                             <p id={maximumErrorId} className="text-meta text-oxblood">
@@ -332,21 +364,16 @@ export function ShippingFilter({ searchArgs, variant }: ShippingFilterProps) {
     );
 }
 
-function SelectField({
-    className,
-    children,
-}: {
-    readonly className: string;
-    readonly children: ReactNode;
-}) {
+/** A picker trigger's value with the field's chevron, as on the other filter fields. */
+function PickerTriggerContent({ children }: { readonly children: ReactNode }) {
     return (
-        <span className={cn(className, "relative")}>
-            {children}
+        <>
+            <span className="min-w-0 flex-1 truncate">{children}</span>
             <ChevronDown
                 aria-hidden="true"
-                className="pointer-events-none absolute right-2.5 size-3.5 text-ink-muted"
+                className="size-3.5 shrink-0 text-ink-muted"
                 strokeWidth={1.8}
             />
-        </span>
+        </>
     );
 }
