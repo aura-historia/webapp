@@ -44,6 +44,7 @@ import {
     type AdminProductListingSortOrder,
     DEFAULT_ADMIN_PRODUCT_LISTING_SORT,
     isWithinFilterByteLimit,
+    resolveAdminProductListingSort,
 } from "../lib/adminProductListingSearch.ts";
 import { Button } from "@/components/ui/button.tsx";
 
@@ -341,8 +342,8 @@ function AdminProductListingResults({
     const { t, i18n } = useTranslation();
     const listingsQuery = useAdminProductListings(filters);
     const listings = listingsQuery.data?.pages.flatMap((page) => page.items) ?? [];
-    const sortValue =
-        filters.sort && filters.order ? `${filters.sort}:${filters.order}` : DEFAULT_SORT_OPTION;
+    const { sort: activeSort, order: activeOrder } = resolveAdminProductListingSort(filters);
+    const sortValue = `${activeSort}:${activeOrder}`;
 
     if (listingsQuery.isPending) {
         return <AdminLedgerSkeleton label={t("adminProductListings.list.loading")} />;
@@ -386,7 +387,7 @@ function AdminProductListingResults({
                                 AdminProductListingSortField,
                                 AdminProductListingSortOrder,
                             ];
-                            // The default ordering is the API default and stays out of the URL.
+                            // The default ordering stays out of the URL; requests still send it.
                             onFiltersChange({
                                 ...filters,
                                 sort: value === DEFAULT_SORT_OPTION ? undefined : sort,

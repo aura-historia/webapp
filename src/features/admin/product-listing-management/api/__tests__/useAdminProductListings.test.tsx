@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AdminProductListingDetails } from "@/client";
 import { clearViewerScopedQueries } from "@/features/authentication/lib/clearViewerScopedQueries.ts";
 import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdminOverview.ts";
+import type { AdminProductListingFilters } from "../../lib/adminProductListingSearch.ts";
 import {
     ADMIN_PRODUCT_LISTING_LIST_QUERY_KEY,
     type AdminProductListingOperation,
@@ -154,7 +155,7 @@ describe("admin product listing requests", () => {
         await waitFor(() => expect(result.current.hasNextPage).toBe(true));
         expect(api.searchAdminProductListings).toHaveBeenLastCalledWith(
             expect.objectContaining({
-                query: { lifecycle: "WITHDRAWN", size: 25 },
+                query: { lifecycle: "WITHDRAWN", sort: "created", order: "desc", size: 25 },
                 cache: "no-store",
                 signal: expect.any(AbortSignal),
             }),
@@ -165,7 +166,13 @@ describe("admin product listing requests", () => {
         });
         expect(api.searchAdminProductListings).toHaveBeenLastCalledWith(
             expect.objectContaining({
-                query: { lifecycle: "WITHDRAWN", size: 25, searchAfter: "cursor+/=1" },
+                query: {
+                    lifecycle: "WITHDRAWN",
+                    sort: "created",
+                    order: "desc",
+                    size: 25,
+                    searchAfter: "cursor+/=1",
+                },
             }),
         );
         await waitFor(() => expect(result.current.hasNextPage).toBe(false));
@@ -176,6 +183,39 @@ describe("admin product listing requests", () => {
         expect(api.searchAdminProductListings).toHaveBeenLastCalledWith(
             expect.objectContaining({
                 query: { lifecycle: "WITHDRAWN", sort: "created", order: "asc", size: 25 },
+            }),
+        );
+    });
+
+    it("requests newest created first by default and keeps paging after switching to Updated", async () => {
+        api.searchAdminProductListings
+            .mockResolvedValueOnce(ok({ items: [detailDto], size: 1, searchAfter: "created-1" }))
+            .mockResolvedValueOnce(ok({ items: [detailDto], size: 1, searchAfter: "updated-1" }))
+            .mockResolvedValueOnce(ok({ items: [], size: 0 }));
+        const { result, rerender } = renderHook(({ filters }) => useAdminProductListings(filters), {
+            wrapper,
+            initialProps: { filters: {} as AdminProductListingFilters },
+        });
+
+        await waitFor(() => expect(result.current.hasNextPage).toBe(true));
+        expect(api.searchAdminProductListings).toHaveBeenLastCalledWith(
+            expect.objectContaining({ query: { sort: "created", order: "desc", size: 25 } }),
+        );
+
+        rerender({ filters: { sort: "updated", order: "desc" } });
+        await waitFor(() => expect(api.searchAdminProductListings).toHaveBeenCalledTimes(2));
+        // The Updated scope starts without the cursor the created scope issued.
+        expect(api.searchAdminProductListings).toHaveBeenLastCalledWith(
+            expect.objectContaining({ query: { sort: "updated", order: "desc", size: 25 } }),
+        );
+        await waitFor(() => expect(result.current.hasNextPage).toBe(true));
+
+        await act(async () => {
+            await result.current.fetchNextPage();
+        });
+        expect(api.searchAdminProductListings).toHaveBeenLastCalledWith(
+            expect.objectContaining({
+                query: { sort: "updated", order: "desc", size: 25, searchAfter: "updated-1" },
             }),
         );
     });
