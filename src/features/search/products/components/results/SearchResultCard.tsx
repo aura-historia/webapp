@@ -197,14 +197,6 @@ function SearchResultCardComponent({
                         {title}
                     </h3>
                 </ProductListingLink>
-                {!isWithdrawn && (
-                    <ListingCardFactsLine
-                        geography={product.geography}
-                        distanceUnit={distanceUnit}
-                        shipping={product.shipping}
-                        personalShipping={product.userState?.shipping}
-                    />
-                )}
                 <div className="mt-0.5 flex flex-col-reverse items-start gap-1 @min-[13rem]:flex-row @min-[13rem]:flex-wrap @min-[13rem]:items-baseline @min-[13rem]:justify-between @min-[13rem]:gap-2.5">
                     <span
                         className={cn(
@@ -234,6 +226,15 @@ function SearchResultCardComponent({
                         )}
                     </span>
                 </div>
+                {/* After availability and price, so those stay level across cards with and without it. */}
+                {!isWithdrawn && (
+                    <ListingCardFactsLine
+                        geography={product.geography}
+                        distanceUnit={distanceUnit}
+                        shipping={product.shipping}
+                        personalShipping={product.userState?.shipping}
+                    />
+                )}
             </div>
 
             <div className="mt-auto flex border-t border-line-subtle">
