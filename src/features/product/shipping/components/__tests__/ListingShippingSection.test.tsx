@@ -477,6 +477,30 @@ describe("ListingShippingSection provider terms", () => {
         expect(screen.getByText("Nicht angegeben.")).toBeInTheDocument();
     });
 
+    it("draws no second rule straight under the table when no hint follows it", async () => {
+        const { container } = renderWithRouter(
+            <ListingShippingSection
+                viewer="signedOut"
+                shipping={coverage({
+                    zones: [{ areas: [{ kind: "ANYWHERE" }], services: [{ code: "PARCEL" }] }],
+                })}
+            />,
+        );
+
+        await screen.findByRole("table");
+        expect(screen.queryByRole("list")).not.toBeInTheDocument();
+        expect(container.querySelector("dl")).not.toHaveClass("border-t");
+    });
+
+    it("keeps the rule above collection when hints sit between", async () => {
+        const { container } = renderWithRouter(
+            <ListingShippingSection viewer="signedOut" shipping={coverage()} />,
+        );
+
+        await screen.findByRole("table");
+        expect(container.querySelector("dl")).toHaveClass("border-t");
+    });
+
     it("ends each collection condition as its own sentence", async () => {
         renderWithRouter(
             <ListingShippingSection

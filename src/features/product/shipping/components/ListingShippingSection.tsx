@@ -92,7 +92,8 @@ export function ListingShippingSection({
             {/* Collection shows once: in the assessment when there is one, else in the terms. */}
             <ProviderTerms shipping={shipping} text={text} showCollection={!personal} />
 
-            <p className="max-w-[820px] border-t border-line-subtle pt-4 text-meta text-ink-muted">
+            {/* No second rule right under the terms table's own last row rule. */}
+            <p className="max-w-[820px] border-t border-line-subtle pt-4 text-meta text-ink-muted [[data-ends-with-table]+&]:border-t-0 [[data-ends-with-table]+&]:pt-0">
                 {display && `${conversionNote(display, text)} `}
                 {t("product.shipping.footer.disclaimer")}
             </p>
@@ -611,11 +612,16 @@ function ProviderTerms({
         times: t("product.shipping.terms.columns.times"),
         price: t("product.shipping.terms.columns.price"),
     };
+    // The table's last row rule divides already: what follows straight after it takes no rule.
+    const tableLast = rows.length > 0 && notes.length === 0;
     const cellLabel =
         "@max-3xl:before:mb-0.5 @max-3xl:before:block @max-3xl:before:font-mono @max-3xl:before:text-legend @max-3xl:before:text-ink-muted @max-3xl:before:uppercase @max-3xl:before:content-[attr(data-label)]";
 
     return (
-        <div className="flex flex-col gap-4">
+        <div
+            className="flex flex-col gap-4"
+            data-ends-with-table={(tableLast && !showCollection) || undefined}
+        >
             {rows.length > 0 && (
                 <section
                     // biome-ignore lint/a11y/noNoninteractiveTabindex: the scrolling table must be reachable by keyboard.
@@ -732,7 +738,12 @@ function ProviderTerms({
             )}
 
             {showCollection && (
-                <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-t border-line-subtle pt-4 @3xl:grid-cols-[160px_minmax(0,1fr)]">
+                <dl
+                    className={cn(
+                        "grid grid-cols-1 gap-x-6 gap-y-1.5 @3xl:grid-cols-[160px_minmax(0,1fr)]",
+                        !tableLast && "border-t border-line-subtle pt-4",
+                    )}
+                >
                     <dt className={cn(LEGEND_CLASS, "pt-[3px]")}>
                         {t("product.shipping.terms.collectionLabel")}
                     </dt>
