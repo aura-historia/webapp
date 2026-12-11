@@ -35,8 +35,8 @@ export const env = createEnv({
         VITE_COGNITO_REDIRECT_SIGN_OUT: z.url().optional().default("https://aura-historia.com/"),
 
         // Google Maps Embed API key for the provider page's map (#1382). A browser key by design:
-        // restrict it to the site's referrers and the Maps Embed API in Google Cloud. Unset, the
-        // page shows no map.
+        // restrict it in Google Cloud to the Maps Embed API and origin-level referrers
+        // (`https://aura-historia.com/*`): the page sends Google only its origin. Unset, no map.
         VITE_GOOGLE_MAPS_EMBED_KEY: z.string().min(1).optional(),
     },
 

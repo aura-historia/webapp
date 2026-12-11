@@ -2569,7 +2569,7 @@
         "open": "Abrir en Google Maps",
         "title": "Mapa: ubicación de {{provider}}",
         "load": "Cargar mapa",
-        "consentNote": "Así permites los mapas externos en todas las páginas. Puedes cambiarlo en la <settings>configuración de cookies</settings>.",
+        "consentNote": "Así permite los mapas externos en todas las páginas. Puede cambiarlo en la <settings>configuración de cookies</settings>.",
         "source": "Según lo publicado por el proveedor."
       }
     }

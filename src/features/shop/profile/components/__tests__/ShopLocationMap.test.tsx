@@ -1,7 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { UserPreferencesProvider } from "@/features/preferences/hooks/useUserPreferences.tsx";
+import {
+    UserPreferencesProvider,
+    useUserPreferences,
+} from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { ShopLocationMap } from "../ShopLocationMap.tsx";
 
 const hydration = vi.hoisted(() => ({ hydrated: true }));
@@ -17,9 +20,20 @@ vi.mock("@tanstack/react-router", () => ({
 
 const POINT = { latitude: 48.13725, longitude: 11.5754 };
 
+/** Stands in for the cookie settings: withdraws external-maps consent. */
+function WithdrawConsent() {
+    const { updatePreferences } = useUserPreferences();
+    return (
+        <button type="button" onClick={() => updatePreferences({ externalMapConsent: false })}>
+            withdraw
+        </button>
+    );
+}
+
 function renderMap(externalMapConsent?: boolean, attribution = false) {
     return render(
         <UserPreferencesProvider locale="de" initialPreferences={{ externalMapConsent }}>
+            <WithdrawConsent />
             <ShopLocationMap
                 point={POINT}
                 embedKey="browser-key"
@@ -82,6 +96,37 @@ describe("ShopLocationMap", () => {
         expect(JSON.parse(localStorage.getItem("user-preferences") ?? "{}")).toMatchObject({
             externalMapConsent: true,
         });
+    });
+
+    it("moves focus to the map that replaces the Load map button", () => {
+        renderMap(undefined);
+
+        fireEvent.click(screen.getByRole("button", { name: "Karte laden" }));
+
+        expect(document.activeElement).toBe(
+            screen.getByTitle("Karte: Standort von Hartley & Finch"),
+        );
+    });
+
+    it("does not take focus when the map shows from consent given before", () => {
+        renderMap(true);
+
+        expect(document.activeElement).toBe(document.body);
+    });
+
+    it("removes the map when the visitor withdraws external-maps consent", () => {
+        renderMap(true);
+        fireEvent.load(screen.getByTitle("Karte: Standort von Hartley & Finch"));
+
+        fireEvent.click(screen.getByRole("button", { name: "withdraw" }));
+
+        expect(document.querySelector("iframe")).toBeNull();
+        expect(screen.getByRole("button", { name: "Karte laden" })).toBeInTheDocument();
+
+        // Allowed again, the new map shows its placeholder until it has loaded.
+        fireEvent.click(screen.getByRole("button", { name: "Karte laden" }));
+        expect(document.querySelector("iframe")).not.toBeNull();
+        expect(screen.getByTestId("shop-location-map-loading")).toBeInTheDocument();
     });
 
     it("shows the map with consent, with a placeholder until it has loaded", () => {

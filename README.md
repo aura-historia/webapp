@@ -81,7 +81,7 @@ VITE_COGNITO_REDIRECT_SIGN_OUT=http://localhost:3000
 
 After a federated redirect, the app reads email, names and the `identities` claim from the ID token, so the `openid email profile` scopes suffice; it does not call `fetchUserAttributes`, which would also need `aws.cognito.signin.user.admin`.
 
-Provider pages show a Google Maps embed of the provider's business premises once the visitor allows external maps. It needs a Maps Embed API key: a browser key, restricted in Google Cloud to the site's referrers and the Maps Embed API. Without it the page shows the location line but no map.
+Provider pages show a Google Maps embed of the provider's business premises once the visitor allows external maps. It needs a Maps Embed API key: a browser key, restricted in Google Cloud to the Maps Embed API and to origin-level referrer patterns (`https://aura-historia.com/*`, plus the staging and local origins), since the page sends Google only its origin as referrer. Without it the page shows the location line but no map.
 
 ```dotenv
 VITE_GOOGLE_MAPS_EMBED_KEY=

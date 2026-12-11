@@ -1,6 +1,6 @@
 import { Link, useHydrated } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { GeographyAttribution } from "@/features/geography/components/GeographyAttribution.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -45,10 +45,12 @@ export function ShopLocationMap({
     providerName,
     attribution,
 }: ShopLocationMapProps) {
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
     const { preferences, updatePreferences } = useUserPreferences();
     const hydrated = useHydrated();
-    const [loaded, setLoaded] = useState(false);
+    // "Load map" replaces itself with the map: focus follows to the frame, so keyboard and screen
+    // reader users keep their place and hear the map's title.
+    const [allowedHere, setAllowedHere] = useState(false);
     const showMap = hydrated && preferences.externalMapConsent === true;
 
     return (
@@ -78,23 +80,12 @@ export function ShopLocationMap({
 
             <div className="relative h-60 overflow-hidden rounded-panel bg-surface-raised shadow-ring md:h-80">
                 {showMap ? (
-                    <>
-                        {!loaded && (
-                            <div
-                                aria-hidden="true"
-                                data-testid="shop-location-map-loading"
-                                className="absolute inset-0 animate-pulse bg-image-ground motion-reduce:animate-none"
-                            />
-                        )}
-                        <iframe
-                            src={googleMapsEmbedUrl(point, embedKey, i18n.language)}
-                            title={t("shop.location.map.title", { provider: providerName })}
-                            loading="lazy"
-                            allowFullScreen
-                            onLoad={() => setLoaded(true)}
-                            className="absolute inset-0 size-full border-0"
-                        />
-                    </>
+                    <MapFrame
+                        point={point}
+                        embedKey={embedKey}
+                        providerName={providerName}
+                        focusOnMount={allowedHere}
+                    />
                 ) : (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-5 text-center md:p-8">
                         <span
@@ -109,7 +100,10 @@ export function ShopLocationMap({
                         <Button
                             variant="primary"
                             size="md"
-                            onClick={() => updatePreferences({ externalMapConsent: true })}
+                            onClick={() => {
+                                setAllowedHere(true);
+                                updatePreferences({ externalMapConsent: true });
+                            }}
                         >
                             {t("shop.location.map.load")}
                         </Button>
@@ -137,5 +131,49 @@ export function ShopLocationMap({
                 {attribution && <GeographyAttribution attribution={attribution} />}
             </div>
         </section>
+    );
+}
+
+type MapFrameProps = {
+    readonly point: GeographicPoint;
+    readonly embedKey: string;
+    readonly providerName: string;
+    /** Takes focus when it mounts: it replaced the "Load map" button the visitor pressed. */
+    readonly focusOnMount: boolean;
+};
+
+/**
+ * The Maps Embed API iframe with a pulse until it has loaded. Mounted only with consent, so each
+ * time the map comes back (consent withdrawn and given again) it starts unloaded.
+ */
+function MapFrame({ point, embedKey, providerName, focusOnMount }: MapFrameProps) {
+    const { t, i18n } = useTranslation();
+    const [loaded, setLoaded] = useState(false);
+    const focusFrame = useCallback(
+        (frame: HTMLIFrameElement | null) => {
+            if (focusOnMount) frame?.focus();
+        },
+        [focusOnMount],
+    );
+
+    return (
+        <>
+            {!loaded && (
+                <div
+                    aria-hidden="true"
+                    data-testid="shop-location-map-loading"
+                    className="absolute inset-0 animate-pulse bg-image-ground motion-reduce:animate-none"
+                />
+            )}
+            <iframe
+                ref={focusFrame}
+                src={googleMapsEmbedUrl(point, embedKey, i18n.language)}
+                title={t("shop.location.map.title", { provider: providerName })}
+                loading="lazy"
+                allowFullScreen
+                onLoad={() => setLoaded(true)}
+                className="absolute inset-0 size-full border-0"
+            />
+        </>
     );
 }
