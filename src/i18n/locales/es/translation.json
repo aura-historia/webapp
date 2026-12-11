@@ -1642,7 +1642,7 @@
       "steps": {
         "connect": {
           "title": "Conecta",
-          "description": "Una vez admitido, reclama tu tienda en el panel de partners y conecta Shopify, WooCommerce o nuestra API. Después, tus piezas aparecen en nuestra búsqueda."
+          "description": "Una vez admitido, tu proveedor aparece en el panel de partners. Conecta Shopify, WooCommerce o nuestra API, y tus piezas aparecerán en nuestra búsqueda."
         },
         "review": {
           "title": "Evaluación",

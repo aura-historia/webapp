@@ -1642,7 +1642,7 @@
       "steps": {
         "connect": {
           "title": "Connect",
-          "description": "Once admitted, claim your shop in the partner dashboard and connect Shopify, WooCommerce or our API. Your pieces then appear in our search."
+          "description": "Once admitted, your provider appears in the partner dashboard. Connect Shopify, WooCommerce or our API, and your pieces then appear in our search."
         },
         "review": {
           "title": "Review",

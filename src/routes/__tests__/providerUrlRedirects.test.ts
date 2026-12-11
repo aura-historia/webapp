@@ -1,5 +1,5 @@
 import { isNotFound, isRedirect } from "@tanstack/react-router";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Route as PartnerShopAccessRoute } from "@/routes/$lng._auth.partners.shop-access.tsx";
 import { Route as LegacyPlaceRoute } from "@/routes/$lng.providers.$.tsx";
 import { Route as ProviderRoute } from "@/routes/$lng.providers.$shopSlugId.index.tsx";
@@ -51,7 +51,7 @@ describe("/$lng/providers/$ before places moved under /in/ (#1488)", () => {
         location: { search: Record<string, unknown> };
     }) => Promise<void>;
     const beforeLoad = LegacyPlaceRoute.options.beforeLoad as unknown as BeforeLoad;
-    const run = (lng: string, splat: string, search: Record<string, unknown> = {}) =>
+    const run = (lng: string, splat: string | undefined, search: Record<string, unknown> = {}) =>
         beforeLoad({ params: { lng, _splat: splat }, location: { search } });
 
     it("moves a region page to its place under /in/, in the page language, with its search", async () => {
@@ -71,6 +71,10 @@ describe("/$lng/providers/$ before places moved under /in/ (#1488)", () => {
     it("answers 404 for a path that names no place", async () => {
         expect(isNotFound(await thrownBy(() => run("en", "germany/atlantis")))).toBe(true);
         expect(isNotFound(await thrownBy(() => run("en", "galerie-example/listings")))).toBe(true);
+        expect(isNotFound(await thrownBy(() => run("en", "france/paris")))).toBe(true);
+        expect(isNotFound(await thrownBy(() => run("en", "germany//bavaria")))).toBe(true);
+        expect(isNotFound(await thrownBy(() => run("en", "a/b/c/d/e/f/g/h")))).toBe(true);
+        expect(isNotFound(await thrownBy(() => run("en", undefined)))).toBe(true);
     });
 });
 
@@ -78,26 +82,53 @@ describe("/$lng/providers/$shopSlugId (#1488)", () => {
     type Loader = (args: {
         context: { queryClient: { ensureQueryData: () => Promise<unknown> } };
         params: { lng: string; shopSlugId: string };
+        location: { search: Record<string, unknown> };
     }) => Promise<unknown>;
     const loader = ProviderRoute.options.loader as unknown as Loader;
-    const missing = (lng: string, shopSlugId: string) =>
+    const failing = (
+        error: unknown,
+        lng: string,
+        shopSlugId: string,
+        search: Record<string, unknown> = {},
+    ) =>
         loader({
-            context: {
-                queryClient: { ensureQueryData: vi.fn().mockRejectedValue({ status: 404 }) },
-            },
+            context: { queryClient: { ensureQueryData: vi.fn().mockRejectedValue(error) } },
             params: { lng, shopSlugId },
+            location: { search },
+        });
+    const missing = (lng: string, shopSlugId: string, search?: Record<string, unknown>) =>
+        failing({ status: 404 }, lng, shopSlugId, search);
+
+    describe("on the server", () => {
+        beforeEach(() => vi.stubGlobal("window", undefined));
+        afterEach(() => vi.unstubAllGlobals());
+
+        it("moves a former country page, a slug no provider holds, to its place under /in/", async () => {
+            expect(
+                await redirectOf(() => missing("de", "germany", { q: "Antik", country: "FR" })),
+            ).toMatchObject({
+                to: "/$lng/providers/in/$",
+                params: { lng: "de", _splat: "deutschland" },
+                search: { q: "Antik" },
+                replace: true,
+                statusCode: 301,
+            });
         });
 
-    it("moves a former country page, a slug no provider holds, to its place under /in/", async () => {
-        expect(await redirectOf(() => missing("de", "germany"))).toMatchObject({
-            to: "/$lng/providers/in/$",
-            params: { lng: "de", _splat: "deutschland" },
-            statusCode: 301,
+        it("answers 404 for a slug that names neither a provider nor a country", async () => {
+            expect(isNotFound(await thrownBy(() => missing("en", "galerie-example")))).toBe(true);
+        });
+
+        it("rethrows any failure other than a missing provider, even for a country's slug", async () => {
+            const serverError = { status: 500 };
+            expect(await thrownBy(() => failing(serverError, "en", "germany"))).toBe(serverError);
+            const networkError = new TypeError("fetch failed");
+            expect(await thrownBy(() => failing(networkError, "en", "germany"))).toBe(networkError);
         });
     });
 
-    it("answers 404 for a slug that names neither a provider nor a country", async () => {
-        expect(isNotFound(await thrownBy(() => missing("en", "galerie-example")))).toBe(true);
+    it("in the browser, answers 404 without loading the slug tables", async () => {
+        expect(isNotFound(await thrownBy(() => missing("de", "germany")))).toBe(true);
     });
 });
 

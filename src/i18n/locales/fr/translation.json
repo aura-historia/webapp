@@ -1642,7 +1642,7 @@
       "steps": {
         "connect": {
           "title": "Connectez",
-          "description": "Une fois admis, revendiquez votre boutique dans le tableau de bord partenaire et connectez Shopify, WooCommerce ou notre API. Vos pièces apparaissent ensuite dans notre recherche."
+          "description": "Une fois admis, votre fournisseur apparaît dans le tableau de bord partenaire. Connectez Shopify, WooCommerce ou notre API, et vos pièces apparaissent ensuite dans notre recherche."
         },
         "review": {
           "title": "Examen",

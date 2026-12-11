@@ -9,13 +9,14 @@ import { ShopPageSkeleton } from "@/features/shop/profile/components/ShopPageSke
 import { ShopProfilePage } from "@/features/shop/profile/pages/ShopProfilePage.tsx";
 import { useCallback, useMemo } from "react";
 import { isApiNotFoundError } from "@/lib/api/apiError.ts";
+import { validateProviderPlaceSearch } from "@/features/provider-directory/lib/providerDirectorySearch.ts";
 import { legacyPlacePath } from "@/features/provider-directory/lib/placeSlugRedirect.ts";
 
 // A provider's page. `/shops/:slug`, its former URL, redirects here. Places live under
 // `/providers/in/`, so the one segment here is always a provider slug.
 export const Route = createFileRoute("/$lng/providers/$shopSlugId/")({
     validateSearch: validateShopProfileSearch,
-    loader: async ({ context: { queryClient }, params: { lng, shopSlugId } }) => {
+    loader: async ({ context: { queryClient }, params: { lng, shopSlugId }, location }) => {
         try {
             const data = await queryClient.ensureQueryData(
                 getPublicListingSourceBySlugOptions({
@@ -26,11 +27,19 @@ export const Route = createFileRoute("/$lng/providers/$shopSlugId/")({
         } catch (error) {
             if (isApiNotFoundError(error)) {
                 // Country pages lived at `/providers/{country}` before they moved under `/in/`.
-                const place = await legacyPlacePath([shopSlugId], lng);
+                // Only old links and bookmarks reach them, as document requests: look them up on
+                // the server, so a client navigation to a gone provider loads no slug tables.
+                const place =
+                    typeof window === "undefined"
+                        ? await legacyPlacePath([shopSlugId], lng).catch(() => undefined)
+                        : undefined;
                 if (place !== undefined) {
                     throw redirect({
                         to: "/$lng/providers/in/$",
                         params: { lng, _splat: place },
+                        search: validateProviderPlaceSearch(
+                            location.search as Record<string, unknown>,
+                        ),
                         replace: true,
                         statusCode: 301,
                     });

@@ -1642,7 +1642,7 @@
       "steps": {
         "connect": {
           "title": "Collega",
-          "description": "Una volta ammesso, rivendica il tuo shop nella dashboard partner e collega Shopify, WooCommerce o la nostra API. I tuoi pezzi compaiono poi nella nostra ricerca."
+          "description": "Una volta ammesso, il tuo fornitore compare nella dashboard partner. Collega Shopify, WooCommerce o la nostra API e i tuoi pezzi compariranno nella nostra ricerca."
         },
         "review": {
           "title": "Valutazione",
@@ -2258,7 +2258,7 @@
       "note": "Aura Historia indicizza gli annunci pubblici di questo fornitore. Acquisti direttamente dal fornitore.",
       "newTab": "(si apre in una nuova scheda)",
       "partner": {
-        "question": "È la sua attività?",
+        "question": "È la tua attività?",
         "apply": "Candidarsi come partner"
       }
     },

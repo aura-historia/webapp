@@ -83,8 +83,9 @@ src/features/<feature-name>/
   that slug ([backend#3337](https://github.com/aura-historia/backend/issues/3337)). Former URLs
   redirect permanently (#1488): `/shops/{slug}` to the provider page with its `q`;
   `/providers/{country}/{region}/…` (`src/routes/$lng.providers.$.tsx`) and a one-segment
-  `/providers/{country}` that no provider holds (the provider loader's 404 path) to the place under
-  `/in/`, in any language's slugs (`legacyPlacePath`); `/partners/shop-access` to
+  `/providers/{country}` that no provider holds (the provider loader's 404 path, on the server only:
+  old links arrive as document requests, so client navigations load no slug tables) to the place
+  under `/in/`, in any language's slugs (`legacyPlacePath`), each with its search; `/partners/shop-access` to
   `/partners/providers`.
 - The place loader waits for the coverage snapshot (shared with the directory, cached five
   minutes), because it decides whether the page is indexed, and prefetches the first page of the

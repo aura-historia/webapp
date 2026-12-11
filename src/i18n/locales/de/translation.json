@@ -1642,7 +1642,7 @@
       "steps": {
         "connect": {
           "title": "Anbinden",
-          "description": "Nach der Aufnahme beanspruchen Sie Ihren Shop im Partner-Dashboard und binden Shopify, WooCommerce oder unsere API an. Danach erscheinen Ihre Objekte in unserer Suche."
+          "description": "Nach der Aufnahme erscheint Ihr Anbieter im Partner-Dashboard. Binden Sie Shopify, WooCommerce oder unsere API an, danach erscheinen Ihre Objekte in unserer Suche."
         },
         "review": {
           "title": "Prüfung",
@@ -6953,7 +6953,7 @@
     "roles": {
       "provider": {
         "label": "Ich bin der Anbieter",
-        "description": "Ich betreibe das Geschäft dieses Anbieters oder darf für ihn sprechen."
+        "description": "Ich führe das Unternehmen dieses Anbieters oder darf für ihn sprechen."
       },
       "rightsHolder": {
         "label": "Ich halte Rechte an diesem Inhalt",

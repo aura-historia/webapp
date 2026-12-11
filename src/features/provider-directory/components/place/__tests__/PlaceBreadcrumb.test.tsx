@@ -36,7 +36,7 @@ async function renderAt(path: string, trail: PlaceTrail) {
     const directory = createRoute({ getParentRoute: () => language, path: "providers/" });
     const place = createRoute({
         getParentRoute: () => language,
-        path: "providers/$",
+        path: "providers/in/$",
         component: () => <PlaceBreadcrumb trail={trail} />,
     });
     const router = createRouter({
