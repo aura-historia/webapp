@@ -10,7 +10,7 @@ type Props = {
 /** A search filter match: the search result card with the feedback row beneath it. */
 export function SearchFilterMatchCard({ product, filterId }: Props) {
     return (
-        <div className="flex min-w-0 flex-col">
+        <div data-result-card-wrap className="flex min-w-0 flex-col">
             <SearchResultCard product={product} />
             <MatchFeedbackButtons
                 filterId={filterId}

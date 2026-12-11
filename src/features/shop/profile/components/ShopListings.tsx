@@ -223,7 +223,7 @@ export function ShopListings({ source, query, onQueryChange }: ShopListingsProps
     } else {
         content = (
             <>
-                <div className={SHOP_GRID_CLASS}>
+                <div className={SHOP_GRID_CLASS} data-result-card-grid>
                     {products.map((product) => (
                         <SearchResultCard key={product.productListingId} product={product} />
                     ))}

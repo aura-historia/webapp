@@ -91,7 +91,8 @@ function SearchResultCardComponent({
     }, [unseenNotificationIds, markSeen.mutate]);
 
     return (
-        <article className="@container flex h-full min-w-0 flex-col gap-3 text-ink">
+        // `data-result-card` lets a grid marked `data-result-card-grid` line up its cards' rows (styles.css).
+        <article data-result-card className="flex h-full min-w-0 flex-col gap-3 text-ink">
             <div
                 className={cn(
                     "relative aspect-square overflow-hidden rounded-md bg-image-ground",
@@ -169,7 +170,7 @@ function SearchResultCardComponent({
                 </div>
             </div>
 
-            <div className="flex min-w-0 flex-col gap-1.5">
+            <div data-result-card-body className="flex min-w-0 flex-col gap-1.5">
                 <div className="flex min-w-0 items-center gap-2">
                     <Link
                         to="/$lng/shops/$shopSlugId"
@@ -190,16 +191,17 @@ function SearchResultCardComponent({
                     onClick={handleProductClick}
                     className={cn("group rounded-xs", "focus-ring")}
                 >
-                    {/* Two lines tall even for a short title, so every card has the same height. */}
+                    {/* In a result grid the title's row is as tall as the longest title beside it. */}
                     <h3
                         id={titleId}
-                        className="line-clamp-2 min-h-[2.5em] font-serif text-object-title-sm font-normal group-hover:underline group-hover:underline-offset-3"
+                        className="line-clamp-2 font-serif text-object-title-sm font-normal group-hover:underline group-hover:underline-offset-3"
                     >
                         {title}
                     </h3>
                 </ProductListingLink>
                 {/* The facts line keeps its space when empty, beside the price on the right. */}
-                <div className="mt-0.5 flex min-h-[1.4em] items-center gap-2.5 text-meta">
+                {/* The container for the price size: not the card, since a container cannot be a subgrid. */}
+                <div className="@container mt-0.5 flex min-h-[1.4em] items-center gap-2.5 text-meta">
                     <div className="min-w-0 flex-1">
                         {!isWithdrawn && (
                             <ListingCardFactsLine

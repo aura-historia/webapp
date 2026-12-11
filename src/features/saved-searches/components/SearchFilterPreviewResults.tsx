@@ -22,7 +22,7 @@ type Props = {
     readonly emptyNote?: ReactNode;
 };
 
-const PREVIEW_GRID_CLASS = "grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4";
+const PREVIEW_GRID_CLASS = "grid grid-cols-2 gap-x-3 result-card-gap-5 sm:gap-x-4";
 const PREVIEW_NOTE_CLASS =
     "rounded-panel bg-surface px-5 py-6 text-body-sm text-ink-secondary shadow-ring";
 
@@ -76,7 +76,7 @@ export function SearchFilterPreviewResults({
     } else if (preview.data?.items.length) {
         content = (
             <>
-                <div className={PREVIEW_GRID_CLASS}>
+                <div className={PREVIEW_GRID_CLASS} data-result-card-grid>
                     {preview.data.items.map((product) => (
                         <SearchResultCard key={product.productListingId} product={product} />
                     ))}

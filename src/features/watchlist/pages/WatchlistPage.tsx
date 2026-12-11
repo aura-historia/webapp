@@ -19,7 +19,7 @@ const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3", "skeleton-4"] as
 
 /** Two columns on phones, three from tablets, four once the page is wide enough. */
 const WATCHLIST_GRID_CLASS =
-    "grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 min-[1180px]:grid-cols-4";
+    "grid grid-cols-2 gap-x-3 sm:gap-x-6 result-card-gap-7 sm:result-card-gap-10 md:grid-cols-3 min-[1180px]:grid-cols-4";
 
 export function WatchlistPage() {
     const { t } = useTranslation();
@@ -93,7 +93,7 @@ export function WatchlistPage() {
     } else {
         content = (
             <>
-                <div className={WATCHLIST_GRID_CLASS}>
+                <div className={WATCHLIST_GRID_CLASS} data-result-card-grid>
                     {allProducts.map((product) => (
                         <SearchResultCard key={product.productListingId} product={product} />
                     ))}

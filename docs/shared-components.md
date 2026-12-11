@@ -16,6 +16,7 @@ together with the design system.
 | --- | --- | --- |
 | `focus-ring` | Tailwind utility, `src/styles.css` | The brass keyboard focus ring (2px solid `brass`, 3px offset, on `:focus-visible`). Put it on every interactive element. Do not restate the outline utilities or define a `FOCUS_CLASS` constant. |
 | `scroll-fade-x` | Tailwind utility, `src/styles.css` | Edge fades on a row that scrolls sideways with its scrollbar hidden; pair with `ref={observeScrollFade}`. `[--fade-size:var(--page-gutter)]` on a snap rail. |
+| `result-card-gap-*` and `data-result-card-grid` | Tailwind utility and attribute, `src/styles.css` | A grid of `SearchResultCard`s: the attribute lets the cards share the grid's rows (subgrid), so titles, prices and footers line up per row; `result-card-gap-7` sets the row spacing in place of `gap-y-7`. A wrapper around a card (a saved-search match) is `data-result-card-wrap`. |
 | `PAGE_COLUMN_CLASS` | `src/lib/ui/layoutClasses.ts` | The page column: content width plus the page gutter. Add the page's own padding with `cn(PAGE_COLUMN_CLASS, "pt-8 pb-24")`. |
 | `HATCHED_PLACEHOLDER_CLASS` | `src/lib/ui/layoutClasses.ts` | The hatched ground behind a missing or hidden object photo. |
 | `cn` | `src/lib/utils.ts` | Class composition; knows the design-system type styles, radii and shadows, so overrides win. |
