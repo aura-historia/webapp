@@ -30,7 +30,7 @@ type ProviderCardProps = {
 function ProviderCardComponent({ shop, location }: ProviderCardProps) {
     const { t } = useTranslation();
     const linkProps = {
-        to: "/$lng/shops/$shopSlugId",
+        to: "/$lng/providers/$shopSlugId",
         from: "/$lng",
         params: (current: Record<string, string>) => ({ ...current, shopSlugId: shop.slugId }),
     } as const;

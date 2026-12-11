@@ -1,13 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { PartnerListingSourcesPage } from "@/features/partner/listing-source-access/pages/PartnerListingSourcesPage.tsx";
-import { generatePageHeadMeta } from "@/lib/seo/pageHeadMeta.ts";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// The partner dashboard's provider list moved from `/partners/shop-access` to
+// `/partners/providers` (#1488).
 export const Route = createFileRoute("/$lng/_auth/partners/shop-access")({
-    head: ({ params }) =>
-        generatePageHeadMeta({
-            pageKey: "partnerListingSources",
-            language: params.lng,
-            noIndex: true,
-        }),
-    component: PartnerListingSourcesPage,
+    beforeLoad: ({ params }) => {
+        throw redirect({
+            to: "/$lng/partners/providers",
+            params: { lng: params.lng },
+            replace: true,
+            statusCode: 301,
+        });
+    },
 });

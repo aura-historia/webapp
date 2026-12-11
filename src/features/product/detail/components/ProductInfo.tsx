@@ -117,7 +117,7 @@ export function ProductInfo({
                 <div className="flex flex-col gap-3.5">
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                         <Link
-                            to="/$lng/shops/$shopSlugId"
+                            to="/$lng/providers/$shopSlugId"
                             params={(current) => ({
                                 ...current,
                                 shopSlugId: product.source.slugId,

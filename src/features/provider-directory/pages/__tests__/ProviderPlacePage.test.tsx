@@ -240,9 +240,9 @@ describe("ProviderPlacePage", () => {
 
         const regions = within(screen.getByRole("list", { name: "Regionen" }));
         expect(regions.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-            "/de/providers/deutschland/bayern",
-            "/de/providers/deutschland/berlin",
-            "/de/providers/deutschland/bremen",
+            "/de/providers/in/deutschland/bayern",
+            "/de/providers/in/deutschland/berlin",
+            "/de/providers/in/deutschland/bremen",
         ]);
         expect(regions.getByRole("link", { name: "Bayern: 136 Händler" })).toBeInTheDocument();
         expect(regions.getByText("Region noch nicht bekannt")).toBeInTheDocument();
@@ -302,7 +302,7 @@ describe("ProviderPlacePage", () => {
         const breadcrumb = screen.getByRole("navigation", { name: "Brotkrümelnavigation" });
         expect(within(breadcrumb).getByRole("link", { name: "Deutschland" })).toHaveAttribute(
             "href",
-            "/de/providers/deutschland",
+            "/de/providers/in/deutschland",
         );
         expect(
             screen.getByRole("heading", { level: 1, name: "Händler in Bayern." }),
@@ -321,8 +321,8 @@ describe("ProviderPlacePage", () => {
 
         const others = within(screen.getByRole("navigation", { name: "Weitere Regionen" }));
         expect(others.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-            "/de/providers/deutschland/berlin",
-            "/de/providers/deutschland/bremen",
+            "/de/providers/in/deutschland/berlin",
+            "/de/providers/in/deutschland/bremen",
         ]);
         expect(
             screen.getByRole("heading", { name: "Alle Händler in Bayern." }),
@@ -345,7 +345,7 @@ describe("ProviderPlacePage", () => {
         const nested = within(await screen.findByRole("list", { name: "Regionen" }));
         expect(nested.getByRole("link", { name: "Paris: 7 Händler" })).toHaveAttribute(
             "href",
-            "/de/providers/frankreich/ile-de-france/paris",
+            "/de/providers/in/frankreich/ile-de-france/paris",
         );
         expect(
             screen.getByText(

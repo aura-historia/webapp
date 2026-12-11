@@ -136,7 +136,7 @@ describe("ProductDealerItems", () => {
         );
         expect(screen.getByText("01–02 / 02")).toBeInTheDocument();
         const shopLink = screen.getByText("Anbieterprofil ansehen").closest("a");
-        expect(shopLink).toHaveAttribute("href", "/de/shops/shop-1");
+        expect(shopLink).toHaveAttribute("href", "/de/providers/shop-1");
     });
 
     it("renders product cards in a carousel", () => {

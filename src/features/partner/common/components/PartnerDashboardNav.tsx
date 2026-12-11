@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils.ts";
 type SectionPath =
     | "/$lng/partners"
     | "/$lng/partners/applications"
-    | "/$lng/partners/shop-access"
+    | "/$lng/partners/providers"
     | "/$lng/partners/locations"
     | "/$lng/partners/access-tokens";
 
@@ -37,7 +37,7 @@ const SECTIONS: readonly Section[] = [
         icon: FileText,
     },
     {
-        to: "/$lng/partners/shop-access",
+        to: "/$lng/partners/providers",
         labelKey: "partnerDashboard.nav.providers",
         icon: Store,
     },

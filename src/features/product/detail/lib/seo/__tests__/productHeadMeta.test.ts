@@ -119,7 +119,7 @@ describe("generateProductHeadMeta", () => {
         expect(jsonLd.offers.seller).toEqual({
             "@type": "Organization",
             name: product.source.name,
-            url: `https://aura-historia.com/fr/shops/${product.source.slugId}`,
+            url: `https://aura-historia.com/fr/providers/${product.source.slugId}`,
         });
     });
 });

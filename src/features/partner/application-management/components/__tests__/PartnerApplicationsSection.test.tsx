@@ -298,7 +298,7 @@ describe("immutable application workflow", () => {
             expect(terms[1].nextElementSibling).toHaveTextContent("pa_owned");
             expect(within(dialog).getByRole("link", { name: "Anbieter ansehen" })).toHaveAttribute(
                 "href",
-                "/de/partners/shop-access",
+                "/de/partners/providers",
             );
             expect(
                 within(dialog).queryByRole("button", { name: "Antrag zurückziehen" }),

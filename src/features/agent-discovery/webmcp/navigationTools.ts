@@ -148,7 +148,7 @@ export function createNavigationTools(router: AnyRouter, pageOrigin: string): We
             const listingSourceSlugId = readRequiredString(input, "listingSourceSlugId");
             return open(
                 router.buildLocation({
-                    to: "/$lng/shops/$shopSlugId",
+                    to: "/$lng/providers/$shopSlugId",
                     params: { lng: currentLanguage(), shopSlugId: listingSourceSlugId },
                 }),
                 `No provider has the slug ${listingSourceSlugId}`,

@@ -11,7 +11,7 @@ Key facts for agents:
 - Prefer the MCP server or the REST API over scraping web pages: both return complete, structured data, and the public catalogue needs no account.
 - Website pages carry a language prefix: `de`, `en`, `es`, `fr` or `it`. A path without a prefix redirects to a preferred language.
 - Listing search: `https://aura-historia.com/{lang}/search?q={query}`, optionally with `sortField` (`RELEVANCE`, `CREATION_DATE`, `UPDATE_DATE`) and `sortOrder` (`ASC`, `DESC`). Provider directory by name or country: `https://aura-historia.com/{lang}/providers?q={name}`, `https://aura-historia.com/{lang}/providers?country={code}`.
-- Listing pages use `https://aura-historia.com/{lang}/products/{productListingTitleSlugId}`; provider pages use `https://aura-historia.com/{lang}/shops/{shopSlugId}`.
+- Listing pages use `https://aura-historia.com/{lang}/products/{productListingTitleSlugId}`; provider pages use `https://aura-historia.com/{lang}/providers/{listingSourceSlugId}`, and the directory's country and region pages `https://aura-historia.com/{lang}/providers/in/{country}/{region}` with slugs in the page language.
 - Account, partner and admin areas (`/{lang}/me/`, `/{lang}/partners/`, `/{lang}/admin/`) require sign-in and are not public content.
 
 ## MCP server

@@ -155,7 +155,7 @@ describe("PartnerOverviewPage", () => {
         );
         expect(within(providers).getByRole("link", { name: "Anbieter ansehen" })).toHaveAttribute(
             "href",
-            "/de/partners/shop-access",
+            "/de/partners/providers",
         );
 
         const tokens = tile("Access-Token");

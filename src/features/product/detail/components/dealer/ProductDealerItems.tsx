@@ -51,7 +51,7 @@ export function ProductDealerItems({ source, excludeProductListingId }: ProductD
     );
     const profileLink = (
         <Link
-            to="/$lng/shops/$shopSlugId"
+            to="/$lng/providers/$shopSlugId"
             params={(current) => ({ ...current, shopSlugId: source.slugId })}
             from="/$lng"
             className="inline-flex min-h-11 items-center gap-1.5 self-start text-body-sm font-medium underline decoration-line-strong underline-offset-3 hover:text-brass-ink focus-ring"

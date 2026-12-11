@@ -7,7 +7,7 @@ import { renderWithRouter } from "@/test/utils.tsx";
 const SECTIONS = [
     ["Übersicht", "/de/partners"],
     ["Partner-Anträge", "/de/partners/applications"],
-    ["Anbieter", "/de/partners/shop-access"],
+    ["Anbieter", "/de/partners/providers"],
     ["Standorte", "/de/partners/locations"],
     ["Access-Token", "/de/partners/access-tokens"],
 ] as const;

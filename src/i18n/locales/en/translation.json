@@ -64,7 +64,7 @@
       "title": "Admin Dashboard | Aura Historia"
     },
     "shop": {
-      "defaultName": "Shop",
+      "defaultName": "Provider",
       "description": "Current listings from {{shop}} – art, antiques and design objects, found and kept up to date on Aura Historia."
     },
     "terms": {
@@ -2332,7 +2332,7 @@
       "note": "Aura Historia indexes the public listings of this provider. You buy directly from the provider.",
       "newTab": "(opens in a new tab)",
       "partner": {
-        "question": "Is this your shop?",
+        "question": "Is this your business?",
         "apply": "Apply as a partner"
       }
     },
@@ -2440,7 +2440,7 @@
         "nameDescription": "Give your search filter a name, then the words it should look for.",
         "priceStatus": "Price & Status",
         "priceStatusDescription": "Define your price range and select which listing statuses to include – for example only available items, or also reserved and pre-order pieces.",
-        "shop": "Shop",
+        "shop": "Providers",
         "shopDescription": "Specifically select provider types – renowned auction houses, specialized art and antiques dealers or marketplaces – and include or exclude individual providers.",
         "date": "Date",
         "dateDescription": "Narrow down the search by time – by auction date, date of first publication, or the last update of the listing.",
@@ -6953,7 +6953,7 @@
     "roles": {
       "provider": {
         "label": "I am the provider",
-        "description": "I run this shop or am authorised to speak for it."
+        "description": "I run this provider's business or am authorised to speak for it."
       },
       "rightsHolder": {
         "label": "I hold rights to this content",

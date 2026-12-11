@@ -88,43 +88,43 @@ describe("generateHreflangLinks", () => {
 describe("generateLocalizedHreflangLinks", () => {
     it("links each language's own path and points x-default at the default language", () => {
         const links = generateLocalizedHreflangLinks({
-            de: "/providers/deutschland/bayern",
-            en: "/providers/germany/bavaria",
-            fr: "/providers/allemagne/baviere",
-            es: "/providers/alemania/baviera",
-            it: "/providers/germania/baviera",
+            de: "/providers/in/deutschland/bayern",
+            en: "/providers/in/germany/bavaria",
+            fr: "/providers/in/allemagne/baviere",
+            es: "/providers/in/alemania/baviera",
+            it: "/providers/in/germania/baviera",
         });
 
         expect(links).toEqual([
             {
                 rel: "alternate",
                 hrefLang: "de",
-                href: "https://aura-historia.com/de/providers/deutschland/bayern",
+                href: "https://aura-historia.com/de/providers/in/deutschland/bayern",
             },
             {
                 rel: "alternate",
                 hrefLang: "en",
-                href: "https://aura-historia.com/en/providers/germany/bavaria",
+                href: "https://aura-historia.com/en/providers/in/germany/bavaria",
             },
             {
                 rel: "alternate",
                 hrefLang: "fr",
-                href: "https://aura-historia.com/fr/providers/allemagne/baviere",
+                href: "https://aura-historia.com/fr/providers/in/allemagne/baviere",
             },
             {
                 rel: "alternate",
                 hrefLang: "es",
-                href: "https://aura-historia.com/es/providers/alemania/baviera",
+                href: "https://aura-historia.com/es/providers/in/alemania/baviera",
             },
             {
                 rel: "alternate",
                 hrefLang: "it",
-                href: "https://aura-historia.com/it/providers/germania/baviera",
+                href: "https://aura-historia.com/it/providers/in/germania/baviera",
             },
             {
                 rel: "alternate",
                 hrefLang: "x-default",
-                href: "https://aura-historia.com/en/providers/germany/bavaria",
+                href: "https://aura-historia.com/en/providers/in/germany/bavaria",
             },
         ]);
     });

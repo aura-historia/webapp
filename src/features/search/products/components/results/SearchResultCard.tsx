@@ -238,7 +238,7 @@ function SearchResultCardComponent({
             <div className="flex min-w-0 flex-col gap-1.5">
                 <div className="flex min-w-0 items-center gap-2">
                     <Link
-                        to="/$lng/shops/$shopSlugId"
+                        to="/$lng/providers/$shopSlugId"
                         params={(current) => ({ ...current, shopSlugId: product.source.slugId })}
                         from="/$lng"
                         title={provider}

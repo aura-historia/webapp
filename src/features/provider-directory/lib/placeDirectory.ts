@@ -26,7 +26,7 @@ export type PlaceTrail = {
 export type PlaceLink = {
     readonly code: string;
     readonly name: string;
-    /** The slugs after `/providers/`, from the country down to the place. */
+    /** The slugs after `/providers/in/`, from the country down to the place. */
     readonly segments: readonly string[];
     readonly dealers: number;
 };
@@ -98,7 +98,7 @@ export function resolveRegionSlugs(
     return regions;
 }
 
-/** The trail's slugs after `/providers/`. */
+/** The trail's slugs after `/providers/in/`. */
 export function placeSegments(trail: PlaceTrail): string[] {
     return [trail.country.slug, ...trail.regions.map((region) => region.slug)];
 }
