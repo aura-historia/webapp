@@ -2,6 +2,7 @@ import { ProductStateFilter } from "@/features/search/products/components/filter
 import { MerchantFilters } from "@/features/search/products/components/filters/MerchantFilters.tsx";
 import { PriceSpanFilter } from "@/features/search/products/components/filters/PriceSpanFilter.tsx";
 import { LocationFilter } from "@/features/search/products/components/filters/LocationFilter.tsx";
+import { ShippingFilter } from "@/features/search/products/components/filters/ShippingFilter.tsx";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { Form } from "@/components/ui/form.tsx";
 import { cn } from "@/lib/utils.ts";
@@ -139,6 +140,7 @@ export function SearchFilters({
             <MerchantFilters />
             <PriceSpanFilter />
             <LocationFilter searchArgs={searchFilters} origin={origin} variant={variant} />
+            <ShippingFilter searchArgs={searchFilters} variant={variant} />
             <AuctionDateSpanFilter />
             <CreationDateSpanFilter />
             <UpdateDateSpanFilter />

@@ -1,9 +1,9 @@
 import { SearchFilters } from "@/features/search/products/components/SearchFilters.tsx";
 import { NavSearchField } from "@/features/app-shell/components/navigation/NavSearchField.tsx";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { expandFilterCard, renderWithRouter } from "@/test/utils.tsx";
+import { expandFilterCard, renderWithRouter, stubMatchMedia } from "@/test/utils.tsx";
 import { SEARCHABLE_LISTING_AVAILABILITIES } from "@/data/internal/product/ListingAvailability.ts";
 import {
     Outlet,
@@ -91,8 +91,10 @@ describe("SearchFilters", () => {
             expect(screen.getByPlaceholderText("Min")).toHaveValue("");
             expect(screen.getByPlaceholderText("Max")).toHaveValue("");
             expect(screen.getAllByText("Beliebig")).toHaveLength(4);
+            const pickup = screen.getByRole("checkbox", { name: /Abholung angeboten/ });
+            expect(pickup).not.toBeChecked();
             for (const checkbox of screen.getAllByRole("checkbox")) {
-                expect(checkbox).toBeChecked();
+                if (checkbox !== pickup) expect(checkbox).toBeChecked();
             }
             expect(router.state.location.search).toEqual({
                 q: "chair",
@@ -292,7 +294,11 @@ describe("SearchFilters", () => {
                 screen.getByRole("combobox", { name: "Länder und Regionen" }),
                 "österr",
             );
-            await user.click(await screen.findByRole("option", { name: /^Österreich/ }));
+            await user.click(
+                within(await screen.findByRole("listbox")).getByRole("option", {
+                    name: /^Österreich/,
+                }),
+            );
 
             await waitFor(() =>
                 expect(router.state.location.search).toMatchObject({ countries: ["AT"] }),
@@ -312,6 +318,93 @@ describe("SearchFilters", () => {
                 await screen.findByText(/Ihr Standort wird nur für die Suche verwendet/),
             ).toBeVisible();
             expect(screen.getByLabelText("Im Umkreis von")).toHaveValue("25");
+        });
+    });
+    describe("delivery and pick-up", () => {
+        beforeEach(() => stubMatchMedia(() => true));
+        afterEach(() => vi.unstubAllGlobals());
+
+        const pick = async (trigger: RegExp, option: RegExp) => {
+            await user.click(screen.getByRole("button", { name: trigger }));
+            await user.click(await screen.findByRole("option", { name: option }));
+        };
+
+        it("waits for a country before the maximum and service, then sends the country", async () => {
+            const router = await renderSearchPage("/de/search?q=commode");
+
+            expect(
+                screen.getByLabelText("Höchstens pro Objekt").closest("[aria-disabled]"),
+            ).toHaveAttribute("aria-disabled", "true");
+
+            await pick(/^Liefert nach: Beliebiges Land/, /^Frankreich/);
+
+            await waitFor(() =>
+                expect(router.state.location.search).toMatchObject({ shipTo: "FR" }),
+            );
+            expect(screen.getByLabelText("Höchstens pro Objekt").closest("[inert]")).toBeNull();
+        });
+
+        it("keeps an authored maximum in its own currency", async () => {
+            const router = await renderSearchPage("/de/search?q=commode&shipTo=FR");
+
+            await pick(/^Währung des Höchstbetrags: EUR/, /^GBP/);
+            expect(
+                screen.getByText(/Preise in jeder Währung zählen, umgerechnet in GBP/),
+            ).toBeVisible();
+            await user.type(screen.getByLabelText("Höchstens pro Objekt"), "40,5");
+            await user.tab();
+
+            await waitFor(() =>
+                expect(router.state.location.search).toMatchObject({
+                    shipTo: "FR",
+                    shipMax: 40.5,
+                    shipCurrency: "GBP",
+                }),
+            );
+        });
+
+        it("explains a malformed maximum and sends nothing", async () => {
+            const router = await renderSearchPage("/de/search?q=commode&shipTo=FR");
+
+            await user.type(screen.getByLabelText("Höchstens pro Objekt"), "12.345");
+            await user.tab();
+
+            expect(await screen.findByText("Für EUR höchstens 2 Nachkommastellen.")).toBeVisible();
+            expect(screen.getByLabelText("Höchstens pro Objekt")).toHaveAttribute(
+                "aria-invalid",
+                "true",
+            );
+            expect(router.state.location.search.shipMax).toBeUndefined();
+        });
+
+        it("restores a direct link and clears the offer but keeps pick-up for any country", async () => {
+            const router = await renderSearchPage(
+                "/de/search?q=commode&shipTo=FR&shipMax=40&shipCurrency=EUR&pickup=true",
+            );
+
+            expect(screen.getByRole("button", { name: "Liefert nach: Frankreich" })).toBeVisible();
+            expect(screen.getByLabelText("Höchstens pro Objekt")).toHaveValue("40");
+            expect(screen.getByRole("checkbox", { name: /Abholung angeboten/ })).toBeChecked();
+
+            await pick(/^Liefert nach: Frankreich/, /^Beliebiges Land/);
+
+            await waitFor(() => {
+                const search = router.state.location.search;
+                expect(search.pickup).toBe(true);
+                expect(search.shipTo).toBeUndefined();
+                expect(search.shipMax).toBeUndefined();
+            });
+        });
+
+        it("filters by pick-up alone", async () => {
+            const router = await renderSearchPage("/de/search?q=commode");
+
+            await user.click(screen.getByRole("checkbox", { name: /Abholung angeboten/ }));
+
+            await waitFor(() =>
+                expect(router.state.location.search).toMatchObject({ pickup: true }),
+            );
+            expect(router.state.location.search.shipTo).toBeUndefined();
         });
     });
 });

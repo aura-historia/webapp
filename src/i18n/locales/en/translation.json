@@ -890,6 +890,41 @@
         "headline": "This location search <em>couldn’t run.</em>",
         "description": "Check the places and distance, or reset the location filter."
       }
+    },
+    "shipping": {
+      "title": "Delivery & pick-up",
+      "reset": "Reset delivery filter",
+      "deliversTo": "Delivers to",
+      "anyCountry": "Any country",
+      "countrySearch": "Search countries",
+      "countrySearchEmpty": "No country found",
+      "maximum": "Most per item",
+      "maximumPlaceholder": "Any",
+      "currencyLabel": "Currency of the maximum",
+      "maximumHint": "Prices in any currency count, converted to {{currency}} at the exchange rate when you search.",
+      "pickup": "Pick-up offered",
+      "pickupHint": "The provider states that you can collect it.",
+      "summaryPickup": "Pick-up",
+      "validation": {
+        "number": "Enter an amount such as 40.",
+        "decimals": "Use at most {{count}} decimal places for {{currency}}.",
+        "wholeAmounts": "Use a whole amount for {{currency}}."
+      },
+      "chip": {
+        "deliversTo": "Delivers to",
+        "maximum": "up to {{amount}} per item",
+        "pickup": "Pick-up",
+        "pickupOffered": "offered"
+      },
+      "rejected": {
+        "headline": "This delivery search <em>couldn’t run.</em>",
+        "description": "Check the country and maximum, or reset the delivery filter."
+      },
+      "noResults": {
+        "headline": "No delivery offer <em>fits.</em>",
+        "description": "Many providers don’t publish delivery terms, so listings that do deliver can be missing here. Raise the maximum or remove the delivery filter.",
+        "remove": "Remove delivery filter"
+      }
     }
   },
   "product": {

@@ -10,7 +10,10 @@ import { SaveSearchButton } from "@/features/saved-searches/components/SaveSearc
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
 import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { useSearch } from "@/features/search/products/hooks/useSearch.ts";
-import { GeographySearchError } from "@/features/search/products/lib/searchErrors.ts";
+import {
+    GeographySearchError,
+    ShippingSearchError,
+} from "@/features/search/products/lib/searchErrors.ts";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
 import { formatGeographicDistance } from "@/features/geography/lib/formatGeography.ts";
 import { parseSearchDistance, type SearchLocation } from "@/data/internal/search/SearchLocation.ts";
@@ -65,6 +68,7 @@ export function SearchResults({
             : undefined;
     const changeLocation = (location: SearchLocation | undefined) =>
         onChangeFilters?.({ ...searchFilters, location });
+    const removeShipping = () => onChangeFilters?.({ ...searchFilters, shipping: undefined });
 
     const allProducts = data?.pages.flatMap((page: SearchResultData) => page.products) ?? [];
     const totalProducts = data?.pages[0]?.total;
@@ -100,6 +104,26 @@ export function SearchResults({
             >
                 <Button variant="secondary" onClick={() => changeLocation(undefined)}>
                     {t("search.location.reset")}
+                </Button>
+            </StatePanel>
+        );
+    }
+
+    if (error instanceof ShippingSearchError) {
+        return (
+            <StatePanel
+                icon={TriangleAlert}
+                alert
+                title={
+                    <Trans
+                        i18nKey="search.shipping.rejected.headline"
+                        components={HEADLINE_COMPONENTS}
+                    />
+                }
+                description={t("search.shipping.rejected.description")}
+            >
+                <Button variant="secondary" onClick={removeShipping}>
+                    {t("search.shipping.reset")}
                 </Button>
             </StatePanel>
         );
@@ -165,21 +189,11 @@ export function SearchResults({
 
     if (allProducts.length === 0) {
         return (
-            <StatePanel
-                icon={SearchX}
-                title={
-                    <Trans
-                        i18nKey="search.messages.noResults.headline"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
-                description={`${t("search.messages.noResults.description")} ${t("search.messages.noResults.saveHint")}`}
-            >
-                <Button onClick={onResetFilters} variant="secondary">
-                    {t("search.resetAllFilters")}
-                </Button>
-                <SaveSearchButton searchArgs={searchFilters} size="md" />
-            </StatePanel>
+            <EmptyResults
+                searchFilters={searchFilters}
+                onResetFilters={onResetFilters}
+                onRemoveShipping={removeShipping}
+            />
         );
     }
 
@@ -213,5 +227,47 @@ export function SearchResults({
 
             {hasNextPage && <div ref={sentinelRef} aria-hidden className="h-px w-full" />}
         </div>
+    );
+}
+
+/**
+ * No results. With a delivery filter it says that missing listings do not prove a provider does
+ * not deliver (many publish no terms) and offers to remove that filter.
+ */
+function EmptyResults({
+    searchFilters,
+    onResetFilters,
+    onRemoveShipping,
+}: {
+    readonly searchFilters: SearchFilterArguments;
+    readonly onResetFilters: () => void;
+    readonly onRemoveShipping: () => void;
+}) {
+    const { t } = useTranslation();
+    const shipping = searchFilters.shipping !== undefined;
+    return (
+        <StatePanel
+            icon={SearchX}
+            title={
+                <Trans
+                    i18nKey={
+                        shipping
+                            ? "search.shipping.noResults.headline"
+                            : "search.messages.noResults.headline"
+                    }
+                    components={HEADLINE_COMPONENTS}
+                />
+            }
+            description={
+                shipping
+                    ? t("search.shipping.noResults.description")
+                    : `${t("search.messages.noResults.description")} ${t("search.messages.noResults.saveHint")}`
+            }
+        >
+            <Button onClick={shipping ? onRemoveShipping : onResetFilters} variant="secondary">
+                {shipping ? t("search.shipping.noResults.remove") : t("search.resetAllFilters")}
+            </Button>
+            <SaveSearchButton searchArgs={searchFilters} size="md" />
+        </StatePanel>
     );
 }

@@ -20,6 +20,10 @@ Refined global discovery for art, antiques, design objects, dealers, and auction
 - Keep UI in sync with the design file and design system. For components you are asked to work on:
   implement them from the design; if the design is missing or a change is requested, update the design
   file first, built from the design system. Leave other components alone. See `docs/design-guidelines.md`.
+- Never use a native `<select>` (or any other unstyled dropdown): its option list ignores the theme.
+  Use the themed `PreferencePicker` (popover from 768px, bottom sheet below, optional search), or
+  `PreferenceField` in forms; the restyled `select` primitive only for a short list in a toolbar
+  (sort). See `docs/shared-components.md`.
 - Keep routes thin. Put durable workflows in `src/features/`; reuse existing UI and hooks first.
 - Before writing or changing markup, CSS, forms, overlays, images or client-side JavaScript, look up
   the practice with `pnpm web-guidance search "<capability>"` and follow the browser-support policy.

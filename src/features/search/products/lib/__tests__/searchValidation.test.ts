@@ -119,6 +119,8 @@ describe("validateSearchUrlParams", () => {
         "/de/search?q=chair&creationDateFrom=1900-01-01",
         "/de/search?q=chair&auctionDateTo=%222026-04-01T00%3A00%3A00.000Z%22",
         "/de/search?q=chair&priceFrom=invalid&updateDateFrom=invalid",
+        "/de/search?q=chair&shipTo=FR&shipMax=12.5&shipCurrency=EUR&pickup=true",
+        "/de/search?q=chair&shipMax=40&shipCurrency=EUR",
     ])("stops server canonical redirects after normalizing %s", async (href) => {
         const createSearchRouter = (entry: string) => {
             const root = createRootRoute();
@@ -242,5 +244,58 @@ describe("location parameters", () => {
                 location: { kind: "REGION", countries: ["DE", "AT"] as never, subdivisions: [] },
             }),
         ).toMatchObject({ q: "vase", priceTo: 100, countries: ["DE", "AT"] });
+    });
+
+    it("restores a direct delivery link through the URL round trip", () => {
+        const validated = validateSearchUrlParams(
+            defaultParseSearch(
+                "?q=vase&shipTo=FR&shipMax=0&shipCurrency=JPY&pickup=true",
+            ) as RawSearchParams,
+        );
+        expect(validated).toMatchObject({
+            shipTo: "FR",
+            shipMax: 0,
+            shipCurrency: "JPY",
+            pickup: true,
+        });
+        expect(validateSearchParams(validated).shipping).toEqual({
+            country: "FR",
+            referenceRelease: "iso-codes-4.20.1",
+            interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1",
+            maximumPerItem: { amount: 0, currency: "JPY" },
+            collectionOffered: true,
+        });
+        expect(validateSearchUrlParams(validated as RawSearchParams)).toEqual(validated);
+    });
+
+    it("drops a malformed delivery filter as a whole and keeps the other filters", () => {
+        const validated = validateSearchUrlParams({
+            q: "vase",
+            priceTo: 100,
+            shipTo: "FR",
+            shipMax: 40,
+            pickup: true,
+        } as RawSearchParams);
+        expect(validated).toMatchObject({ q: "vase", priceTo: 100 });
+        expect(validated.shipTo).toBeUndefined();
+        expect(validated.pickup).toBeUndefined();
+    });
+
+    it("keeps the delivery filter when other URL filters change", () => {
+        const url = serializeSearchParams({
+            q: "vase",
+            shipping: {
+                country: "FR" as never,
+                referenceRelease: "iso-codes-4.20.1",
+                interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1",
+                maximumPerItem: { amount: 4000, currency: "EUR" },
+            },
+        });
+        expect(serializeSearchParams({ ...url, priceFrom: 5 })).toMatchObject({
+            priceFrom: 5,
+            shipTo: "FR",
+            shipMax: 40,
+            shipCurrency: "EUR",
+        });
     });
 });

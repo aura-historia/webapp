@@ -4,6 +4,7 @@ import type {
     DISTANCE_SORT_FIELD,
     SearchLocationUrlParams,
 } from "@/data/internal/search/SearchLocation.ts";
+import type { SearchShippingUrlParams } from "@/data/internal/search/SearchShipping.ts";
 import type { SortMode } from "@/data/internal/search/SortMode.ts";
 import { formatCalendarDate } from "@/lib/calendarDate.ts";
 
@@ -30,9 +31,11 @@ export type SearchUrlParams = Omit<
     | "auctionDateFrom"
     | "auctionDateTo"
     | "location"
+    | "shipping"
     | "sortField"
 > &
-    SearchLocationUrlParams & {
+    SearchLocationUrlParams &
+    SearchShippingUrlParams & {
         /** `DISTANCE` while a distance search is ordered by distance. */
         sortField?: SortMode["field"] | typeof DISTANCE_SORT_FIELD;
         creationDateFrom?: string;

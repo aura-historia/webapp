@@ -28,7 +28,14 @@ import { listingGeographyQuerySerializer } from "@/data/internal/geography/Geogr
 import { mapToBackendGeographicSearch } from "@/data/internal/geography/GeographicSearch.ts";
 import { mapSearchLocationToGeographicSearch } from "@/data/internal/search/SearchLocation.ts";
 import type { SearchOrigin } from "@/features/search/products/hooks/useSearchOrigin.ts";
-import { GeographySearchError } from "@/features/search/products/lib/searchErrors.ts";
+import {
+    GeographySearchError,
+    ShippingSearchError,
+} from "@/features/search/products/lib/searchErrors.ts";
+import {
+    mapToBackendShippingSearch,
+    shippingSearchQueryKeyPart,
+} from "@/data/internal/shipping/ShippingSearch.ts";
 import { toCalendarDayBounds } from "@/lib/calendarDate.ts";
 
 const PAGE_SIZE = 30;
@@ -110,6 +117,8 @@ export function useSearch(
         ...searchArgs,
         location: geography ? searchArgs.location : undefined,
         origin: origin.status === "ready" ? origin.key : undefined,
+        // The complete predicate, in a stable order: a changed member restarts pagination.
+        shipping: shippingSearchQueryKeyPart(searchArgs.shipping),
     };
     delete searchCriteria.listingSourceLabels;
     delete searchCriteria.excludeListingSourceLabels;
@@ -144,6 +153,10 @@ export function useSearch(
                           })),
                     ...buildFilterQuery(searchArgs, preferences.currency),
                     ...(geography ? { geography: mapToBackendGeographicSearch(geography) } : {}),
+                    // Sent only as a whole, valid predicate; no filter sends no `shipping`.
+                    ...(searchArgs.shipping
+                        ? { shipping: mapToBackendShippingSearch(searchArgs.shipping) }
+                        : {}),
                 },
                 querySerializer: listingGeographyQuerySerializer,
             });
@@ -153,6 +166,9 @@ export function useSearch(
                 const message = getErrorMessage(apiError);
                 if (apiError.status === 400 && apiError.source?.field.startsWith("geography")) {
                     throw new GeographySearchError(message);
+                }
+                if (apiError.status === 400 && apiError.source?.field.startsWith("shipping")) {
+                    throw new ShippingSearchError(message);
                 }
                 throw new Error(message);
             }

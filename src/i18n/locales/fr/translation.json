@@ -890,6 +890,41 @@
         "headline": "Cette recherche par localisation <em>n’a pas pu aboutir.</em>",
         "description": "Vérifiez les lieux et la distance, ou réinitialisez le filtre de localisation."
       }
+    },
+    "shipping": {
+      "title": "Livraison et retrait",
+      "reset": "Réinitialiser le filtre de livraison",
+      "deliversTo": "Livre vers",
+      "anyCountry": "Tous les pays",
+      "countrySearch": "Rechercher un pays",
+      "countrySearchEmpty": "Aucun pays trouvé",
+      "maximum": "Au plus par objet",
+      "maximumPlaceholder": "Indifférent",
+      "currencyLabel": "Devise du montant maximal",
+      "maximumHint": "Les prix dans toutes les devises comptent, convertis en {{currency}} au taux de change du moment de votre recherche.",
+      "pickup": "Retrait proposé",
+      "pickupHint": "Le fournisseur indique que vous pouvez venir le chercher.",
+      "summaryPickup": "Retrait",
+      "validation": {
+        "number": "Saisissez un montant, par exemple 40.",
+        "decimals": "Au plus {{count}} décimales pour {{currency}}.",
+        "wholeAmounts": "Montant entier uniquement pour {{currency}}."
+      },
+      "chip": {
+        "deliversTo": "Livre vers",
+        "maximum": "jusqu’à {{amount}} par objet",
+        "pickup": "Retrait",
+        "pickupOffered": "proposé"
+      },
+      "rejected": {
+        "headline": "Cette recherche par livraison <em>n’a pas pu aboutir.</em>",
+        "description": "Vérifiez le pays et le montant maximal, ou réinitialisez le filtre de livraison."
+      },
+      "noResults": {
+        "headline": "Aucune offre de livraison <em>ne convient.</em>",
+        "description": "De nombreux fournisseurs ne publient pas leurs conditions de livraison : des annonces livrables peuvent donc manquer ici. Augmentez le maximum ou retirez le filtre de livraison.",
+        "remove": "Retirer le filtre de livraison"
+      }
     }
   },
   "product": {
