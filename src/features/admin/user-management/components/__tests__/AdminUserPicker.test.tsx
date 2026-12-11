@@ -49,8 +49,9 @@ describe("AdminUserPicker", () => {
         );
 
         search(" ada ");
+        // A lookup stays alphabetical; only the directory defaults to newest first.
         expect(api.useAdminUsers).toHaveBeenLastCalledWith(
-            expect.objectContaining({ query: "ada" }),
+            expect.objectContaining({ query: "ada", sort: "name", order: "asc" }),
             true,
         );
 

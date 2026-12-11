@@ -106,17 +106,17 @@ describe("AdminUsersPage", () => {
 
         const sort = screen.getByRole("combobox", { name: t("adminCommon.sort") });
         expect(sort).toHaveTextContent(
-            `${t("adminUsers.sort.name")} · ${t("adminUsers.order.alphaAsc")}`,
+            `${t("adminUsers.sort.created")} · ${t("adminUsers.order.newest")}`,
         );
         await chooseSelectOption(
             user,
             sort,
-            `${t("adminUsers.sort.created")} · ${t("adminUsers.order.newest")}`,
+            `${t("adminUsers.sort.name")} · ${t("adminUsers.order.alphaAsc")}`,
         );
         expect(onFiltersChange).toHaveBeenCalledWith({
             ...DEFAULT_ADMIN_USER_FILTERS,
-            sort: "created",
-            order: "desc",
+            sort: "name",
+            order: "asc",
         });
     });
 

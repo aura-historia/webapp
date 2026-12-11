@@ -44,9 +44,10 @@ export type AdminUserRouteSearch = AdminUserFilters & {
     readonly userId?: string;
 };
 
+/** The directory opens with the most recently created accounts first. */
 export const DEFAULT_ADMIN_USER_FILTERS: AdminUserFilters = {
-    sort: "name",
-    order: "asc",
+    sort: "created",
+    order: "desc",
 };
 
 const validSorts = new Set<string>(ADMIN_USER_SORT_FIELDS);
@@ -90,9 +91,13 @@ function searchCalendarDay(search: Record<string, unknown>, key: string): string
 }
 
 export function validateAdminUserSearch(search: Record<string, unknown>): AdminUserRouteSearch {
-    const sort = searchString(search, "sort");
-    const order = searchString(search, "order");
+    const rawSort = searchString(search, "sort");
+    const rawOrder = searchString(search, "order");
     const userId = searchString(search, "userId");
+    const sort = rawSort && validSorts.has(rawSort) ? (rawSort as AdminUserSortField) : undefined;
+    // A link that names a field but no direction keeps meaning ascending; only a URL with
+    // neither falls back to the default (newest first).
+    const defaultOrder = sort ? "asc" : DEFAULT_ADMIN_USER_FILTERS.order;
 
     return {
         ...DEFAULT_ADMIN_USER_FILTERS,
@@ -106,8 +111,8 @@ export function validateAdminUserSearch(search: Record<string, unknown>): AdminU
         createdTo: searchCalendarDay(search, "createdTo"),
         updatedFrom: searchCalendarDay(search, "updatedFrom"),
         updatedTo: searchCalendarDay(search, "updatedTo"),
-        sort: sort && validSorts.has(sort) ? (sort as AdminUserSortField) : "name",
-        order: order === "desc" ? "desc" : "asc",
+        sort: sort ?? DEFAULT_ADMIN_USER_FILTERS.sort,
+        order: rawOrder === "asc" || rawOrder === "desc" ? rawOrder : defaultOrder,
         userId,
     };
 }
