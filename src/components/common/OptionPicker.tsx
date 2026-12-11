@@ -242,9 +242,9 @@ export function OptionPicker({
     );
 
     const empty = visibleOptions.length === 0 && search && (
-        <p role="status" className="px-2.5 py-3 text-meta text-ink-muted">
+        <output className="block px-2.5 py-3 text-meta text-ink-muted">
             {search.emptyMessage}
-        </p>
+        </output>
     );
 
     const triggerProps = {
@@ -384,7 +384,6 @@ function PreferenceList({
             {options.map((option, index) => {
                 const isSelected = option.value === value;
                 return (
-                    // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard selection runs on the listbox or search field via aria-activedescendant.
                     <div
                         key={option.value}
                         id={optionId(option)}
@@ -393,6 +392,14 @@ function PreferenceList({
                         aria-selected={isSelected}
                         aria-disabled={option.disabled || undefined}
                         onClick={() => onSelect(option)}
+                        // Keys normally go to the listbox or search field (aria-activedescendant);
+                        // an option that took focus from a click selects with Enter or Space too.
+                        onKeyDown={(event) => {
+                            if (event.key === "Enter" || event.key === " ") {
+                                event.preventDefault();
+                                onSelect(option);
+                            }
+                        }}
                         onPointerMove={() => onHighlight(index)}
                         className={cn(
                             "flex shrink-0 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-ink select-none",
