@@ -58,7 +58,7 @@
       "title": "La mia lista dei preferiti | Aura Historia"
     },
     "shop": {
-      "defaultName": "Negozio",
+      "defaultName": "Fornitore",
       "description": "Annunci attuali di {{shop}}: arte, antiquariato e oggetti di design, trovati e aggiornati di continuo su Aura Historia."
     },
     "notifications": {
@@ -1860,7 +1860,7 @@
       "steps": {
         "connect": {
           "title": "Collega",
-          "description": "Una volta ammesso, rivendica il tuo shop nella dashboard partner e collega Shopify, WooCommerce o la nostra API. I tuoi pezzi compaiono poi nella nostra ricerca."
+          "description": "Una volta ammesso, il tuo fornitore compare nella dashboard partner. Collega Shopify, WooCommerce o la nostra API e i tuoi pezzi compariranno nella nostra ricerca."
         },
         "review": {
           "title": "Valutazione",
@@ -2476,7 +2476,7 @@
       "note": "Aura Historia indicizza gli annunci pubblici di questo fornitore. Acquisti direttamente dal fornitore.",
       "newTab": "(si apre in una nuova scheda)",
       "partner": {
-        "question": "È il suo negozio?",
+        "question": "È la tua attività?",
         "apply": "Candidarsi come partner"
       }
     },
@@ -3185,7 +3185,7 @@
         "nameDescription": "Dai un nome al tuo filtro di ricerca, poi le parole che deve cercare.",
         "priceStatus": "Prezzo e stato",
         "priceStatusDescription": "Definisci il tuo intervallo di prezzi e seleziona gli stati dell'annuncio da includere – ad esempio solo articoli disponibili o anche pezzi riservati e in preordine.",
-        "shop": "Negozio",
+        "shop": "Fornitori",
         "shopDescription": "Seleziona specificamente i tipi di fornitori – rinomate case d'asta, antiquari e mercanti d'arte specializzati o mercati – e includi o escludi fornitori individuali.",
         "date": "Data",
         "dateDescription": "Restringi la ricerca per data – per data d'asta, data di prima pubblicazione o ultimo aggiornamento dell'inserzione.",
@@ -7171,7 +7171,7 @@
     "roles": {
       "provider": {
         "label": "Sono il fornitore",
-        "description": "Gestisco questo negozio o sono autorizzato a parlare per suo conto."
+        "description": "Gestisco l’attività di questo fornitore o sono autorizzato a parlare per suo conto."
       },
       "rightsHolder": {
         "label": "Ho diritti su questo contenuto",

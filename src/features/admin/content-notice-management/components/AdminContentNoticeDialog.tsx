@@ -465,7 +465,7 @@ function currentRows(notice: AdminContentNotice, t: Translate, language: string)
             label: sourceLabel,
             value: (
                 <Link
-                    to="/$lng/shops/$shopSlugId"
+                    to="/$lng/providers/$shopSlugId"
                     params={{ lng: language, shopSlugId: source.slugId }}
                     target="_blank"
                     className={TEXT_LINK_CLASS}

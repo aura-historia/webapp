@@ -97,7 +97,7 @@ describe("productJsonLd", () => {
     it("includes a current monetary offer sold by the listing's source", () => {
         const result = generateProductJsonLd(makeProduct(), {
             canonicalUrl: "https://aura-historia.com/en/products/chair",
-            sellerUrl: "https://aura-historia.com/en/shops/antique-store",
+            sellerUrl: "https://aura-historia.com/en/providers/antique-store",
         });
 
         expect(result.offers).toEqual({
@@ -109,7 +109,7 @@ describe("productJsonLd", () => {
             seller: {
                 "@type": "Organization",
                 name: "Antique Store",
-                url: "https://aura-historia.com/en/shops/antique-store",
+                url: "https://aura-historia.com/en/providers/antique-store",
             },
         });
     });

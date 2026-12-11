@@ -43,7 +43,7 @@ export function generateHreflangLinks(path: string): HreflangLink[] {
 
 /**
  * Like `generateHreflangLinks`, for a page whose path differs by language, such as a place page
- * with localised slugs (`/de/providers/deutschland`, `/en/providers/germany`). `pathByLanguage`
+ * with localised slugs (`/de/providers/in/deutschland`, `/en/providers/in/germany`). `pathByLanguage`
  * holds each supported language's path without its language prefix; a language it leaves out gets
  * no link.
  */

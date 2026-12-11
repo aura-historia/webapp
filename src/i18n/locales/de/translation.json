@@ -64,7 +64,7 @@
       "title": "Admin-Dashboard | Aura Historia"
     },
     "shop": {
-      "defaultName": "Shop",
+      "defaultName": "Anbieter",
       "description": "Aktuelle Angebote von {{shop}} – Kunst, Antiquitäten und Designobjekte, auf Aura Historia gefunden und laufend aktualisiert."
     },
     "terms": {
@@ -1860,7 +1860,7 @@
       "steps": {
         "connect": {
           "title": "Anbinden",
-          "description": "Nach der Aufnahme beanspruchen Sie Ihren Shop im Partner-Dashboard und binden Shopify, WooCommerce oder unsere API an. Danach erscheinen Ihre Objekte in unserer Suche."
+          "description": "Nach der Aufnahme erscheint Ihr Anbieter im Partner-Dashboard. Binden Sie Shopify, WooCommerce oder unsere API an, danach erscheinen Ihre Objekte in unserer Suche."
         },
         "review": {
           "title": "Prüfung",
@@ -2550,7 +2550,7 @@
       "note": "Aura Historia erfasst die öffentlichen Angebote dieses Anbieters. Sie kaufen direkt beim Anbieter.",
       "newTab": "(öffnet in neuem Tab)",
       "partner": {
-        "question": "Ist das Ihr Shop?",
+        "question": "Ist das Ihr Unternehmen?",
         "apply": "Als Partner bewerben"
       }
     },
@@ -2657,7 +2657,7 @@
         "name": "Suchbegriff & Name",
         "nameDescription": "Geben Sie Ihrem Suchauftrag einen Namen und die Begriffe, nach denen er suchen soll.",
         "priceStatus": "Preis & Status",
-        "shop": "Händler & Shop-Typ",
+        "shop": "Anbieter",
         "date": "Zeitraum",
         "confirm": "Zusammenfassung",
         "confirmDescription": "Prüfen Sie Ihren Suchauftrag vor dem Speichern.",
@@ -7171,7 +7171,7 @@
     "roles": {
       "provider": {
         "label": "Ich bin der Anbieter",
-        "description": "Ich betreibe diesen Shop oder darf für ihn sprechen."
+        "description": "Ich führe das Unternehmen dieses Anbieters oder darf für ihn sprechen."
       },
       "rightsHolder": {
         "label": "Ich halte Rechte an diesem Inhalt",

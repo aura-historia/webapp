@@ -651,7 +651,7 @@ admin workflows in [admin workflows](admin-workflows.md).
   - **Readable slugs** ([backend#2654](https://github.com/aura-historia/backend/issues/2654)): new
     Party and ListingSource slugs are the slugified name (`antiques-and-more`, then `-2`, `-3`, …);
     existing UUID-suffixed slugs are kept. Slugs stay opaque and are never parsed. A slug names
-    its current holder: a legacy `/shops/<slug>` link, or a slug freed by deleting an unused
+    its current holder: a legacy `/shops/<slug>` or `/providers/<slug>` link, or a slug freed by deleting an unused
     source, can resolve to a later source with that name. A `409 CONFLICT`
     from `adminCreateParty`, `adminCreateListingSource` (including a new operator) or approving a
     proposed-source application can now also mean that every slug candidate for the name is taken;
@@ -1124,7 +1124,7 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
   the official local name (`subdivisionNames.local.gen.ts`, loaded only while searching), so
   `Bayern` finds Bavaria in English; a name or a word in it that starts with the text ranks first.
 - **Place slugs:** pages that put a country or subdivision in their URL
-  (`/en/providers/germany/bavaria`, `/de/providers/deutschland/bayern`) use generated, deterministic
+  (`/en/providers/in/germany/bavaria`, `/de/providers/in/deutschland/bayern`) use generated, deterministic
   tables, never `Intl` at render. `countryNames.<language>.gen.ts` holds the CLDR 46 territory names
   vendored in `reference/cldr-46/territories` (cldr-json `46.0.0`, `cldr-localenames-full`,
   hash-checked), CLDR's default name except the short forms of Hong Kong and Macao, else English,
@@ -1161,7 +1161,7 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
   deep in `iso-codes-4.20.1`); top-level subdivisions have no entry. The generator fails on a
   parent of another country, an unknown code or a cycle. `subdivisionPlacesQueryOptions` gives
   each subdivision its `parent` (`SubdivisionPlace`), so place pages nest their URLs
-  (`/fr/providers/france/ile-de-france/paris`) and add a nested region's counts to the regions it
+  (`/fr/providers/in/france/ile-de-france/paris`) and add a nested region's counts to the regions it
   lies in.
 - **Country outlines:** the coverage map draws countries from
   `src/data/internal/geography/reference/countryShapes.gen.ts`, one SVG path per ISO 3166-1
@@ -1496,7 +1496,7 @@ stable error codes, never raw server detail.
 - Release this webapp only with or after the paged backend
   ([backend#2249](https://github.com/aura-historia/backend/issues/2249)): an older array response
   has no `items` and fails the read closed.
-- The partner portfolio (`/$lng/partners/shop-access`) is read-only: name, ID (with copy) and a
+- The partner portfolio (`/$lng/partners/providers`) is read-only: name, ID (with copy) and a
   link to the public provider page by `listingSourceSlugId`. There is no partner
   metadata update contract; do not substitute `adminUpdateListingSource`. The applications page and
   the dashboard overview read the same granted sources only to name existing-source applications;

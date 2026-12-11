@@ -29,7 +29,7 @@ export type PlacePageHeadData = {
     readonly indexable: boolean;
     /**
      * The page's path in each supported language, without the language prefix
-     * (`/providers/deutschland/bayern`), for hreflang. Read on the server only; a page without
+     * (`/providers/in/deutschland/bayern`), for hreflang. Read on the server only; a page without
      * it (a client navigation) emits no hreflang, which only crawlers read.
      */
     readonly alternates?: Readonly<Record<string, string>>;
@@ -49,9 +49,9 @@ function siteUrl(): string {
     return (env.VITE_APP_URL ?? "https://aura-historia.com").replace(/\/$/, "");
 }
 
-/** The place page's path without its language: `/providers/germany/bavaria`. */
+/** The place page's path without its language: `/providers/in/germany/bavaria`. */
 export function placePath(trail: PlaceTrail): string {
-    return `/providers/${placeSegments(trail).join("/")}`;
+    return `/providers/in/${placeSegments(trail).join("/")}`;
 }
 
 /** The absolute URL of a place page, or of the directory without a trail, in `language`. */
@@ -61,7 +61,7 @@ function pageUrl(language: string, path: string): string {
 
 /**
  * The page's path in every supported language, from the codes of `trail`: each language has its
- * own slugs (`/providers/deutschland/bayern`, `/providers/germany/bavaria`).
+ * own slugs (`/providers/in/deutschland/bayern`, `/providers/in/germany/bavaria`).
  */
 export async function placeAlternatePaths(trail: PlaceTrail): Promise<Record<string, string>> {
     const entries = await Promise.all(
@@ -71,7 +71,7 @@ export async function placeAlternatePaths(trail: PlaceTrail): Promise<Record<str
                 slugs.countrySlug(trail.country.code),
                 ...trail.regions.map((region) => slugs.subdivisionSlug(region.code)),
             ];
-            return [code, `/providers/${segments.join("/")}`] as const;
+            return [code, `/providers/in/${segments.join("/")}`] as const;
         }),
     );
     return Object.fromEntries(entries);
@@ -87,7 +87,7 @@ export function placeBreadcrumbJsonLd(trail: PlaceTrail, language: string) {
         { name: t("providerDirectory.page.eyebrow"), path: "/providers" },
         ...placeAncestors(trail).map((ancestor) => ({
             name: ancestor.name,
-            path: `/providers/${ancestor.segments.join("/")}`,
+            path: `/providers/in/${ancestor.segments.join("/")}`,
         })),
         { name: placeOf(trail).name, path: placePath(trail) },
     ];

@@ -191,13 +191,13 @@ describe("ProviderDirectoryPage", () => {
             expect.stringMatching(/^Schweiz.*ca\. 40 geschätzt.*56/),
             expect.stringMatching(/^Japan.*Keine Schätzung.*47/),
         ]);
-        expect(rows[0]).toHaveAttribute("href", "/de/providers/deutschland");
+        expect(rows[0]).toHaveAttribute("href", "/de/providers/in/deutschland");
         expect(rows[0]).toHaveAccessibleName("Deutschland: 200 Händler von geschätzt rund 1.000");
         expect(rows[3]).toHaveAccessibleName("Japan: 47 Händler, noch ohne Schätzung");
         expect(rows[3].querySelector("[data-swatch]")).toHaveAttribute("data-swatch", "noEstimate");
 
         fireEvent.click(rows[1]);
-        expect(navigate).toHaveBeenCalledWith({ href: "/de/providers/frankreich" });
+        expect(navigate).toHaveBeenCalledWith({ href: "/de/providers/in/frankreich" });
     });
 
     it("shows the monitored dealers with their location and a crawlable next page", async () => {
@@ -464,6 +464,6 @@ describe("providerCountryHref", () => {
                 name: "United States",
                 slug: "united-states",
             }),
-        ).toBe("/en/providers/united-states");
+        ).toBe("/en/providers/in/united-states");
     });
 });

@@ -30,7 +30,7 @@ export function GlanceTile({
     readonly cta: string;
     readonly to:
         | "/$lng/partners/applications"
-        | "/$lng/partners/shop-access"
+        | "/$lng/partners/providers"
         | "/$lng/partners/access-tokens";
     /** Opens the page's create dialog. */
     readonly createSearch?: boolean;

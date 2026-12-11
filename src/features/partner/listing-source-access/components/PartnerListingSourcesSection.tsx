@@ -202,7 +202,7 @@ function ProviderCard({
                 <ProviderDefaultLocationField source={source} viewerCacheKey={viewerCacheKey} />
             )}
             <Link
-                to="/$lng/shops/$shopSlugId"
+                to="/$lng/providers/$shopSlugId"
                 params={(previous) => ({ ...previous, shopSlugId: source.listingSourceSlugId })}
                 from="/$lng"
                 className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "self-start")}

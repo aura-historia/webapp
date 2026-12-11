@@ -57,7 +57,10 @@ import { Route as LngAuthPartnersIndexRouteImport } from './routes/$lng._auth.pa
 import { Route as LngAuthPartnersAccessTokensRouteImport } from './routes/$lng._auth.partners.access-tokens'
 import { Route as LngAuthPartnersApplicationsRouteImport } from './routes/$lng._auth.partners.applications'
 import { Route as LngAuthPartnersLocationsRouteImport } from './routes/$lng._auth.partners.locations'
+import { Route as LngAuthPartnersProvidersRouteImport } from './routes/$lng._auth.partners.providers'
 import { Route as LngAuthPartnersShopAccessRouteImport } from './routes/$lng._auth.partners.shop-access'
+import { Route as LngProvidersShopSlugIdIndexRouteImport } from './routes/$lng.providers.$shopSlugId.index'
+import { Route as LngProvidersInSplatRouteImport } from './routes/$lng.providers.in.$'
 import { Route as LngShopsShopSlugIdIndexRouteImport } from './routes/$lng.shops.$shopSlugId.index'
 import { Route as ApiOauthAuthorizeApproveRouteImport } from './routes/api.oauth.authorize.approve'
 import { Route as LngAuthAdminAuctionsIndexRouteImport } from './routes/$lng._auth.admin.auctions.index'
@@ -335,12 +338,29 @@ const LngAuthPartnersLocationsRoute =
     path: '/locations',
     getParentRoute: () => LngAuthPartnersRoute,
   } as any)
+const LngAuthPartnersProvidersRoute =
+  LngAuthPartnersProvidersRouteImport.update({
+    id: '/providers',
+    path: '/providers',
+    getParentRoute: () => LngAuthPartnersRoute,
+  } as any)
 const LngAuthPartnersShopAccessRoute =
   LngAuthPartnersShopAccessRouteImport.update({
     id: '/shop-access',
     path: '/shop-access',
     getParentRoute: () => LngAuthPartnersRoute,
   } as any)
+const LngProvidersShopSlugIdIndexRoute =
+  LngProvidersShopSlugIdIndexRouteImport.update({
+    id: '/providers/$shopSlugId/',
+    path: '/providers/$shopSlugId/',
+    getParentRoute: () => LngRoute,
+  } as any)
+const LngProvidersInSplatRoute = LngProvidersInSplatRouteImport.update({
+  id: '/providers/in/$',
+  path: '/providers/in/$',
+  getParentRoute: () => LngRoute,
+} as any)
 const LngShopsShopSlugIdIndexRoute = LngShopsShopSlugIdIndexRouteImport.update({
   id: '/shops/$shopSlugId/',
   path: '/shops/$shopSlugId/',
@@ -542,10 +562,13 @@ export interface FileRoutesByFullPath {
   '/$lng/partners/access-tokens': typeof LngAuthPartnersAccessTokensRoute
   '/$lng/partners/applications': typeof LngAuthPartnersApplicationsRoute
   '/$lng/partners/locations': typeof LngAuthPartnersLocationsRoute
+  '/$lng/partners/providers': typeof LngAuthPartnersProvidersRoute
   '/$lng/partners/shop-access': typeof LngAuthPartnersShopAccessRoute
+  '/$lng/providers/in/$': typeof LngProvidersInSplatRoute
   '/api/oauth/authorize/approve': typeof ApiOauthAuthorizeApproveRoute
   '/$lng/admin/': typeof LngAuthAdminIndexRoute
   '/$lng/partners/': typeof LngAuthPartnersIndexRoute
+  '/$lng/providers/$shopSlugId/': typeof LngProvidersShopSlugIdIndexRoute
   '/$lng/shops/$shopSlugId/': typeof LngShopsShopSlugIdIndexRoute
   '/$lng/admin/auctions/$auctionId': typeof LngAuthAdminAuctionsAuctionIdRoute
   '/$lng/admin/auctions/new': typeof LngAuthAdminAuctionsNewRoute
@@ -614,10 +637,13 @@ export interface FileRoutesByTo {
   '/$lng/partners/access-tokens': typeof LngAuthPartnersAccessTokensRoute
   '/$lng/partners/applications': typeof LngAuthPartnersApplicationsRoute
   '/$lng/partners/locations': typeof LngAuthPartnersLocationsRoute
+  '/$lng/partners/providers': typeof LngAuthPartnersProvidersRoute
   '/$lng/partners/shop-access': typeof LngAuthPartnersShopAccessRoute
+  '/$lng/providers/in/$': typeof LngProvidersInSplatRoute
   '/api/oauth/authorize/approve': typeof ApiOauthAuthorizeApproveRoute
   '/$lng/admin': typeof LngAuthAdminIndexRoute
   '/$lng/partners': typeof LngAuthPartnersIndexRoute
+  '/$lng/providers/$shopSlugId': typeof LngProvidersShopSlugIdIndexRoute
   '/$lng/shops/$shopSlugId': typeof LngShopsShopSlugIdIndexRoute
   '/$lng/admin/auctions/$auctionId': typeof LngAuthAdminAuctionsAuctionIdRoute
   '/$lng/admin/auctions/new': typeof LngAuthAdminAuctionsNewRoute
@@ -692,10 +718,13 @@ export interface FileRoutesById {
   '/$lng/_auth/partners/access-tokens': typeof LngAuthPartnersAccessTokensRoute
   '/$lng/_auth/partners/applications': typeof LngAuthPartnersApplicationsRoute
   '/$lng/_auth/partners/locations': typeof LngAuthPartnersLocationsRoute
+  '/$lng/_auth/partners/providers': typeof LngAuthPartnersProvidersRoute
   '/$lng/_auth/partners/shop-access': typeof LngAuthPartnersShopAccessRoute
+  '/$lng/providers/in/$': typeof LngProvidersInSplatRoute
   '/api/oauth/authorize/approve': typeof ApiOauthAuthorizeApproveRoute
   '/$lng/_auth/admin/': typeof LngAuthAdminIndexRoute
   '/$lng/_auth/partners/': typeof LngAuthPartnersIndexRoute
+  '/$lng/providers/$shopSlugId/': typeof LngProvidersShopSlugIdIndexRoute
   '/$lng/shops/$shopSlugId/': typeof LngShopsShopSlugIdIndexRoute
   '/$lng/_auth/admin/auctions/$auctionId': typeof LngAuthAdminAuctionsAuctionIdRoute
   '/$lng/_auth/admin/auctions/new': typeof LngAuthAdminAuctionsNewRoute
@@ -770,10 +799,13 @@ export interface FileRouteTypes {
     | '/$lng/partners/access-tokens'
     | '/$lng/partners/applications'
     | '/$lng/partners/locations'
+    | '/$lng/partners/providers'
     | '/$lng/partners/shop-access'
+    | '/$lng/providers/in/$'
     | '/api/oauth/authorize/approve'
     | '/$lng/admin/'
     | '/$lng/partners/'
+    | '/$lng/providers/$shopSlugId/'
     | '/$lng/shops/$shopSlugId/'
     | '/$lng/admin/auctions/$auctionId'
     | '/$lng/admin/auctions/new'
@@ -842,10 +874,13 @@ export interface FileRouteTypes {
     | '/$lng/partners/access-tokens'
     | '/$lng/partners/applications'
     | '/$lng/partners/locations'
+    | '/$lng/partners/providers'
     | '/$lng/partners/shop-access'
+    | '/$lng/providers/in/$'
     | '/api/oauth/authorize/approve'
     | '/$lng/admin'
     | '/$lng/partners'
+    | '/$lng/providers/$shopSlugId'
     | '/$lng/shops/$shopSlugId'
     | '/$lng/admin/auctions/$auctionId'
     | '/$lng/admin/auctions/new'
@@ -919,10 +954,13 @@ export interface FileRouteTypes {
     | '/$lng/_auth/partners/access-tokens'
     | '/$lng/_auth/partners/applications'
     | '/$lng/_auth/partners/locations'
+    | '/$lng/_auth/partners/providers'
     | '/$lng/_auth/partners/shop-access'
+    | '/$lng/providers/in/$'
     | '/api/oauth/authorize/approve'
     | '/$lng/_auth/admin/'
     | '/$lng/_auth/partners/'
+    | '/$lng/providers/$shopSlugId/'
     | '/$lng/shops/$shopSlugId/'
     | '/$lng/_auth/admin/auctions/$auctionId'
     | '/$lng/_auth/admin/auctions/new'
@@ -1299,12 +1337,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LngAuthPartnersLocationsRouteImport
       parentRoute: typeof LngAuthPartnersRoute
     }
+    '/$lng/_auth/partners/providers': {
+      id: '/$lng/_auth/partners/providers'
+      path: '/providers'
+      fullPath: '/$lng/partners/providers'
+      preLoaderRoute: typeof LngAuthPartnersProvidersRouteImport
+      parentRoute: typeof LngAuthPartnersRoute
+    }
     '/$lng/_auth/partners/shop-access': {
       id: '/$lng/_auth/partners/shop-access'
       path: '/shop-access'
       fullPath: '/$lng/partners/shop-access'
       preLoaderRoute: typeof LngAuthPartnersShopAccessRouteImport
       parentRoute: typeof LngAuthPartnersRoute
+    }
+    '/$lng/providers/$shopSlugId/': {
+      id: '/$lng/providers/$shopSlugId/'
+      path: '/providers/$shopSlugId'
+      fullPath: '/$lng/providers/$shopSlugId/'
+      preLoaderRoute: typeof LngProvidersShopSlugIdIndexRouteImport
+      parentRoute: typeof LngRoute
+    }
+    '/$lng/providers/in/$': {
+      id: '/$lng/providers/in/$'
+      path: '/providers/in/$'
+      fullPath: '/$lng/providers/in/$'
+      preLoaderRoute: typeof LngProvidersInSplatRouteImport
+      parentRoute: typeof LngRoute
     }
     '/$lng/shops/$shopSlugId/': {
       id: '/$lng/shops/$shopSlugId/'
@@ -1554,6 +1613,7 @@ interface LngAuthPartnersRouteChildren {
   LngAuthPartnersAccessTokensRoute: typeof LngAuthPartnersAccessTokensRoute
   LngAuthPartnersApplicationsRoute: typeof LngAuthPartnersApplicationsRoute
   LngAuthPartnersLocationsRoute: typeof LngAuthPartnersLocationsRoute
+  LngAuthPartnersProvidersRoute: typeof LngAuthPartnersProvidersRoute
   LngAuthPartnersShopAccessRoute: typeof LngAuthPartnersShopAccessRoute
   LngAuthPartnersIndexRoute: typeof LngAuthPartnersIndexRoute
 }
@@ -1562,6 +1622,7 @@ const LngAuthPartnersRouteChildren: LngAuthPartnersRouteChildren = {
   LngAuthPartnersAccessTokensRoute: LngAuthPartnersAccessTokensRoute,
   LngAuthPartnersApplicationsRoute: LngAuthPartnersApplicationsRoute,
   LngAuthPartnersLocationsRoute: LngAuthPartnersLocationsRoute,
+  LngAuthPartnersProvidersRoute: LngAuthPartnersProvidersRoute,
   LngAuthPartnersShopAccessRoute: LngAuthPartnersShopAccessRoute,
   LngAuthPartnersIndexRoute: LngAuthPartnersIndexRoute,
 }
@@ -1641,6 +1702,8 @@ interface LngRouteChildren {
   LngProvidersSplatRoute: typeof LngProvidersSplatRoute
   LngSearchShopsRoute: typeof LngSearchShopsRoute
   LngProvidersIndexRoute: typeof LngProvidersIndexRoute
+  LngProvidersInSplatRoute: typeof LngProvidersInSplatRoute
+  LngProvidersShopSlugIdIndexRoute: typeof LngProvidersShopSlugIdIndexRoute
   LngShopsShopSlugIdIndexRoute: typeof LngShopsShopSlugIdIndexRoute
 }
 
@@ -1673,6 +1736,8 @@ const LngRouteChildren: LngRouteChildren = {
   LngProvidersSplatRoute: LngProvidersSplatRoute,
   LngSearchShopsRoute: LngSearchShopsRoute,
   LngProvidersIndexRoute: LngProvidersIndexRoute,
+  LngProvidersInSplatRoute: LngProvidersInSplatRoute,
+  LngProvidersShopSlugIdIndexRoute: LngProvidersShopSlugIdIndexRoute,
   LngShopsShopSlugIdIndexRoute: LngShopsShopSlugIdIndexRoute,
 }
 

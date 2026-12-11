@@ -42,7 +42,7 @@ export function ContentNoticeBackLink({
         </Link>
     ) : (
         <Link
-            to="/$lng/shops/$shopSlugId"
+            to="/$lng/providers/$shopSlugId"
             from="/$lng"
             params={(current) => ({ ...current, shopSlugId: target.providerSlugId })}
             className={className}

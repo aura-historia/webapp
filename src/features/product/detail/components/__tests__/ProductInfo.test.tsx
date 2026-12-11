@@ -88,7 +88,7 @@ describe("ProductInfo", () => {
         expect(screen.getByTestId("product-price")).toHaveTextContent("99,99 €");
         expect(screen.getByRole("link", { name: "Antique Store" })).toHaveAttribute(
             "href",
-            "/de/shops/antique-store",
+            "/de/providers/antique-store",
         );
     });
     it("shows the non-partner notice under the title and no partner badge", () => {

@@ -63,20 +63,30 @@ src/features/<feature-name>/
   `providerDirectoryFilters`, so they share one cache entry. "Show more dealers" is a real link to
   `?after=…`, which crawlers follow and which, clicked, appends the next page in place.
 - Country links (the map, "Dealers by country") lead to the country's page,
-  `/{lng}/providers/{country slug}` (`providerCountryHref`).
-- Place pages, `/{lng}/providers/{country}/{region}/…` (`src/routes/$lng.providers.$.tsx`, a splat
-  route over `pages/ProviderPlacePage.tsx`), share one template for a country and every
+  `/{lng}/providers/in/{country slug}` (`providerCountryHref`).
+- Place pages, `/{lng}/providers/in/{country}/{region}/…` (`src/routes/$lng.providers.in.$.tsx`, a
+  splat route over `pages/ProviderPlacePage.tsx`), share one template for a country and every
   subdivision ISO 3166-2 nests in it. The loader resolves the path's slugs exactly, in the page
   language, from the generated place tables (`parsePlaceSegments`, `resolveCountrySlug`,
   `resolveRegionSlugs` in `lib/placeDirectory.ts`): each region must lie in the one before it, so
   every place has one URL. Another language's slugs for a place redirect permanently (301,
   replacing the history entry, the search kept) to the page language's
   (`localizedPlacePath` in `lib/placeSlugRedirect.ts`): the language switch swaps only the
-  language prefix (`/de/providers/germany/lower-saxony` → `/de/providers/deutschland/niedersachsen`),
+  language prefix (`/de/providers/in/germany/lower-saxony` → `/de/providers/in/deutschland/niedersachsen`),
   and links get shared across languages. An unknown slug, a place at the wrong level in every
   language (`/france/paris` for Paris, which lies in Île-de-France) or an empty segment throws
   `notFound()` (HTTP 404) before any API request. The URL's search holds `q` and `after` only
-  (`validateProviderPlaceSearch`); the path fixes the country and region.
+  (`validateProviderPlaceSearch`); the path fixes the country and region. `/providers/in` alone
+  redirects (301) to the directory.
+- Provider pages are `/{lng}/providers/{slug}` (`src/routes/$lng.providers.$shopSlugId.index.tsx`).
+  The reserved segment `in` keeps them apart from place pages; the backend never gives a provider
+  that slug ([backend#3337](https://github.com/aura-historia/backend/issues/3337)). Former URLs
+  redirect permanently (#1488): `/shops/{slug}` to the provider page with its `q`;
+  `/providers/{country}/{region}/…` (`src/routes/$lng.providers.$.tsx`) and a one-segment
+  `/providers/{country}` that no provider holds (the provider loader's 404 path, on the server only:
+  old links arrive as document requests, so client navigations load no slug tables) to the place
+  under `/in/`, in any language's slugs (`legacyPlacePath`), each with its search; `/partners/shop-access` to
+  `/partners/providers`.
 - The place loader waits for the coverage snapshot (shared with the directory, cached five
   minutes), because it decides whether the page is indexed, and prefetches the first page of the
   place's dealers (`providerDirectoryFilters(search, scope)`: `ingested=true`, `type=DEALER`, the
@@ -139,10 +149,10 @@ Exclude any routes that are only accessible through authentication or contain hi
   `?after=`) are `noindex, follow`, so crawlers reach every provider page through the directory
   without indexing each combination. It is not in `sitemap.xml`, which lists prerendered pages
   only; the footer links it on every page.
-- Place pages (`/providers/{country}/{region}/…`) are server-rendered, never prerendered, and
+- Place pages (`/providers/in/{country}/{region}/…`) are server-rendered, never prerendered, and
   indexable while the place has monitored dealers, with the bare place path as canonical URL and
-  hreflang to each language's own slugs (`/de/providers/deutschland/bayern`,
-  `/en/providers/germany/bavaria`; `generateLocalizedHreflangLinks`). A place without dealers,
+  hreflang to each language's own slugs (`/de/providers/in/deutschland/bayern`,
+  `/en/providers/in/germany/bavaria`; `generateLocalizedHreflangLinks`). A place without dealers,
   a page whose snapshot could not be read, and a narrowed or paged list (`?q=`, `?after=`) are
   `noindex, follow` without hreflang. Every place page carries a BreadcrumbList with the items of
   its visible breadcrumb (`placeHeadMeta.ts`). The directory's country list and map, the region

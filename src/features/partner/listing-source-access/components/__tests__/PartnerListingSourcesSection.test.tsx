@@ -126,7 +126,7 @@ describe("granted-source portfolio", () => {
         expect(within(card).getAllByRole("link")).toHaveLength(1);
         expect(within(card).getByRole("link", { name: "Öffentliche Seite" })).toHaveAttribute(
             "href",
-            "/de/shops/dealer",
+            "/de/providers/dealer",
         );
         expect(within(card).queryByRole("img")).not.toBeInTheDocument();
         expect(screen.getByText(/Zugriff ist kein Eigentum/)).toBeInTheDocument();

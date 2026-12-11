@@ -31,9 +31,9 @@ type ProviderDirectoryPageProps = {
     readonly onSearchChange: (change: Pick<ProviderDirectorySearch, "q" | "country">) => void;
 };
 
-/** Where a country leads: its page in the directory, `/{lng}/providers/{country slug}`. */
+/** Where a country leads: its page in the directory, `/{lng}/providers/in/{country slug}`. */
 export function providerCountryHref(language: string, place: Place<CountryCode>): string {
-    return `/${language}/providers/${place.slug}`;
+    return `/${language}/providers/in/${place.slug}`;
 }
 
 /**

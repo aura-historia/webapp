@@ -32,7 +32,7 @@ async function createTestRouter(initialPath: string): Promise<AnyRouter> {
     });
     const shopRoute = createRoute({
         getParentRoute: () => languageRoute,
-        path: "shops/$shopSlugId/",
+        path: "providers/$shopSlugId/",
         loader: ({ params }) => {
             if (params.shopSlugId === "missing") throw notFound();
         },
@@ -107,8 +107,8 @@ describe("createNavigationTools", () => {
             listingSourceSlugId: "galerie-example",
         });
 
-        expect(router.state.location.pathname).toBe("/es/shops/galerie-example");
-        expect(result).toEqual({ url: `${ORIGIN}/es/shops/galerie-example` });
+        expect(router.state.location.pathname).toBe("/es/providers/galerie-example");
+        expect(result).toEqual({ url: `${ORIGIN}/es/providers/galerie-example` });
     });
 
     it("rejects a slug that has no page", async () => {
@@ -148,7 +148,7 @@ describe("createNavigationTools", () => {
         expect(first).toMatchObject({ status: "rejected", reason: { reason: "failed" } });
         expect(second).toEqual({
             status: "fulfilled",
-            value: { url: `${ORIGIN}/en/shops/galerie` },
+            value: { url: `${ORIGIN}/en/providers/galerie` },
         });
     });
 

@@ -146,7 +146,7 @@ function GlanceSection({ data }: { readonly data: OverviewData }) {
                             : t("partnerDashboard.overview.providers.note")
                     }
                     cta={t("partnerDashboard.overview.providers.cta")}
-                    to="/$lng/partners/shop-access"
+                    to="/$lng/partners/providers"
                     onRetry={data.retryProviders}
                 />
                 <GlanceTile

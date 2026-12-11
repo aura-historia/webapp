@@ -131,7 +131,7 @@ describe("ShopHeader", () => {
     it("links operators to a new application with this provider chosen", () => {
         render(<ShopHeader shop={makePublicListingSource()} />);
 
-        expect(screen.getByText(/^Ist das Ihr Shop\?/)).toBeInTheDocument();
+        expect(screen.getByText(/^Ist das Ihr Unternehmen\?/)).toBeInTheDocument();
         expect(screen.getByRole("link", { name: "Als Partner bewerben" })).toHaveAttribute(
             "href",
             `/de/partners/applications?create=true&provider=${makePublicListingSource().slugId}`,

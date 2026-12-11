@@ -2,7 +2,7 @@
 
 ## What Aura Historia does
 
-Aura Historia is a refined global discovery platform for art, antiques, design objects, and related market intelligence. It indexes objects from public providers such as dealers, auction houses, and marketplaces so users can search across providers, languages, and currencies from one place. In user-facing copy, call these providers (German: “Anbieter”); retain “listing source” for technical identifiers and implementation terminology. In the partner dashboard, copy that speaks to a partner about their own business may say “your shop” (German “Ihr Shop”), for example “Apply with your shop” or “My shop is already on Aura Historia”; section names, lists and IDs keep “providers”, and nothing may imply that access to a provider is ownership of it.
+Aura Historia is a refined global discovery platform for art, antiques, design objects, and related market intelligence. It indexes objects from public providers such as dealers, auction houses, and marketplaces so users can search across providers, languages, and currencies from one place. In user-facing copy, call these providers (German: “Anbieter”); retain “listing source” for technical identifiers and implementation terminology. Never call a provider, its page or the provider as it appears on Aura Historia a “shop”, and keep “shop” out of its URLs (`/providers/{slug}`, #1488). “Shop” stays where it means something else: a dealer's own store or website and the shop system behind it (“connect your shop”, “shop system”, “Go to your shop”), and shops as a kind of business (“dealers, specialist shops and marketplaces”). A visitor who may run a provider is asked about their business (“Is this your business?”). In the partner dashboard, copy that speaks to a partner about their own business may say “your shop” (German “Ihr Shop”), for example “Apply with your shop” or “My shop is already on Aura Historia”; section names, lists and IDs keep “providers”, and nothing may imply that access to a provider is ownership of it.
 
 The app currently emphasizes:
 
@@ -10,7 +10,7 @@ The app currently emphasizes:
 - Recently added objects and provider discovery. Provider pages show the public provider summary and currently indexed listings, which visitors can search within; they do not provide provider classifications, addresses, or total listing counts. Partners carry a "Partner" badge wherever a listing or provider appears; non-partner listing and provider pages say plainly that the provider is not a partner (see `docs/design-guidelines.md`, Provider status). Never call partners "verified": admission reviews the business, not its objects.
 - Multilingual search/discovery and localized SEO.
 - Watchlists, saved search filters, notifications, and matching.
-- Partner/shop onboarding, product ingestion APIs, access tokens, OAuth flows, and admin review tools.
+- Partner onboarding, product ingestion APIs, access tokens, OAuth flows, and admin review tools.
 - Professional presentation, legal trust, and privacy-aware account features.
 
 ## Product goal

@@ -302,7 +302,7 @@ function ApplicationDetails({
                         )}
                         {application.state === "APPROVED" && (
                             <Link
-                                to="/$lng/partners/shop-access"
+                                to="/$lng/partners/providers"
                                 params={true}
                                 from="/$lng"
                                 className={TEXT_LINK_CLASS}

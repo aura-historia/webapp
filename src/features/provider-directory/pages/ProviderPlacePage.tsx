@@ -54,7 +54,7 @@ type ProviderPlacePageProps = {
 };
 
 /**
- * A place page of the provider directory, `/{lng}/providers/{country}/{region}/…` (Redesign,
+ * A place page of the provider directory, `/{lng}/providers/in/{country}/{region}/…` (Redesign,
  * "Provider directory · Country page" with "Provider directory · States" 04, 06 and 07). One
  * template for every level: the breadcrumb and header with the figures, "Dealers by *region.*",
  * the A–Z list of the place's dealers with a name search, "Is a dealer missing?" with the place in

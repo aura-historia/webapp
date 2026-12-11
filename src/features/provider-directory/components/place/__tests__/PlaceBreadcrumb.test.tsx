@@ -36,7 +36,7 @@ async function renderAt(path: string, trail: PlaceTrail) {
     const directory = createRoute({ getParentRoute: () => language, path: "providers/" });
     const place = createRoute({
         getParentRoute: () => language,
-        path: "providers/$",
+        path: "providers/in/$",
         component: () => <PlaceBreadcrumb trail={trail} />,
     });
     const router = createRouter({
@@ -50,16 +50,16 @@ async function renderAt(path: string, trail: PlaceTrail) {
 describe("PlaceBreadcrumb", () => {
     it("marks only the place itself as the current page, not its ancestors", async () => {
         const breadcrumb = await renderAt(
-            "/de/providers/frankreich/ile-de-france/paris",
+            "/de/providers/in/frankreich/ile-de-france/paris",
             await parisTrail(),
         );
 
         const links = breadcrumb.getAllByRole("link");
         expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
             ["Anbieterverzeichnis", "/de/providers"],
-            ["Frankreich", "/de/providers/frankreich"],
-            ["Île-de-France", "/de/providers/frankreich/ile-de-france"],
-            ["Paris", "/de/providers/frankreich/ile-de-france/paris"],
+            ["Frankreich", "/de/providers/in/frankreich"],
+            ["Île-de-France", "/de/providers/in/frankreich/ile-de-france"],
+            ["Paris", "/de/providers/in/frankreich/ile-de-france/paris"],
         ]);
         expect(links.filter((link) => link.getAttribute("aria-current") === "page")).toEqual([
             links[3],

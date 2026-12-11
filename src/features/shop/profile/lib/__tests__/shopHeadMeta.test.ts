@@ -19,7 +19,7 @@ describe("generateShopHeadMeta", () => {
         expect(head.meta).toContainEqual({ title: "Antique Store | Aura Historia" });
         expect(head.links[0]).toEqual({
             rel: "canonical",
-            href: "https://aura-historia.com/de/shops/antique-store",
+            href: "https://aura-historia.com/de/providers/antique-store",
         });
     });
 
@@ -34,7 +34,7 @@ describe("generateShopHeadMeta", () => {
 
             expect(head.links[0]).toEqual({
                 rel: "canonical",
-                href: "https://aura-historia.com/de/shops/antique-store",
+                href: "https://aura-historia.com/de/providers/antique-store",
             });
             expect(JSON.parse(head.scripts[0].children)).toMatchObject({ inLanguage: "de" });
         } finally {
@@ -64,7 +64,7 @@ describe("generateShopHeadMeta", () => {
         expect(jsonLd).toMatchObject({
             "@type": "CollectionPage",
             name: "Antique Store",
-            url: "https://aura-historia.com/de/shops/antique-store",
+            url: "https://aura-historia.com/de/providers/antique-store",
             inLanguage: "de",
             isPartOf: { "@id": "https://aura-historia.com/#website" },
             about: {

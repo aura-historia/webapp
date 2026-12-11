@@ -21,7 +21,7 @@ import {
 vi.mock("@/env", () => ({ env: { VITE_APP_URL: "https://aura-historia.test" } }));
 vi.mock("@/env.ts", () => ({ env: { VITE_APP_URL: "https://aura-historia.test" } }));
 
-const { Route } = await import("@/routes/$lng.providers.$.tsx");
+const { Route } = await import("@/routes/$lng.providers.in.$.tsx");
 
 type Loader = (options: {
     context: { queryClient: QueryClient };
@@ -188,8 +188,22 @@ describe("the provider place route", () => {
         await expectNotFound(load("en", "germany/ile-de-france"));
         await expectNotFound(load("en", "france/paris"));
         await expectNotFound(load("en", "germany//bavaria"));
-        await expectNotFound(load("en", undefined));
         expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("sends `/providers/in` without a place to the directory", async () => {
+        for (const splat of [undefined, "", "/"]) {
+            const error = await load("en", splat).then(
+                () => undefined,
+                (reason: unknown) => reason,
+            );
+            expect(isRedirect(error)).toBe(true);
+            expect((error as { options: Record<string, unknown> }).options).toMatchObject({
+                to: "/$lng/providers",
+                params: { lng: "en" },
+                statusCode: 301,
+            });
+        }
     });
 
     it("redirects another language's slugs to this language's, keeping the search", async () => {
@@ -211,7 +225,7 @@ describe("the provider place route", () => {
             expect(isRedirect(error)).toBe(true);
             const options = (error as { options: Record<string, unknown> }).options;
             expect(options).toMatchObject({
-                to: "/$lng/providers/$",
+                to: "/$lng/providers/in/$",
                 params: { lng, _splat: target },
                 search: { q: "Antik" },
                 statusCode: 301,
@@ -279,6 +293,31 @@ describe("the provider place route", () => {
         expect(listRequests()).toHaveLength(1);
     });
 
+    it("keeps a page whose figures are unreadable out of the index", async () => {
+        fetchMock.mockImplementation(async (request) =>
+            new URL(request.url).pathname.endsWith("/coverage")
+                ? json({ ...COVERAGE, asOf: "not a date" })
+                : json(LIST),
+        );
+        const data = await load("en", "germany");
+
+        expect(data.indexable).toBe(false);
+        expect(data.dealers).toBeUndefined();
+    });
+
+    it("still loads the place when its list page cannot be read", async () => {
+        fetchMock.mockImplementation(async (request) =>
+            new URL(request.url).pathname.endsWith("/coverage")
+                ? json(COVERAGE)
+                : json({ ...LIST, total: -1 }),
+        );
+        const data = await load("en", "germany");
+
+        // The list renders its own error state; the place itself stays indexed.
+        expect(data.indexable).toBe(true);
+        expect(listRequests()).toHaveLength(1);
+    });
+
     it("loads a later page of the list under its own key", async () => {
         await load("en", "germany", { after: "cursor-2" });
 
@@ -314,24 +353,24 @@ describe("the provider place head", () => {
         expect(result.meta).not.toContainEqual(expect.objectContaining({ name: "robots" }));
         expect(result.links).toContainEqual({
             rel: "canonical",
-            href: "https://aura-historia.test/de/providers/deutschland/bayern",
+            href: "https://aura-historia.test/de/providers/in/deutschland/bayern",
         });
         expect(result.links).toEqual(
             expect.arrayContaining([
                 {
                     rel: "alternate",
                     hrefLang: "en",
-                    href: "https://aura-historia.test/en/providers/germany/bavaria",
+                    href: "https://aura-historia.test/en/providers/in/germany/bavaria",
                 },
                 {
                     rel: "alternate",
                     hrefLang: "fr",
-                    href: "https://aura-historia.test/fr/providers/allemagne/baviere",
+                    href: "https://aura-historia.test/fr/providers/in/allemagne/baviere",
                 },
                 {
                     rel: "alternate",
                     hrefLang: "x-default",
-                    href: "https://aura-historia.test/en/providers/germany/bavaria",
+                    href: "https://aura-historia.test/en/providers/in/germany/bavaria",
                 },
             ]),
         );
@@ -366,19 +405,19 @@ describe("the provider place head", () => {
                     "@type": "ListItem",
                     position: 2,
                     name: "France",
-                    item: "https://aura-historia.test/en/providers/france",
+                    item: "https://aura-historia.test/en/providers/in/france",
                 },
                 {
                     "@type": "ListItem",
                     position: 3,
                     name: "Île-de-France",
-                    item: "https://aura-historia.test/en/providers/france/ile-de-france",
+                    item: "https://aura-historia.test/en/providers/in/france/ile-de-france",
                 },
                 {
                     "@type": "ListItem",
                     position: 4,
                     name: "Paris",
-                    item: "https://aura-historia.test/en/providers/france/ile-de-france/paris",
+                    item: "https://aura-historia.test/en/providers/in/france/ile-de-france/paris",
                 },
             ],
         });
@@ -396,7 +435,7 @@ describe("the provider place head", () => {
         const narrowed = await headOf("en", "germany", { q: "Antik" });
         expect(narrowed.links).toContainEqual({
             rel: "canonical",
-            href: "https://aura-historia.test/en/providers/germany",
+            href: "https://aura-historia.test/en/providers/in/germany",
         });
     });
 });
