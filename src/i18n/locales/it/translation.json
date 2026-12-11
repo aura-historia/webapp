@@ -890,7 +890,6 @@
     "unknownPrice": "Prezzo sconosciuto",
     "untitled": "Lotto senza titolo",
     "saleObservationPrice": "Prezzo di vendita osservato",
-    "details": "Dettagli",
     "toMerchant": "Vai al fornitore",
     "noImage": "Nessuna immagine disponibile",
     "imageLoadError": "Impossibile caricare l'immagine",
@@ -1168,7 +1167,16 @@
         "withPrice": "{{text}}, {{price}}",
         "notToYouCollectionOnRequest": "Nessuna consegna da voi · ritiro su richiesta",
         "notDeliveredCollectionOnRequest": "Nessuna consegna · ritiro su richiesta",
-        "collectionOnRequest": "Ritiro su richiesta"
+        "collectionOnRequest": "Ritiro su richiesta",
+        "short": {
+          "deliveryPrice": "Spedizione {{price}}",
+          "deliveryFree": "Spedizione gratuita",
+          "onRequest": "Su richiesta",
+          "onRequestPrice": "Su richiesta {{price}}",
+          "onRequestFree": "Su richiesta, gratuita",
+          "unclear": "Da chiarire",
+          "from": "da {{amount}}"
+        }
       },
       "summary": {
         "label": "Consegna e ritiro",

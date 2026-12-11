@@ -8,24 +8,64 @@ import type {
     ShippingOutcome,
     ShippingRequiredInput,
 } from "@/data/internal/shipping/ListingShipping.ts";
+import { formatPrice } from "@/data/internal/price/Price.ts";
 import type { ShippingEligibility } from "@/data/internal/shipping/ShippingValues.ts";
 import {
     formatCountry,
     formatDuration,
     formatPriceWithBasis,
     formatRate,
+    formatShippingPrice,
     type ShippingText,
 } from "@/lib/shipping/shippingText.ts";
 
 /** How a delivery fact is drawn: its icon and whether it reads as a negative. */
 export type DeliveryFactKind = "delivery" | "collection" | "none" | "unclear";
 
-/** The one delivery line a result card shows; `price` is the preview with its basis. */
+/**
+ * The one delivery line a result card shows. `text` and `price` (the preview with its basis) are
+ * the full wording that screen readers and the tooltip get; `short` is what the card shows beside
+ * its icon ("Delivery €129", "On request", "Unclear"), relying on the icon for the rest.
+ */
 export type CardDeliveryFact = {
     readonly kind: DeliveryFactKind;
     readonly text: string;
     readonly price?: string;
+    readonly short: string;
 };
+
+/** A fact whose short wording is its full wording. */
+function fact(kind: DeliveryFactKind, text: string): CardDeliveryFact {
+    return { kind, text, short: text };
+}
+
+/** "Delivery €129", "Free delivery", "On request €240": the card's short line with a preview. */
+function shortWithPrice(
+    base: "delivery" | "onRequest",
+    preview: PersonalizedShippingSummary["pricePreview"],
+    text: ShippingText,
+): string | undefined {
+    const { t } = text;
+    const price = preview?.price;
+    if (price?.kind === "FREE") return t(`product.shipping.card.short.${base}Free`);
+    if (price?.kind === "FROM") {
+        // Lower-case "from", since it follows a word here: "Delivery from €240".
+        return t(`product.shipping.card.short.${base}Price`, {
+            price: t("product.shipping.card.short.from", {
+                amount: formatPrice(
+                    { amount: price.amount.amountMinor, currency: price.amount.currency },
+                    text.language,
+                ),
+            }),
+        });
+    }
+    if (price?.kind === "FIXED" || price?.kind === "ESTIMATED_RANGE") {
+        return t(`product.shipping.card.short.${base}Price`, {
+            price: formatShippingPrice(price, text),
+        });
+    }
+    return undefined;
+}
 
 /** An outcome without eligibility that says why: the backend could not decide it. */
 export function isUndetermined(outcome: ShippingOutcome | undefined): boolean {
@@ -47,15 +87,31 @@ function personalCardFact(
         ? formatPriceWithBasis(personal.pricePreview.price, personal.pricePreview.basis, text)
         : undefined;
     switch (personal.eligibility) {
-        case "OFFERED":
-            return { kind: "delivery", text: t("product.shipping.card.delivers"), price: preview };
-        case "SUBJECT_TO_CONFIRMATION":
-            return { kind: "delivery", text: t("product.shipping.card.onRequest"), price: preview };
+        case "OFFERED": {
+            const full = t("product.shipping.card.delivers");
+            const short = shortWithPrice("delivery", personal.pricePreview, text) ?? full;
+            return { kind: "delivery", text: full, price: preview, short };
+        }
+        case "SUBJECT_TO_CONFIRMATION": {
+            const short =
+                shortWithPrice("onRequest", personal.pricePreview, text) ??
+                t("product.shipping.card.short.onRequest");
+            return {
+                kind: "delivery",
+                text: t("product.shipping.card.onRequest"),
+                price: preview,
+                short,
+            };
+        }
         case "NOT_OFFERED":
             return withCollection(collection, "notToYou", text);
         default:
             return isUndetermined(personal)
-                ? { kind: "unclear", text: t("product.shipping.card.unclear") }
+                ? {
+                      kind: "unclear",
+                      text: t("product.shipping.card.unclear"),
+                      short: t("product.shipping.card.short.unclear"),
+                  }
                 : undefined;
     }
 }
@@ -70,12 +126,12 @@ function withCollection(
     { t }: ShippingText,
 ): CardDeliveryFact {
     if (collection === "OFFERED") {
-        return { kind: "collection", text: t(`product.shipping.card.${base}Collection`) };
+        return fact("collection", t(`product.shipping.card.${base}Collection`));
     }
     if (collection === "SUBJECT_TO_CONFIRMATION") {
-        return { kind: "collection", text: t(`product.shipping.card.${base}CollectionOnRequest`) };
+        return fact("collection", t(`product.shipping.card.${base}CollectionOnRequest`));
     }
-    return { kind: "none", text: t(`product.shipping.card.${base}`) };
+    return fact("none", t(`product.shipping.card.${base}`));
 }
 
 /** The options that may deliver: a refused service is listed, never counted or priced. */
@@ -123,16 +179,20 @@ export function cardDeliveryFact(
     if (personalFact) return personalFact;
 
     if (publicShipping?.eligibility === "OFFERED") {
-        return { kind: "delivery", text: t("product.shipping.card.offered") };
+        return fact("delivery", t("product.shipping.card.offered"));
     }
     if (publicShipping?.eligibility === "SUBJECT_TO_CONFIRMATION") {
-        return { kind: "delivery", text: t("product.shipping.card.onRequestPublic") };
+        return {
+            kind: "delivery",
+            text: t("product.shipping.card.onRequestPublic"),
+            short: t("product.shipping.card.short.onRequest"),
+        };
     }
     if (collection === "OFFERED") {
-        return { kind: "collection", text: t("product.shipping.card.collectionPossible") };
+        return fact("collection", t("product.shipping.card.collectionPossible"));
     }
     if (collection === "SUBJECT_TO_CONFIRMATION") {
-        return { kind: "collection", text: t("product.shipping.card.collectionOnRequest") };
+        return fact("collection", t("product.shipping.card.collectionOnRequest"));
     }
     return undefined;
 }

@@ -27,6 +27,17 @@ async function factsLine() {
     return { line, text: line.textContent?.replace(/[  ]/g, " ") ?? "" };
 }
 
+describe("SearchResultCard layout", () => {
+    it("has no Details link and shows the availability in the footer", async () => {
+        renderWithRouter(<SearchResultCard product={makeProductListing()} />);
+
+        await waitFor(() => expect(screen.getAllByText(/Antique Chair/).length).toBeGreaterThan(0));
+        expect(screen.queryByText("Details")).not.toBeInTheDocument();
+        const toProvider = screen.getByText("Zur Seite des Anbieters");
+        expect(toProvider.closest("div")?.textContent).toContain("Auf Lager");
+    });
+});
+
 describe("SearchResultCard facts line", () => {
     it("shows the distance rounded by precision and never the place name", async () => {
         renderWithRouter(
@@ -138,9 +149,17 @@ describe("SearchResultCard facts line", () => {
             />,
         );
 
-        const { text } = await factsLine();
-        expect(text).toContain("Liefert zu Ihnen, 45,00 € pro Objekt");
+        const { line, text } = await factsLine();
         expect(text).not.toContain("Lieferung angeboten");
+        // The card shows the short wording beside the truck; screen readers get the full sentence.
+        const plainText = (element: Element | null) =>
+            element?.textContent?.replace(/[\u00a0\u202f]/g, " ");
+        const shown = line.querySelector("[aria-hidden='true']");
+        expect(plainText(shown)).toContain("Versand 45,00 €");
+        expect(plainText(shown)).not.toContain("pro Objekt");
+        expect(plainText(line.querySelector(".sr-only"))).toBe(
+            "Liefert zu Ihnen, 45,00 € pro Objekt",
+        );
     });
 
     it("shows no line on a withdrawn listing", async () => {

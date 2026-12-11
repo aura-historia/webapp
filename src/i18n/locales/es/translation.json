@@ -890,7 +890,6 @@
     "unknownPrice": "Precio desconocido",
     "untitled": "Lote sin título",
     "saleObservationPrice": "Precio de venta observado",
-    "details": "Detalles",
     "toMerchant": "Ir al proveedor",
     "noImage": "No hay imagen disponible",
     "imageLoadError": "No se pudo cargar la imagen",
@@ -1168,7 +1167,16 @@
         "withPrice": "{{text}}, {{price}}",
         "notToYouCollectionOnRequest": "No envía a su ubicación · recogida a consultar",
         "notDeliveredCollectionOnRequest": "Sin envío · recogida a consultar",
-        "collectionOnRequest": "Recogida a consultar"
+        "collectionOnRequest": "Recogida a consultar",
+        "short": {
+          "deliveryPrice": "Envío {{price}}",
+          "deliveryFree": "Envío gratuito",
+          "onRequest": "Bajo petición",
+          "onRequestPrice": "Bajo petición {{price}}",
+          "onRequestFree": "Bajo petición, gratis",
+          "unclear": "Por aclarar",
+          "from": "desde {{amount}}"
+        }
       },
       "summary": {
         "label": "Envío y recogida",

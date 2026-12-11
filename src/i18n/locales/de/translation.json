@@ -890,7 +890,6 @@
     "unknownPrice": "Preis unbekannt",
     "untitled": "Unbenanntes Objekt",
     "saleObservationPrice": "Beobachteter Verkaufspreis",
-    "details": "Details",
     "toMerchant": "Zur Seite des Anbieters",
     "noImage": "Kein Bild verfügbar",
     "unseenNotification": "Aktualisiert",
@@ -1168,7 +1167,16 @@
         "withPrice": "{{text}}, {{price}}",
         "notToYouCollectionOnRequest": "Keine Lieferung zu Ihnen · Abholung auf Anfrage",
         "notDeliveredCollectionOnRequest": "Keine Lieferung · Abholung auf Anfrage",
-        "collectionOnRequest": "Abholung auf Anfrage"
+        "collectionOnRequest": "Abholung auf Anfrage",
+        "short": {
+          "deliveryPrice": "Versand {{price}}",
+          "deliveryFree": "Kostenloser Versand",
+          "onRequest": "Auf Anfrage",
+          "onRequestPrice": "Auf Anfrage {{price}}",
+          "onRequestFree": "Auf Anfrage, kostenlos",
+          "unclear": "Unklar",
+          "from": "ab {{amount}}"
+        }
       },
       "summary": {
         "label": "Lieferung und Abholung",

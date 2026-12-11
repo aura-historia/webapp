@@ -190,30 +190,33 @@ function SearchResultCardComponent({
                     onClick={handleProductClick}
                     className={cn("group rounded-xs", "focus-ring")}
                 >
+                    {/* Two lines tall even for a short title, so every card has the same height. */}
                     <h3
                         id={titleId}
-                        className="line-clamp-2 font-serif text-object-title-sm font-normal group-hover:underline group-hover:underline-offset-3"
+                        className="line-clamp-2 min-h-[2.5em] font-serif text-object-title-sm font-normal group-hover:underline group-hover:underline-offset-3"
                     >
                         {title}
                     </h3>
                 </ProductListingLink>
-                <div className="mt-0.5 flex flex-col-reverse items-start gap-1 @min-[13rem]:flex-row @min-[13rem]:flex-wrap @min-[13rem]:items-baseline @min-[13rem]:justify-between @min-[13rem]:gap-2.5">
-                    <span
-                        className={cn(
-                            "inline-flex items-center gap-1.5 text-meta",
-                            tone === "gone" ? "text-ink-muted" : "text-ink-secondary",
+                {/* The facts line keeps its space when empty, beside the price on the right. */}
+                <div className="mt-0.5 flex min-h-[1.4em] items-center gap-2.5 text-meta">
+                    <div className="min-w-0 flex-1">
+                        {!isWithdrawn && (
+                            <ListingCardFactsLine
+                                geography={product.geography}
+                                distanceUnit={distanceUnit}
+                                shipping={product.shipping}
+                                personalShipping={product.userState?.shipping}
+                            />
                         )}
-                    >
-                        <StatusDot tone={STATUS_DOT[tone]} size="sm" />
-                        {t(getListingStatusLabelKey(product.availability, product.lifecycle))}
-                    </span>
-                    <span className="flex flex-col items-start @min-[13rem]:items-end">
+                    </div>
+                    <span className="flex shrink-0 flex-col items-end">
                         {/* A range may wrap after its dash rather than overflow a narrow card. */}
                         <strong
                             className={cn(
                                 "text-body-sm font-semibold @min-[13rem]:text-price",
                                 product.price?.type === "RANGE"
-                                    ? "text-balance @min-[13rem]:text-right"
+                                    ? "max-w-[12ch] text-right text-balance"
                                     : "whitespace-nowrap",
                             )}
                         >
@@ -226,35 +229,29 @@ function SearchResultCardComponent({
                         )}
                     </span>
                 </div>
-                {/* After availability and price, so those stay level across cards with and without it. */}
-                {!isWithdrawn && (
-                    <ListingCardFactsLine
-                        geography={product.geography}
-                        distanceUnit={distanceUnit}
-                        shipping={product.shipping}
-                        personalShipping={product.userState?.shipping}
-                    />
-                )}
             </div>
 
-            <div className="mt-auto flex border-t border-line-subtle">
-                <ProductListingLink
-                    productListingTitleSlugId={product.productListingTitleSlugId}
-                    onClick={handleProductClick}
+            {/* Availability on the card's bottom edge, level across a row; the title and image
+                open the listing, so there is no separate Details link. */}
+            <div className="mt-auto flex min-h-11 items-center gap-2.5 border-t border-line-subtle">
+                <span
                     className={cn(
-                        "hidden min-h-11 flex-1 items-center text-meta font-medium hover:text-brass-ink @min-[13rem]:inline-flex",
-                        "focus-ring",
+                        "inline-flex min-w-0 flex-1 items-center gap-1.5 text-meta",
+                        tone === "gone" ? "text-ink-muted" : "text-ink-secondary",
                     )}
                 >
-                    {t("product.details")}
-                </ProductListingLink>
+                    <StatusDot tone={STATUS_DOT[tone]} size="sm" />
+                    <span className="truncate">
+                        {t(getListingStatusLabelKey(product.availability, product.lifecycle))}
+                    </span>
+                </span>
                 {!isWithdrawn && merchantUrl ? (
                     <a
                         href={merchantUrl}
                         target="_blank"
                         rel={outboundLinkRel(product.viewLink?.affiliate ?? false)}
                         className={cn(
-                            "inline-flex min-h-11 flex-1 items-center gap-1.5 text-meta font-medium hover:text-brass-ink @min-[13rem]:flex-none @min-[13rem]:justify-end",
+                            "inline-flex min-h-11 shrink-0 items-center gap-1.5 text-meta font-medium hover:text-brass-ink",
                             "focus-ring",
                         )}
                     >
@@ -264,7 +261,7 @@ function SearchResultCardComponent({
                 ) : (
                     <span
                         aria-disabled="true"
-                        className="inline-flex min-h-11 flex-1 items-center gap-1.5 text-meta font-medium text-ink-muted opacity-35 @min-[13rem]:flex-none @min-[13rem]:justify-end"
+                        className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-meta font-medium text-ink-muted opacity-35"
                     >
                         {t("product.toMerchant")}
                         <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />

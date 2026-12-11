@@ -69,7 +69,7 @@ describe("cardDeliveryFact", () => {
             eligibility: "OFFERED",
             pricePreview: preview,
         };
-        expect(cardDeliveryFact({ eligibility: "NOT_OFFERED" }, personal, text)).toEqual({
+        expect(cardDeliveryFact({ eligibility: "NOT_OFFERED" }, personal, text)).toMatchObject({
             kind: "none",
             text: "Keine Lieferung",
         });
@@ -79,7 +79,7 @@ describe("cardDeliveryFact", () => {
                 personal,
                 text,
             ),
-        ).toEqual({ kind: "collection", text: "Nur Abholung" });
+        ).toMatchObject({ kind: "collection", text: "Nur Abholung" });
     });
 
     it("shows a personal OFFERED or SUBJECT_TO_CONFIRMATION with the preview price", () => {
@@ -91,7 +91,11 @@ describe("cardDeliveryFact", () => {
                     text,
                 ),
             ),
-        ).toEqual({ kind: "delivery", text: "Liefert zu Ihnen", price: "45,00 € pro Objekt" });
+        ).toMatchObject({
+            kind: "delivery",
+            text: "Liefert zu Ihnen",
+            price: "45,00 € pro Objekt",
+        });
         expect(
             plain(
                 cardDeliveryFact(
@@ -100,7 +104,7 @@ describe("cardDeliveryFact", () => {
                     text,
                 ),
             ),
-        ).toEqual({
+        ).toMatchObject({
             kind: "delivery",
             text: "Lieferung zu Ihnen auf Anfrage",
             price: "45,00 € pro Objekt",
@@ -109,7 +113,11 @@ describe("cardDeliveryFact", () => {
 
     it("never yields a price without a preview", () => {
         const fact = cardDeliveryFact(undefined, { eligibility: "OFFERED" }, text);
-        expect(fact).toEqual({ kind: "delivery", text: "Liefert zu Ihnen", price: undefined });
+        expect(fact).toMatchObject({
+            kind: "delivery",
+            text: "Liefert zu Ihnen",
+            price: undefined,
+        });
         expect(fact?.price).toBeUndefined();
         expect(
             cardDeliveryFact(undefined, { eligibility: "SUBJECT_TO_CONFIRMATION" }, text)?.price,
@@ -117,7 +125,7 @@ describe("cardDeliveryFact", () => {
     });
 
     it("says a personal NOT_OFFERED, with collection when it is offered", () => {
-        expect(cardDeliveryFact(undefined, { eligibility: "NOT_OFFERED" }, text)).toEqual({
+        expect(cardDeliveryFact(undefined, { eligibility: "NOT_OFFERED" }, text)).toMatchObject({
             kind: "none",
             text: "Keine Lieferung zu Ihnen",
         });
@@ -127,14 +135,20 @@ describe("cardDeliveryFact", () => {
                 { eligibility: "NOT_OFFERED", collection: { eligibility: "OFFERED" } },
                 text,
             ),
-        ).toEqual({ kind: "collection", text: "Keine Lieferung zu Ihnen · Abholung möglich" });
+        ).toMatchObject({
+            kind: "collection",
+            text: "Keine Lieferung zu Ihnen · Abholung möglich",
+        });
         expect(
             cardDeliveryFact(
                 { collection: { eligibility: "OFFERED" } },
                 { eligibility: "NOT_OFFERED" },
                 text,
             ),
-        ).toEqual({ kind: "collection", text: "Keine Lieferung zu Ihnen · Abholung möglich" });
+        ).toMatchObject({
+            kind: "collection",
+            text: "Keine Lieferung zu Ihnen · Abholung möglich",
+        });
     });
 
     it("prefers the personal collection outcome over the public one", () => {
@@ -144,30 +158,30 @@ describe("cardDeliveryFact", () => {
                 { eligibility: "NOT_OFFERED", collection: { eligibility: "NOT_OFFERED" } },
                 text,
             ),
-        ).toEqual({ kind: "none", text: "Keine Lieferung zu Ihnen" });
+        ).toMatchObject({ kind: "none", text: "Keine Lieferung zu Ihnen" });
     });
 
     it("calls an undetermined personal outcome unclear", () => {
         expect(
             cardDeliveryFact({ eligibility: "OFFERED" }, { requiredInputs: ["POSTAL_CODE"] }, text),
-        ).toEqual({ kind: "unclear", text: "Versand unklar" });
+        ).toMatchObject({ kind: "unclear", text: "Versand unklar" });
         expect(
             cardDeliveryFact(undefined, { explanations: [{ code: "INCOMPLETE_COVERAGE" }] }, text),
-        ).toEqual({ kind: "unclear", text: "Versand unklar" });
+        ).toMatchObject({ kind: "unclear", text: "Versand unklar" });
     });
 
     it("falls back to public facts when the personal outcome says nothing", () => {
         const empty: PersonalizedShippingSummary = {};
-        expect(cardDeliveryFact({ eligibility: "OFFERED" }, empty, text)).toEqual({
+        expect(cardDeliveryFact({ eligibility: "OFFERED" }, empty, text)).toMatchObject({
             kind: "delivery",
             text: "Lieferung angeboten",
         });
         expect(
             cardDeliveryFact({ eligibility: "SUBJECT_TO_CONFIRMATION" }, undefined, text),
-        ).toEqual({ kind: "delivery", text: "Lieferung auf Anfrage" });
+        ).toMatchObject({ kind: "delivery", text: "Lieferung auf Anfrage" });
         expect(
             cardDeliveryFact({ collection: { eligibility: "OFFERED" } }, undefined, text),
-        ).toEqual({ kind: "collection", text: "Abholung möglich" });
+        ).toMatchObject({ kind: "collection", text: "Abholung möglich" });
     });
 
     it("keeps the viewer's undetermined collection over a public OFFERED one", () => {
@@ -178,14 +192,14 @@ describe("cardDeliveryFact", () => {
                 { eligibility: "NOT_OFFERED", collection: undeterminedCollection },
                 text,
             ),
-        ).toEqual({ kind: "none", text: "Keine Lieferung zu Ihnen" });
+        ).toMatchObject({ kind: "none", text: "Keine Lieferung zu Ihnen" });
         expect(
             cardDeliveryFact(
                 { eligibility: "NOT_OFFERED", collection: { eligibility: "OFFERED" } },
                 { collection: undeterminedCollection },
                 text,
             ),
-        ).toEqual({ kind: "none", text: "Keine Lieferung" });
+        ).toMatchObject({ kind: "none", text: "Keine Lieferung" });
         expect(
             cardDeliveryFact(
                 { collection: { eligibility: "OFFERED" } },
@@ -201,7 +215,7 @@ describe("cardDeliveryFact", () => {
 
     it("words a collection on request", () => {
         const onRequest = { eligibility: "SUBJECT_TO_CONFIRMATION" as const };
-        expect(cardDeliveryFact({ collection: onRequest }, undefined, text)).toEqual({
+        expect(cardDeliveryFact({ collection: onRequest }, undefined, text)).toMatchObject({
             kind: "collection",
             text: "Abholung auf Anfrage",
         });
@@ -211,21 +225,57 @@ describe("cardDeliveryFact", () => {
                 { eligibility: "NOT_OFFERED", collection: onRequest },
                 text,
             ),
-        ).toEqual({ kind: "collection", text: "Keine Lieferung zu Ihnen · Abholung auf Anfrage" });
+        ).toMatchObject({
+            kind: "collection",
+            text: "Keine Lieferung zu Ihnen · Abholung auf Anfrage",
+        });
         expect(
             cardDeliveryFact(
                 { eligibility: "NOT_OFFERED", collection: onRequest },
                 undefined,
                 text,
             ),
-        ).toEqual({ kind: "collection", text: "Keine Lieferung · Abholung auf Anfrage" });
+        ).toMatchObject({ kind: "collection", text: "Keine Lieferung · Abholung auf Anfrage" });
         expect(
             cardDeliveryFact(
                 { eligibility: "NOT_OFFERED", collection: { eligibility: "OFFERED" } },
                 { collection: onRequest },
                 text,
             ),
-        ).toEqual({ kind: "collection", text: "Keine Lieferung · Abholung auf Anfrage" });
+        ).toMatchObject({ kind: "collection", text: "Keine Lieferung · Abholung auf Anfrage" });
+    });
+
+    it("gives the card short wording beside the icon, the full wording staying in text", () => {
+        const short = (
+            publicShipping: Parameters<typeof cardDeliveryFact>[0],
+            personal: Parameters<typeof cardDeliveryFact>[1],
+        ) => plain(cardDeliveryFact(publicShipping, personal, text)?.short ?? "");
+        expect(short(undefined, { eligibility: "OFFERED", pricePreview: preview })).toBe(
+            "Versand 45,00 €",
+        );
+        expect(
+            short(undefined, {
+                eligibility: "OFFERED",
+                pricePreview: { ...preview, price: { kind: "FREE" } },
+            }),
+        ).toBe("Kostenloser Versand");
+        expect(short(undefined, { eligibility: "OFFERED" })).toBe("Liefert zu Ihnen");
+        expect(short(undefined, { eligibility: "SUBJECT_TO_CONFIRMATION" })).toBe("Auf Anfrage");
+        expect(
+            short(undefined, {
+                eligibility: "SUBJECT_TO_CONFIRMATION",
+                pricePreview: {
+                    ...preview,
+                    price: { kind: "FROM", amount: { amountMinor: 24000, currency: "EUR" } },
+                },
+            }),
+        ).toBe("Auf Anfrage ab 240,00 €");
+        expect(
+            short(undefined, { eligibility: "SUBJECT_TO_CONFIRMATION", pricePreview: preview }),
+        ).toBe("Auf Anfrage 45,00 €");
+        expect(short({ eligibility: "SUBJECT_TO_CONFIRMATION" }, undefined)).toBe("Auf Anfrage");
+        expect(short(undefined, { requiredInputs: ["POSTAL_CODE"] })).toBe("Unklar");
+        expect(short({ eligibility: "NOT_OFFERED" }, undefined)).toBe("Keine Lieferung");
     });
 
     it("is undefined when nothing is known", () => {
@@ -647,7 +697,7 @@ describe("a gallery's listing seen by a viewer with a search location", () => {
     };
 
     it("shows the viewer's rate on the card, not the advertised one", () => {
-        expect(plain(cardDeliveryFact(publicSummary, personalSummary, text))).toEqual({
+        expect(plain(cardDeliveryFact(publicSummary, personalSummary, text))).toMatchObject({
             kind: "delivery",
             text: "Liefert zu Ihnen",
             price: "95,00 € pro Objekt",

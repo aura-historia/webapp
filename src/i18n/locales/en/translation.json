@@ -890,7 +890,6 @@
     "unknownPrice": "Price unknown",
     "untitled": "Untitled listing",
     "saleObservationPrice": "Observed sale price",
-    "details": "Details",
     "toMerchant": "Go to provider",
     "noImage": "No image available",
     "unseenNotification": "Updated",
@@ -1168,7 +1167,16 @@
         "withPrice": "{{text}}, {{price}}",
         "notToYouCollectionOnRequest": "No delivery to you · pick-up on request",
         "notDeliveredCollectionOnRequest": "Not delivered · pick-up on request",
-        "collectionOnRequest": "Pick-up on request"
+        "collectionOnRequest": "Pick-up on request",
+        "short": {
+          "deliveryPrice": "Delivery {{price}}",
+          "deliveryFree": "Free delivery",
+          "onRequest": "On request",
+          "onRequestPrice": "On request {{price}}",
+          "onRequestFree": "On request, free",
+          "unclear": "Unclear",
+          "from": "from {{amount}}"
+        }
       },
       "summary": {
         "label": "Delivery and pick-up",
