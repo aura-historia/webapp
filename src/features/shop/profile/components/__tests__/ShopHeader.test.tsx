@@ -27,7 +27,8 @@ vi.mock("@tanstack/react-router", () => ({
     }) => {
         // Place links (`/providers/in/$`) name their path in `_splat`.
         const splat = typeof params === "function" ? params({ lng: "de" })._splat : undefined;
-        const path = to.replace("$lng", "de").replace("$", splat ?? "");
+        // `/$lng/providers/in/$`: the language, then the splat as the last segment.
+        const path = to.replace(/^\/\$lng\//, "/de/").replace(/\/\$$/, splat ? `/${splat}` : "");
         const query = search
             ? `?${new URLSearchParams(
                   Object.entries(search).map(([key, value]) => [key, String(value)]),
