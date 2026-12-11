@@ -8438,7 +8438,7 @@
       },
       "missing": {
         "title": "Fehlt ein <em>Händler?</em>",
-        "text": "Noch ist nicht jeder Händler gelistet. Nennen Sie uns einen, dessen Objekte Sie hier finden möchten, oder bewerben Sie sich als Partner, wenn es Ihr eigenes Geschäft ist.",
+        "text": "Wir haben möglicherweise noch nicht alle Händler gelistet. Falls Sie einen finden, den wir noch nicht unterstützen, schlagen Sie uns diesen gerne vor.",
         "suggest": "Händler vorschlagen",
         "apply": "Als Partner bewerben",
         "writeTo": "Oder schreiben Sie an {{email}}"
