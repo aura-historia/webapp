@@ -1,9 +1,21 @@
 import { isNotFound, isRedirect } from "@tanstack/react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { PublicListingSourceData } from "@/client";
+import { legacyPlacePath } from "@/features/provider-directory/lib/placeSlugRedirect.ts";
+import { Route as PartnerProvidersRoute } from "@/routes/$lng._auth.partners.providers.tsx";
 import { Route as PartnerShopAccessRoute } from "@/routes/$lng._auth.partners.shop-access.tsx";
 import { Route as LegacyPlaceRoute } from "@/routes/$lng.providers.$.tsx";
 import { Route as ProviderRoute } from "@/routes/$lng.providers.$shopSlugId.index.tsx";
 import { Route as ShopRoute } from "@/routes/$lng.shops.$shopSlugId.index.tsx";
+
+vi.mock("@/env.ts", () => ({ env: { VITE_APP_URL: "https://aura-historia.test" } }));
+vi.mock("@/features/provider-directory/lib/placeSlugRedirect.ts", async (importOriginal) => {
+    const actual =
+        await importOriginal<
+            typeof import("@/features/provider-directory/lib/placeSlugRedirect.ts")
+        >();
+    return { ...actual, legacyPlacePath: vi.fn(actual.legacyPlacePath) };
+});
 
 async function thrownBy(run: () => unknown): Promise<unknown> {
     try {
@@ -119,6 +131,11 @@ describe("/$lng/providers/$shopSlugId (#1488)", () => {
             expect(isNotFound(await thrownBy(() => missing("en", "galerie-example")))).toBe(true);
         });
 
+        it("answers 404 when the slug tables cannot be loaded", async () => {
+            vi.mocked(legacyPlacePath).mockRejectedValueOnce(new Error("chunk failed"));
+            expect(isNotFound(await thrownBy(() => missing("de", "germany")))).toBe(true);
+        });
+
         it("rethrows any failure other than a missing provider, even for a country's slug", async () => {
             const serverError = { status: 500 };
             expect(await thrownBy(() => failing(serverError, "en", "germany"))).toBe(serverError);
@@ -128,7 +145,55 @@ describe("/$lng/providers/$shopSlugId (#1488)", () => {
     });
 
     it("in the browser, answers 404 without loading the slug tables", async () => {
+        vi.mocked(legacyPlacePath).mockClear();
         expect(isNotFound(await thrownBy(() => missing("de", "germany")))).toBe(true);
+        expect(legacyPlacePath).not.toHaveBeenCalled();
+    });
+
+    it("loads the provider and heads the page with its canonical /providers/ URL", async () => {
+        const data: PublicListingSourceData = {
+            listingSourceId: "ls_1",
+            listingSourceSlugId: "antik-stil",
+            name: "Antik & Stil",
+            type: "DEALER",
+            operator: { name: "Antik & Stil GmbH", partner: false },
+        };
+        const source = await loader({
+            context: { queryClient: { ensureQueryData: vi.fn().mockResolvedValue(data) } },
+            params: { lng: "en", shopSlugId: "antik-stil" },
+            location: { search: {} },
+        });
+        expect(source).toMatchObject({ slugId: "antik-stil", name: "Antik & Stil" });
+
+        type Head = (args: {
+            loaderData: unknown;
+            params: { lng: string; shopSlugId: string };
+        }) => { links: Array<{ rel: string; href: string }> };
+        const head = (ProviderRoute.options.head as unknown as Head)({
+            loaderData: source,
+            params: { lng: "en", shopSlugId: "antik-stil" },
+        });
+        expect(head.links).toContainEqual({
+            rel: "canonical",
+            href: "https://aura-historia.test/en/providers/antik-stil",
+        });
+    });
+});
+
+describe("/$lng/partners/providers (#1488)", () => {
+    it("keeps the partner dashboard's provider list out of search results", () => {
+        type Head = (args: { params: { lng: string } }) => {
+            meta: Array<Record<string, string>>;
+        };
+        const head = (PartnerProvidersRoute.options.head as unknown as Head)({
+            params: { lng: "en" },
+        });
+        expect(head.meta).toContainEqual(
+            expect.objectContaining({
+                name: "robots",
+                content: expect.stringContaining("noindex"),
+            }),
+        );
     });
 });
 

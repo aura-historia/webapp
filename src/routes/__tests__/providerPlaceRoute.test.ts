@@ -293,6 +293,31 @@ describe("the provider place route", () => {
         expect(listRequests()).toHaveLength(1);
     });
 
+    it("keeps a page whose figures are unreadable out of the index", async () => {
+        fetchMock.mockImplementation(async (request) =>
+            new URL(request.url).pathname.endsWith("/coverage")
+                ? json({ ...COVERAGE, asOf: "not a date" })
+                : json(LIST),
+        );
+        const data = await load("en", "germany");
+
+        expect(data.indexable).toBe(false);
+        expect(data.dealers).toBeUndefined();
+    });
+
+    it("still loads the place when its list page cannot be read", async () => {
+        fetchMock.mockImplementation(async (request) =>
+            new URL(request.url).pathname.endsWith("/coverage")
+                ? json(COVERAGE)
+                : json({ ...LIST, total: -1 }),
+        );
+        const data = await load("en", "germany");
+
+        // The list renders its own error state; the place itself stays indexed.
+        expect(data.indexable).toBe(true);
+        expect(listRequests()).toHaveLength(1);
+    });
+
     it("loads a later page of the list under its own key", async () => {
         await load("en", "germany", { after: "cursor-2" });
 
