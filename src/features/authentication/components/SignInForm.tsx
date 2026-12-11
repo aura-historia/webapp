@@ -13,6 +13,7 @@ import {
     FormMessage,
 } from "@/components/ui/form";
 import { getAuthErrorMessage } from "@/features/authentication/lib/getAuthErrorMessage.ts";
+import { authEmailSchema } from "@/features/authentication/lib/authEmailSchema.ts";
 import { normalizeEmail } from "@/features/authentication/lib/normalizeEmail.ts";
 import { FederatedAuthOptions } from "@/features/authentication/components/FederatedAuthOptions.tsx";
 import { AuthFormHeader } from "@/features/authentication/components/AuthFormHeader.tsx";
@@ -24,7 +25,7 @@ import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 const signInSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
     z.object({
-        email: z.email(t("validation.email.invalid")),
+        email: authEmailSchema(t),
         password: z.string().min(1, t("validation.password.required")),
     });
 

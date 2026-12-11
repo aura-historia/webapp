@@ -4,6 +4,10 @@ import { hasStoredPendingEmail } from "@/features/authentication/components/pend
 import { LoginPage } from "@/features/authentication/pages/LoginPage.tsx";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import type { AuthStep } from "@/features/authentication/components/AuthFlow.tsx";
+import {
+    type AddressRefusal,
+    isAddressRefusal,
+} from "@/features/authentication/lib/preSignUpRefusal.ts";
 import { isOnboardingStep } from "@/features/authentication/lib/onboardingSteps.ts";
 import { generatePageHeadMeta } from "@/lib/seo/pageHeadMeta.ts";
 import { env } from "@/env";
@@ -23,12 +27,15 @@ const AUTH_STEPS: ReadonlySet<string> = new Set<AuthStep>([
 type LoginSearch = {
     redirect?: string;
     mode?: AuthStep;
+    /** Why a federated sign-up was refused, explained beside the sign-up options. */
+    refused?: AddressRefusal;
 };
 
 export const Route = createFileRoute("/$lng/login")({
     validateSearch: (search: Record<string, unknown>): LoginSearch => {
         const redirect = typeof search.redirect === "string" ? search.redirect : undefined;
         const mode = AUTH_STEPS.has(String(search.mode)) ? (search.mode as AuthStep) : undefined;
+        const refused = isAddressRefusal(search.refused) ? search.refused : undefined;
 
         if (
             redirect &&
@@ -36,10 +43,10 @@ export const Route = createFileRoute("/$lng/login")({
                 new URL(redirect, "https://aura-historia.invalid").pathname,
             ).startsWith("/login")
         ) {
-            return { redirect: undefined, mode };
+            return { redirect: undefined, mode, refused };
         }
 
-        return { redirect, mode };
+        return { redirect, mode, refused };
     },
     head: ({ params }) =>
         generatePageHeadMeta({
@@ -81,7 +88,8 @@ function LoginRoutePage() {
             onStepChange={(newStep) => {
                 navigate({
                     from: "/$lng/login",
-                    search: (prev) => ({ ...prev, mode: newStep }),
+                    // The refusal belongs to the step it was shown on.
+                    search: (prev) => ({ ...prev, mode: newStep, refused: undefined }),
                     replace: true,
                 });
             }}

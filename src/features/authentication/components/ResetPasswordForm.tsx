@@ -16,6 +16,7 @@ import {
     FormMessage,
 } from "@/components/ui/form";
 import { getAuthErrorMessage } from "@/features/authentication/lib/getAuthErrorMessage.ts";
+import { authEmailSchema } from "@/features/authentication/lib/authEmailSchema.ts";
 import { normalizeEmail } from "@/features/authentication/lib/normalizeEmail.ts";
 import {
     PasswordPolicyChecklist,
@@ -29,10 +30,11 @@ import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 import { BACK_LINK_CLASS } from "@/components/common/PageHeader.tsx";
+import { formatEmailForDisplay } from "@/lib/emailDisplay.ts";
 
 const requestSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
     z.object({
-        email: z.email(t("validation.email.invalid")),
+        email: authEmailSchema(t),
     });
 
 const confirmSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
@@ -126,7 +128,7 @@ function ResetPasswordConfirmStep({
                 lead={
                     <Trans
                         i18nKey="auth.resetPassword.confirmSubtitle"
-                        values={{ email }}
+                        values={{ email: formatEmailForDisplay(email) }}
                         components={{ email: <span className="font-medium text-ink" /> }}
                     />
                 }

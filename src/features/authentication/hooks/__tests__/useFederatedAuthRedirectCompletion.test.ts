@@ -159,7 +159,7 @@ describe("useFederatedAuthRedirectCompletion", () => {
     it("returns to the localized login page with a generic error on failure", async () => {
         const consoleError = vi.spyOn(console, "error");
 
-        emit({ status: "failure" });
+        emit({ status: "failure", refusal: null });
 
         await waitFor(() => {
             expect(mockNavigate).toHaveBeenCalledWith({ href: "/de/login", replace: true });
@@ -169,5 +169,31 @@ describe("useFederatedAuthRedirectCompletion", () => {
         );
         expect(consoleError).not.toHaveBeenCalled();
         expect(mockReadFederatedIdentity).not.toHaveBeenCalled();
+    });
+
+    it.each(["localPartNotAscii", "invalid"] as const)(
+        "returns a %s refusal to the sign-up step to explain it there",
+        async (refusal) => {
+            emit({ status: "failure", refusal });
+
+            await waitFor(() => {
+                expect(mockNavigate).toHaveBeenCalledWith({
+                    href: `/de/login?mode=sign-up&refused=${refusal}`,
+                    replace: true,
+                });
+            });
+            expect(mockToastError).not.toHaveBeenCalled();
+        },
+    );
+
+    it("keeps the generic message for an unconverted international domain", async () => {
+        emit({ status: "failure", refusal: "domainNotPunycode" });
+
+        await waitFor(() => {
+            expect(mockNavigate).toHaveBeenCalledWith({ href: "/de/login", replace: true });
+        });
+        expect(mockToastError).toHaveBeenCalledWith(
+            expect.stringContaining("Die Anmeldung konnte nicht abgeschlossen werden."),
+        );
     });
 });

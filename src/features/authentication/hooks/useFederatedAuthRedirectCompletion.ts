@@ -7,6 +7,7 @@ import {
     type FederatedAuthRedirectResult,
     federatedAuthRedirect,
 } from "@/features/authentication/lib/federatedAuthRedirect.ts";
+import { isAddressRefusal } from "@/features/authentication/lib/preSignUpRefusal.ts";
 import { readFederatedIdentity } from "@/features/authentication/lib/federatedIdentity.ts";
 import { localizeHref } from "@/i18n/routing.ts";
 import { ONBOARDING_STEPS } from "@/features/authentication/lib/onboardingSteps.ts";
@@ -22,6 +23,16 @@ async function completeFederatedAuthRedirect(
     { navigate, t, language }: CompletionContext,
 ) {
     if (result.status === "failure") {
+        // A refused address is explained next to the sign-up options, where the user picks
+        // another way in; a toast could vanish before it is read. An international domain
+        // the provider did not convert gets the generic message: an existing account can
+        // still sign in with its email address.
+        if (isAddressRefusal(result.refusal)) {
+            const search = new URLSearchParams({ mode: "sign-up", refused: result.refusal });
+            await navigate({ href: `/${language}/login?${search}`, replace: true });
+            return;
+        }
+
         toast.error(t("auth.federated.redirectFailure"));
         await navigate({ href: `/${language}/login`, replace: true });
         return;

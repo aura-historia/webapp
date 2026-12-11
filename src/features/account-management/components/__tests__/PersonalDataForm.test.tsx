@@ -88,6 +88,22 @@ describe("PersonalDataForm", () => {
         expect(screen.getByDisplayValue("Doe")).toBeInTheDocument();
     });
 
+    it("shows an international domain in its Unicode form", async () => {
+        const { useUserAccount } = await import(
+            "@/features/account-management/hooks/useUserAccount.ts"
+        );
+        vi.mocked(useUserAccount).mockReturnValue({
+            data: { ...mockUserData, email: "info@xn--mller-antiquitten-3qb65b.de" },
+            isLoading: false,
+            isError: false,
+            error: null,
+        } as UseQueryResult<UserAccountData>);
+
+        renderWithQueryClient(<PersonalDataForm />);
+
+        expect(screen.getByLabelText("E-Mail")).toHaveValue("info@müller-antiquitäten.de");
+    });
+
     it("should validate firstName minimum length", async () => {
         const user = userEvent.setup();
         renderWithQueryClient(<PersonalDataForm />);

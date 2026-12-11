@@ -90,6 +90,30 @@ describe("getAuthErrorMessage", () => {
         );
     });
 
+    it("explains a non-ASCII local part refused by the pre-sign-up trigger", () => {
+        const e = makeError(
+            "UserLambdaValidationException",
+            "PreSignUp failed with error email address must use only ASCII characters before the @.",
+        );
+        expect(getAuthErrorMessage(e, t)).toBe("auth.errors.emailLocalPartNotAscii");
+    });
+
+    it("reports an address the pre-sign-up trigger calls invalid as invalid", () => {
+        const e = makeError(
+            "UserLambdaValidationException",
+            "PreSignUp failed with error email address is invalid.",
+        );
+        expect(getAuthErrorMessage(e, t)).toBe("validation.email.invalid");
+    });
+
+    it.each([
+        "PreSignUp failed with error email address domain must be in punycode form.",
+        "PreSignUp failed with error something unexpected.",
+    ])("never shows the raw trigger text %j", (message) => {
+        const e = makeError("UserLambdaValidationException", message);
+        expect(getAuthErrorMessage(e, t)).toBe("apiErrors.unknown");
+    });
+
     it("returns error.message for unknown Error name", () => {
         const e = makeError("UnknownErrorName", "Something went wrong");
         const result = getAuthErrorMessage(e, t);

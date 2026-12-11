@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearch } from "@tanstack/react-router";
 import { signInWithRedirect } from "aws-amplify/auth";
 import { Button } from "@/components/ui/button.tsx";
 import { useTranslation } from "react-i18next";
@@ -12,6 +13,15 @@ import {
     isFederatedRedirectPathTooLong,
 } from "@/features/authentication/lib/federatedAuthState.ts";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import {
+    type AddressRefusal,
+    isAddressRefusal,
+} from "@/features/authentication/lib/preSignUpRefusal.ts";
+
+const REFUSAL_KEYS = {
+    localPartNotAscii: "auth.federated.emailLocalPartNotAscii",
+    invalid: "auth.federated.emailInvalid",
+} as const satisfies Record<AddressRefusal, string>;
 
 type FederatedAuthOptionsProps = {
     readonly intent: FederatedAuthIntent;
@@ -25,6 +35,12 @@ export function FederatedAuthOptions({ intent, locale, redirect }: FederatedAuth
     const [errorKey, setErrorKey] = useState<
         "auth.federated.redirectFailure" | "auth.federated.redirectTooLong" | null
     >(null);
+    // A refusal the backend sent the user back with, until they try a provider again.
+    const { refused } = useSearch({ strict: false });
+    const [refusalDismissed, setRefusalDismissed] = useState(false);
+    const refusalKey =
+        !refusalDismissed && isAddressRefusal(refused) ? REFUSAL_KEYS[refused] : null;
+    const shownKey = errorKey ?? refusalKey;
 
     const startRedirect = async (provider: FederatedAuthProvider) => {
         // Signing in without the destination would silently lose it, e.g. an OAuth request.
@@ -35,6 +51,7 @@ export function FederatedAuthOptions({ intent, locale, redirect }: FederatedAuth
 
         setPendingProviderId(provider.id);
         setErrorKey(null);
+        setRefusalDismissed(true);
 
         try {
             await signInWithRedirect({
@@ -77,7 +94,7 @@ export function FederatedAuthOptions({ intent, locale, redirect }: FederatedAuth
                 })}
             </div>
 
-            {errorKey && <InlineAlert ground="raised">{t(errorKey)}</InlineAlert>}
+            {shownKey && <InlineAlert ground="raised">{t(shownKey)}</InlineAlert>}
 
             <div className="flex items-center gap-3 font-mono text-kicker text-ink-muted uppercase">
                 <div aria-hidden="true" className="h-px flex-1 bg-line" />

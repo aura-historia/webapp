@@ -37,6 +37,7 @@ import { cn } from "@/lib/utils.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS, Input } from "@/components/ui/field.tsx";
 import { CheckboxCard } from "@/components/ui/checkbox.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import { formatEmailForDisplay } from "@/lib/emailDisplay.ts";
 
 type UserDetailsFormProps = {
     readonly onSuccess: () => void;
@@ -141,7 +142,7 @@ function UserDetailsFormContent({
             // A 204 only means the request was handled; never claim a subscription or delivery.
             toast.success(t("auth.userDetails.newsletter.requestedTitle"), {
                 description: t("auth.userDetails.newsletter.requestedDescription", {
-                    email: newsletterEmail,
+                    email: formatEmailForDisplay(newsletterEmail),
                 }),
                 duration: 10_000,
             });
@@ -330,7 +331,11 @@ function UserDetailsFormContent({
                                             description={
                                                 <Trans
                                                     i18nKey="auth.userDetails.newsletter.doubleOptIn"
-                                                    values={{ email: newsletterEmail }}
+                                                    values={{
+                                                        email: formatEmailForDisplay(
+                                                            newsletterEmail,
+                                                        ),
+                                                    }}
                                                     components={{
                                                         privacyLink: (
                                                             <Link

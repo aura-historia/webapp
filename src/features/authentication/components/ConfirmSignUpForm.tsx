@@ -23,6 +23,7 @@ import { RegistrationSteps } from "@/features/authentication/components/Registra
 import { AUTH_FOOTER_CLASS, AUTH_LINK_CLASS } from "@/features/authentication/lib/authStyles.ts";
 import { FIELD_ERROR_CLASS, FIELD_LABEL_CLASS } from "@/components/ui/field.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
+import { formatEmailForDisplay } from "@/lib/emailDisplay.ts";
 
 const confirmSchema = (t: ReturnType<typeof useTranslation>["t"]) =>
     z.object({
@@ -118,7 +119,7 @@ export function ConfirmSignUpForm({
                 lead={
                     <Trans
                         i18nKey="auth.confirm.subtitle"
-                        values={{ email }}
+                        values={{ email: formatEmailForDisplay(email) }}
                         components={{ email: <span className="font-medium text-ink" /> }}
                     />
                 }

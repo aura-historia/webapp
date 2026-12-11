@@ -3,12 +3,29 @@ import {
     type FederatedAuthState,
     parseFederatedAuthState,
 } from "@/features/authentication/lib/federatedAuthState.ts";
+import {
+    getPreSignUpRefusal,
+    type PreSignUpRefusal,
+} from "@/features/authentication/lib/preSignUpRefusal.ts";
 
 export type FederatedAuthRedirectResult =
     | { status: "success"; state: FederatedAuthState | null }
-    | { status: "failure" };
+    | { status: "failure"; refusal: PreSignUpRefusal | null };
 
 type FederatedAuthRedirectSubscriber = (result: FederatedAuthRedirectResult) => void;
+
+/**
+ * Amplify reports a failed redirect as `{ error }`, whose message is the redirect's
+ * `error_description`. Only a pre-sign-up refusal is kept: the rest of the text is
+ * Cognito's English and never reaches the user.
+ */
+function readRefusal(data: unknown): PreSignUpRefusal | null {
+    if (typeof data !== "object" || data === null || !("error" in data)) {
+        return null;
+    }
+    const { error } = data;
+    return error instanceof Error ? getPreSignUpRefusal(error.message) : null;
+}
 
 /**
  * Collects Amplify's redirect-completion Hub events into a single result and holds
@@ -47,7 +64,7 @@ export function createFederatedAuthRedirectTracker() {
                     redirectCompleted = true;
                     break;
                 case "signInWithRedirect_failure":
-                    settle({ status: "failure" });
+                    settle({ status: "failure", refusal: readRefusal(data) });
                     return;
                 default:
                     return;

@@ -46,6 +46,21 @@ describe("ResetPasswordForm", () => {
         });
     });
 
+    it("requests the reset code for an international domain in punycode", async () => {
+        const user = userEvent.setup();
+        await act(async () =>
+            renderWithRouter(<ResetPasswordForm onSwitchToSignIn={vi.fn()} onSuccess={vi.fn()} />),
+        );
+
+        await user.type(screen.getByLabelText("E-Mail"), "Info@Müller.de");
+        await user.click(screen.getByRole("button", { name: "Reset-Code senden" }));
+
+        await waitFor(() => {
+            expect(mockResetPassword).toHaveBeenCalledWith({ username: "info@xn--mller-kva.de" });
+        });
+        expect(await screen.findByText(/info@müller\.de/)).toBeInTheDocument();
+    });
+
     it("allows typing into the request email field", async () => {
         const user = userEvent.setup();
         await act(async () =>
