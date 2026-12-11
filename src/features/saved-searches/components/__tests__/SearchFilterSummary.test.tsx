@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { GEOGRAPHIC_REFERENCE_RELEASE } from "@/data/internal/geography/GeographicCodes.ts";
 import { describe, expect, it, vi } from "vitest";
 import { SearchFilterSummary } from "../SearchFilterSummary.tsx";
 import type { SearchFilterLocationInput } from "@/features/saved-searches/hooks/useSearchFilterCriteria.ts";
@@ -7,6 +8,9 @@ import {
     SEARCHABLE_LISTING_AVAILABILITIES,
     type SearchableListingAvailability,
 } from "@/data/internal/product/ListingAvailability.ts";
+import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
+
+const cc = (code: string) => code as CountryCode;
 
 vi.mock("@/features/geography/hooks/useSubdivisionNames.ts", () => ({
     useSubdivisionNames: () => ({
@@ -58,6 +62,7 @@ describe("SearchFilterSummary", () => {
             "Suchbegriffe",
             "Preis & Status",
             "Standort",
+            "Lieferung & Abholung",
             "Anbieter",
             "Zeitraum",
         ]);
@@ -147,5 +152,65 @@ describe("SearchFilterSummary", () => {
         fireEvent.click(screen.getByRole("button", { name: "Zeitraum ändern" }));
 
         expect(onChangeStep.mock.calls).toEqual([[1], [1], [2], [3], [4], [5]]);
+    });
+
+    describe("delivery & pick-up", () => {
+        const base = { referenceRelease: GEOGRAPHIC_REFERENCE_RELEASE } as const;
+
+        it("shows Beliebig without delivery criteria", () => {
+            renderSummary("Filter", { q: "" });
+            expect(rowValue("Lieferung & Abholung")).toHaveTextContent("Beliebig");
+        });
+
+        it("names the country, a converted maximum and pick-up, and jumps to step 3", () => {
+            const onChangeStep = vi.fn();
+            renderSummary("Filter", { q: "" }, undefined, {
+                onChangeStep,
+                location: {
+                    geography: undefined,
+                    shipping: {
+                        ...base,
+                        country: cc("DE"),
+                        interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1",
+                        maximumPerItem: { amount: 4000, currency: "EUR" },
+                        collectionOffered: true,
+                    },
+                },
+            });
+            const value = rowValue("Lieferung & Abholung");
+            expect(value).toHaveTextContent("Liefert nach Deutschland");
+            expect(value).toHaveTextContent("jede Währung umgerechnet");
+            expect(value).toHaveTextContent("Abholung angeboten");
+            fireEvent.click(screen.getByRole("button", { name: /Lieferung & Abholung/ }));
+            expect(onChangeStep).toHaveBeenCalledWith(3);
+        });
+
+        it("keeps a source-currency maximum and a stored service apart", () => {
+            renderSummary("Filter", { q: "" }, undefined, {
+                location: {
+                    geography: undefined,
+                    shipping: {
+                        ...base,
+                        country: cc("FR"),
+                        interpretation: "WHOLE_COUNTRY_PER_ITEM_V1",
+                        service: "EXPRESS",
+                        maximumPerItem: { amount: 4000, currency: "EUR" },
+                    },
+                },
+            });
+            const value = rowValue("Lieferung & Abholung");
+            expect(value).toHaveTextContent("Versandart EXPRESS");
+            expect(value).toHaveTextContent("nur Preise in EUR");
+            expect(value).not.toHaveTextContent("umgerechnet");
+        });
+
+        it("only says that an unreadable predicate exists", () => {
+            renderSummary("Filter", { q: "" }, undefined, {
+                location: { geography: undefined, shipping: "UNSUPPORTED" },
+            });
+            expect(rowValue("Lieferung & Abholung")).toHaveTextContent(
+                "Lieferkriterien festgelegt – hier nicht darstellbar",
+            );
+        });
     });
 });

@@ -3230,7 +3230,8 @@
         "confirm": "Conferma",
         "confirmDescription": "Controlla il tuo filtro di ricerca prima di salvarlo.",
         "location": "Località",
-        "locationDescription": "Limita la ricerca a paesi e regioni, oppure a una distanza da un punto di partenza. Lascia «Ovunque» per cercare in tutte le località."
+        "locationDelivery": "Luogo e consegna",
+        "locationDeliveryDescription": "Dove si trova l’oggetto e se può raggiungerti. Entrambi sono facoltativi."
       },
       "titleEdit": "Modifica filtro di ricerca",
       "titleDuplicate": "Duplica filtro di ricerca",
@@ -3267,6 +3268,29 @@
       "previewWaiting": "L’anteprima compare quando il punto di partenza è pronto.",
       "previewUnsupported": "Nessuna anteprima: questo filtro di ricerca ha una località che non può essere mostrata qui.",
       "nauticalMilesUnit": "mn"
+    },
+    "shipping": {
+      "destinationSearchLocation": "{{country}} · Posizione di ricerca",
+      "fromDestination": "Da {{label}}",
+      "destinationNoteAddress": "Viene salvato solo il paese. Modificare o eliminare questo indirizzo in seguito non cambia questo filtro di ricerca.",
+      "destinationNotePreference": "Viene salvato solo il paese. Modificare la posizione di ricerca in seguito non cambia questo filtro di ricerca.",
+      "destinationRejected": "Non è stato possibile confermare il tuo indirizzo. Scegli di nuovo il paese.",
+      "sourceCurrencyHint": "Contano solo i prezzi in {{currency}}. Mantenuto come salvato.",
+      "serviceKept": "Servizio: {{service}}. Salvato altrove e mantenuto come salvato.",
+      "removeService": "Rimuovi servizio",
+      "unsupported": "Criteri di consegna impostati – non visualizzabili qui",
+      "unsupportedEdit": "Questo filtro di ricerca ha criteri di consegna che non possono essere visualizzati qui. Restano salvati finché non li rimuovi.",
+      "remove": "Rimuovi criteri di consegna",
+      "matchingNote": "La consegna viene verificata rispetto alle condizioni pubblicate da ciascun fornitore man mano che si cercano corrispondenze, quindi le corrispondenze arrivano nel tempo e gli annunci senza condizioni pubblicate non sono inclusi. Una variazione dei tassi di cambio da sola non riporta annunci precedenti.",
+      "deliversTo": "Consegna in {{country}}",
+      "service": "Servizio {{service}}",
+      "maximumConverted": "Fino a {{amount}} per oggetto, qualsiasi valuta convertita",
+      "maximumSourceOnly": "Fino a {{amount}} per oggetto, solo prezzi in {{currency}}",
+      "pickupOffered": "Ritiro offerto",
+      "previewUnsupported": "Nessuna anteprima: questo filtro di ricerca ha criteri di consegna che questa pagina non può mostrare.",
+      "previewNote": "I fornitori senza condizioni di consegna pubblicate possono mancare nell’anteprima.",
+      "matchEvidence": "Consegna corrispondente fino a {{amount}} per oggetto, ai tassi di cambio del {{capturedAt}}.",
+      "searchLocation": "Posizione di ricerca"
     }
   },
   "searchFilters": {

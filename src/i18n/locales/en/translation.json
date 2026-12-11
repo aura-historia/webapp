@@ -2703,7 +2703,8 @@
         "confirm": "Confirm",
         "confirmDescription": "Review your search filter before saving.",
         "location": "Location",
-        "locationDescription": "Limit the search to countries and regions, or to a distance from a starting point. Leave it on Everywhere to search all locations."
+        "locationDelivery": "Location & delivery",
+        "locationDeliveryDescription": "Where the item is, and whether it can reach you. Both are optional."
       },
       "titleEdit": "Edit search filter",
       "titleDuplicate": "Duplicate search filter",
@@ -2740,6 +2741,29 @@
       "previewWaiting": "The preview appears once the starting point is ready.",
       "previewUnsupported": "No preview: this search filter has a location this page can’t show.",
       "nauticalMilesUnit": "nmi"
+    },
+    "shipping": {
+      "destinationSearchLocation": "{{country}} · Search location",
+      "fromDestination": "From {{label}}",
+      "destinationNoteAddress": "Only the country is saved. Changing or deleting this address later doesn’t change this search filter.",
+      "destinationNotePreference": "Only the country is saved. Changing your search location later doesn’t change this search filter.",
+      "destinationRejected": "Your address couldn’t be confirmed. Choose the country again.",
+      "sourceCurrencyHint": "Only prices listed in {{currency}} count. Kept as saved.",
+      "serviceKept": "Service: {{service}}. Saved elsewhere and kept as saved.",
+      "removeService": "Remove service",
+      "unsupported": "Delivery criteria set — can’t be shown here",
+      "unsupportedEdit": "This search filter has delivery criteria that can’t be shown here. They stay as saved unless you remove them.",
+      "remove": "Remove delivery criteria",
+      "matchingNote": "Delivery is checked against each provider’s published terms as listings are matched, so matches arrive over time and listings without published terms are not included. A change in exchange rates alone doesn’t bring back older listings.",
+      "deliversTo": "Delivers to {{country}}",
+      "service": "Service {{service}}",
+      "maximumConverted": "Up to {{amount}} per item, any currency converted",
+      "maximumSourceOnly": "Up to {{amount}} per item, {{currency}} prices only",
+      "pickupOffered": "Pick-up offered",
+      "previewUnsupported": "No preview: this search filter has delivery criteria this page can’t show.",
+      "previewNote": "Providers without published delivery terms can be missing from the preview.",
+      "matchEvidence": "Matched delivery up to {{amount}} per item, at exchange rates from {{capturedAt}}.",
+      "searchLocation": "Search location"
     }
   },
   "searchFilters": {

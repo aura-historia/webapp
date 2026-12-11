@@ -2703,7 +2703,8 @@
         "shopDescription": "Wählen Sie gezielt Anbietertypen – renommierte Auktionshäuser, spezialisierte Kunst- und Antiquitätenhändler oder Marktplätze – und schließen Sie einzelne Häuser ein oder aus.",
         "dateDescription": "Grenzen Sie die Suche zeitlich ein – nach Auktionstermin, Datum der Erstveröffentlichung oder der letzten Aktualisierung des Inserats.",
         "location": "Standort",
-        "locationDescription": "Grenzen Sie die Suche auf Länder und Regionen ein oder auf eine Entfernung von einem Ausgangspunkt. Lassen Sie „Überall“ stehen, um an allen Standorten zu suchen."
+        "locationDelivery": "Standort & Lieferung",
+        "locationDeliveryDescription": "Wo sich das Objekt befindet und ob es Sie erreichen kann. Beides ist optional."
       },
       "titleEdit": "Suchauftrag bearbeiten",
       "titleDuplicate": "Suchauftrag duplizieren",
@@ -2740,6 +2741,29 @@
       "previewWaiting": "Die Vorschau erscheint, sobald der Ausgangspunkt bereit ist.",
       "previewUnsupported": "Keine Vorschau: Dieser Suchauftrag hat einen Standort, der hier nicht dargestellt werden kann.",
       "nauticalMilesUnit": "sm"
+    },
+    "shipping": {
+      "destinationSearchLocation": "{{country}} · Suchstandort",
+      "fromDestination": "Aus {{label}}",
+      "destinationNoteAddress": "Gespeichert wird nur das Land. Wenn Sie diese Adresse später ändern oder löschen, bleibt dieser Suchauftrag unverändert.",
+      "destinationNotePreference": "Gespeichert wird nur das Land. Wenn Sie Ihren Suchstandort später ändern, bleibt dieser Suchauftrag unverändert.",
+      "destinationRejected": "Ihre Adresse konnte nicht bestätigt werden. Wählen Sie das Land erneut.",
+      "sourceCurrencyHint": "Nur Preise in {{currency}} zählen. Bleibt wie gespeichert.",
+      "serviceKept": "Versandart: {{service}}. An anderer Stelle gespeichert und unverändert beibehalten.",
+      "removeService": "Versandart entfernen",
+      "unsupported": "Lieferkriterien festgelegt – hier nicht darstellbar",
+      "unsupportedEdit": "Dieser Suchauftrag hat Lieferkriterien, die hier nicht dargestellt werden können. Sie bleiben gespeichert, solange Sie sie nicht entfernen.",
+      "remove": "Lieferkriterien entfernen",
+      "matchingNote": "Die Lieferung wird beim Abgleich mit den veröffentlichten Bedingungen jedes Anbieters geprüft. Treffer kommen daher nach und nach hinzu, und Angebote ohne veröffentlichte Bedingungen sind nicht enthalten. Eine Änderung der Wechselkurse allein bringt ältere Angebote nicht zurück.",
+      "deliversTo": "Liefert nach {{country}}",
+      "service": "Versandart {{service}}",
+      "maximumConverted": "Bis {{amount}} pro Objekt, jede Währung umgerechnet",
+      "maximumSourceOnly": "Bis {{amount}} pro Objekt, nur Preise in {{currency}}",
+      "pickupOffered": "Abholung angeboten",
+      "previewUnsupported": "Keine Vorschau: Dieser Suchauftrag hat Lieferkriterien, die hier nicht dargestellt werden können.",
+      "previewNote": "Anbieter ohne veröffentlichte Lieferbedingungen können in der Vorschau fehlen.",
+      "matchEvidence": "Lieferung bis {{amount}} pro Objekt getroffen, zu Wechselkursen vom {{capturedAt}}.",
+      "searchLocation": "Suchstandort"
     }
   },
   "searchFilters": {

@@ -3230,7 +3230,8 @@
         "confirm": "Confirmar",
         "confirmDescription": "Revisa tu filtro de búsqueda antes de guardarlo.",
         "location": "Ubicación",
-        "locationDescription": "Limite la búsqueda a países y regiones, o a una distancia desde un punto de partida. Deje «En todas partes» para buscar en todas las ubicaciones."
+        "locationDelivery": "Ubicación y envío",
+        "locationDeliveryDescription": "Dónde está el objeto y si puede llegarle. Ambos son opcionales."
       },
       "titleEdit": "Editar filtro de búsqueda",
       "titleDuplicate": "Duplicar filtro de búsqueda",
@@ -3267,6 +3268,29 @@
       "previewWaiting": "La vista previa aparecerá cuando el punto de partida esté listo.",
       "previewUnsupported": "Sin vista previa: este filtro de búsqueda tiene una ubicación que no se puede mostrar aquí.",
       "nauticalMilesUnit": "mn"
+    },
+    "shipping": {
+      "destinationSearchLocation": "{{country}} · Ubicación de búsqueda",
+      "fromDestination": "De {{label}}",
+      "destinationNoteAddress": "Solo se guarda el país. Si más adelante cambia o elimina esta dirección, este filtro de búsqueda no cambia.",
+      "destinationNotePreference": "Solo se guarda el país. Si más adelante cambia su ubicación de búsqueda, este filtro de búsqueda no cambia.",
+      "destinationRejected": "No se pudo confirmar su dirección. Vuelva a elegir el país.",
+      "sourceCurrencyHint": "Solo cuentan los precios en {{currency}}. Se mantiene tal como se guardó.",
+      "serviceKept": "Servicio: {{service}}. Guardado en otro lugar y mantenido tal como se guardó.",
+      "removeService": "Quitar servicio",
+      "unsupported": "Criterios de envío definidos: no se pueden mostrar aquí",
+      "unsupportedEdit": "Este filtro de búsqueda tiene criterios de envío que no se pueden mostrar aquí. Se mantienen guardados a menos que los quite.",
+      "remove": "Quitar criterios de envío",
+      "matchingNote": "El envío se comprueba con las condiciones publicadas de cada proveedor a medida que se buscan coincidencias, por lo que las coincidencias llegan con el tiempo y no se incluyen los anuncios sin condiciones publicadas. Un cambio en los tipos de cambio por sí solo no recupera anuncios anteriores.",
+      "deliversTo": "Envía a {{country}}",
+      "service": "Servicio {{service}}",
+      "maximumConverted": "Hasta {{amount}} por objeto, cualquier moneda convertida",
+      "maximumSourceOnly": "Hasta {{amount}} por objeto, solo precios en {{currency}}",
+      "pickupOffered": "Recogida ofrecida",
+      "previewUnsupported": "Sin vista previa: este filtro de búsqueda tiene criterios de envío que esta página no puede mostrar.",
+      "previewNote": "Los proveedores sin condiciones de envío publicadas pueden faltar en la vista previa.",
+      "matchEvidence": "Envío coincidente de hasta {{amount}} por objeto, con tipos de cambio del {{capturedAt}}.",
+      "searchLocation": "Ubicación de búsqueda"
     }
   },
   "searchFilters": {

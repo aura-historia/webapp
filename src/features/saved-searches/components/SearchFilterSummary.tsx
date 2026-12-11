@@ -76,6 +76,14 @@ export function SearchFilterSummary({
             step: 3,
         },
         {
+            id: "shipping",
+            label: t("search.shipping.title"),
+            value:
+                criteria.find((criterion) => criterion.id === "shipping")?.values.join(" · ") ??
+                any,
+            step: 3,
+        },
+        {
             id: "providers",
             label: t("search.filter.listingSources"),
             value: describe(criteria, ["include", "exclude"]) || any,

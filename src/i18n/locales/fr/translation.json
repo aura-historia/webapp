@@ -3230,7 +3230,8 @@
         "confirm": "Confirmer",
         "confirmDescription": "Vérifiez votre filtre de recherche avant de l’enregistrer.",
         "location": "Localisation",
-        "locationDescription": "Limitez la recherche à des pays et des régions, ou à une distance depuis un point de départ. Laissez « Partout » pour chercher dans toutes les localisations."
+        "locationDelivery": "Lieu et livraison",
+        "locationDeliveryDescription": "Où se trouve l’objet et s’il peut vous parvenir. Les deux sont facultatifs."
       },
       "titleEdit": "Modifier le filtre de recherche",
       "titleDuplicate": "Dupliquer le filtre de recherche",
@@ -3267,6 +3268,29 @@
       "previewWaiting": "L’aperçu s’affiche dès que le point de départ est prêt.",
       "previewUnsupported": "Pas d’aperçu : ce filtre de recherche a une localisation qui ne peut pas être affichée ici.",
       "nauticalMilesUnit": "NM"
+    },
+    "shipping": {
+      "destinationSearchLocation": "{{country}} · Lieu de recherche",
+      "fromDestination": "De {{label}}",
+      "destinationNoteAddress": "Seul le pays est enregistré. Modifier ou supprimer cette adresse plus tard ne change pas ce filtre de recherche.",
+      "destinationNotePreference": "Seul le pays est enregistré. Modifier votre lieu de recherche plus tard ne change pas ce filtre de recherche.",
+      "destinationRejected": "Votre adresse n’a pas pu être confirmée. Choisissez à nouveau le pays.",
+      "sourceCurrencyHint": "Seuls les prix en {{currency}} comptent. Conservé tel qu’enregistré.",
+      "serviceKept": "Service : {{service}}. Enregistré ailleurs et conservé tel quel.",
+      "removeService": "Retirer le service",
+      "unsupported": "Critères de livraison définis – impossibles à afficher ici",
+      "unsupportedEdit": "Ce filtre de recherche contient des critères de livraison qui ne peuvent pas être affichés ici. Ils restent enregistrés tant que vous ne les retirez pas.",
+      "remove": "Retirer les critères de livraison",
+      "matchingNote": "La livraison est vérifiée au regard des conditions publiées par chaque fournisseur lors de la recherche de correspondances : les correspondances arrivent donc au fil du temps et les annonces sans conditions publiées ne sont pas incluses. Une variation des taux de change ne fait pas à elle seule revenir d’anciennes annonces.",
+      "deliversTo": "Livre en {{country}}",
+      "service": "Service {{service}}",
+      "maximumConverted": "Jusqu’à {{amount}} par objet, toute devise convertie",
+      "maximumSourceOnly": "Jusqu’à {{amount}} par objet, prix en {{currency}} uniquement",
+      "pickupOffered": "Retrait proposé",
+      "previewUnsupported": "Pas d’aperçu : ce filtre de recherche contient des critères de livraison que cette page ne peut pas afficher.",
+      "previewNote": "Les fournisseurs sans conditions de livraison publiées peuvent manquer dans l’aperçu.",
+      "matchEvidence": "Livraison retenue jusqu’à {{amount}} par objet, aux taux de change du {{capturedAt}}.",
+      "searchLocation": "Lieu de recherche"
     }
   },
   "searchFilters": {

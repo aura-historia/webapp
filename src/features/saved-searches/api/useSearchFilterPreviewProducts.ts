@@ -7,6 +7,10 @@ import {
 import { mapToBackendPreviewUserSearchFilter } from "@/data/internal/search-filter/UserSearchFilter.ts";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import type { GeographicSearch } from "@/data/internal/geography/GeographicSearch.ts";
+import {
+    type ShippingSearch,
+    shippingSearchQueryKeyPart,
+} from "@/data/internal/shipping/ShippingSearch.ts";
 import { matchesNoListingAvailability } from "@/data/internal/search/ListingAvailabilityQuery.ts";
 import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
@@ -47,6 +51,7 @@ export function useSearchFilterPreviewProducts(
     search: SearchFilterArguments,
     enabled: boolean,
     geography?: PreviewGeography,
+    shipping?: ShippingSearch,
 ): UseQueryResult<SearchFilterPreviewResult> {
     const { getErrorMessage } = useApiError();
     const { i18n } = useTranslation();
@@ -54,7 +59,11 @@ export function useSearchFilterPreviewProducts(
 
     return useQuery({
         queryKey: productListingQueryKeys.savedSearchPreview(
-            { ...search, geography: geography?.key },
+            {
+                ...search,
+                geography: geography?.key,
+                shipping: shippingSearchQueryKeyPart(shipping),
+            },
             {
                 language: parseLanguage(i18n.language),
                 currency: preferences.currency,
@@ -75,6 +84,7 @@ export function useSearchFilterPreviewProducts(
                 body: mapToBackendPreviewUserSearchFilter(
                     { ...search, currency },
                     geography?.geography,
+                    shipping,
                 ),
             });
 

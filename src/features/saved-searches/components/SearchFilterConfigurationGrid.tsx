@@ -4,6 +4,10 @@ import type {
     UnsupportedGeography,
 } from "@/data/internal/geography/GeographicSearch.ts";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
+import type {
+    ShippingSearch,
+    UnsupportedShippingSearch,
+} from "@/data/internal/shipping/ShippingSearch.ts";
 import {
     getQueryTerms,
     useSearchFilterCriteria,
@@ -14,6 +18,7 @@ type Props = {
     readonly search: SearchFilterArguments;
     readonly enhancedSearchDescription?: string;
     readonly geography?: GeographicSearch | UnsupportedGeography;
+    readonly shipping?: ShippingSearch | UnsupportedShippingSearch;
     /** Overrides the card's ground, e.g. the surface inside a raised dialog. */
     readonly className?: string;
 };
@@ -31,11 +36,15 @@ export function SearchFilterConfigurationGrid({
     search,
     enhancedSearchDescription,
     geography,
+    shipping,
     className,
 }: Props) {
     const { t } = useTranslation();
     const terms = getQueryTerms(search);
-    const criteria = useSearchFilterCriteria(search, search.availability, { geography });
+    const criteria = useSearchFilterCriteria(search, search.availability, {
+        geography,
+        shipping,
+    });
 
     return (
         <div
@@ -76,7 +85,11 @@ export function SearchFilterConfigurationGrid({
                 {criteria.map((criterion) => (
                     <div
                         key={criterion.id}
-                        className={cn(ROW_CLASS, criterion.id === "location" && "sm:col-span-2")}
+                        className={cn(
+                            ROW_CLASS,
+                            (criterion.id === "location" || criterion.id === "shipping") &&
+                                "sm:col-span-2",
+                        )}
                     >
                         <dt className={TERM_CLASS}>{criterion.label}</dt>
                         <dd className="flex flex-wrap gap-1.5">

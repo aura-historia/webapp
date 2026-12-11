@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useFormContext } from "react-hook-form";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
+import type { ShippingSearch } from "@/data/internal/shipping/ShippingSearch.ts";
 import type { FilterSchema } from "@/features/search/common/lib/filterForm.ts";
 import { SearchFilterSummary } from "@/features/saved-searches/components/SearchFilterSummary.tsx";
 import type { PreviewGeography } from "@/features/saved-searches/api/useSearchFilterPreviewProducts.ts";
@@ -20,6 +21,8 @@ type Props = {
      * used, `unsupported` for a kept predicate the app cannot send.
      */
     readonly preview?: PreviewGeography | "waiting" | "unsupported";
+    /** The delivery predicate the preview sends; `unsupported` holds the preview back. */
+    readonly previewShipping?: ShippingSearch | "unsupported";
 };
 
 export function SearchFilterWizardConfirmStep({
@@ -29,6 +32,7 @@ export function SearchFilterWizardConfirmStep({
     onChangeStep,
     location,
     preview: previewGeography,
+    previewShipping,
 }: Props) {
     const { t } = useTranslation();
     const previewSearch = {
@@ -59,7 +63,11 @@ export function SearchFilterWizardConfirmStep({
                         {t("searchFilters.preview.description")}
                     </p>
                 </div>
-                <SearchFilterPreviewResults search={previewSearch} preview={previewGeography} />
+                <SearchFilterPreviewResults
+                    search={previewSearch}
+                    preview={previewGeography}
+                    shipping={previewShipping}
+                />
             </section>
         </div>
     );

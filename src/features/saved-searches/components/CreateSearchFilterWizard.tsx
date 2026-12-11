@@ -63,6 +63,21 @@ import {
 import { FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { isImeConfirm } from "@/lib/ui/imeComposition.ts";
+import type { ShippingSearch } from "@/data/internal/shipping/ShippingSearch.ts";
+import { UNSUPPORTED_SHIPPING_SEARCH } from "@/data/internal/shipping/ShippingSearch.ts";
+import { SearchFilterShippingSection } from "@/features/saved-searches/components/SearchFilterShippingSection.tsx";
+import {
+    effectiveShipping,
+    initialShippingValue,
+    isShippingDestinationRejection,
+    resolveShippingChange,
+    type ShippingChange,
+    type ShippingDestinationChoice,
+    shippingDestinationChoices,
+} from "@/features/saved-searches/lib/savedSearchShipping.ts";
+import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
+import { useUserAddressList } from "@/features/account-management/hooks/useUserAddresses.ts";
+import { useBrowsingDestination } from "@/features/account-management/hooks/useBrowsingDestination.ts";
 
 const createNameSchema = (t: (key: string) => string) =>
     z.object({
@@ -118,8 +133,8 @@ const FILTER_STEPS: FilterStep[] = [
         ),
     },
     {
-        label: "searchFilter.wizard.step.location",
-        desc: "searchFilter.wizard.step.locationDescription",
+        label: "searchFilter.wizard.step.locationDelivery",
+        desc: "searchFilter.wizard.step.locationDeliveryDescription",
         restricted: true,
         location: true,
         content: () => null,
@@ -320,6 +335,12 @@ export function CreateSearchFilterWizard({
     const [location, setLocation] = useState<SavedSearchLocation | undefined>();
     const [locationTouched, setLocationTouched] = useState(false);
     const origin: SearchOrigin = useSearchOrigin(originLocation(location));
+    const [shipping, setShipping] = useState<ShippingSearch | undefined>();
+    const [shippingDestination, setShippingDestination] = useState<
+        ShippingDestinationChoice | undefined
+    >();
+    const [shippingTouched, setShippingTouched] = useState(false);
+    const [shippingProblem, setShippingProblem] = useState<string | undefined>();
 
     const { mutate: createFilter, isPending: isCreating } = useCreateUserSearchFilter();
     const { mutate: updateFilter, isPending: isUpdating } = useUpdateUserSearchFilter();
@@ -351,6 +372,10 @@ export function CreateSearchFilterWizard({
         setFilters(filter?.search ?? EMPTY_FILTERS);
         setLocation(mode === "create" ? undefined : toSavedSearchLocation(filter?.geography));
         setLocationTouched(false);
+        setShipping(initialShippingValue(filter?.shipping, mode));
+        setShippingDestination(undefined);
+        setShippingTouched(false);
+        setShippingProblem(undefined);
         setStep(initialStep);
         setDirection(1);
     }, [open, filter, mode, nameForm.reset, t, initialValues, initialStep]);
@@ -384,6 +409,50 @@ export function CreateSearchFilterWizard({
     );
     const preparingLocation =
         geographyChange.kind === "blocked" && geographyChange.reason === "loading";
+
+    // The account's addresses and search location are offered as delivery countries. Only the
+    // country is saved, confirmed by the backend through `acceptShippingDestination`.
+    const { user } = useResolvedAuth();
+    const viewerKey = user?.userId ?? "";
+    const accountDestinations = open && Boolean(user) && !isFree;
+    const addressList = useUserAddressList(viewerKey, accountDestinations);
+    const browsingDestination = useBrowsingDestination(viewerKey, accountDestinations);
+    const searchLocationLabel = t("searchFilter.shipping.searchLocation");
+    const shippingDestinations = useMemo(
+        () =>
+            shippingDestinationChoices(
+                addressList.data?.pages.flatMap((page) => page.items) ?? [],
+                browsingDestination.data?.destination,
+                searchLocationLabel,
+            ),
+        [addressList.data, browsingDestination.data, searchLocationLabel],
+    );
+
+    const storedShipping = mode === "create" ? undefined : filter?.shipping;
+    // FREE cannot save delivery criteria, so its filters never send them (an edit keeps them).
+    const shippingChange = useMemo<ShippingChange>(
+        () =>
+            isFree
+                ? { kind: "keep" }
+                : resolveShippingChange({
+                      mode,
+                      stored: storedShipping,
+                      value: shipping,
+                      touched: shippingTouched,
+                      acceptance: shippingDestination?.acceptance,
+                  }),
+        [isFree, mode, storedShipping, shipping, shippingTouched, shippingDestination],
+    );
+
+    const changeShipping = useCallback(
+        (next: ShippingSearch | undefined, destination: ShippingDestinationChoice | undefined) => {
+            setShipping(next);
+            setShippingDestination(next?.country ? destination : undefined);
+            setShippingTouched(true);
+            setShippingProblem(undefined);
+        },
+        [],
+    );
 
     const changeLocation = useCallback((next: SavedSearchLocation | undefined) => {
         setLocation(next);
@@ -422,6 +491,14 @@ export function CreateSearchFilterWizard({
         }
         const geography =
             geographyChange.kind === "set" ? { geography: geographyChange.geography } : {};
+        const acceptance = shippingChange.kind === "set" ? shippingChange.acceptance : undefined;
+        const shippingPatch =
+            shippingChange.kind === "set"
+                ? {
+                      shipping: shippingChange.shipping,
+                      ...(acceptance ? { acceptShippingDestination: acceptance } : {}),
+                  }
+                : {};
         const { name: filterName, queryTerms, enhancedSearchDescription } = nameForm.getValues();
         const description = enhancedSearchDescription || undefined;
         const search: SearchFilterArguments = {
@@ -436,7 +513,19 @@ export function CreateSearchFilterWizard({
                 onOpenChange(false);
                 onSaved?.();
             },
-            onError: (e: Error) => toast.error(e.message),
+            onError: (e: Error) => {
+                if (acceptance && isShippingDestinationRejection(e)) {
+                    // The country stays; it is no longer claimed to come from the address.
+                    const message = t("searchFilter.shipping.destinationRejected");
+                    setShippingDestination(undefined);
+                    setShippingProblem(message);
+                    toast.error(message);
+                    setDirection(step > LOCATION_STEP ? -1 : 1);
+                    setStep(LOCATION_STEP);
+                    return;
+                }
+                toast.error(e.message);
+            },
         };
         if (mode === "edit" && filter) {
             updateFilter(
@@ -447,6 +536,7 @@ export function CreateSearchFilterWizard({
                         enhancedSearchDescription: description ?? null,
                         search,
                         ...geography,
+                        ...shippingPatch,
                     },
                 },
                 callbacks,
@@ -458,6 +548,12 @@ export function CreateSearchFilterWizard({
                     enhancedSearchDescription: description,
                     search,
                     ...(geography.geography ? { geography: geography.geography } : {}),
+                    ...(shippingChange.kind === "set" && shippingChange.shipping
+                        ? {
+                              shipping: shippingChange.shipping,
+                              ...(acceptance ? { acceptShippingDestination: acceptance } : {}),
+                          }
+                        : {}),
                     ...(mode === "create" && initialValues?.notifications !== undefined
                         ? { notifications: initialValues.notifications }
                         : {}),
@@ -467,6 +563,7 @@ export function CreateSearchFilterWizard({
         }
     }, [
         geographyChange,
+        shippingChange,
         step,
         filter,
         createFilter,
@@ -539,7 +636,14 @@ export function CreateSearchFilterWizard({
         origin.status === "ready"
             ? origin
             : undefined;
-    const confirmLocation = { geography: afterSave, originLabel: newOrigin?.label };
+    const shippingAfterSave = effectiveShipping(shippingChange, storedShipping, mode);
+    const confirmLocation = {
+        geography: afterSave,
+        originLabel: newOrigin?.label,
+        shipping: shippingAfterSave,
+    };
+    const previewShipping =
+        shippingAfterSave === UNSUPPORTED_SHIPPING_SEARCH ? "unsupported" : shippingAfterSave;
     let previewGeography: PreviewGeography | "waiting" | "unsupported" | undefined;
     if (geographyChange.kind === "blocked") previewGeography = "waiting";
     else if (afterSave === UNSUPPORTED_GEOGRAPHY) previewGeography = "unsupported";
@@ -717,6 +821,7 @@ export function CreateSearchFilterWizard({
                     onChangeStep={goTo}
                     location={confirmLocation}
                     preview={previewGeography}
+                    previewShipping={previewShipping}
                     filters={{
                         ...filters,
                         currency: filters.currency ?? preferences.currency,
@@ -738,6 +843,21 @@ export function CreateSearchFilterWizard({
                         savedPoint={storedOriginPoint(storedGeography)}
                         disabled={disabled}
                     />
+                    <div className="mt-8">
+                        <SearchFilterShippingSection
+                            value={shipping}
+                            unsupported={
+                                mode === "edit" &&
+                                !shippingTouched &&
+                                storedShipping === UNSUPPORTED_SHIPPING_SEARCH
+                            }
+                            destinations={shippingDestinations}
+                            destination={shippingDestination}
+                            onChange={changeShipping}
+                            problem={shippingProblem}
+                            disabled={disabled}
+                        />
+                    </div>
                 </>
             );
         return (

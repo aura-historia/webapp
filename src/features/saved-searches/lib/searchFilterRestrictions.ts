@@ -23,6 +23,8 @@ const FILTER_GROUPS_RESTRICTED_FOR_FREE: FilterGroup[] = [
     { formFields: ["updateDateFrom", "updateDateTo"], displayNameKey: "search.filter.updateDate" },
     // Saved as the backend's `geography` criterion, which FREE may not save.
     { formFields: ["location"], displayNameKey: "searchFilter.wizard.step.location" },
+    // Saved as the backend's `shipping` criterion, which FREE may not save either.
+    { formFields: ["shipping"], displayNameKey: "search.shipping.title" },
 ];
 
 // Default (= "no filter applied") values for array fields.

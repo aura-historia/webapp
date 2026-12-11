@@ -9,6 +9,7 @@ import {
     SearchFilterPreviewError,
     useSearchFilterPreviewProducts,
 } from "@/features/saved-searches/api/useSearchFilterPreviewProducts.ts";
+import type { ShippingSearch } from "@/data/internal/shipping/ShippingSearch.ts";
 import { cn } from "@/lib/utils.ts";
 
 type Props = {
@@ -18,6 +19,11 @@ type Props = {
      * used, `unsupported` for a kept predicate the app cannot send.
      */
     readonly preview?: PreviewGeography | "waiting" | "unsupported";
+    /**
+     * The delivery predicate the preview sends; `unsupported` for a kept predicate the app cannot
+     * send, which holds the preview back.
+     */
+    readonly shipping?: ShippingSearch | "unsupported";
     /** Shown instead of the generic empty note when nothing matches. */
     readonly emptyNote?: ReactNode;
 };
@@ -33,27 +39,28 @@ const PREVIEW_NOTE_CLASS =
 export function SearchFilterPreviewResults({
     search,
     preview: previewGeography,
+    shipping,
     emptyNote,
 }: Props) {
     const { t } = useTranslation();
-    const previewBlocked = previewGeography === "waiting" || previewGeography === "unsupported";
+    const shippingBlocked = shipping === "unsupported";
+    const previewBlocked =
+        previewGeography === "waiting" || previewGeography === "unsupported" || shippingBlocked;
+    const shippingPredicate = typeof shipping === "object" ? shipping : undefined;
     const preview = useSearchFilterPreviewProducts(
         search,
         !previewBlocked,
         typeof previewGeography === "object" ? previewGeography : undefined,
+        shippingPredicate,
     );
+
+    let blockedKey = "searchFilter.location.previewUnsupported";
+    if (previewGeography === "waiting") blockedKey = "searchFilter.location.previewWaiting";
+    else if (shippingBlocked) blockedKey = "searchFilter.shipping.previewUnsupported";
 
     let content: ReactNode;
     if (previewBlocked) {
-        content = (
-            <p className={PREVIEW_NOTE_CLASS}>
-                {t(
-                    previewGeography === "waiting"
-                        ? "searchFilter.location.previewWaiting"
-                        : "searchFilter.location.previewUnsupported",
-                )}
-            </p>
-        );
+        content = <p className={PREVIEW_NOTE_CLASS}>{t(blockedKey)}</p>;
     } else if (preview.isPending) {
         content = (
             <output className={PREVIEW_GRID_CLASS} aria-busy="true">
@@ -99,6 +106,9 @@ export function SearchFilterPreviewResults({
     return (
         <>
             {content}
+            {shippingPredicate && !previewBlocked && (
+                <p className="text-meta text-ink-muted">{t("searchFilter.shipping.previewNote")}</p>
+            )}
             {showMoreMayMatchHint && (
                 <p className="text-meta text-ink-muted">
                     {t("searchFilters.preview.moreMayMatch")}

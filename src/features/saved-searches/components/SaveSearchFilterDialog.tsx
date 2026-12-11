@@ -78,6 +78,7 @@ const RESTRICTED_GROUP_FILTERS: Record<string, (filter: ActiveFilter) => boolean
     "search.filter.creationDate": (f) => f.kind === "date" && f.field === "creationDate",
     "search.filter.updateDate": (f) => f.kind === "date" && f.field === "updateDate",
     "searchFilter.wizard.step.location": (f) => f.kind === "place" || f.kind === "distance",
+    "search.shipping.title": (f) => f.kind === "shippingOffer" || f.kind === "pickup",
 };
 
 export function SaveSearchFilterDialog({ searchArgs, children }: Props) {

@@ -10,6 +10,12 @@ import {
     SEARCHABLE_LISTING_AVAILABILITIES,
 } from "@/data/internal/product/ListingAvailability.ts";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
+import { formatPrice } from "@/data/internal/price/Price.ts";
+import {
+    type ShippingSearch,
+    UNSUPPORTED_SHIPPING_SEARCH,
+    type UnsupportedShippingSearch,
+} from "@/data/internal/shipping/ShippingSearch.ts";
 import {
     useDateFilterFormat,
     usePriceFilterFormat,
@@ -26,6 +32,7 @@ export type SearchFilterCriterion = {
         | "price"
         | "availability"
         | "location"
+        | "shipping"
         | "include"
         | "exclude"
         | "auction"
@@ -44,6 +51,8 @@ export type SearchFilterCriterion = {
 export type SearchFilterLocationInput = {
     readonly geography: GeographicSearch | UnsupportedGeography | undefined;
     readonly originLabel?: string;
+    /** The saved delivery predicate, kept apart from the item's location. */
+    readonly shipping?: ShippingSearch | UnsupportedShippingSearch;
 };
 
 /** The search terms of a saved filter; older filters only carry `q`. */
@@ -102,6 +111,18 @@ export function useSearchFilterCriteria(
             ...(geography !== UNSUPPORTED_GEOGRAPHY && geography.origin && !location?.originLabel
                 ? { note: t("geography.disclosure.savedOrigin") }
                 : {}),
+        });
+    }
+
+    const shipping = location?.shipping;
+    if (shipping) {
+        criteria.push({
+            id: "shipping",
+            label: t("search.shipping.title"),
+            values: describeShipping(shipping, { t, language: i18n.language }),
+            ...(shipping === UNSUPPORTED_SHIPPING_SEARCH
+                ? {}
+                : { note: t("searchFilter.shipping.matchingNote") }),
         });
     }
 
@@ -183,5 +204,45 @@ function describeGeography(
     if (geography.radius && geography.mode === "STRICT") {
         values.push(t("searchFilter.location.exactOnly"));
     }
+    return values;
+}
+
+/**
+ * Names a saved delivery predicate: the country, a stored service, the maximum in its own
+ * currency with how it compares (any currency converted, or only its own currency), and pick-up.
+ * A predicate the app cannot read is only said to exist.
+ */
+export function describeShipping(
+    shipping: ShippingSearch | UnsupportedShippingSearch,
+    { t, language }: { readonly t: TFunction; readonly language: string },
+): string[] {
+    if (shipping === UNSUPPORTED_SHIPPING_SEARCH) return [t("searchFilter.shipping.unsupported")];
+    const values: string[] = [];
+    if (shipping.country) {
+        values.push(
+            t("searchFilter.shipping.deliversTo", {
+                country: formatCountryName(shipping.country, language),
+            }),
+        );
+    }
+    if (shipping.service) {
+        values.push(t("searchFilter.shipping.service", { service: shipping.service }));
+    }
+    const maximum = shipping.maximumPerItem;
+    if (maximum) {
+        const amount = formatPrice(
+            { amount: maximum.amount, currency: maximum.currency },
+            language,
+        );
+        values.push(
+            shipping.interpretation === "WHOLE_COUNTRY_PER_ITEM_FX_V1"
+                ? t("searchFilter.shipping.maximumConverted", { amount })
+                : t("searchFilter.shipping.maximumSourceOnly", {
+                      amount,
+                      currency: maximum.currency,
+                  }),
+        );
+    }
+    if (shipping.collectionOffered) values.push(t("searchFilter.shipping.pickupOffered"));
     return values;
 }
