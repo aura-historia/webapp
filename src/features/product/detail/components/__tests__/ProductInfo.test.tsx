@@ -205,6 +205,12 @@ describe("ProductInfo", () => {
         expect(
             screen.getByText("Dieses Angebot wurde von seiner Quelle zurückgezogen."),
         ).toBeInTheDocument();
+        expect(screen.queryByLabelText("Lieferung und Abholung")).not.toBeInTheDocument();
+        expect(screen.queryByText("Lieferung")).not.toBeInTheDocument();
+    });
+    it("shows the delivery and collection rows for an active listing", () => {
+        renderWithQueryClient(<ProductInfo product={product} />);
+        expect(screen.getAllByLabelText("Lieferung und Abholung").length).toBeGreaterThan(0);
     });
     it("disables the merchant action for a redacted URL", () => {
         renderWithQueryClient(

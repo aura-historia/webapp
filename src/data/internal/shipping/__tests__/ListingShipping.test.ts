@@ -12,6 +12,7 @@ import {
     mapToListingShippingSummary,
     mapToPersonalizedShippingDetail,
     mapToPersonalizedShippingSummary,
+    isPrivateShippingWithheld,
     withoutPrivateShipping,
 } from "../ListingShipping.ts";
 
@@ -626,12 +627,17 @@ describe("private destination assessments", () => {
             item: { productListingId: "pl_1" },
             userState: { watchlist: { watching: true, notifications: false }, shipping: {} },
         };
-        expect(withoutPrivateShipping(response)).toEqual({
+        const withheld = withoutPrivateShipping(response);
+        expect(withheld).toEqual({
             item: { productListingId: "pl_1" },
             userState: { watchlist: { watching: true, notifications: false } },
+            privateShippingWithheld: true,
         });
+        expect(isPrivateShippingWithheld(withheld)).toBe(true);
+        expect(isPrivateShippingWithheld(response)).toBe(false);
         expect(response.userState.shipping).toEqual({});
         const anonymous = { item: { productListingId: "pl_1" } };
         expect(withoutPrivateShipping(anonymous)).toBe(anonymous);
+        expect(isPrivateShippingWithheld(anonymous)).toBe(false);
     });
 });

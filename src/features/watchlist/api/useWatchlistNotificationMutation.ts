@@ -44,7 +44,8 @@ export function useWatchlistNotificationMutation(productListingId: string) {
                 );
             }
 
-            // The response is a watchlist entry, not a product listing.
+            // The response is the listing's personalized detail; the caches take the confirmed
+            // notification state in onSuccess instead.
             return undefined;
         },
         onSuccess: async (_data, notifications, viewerId) => {

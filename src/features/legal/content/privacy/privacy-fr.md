@@ -141,11 +141,13 @@ Lorsque vous utilisez des fonctionnalités géographiques, nous traitons notamme
 - les coordonnées que vous utilisez pour une recherche par rayon ou que vous conservez dans une recherche enregistrée
 - votre position actuelle, si vous la partagez expressément via votre navigateur
 
-**Adresses enregistrées et lieu de recherche :** Vos adresses enregistrées et votre lieu de recherche sont privés et destinés uniquement à votre compte. Nous les utilisons pour déterminer des distances et des résultats régionaux pour vous. Ils ne servent pas à vérifier votre domicile, votre adresse de facturation, votre nationalité ni la possibilité de livrer des objets. Nous ne déduisons aucun lieu de recherche de votre langue, de votre devise ou de votre adresse IP.
+**Adresses enregistrées et lieu de recherche :** Vos adresses enregistrées et votre lieu de recherche sont privés et destinés uniquement à votre compte. Nous les utilisons pour déterminer des distances et des résultats régionaux pour vous et, dès que vous avez choisi un lieu de recherche, pour afficher des informations de livraison sur les annonces (voir ci-dessous). Ils ne servent pas à vérifier votre domicile, votre adresse de facturation ni votre nationalité. Nous ne déduisons aucun lieu de recherche de votre langue, de votre devise ou de votre adresse IP.
 
 **Suggestions d’adresses :** Lorsque vous saisissez une adresse dans votre compte, nous vous proposons des adresses correspondantes pendant la saisie. À cette fin, nous transmettons le texte saisi jusque-là ainsi que la langue de la page à Amazon Location Service, que nous utilisons via la région de Francfort (eu-central-1). Les suggestions vous sont uniquement affichées ; nous ne les enregistrons pas. Afin de limiter l’utilisation, nous enregistrons uniquement le nombre de vos demandes de suggestions par minute et par jour. Si vous choisissez une suggestion, nous transmettons sa référence de lieu avec l’adresse et l’utilisons pour déterminer le lieu que vous avez choisi.
 
 **Géocodage :** Après que vous avez enregistré ou modifié une adresse, nous déterminons sa position géographique en arrière-plan, avec un certain délai. À cette fin, nous transmettons le texte de l’adresse ainsi que vos indications de pays, de région et de code postal ou, si vous avez choisi une suggestion, sa référence de lieu à Amazon Location Service d’Amazon Web Services (AWS), que nous utilisons via la région de Francfort (eu-central-1). Si le fournisseur ne connaît plus la référence de lieu, nous effectuons la recherche à partir du texte de l’adresse. Amazon Location Service s’appuie sur des données de fournisseurs de données, dont le traitement peut également avoir lieu en dehors de cette région. Nous n’enregistrons le résultat que dans la mesure où les conditions du fournisseur le permettent et l’utilisons exclusivement pour votre compte, même si d’autres utilisateurs enregistrent la même adresse. Nous ne retenons un point précis qu’à partir d’un résultat univoque ou si la suggestion choisie est une adresse exacte. Tant que la détermination n’est pas terminée, ou en l’absence de résultat univoque, l’adresse reste utilisable sans point précis ; vous pouvez la corriger à tout moment. Le géocodage ne vérifie pas votre adresse.
+
+**Informations de livraison pour votre lieu de recherche :** Si vous avez choisi un lieu de recherche, nous comparons, à chaque chargement d’annonces pour vous (par exemple dans les résultats de recherche, dans votre liste de suivi ou sur la page d’une annonce), son pays, sa région et son code postal avec les conditions de livraison et de retrait publiées par le fournisseur. Nous pouvons ainsi vous indiquer si, selon ses indications, le fournisseur y livre, quels services de livraison et prix indiqués s’appliquent et si un retrait est possible. Le simple enregistrement d’une adresse ne déclenche pas cette comparaison. Le résultat est destiné uniquement à votre compte et nous ne l’enregistrons pas ; nous ne communiquons au fournisseur ni votre lieu de recherche ni le résultat. Les applications que vous avez connectées à votre compte et autorisées à lire votre profil et vos adresses reçoivent également ces informations de livraison (voir la section 5). Les informations de livraison reflètent les conditions publiées par le fournisseur ; elles ne constituent ni une offre, ni un engagement de livraison, ni une vérification de votre adresse. Les conditions du fournisseur prévalent. Vous pouvez modifier ou supprimer votre lieu de recherche à tout moment.
 
 **Partage de la position du navigateur :** Nous ne demandons votre position actuelle que lorsque vous le déclenchez expressément. Votre navigateur vous demande d’abord votre autorisation ; vous pouvez la refuser ou la retirer dans les paramètres du navigateur. Nous utilisons les coordonnées pour la recherche concernée et ne les enregistrons que si vous enregistrez la recherche.
 
@@ -160,6 +162,7 @@ Lorsque vous utilisez des fonctionnalités géographiques, nous traitons notamme
 **Finalités du traitement :**
 
 - détermination de distances, ainsi que recherche et filtrage régionaux
+- affichage des informations de livraison des fournisseurs pour votre lieu de recherche
 - recherches par rayon et notifications pour les recherches enregistrées
 - visibilité géographique des marchands, maisons de ventes et de leurs annonces
 
@@ -392,4 +395,4 @@ Nous pouvons adapter les présentes notices de confidentialité lorsque cela dev
 
 ---
 
-_État : 04.12.2026_
+_État : 07.12.2026_

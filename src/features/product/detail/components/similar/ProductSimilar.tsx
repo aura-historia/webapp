@@ -1,3 +1,4 @@
+import { ListingShippingDisclosure } from "@/components/common/ListingShippingDisclosure.tsx";
 import { AlertTriangle, RefreshCw, SearchX } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import type { TFunction } from "i18next";
@@ -7,7 +8,7 @@ import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carouse
 import { useSimilarProducts } from "@/features/product/detail/api/useSimilarProducts.ts";
 import { ProductCarouselNavButtons } from "@/features/product/detail/components/ProductCarouselNavButtons.tsx";
 import { ProductRailState } from "@/features/product/detail/components/ProductRailState.tsx";
-import { ProductSectionHeading } from "@/features/product/detail/components/ProductSectionHeading.tsx";
+import { ProductSectionHeading } from "@/components/common/ProductSectionHeading.tsx";
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
 import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 
@@ -150,6 +151,7 @@ export function ProductSimilar({ productListingId, created, loadedAt }: ProductS
                     ))}
                 </CarouselContent>
             </Carousel>
+            <ListingShippingDisclosure listings={data.products} className="mt-5" />
         </SimilarSection>
     );
 }

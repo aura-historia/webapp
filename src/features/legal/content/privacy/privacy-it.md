@@ -141,11 +141,13 @@ Quando utilizzate funzionalità geografiche, trattiamo in particolare, a seconda
 - coordinate che utilizzate per una ricerca per raggio o che conservate in una ricerca salvata
 - la vostra posizione attuale, se la condividete espressamente tramite il browser
 
-**Indirizzi salvati e posizione di ricerca:** I vostri indirizzi salvati e la vostra posizione di ricerca sono privati e destinati esclusivamente al vostro account. Li utilizziamo per determinare distanze e risultati regionali per voi. Non servono a verificare la vostra residenza, l’indirizzo di fatturazione, la cittadinanza o la possibilità di consegnare oggetti. Non deduciamo alcuna posizione di ricerca dalla lingua, dalla valuta o dall’indirizzo IP.
+**Indirizzi salvati e posizione di ricerca:** I vostri indirizzi salvati e la vostra posizione di ricerca sono privati e destinati esclusivamente al vostro account. Li utilizziamo per determinare distanze e risultati regionali per voi e, una volta scelta una posizione di ricerca, per mostrare informazioni sulla consegna negli annunci (vedi sotto). Non servono a verificare la vostra residenza, l’indirizzo di fatturazione o la cittadinanza. Non deduciamo alcuna posizione di ricerca dalla lingua, dalla valuta o dall’indirizzo IP.
 
 **Suggerimenti di indirizzi:** Quando inserite un indirizzo nel vostro account, vi suggeriamo indirizzi corrispondenti già durante la digitazione. A tal fine trasmettiamo il testo inserito fino a quel momento e la lingua della pagina ad Amazon Location Service, che utilizziamo tramite la regione di Francoforte (eu-central-1). I suggerimenti vi vengono soltanto mostrati; non li memorizziamo. Per limitarne l’uso, memorizziamo soltanto il numero delle vostre richieste di suggerimenti al minuto e al giorno. Se scegliete un suggerimento, ne trasmettiamo il riferimento al luogo insieme all’indirizzo e lo utilizziamo per determinare il luogo da voi scelto.
 
 **Geocodifica:** Dopo che avete salvato o modificato un indirizzo, ne determiniamo la posizione geografica in background, con un certo ritardo. A tal fine trasmettiamo il testo dell’indirizzo e i vostri dati su paese, regione e codice postale oppure, se avete scelto un suggerimento, il relativo riferimento al luogo ad Amazon Location Service di Amazon Web Services (AWS), che utilizziamo tramite la regione di Francoforte (eu-central-1). Se il fornitore non conosce più il riferimento al luogo, effettuiamo la ricerca in base al testo dell’indirizzo. Amazon Location Service si basa su dati di fornitori di dati, il cui trattamento può avvenire anche al di fuori di tale regione. Memorizziamo il risultato solo nella misura in cui le condizioni del fornitore lo consentono e lo utilizziamo esclusivamente per il vostro account, anche se altri utenti salvano lo stesso indirizzo. Adottiamo un punto preciso solo da un risultato univoco o se il suggerimento scelto è un indirizzo esatto. Finché la determinazione non è conclusa, o in assenza di un risultato univoco, l’indirizzo resta utilizzabile senza un punto preciso; potete correggerlo in qualsiasi momento. La geocodifica non costituisce una verifica del vostro indirizzo.
+
+**Informazioni sulla consegna per la vostra posizione di ricerca:** Se avete scelto una posizione di ricerca, ogni volta che vengono caricati annunci per voi (ad esempio nei risultati di ricerca, nella watchlist o nella pagina di un annuncio) confrontiamo il suo paese, la sua regione e il suo codice postale con le condizioni di consegna e di ritiro pubblicate dal fornitore. In questo modo vi mostriamo se, secondo le sue indicazioni, il fornitore consegna lì, quali servizi di spedizione e prezzi indicati si applicano e se è possibile il ritiro. Il semplice salvataggio di un indirizzo non avvia questo confronto. Il risultato è destinato esclusivamente al vostro account e non lo memorizziamo; non comunichiamo al fornitore né la vostra posizione di ricerca né il risultato. Anche le applicazioni che avete collegato al vostro account e autorizzato a leggere il vostro profilo e i vostri indirizzi ricevono queste informazioni sulla consegna (vedi la sezione 5). Le informazioni sulla consegna riportano le condizioni pubblicate dal fornitore; non costituiscono un’offerta, un impegno di consegna né una verifica del vostro indirizzo. Prevalgono le condizioni del fornitore. Potete modificare o rimuovere la vostra posizione di ricerca in qualsiasi momento.
 
 **Condivisione della posizione del browser:** Richiediamo la vostra posizione attuale solo quando lo attivate espressamente. Il browser vi chiede prima l’autorizzazione; potete negarla o revocarla nelle impostazioni del browser. Utilizziamo le coordinate per la ricerca in questione e le memorizziamo solo se salvate la ricerca.
 
@@ -160,6 +162,7 @@ Quando utilizzate funzionalità geografiche, trattiamo in particolare, a seconda
 **Finalità del trattamento:**
 
 - determinazione delle distanze, nonché ricerca e filtraggio regionali
+- visualizzazione delle informazioni sulla consegna dei fornitori per la vostra posizione di ricerca
 - ricerche per raggio e notifiche per le ricerche salvate
 - reperibilità geografica di commercianti, case d’asta e dei loro annunci
 
@@ -392,4 +395,4 @@ Possiamo adeguare le presenti note sulla privacy quando ciò si renda necessario
 
 ---
 
-_Stato: 04.12.2026_
+_Stato: 07.12.2026_

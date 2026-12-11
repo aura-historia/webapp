@@ -81,7 +81,7 @@ function formatHistoryChange(
             return t("product.history.events.descriptionChanged");
         case "DELIVERY_CHANGED":
             // Public history names the change only; it carries no terms.
-            return t("product.history.events.deliveryChanged");
+            return t("product.history.events.deliveryTermsChanged");
         case "MAIN_PRICE_CHANGED":
             return t("product.history.events.mainPriceChanged", {
                 previous: formatPrice(change.previous),

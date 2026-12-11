@@ -952,14 +952,14 @@ To sync a backend revision:
   `liveObjects` and `countries`, leaving out any count at zero; `asOf`, `sourcesIndexed`, `languages` and
   `newObjectsLast7Days` are mapped but not shown.
 - Shipping ([#1118](https://github.com/aura-historia/webapp/issues/1118)) is mapped into shared
-  models in `src/data/internal/shipping` (see **Shipping** under **Mapping boundaries**). Feature
-  controls and screens are separate issues, so no screen shows shipping yet. Every shipping
+  models in `src/data/internal/shipping` (see **Shipping** under **Mapping boundaries**). The
+  listing page, its delivery details dialog and the listing cards show it (#1119). Every shipping
   operation and schema of the pinned capture, with its consumer:
 
   | Operation or schema | Consumer or decision |
   | --- | --- |
-  | Listing reads: `ListingShippingSummaryData`, `ListingShippingDetailData` (`item.shipping`) | `ProductListing.shipping` (search, similar, watchlist, saved-search preview and matches, auction catalogue) and `ProductListingDetail.shipping` (by ID or slug, watchlist `PATCH`), through `mapToListingShippingSummary` and `mapToListingShippingDetail`. Not shown yet. |
-  | `PersonalizedShippingSummaryData`, `PersonalizedShippingDetailData` (`userState.shipping`) | `userState.shipping` of the same models (`mapCollectionListingUserState`, `mapDetailListingUserState`). Dropped from server-side detail reads. Not shown yet. |
+  | Listing reads: `ListingShippingSummaryData`, `ListingShippingDetailData` (`item.shipping`) | `ProductListing.shipping` (search, similar, watchlist, saved-search preview and matches, auction catalogue) and `ProductListingDetail.shipping` (by ID or slug, watchlist `PATCH`), through `mapToListingShippingSummary` and `mapToListingShippingDetail`. Shown on result cards (`ListingCardFactsLine`) and the listing page (`ListingShippingRows`, `ListingShippingSection`). |
+  | `PersonalizedShippingSummaryData`, `PersonalizedShippingDetailData` (`userState.shipping`) | `userState.shipping` of the same models (`mapCollectionListingUserState`, `mapDetailListingUserState`). Dropped from server-side detail reads and from every cached read when the search location changes or access to it is lost (`discardPrivateShipping`). Shown only to a signed-in viewer with a search location, with its attribution and conversion disclosure (`ListingShippingDisclosure` under card grids). |
   | `ListingShipping*`, `DeliveryAssessment*`, `ShippingPricePreviewData`, `ShippingDisplayData` | Mapped as parts of the four read shapes above. |
   | `ShippingMatchValuationData` (`userState.searchFilter`, match feedback response) | `ProductListingUserState.searchFilter.shippingMatchValuation` and `SearchFilterProductMatch.shippingMatchValuation`. Not shown yet. |
   | `ShippingSearchData` (`shipping` on `simpleSearchProductListings`, saved-filter `search.shipping`) | `ShippingSearch` with `validateShippingSearch`, `mapToBackendShippingSearch` and `mapToShippingSearch`. Saved filters read, create, patch and preview it (`UserSearchFilter.shipping`); `listingGeographyQuerySerializer` serializes it. The search page and the wizard offer no shipping control yet (separate issues). |

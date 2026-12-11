@@ -674,6 +674,16 @@ html {
         var(--fade-end) 100% no-repeat no-clip;
 }
 
+/*
+ * The space between rows of result cards (see `data-result-card-grid` below): the grid's row gap,
+ * or, where the cards share the grid's rows, the same space above each card, since a row gap
+ * would also open between the parts of a card.
+ */
+@utility result-card-gap-* {
+    --result-card-gap: --spacing(--value(integer));
+    row-gap: var(--result-card-gap);
+}
+
 @utility shadow-field {
     box-shadow: var(--shadow-field);
 }
@@ -1023,6 +1033,47 @@ html {
     --fade-dir: left;
     --fade-start-pos: 100%;
     --fade-end-pos: 0;
+}
+
+/*
+ * Result cards in a grid (`data-result-card-grid`) share their rows (#1119, board "Search result
+ * card"): photo, provider, title, facts and price, footer. A row of one-line titles stays short,
+ * and one two-line title makes room in every card beside it, so prices and footers stay level. A
+ * saved-search match (`data-result-card-wrap`) adds its feedback row under the card. The grid sets
+ * its row spacing with `result-card-gap-*`. Browsers without subgrid, and cards in carousels, keep
+ * each card's own heights.
+ */
+@supports (grid-template-rows: subgrid) {
+    /* The grid's row gap becomes space above each card; the first row's is taken back. */
+    [data-result-card-grid] {
+        row-gap: 0;
+        margin-block-start: calc(-1 * var(--result-card-gap, 0px));
+    }
+
+    :where([data-result-card-grid]) > :is([data-result-card], [data-result-card-wrap]) {
+        padding-block-start: var(--result-card-gap, 0px);
+    }
+
+    :where([data-result-card-grid]) > [data-result-card],
+    :where([data-result-card-grid] > [data-result-card-wrap]) > [data-result-card] {
+        display: grid;
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+    }
+
+    :where([data-result-card-grid]) > [data-result-card-wrap] {
+        display: grid;
+        grid-row: span 6;
+        grid-template-rows: subgrid;
+        /* A subgrid without its own gap takes the grid's, which would split card and feedback. */
+        row-gap: 0;
+    }
+
+    :where([data-result-card-grid] [data-result-card]) > [data-result-card-body] {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+    }
 }
 
 @supports (animation-timeline: scroll()) {

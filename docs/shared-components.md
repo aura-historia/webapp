@@ -16,6 +16,7 @@ together with the design system.
 | --- | --- | --- |
 | `focus-ring` | Tailwind utility, `src/styles.css` | The brass keyboard focus ring (2px solid `brass`, 3px offset, on `:focus-visible`). Put it on every interactive element. Do not restate the outline utilities or define a `FOCUS_CLASS` constant. |
 | `scroll-fade-x` | Tailwind utility, `src/styles.css` | Edge fades on a row that scrolls sideways with its scrollbar hidden; pair with `ref={observeScrollFade}`. `[--fade-size:var(--page-gutter)]` on a snap rail. |
+| `result-card-gap-*` and `data-result-card-grid` | Tailwind utility and attribute, `src/styles.css` | A grid of `SearchResultCard`s: the attribute lets the cards share the grid's rows (subgrid), so titles, prices and footers line up per row; `result-card-gap-7` sets the row spacing in place of `gap-y-7`. A wrapper around a card (a saved-search match) is `data-result-card-wrap`. |
 | `PAGE_COLUMN_CLASS` | `src/lib/ui/layoutClasses.ts` | The page column: content width plus the page gutter. Add the page's own padding with `cn(PAGE_COLUMN_CLASS, "pt-8 pb-24")`. |
 | `HATCHED_PLACEHOLDER_CLASS` | `src/lib/ui/layoutClasses.ts` | The hatched ground behind a missing or hidden object photo. |
 | `cn` | `src/lib/utils.ts` | Class composition; knows the design-system type styles, radii and shadows, so overrides win. |
@@ -84,6 +85,8 @@ Errors are not live regions: after a failed submit, focus moves to the first inv
 | `Breadcrumbs`, `BreadcrumbItem`, `breadcrumbLinkClass` | `src/components/common/Breadcrumbs.tsx` | A breadcrumb trail: a `nav` named "Breadcrumb" over an ordered list, slashes drawn by CSS (not read out), 44px links, the current page a link with `aria-current="page"` in ink and medium weight. Pass router links as children; give links to ancestors `activeOptions={{ exact: true }}`, since the router otherwise marks them as the current page too. Structured data repeats its items. |
 | `ListLoaderRow` | `src/components/common/ListLoaderRow.tsx` | The row under every infinite list: spinner while loading, then the oxblood check. |
 | `PasswordPolicyChecklist` | `src/components/common/PasswordPolicyChecklist.tsx` | The live password policy under a new-password field. |
+| `ProductSectionHeading` | `src/components/common/ProductSectionHeading.tsx` | The heading of a listing-page section (history, price chart, similar, dealer). |
+| `ListingShippingDisclosure` | `src/components/common/ListingShippingDisclosure.tsx` | Under every grid or carousel of listing cards: the geography attribution and shipping-conversion note the viewer's delivery assessments require, each named once; renders nothing without one. |
 
 ## Primitives (`src/components/ui`)
 
@@ -108,6 +111,7 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet: `
 | `useInfiniteScroll` | The sentinel ref that loads the next page on scroll; after a failed page it waits until the sentinel leaves the view and returns. |
 | `useTypewriter` | Types and deletes example queries in turn, once, then rests on the last; `active` is false while paused, finished or under reduced motion (show the whole example then). |
 | `useFocusHandoff({ previousDisabled, nextDisabled })` | Spread `previous` and `next` onto a previous/next pair: when the focused one becomes disabled at an end, focus moves to the other. |
+| `useShippingText()` | The translator and language the shipping helpers in `src/lib/shipping` take. |
 | `useHiddenUntilFound({ collapsed, onFound })` | The ref for a collapsed panel: sets `hidden="until-found"` so find-in-page can reach it and calls `onFound` to open it. Keep `hidden={collapsed}` for the server markup. |
 
 ## Helpers (`src/lib`)
@@ -126,6 +130,7 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet: `
 | `formatNumber` | `src/lib/utils.ts` | A count in the reader's language. |
 | `parseCalendarDate`, `formatCalendarDate`, `toCalendarDayBounds`, `calendarDayOfInstant`, `addCalendarDays`, `formatDateTimeLocalValue` | `src/lib/calendarDate.ts` | Calendar days (`yyyy-MM-dd`) for date filters and pickers: held as local midnight, never parsed with `new Date("yyyy-MM-dd")` (UTC); turned into instants only at the API, where `to` includes its whole day. |
 | `SONNER_TOASTER_PROPS` | `src/lib/ui/sonnerToasterConfig.ts` | The toaster's configuration. |
+| Shipping text and facts | `src/lib/shipping/shippingText.ts`, `src/lib/shipping/shippingFacts.ts` | Advertised prices, rates, durations, areas and conditions as text, and the delivery and collection facts of a card or the listing summary (#1119). Never compute a cheapest price or a total. |
 
 ## Feature-level shared parts
 

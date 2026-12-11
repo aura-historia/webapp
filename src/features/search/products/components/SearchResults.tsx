@@ -1,3 +1,4 @@
+import { ListingShippingDisclosure } from "@/components/common/ListingShippingDisclosure.tsx";
 import { SearchX, TriangleAlert } from "lucide-react";
 import { useEffect } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -32,7 +33,7 @@ const SKELETON_IDS = ["s1", "s2", "s3", "s4", "s5", "s6"] as const;
 
 /** Two columns on phones and tablets, three once the results column is wide enough. */
 export const RESULT_GRID_CLASS =
-    "grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-10 min-[1180px]:grid-cols-3";
+    "grid grid-cols-2 gap-x-3 sm:gap-x-6 result-card-gap-7 sm:result-card-gap-10 min-[1180px]:grid-cols-3";
 
 export function SearchResults({
     searchFilters,
@@ -184,7 +185,7 @@ export function SearchResults({
 
     return (
         <div>
-            <div className={RESULT_GRID_CLASS}>
+            <div className={RESULT_GRID_CLASS} data-result-card-grid>
                 {allProducts.map((product) => (
                     <SearchResultCard
                         key={product.productListingId}
@@ -193,6 +194,7 @@ export function SearchResults({
                     />
                 ))}
             </div>
+            <ListingShippingDisclosure listings={allProducts} className="mt-6" />
 
             {(isFetchingNextPage || allLoaded) && (
                 <ListLoaderRow

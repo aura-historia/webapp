@@ -146,7 +146,9 @@ function toOffer(
  * can state (see `toOffer`). A listing priced on request has no offer; Google then reports the
  * Product as an invalid product snippet, which is accurate and does not affect ranking.
  *
- * Shipping and return policies are not part of the listing data, so the offer carries neither.
+ * The offer carries no shipping or return policy: return policies are not part of the listing
+ * data, and shipping stays out of structured data (advertised rates are per item, lot or
+ * shipment, not a delivery price for one order; the viewer's assessment is private).
  */
 export function generateProductJsonLd(
     product: ProductListingDetail,

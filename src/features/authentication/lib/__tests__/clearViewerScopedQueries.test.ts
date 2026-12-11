@@ -1,6 +1,9 @@
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
-import { clearViewerScopedQueries } from "../clearViewerScopedQueries.ts";
+import {
+    clearViewerAfterSessionLoss,
+    clearViewerScopedQueries,
+} from "../clearViewerScopedQueries.ts";
 import { productListingQueryKeys } from "@/data/internal/product/ProductListingQueryKeys.ts";
 import { shippingQueryKeys } from "@/data/internal/shipping/ShippingQueryKeys.ts";
 
@@ -93,5 +96,34 @@ describe("clearViewerScopedQueries", () => {
         completeRequest({ privateEmail: "previous-viewer@example.com" });
         await request;
         expect(queryClient.getQueryData(queryKey)).toBeUndefined();
+    });
+});
+
+describe("clearViewerAfterSessionLoss", () => {
+    it("takes the assessment off a listing on screen before dropping viewer reads", () => {
+        const queryClient = new QueryClient();
+        const key = productListingQueryKeys.detailBySlug("chair", listingContext);
+        queryClient.setQueryData(key, {
+            item: { productListingId: "listing-1" },
+            userState: { shipping: { eligibility: "OFFERED" } },
+        });
+        queryClient.setQueryData(["browsingDestination", "viewer-1"], { version: 1 });
+        const observer = new QueryObserver(queryClient, {
+            queryKey: key,
+            queryFn: () => new Promise(() => {}),
+            staleTime: Number.POSITIVE_INFINITY,
+        });
+        const unsubscribe = observer.subscribe(() => {});
+
+        clearViewerAfterSessionLoss(queryClient);
+
+        // The removed query no longer updates the screen: what it shows must already be clean.
+        expect(observer.getCurrentResult().data).toEqual({
+            item: { productListingId: "listing-1" },
+            userState: {},
+        });
+        expect(queryClient.getQueryData(key)).toBeUndefined();
+        expect(queryClient.getQueryData(["browsingDestination", "viewer-1"])).toBeUndefined();
+        unsubscribe();
     });
 });

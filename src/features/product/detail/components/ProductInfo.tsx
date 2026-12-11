@@ -19,6 +19,8 @@ import { PartnerBadge } from "@/features/provider-status/components/PartnerBadge
 import { ContentNoticeReportLink } from "@/features/content-notice/components/ContentNoticeReportLink.tsx";
 import { contentNoticeSearchForListing } from "@/features/content-notice/lib/contentNoticeSearch.ts";
 import { useWatchlistNotificationMutation } from "@/features/watchlist/api/useWatchlistNotificationMutation.ts";
+import { ListingShippingRows } from "@/features/product/shipping/components/ListingShippingRows.tsx";
+import type { ShippingViewer } from "@/features/product/shipping/hooks/useShippingViewer.ts";
 import { cn } from "@/lib/utils.ts";
 import { ToggleBellIcon } from "@/components/common/ToggleBellIcon.tsx";
 
@@ -31,10 +33,13 @@ const MONO_LABEL_CLASS = "font-mono text-label text-ink-muted uppercase";
 export function ProductInfo({
     product,
     loadedAt,
+    shippingViewer = "checking",
 }: {
     readonly product: ProductListingDetail;
     /** When the page's data was loaded (route loader), to tell how old the listing is. */
     readonly loadedAt?: number;
+    /** Whose delivery assessment the page can show; see `useShippingViewer`. */
+    readonly shippingViewer?: ShippingViewer;
 }) {
     const { t, i18n } = useTranslation();
     const translationNote = translationNoteKind(product, parseLanguage(i18n.language), loadedAt);
@@ -216,6 +221,17 @@ export function ProductInfo({
                                 {price.estimate}
                             </span>
                         </div>
+                    )}
+                    {!isWithdrawn && (
+                        <ListingShippingRows
+                            shipping={product.shipping}
+                            personal={
+                                shippingViewer === "assessed"
+                                    ? product.userState?.shipping
+                                    : undefined
+                            }
+                            viewer={shippingViewer}
+                        />
                     )}
                     <div className="flex flex-col gap-2.5">
                         <ProviderLink

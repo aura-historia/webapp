@@ -83,6 +83,24 @@ describe("useResolvedAuth", () => {
         expect(result.current.user).toEqual(clientUser);
     });
 
+    it("signs the viewer out locally when the token refresh fails", async () => {
+        mockGetCurrentUser.mockResolvedValue(clientUser);
+        const { result } = renderHook(() => useResolvedAuth());
+        await waitFor(() => {
+            expect(result.current.isAuthenticated).toBe(true);
+        });
+
+        const [[, onAuthEvent]] = mockHubListen.mock.calls as unknown as [
+            [string, (input: { payload: { event: string } }) => void],
+        ];
+        act(() => {
+            onAuthEvent({ payload: { event: "tokenRefresh_failure" } });
+        });
+
+        expect(result.current.isAuthenticated).toBe(false);
+        expect(result.current.user).toBeNull();
+    });
+
     it("stays unresolved while client auth is loading", () => {
         mockGetCurrentUser.mockImplementation(() => new Promise(() => {}));
 

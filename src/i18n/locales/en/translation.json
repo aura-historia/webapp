@@ -878,10 +878,7 @@
         "approximate": "Providers known only to the street, town or region count too, so their distances can be off by several kilometres."
       },
       "card": {
-        "approximate": "about {{distance}}",
-        "distanceLabel": "{{distance}} to where the provider is recorded, {{place}}",
-        "distanceOnlyLabel": "{{distance}} to where the provider is recorded",
-        "placeLabel": "Provider recorded in {{place}}"
+        "distanceOnlyLabel": "{{distance}} to where the provider is recorded"
       },
       "noResults": {
         "headline": "Nothing within <em>{{distance}}.</em>",
@@ -899,7 +896,6 @@
     "unknownPrice": "Price unknown",
     "untitled": "Untitled listing",
     "saleObservationPrice": "Observed sale price",
-    "details": "Details",
     "toMerchant": "Go to provider",
     "noImage": "No image available",
     "unseenNotification": "Updated",
@@ -961,13 +957,13 @@
         "titleChanged": "Title updated.",
         "titleRemoved": "Title removed.",
         "descriptionChanged": "Description updated.",
-        "deliveryChanged": "Delivery terms updated.",
         "auctionChanged": "Auction or lot details changed.",
         "withdrawn": "Listing withdrawn after availability was {{previousAvailability}}.",
         "restored": "Listing restored by its source.",
         "saleObserved": "A sale observation was recorded for {{observedAt}}.",
         "saleObservationRetracted": "The sale observation for {{observedAt}} was retracted.",
-        "unknownChange": "Listing details changed."
+        "unknownChange": "Listing details changed.",
+        "deliveryTermsChanged": "Delivery terms changed."
       },
       "values": {
         "onRequest": "Price on request",
@@ -1061,7 +1057,229 @@
       "processing": "This item is still being processed. Its text is shown in {{language}} until the translation is ready.",
       "unavailable": "Shown in {{language}}, as no translation is available for this item."
     },
-    "watchlistToggle": "Watchlist"
+    "watchlistToggle": "Watchlist",
+    "shipping": {
+      "yourLocation": "your search location",
+      "checking": "Checking delivery to your search location",
+      "price": {
+        "from": "From {{amount}}",
+        "external": "Calculated by the provider",
+        "onRequest": "Price on request",
+        "withBasis": "{{price}} {{basis}}",
+        "listedAt": "Listed at {{price}}",
+        "notStated": "Price not stated",
+        "freeOfCharge": "Free"
+      },
+      "basis": {
+        "PER_ITEM": "per item",
+        "PER_LOT": "per lot",
+        "PER_SHIPMENT": "per shipment",
+        "PER_SELLER_ORDER": "per order"
+      },
+      "scope": {
+        "ITEM": "per item",
+        "LOT": "per lot",
+        "SHIPMENT": "per shipment",
+        "SELLER_ORDER": "per order"
+      },
+      "features": {
+        "TRACKING": "Tracked",
+        "INSURED": "Insured",
+        "WHITE_GLOVE": "White-glove service",
+        "INSTALLATION": "Installation",
+        "PACKING": "Packing"
+      },
+      "components": {
+        "included": "Includes {{list}}",
+        "notIncluded": "Excludes {{list}}",
+        "TRANSPORT": "transport",
+        "PACKING": "packing",
+        "INSURANCE": "insurance",
+        "HANDLING": "handling",
+        "INSTALLATION": "installation",
+        "IMPORT_DUTY": "import duty",
+        "TAX": "tax"
+      },
+      "time": {
+        "units": {
+          "workingDays_one": "working day",
+          "workingDays_other": "working days",
+          "hours_one": "hour",
+          "hours_other": "hours",
+          "days_one": "day",
+          "days_other": "days",
+          "weeks_one": "week",
+          "weeks_other": "weeks"
+        },
+        "single": "{{count}} {{unit}}",
+        "range": "{{min}}–{{max}} {{unit}}",
+        "withTrigger": "{{duration}} {{trigger}}",
+        "triggers": {
+          "ORDER": "after ordering",
+          "ORDER_CONFIRMATION": "after the order is confirmed",
+          "PAYMENT": "after payment",
+          "DISPATCH": "after dispatch",
+          "READY_FOR_COLLECTION": "after it is ready for pick-up"
+        },
+        "handling": "Dispatch within {{duration}}",
+        "transit": "{{duration}} in transit",
+        "total": "{{duration}} in total"
+      },
+      "conditions": {
+        "threshold": "order over {{amount}} {{scope}}",
+        "quantity": "for {{min}}–{{max}} items",
+        "restricted": "only for some variants",
+        "unsupported": "with a condition we can’t show yet",
+        "quantityExact_one": "for exactly {{count}} item",
+        "quantityExact_other": "for exactly {{count}} items"
+      },
+      "area": {
+        "anywhere": "Anywhere",
+        "domestic": "Within the provider’s country",
+        "postalExact": "{{country}}, postcode {{code}}",
+        "postalPrefix": "{{country}}, postcodes starting {{prefix}}",
+        "postalRange": "{{country}}, postcodes {{first}}–{{last}}",
+        "unreadable": "An area we can’t show yet"
+      },
+      "inputs": {
+        "DESTINATION": "Depends on where it goes.",
+        "DESTINATION_COUNTRY": "Depends on the country, which your search location doesn’t give.",
+        "DESTINATION_SUBDIVISION": "Depends on the region, which your search location doesn’t give.",
+        "POSTAL_CODE": "Depends on the postcode, which your search location doesn’t give.",
+        "QUANTITY": "Depends on how many you order.",
+        "LOTS": "Depends on how many lots you buy.",
+        "SHIPMENTS": "Depends on how the order is split into shipments.",
+        "SELLER_ORDERS": "Depends on your other orders with the provider.",
+        "VARIANT": "Depends on the variant you choose."
+      },
+      "explanations": {
+        "QUALIFYING_AMOUNT_REQUIRED": "Depends on the amount you spend {{scope}}, which we don’t know while you browse.",
+        "INCOMPLETE_COVERAGE": "The provider lists delivery areas, but your search location is neither among them nor excluded.",
+        "UNRESOLVED_TERMS": "Part of the provider’s terms can’t be read reliably.",
+        "SHIPPING_UNDETERMINED": "The provider’s terms don’t settle delivery there.",
+        "NOT_ASSERTED": "The provider has not published delivery terms for this listing."
+      },
+      "card": {
+        "offered": "Delivery offered",
+        "onRequestPublic": "Delivery on request",
+        "delivers": "Delivers to you",
+        "onRequest": "Delivery to you on request",
+        "notToYou": "No delivery to you",
+        "notToYouCollection": "No delivery to you · pick-up possible",
+        "notDelivered": "Not delivered",
+        "notDeliveredCollection": "Pick-up only",
+        "collectionPossible": "Pick-up possible",
+        "unclear": "Delivery to you not clear",
+        "withPrice": "{{text}}, {{price}}",
+        "notToYouCollectionOnRequest": "No delivery to you · pick-up on request",
+        "notDeliveredCollectionOnRequest": "Not delivered · pick-up on request",
+        "collectionOnRequest": "Pick-up on request",
+        "short": {
+          "deliveryPrice": "Delivery {{price}}",
+          "deliveryFree": "Free delivery",
+          "onRequest": "On request",
+          "onRequestPrice": "On request {{price}}",
+          "onRequestFree": "On request, free",
+          "unclear": "Unclear",
+          "from": "from {{amount}}"
+        }
+      },
+      "summary": {
+        "label": "Delivery and pick-up",
+        "delivery": "Delivery",
+        "collection": "Pick-up",
+        "details": "Details",
+        "notDelivered": "Not delivered",
+        "to": "To {{place}}",
+        "onRequestTo": "To {{place}}, on request",
+        "notTo": "Not to {{place}}",
+        "unclearTo": "To {{place}}: not clear",
+        "services_one": "{{count}} service",
+        "services_other": "{{count}} services",
+        "offered": "Offered",
+        "onRequest": "On request",
+        "dependsOnDestination": "Depends on where it goes",
+        "notStated": "Not stated",
+        "byAppointment": "By appointment",
+        "contact": "Contact the provider to arrange",
+        "window": "Within {{duration}}",
+        "notOffered": "Not offered",
+        "collectionOffered": "Offered",
+        "dependsOnOrder": "Depends on the order",
+        "unresolved": "See the provider’s page",
+        "unclear": "Not clear"
+      },
+      "section": {
+        "title": "Delivery & pick-up"
+      },
+      "chip": {
+        "label": "Your search location",
+        "withPostalCode": "{{place}}, {{postalCode}}",
+        "change": "Change",
+        "changeLabel": "Change your search location"
+      },
+      "forYou": {
+        "label": "For your search location",
+        "signedOut": "Sign in and choose a search location to see whether this provider delivers to you, and what they charge.",
+        "signIn": "Sign in",
+        "noLocation": "Choose one of your saved addresses as your search location to see whether this provider delivers there. We never share the address with the provider.",
+        "chooseLocation": "Choose search location",
+        "unavailable": "We couldn’t check delivery to your search location. The provider’s terms are below.",
+        "delivers": "Delivers to {{place}}",
+        "onRequest": "Delivery to {{place}} on request",
+        "notDelivered": "No delivery to {{place}}",
+        "unclear": "Delivery to {{place}} not clear",
+        "confirmationReason": "The provider confirms each delivery before the sale.",
+        "askProvider": "Ask the provider before you buy.",
+        "optionsLabel": "Delivery options for your search location",
+        "confirmedByProvider": "Confirmed by the provider",
+        "collection": "Pick-up: {{collection}}",
+        "attribution": "Area matching uses data from <providerLink>{{provider}}</providerLink>",
+        "noTerms": "The provider has published no delivery terms for this listing, so we can’t check delivery to your search location. Ask the provider before you buy.",
+        "charge": "Charge for this listing: {{price}}"
+      },
+      "terms": {
+        "title": "The provider’s terms",
+        "caption": "Delivery areas and prices as advertised",
+        "columns": {
+          "area": "Area",
+          "service": "Service",
+          "times": "Times",
+          "price": "Price"
+        },
+        "noService": "No service listed",
+        "timesNotStated": "Not stated",
+        "subjectToConfirmation": "Subject to the provider’s confirmation",
+        "notOffered": "Not offered",
+        "condition": "Condition: {{condition}}",
+        "complete": "Complete list: the provider delivers to these areas only.",
+        "partial": "The provider lists only these areas. Delivery anywhere else is not stated.",
+        "except": "Except: {{areas}}.",
+        "noTerms": "No delivery terms published for this listing.",
+        "prohibited": "The provider does not ship this object.",
+        "unsupported": "Part of these terms uses a form we can’t show yet. See the provider’s page.",
+        "collectionLabel": "Pick-up",
+        "collectionNotStated": "Not stated.",
+        "collectionNotOffered": "Not offered.",
+        "collectionOnRequest": "On request.",
+        "byAppointment": "By appointment.",
+        "contact": "Contact the provider to arrange it.",
+        "window": "Within {{duration}}.",
+        "dependency": {
+          "INDEPENDENT": "Offered independently of delivery.",
+          "SHIPPING": "Follows the delivery terms."
+        },
+        "placeOnArrangement": "The provider tells you the place when you arrange it.",
+        "allConditionsFor": "Conditions for all delivery terms: {{conditions}}."
+      },
+      "footer": {
+        "converted": "Prices converted to {{currency}} at the rate of {{date}}; the provider charges in its own currency.",
+        "disclaimer": "Each price is the provider’s advertised rate per item, lot or shipment, not the total you pay. Check costs and delivery on the provider’s page before you buy."
+      },
+      "disclosure": {
+        "converted": "Shipping prices shown in {{currency}} are converted at exchange rates from {{date}}."
+      }
+    }
   },
   "listingAvailability": {
     "available": "Available",
@@ -6439,7 +6657,7 @@
   "geography": {
     "attribution": "Location data: <providerLink>{{provider}}</providerLink>",
     "disclosure": {
-      "privateAddress": "Saved addresses are private to your account. We use them to show distances and regional results, not to verify your residence or whether objects can be delivered. While you type, we send your entry to Amazon Location Service to suggest matching addresses; we do not store the suggestions. After you save, we locate the address with Amazon Location Service. If there is no clear match, the address remains usable without a precise point.",
+      "privateAddress": "Saved addresses are private to your account. We use them to show distances and regional results and, if you choose one as your search location, to compare providers’ published delivery terms with it. We do not use them to verify your residence, and providers never learn your address. While you type, we send your entry to Amazon Location Service to suggest matching addresses; we do not store the suggestions. After you save, we locate the address with Amazon Location Service. If there is no clear match, the address remains usable without a precise point.",
       "savedOrigin": "Saving this search keeps a private copy of its search location. Later changes to your addresses do not move it. Change or delete the saved search to remove it.",
       "browserLocation": "Your browser will ask whether to share your current location. We use it only for this search and store it only if you save the search.",
       "publicPartyLocation": "Active locations are public: the exact geographic point, country and region can appear in search results and be used for radius searches. The full address, supporting evidence and management details are visible only to authorized people. Retire a location to remove it from public results; the update can take a short time.",

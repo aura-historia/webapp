@@ -42,7 +42,10 @@ import { SONNER_TOASTER_PROPS } from "@/lib/ui/sonnerToasterConfig";
 import { getServerUser } from "@/lib/server/amplify.ts";
 import { getLanguageFromPathname, isLocalizedAppPath, localizeHref } from "@/i18n/routing.ts";
 import { syncAmplifyTranslations } from "@/features/authentication/lib/amplifyI18nBridge.ts";
-import { clearViewerScopedQueries } from "@/features/authentication/lib/clearViewerScopedQueries.ts";
+import {
+    clearViewerAfterSessionLoss,
+    clearViewerScopedQueries,
+} from "@/features/authentication/lib/clearViewerScopedQueries.ts";
 import { useFederatedAuthRedirectCompletion } from "@/features/authentication/hooks/useFederatedAuthRedirectCompletion.ts";
 import { AI_CATALOG_PATH } from "@/features/agent-discovery/lib/agentDiscoveryPaths.ts";
 import { SITE_NAME } from "@/features/app-shell/lib/siteStructuredData.ts";
@@ -237,6 +240,10 @@ function RootDocument({ children }: { readonly children: React.ReactNode }) {
             if (payload.event === "signedIn" || payload.event === "signedOut") {
                 clearViewerScopedQueries(queryClient);
                 queryClient.refetchQueries();
+            } else if (payload.event === "tokenRefresh_failure") {
+                // The session can no longer prove who the viewer is: drop their private reads
+                // (addresses, search location, listing assessments) rather than show them stale.
+                clearViewerAfterSessionLoss(queryClient);
             }
         });
 

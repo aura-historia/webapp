@@ -723,10 +723,14 @@ export function mapToPersonalizedShippingDetail(
     };
 }
 
+/** Marks a response whose private assessment the server withheld; see {@link withoutPrivateShipping}. */
+const PRIVATE_SHIPPING_WITHHELD = "privateShippingWithheld";
+
 /**
  * Removes the private `userState.shipping` from a listing response. Used for responses fetched
  * during server rendering, so the viewer's destination and assessment never enter the SSR
- * payload; the browser fetches its own assessment after hydration.
+ * payload. The result is marked (see {@link isPrivateShippingWithheld}) so the browser knows to
+ * fetch its own assessment after hydration instead of trusting the hydrated copy as fresh.
  */
 export function withoutPrivateShipping<T extends object>(data: T): T {
     const userState = (data as { userState?: unknown }).userState;
@@ -734,5 +738,14 @@ export function withoutPrivateShipping<T extends object>(data: T): T {
         return data;
     }
     const { shipping: _shipping, ...rest } = userState as { shipping?: unknown };
-    return { ...data, userState: rest };
+    return { ...data, userState: rest, [PRIVATE_SHIPPING_WITHHELD]: true };
+}
+
+/** Whether the server withheld this response's private assessment. */
+export function isPrivateShippingWithheld(data: unknown): boolean {
+    return (
+        typeof data === "object" &&
+        data !== null &&
+        (data as Record<string, unknown>)[PRIVATE_SHIPPING_WITHHELD] === true
+    );
 }

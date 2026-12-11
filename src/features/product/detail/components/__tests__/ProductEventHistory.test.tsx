@@ -175,7 +175,7 @@ describe("ProductEventHistory", () => {
         };
 
         const { rerender } = render(<ProductEventHistory event={delivery} filter="details" />);
-        expect(screen.getByText("product.history.events.deliveryChanged")).toBeInTheDocument();
+        expect(screen.getByText("product.history.events.deliveryTermsChanged")).toBeInTheDocument();
 
         rerender(<ProductEventHistory event={delivery} filter="availability" />);
         expect(screen.queryByTestId("timeline-item")).not.toBeInTheDocument();

@@ -141,11 +141,13 @@ Wenn Sie geografische Funktionen nutzen, verarbeiten wir je nach Funktion insbes
 - Koordinaten, die Sie für eine Umkreissuche verwenden oder in einer gespeicherten Suche hinterlegen
 - Ihren aktuellen Standort, wenn Sie ihn ausdrücklich über Ihren Browser freigeben
 
-**Gespeicherte Adressen und Suchstandort:** Ihre gespeicherten Adressen und Ihr Suchstandort sind privat und nur für Ihr Konto bestimmt. Wir verwenden sie, um Entfernungen und regionale Ergebnisse für Sie zu ermitteln. Sie dienen nicht der Prüfung Ihres Wohnsitzes, Ihrer Rechnungsanschrift, Ihrer Staatsangehörigkeit oder der Lieferbarkeit von Objekten. Aus Sprache, Währung oder IP-Adresse leiten wir keinen Suchstandort ab.
+**Gespeicherte Adressen und Suchstandort:** Ihre gespeicherten Adressen und Ihr Suchstandort sind privat und nur für Ihr Konto bestimmt. Wir verwenden sie, um Entfernungen und regionale Ergebnisse für Sie zu ermitteln und – sobald Sie einen Suchstandort gewählt haben – Lieferinformationen zu Angeboten anzuzeigen (siehe unten). Sie dienen nicht der Prüfung Ihres Wohnsitzes, Ihrer Rechnungsanschrift oder Ihrer Staatsangehörigkeit. Aus Sprache, Währung oder IP-Adresse leiten wir keinen Suchstandort ab.
 
 **Adressvorschläge:** Wenn Sie in Ihrem Konto eine Adresse eingeben, schlagen wir Ihnen bereits während der Eingabe passende Adressen vor. Dazu übermitteln wir den bis dahin eingegebenen Text und Ihre Seitensprache an Amazon Location Service, den wir über die Region Frankfurt (eu-central-1) nutzen. Die Vorschläge werden Ihnen nur angezeigt; wir speichern sie nicht. Um die Nutzung zu begrenzen, speichern wir lediglich die Anzahl Ihrer Vorschlagsanfragen pro Minute und pro Tag. Wählen Sie einen Vorschlag aus, übermitteln wir dessen Ortsreferenz zusammen mit der Adresse und ermitteln damit den Ort, den Sie ausgewählt haben.
 
 **Geokodierung:** Nachdem Sie eine Adresse gespeichert oder geändert haben, ermitteln wir ihre geografische Lage zeitversetzt im Hintergrund. Dazu übermitteln wir den Adresstext sowie Ihre Angaben zu Land, Region und Postleitzahl oder, wenn Sie einen Vorschlag ausgewählt haben, dessen Ortsreferenz an Amazon Location Service von Amazon Web Services (AWS), den wir über die Region Frankfurt (eu-central-1) nutzen. Ist die Ortsreferenz dem Anbieter nicht mehr bekannt, suchen wir anhand des Adresstexts. Amazon Location Service greift auf Daten von Datenlieferanten zurück; deren Verarbeitung kann auch außerhalb dieser Region erfolgen. Wir speichern das Ergebnis nur, soweit die Bedingungen des Anbieters dies erlauben, und verwenden es ausschließlich für Ihr Konto, auch wenn andere Nutzer dieselbe Adresse speichern. Einen genauen Punkt übernehmen wir nur bei einem eindeutigen Ergebnis oder wenn der ausgewählte Vorschlag eine genaue Adresse ist. Bis die Ermittlung abgeschlossen ist oder wenn kein eindeutiges Ergebnis vorliegt, bleibt die Adresse ohne genauen Punkt nutzbar; Sie können sie jederzeit korrigieren. Die Geokodierung ist keine Prüfung Ihrer Adresse.
+
+**Lieferinformationen für Ihren Suchstandort:** Haben Sie einen Suchstandort gewählt, gleichen wir dessen Land, Region und Postleitzahl bei jedem Abruf von Angeboten – etwa in Suchergebnissen, auf Ihrer Merkliste oder auf der Angebotsseite – mit den Liefer- und Abholbedingungen ab, die der Anbieter veröffentlicht hat. So zeigen wir Ihnen an, ob der Anbieter nach seinen Angaben dorthin liefert, welche Versandarten und angegebenen Preise dafür gelten und ob eine Abholung möglich ist. Allein das Speichern einer Adresse löst diesen Abgleich nicht aus. Das Ergebnis ist nur für Ihr Konto bestimmt, und wir speichern es nicht; den Anbieter informieren wir weder über Ihren Suchstandort noch über das Ergebnis. Anwendungen, die Sie mit Ihrem Konto verbunden und denen Sie das Lesen Ihres Profils und Ihrer Adressen erlaubt haben, erhalten diese Lieferinformationen ebenfalls (siehe Abschnitt 5). Die Lieferinformationen geben die veröffentlichten Angaben des Anbieters wieder; sie sind kein Angebot, keine Lieferzusage und keine Prüfung Ihrer Adresse. Maßgeblich sind die Bedingungen des Anbieters. Sie können Ihren Suchstandort jederzeit ändern oder entfernen.
 
 **Standortfreigabe im Browser:** Ihren aktuellen Standort fragen wir nur ab, wenn Sie dies ausdrücklich auslösen. Ihr Browser bittet Sie zuvor um Erlaubnis; Sie können diese verweigern oder in den Browsereinstellungen widerrufen. Wir verwenden die Koordinaten für die jeweilige Suche und speichern sie nur, wenn Sie die Suche speichern.
 
@@ -160,6 +162,7 @@ Wenn Sie geografische Funktionen nutzen, verarbeiten wir je nach Funktion insbes
 **Zwecke der Verarbeitung:**
 
 - Ermittlung von Entfernungen sowie regionale Suche und Filterung
+- Anzeige der Lieferinformationen von Anbietern für Ihren Suchstandort
 - Umkreissuche und Benachrichtigungen zu gespeicherten Suchen
 - standortbezogene Auffindbarkeit von Händlern, Auktionshäusern und ihren Angeboten
 
@@ -392,4 +395,4 @@ Wir können diese Datenschutzhinweise anpassen, wenn dies aufgrund rechtlicher, 
 
 ---
 
-_Stand: 04.12.2026_
+_Stand: 07.12.2026_

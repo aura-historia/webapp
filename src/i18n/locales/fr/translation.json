@@ -878,10 +878,7 @@
         "approximate": "Les fournisseurs dont on ne connaît que la rue, la localité ou la région comptent aussi ; leurs distances peuvent donc varier de plusieurs kilomètres."
       },
       "card": {
-        "approximate": "environ {{distance}}",
-        "distanceLabel": "{{distance}} jusqu’au lieu enregistré du fournisseur, {{place}}",
-        "distanceOnlyLabel": "{{distance}} jusqu’au lieu enregistré du fournisseur",
-        "placeLabel": "Fournisseur enregistré en {{place}}"
+        "distanceOnlyLabel": "{{distance}} jusqu’au lieu enregistré du fournisseur"
       },
       "noResults": {
         "headline": "Rien dans un rayon de <em>{{distance}}.</em>",
@@ -899,7 +896,6 @@
     "unknownPrice": "Prix inconnu",
     "untitled": "Lot sans titre",
     "saleObservationPrice": "Prix de vente observé",
-    "details": "Détails",
     "toMerchant": "Voir chez le fournisseur",
     "noImage": "Aucune image disponible",
     "imageLoadError": "L'image n'a pas pu être chargée",
@@ -956,13 +952,13 @@
         "titleChanged": "Titre mis à jour.",
         "titleRemoved": "Titre supprimé.",
         "descriptionChanged": "Description mise à jour.",
-        "deliveryChanged": "Conditions de livraison mises à jour.",
         "auctionChanged": "Les informations de vente ou de lot ont changé.",
         "withdrawn": "Annonce retirée ; sa disponibilité était {{previousAvailability}}.",
         "restored": "Annonce rétablie par sa source.",
         "saleObserved": "Une observation de vente a été enregistrée pour le {{observedAt}}.",
         "saleObservationRetracted": "L’observation de vente du {{observedAt}} a été retirée.",
-        "unknownChange": "Les détails de l’annonce ont changé."
+        "unknownChange": "Les détails de l’annonce ont changé.",
+        "deliveryTermsChanged": "Conditions de livraison modifiées."
       },
       "values": {
         "onRequest": "Prix sur demande",
@@ -1061,7 +1057,229 @@
       "processing": "Cet objet est encore en cours de traitement. Son texte s’affiche en {{language}} jusqu’à ce que la traduction soit prête.",
       "unavailable": "Affiché en {{language}}, faute de traduction disponible pour cet objet."
     },
-    "watchlistToggle": "Liste de suivi"
+    "watchlistToggle": "Liste de suivi",
+    "shipping": {
+      "yourLocation": "votre lieu de recherche",
+      "checking": "Vérification de la livraison vers votre lieu de recherche",
+      "price": {
+        "from": "À partir de {{amount}}",
+        "external": "Calculé par le fournisseur",
+        "onRequest": "Prix sur demande",
+        "withBasis": "{{price}} {{basis}}",
+        "listedAt": "Indiqué : {{price}}",
+        "notStated": "Prix non indiqué",
+        "freeOfCharge": "Gratuit"
+      },
+      "basis": {
+        "PER_ITEM": "par objet",
+        "PER_LOT": "par lot",
+        "PER_SHIPMENT": "par envoi",
+        "PER_SELLER_ORDER": "par commande"
+      },
+      "scope": {
+        "ITEM": "par objet",
+        "LOT": "par lot",
+        "SHIPMENT": "par envoi",
+        "SELLER_ORDER": "par commande"
+      },
+      "features": {
+        "TRACKING": "Suivi",
+        "INSURED": "Assuré",
+        "WHITE_GLOVE": "Service gants blancs",
+        "INSTALLATION": "Installation",
+        "PACKING": "Emballage"
+      },
+      "components": {
+        "included": "Comprend {{list}}",
+        "notIncluded": "Hors {{list}}",
+        "TRANSPORT": "transport",
+        "PACKING": "emballage",
+        "INSURANCE": "assurance",
+        "HANDLING": "manutention",
+        "INSTALLATION": "installation",
+        "IMPORT_DUTY": "droits d’importation",
+        "TAX": "taxes"
+      },
+      "time": {
+        "units": {
+          "workingDays_one": "jour ouvré",
+          "workingDays_other": "jours ouvrés",
+          "hours_one": "heure",
+          "hours_other": "heures",
+          "days_one": "jour",
+          "days_other": "jours",
+          "weeks_one": "semaine",
+          "weeks_other": "semaines"
+        },
+        "single": "{{count}} {{unit}}",
+        "range": "{{min}}–{{max}} {{unit}}",
+        "withTrigger": "{{duration}} {{trigger}}",
+        "triggers": {
+          "ORDER": "après la commande",
+          "ORDER_CONFIRMATION": "après la confirmation de commande",
+          "PAYMENT": "après le paiement",
+          "DISPATCH": "après l’expédition",
+          "READY_FOR_COLLECTION": "après la mise à disposition"
+        },
+        "handling": "Expédition sous {{duration}}",
+        "transit": "{{duration}} d’acheminement",
+        "total": "{{duration}} au total"
+      },
+      "conditions": {
+        "threshold": "commande de plus de {{amount}} {{scope}}",
+        "quantity": "pour {{min}} à {{max}} objets",
+        "restricted": "uniquement pour certaines variantes",
+        "unsupported": "avec une condition que nous ne pouvons pas encore afficher",
+        "quantityExact_one": "pour exactement {{count}} objet",
+        "quantityExact_other": "pour exactement {{count}} objets"
+      },
+      "area": {
+        "anywhere": "Partout",
+        "domestic": "Dans le pays du fournisseur",
+        "postalExact": "{{country}}, code postal {{code}}",
+        "postalPrefix": "{{country}}, codes postaux commençant par {{prefix}}",
+        "postalRange": "{{country}}, codes postaux {{first}}–{{last}}",
+        "unreadable": "Une zone que nous ne pouvons pas encore afficher"
+      },
+      "inputs": {
+        "DESTINATION": "Dépend de la destination.",
+        "DESTINATION_COUNTRY": "Dépend du pays, que votre lieu de recherche n’indique pas.",
+        "DESTINATION_SUBDIVISION": "Dépend de la région, que votre lieu de recherche n’indique pas.",
+        "POSTAL_CODE": "Dépend du code postal, que votre lieu de recherche n’indique pas.",
+        "QUANTITY": "Dépend de la quantité commandée.",
+        "LOTS": "Dépend du nombre de lots achetés.",
+        "SHIPMENTS": "Dépend de la répartition de la commande en envois.",
+        "SELLER_ORDERS": "Dépend de vos autres commandes auprès du fournisseur.",
+        "VARIANT": "Dépend de la variante choisie."
+      },
+      "explanations": {
+        "QUALIFYING_AMOUNT_REQUIRED": "Dépend du montant dépensé {{scope}}, que nous ne connaissons pas pendant votre recherche.",
+        "INCOMPLETE_COVERAGE": "Le fournisseur indique des zones de livraison, mais votre lieu de recherche n’en fait pas partie et n’est pas exclu.",
+        "UNRESOLVED_TERMS": "Une partie des conditions du fournisseur ne peut pas être lue de façon fiable.",
+        "SHIPPING_UNDETERMINED": "Les conditions du fournisseur ne tranchent pas la livraison vers cette destination.",
+        "NOT_ASSERTED": "Le fournisseur n’a pas publié de conditions de livraison pour cette annonce."
+      },
+      "card": {
+        "offered": "Livraison proposée",
+        "onRequestPublic": "Livraison sur demande",
+        "delivers": "Livre chez vous",
+        "onRequest": "Livraison chez vous sur demande",
+        "notToYou": "Pas de livraison chez vous",
+        "notToYouCollection": "Pas de livraison chez vous · retrait possible",
+        "notDelivered": "Pas de livraison",
+        "notDeliveredCollection": "Retrait uniquement",
+        "collectionPossible": "Retrait possible",
+        "unclear": "Livraison chez vous incertaine",
+        "withPrice": "{{text}}, {{price}}",
+        "notToYouCollectionOnRequest": "Pas de livraison chez vous · retrait sur demande",
+        "notDeliveredCollectionOnRequest": "Pas de livraison · retrait sur demande",
+        "collectionOnRequest": "Retrait sur demande",
+        "short": {
+          "deliveryPrice": "Livraison {{price}}",
+          "deliveryFree": "Livraison gratuite",
+          "onRequest": "Sur demande",
+          "onRequestPrice": "Sur demande {{price}}",
+          "onRequestFree": "Sur demande, gratuite",
+          "unclear": "À préciser",
+          "from": "à partir de {{amount}}"
+        }
+      },
+      "summary": {
+        "label": "Livraison et retrait",
+        "delivery": "Livraison",
+        "collection": "Retrait",
+        "details": "Détails",
+        "notDelivered": "Pas de livraison",
+        "to": "Vers : {{place}}",
+        "onRequestTo": "Vers : {{place}}, sur demande",
+        "notTo": "Pas vers : {{place}}",
+        "unclearTo": "Vers : {{place}}, incertain",
+        "services_one": "{{count}} service",
+        "services_other": "{{count}} services",
+        "offered": "Proposée",
+        "onRequest": "Sur demande",
+        "dependsOnDestination": "Dépend de la destination",
+        "notStated": "Non indiqué",
+        "byAppointment": "Sur rendez-vous",
+        "contact": "À convenir avec le fournisseur",
+        "window": "Sous {{duration}}",
+        "notOffered": "Non proposé",
+        "collectionOffered": "Disponible",
+        "dependsOnOrder": "Dépend de la commande",
+        "unresolved": "Voir la page du fournisseur",
+        "unclear": "Incertain"
+      },
+      "section": {
+        "title": "Livraison et retrait"
+      },
+      "chip": {
+        "label": "Votre lieu de recherche",
+        "withPostalCode": "{{place}}, {{postalCode}}",
+        "change": "Modifier",
+        "changeLabel": "Modifier votre lieu de recherche"
+      },
+      "forYou": {
+        "label": "Pour votre lieu de recherche",
+        "signedOut": "Connectez-vous et choisissez un lieu de recherche pour savoir si ce fournisseur livre chez vous, et à quel prix.",
+        "signIn": "Se connecter",
+        "noLocation": "Choisissez l’une de vos adresses enregistrées comme lieu de recherche pour savoir si ce fournisseur y livre. Nous ne communiquons jamais l’adresse au fournisseur.",
+        "chooseLocation": "Choisir un lieu de recherche",
+        "unavailable": "Nous n’avons pas pu vérifier la livraison vers votre lieu de recherche. Les conditions du fournisseur figurent ci-dessous.",
+        "delivers": "Livre vers : {{place}}",
+        "onRequest": "Livraison vers {{place}} sur demande",
+        "notDelivered": "Pas de livraison vers {{place}}",
+        "unclear": "Livraison vers {{place}} incertaine",
+        "confirmationReason": "Le fournisseur confirme chaque livraison avant la vente.",
+        "askProvider": "Renseignez-vous auprès du fournisseur avant d’acheter.",
+        "optionsLabel": "Options de livraison pour votre lieu de recherche",
+        "confirmedByProvider": "Confirmé par le fournisseur",
+        "collection": "Retrait : {{collection}}",
+        "attribution": "La correspondance des zones utilise des données de <providerLink>{{provider}}</providerLink>",
+        "noTerms": "Le fournisseur n’a publié aucune condition de livraison pour cette annonce : nous ne pouvons donc pas vérifier la livraison vers votre lieu de recherche. Renseignez-vous auprès du fournisseur avant d’acheter.",
+        "charge": "Frais pour cette annonce : {{price}}"
+      },
+      "terms": {
+        "title": "Conditions du fournisseur",
+        "caption": "Zones et prix de livraison annoncés",
+        "columns": {
+          "area": "Zone",
+          "service": "Service",
+          "times": "Délais",
+          "price": "Prix"
+        },
+        "noService": "Aucun service indiqué",
+        "timesNotStated": "Non indiqué",
+        "subjectToConfirmation": "Sous réserve de confirmation du fournisseur",
+        "notOffered": "Non proposé",
+        "condition": "Condition : {{condition}}",
+        "complete": "Liste complète : le fournisseur livre uniquement dans ces zones.",
+        "partial": "Le fournisseur n’indique que ces zones. La livraison ailleurs n’est pas indiquée.",
+        "except": "Sauf : {{areas}}.",
+        "noTerms": "Aucune condition de livraison publiée pour cette annonce.",
+        "prohibited": "Le fournisseur n’expédie pas cet objet.",
+        "unsupported": "Une partie de ces conditions a une forme que nous ne pouvons pas encore afficher. Consultez la page du fournisseur.",
+        "collectionLabel": "Retrait",
+        "collectionNotStated": "Non indiqué.",
+        "collectionNotOffered": "Non proposé.",
+        "collectionOnRequest": "Sur demande.",
+        "byAppointment": "Sur rendez-vous.",
+        "contact": "À convenir avec le fournisseur.",
+        "window": "Sous {{duration}}.",
+        "dependency": {
+          "INDEPENDENT": "Proposé indépendamment de la livraison.",
+          "SHIPPING": "Suit les conditions de livraison."
+        },
+        "placeOnArrangement": "Le fournisseur vous indique le lieu lorsque vous convenez du retrait.",
+        "allConditionsFor": "S’applique à toutes les conditions de livraison : {{conditions}}."
+      },
+      "footer": {
+        "converted": "Prix convertis en {{currency}} au taux du {{date}} ; le fournisseur facture dans sa propre devise.",
+        "disclaimer": "Chaque prix est le tarif annoncé par le fournisseur par objet, lot ou envoi, et non le total que vous payez. Vérifiez les frais et la livraison sur la page du fournisseur avant d’acheter."
+      },
+      "disclosure": {
+        "converted": "Les frais de livraison en {{currency}} sont convertis aux taux de change du {{date}}."
+      }
+    }
   },
   "listingAvailability": {
     "available": "Disponible",
@@ -6439,7 +6657,7 @@
   "geography": {
     "attribution": "Données de localisation : <providerLink>{{provider}}</providerLink>",
     "disclosure": {
-      "privateAddress": "Les adresses enregistrées sont privées et réservées à votre compte. Nous les utilisons pour afficher des distances et des résultats régionaux, et non pour vérifier votre domicile ou la possibilité de livrer des objets. Pendant la saisie, nous transmettons votre texte à Amazon Location Service afin de proposer des adresses correspondantes ; nous n’enregistrons pas les suggestions. Après l’enregistrement, nous localisons l’adresse avec Amazon Location Service. En l’absence de correspondance univoque, l’adresse reste utilisable sans point précis.",
+      "privateAddress": "Les adresses enregistrées sont privées et réservées à votre compte. Nous les utilisons pour afficher des distances et des résultats régionaux et, si vous en choisissez une comme lieu de recherche, pour la comparer aux conditions de livraison publiées par les fournisseurs. Nous ne les utilisons pas pour vérifier votre domicile, et les fournisseurs ne connaissent jamais votre adresse. Pendant la saisie, nous transmettons votre texte à Amazon Location Service afin de proposer des adresses correspondantes ; nous n’enregistrons pas les suggestions. Après l’enregistrement, nous localisons l’adresse avec Amazon Location Service. En l’absence de correspondance univoque, l’adresse reste utilisable sans point précis.",
       "savedOrigin": "En enregistrant cette recherche, nous conservons une copie privée de son lieu de recherche. Les modifications ultérieures de vos adresses ne le déplacent pas. Modifiez ou supprimez la recherche enregistrée pour le retirer.",
       "browserLocation": "Votre navigateur vous demandera si vous souhaitez partager votre position actuelle. Nous l’utilisons uniquement pour cette recherche et ne l’enregistrons que si vous enregistrez la recherche.",
       "publicPartyLocation": "Les sites actifs sont publics : le point géographique exact, le pays et la région peuvent apparaître dans les résultats de recherche et être utilisés pour les recherches par rayon. L’adresse complète, les justificatifs et les données de gestion ne sont visibles que par les personnes autorisées. Retirez un site pour le supprimer des résultats publics ; la mise à jour peut prendre un court délai.",

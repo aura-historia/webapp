@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Bookmark, MapPin } from "lucide-react";
+import { ArrowUpRight, Bookmark } from "lucide-react";
 import { memo, useCallback, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.tsx";
@@ -16,12 +16,7 @@ import { useWatchlistNotificationMutation } from "@/features/watchlist/api/useWa
 import { outboundLinkRel } from "@/lib/ui/outboundLinkRel.ts";
 import { cn } from "@/lib/utils.ts";
 import { ToggleBellIcon } from "@/components/common/ToggleBellIcon.tsx";
-import type { ListingGeography } from "@/data/internal/geography/ListingGeography.ts";
-import { useSubdivisionNames } from "@/features/geography/hooks/useSubdivisionNames.ts";
-import {
-    formatCountryName,
-    formatEvidenceDistance,
-} from "@/features/geography/lib/formatGeography.ts";
+import { ListingCardFactsLine } from "@/features/search/products/components/results/ListingCardFactsLine.tsx";
 import { StatusDot, type StatusTone } from "@/components/ui/status-mark.tsx";
 
 const IMAGE_BUTTON_CLASS = cn(
@@ -53,67 +48,6 @@ function statusTone(product: ProductListing): ResultStatusTone {
     if (product.lifecycle === "WITHDRAWN" || GONE.includes(product.availability)) return "gone";
     if (RESERVED.includes(product.availability)) return "reserved";
     return "available";
-}
-
-/**
- * Where the provider is recorded and, in a distance search, how far that is (board "Search ·
- * Location in results"). It shows only what the search returned; a listing without geography gets
- * no line. It never claims where the object itself is.
- */
-function ListingLocationLine({
-    geography,
-    distanceUnit,
-}: {
-    readonly geography: ListingGeography;
-    readonly distanceUnit?: "KILOMETERS" | "MILES";
-}) {
-    const { t, i18n } = useTranslation();
-    const { formatSubdivisionName } = useSubdivisionNames(geography.subdivision !== undefined);
-    const country = geography.country && formatCountryName(geography.country, i18n.language);
-    const region = geography.subdivision && formatSubdivisionName(geography.subdivision);
-    const place = [region, country].filter(Boolean).join(", ");
-    const evidence =
-        geography.distanceKm !== undefined
-            ? formatEvidenceDistance(
-                  geography.distanceKm,
-                  geography.position?.precision,
-                  distanceUnit ?? "KILOMETERS",
-                  i18n.language,
-              )
-            : undefined;
-    const distance =
-        evidence &&
-        (evidence.approximate
-            ? t("search.location.card.approximate", { distance: evidence.text })
-            : evidence.text);
-    if (!place && !distance) return null;
-
-    let label = t("search.location.card.placeLabel", { place });
-    if (distance) {
-        label = place
-            ? t("search.location.card.distanceLabel", { distance, place })
-            : t("search.location.card.distanceOnlyLabel", { distance });
-    }
-
-    return (
-        <p className="flex min-w-0 items-center gap-1.5 text-meta text-ink-secondary">
-            <MapPin
-                aria-hidden="true"
-                className="size-[13px] shrink-0 text-ink-muted"
-                strokeWidth={1.8}
-            />
-            <span className="sr-only">{label}</span>
-            <span aria-hidden="true" className="flex min-w-0 items-center gap-1.5">
-                {distance && (
-                    <strong className="shrink-0 font-medium text-ink tabular-nums">
-                        {distance}
-                    </strong>
-                )}
-                {distance && place && <span className="text-ink-muted">·</span>}
-                {place && <span className="truncate">{place}</span>}
-            </span>
-        </p>
-    );
 }
 
 function SearchResultCardComponent({
@@ -157,7 +91,8 @@ function SearchResultCardComponent({
     }, [unseenNotificationIds, markSeen.mutate]);
 
     return (
-        <article className="@container flex h-full min-w-0 flex-col gap-3 text-ink">
+        // `data-result-card` lets a grid marked `data-result-card-grid` line up its cards' rows (styles.css).
+        <article data-result-card className="flex h-full min-w-0 flex-col gap-3 text-ink">
             <div
                 className={cn(
                     "relative aspect-square overflow-hidden rounded-md bg-image-ground",
@@ -235,7 +170,7 @@ function SearchResultCardComponent({
                 </div>
             </div>
 
-            <div className="flex min-w-0 flex-col gap-1.5">
+            <div data-result-card-body className="flex min-w-0 flex-col gap-1.5">
                 <div className="flex min-w-0 items-center gap-2">
                     <Link
                         to="/$lng/shops/$shopSlugId"
@@ -256,6 +191,7 @@ function SearchResultCardComponent({
                     onClick={handleProductClick}
                     className={cn("group rounded-xs", "focus-ring")}
                 >
+                    {/* In a result grid the title's row is as tall as the longest title beside it. */}
                     <h3
                         id={titleId}
                         className="line-clamp-2 font-serif text-object-title-sm font-normal group-hover:underline group-hover:underline-offset-3"
@@ -263,29 +199,26 @@ function SearchResultCardComponent({
                         {title}
                     </h3>
                 </ProductListingLink>
-                {product.geography && (
-                    <ListingLocationLine
-                        geography={product.geography}
-                        distanceUnit={distanceUnit}
-                    />
-                )}
-                <div className="mt-0.5 flex flex-col-reverse items-start gap-1 @min-[13rem]:flex-row @min-[13rem]:flex-wrap @min-[13rem]:items-baseline @min-[13rem]:justify-between @min-[13rem]:gap-2.5">
-                    <span
-                        className={cn(
-                            "inline-flex items-center gap-1.5 text-meta",
-                            tone === "gone" ? "text-ink-muted" : "text-ink-secondary",
+                {/* The facts line keeps its space when empty, beside the price on the right. */}
+                {/* The container for the price size: not the card, since a container cannot be a subgrid. */}
+                <div className="@container mt-0.5 flex min-h-[1.4em] items-center gap-2.5 text-meta">
+                    <div className="min-w-0 flex-1">
+                        {!isWithdrawn && (
+                            <ListingCardFactsLine
+                                geography={product.geography}
+                                distanceUnit={distanceUnit}
+                                shipping={product.shipping}
+                                personalShipping={product.userState?.shipping}
+                            />
                         )}
-                    >
-                        <StatusDot tone={STATUS_DOT[tone]} size="sm" />
-                        {t(getListingStatusLabelKey(product.availability, product.lifecycle))}
-                    </span>
-                    <span className="flex flex-col items-start @min-[13rem]:items-end">
+                    </div>
+                    <span className="flex shrink-0 flex-col items-end">
                         {/* A range may wrap after its dash rather than overflow a narrow card. */}
                         <strong
                             className={cn(
                                 "text-body-sm font-semibold @min-[13rem]:text-price",
                                 product.price?.type === "RANGE"
-                                    ? "text-balance @min-[13rem]:text-right"
+                                    ? "max-w-[12ch] text-right text-balance"
                                     : "whitespace-nowrap",
                             )}
                         >
@@ -300,24 +233,27 @@ function SearchResultCardComponent({
                 </div>
             </div>
 
-            <div className="mt-auto flex border-t border-line-subtle">
-                <ProductListingLink
-                    productListingTitleSlugId={product.productListingTitleSlugId}
-                    onClick={handleProductClick}
+            {/* Availability on the card's bottom edge, level across a row; the title and image
+                open the listing, so there is no separate Details link. */}
+            <div className="mt-auto flex min-h-11 items-center gap-2.5 border-t border-line-subtle">
+                <span
                     className={cn(
-                        "hidden min-h-11 flex-1 items-center text-meta font-medium hover:text-brass-ink @min-[13rem]:inline-flex",
-                        "focus-ring",
+                        "inline-flex min-w-0 flex-1 items-center gap-1.5 text-meta",
+                        tone === "gone" ? "text-ink-muted" : "text-ink-secondary",
                     )}
                 >
-                    {t("product.details")}
-                </ProductListingLink>
+                    <StatusDot tone={STATUS_DOT[tone]} size="sm" />
+                    <span className="truncate">
+                        {t(getListingStatusLabelKey(product.availability, product.lifecycle))}
+                    </span>
+                </span>
                 {!isWithdrawn && merchantUrl ? (
                     <a
                         href={merchantUrl}
                         target="_blank"
                         rel={outboundLinkRel(product.viewLink?.affiliate ?? false)}
                         className={cn(
-                            "inline-flex min-h-11 flex-1 items-center gap-1.5 text-meta font-medium hover:text-brass-ink @min-[13rem]:flex-none @min-[13rem]:justify-end",
+                            "inline-flex min-h-11 shrink-0 items-center gap-1.5 text-meta font-medium hover:text-brass-ink",
                             "focus-ring",
                         )}
                     >
@@ -327,7 +263,7 @@ function SearchResultCardComponent({
                 ) : (
                     <span
                         aria-disabled="true"
-                        className="inline-flex min-h-11 flex-1 items-center gap-1.5 text-meta font-medium text-ink-muted opacity-35 @min-[13rem]:flex-none @min-[13rem]:justify-end"
+                        className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-meta font-medium text-ink-muted opacity-35"
                     >
                         {t("product.toMerchant")}
                         <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
