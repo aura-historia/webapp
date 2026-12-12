@@ -3180,7 +3180,7 @@
     "quotaReached": "Hai raggiunto il numero massimo di filtri di ricerca. Effettua l'upgrade del tuo abbonamento per aggiungerne altri.",
     "saveDialog": {
       "title": "Salva ricerca",
-      "nameLabel": "Nome",
+      "filterNameLabel": "Nome del filtro di ricerca",
       "namePlaceholder": "es. Mater Dolorosa dipinto barocco",
       "queryLabel_one": "Query di ricerca",
       "queryLabel_other": "Query di ricerca",

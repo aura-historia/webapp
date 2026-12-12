@@ -74,6 +74,15 @@ describe("SearchFilterStep", () => {
         expect(name).toHaveValue("Bronzen");
     });
 
+    it("keeps password managers from filling the filter name (#1492)", async () => {
+        await renderStep();
+        const name = screen.getByRole("textbox", { name: "Name des Suchauftrags" });
+        expect(name).toHaveAttribute("name", "searchFilterName");
+        expect(name).toHaveAttribute("autocomplete", "off");
+        expect(name).toHaveAttribute("data-1p-ignore");
+        expect(name).toHaveAttribute("data-lpignore", "true");
+    });
+
     it("asks for a search term before saving", async () => {
         const user = userEvent.setup();
         await renderStep();

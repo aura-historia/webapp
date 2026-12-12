@@ -52,7 +52,14 @@ export function SearchFilterSummary({
 
     const rows: Row[] = [
         ...(showName
-            ? [{ id: "name", label: t("searchFilter.saveDialog.nameLabel"), value: name, step: 1 }]
+            ? [
+                  {
+                      id: "name",
+                      label: t("searchFilter.saveDialog.filterNameLabel"),
+                      value: name,
+                      step: 1,
+                  },
+              ]
             : []),
         {
             id: "terms",

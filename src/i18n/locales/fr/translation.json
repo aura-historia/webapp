@@ -3180,7 +3180,7 @@
     "quotaReached": "Vous avez atteint le nombre maximum de filtres de recherche. Mettez à niveau votre abonnement pour en ajouter davantage.",
     "saveDialog": {
       "title": "Enregistrer la recherche",
-      "nameLabel": "Nom",
+      "filterNameLabel": "Nom du filtre de recherche",
       "namePlaceholder": "ex. Peinture baroque Mater Dolorosa",
       "queryLabel_one": "Requête de recherche",
       "queryLabel_other": "Requêtes de recherche",

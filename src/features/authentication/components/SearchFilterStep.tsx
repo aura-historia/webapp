@@ -28,6 +28,7 @@ import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferen
 import { useCreateUserSearchFilter } from "@/features/saved-searches/api/useCreateUserSearchFilter.ts";
 import { CreateSearchFilterWizard } from "@/features/saved-searches/components/CreateSearchFilterWizard.tsx";
 import { SearchFilterPreviewResults } from "@/features/saved-searches/components/SearchFilterPreviewResults.tsx";
+import { SEARCH_FILTER_NAME_INPUT_PROPS } from "@/features/saved-searches/lib/searchFilterNameInput.ts";
 
 const HINT_CLASS = "text-meta text-ink-muted";
 const MIN_TERM_LENGTH = 3;
@@ -175,7 +176,7 @@ export function SearchFilterStep({ onDone }: SearchFilterStepProps) {
                         render={({ field }) => (
                             <FormItem className="gap-2">
                                 <FormLabel className={FIELD_LABEL_CLASS}>
-                                    {t("searchFilter.saveDialog.nameLabel")}
+                                    {t("searchFilter.saveDialog.filterNameLabel")}
                                 </FormLabel>
                                 <FormControl>
                                     <Input
@@ -184,6 +185,7 @@ export function SearchFilterStep({ onDone }: SearchFilterStepProps) {
                                             setNameEdited(true);
                                             field.onChange(event);
                                         }}
+                                        {...SEARCH_FILTER_NAME_INPUT_PROPS}
                                         type="text"
                                         maxLength={255}
                                         disabled={isPending}
