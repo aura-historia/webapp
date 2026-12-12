@@ -55,6 +55,39 @@ vi.mock("@/features/saved-searches/components/SearchFilterLocationStep.tsx", () 
         <div data-testid="location-step" data-disabled={disabled ? "true" : undefined} />
     ),
 }));
+vi.mock("@/features/saved-searches/components/SearchFilterShippingSection.tsx", () => ({
+    SearchFilterShippingSection: ({
+        value,
+        unsupported,
+        disabled,
+        problem,
+        onChange,
+    }: {
+        value?: { country?: string };
+        unsupported: boolean;
+        disabled?: boolean;
+        problem?: string;
+        onChange: (next: unknown, destination: unknown) => void;
+    }) => (
+        <div
+            data-testid="shipping-section"
+            data-country={value?.country}
+            data-unsupported={unsupported ? "true" : undefined}
+            data-disabled={disabled ? "true" : undefined}
+        >
+            {problem}
+            <button type="button" onClick={() => onChange(SHIPPING_DE, HOME_DESTINATION)}>
+                Use home
+            </button>
+            <button type="button" onClick={() => onChange(SHIPPING_DE, undefined)}>
+                Choose Germany
+            </button>
+            <button type="button" onClick={() => onChange(undefined, undefined)}>
+                Reset delivery
+            </button>
+        </div>
+    ),
+}));
 vi.mock("@/features/search/products/hooks/useSearchOrigin.ts", () => ({
     useSearchOrigin: () => ({ status: "none" }),
 }));
@@ -76,6 +109,27 @@ vi.mock("@/features/search/products/components/filters/DateSpanFilter.tsx", () =
     UpdateDateSpanFilter: () => <div data-testid="update-date-filter" />,
 }));
 
+const SHIPPING_DE = vi.hoisted(() => ({
+    country: "DE",
+    referenceRelease: "iso3166-test",
+    interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1",
+    maximumPerItem: { amount: 4000, currency: "EUR" },
+}));
+const HOME_DESTINATION = vi.hoisted(() => ({
+    key: "address:a1",
+    label: "Home",
+    country: "DE",
+    searchLocation: true,
+    acceptance: { kind: "ADDRESS", addressId: "a1" },
+}));
+const SOURCE_SHIPPING = {
+    country: "FR",
+    referenceRelease: "iso3166-test",
+    interpretation: "WHOLE_COUNTRY_PER_ITEM_V1",
+    service: "EXPRESS",
+    maximumPerItem: { amount: 4000, currency: "EUR" },
+} as unknown as NonNullable<UserSearchFilter["shipping"]>;
+
 const mockFilter: UserSearchFilter = {
     userId: "user-1",
     id: "filter-1",
@@ -87,7 +141,7 @@ const mockFilter: UserSearchFilter = {
     updated: new Date("2024-03-01"),
 };
 
-const TOTAL_STEPS = 6;
+const TOTAL_STEPS = 7;
 
 async function navigateToConfirmStep(user: ReturnType<typeof userEvent.setup>) {
     for (let i = 1; i < TOTAL_STEPS; i++) {
@@ -206,7 +260,7 @@ describe("CreateSearchFilterWizard", () => {
                     <CreateSearchFilterWizard open onOpenChange={vi.fn()} mode="create" />,
                 ),
             );
-            expect(screen.getAllByText(/Schritt 1 von 6/).length).toBeGreaterThan(0);
+            expect(screen.getAllByText(/Schritt 1 von 7/).length).toBeGreaterThan(0);
             expect(
                 screen.getByRole("heading", { level: 3, name: "Suchbegriff & Name" }),
             ).toBeInTheDocument();
@@ -217,7 +271,7 @@ describe("CreateSearchFilterWizard", () => {
             ).toBeInTheDocument();
         });
 
-        it("renders a stepper with all six steps, marking the current one", async () => {
+        it("renders a stepper with all seven steps, marking the current one", async () => {
             await act(() =>
                 renderWithRouter(
                     <CreateSearchFilterWizard open onOpenChange={vi.fn()} mode="create" />,
@@ -225,11 +279,12 @@ describe("CreateSearchFilterWizard", () => {
             );
             const stepper = screen.getByRole("list", { name: "Schritte" });
             const steps = within(stepper).getAllByRole("button");
-            expect(steps).toHaveLength(6);
+            expect(steps).toHaveLength(7);
             expect(steps[0]).toHaveAttribute("aria-current", "step");
             expect(steps[0]).toHaveTextContent("Suchbegriff & Name");
             expect(steps[2]).toHaveTextContent("Standort");
-            expect(steps[5]).toHaveTextContent("Zusammenfassung");
+            expect(steps[3]).toHaveTextContent("Lieferung & Abholung");
+            expect(steps[6]).toHaveTextContent("Zusammenfassung");
         });
 
         it("reports the progress of the current step", async () => {
@@ -265,7 +320,7 @@ describe("CreateSearchFilterWizard", () => {
             const stepper = screen.getByRole("list", { name: "Schritte" });
             await user.click(within(stepper).getByRole("button", { name: /Zusammenfassung/ }));
             expect(screen.getByTestId("confirm-step")).toBeInTheDocument();
-            expect(within(stepper).getAllByRole("button")[5]).toHaveAttribute(
+            expect(within(stepper).getAllByRole("button")[6]).toHaveAttribute(
                 "aria-current",
                 "step",
             );
@@ -433,7 +488,7 @@ describe("CreateSearchFilterWizard", () => {
                 ),
             );
 
-            expect(screen.getAllByText(/Schritt 2 von 6/).length).toBeGreaterThan(0);
+            expect(screen.getAllByText(/Schritt 2 von 7/).length).toBeGreaterThan(0);
             for (let step = 2; step < TOTAL_STEPS; step++) {
                 await user.click(screen.getByRole("button", { name: /^Weiter$/i }));
             }
@@ -736,7 +791,7 @@ describe("CreateSearchFilterWizard", () => {
             await user.click(screen.getByRole("button", { name: /^Weiter$/i }));
             await user.click(screen.getByRole("button", { name: /^Weiter$/i }));
             expect(screen.getByTestId("location-step")).toBeInTheDocument();
-            expect(screen.getAllByText(/Schritt 3 von 6/).length).toBeGreaterThan(0);
+            expect(screen.getAllByText(/Schritt 3 von 7/).length).toBeGreaterThan(0);
         });
 
         it("keeps the Location step usable on Pro", async () => {
@@ -797,6 +852,196 @@ describe("CreateSearchFilterWizard", () => {
                 const [data] = mockCreateMutate.mock.calls[0];
                 expect(data).not.toHaveProperty("geography");
             });
+        });
+    });
+
+    describe("delivery & pick-up", () => {
+        const filterWithShipping: UserSearchFilter = { ...mockFilter, shipping: SOURCE_SHIPPING };
+
+        it("shows the delivery group on its own fourth step, after Location", async () => {
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard
+                        open
+                        onOpenChange={vi.fn()}
+                        mode="edit"
+                        filter={filterWithShipping}
+                        initialStep={4}
+                    />,
+                ),
+            );
+            expect(screen.getByTestId("shipping-section")).toHaveAttribute("data-country", "FR");
+            expect(screen.getAllByText(/Schritt 4 von 7/).length).toBeGreaterThan(0);
+            expect(
+                screen.getByRole("heading", { level: 3, name: "Lieferung & Abholung" }),
+            ).toBeInTheDocument();
+            expect(screen.queryByTestId("location-step")).toBeNull();
+        });
+
+        it("leaves the saved predicate out of an edit that does not change it", async () => {
+            const user = userEvent.setup();
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard
+                        open
+                        onOpenChange={vi.fn()}
+                        mode="edit"
+                        filter={filterWithShipping}
+                    />,
+                ),
+            );
+            await user.click(screen.getByRole("button", { name: /Speichern/i }));
+            const [{ patch }] = mockUpdateMutate.mock.calls[0];
+            expect(patch).not.toHaveProperty("shipping");
+            expect(patch).not.toHaveProperty("acceptShippingDestination");
+        });
+
+        it("clears the whole predicate with null when reset on edit", async () => {
+            const user = userEvent.setup();
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard
+                        open
+                        onOpenChange={vi.fn()}
+                        mode="edit"
+                        filter={filterWithShipping}
+                        initialStep={4}
+                    />,
+                ),
+            );
+            await user.click(screen.getByRole("button", { name: "Reset delivery" }));
+            await user.click(screen.getByRole("button", { name: /Speichern/i }));
+            const [{ patch }] = mockUpdateMutate.mock.calls[0];
+            expect(patch.shipping).toBeNull();
+        });
+
+        it("sends the authored country with the chosen address as acceptance", async () => {
+            const user = userEvent.setup();
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard
+                        open
+                        onOpenChange={vi.fn()}
+                        mode="create"
+                        initialValues={{ name: "Kommoden", queryTerms: ["Kommode"] }}
+                        initialStep={4}
+                    />,
+                ),
+            );
+            await user.click(screen.getByRole("button", { name: "Use home" }));
+            await user.click(screen.getByRole("button", { name: /Speichern/i }));
+            const [data] = mockCreateMutate.mock.calls[0];
+            expect(data.shipping).toEqual(SHIPPING_DE);
+            expect(data.acceptShippingDestination).toEqual({ kind: "ADDRESS", addressId: "a1" });
+        });
+
+        it("sends a directly chosen country without acceptance", async () => {
+            const user = userEvent.setup();
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard
+                        open
+                        onOpenChange={vi.fn()}
+                        mode="create"
+                        initialValues={{ name: "Kommoden", queryTerms: ["Kommode"] }}
+                        initialStep={4}
+                    />,
+                ),
+            );
+            await user.click(screen.getByRole("button", { name: "Choose Germany" }));
+            await user.click(screen.getByRole("button", { name: /Speichern/i }));
+            const [data] = mockCreateMutate.mock.calls[0];
+            expect(data.shipping).toEqual(SHIPPING_DE);
+            expect(data).not.toHaveProperty("acceptShippingDestination");
+        });
+
+        it("clears the country so the address is picked again when the backend rejects it", async () => {
+            const user = userEvent.setup();
+            const { ApiProblemError } = await import("@/lib/api/requestError.ts");
+            mockCreateMutate.mockImplementationOnce(
+                (_data: unknown, opts: { onError: (error: Error) => void }) =>
+                    opts.onError(new ApiProblemError("Ungültig", 400, "BAD_BODY_VALUE")),
+            );
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard
+                        open
+                        onOpenChange={vi.fn()}
+                        mode="create"
+                        initialValues={{ name: "Kommoden", queryTerms: ["Kommode"] }}
+                        initialStep={4}
+                    />,
+                ),
+            );
+            await user.click(screen.getByRole("button", { name: "Use home" }));
+            await user.click(screen.getByRole("button", { name: /Speichern/i }));
+            const message =
+                "Ihre Adresse konnte nicht bestätigt werden. Wählen Sie die Adresse erneut.";
+            expect(mockToast.error).toHaveBeenCalledWith(message);
+            expect(screen.getByTestId("shipping-section")).toHaveTextContent(message);
+            expect(screen.getByTestId("shipping-section")).not.toHaveAttribute("data-country");
+
+            // Nothing unconfirmed is saved: without a new choice the filter has no delivery country.
+            await user.click(screen.getByRole("button", { name: /Speichern/i }));
+            const [data] = mockCreateMutate.mock.calls[1];
+            expect(data).not.toHaveProperty("shipping");
+            expect(data).not.toHaveProperty("acceptShippingDestination");
+        });
+
+        it("keeps an unreadable predicate as saved and offers to remove it", async () => {
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard
+                        open
+                        onOpenChange={vi.fn()}
+                        mode="edit"
+                        filter={{ ...mockFilter, shipping: "UNSUPPORTED" }}
+                        initialStep={4}
+                    />,
+                ),
+            );
+            expect(screen.getByTestId("shipping-section")).toHaveAttribute(
+                "data-unsupported",
+                "true",
+            );
+        });
+
+        it("copies a saved predicate into a duplicate", async () => {
+            const user = userEvent.setup();
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard
+                        open
+                        onOpenChange={vi.fn()}
+                        mode="duplicate"
+                        filter={filterWithShipping}
+                    />,
+                ),
+            );
+            await user.click(screen.getByRole("button", { name: /Speichern/i }));
+            const [data] = mockCreateMutate.mock.calls[0];
+            expect(data.shipping).toEqual(SOURCE_SHIPPING);
+            expect(data).not.toHaveProperty("acceptShippingDestination");
+        });
+
+        it("locks the step and sends nothing on the Free plan", async () => {
+            mockSubscription.current = "free";
+            const user = userEvent.setup();
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard
+                        open
+                        onOpenChange={vi.fn()}
+                        mode="duplicate"
+                        filter={filterWithShipping}
+                        initialStep={4}
+                    />,
+                ),
+            );
+            expect(screen.getByTestId("shipping-section")).toHaveAttribute("data-disabled", "true");
+            await user.click(screen.getByRole("button", { name: /Speichern/i }));
+            const [data] = mockCreateMutate.mock.calls[0];
+            expect(data).not.toHaveProperty("shipping");
         });
     });
 
@@ -913,7 +1158,7 @@ describe("CreateSearchFilterWizard", () => {
                 fireEvent.submit(form as HTMLFormElement);
             });
 
-            expect((await screen.findAllByText(/Schritt 2 von 6/)).length).toBeGreaterThan(0);
+            expect((await screen.findAllByText(/Schritt 2 von 7/)).length).toBeGreaterThan(0);
         });
 
         it("does not save when Enter activates an interactive preview control", async () => {

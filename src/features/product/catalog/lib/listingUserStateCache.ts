@@ -1,5 +1,6 @@
 import type { QueryClient, QueryKey } from "@tanstack/react-query";
 import { productListingQueryKeys } from "@/data/internal/product/ProductListingQueryKeys.ts";
+import type { ShippingMatchValuation } from "@/data/internal/shipping/ShippingSearch.ts";
 import { cancelRefetches } from "@/lib/query/cancelRefetches.ts";
 
 /**
@@ -19,6 +20,7 @@ export type ListingUserStateShape = {
         readonly userSearchFilterId?: string;
         readonly userSearchFilterName?: string;
         readonly matchFeedback?: boolean;
+        readonly shippingMatchValuation?: ShippingMatchValuation;
     };
 };
 
@@ -220,13 +222,20 @@ function forSearchFilter(
     };
 }
 
+/**
+ * The match's new feedback. The match's shipping valuation is immutable: the feedback response's
+ * copy fills it in when the cached listing lacks it, and nothing ever removes or replaces it.
+ */
 export function withSearchFilterMatchFeedback(
     userSearchFilterId: string,
     matchFeedback: boolean | undefined,
+    shippingMatchValuation?: ShippingMatchValuation,
 ): ListingUserStateUpdate {
     return forSearchFilter(userSearchFilterId, (searchFilter) => {
         const { matchFeedback: _previous, ...rest } = searchFilter;
-        return matchFeedback === undefined ? rest : { ...rest, matchFeedback };
+        const valuation = rest.shippingMatchValuation ?? shippingMatchValuation;
+        const kept = valuation ? { ...rest, shippingMatchValuation: valuation } : rest;
+        return matchFeedback === undefined ? kept : { ...kept, matchFeedback };
     });
 }
 

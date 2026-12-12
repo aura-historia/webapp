@@ -69,6 +69,7 @@ export function SearchFilterCard({
     const [deleteOpen, setDeleteOpen] = useState(false);
     const criteria = useSearchFilterCriteria(filter.search, filter.search.availability, {
         geography: filter.geography,
+        shipping: filter.shipping,
     });
     const terms = getQueryTerms(filter.search);
 

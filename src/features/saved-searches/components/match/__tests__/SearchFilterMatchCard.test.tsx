@@ -91,4 +91,76 @@ describe("SearchFilterMatchCard", () => {
             "undefined",
         );
     });
+
+    describe("shipping match evidence", () => {
+        const valuation = {
+            interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1" as const,
+            fxRateId: "fx-1",
+            capturedAt: new Date("2026-03-03T14:20:00Z"),
+            maximumPerItem: { amount: 4000, currency: "EUR" as const },
+        };
+
+        it("states the maximum and the UTC capture time the match was decided on", async () => {
+            await act(() => {
+                renderWithQueryClient(
+                    <SearchFilterMatchCard
+                        product={{
+                            ...baseProduct,
+                            userState: {
+                                searchFilter: {
+                                    matched: true,
+                                    userSearchFilterId: "f-1",
+                                    shippingMatchValuation: valuation,
+                                },
+                            },
+                        }}
+                        filterId="f-1"
+                    />,
+                );
+            });
+            const evidence = screen.getByText(/Lieferung bis/);
+            expect(evidence).toHaveTextContent("40,00");
+            expect(evidence).toHaveTextContent("14:20 UTC");
+            // Between the card and the relevance row.
+            expect(screen.getByTestId("search-result-card").nextElementSibling).toBe(evidence);
+        });
+
+        it("shows nothing for a match without a valuation", async () => {
+            await act(() => {
+                renderWithQueryClient(
+                    <SearchFilterMatchCard
+                        product={{
+                            ...baseProduct,
+                            userState: {
+                                searchFilter: { matched: true, userSearchFilterId: "f-1" },
+                            },
+                        }}
+                        filterId="f-1"
+                    />,
+                );
+            });
+            expect(screen.queryByText(/Lieferung bis/)).toBeNull();
+        });
+
+        it("ignores a valuation of another filter's match", async () => {
+            await act(() => {
+                renderWithQueryClient(
+                    <SearchFilterMatchCard
+                        product={{
+                            ...baseProduct,
+                            userState: {
+                                searchFilter: {
+                                    matched: true,
+                                    userSearchFilterId: "f-2",
+                                    shippingMatchValuation: valuation,
+                                },
+                            },
+                        }}
+                        filterId="f-1"
+                    />,
+                );
+            });
+            expect(screen.queryByText(/Lieferung bis/)).toBeNull();
+        });
+    });
 });

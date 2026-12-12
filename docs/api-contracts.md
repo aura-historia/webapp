@@ -1389,9 +1389,21 @@ promises.
   anonymous collection, `b3f172c8` anonymous detail, `fd4795e3` personalized collection, `ae844db7`
   personalized detail). Biome skips the directory (`biome.json`) so they stay byte-identical;
   replace them with the capture when the backend changes them.
-- **Known gap:** the saved-search wizard neither shows nor edits a stored shipping predicate.
-  Editing keeps it (patches omit it), but duplicating a filter does not copy it until the
-  saved-search shipping slice adds the control.
+- **Saved searches** (#1121). The wizard's own Delivery & pick-up step (step 4) edits the predicate with the
+  search page's controls (`ShippingFilterFields`); `resolveShippingChange`
+  (`saved-searches/lib/savedSearchShipping.ts`) decides what a save sends: an untouched edit omits
+  `shipping`, a reset sends `shipping: null`, a duplicate copies a readable predicate, and a change
+  replaces it whole. `editShippingSearch` keeps what the controls do not offer: a
+  `WHOLE_COUNTRY_PER_ITEM_V1` maximum stays source-currency, a stored `service` stays while there is
+  a country, and an unchanged country keeps its `referenceRelease`; a new maximum is `FX_V1`. An
+  address (asserted country only) or the country preference chosen as the country adds
+  `acceptShippingDestination`; a `BAD_BODY_VALUE`, `403` or `404` answer
+  (`isShippingDestinationRejection`) clears the country and its maximum (pick-up stays) and asks
+  the user to choose the address again, so nothing unconfirmed is saved. `UNSUPPORTED` predicates
+  are kept until removed and hold the preview back. Free plans cannot save `shipping`
+  (`SEARCH_FILTER_RESTRICTED_FEATURE`), so it is a restricted group. Criteria name the predicate in
+  `useSearchFilterCriteria` (`describeShipping`); a match's `shippingMatchValuation` is shown by
+  `ShippingMatchEvidence`, never recalculated, and feedback never removes it.
 
 ### Errors
 

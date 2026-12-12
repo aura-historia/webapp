@@ -231,6 +231,7 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                     search={filter.search}
                                     enhancedSearchDescription={filter.enhancedSearchDescription}
                                     geography={filter.geography}
+                                    shipping={filter.shipping}
                                 />
                             </div>
                         </div>

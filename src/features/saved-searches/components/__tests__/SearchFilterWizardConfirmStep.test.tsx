@@ -108,6 +108,7 @@ describe("SearchFilterWizardConfirmStep", () => {
             expect.objectContaining({ enhancedSearchDescription: "Aktuelle Beschreibung" }),
             true,
             undefined,
+            undefined,
         );
     });
 
@@ -130,10 +131,15 @@ describe("SearchFilterWizardConfirmStep", () => {
             </FormWrapper>,
         );
 
-        expect(mockPreview).toHaveBeenCalledWith(expect.anything(), true, {
-            geography,
-            key: "address:a1:3|50KILOMETERS",
-        });
+        expect(mockPreview).toHaveBeenCalledWith(
+            expect.anything(),
+            true,
+            {
+                geography,
+                key: "address:a1:3|50KILOMETERS",
+            },
+            undefined,
+        );
         expect(rowValue("Standort")).toHaveTextContent("Im Umkreis von 50 km um Zuhause");
     });
 
@@ -148,7 +154,7 @@ describe("SearchFilterWizardConfirmStep", () => {
             </FormWrapper>,
         );
 
-        expect(mockPreview).toHaveBeenCalledWith(expect.anything(), false, undefined);
+        expect(mockPreview).toHaveBeenCalledWith(expect.anything(), false, undefined, undefined);
         expect(
             screen.getByText("Die Vorschau erscheint, sobald der Ausgangspunkt bereit ist."),
         ).toBeInTheDocument();
@@ -166,7 +172,7 @@ describe("SearchFilterWizardConfirmStep", () => {
             </FormWrapper>,
         );
 
-        expect(mockPreview).toHaveBeenCalledWith(expect.anything(), false, undefined);
+        expect(mockPreview).toHaveBeenCalledWith(expect.anything(), false, undefined, undefined);
         expect(rowValue("Standort")).toHaveTextContent(
             "Standort festgelegt – hier nicht darstellbar",
         );
@@ -200,7 +206,7 @@ describe("SearchFilterWizardConfirmStep", () => {
             const onChangeStep = vi.fn();
             renderConfirmStep("Filter", { q: "" }, onChangeStep);
             fireEvent.click(screen.getByRole("button", { name: "Anbieter ändern" }));
-            expect(onChangeStep).toHaveBeenCalledWith(4);
+            expect(onChangeStep).toHaveBeenCalledWith(5);
         });
     });
 
