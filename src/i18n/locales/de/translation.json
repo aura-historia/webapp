@@ -2648,6 +2648,7 @@
       "place": "<region>{{region}}</region>, <country>{{country}}</country>",
       "map": {
         "heading": "Geschäftsräume",
+        "headingSite": "Standort",
         "title": "Karte: Standort von {{provider}}",
         "load": "Karte laden",
         "consentNote": "Damit erlauben Sie externe Karten auf allen Seiten. Ändern können Sie das in den <settings>Cookie-Einstellungen</settings>.",

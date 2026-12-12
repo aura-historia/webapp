@@ -2574,6 +2574,7 @@
       "place": "<region>{{region}}</region>, <country>{{country}}</country>",
       "map": {
         "heading": "Local comercial",
+        "headingSite": "Ubicación",
         "title": "Mapa: ubicación de {{provider}}",
         "load": "Cargar mapa",
         "consentNote": "Así permite los mapas externos en todas las páginas. Puede cambiarlo en la <settings>configuración de cookies</settings>.",

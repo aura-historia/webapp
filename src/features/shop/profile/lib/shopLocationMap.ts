@@ -5,8 +5,8 @@ import type { PublicListingSourceLocation } from "@/data/internal/shop/PublicLis
 export const SHOP_MAP_ZOOM = 15;
 
 /**
- * The point the provider page shows on a map: only one the profile returns (business premises at
- * premises precision), and only when an embed key is configured.
+ * The point the provider page shows on a map: only one the profile returns (a site the backend pins,
+ * at premises precision), and only when an embed key is configured.
  */
 export function shopMapPoint(
     location: PublicListingSourceLocation | undefined,

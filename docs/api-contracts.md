@@ -220,7 +220,9 @@ admin workflows in [admin workflows](admin-workflows.md).
     `location` is mapped by `mapPublicListingSourceProfile` for the provider page (#1382): roles in
     display order, unknown ones dropped; the country derived from the subdivision when it is
     missing, a contradicting subdivision dropped, and a location without either dropped; the point
-    kept only with `PREMISES` precision on business premises. `attribution` is not mapped: the
+    kept only with `PREMISES` precision and never on a correspondence-only site. Which other
+    sites get a point is the backend's rule: business premises, and for a dealer any site that can
+    hold its stock (backend#3352). `attribution` is not mapped: the
     terms link the attribution page (see "Geodata attribution" below).
   - **Public listing source filters** (backend#3185): `searchPublicListingSources` accepts
     repeatable `type` and single `country` and `subdivision`, and `PublicListingSourceData` carries a

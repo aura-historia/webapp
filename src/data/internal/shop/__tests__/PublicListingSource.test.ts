@@ -182,7 +182,7 @@ describe("mapPublicListingSourceProfile", () => {
         });
     });
 
-    it("never keeps a point of a site that is not business premises", () => {
+    it("keeps the point of a dealer's registered address the backend pins", () => {
         const source = mapPublicListingSourceProfile(
             profile({
                 country: "DE",
@@ -192,8 +192,23 @@ describe("mapPublicListingSourceProfile", () => {
             }),
         );
 
-        expect(source.location?.point).toBeUndefined();
+        expect(source.location?.point).toEqual({ latitude: 48.137, longitude: 11.575 });
         expect(source.location?.roles).toEqual(["REGISTERED_ADDRESS"]);
+    });
+
+    it("never keeps a point of a correspondence-only site or a site without roles", () => {
+        for (const roles of [["CORRESPONDENCE"], []] as const) {
+            const source = mapPublicListingSourceProfile(
+                profile({
+                    country: "DE",
+                    roles: [...roles],
+                    point: { latitude: 48.137, longitude: 11.575 },
+                    precision: "PREMISES",
+                }),
+            );
+
+            expect(source.location?.point).toBeUndefined();
+        }
     });
 
     it("drops a point without premises precision or outside the globe", () => {

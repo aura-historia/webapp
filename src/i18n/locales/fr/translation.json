@@ -2574,6 +2574,7 @@
       "place": "<region>{{region}}</region>, <country>{{country}}</country>",
       "map": {
         "heading": "Locaux commerciaux",
+        "headingSite": "Localisation",
         "title": "Carte : emplacement de {{provider}}",
         "load": "Charger la carte",
         "consentNote": "Cela autorise les cartes externes sur toutes les pages. Vous pouvez le modifier dans les <settings>paramètres des cookies</settings>.",
