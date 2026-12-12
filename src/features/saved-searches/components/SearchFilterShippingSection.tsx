@@ -100,7 +100,6 @@ export function SearchFilterShippingSection({
                     </ShippingFilterFields>
                 )}
             </ShippingFilterCard>
-            <p className="text-meta text-ink-muted">{t("searchFilter.shipping.matchingNote")}</p>
         </div>
     );
 }
