@@ -685,6 +685,50 @@ describe("listing geography", () => {
             mapPersonalizedProductListingSummary(personalized(baseSummary), "en"),
         ).not.toHaveProperty("geography");
     });
+
+    const detailGeography = {
+        locationId: "ploc_opaque:01",
+        basis: "SOURCE_DEFAULT_DERIVED",
+        referenceRelease: "iso-codes-4.20.1",
+        country: "DE",
+        subdivision: "DE-BY",
+    } as const;
+
+    it("maps the provider's geography on listing details, and leaves it absent when omitted", () => {
+        expect(
+            mapToProductListingDetail(
+                { item: { ...baseDetails, geography: detailGeography } },
+                "en",
+            ).geography,
+        ).toEqual(detailGeography);
+        expect(mapToProductListingDetail({ item: baseDetails }, "en")).not.toHaveProperty(
+            "geography",
+        );
+    });
+
+    it("drops detail geography of an unknown release", () => {
+        expect(
+            mapToProductListingDetail(
+                {
+                    item: {
+                        ...baseDetails,
+                        geography: { ...detailGeography, referenceRelease: "iso-codes-9.9.9" },
+                    },
+                },
+                "en",
+            ),
+        ).not.toHaveProperty("geography");
+    });
+
+    it("leaves collection details without geography, so their cards show no place", () => {
+        const { images: _images, shipping: _shipping, ...rest } = baseDetails;
+        expect(
+            mapPersonalizedProductListingDetails(
+                { item: { ...rest, geography: detailGeography } },
+                "en",
+            ),
+        ).not.toHaveProperty("geography");
+    });
 });
 
 describe("listing shipping", () => {

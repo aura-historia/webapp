@@ -10,19 +10,18 @@ import {
     resolveCountrySlug,
     resolveRegionSlugs,
 } from "@/features/provider-directory/lib/placeDirectory.ts";
-import { shopPlacesQueryOptions } from "../shopPlaceQueries.ts";
+import { locationPlacesQueryOptions } from "../locationPlaceQueries.ts";
 
 function places(language: string, country: string, subdivision?: string) {
     return new QueryClient().fetchQuery(
-        shopPlacesQueryOptions(language, {
+        locationPlacesQueryOptions(language, {
             country: country as CountryCode,
             ...(subdivision && { subdivision: subdivision as SubdivisionCode }),
-            roles: [],
         }),
     );
 }
 
-describe("shopPlacesQueryOptions", () => {
+describe("locationPlacesQueryOptions", () => {
     it("names the country and region in the page language with their place paths", async () => {
         expect(await places("de", "DE", "DE-BY")).toEqual({
             country: { name: "Deutschland", segments: ["deutschland"] },
@@ -53,13 +52,17 @@ describe("shopPlacesQueryOptions", () => {
     });
 
     it("keys the cache by language and place only", () => {
-        const location = {
+        // A provider profile's location carries its roles too; they do not split the cache.
+        const profileLocation = {
             country: "DE" as CountryCode,
             subdivision: "DE-BY" as SubdivisionCode,
             roles: ["WAREHOUSE" as const],
         };
-        expect(shopPlacesQueryOptions("de-DE", location).queryKey).toEqual(
-            shopPlacesQueryOptions("de", { ...location, roles: [] }).queryKey,
+        expect(locationPlacesQueryOptions("de-DE", profileLocation).queryKey).toEqual(
+            locationPlacesQueryOptions("de", {
+                country: "DE" as CountryCode,
+                subdivision: "DE-BY" as SubdivisionCode,
+            }).queryKey,
         );
     });
 
@@ -73,10 +76,9 @@ describe("shopPlacesQueryOptions", () => {
             );
             for (const subdivision of subdivisions) {
                 const result = await client.fetchQuery(
-                    shopPlacesQueryOptions("en", {
+                    locationPlacesQueryOptions("en", {
                         country,
                         subdivision: subdivision.code,
-                        roles: [],
                     }),
                 );
                 const segments = result?.region?.segments ?? [];

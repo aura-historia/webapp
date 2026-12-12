@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { CountryCode, SubdivisionCode } from "@/data/internal/geography/GeographicCodes.ts";
-import type { PublicListingSourceLocation } from "@/data/internal/shop/PublicListingSource.ts";
 import type { Place, SubdivisionPlace } from "@/features/geography/api/placeQueries.ts";
-import { resolveShopPlaces } from "../shopLocation.ts";
+import { type PlaceLocation, resolveLocationPlaces } from "../locationPlaces.ts";
 
 const COUNTRIES: Place<CountryCode>[] = [
     { code: "DE" as CountryCode, name: "Deutschland", slug: "deutschland" },
@@ -19,27 +18,27 @@ const FRENCH: SubdivisionPlace[] = [
     },
 ];
 
-function location(overrides: Partial<PublicListingSourceLocation>): PublicListingSourceLocation {
-    return { country: "FR" as CountryCode, roles: [], ...overrides };
+function location(overrides: Partial<PlaceLocation>): PlaceLocation {
+    return { country: "FR" as CountryCode, ...overrides };
 }
 
-describe("resolveShopPlaces", () => {
+describe("resolveLocationPlaces", () => {
     it("waits for the country's name", () => {
-        expect(resolveShopPlaces(location({}), undefined, undefined)).toBeUndefined();
+        expect(resolveLocationPlaces(location({}), undefined, undefined)).toBeUndefined();
         expect(
-            resolveShopPlaces(location({ country: "IT" as CountryCode }), COUNTRIES, []),
+            resolveLocationPlaces(location({ country: "IT" as CountryCode }), COUNTRIES, []),
         ).toBeUndefined();
     });
 
     it("names the country alone without a subdivision", () => {
-        expect(resolveShopPlaces(location({}), COUNTRIES, undefined)).toEqual({
+        expect(resolveLocationPlaces(location({}), COUNTRIES, undefined)).toEqual({
             country: { name: "Frankreich", segments: ["frankreich"] },
         });
     });
 
     it("links a top-level region under its country", () => {
         expect(
-            resolveShopPlaces(
+            resolveLocationPlaces(
                 location({ subdivision: "FR-IDF" as SubdivisionCode }),
                 COUNTRIES,
                 FRENCH,
@@ -52,7 +51,7 @@ describe("resolveShopPlaces", () => {
 
     it("links a nested region under every subdivision it lies in", () => {
         expect(
-            resolveShopPlaces(
+            resolveLocationPlaces(
                 location({ subdivision: "FR-75C" as SubdivisionCode }),
                 COUNTRIES,
                 FRENCH,
@@ -62,8 +61,8 @@ describe("resolveShopPlaces", () => {
 
     it("leaves the region out while its names load or when its chain is broken", () => {
         const paris = location({ subdivision: "FR-75C" as SubdivisionCode });
-        expect(resolveShopPlaces(paris, COUNTRIES, undefined)?.region).toBeUndefined();
-        expect(resolveShopPlaces(paris, COUNTRIES, [FRENCH[1]])?.region).toBeUndefined();
+        expect(resolveLocationPlaces(paris, COUNTRIES, undefined)?.region).toBeUndefined();
+        expect(resolveLocationPlaces(paris, COUNTRIES, [FRENCH[1]])?.region).toBeUndefined();
     });
 
     it("stops at a cycle in the parent table instead of looping", () => {
@@ -72,7 +71,7 @@ describe("resolveShopPlaces", () => {
             FRENCH[1],
         ];
         expect(
-            resolveShopPlaces(
+            resolveLocationPlaces(
                 location({ subdivision: "FR-75C" as SubdivisionCode }),
                 COUNTRIES,
                 cyclic,

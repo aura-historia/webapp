@@ -1312,6 +1312,11 @@
       "disclosure": {
         "converted": "Los precios de envío en {{currency}} se han convertido con tipos de cambio del {{date}}."
       }
+    },
+    "providerLocation": {
+      "term": "Proveedor",
+      "place": "Con sede en <region>{{region}}</region>, <country>{{country}}</country>",
+      "countryOnly": "Con sede en <country>{{country}}</country>"
     }
   },
   "listingAvailability": {

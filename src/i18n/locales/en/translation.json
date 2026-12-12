@@ -1312,6 +1312,11 @@
       "disclosure": {
         "converted": "Shipping prices shown in {{currency}} are converted at exchange rates from {{date}}."
       }
+    },
+    "providerLocation": {
+      "term": "Provider",
+      "place": "Based in <region>{{region}}</region>, <country>{{country}}</country>",
+      "countryOnly": "Based in <country>{{country}}</country>"
     }
   },
   "listingAvailability": {

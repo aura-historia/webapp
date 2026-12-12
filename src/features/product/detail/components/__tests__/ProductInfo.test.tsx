@@ -1,5 +1,6 @@
 import { makeProductListingDetail, makeProductListingUserState } from "@/test/fixtures.ts";
 import type React from "react";
+import type { CountryCode, SubdivisionCode } from "@/data/internal/geography/GeographicCodes.ts";
 vi.mock("@/env", () => ({
     env: { VITE_APP_URL: "https://aura-historia.com" },
 }));
@@ -211,6 +212,35 @@ describe("ProductInfo", () => {
     it("shows the delivery and collection rows for an active listing", () => {
         renderWithQueryClient(<ProductInfo product={product} />);
         expect(screen.getAllByLabelText("Lieferung und Abholung").length).toBeGreaterThan(0);
+    });
+    const geography = {
+        locationId: "ploc_1",
+        basis: "SOURCE_DEFAULT_DERIVED",
+        referenceRelease: "iso-codes-4.20.1",
+        country: "DE" as CountryCode,
+        subdivision: "DE-BY" as SubdivisionCode,
+    } as const;
+    it("shows the provider's location as the first row under the price", async () => {
+        renderWithQueryClient(<ProductInfo product={{ ...product, geography }} />);
+        const row = await screen.findByTestId("listing-provider-location");
+        expect(row).toHaveTextContent("Standort: Bayern, Deutschland");
+        // Its own list, before the delivery rows, which keep their label.
+        const delivery = screen.getAllByLabelText("Lieferung und Abholung")[0];
+        expect(
+            row.compareDocumentPosition(delivery) & Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
+        expect(delivery).not.toContainElement(row);
+    });
+    it("keeps the provider's location on a withdrawn listing without delivery rows", async () => {
+        renderWithQueryClient(
+            <ProductInfo product={{ ...product, geography, lifecycle: "WITHDRAWN" }} />,
+        );
+        expect(await screen.findByTestId("listing-provider-location")).toBeInTheDocument();
+        expect(screen.queryByLabelText("Lieferung und Abholung")).not.toBeInTheDocument();
+    });
+    it("shows no provider row without a location", () => {
+        renderWithQueryClient(<ProductInfo product={product} />);
+        expect(screen.queryByText("Anbieter")).not.toBeInTheDocument();
     });
     it("disables the merchant action for a redacted URL", () => {
         renderWithQueryClient(

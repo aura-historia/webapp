@@ -1312,6 +1312,11 @@
       "disclosure": {
         "converted": "Les frais de livraison en {{currency}} sont convertis aux taux de change du {{date}}."
       }
+    },
+    "providerLocation": {
+      "term": "Fournisseur",
+      "place": "Implantation : <region>{{region}}</region>, <country>{{country}}</country>",
+      "countryOnly": "Implantation : <country>{{country}}</country>"
     }
   },
   "listingAvailability": {

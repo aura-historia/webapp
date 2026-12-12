@@ -68,7 +68,11 @@ export type ProductListing = {
      * is never a no-shipping assertion.
      */
     readonly shipping?: ListingShippingSummary;
-    /** Advertised-inventory geography, returned only on geographic search summaries. */
+    /**
+     * Advertised-inventory geography of geographic search summaries. Collection details (watchlist,
+     * saved-search matches, auction catalogue) carry it too but leave it unmapped, so their cards
+     * show no place.
+     */
     readonly geography?: ListingGeography;
 };
 

@@ -20,6 +20,7 @@ import { ContentNoticeReportLink } from "@/features/content-notice/components/Co
 import { contentNoticeSearchForListing } from "@/features/content-notice/lib/contentNoticeSearch.ts";
 import { useWatchlistNotificationMutation } from "@/features/watchlist/api/useWatchlistNotificationMutation.ts";
 import { ListingShippingRows } from "@/features/product/shipping/components/ListingShippingRows.tsx";
+import { ListingProviderLocationRow } from "@/features/product/detail/components/ListingProviderLocationRow.tsx";
 import type { ShippingViewer } from "@/features/product/shipping/hooks/useShippingViewer.ts";
 import { cn } from "@/lib/utils.ts";
 import { ToggleBellIcon } from "@/components/common/ToggleBellIcon.tsx";
@@ -222,17 +223,24 @@ export function ProductInfo({
                             </span>
                         </div>
                     )}
-                    {!isWithdrawn && (
-                        <ListingShippingRows
-                            shipping={product.shipping}
-                            personal={
-                                shippingViewer === "assessed"
-                                    ? product.userState?.shipping
-                                    : undefined
-                            }
-                            viewer={shippingViewer}
+                    {/* The Provider row joins the delivery rows below it; empty, it takes no gap. */}
+                    <div className="flex flex-col empty:hidden">
+                        <ListingProviderLocationRow
+                            geography={product.geography}
+                            last={isWithdrawn}
                         />
-                    )}
+                        {!isWithdrawn && (
+                            <ListingShippingRows
+                                shipping={product.shipping}
+                                personal={
+                                    shippingViewer === "assessed"
+                                        ? product.userState?.shipping
+                                        : undefined
+                                }
+                                viewer={shippingViewer}
+                            />
+                        )}
+                    </div>
                     <div className="flex flex-col gap-2.5">
                         <ProviderLink
                             product={product}

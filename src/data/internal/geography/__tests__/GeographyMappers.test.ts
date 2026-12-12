@@ -5,7 +5,10 @@ import type {
     SourceLocationDefaultData,
     UserAddress as UserAddressDto,
 } from "@/client";
-import { mapToListingGeography } from "@/data/internal/geography/ListingGeography.ts";
+import {
+    listingGeographyPlace,
+    mapToListingGeography,
+} from "@/data/internal/geography/ListingGeography.ts";
 import {
     mapToBackendCreateUserAddress,
     mapToBackendDeleteUserAddress,
@@ -33,7 +36,7 @@ import {
     mapToBackendClearSourceLocationDefault,
     mapToSourceLocationDefault,
 } from "@/data/internal/geography/SourceLocationDefault.ts";
-import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
+import type { CountryCode, SubdivisionCode } from "@/data/internal/geography/GeographicCodes.ts";
 
 const RELEASE = "iso-codes-4.20.1" as const;
 const DE = "DE" as CountryCode;
@@ -355,5 +358,37 @@ describe("source location defaults", () => {
             }),
         ).toEqual({ expectedRevision: 2, businessAssociation: null });
         expect(mapToBackendClearSourceLocationDefault(3)).toEqual({ expectedRevision: 3 });
+    });
+});
+
+describe("listingGeographyPlace", () => {
+    const base = {
+        locationId: "ploc_1",
+        basis: "SOURCE_DEFAULT_DERIVED",
+        referenceRelease: "iso-codes-4.20.1",
+    } as const;
+
+    it("names the country and subdivision", () => {
+        expect(
+            listingGeographyPlace({
+                ...base,
+                country: "DE" as CountryCode,
+                subdivision: "DE-BY" as SubdivisionCode,
+            }),
+        ).toEqual({ country: "DE", subdivision: "DE-BY" });
+        expect(listingGeographyPlace({ ...base, country: "CH" as CountryCode })).toEqual({
+            country: "CH",
+        });
+    });
+
+    it("takes the country from the subdivision when only that is known", () => {
+        expect(
+            listingGeographyPlace({ ...base, subdivision: "FR-75C" as SubdivisionCode }),
+        ).toEqual({ country: "FR", subdivision: "FR-75C" });
+    });
+
+    it("has no place without a country or subdivision", () => {
+        expect(listingGeographyPlace(undefined)).toBeUndefined();
+        expect(listingGeographyPlace(base)).toBeUndefined();
     });
 });

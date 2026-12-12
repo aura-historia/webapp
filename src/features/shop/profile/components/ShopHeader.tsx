@@ -9,7 +9,7 @@ import { contentNoticeSearchForProvider } from "@/features/content-notice/lib/co
 import { outboundLinkRel } from "@/lib/ui/outboundLinkRel.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
-import { useShopPlaces } from "@/features/shop/profile/api/shopPlaceQueries.ts";
+import { useLocationPlaces } from "@/features/geography/api/locationPlaceQueries.ts";
 import { ShopLocationLine } from "@/features/shop/profile/components/ShopLocationLine.tsx";
 
 type ShopHeaderProps = {
@@ -32,7 +32,7 @@ function initialOf(name: string): string {
  */
 export function ShopHeader({ shop }: ShopHeaderProps) {
     const { t } = useTranslation();
-    const places = useShopPlaces(shop.location);
+    const places = useLocationPlaces(shop.location);
     const noticeSearch = contentNoticeSearchForProvider(shop.slugId);
     // `viewLink` carries the referral or UTM tagging; `url` is only the fallback for a response without it.
     const websiteUrl = shop.viewLink?.url ?? shop.url;

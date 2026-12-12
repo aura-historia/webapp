@@ -9,6 +9,11 @@ import { useTranslation } from "react-i18next";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { generateProductHeadMeta } from "@/features/product/detail/lib/seo/productHeadMeta.ts";
 import { isApiNotFoundError } from "@/lib/api/apiError.ts";
+import {
+    listingGeographyPlace,
+    mapToListingGeography,
+} from "@/data/internal/geography/ListingGeography.ts";
+import { prefetchLocationPlaces } from "@/features/geography/api/locationPlaceQueries.ts";
 
 export const Route = createFileRoute("/$lng/products/$productListingTitleSlugId")({
     loader: async ({
@@ -26,6 +31,12 @@ export const Route = createFileRoute("/$lng/products/$productListingTitleSlugId"
                 if (isApiNotFoundError(error)) throw notFound();
                 throw error;
             });
+        // The Provider row's place names, so the server renders it.
+        await prefetchLocationPlaces(
+            queryClient,
+            lng,
+            listingGeographyPlace(mapToListingGeography(productData.item.geography)),
+        );
 
         // The load time travels with the loader data, so server and client judge the listing's
         // age (for the translation note) from the same clock reading.

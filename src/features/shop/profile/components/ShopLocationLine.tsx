@@ -1,17 +1,11 @@
 import { MapPin } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
-import { PlaceLink } from "@/components/common/PlaceLink.tsx";
-import type { ShopPlaces } from "@/features/shop/profile/lib/shopLocation.ts";
+import { PLACE_TEXT_LINK_CLASS, PlaceLink } from "@/components/common/PlaceLink.tsx";
+import type { LocationPlaces } from "@/features/geography/lib/locationPlaces.ts";
 import { cn } from "@/lib/utils.ts";
 
-/** The header's underlined ink links ("Apply as a partner"), oxblood on hover. */
-const PLACE_LINK_CLASS = cn(
-    "text-ink underline decoration-line-strong underline-offset-3 transition-colors hover:text-oxblood hover:decoration-oxblood",
-    "focus-ring",
-);
-
 type ShopLocationLineProps = {
-    readonly places: ShopPlaces;
+    readonly places: LocationPlaces;
     readonly className?: string;
 };
 
@@ -24,7 +18,7 @@ type ShopLocationLineProps = {
 export function ShopLocationLine({ places, className }: ShopLocationLineProps) {
     const { t } = useTranslation();
     const country = (
-        <PlaceLink segments={places.country.segments} className={PLACE_LINK_CLASS}>
+        <PlaceLink segments={places.country.segments} className={PLACE_TEXT_LINK_CLASS}>
             {places.country.name}
         </PlaceLink>
     );
@@ -48,13 +42,13 @@ export function ShopLocationLine({ places, className }: ShopLocationLineProps) {
                         region: (
                             <PlaceLink
                                 segments={places.region.segments}
-                                className={PLACE_LINK_CLASS}
+                                className={PLACE_TEXT_LINK_CLASS}
                             />
                         ),
                         country: (
                             <PlaceLink
                                 segments={places.country.segments}
-                                className={PLACE_LINK_CLASS}
+                                className={PLACE_TEXT_LINK_CLASS}
                             />
                         ),
                     }}

@@ -2,7 +2,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { getPublicListingSourceBySlugOptions } from "@/client/@tanstack/react-query.gen";
 import { mapPublicListingSourceProfile } from "@/data/internal/shop/PublicListingSource.ts";
-import { prefetchShopPlaces } from "@/features/shop/profile/api/shopPlaceQueries.ts";
+import { prefetchLocationPlaces } from "@/features/geography/api/locationPlaceQueries.ts";
 import { generateShopHeadMeta } from "@/features/shop/profile/lib/shopHeadMeta.ts";
 import { validateShopProfileSearch } from "@/features/shop/profile/lib/shopProfileSearch.ts";
 import { ShopNotFound } from "@/features/shop/profile/components/ShopNotFound.tsx";
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/$lng/providers/$shopSlugId/")({
             );
             const shop = mapPublicListingSourceProfile(data);
             // The location line's place names, so the server renders it.
-            await prefetchShopPlaces(queryClient, lng, shop.location);
+            await prefetchLocationPlaces(queryClient, lng, shop.location);
             return shop;
         } catch (error) {
             if (isApiNotFoundError(error)) {

@@ -1312,6 +1312,11 @@
       "disclosure": {
         "converted": "I costi di spedizione in {{currency}} sono convertiti ai tassi di cambio del {{date}}."
       }
+    },
+    "providerLocation": {
+      "term": "Fornitore",
+      "place": "Sede: <region>{{region}}</region>, <country>{{country}}</country>",
+      "countryOnly": "Sede: <country>{{country}}</country>"
     }
   },
   "listingAvailability": {

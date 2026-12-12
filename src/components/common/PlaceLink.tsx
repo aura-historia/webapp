@@ -1,5 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import type { AnchorHTMLAttributes } from "react";
+import { cn } from "@/lib/utils.ts";
+
+/**
+ * A place name linked in running text (the provider page's location line, the listing page's
+ * Provider row): underlined ink, oxblood on hover.
+ */
+export const PLACE_TEXT_LINK_CLASS = cn(
+    "text-ink underline decoration-line-strong underline-offset-3 transition-colors hover:text-oxblood hover:decoration-oxblood",
+    "focus-ring",
+);
 
 type PlaceLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
     /** The slugs after `/providers/in/`, from the country down to the place. */

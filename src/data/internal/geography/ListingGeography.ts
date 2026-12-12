@@ -59,3 +59,17 @@ export function mapToListingGeography(
             : {}),
     };
 }
+
+/**
+ * The country and subdivision a listing's geography names, for showing them as places: the
+ * country of the subdivision when only that is known. `undefined` without either.
+ */
+export function listingGeographyPlace(
+    geography: ListingGeography | undefined,
+): { readonly country: CountryCode; readonly subdivision?: SubdivisionCode } | undefined {
+    const country =
+        geography?.country ??
+        (geography?.subdivision ? getSubdivisionCountry(geography.subdivision) : undefined);
+    if (!country) return undefined;
+    return { country, ...(geography?.subdivision ? { subdivision: geography.subdivision } : {}) };
+}
