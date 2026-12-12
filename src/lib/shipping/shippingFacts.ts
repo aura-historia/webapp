@@ -236,7 +236,7 @@ export function summaryDeliveryRow(
 ): SummaryDeliveryRow {
     const { t } = text;
     if (detail?.eligibility === "NOT_OFFERED" || detail?.terms?.shipping?.kind === "PROHIBITED") {
-        return { eligibility: "NOT_OFFERED", text: t("product.shipping.summary.notDelivered") };
+        return { eligibility: "NOT_OFFERED", text: t("product.shipping.summary.noDelivery") };
     }
     if (personal) {
         const place = destinationName(personal, text);

@@ -1221,7 +1221,7 @@
         "delivery": "Livraison",
         "collection": "Retrait",
         "details": "Détails",
-        "notDelivered": "Pas de livraison",
+        "noDelivery": "Pas de livraison",
         "to": "Vers : {{place}}",
         "onRequestTo": "Vers : {{place}}, sur demande",
         "notTo": "Pas vers : {{place}}",

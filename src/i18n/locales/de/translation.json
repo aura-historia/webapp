@@ -1221,7 +1221,7 @@
         "delivery": "Lieferung",
         "collection": "Abholung",
         "details": "Details",
-        "notDelivered": "Keine Lieferung",
+        "noDelivery": "Keine Lieferung",
         "to": "Möglich: {{place}}",
         "onRequestTo": "Auf Anfrage: {{place}}",
         "notTo": "Nicht möglich: {{place}}",

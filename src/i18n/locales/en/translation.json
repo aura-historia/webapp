@@ -1221,7 +1221,7 @@
         "delivery": "Delivery",
         "collection": "Pick-up",
         "details": "Details",
-        "notDelivered": "Not delivered",
+        "noDelivery": "No delivery",
         "to": "To {{place}}",
         "onRequestTo": "To {{place}}, on request",
         "notTo": "Not to {{place}}",

@@ -1221,7 +1221,7 @@
         "delivery": "Envío",
         "collection": "Recogida",
         "details": "Detalles",
-        "notDelivered": "Sin envío",
+        "noDelivery": "Sin envío",
         "to": "A {{place}}",
         "onRequestTo": "A {{place}}, a consultar",
         "notTo": "No a {{place}}",
