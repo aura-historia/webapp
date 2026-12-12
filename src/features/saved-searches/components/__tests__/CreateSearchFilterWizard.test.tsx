@@ -955,7 +955,7 @@ describe("CreateSearchFilterWizard", () => {
             expect(data).not.toHaveProperty("acceptShippingDestination");
         });
 
-        it("keeps the country but drops the acceptance when the backend rejects the address", async () => {
+        it("clears the country so the address is picked again when the backend rejects it", async () => {
             const user = userEvent.setup();
             const { ApiProblemError } = await import("@/lib/api/requestError.ts");
             mockCreateMutate.mockImplementationOnce(
@@ -979,11 +979,12 @@ describe("CreateSearchFilterWizard", () => {
                 "Ihre Adresse konnte nicht bestätigt werden. Wählen Sie die Adresse erneut.";
             expect(mockToast.error).toHaveBeenCalledWith(message);
             expect(screen.getByTestId("shipping-section")).toHaveTextContent(message);
-            expect(screen.getByTestId("shipping-section")).toHaveAttribute("data-country", "DE");
+            expect(screen.getByTestId("shipping-section")).not.toHaveAttribute("data-country");
 
+            // Nothing unconfirmed is saved: without a new choice the filter has no delivery country.
             await user.click(screen.getByRole("button", { name: /Speichern/i }));
             const [data] = mockCreateMutate.mock.calls[1];
-            expect(data.shipping).toEqual(SHIPPING_DE);
+            expect(data).not.toHaveProperty("shipping");
             expect(data).not.toHaveProperty("acceptShippingDestination");
         });
 

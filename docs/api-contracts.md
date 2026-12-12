@@ -1397,8 +1397,9 @@ promises.
   `WHOLE_COUNTRY_PER_ITEM_V1` maximum stays source-currency, a stored `service` stays while there is
   a country, and an unchanged country keeps its `referenceRelease`; a new maximum is `FX_V1`. An
   address (asserted country only) or the country preference chosen as the country adds
-  `acceptShippingDestination`; a `BAD_BODY_VALUE`, `403` or `404` answer drops the acceptance and
-  keeps the country for the next save (`isShippingDestinationRejection`). `UNSUPPORTED` predicates
+  `acceptShippingDestination`; a `BAD_BODY_VALUE`, `403` or `404` answer
+  (`isShippingDestinationRejection`) clears the country and its maximum (pick-up stays) and asks
+  the user to choose the address again, so nothing unconfirmed is saved. `UNSUPPORTED` predicates
   are kept until removed and hold the preview back. Free plans cannot save `shipping`
   (`SEARCH_FILTER_RESTRICTED_FEATURE`), so it is a restricted group. Criteria name the predicate in
   `useSearchFilterCriteria` (`describeShipping`); a match's `shippingMatchValuation` is shown by

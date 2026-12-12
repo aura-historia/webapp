@@ -68,6 +68,7 @@ import {
 import { FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { isImeConfirm } from "@/lib/ui/imeComposition.ts";
+import { withoutShippingOffer } from "@/data/internal/search/SearchShipping.ts";
 import type { ShippingSearch } from "@/data/internal/shipping/ShippingSearch.ts";
 import { UNSUPPORTED_SHIPPING_SEARCH } from "@/data/internal/shipping/ShippingSearch.ts";
 import { SearchFilterShippingSection } from "@/features/saved-searches/components/SearchFilterShippingSection.tsx";
@@ -561,9 +562,14 @@ export function CreateSearchFilterWizard({
         [step],
     );
 
-    /** The backend refused the chosen address or search location: keep the country, unclaimed. */
+    /**
+     * The backend refused the chosen address or search location. Its country is cleared with the
+     * maximum that belongs to it (pick-up stays), so the user picks the address again rather than
+     * saving a country nothing confirmed.
+     */
     const rejectShippingDestination = useCallback(() => {
         const message = t("searchFilter.shipping.destinationRejected");
+        setShipping((current) => withoutShippingOffer(current));
         setShippingDestination(undefined);
         setShippingProblem(message);
         toast.error(message);
