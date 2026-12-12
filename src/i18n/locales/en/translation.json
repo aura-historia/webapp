@@ -1200,13 +1200,12 @@
         "onRequest": "Delivery to you on request",
         "notToYou": "No delivery to you",
         "notToYouCollection": "No delivery to you · pick-up possible",
-        "notDelivered": "Not delivered",
-        "notDeliveredCollection": "Pick-up only",
+        "noDelivery": "No delivery",
+        "noDeliveryCollection": "Pick-up only",
         "collectionPossible": "Pick-up possible",
-        "unclear": "Delivery to you not clear",
         "withPrice": "{{text}}, {{price}}",
         "notToYouCollectionOnRequest": "No delivery to you · pick-up on request",
-        "notDeliveredCollectionOnRequest": "Not delivered · pick-up on request",
+        "noDeliveryCollectionOnRequest": "No delivery · pick-up on request",
         "collectionOnRequest": "Pick-up on request",
         "short": {
           "deliveryPrice": "Delivery {{price}}",
@@ -1214,7 +1213,6 @@
           "onRequest": "On request",
           "onRequestPrice": "On request {{price}}",
           "onRequestFree": "On request, free",
-          "unclear": "Unclear",
           "from": "from {{amount}}"
         }
       },
@@ -1223,7 +1221,7 @@
         "delivery": "Delivery",
         "collection": "Pick-up",
         "details": "Details",
-        "notDelivered": "Not delivered",
+        "noDelivery": "No delivery",
         "to": "To {{place}}",
         "onRequestTo": "To {{place}}, on request",
         "notTo": "Not to {{place}}",

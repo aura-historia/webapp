@@ -1200,13 +1200,12 @@
         "onRequest": "Envío a su ubicación a consultar",
         "notToYou": "No envía a su ubicación",
         "notToYouCollection": "No envía a su ubicación · recogida posible",
-        "notDelivered": "Sin envío",
-        "notDeliveredCollection": "Solo recogida",
+        "noDelivery": "Sin envío",
+        "noDeliveryCollection": "Solo recogida",
         "collectionPossible": "Recogida posible",
-        "unclear": "Envío a su ubicación no aclarado",
         "withPrice": "{{text}}, {{price}}",
         "notToYouCollectionOnRequest": "No envía a su ubicación · recogida a consultar",
-        "notDeliveredCollectionOnRequest": "Sin envío · recogida a consultar",
+        "noDeliveryCollectionOnRequest": "Sin envío · recogida a consultar",
         "collectionOnRequest": "Recogida a consultar",
         "short": {
           "deliveryPrice": "Envío {{price}}",
@@ -1214,7 +1213,6 @@
           "onRequest": "Bajo petición",
           "onRequestPrice": "Bajo petición {{price}}",
           "onRequestFree": "Bajo petición, gratis",
-          "unclear": "Por aclarar",
           "from": "desde {{amount}}"
         }
       },
@@ -1223,7 +1221,7 @@
         "delivery": "Envío",
         "collection": "Recogida",
         "details": "Detalles",
-        "notDelivered": "Sin envío",
+        "noDelivery": "Sin envío",
         "to": "A {{place}}",
         "onRequestTo": "A {{place}}, a consultar",
         "notTo": "No a {{place}}",

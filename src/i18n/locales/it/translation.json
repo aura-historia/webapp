@@ -1200,13 +1200,12 @@
         "onRequest": "Consegna da voi su richiesta",
         "notToYou": "Nessuna consegna da voi",
         "notToYouCollection": "Nessuna consegna da voi · ritiro possibile",
-        "notDelivered": "Nessuna consegna",
-        "notDeliveredCollection": "Solo ritiro",
+        "noDelivery": "Nessuna consegna",
+        "noDeliveryCollection": "Solo ritiro",
         "collectionPossible": "Ritiro possibile",
-        "unclear": "Consegna da voi non chiara",
         "withPrice": "{{text}}, {{price}}",
         "notToYouCollectionOnRequest": "Nessuna consegna da voi · ritiro su richiesta",
-        "notDeliveredCollectionOnRequest": "Nessuna consegna · ritiro su richiesta",
+        "noDeliveryCollectionOnRequest": "Nessuna consegna · ritiro su richiesta",
         "collectionOnRequest": "Ritiro su richiesta",
         "short": {
           "deliveryPrice": "Spedizione {{price}}",
@@ -1214,7 +1213,6 @@
           "onRequest": "Su richiesta",
           "onRequestPrice": "Su richiesta {{price}}",
           "onRequestFree": "Su richiesta, gratuita",
-          "unclear": "Da chiarire",
           "from": "da {{amount}}"
         }
       },
@@ -1223,7 +1221,7 @@
         "delivery": "Consegna",
         "collection": "Ritiro",
         "details": "Dettagli",
-        "notDelivered": "Nessuna consegna",
+        "noDelivery": "Nessuna consegna",
         "to": "Verso {{place}}",
         "onRequestTo": "Verso {{place}}, su richiesta",
         "notTo": "Non verso {{place}}",
