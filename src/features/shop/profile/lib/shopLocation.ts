@@ -34,8 +34,8 @@ export function resolveShopPlaces(
     const trail = location.subdivision
         ? regionTrail(location.subdivision, subdivisions ?? [])
         : undefined;
-    if (!trail) return { country: countryPlace };
-    const region = trail[trail.length - 1];
+    const region = trail?.at(-1);
+    if (!trail || !region) return { country: countryPlace };
     return {
         country: countryPlace,
         region: { name: region.name, segments: [country.slug, ...trail.map((r) => r.slug)] },
