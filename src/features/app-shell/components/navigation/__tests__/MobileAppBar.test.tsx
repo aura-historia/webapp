@@ -20,4 +20,9 @@ describe("MobileAppBar", () => {
         expect(screen.getByPlaceholderText("Objekte suchen")).toBeInTheDocument();
         expect(screen.getByRole("button", { name: /Filter/ })).toBeInTheDocument();
     });
+
+    it("marks itself as a sticky bar, so typing in its field does not scroll the page", () => {
+        render(<MobileAppBar onFilters={vi.fn()} />);
+        expect(screen.getByRole("search").closest("[data-sticky-bar]")).not.toBeNull();
+    });
 });
