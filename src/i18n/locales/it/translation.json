@@ -3284,7 +3284,7 @@
       "fromDestination": "Da {{label}}",
       "destinationNoteAddress": "Viene salvato solo il paese. Modificare o eliminare questo indirizzo in seguito non cambia questo filtro di ricerca.",
       "destinationNotePreference": "Viene salvato solo il paese. Modificare la posizione di ricerca in seguito non cambia questo filtro di ricerca.",
-      "destinationRejected": "Non è stato possibile confermare il tuo indirizzo. Scegli di nuovo il paese.",
+      "destinationRejected": "Non è stato possibile confermare il tuo indirizzo. Scegli di nuovo l’indirizzo.",
       "sourceCurrencyHint": "Contano solo i prezzi in {{currency}}. Mantenuto come salvato.",
       "serviceKept": "Servizio: {{service}}. Salvato altrove e mantenuto come salvato.",
       "removeService": "Rimuovi servizio",

@@ -67,6 +67,43 @@ type ShippingFilterFieldsProps = {
     readonly children?: ReactNode;
 };
 
+const FIELD_CLASS =
+    "flex items-center rounded-md bg-surface-raised shadow-field has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3 has-focus-visible:outline-brass";
+
+/** Field height, control text and row height: the sidebar's, or the phone sheet's larger ones. */
+const VARIANT_CLASSES: Record<
+    Variant,
+    { readonly fieldClass: string; readonly controlTextClass: string; readonly rowClass: string }
+> = {
+    sidebar: {
+        fieldClass: cn(FIELD_CLASS, "h-10"),
+        controlTextClass: "text-body-sm",
+        rowClass: "min-h-8",
+    },
+    sheet: {
+        fieldClass: cn(FIELD_CLASS, "h-12"),
+        controlTextClass: "text-body",
+        rowClass: "min-h-11",
+    },
+};
+
+/**
+ * How the maximum compares: any currency converted, or, for a predicate saved to compare one
+ * source currency, only prices listed in that currency.
+ */
+function maximumHint(
+    shipping: ShippingSearch | undefined,
+    currency: Currency,
+    t: TFunction,
+): string {
+    const sourceCurrencyOnly =
+        shipping?.maximumPerItem !== undefined &&
+        shipping.interpretation === "WHOLE_COUNTRY_PER_ITEM_V1";
+    return sourceCurrencyOnly
+        ? t("searchFilter.shipping.sourceCurrencyHint", { currency })
+        : t("search.shipping.maximumHint", { currency });
+}
+
 function destinationOptionValue(choice: ShippingDestinationChoice): string {
     return `${DESTINATION_PREFIX}${choice.key}`;
 }
@@ -171,12 +208,9 @@ export function ShippingFilterFields({
 }: ShippingFilterFieldsProps) {
     const { t, i18n } = useTranslation();
     const { preferences } = useUserPreferences();
-    const sheet = variant === "sheet";
     const country = shipping?.country;
     const pickup = shipping?.collectionOffered === true;
     const maximum = shipping?.maximumPerItem;
-    const sourceCurrencyOnly =
-        maximum !== undefined && shipping?.interpretation === "WHOLE_COUNTRY_PER_ITEM_V1";
 
     const countryId = useId();
     const maximumId = useId();
@@ -221,11 +255,7 @@ export function ShippingFilterFields({
         [destinations, i18n.language, t],
     );
 
-    const fieldClass = cn(
-        "flex items-center rounded-md bg-surface-raised shadow-field has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3 has-focus-visible:outline-brass",
-        sheet ? "h-12" : "h-10",
-    );
-    const controlTextClass = sheet ? "text-body" : "text-body-sm";
+    const { fieldClass, controlTextClass, rowClass } = VARIANT_CLASSES[variant];
     const offerDisabled = !country;
     const countryName = country ? formatCountryName(country, i18n.language) : undefined;
 
@@ -391,20 +421,11 @@ export function ShippingFilterFields({
                             {maximumErrorMessage(maximumError, currency, t)}
                         </p>
                     )}
-                    <p className={HINT_CLASS}>
-                        {sourceCurrencyOnly
-                            ? t("searchFilter.shipping.sourceCurrencyHint", { currency })
-                            : t("search.shipping.maximumHint", { currency })}
-                    </p>
+                    <p className={HINT_CLASS}>{maximumHint(shipping, currency, t)}</p>
                 </div>
             </div>
 
-            <label
-                className={cn(
-                    "flex cursor-pointer items-start gap-2.5",
-                    sheet ? "min-h-11" : "min-h-8",
-                )}
-            >
+            <label className={cn("flex cursor-pointer items-start gap-2.5", rowClass)}>
                 <Checkbox
                     size="sm"
                     className="mt-1 shrink-0"

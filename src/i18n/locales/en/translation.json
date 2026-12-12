@@ -2757,7 +2757,7 @@
       "fromDestination": "From {{label}}",
       "destinationNoteAddress": "Only the country is saved. Changing or deleting this address later doesn’t change this search filter.",
       "destinationNotePreference": "Only the country is saved. Changing your search location later doesn’t change this search filter.",
-      "destinationRejected": "Your address couldn’t be confirmed. Choose the country again.",
+      "destinationRejected": "Your address couldn’t be confirmed. Choose the address again.",
       "sourceCurrencyHint": "Only prices listed in {{currency}} count. Kept as saved.",
       "serviceKept": "Service: {{service}}. Saved elsewhere and kept as saved.",
       "removeService": "Remove service",

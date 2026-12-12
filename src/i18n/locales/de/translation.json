@@ -2757,7 +2757,7 @@
       "fromDestination": "Aus {{label}}",
       "destinationNoteAddress": "Gespeichert wird nur das Land. Wenn Sie diese Adresse später ändern oder löschen, bleibt dieser Suchauftrag unverändert.",
       "destinationNotePreference": "Gespeichert wird nur das Land. Wenn Sie Ihren Suchstandort später ändern, bleibt dieser Suchauftrag unverändert.",
-      "destinationRejected": "Ihre Adresse konnte nicht bestätigt werden. Wählen Sie das Land erneut.",
+      "destinationRejected": "Ihre Adresse konnte nicht bestätigt werden. Wählen Sie die Adresse erneut.",
       "sourceCurrencyHint": "Nur Preise in {{currency}} zählen. Bleibt wie gespeichert.",
       "serviceKept": "Versandart: {{service}}. An anderer Stelle gespeichert und unverändert beibehalten.",
       "removeService": "Versandart entfernen",

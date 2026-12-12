@@ -976,7 +976,7 @@ describe("CreateSearchFilterWizard", () => {
             await user.click(screen.getByRole("button", { name: "Use home" }));
             await user.click(screen.getByRole("button", { name: /Speichern/i }));
             const message =
-                "Ihre Adresse konnte nicht bestätigt werden. Wählen Sie das Land erneut.";
+                "Ihre Adresse konnte nicht bestätigt werden. Wählen Sie die Adresse erneut.";
             expect(mockToast.error).toHaveBeenCalledWith(message);
             expect(screen.getByTestId("shipping-section")).toHaveTextContent(message);
             expect(screen.getByTestId("shipping-section")).toHaveAttribute("data-country", "DE");
