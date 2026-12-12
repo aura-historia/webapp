@@ -102,6 +102,7 @@ function ProductThumbnail({
                     src={image.src}
                     alt=""
                     loading="lazy"
+                    ref={image.imageRef}
                     onError={image.onError}
                     className="size-full object-cover"
                 />
