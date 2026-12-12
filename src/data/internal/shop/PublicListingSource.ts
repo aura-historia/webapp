@@ -60,8 +60,9 @@ export type PublicListingSource = {
 
 /**
  * The one site the source's location default selects, as the profile returns it: never address
- * text or the site's label. `point` is present only for business premises located at premises
- * precision, so a warehouse, registered or correspondence address never reaches a map.
+ * text or the site's label. `point` is present only at premises precision on a site the backend
+ * pins: business premises, and for a dealer any site that can hold its stock (backend#3352). A
+ * correspondence-only address never reaches a map.
  */
 export type PublicListingSourceLocation = {
     /** Sent, or the country of the subdivision sent; a location without either is dropped. */
@@ -134,8 +135,9 @@ export function mapPublicListingSourceProfile(
 
 /**
  * Maps the profile's location, dropping what this client cannot use: unknown roles, codes outside
- * the pinned ISO release, a subdivision of another country, and a point that is not on business
- * premises at premises precision (the backend never sends one; the page must not pin it either).
+ * the pinned ISO release, a subdivision of another country, and a point without premises precision
+ * or on a site whose only role is correspondence (the backend never sends one; the page must not
+ * pin it either). Which other sites get a point is the backend's rule.
  * A location with neither a country nor a subdivision (a site known only by its roles) is dropped
  * as a whole.
  */
@@ -154,7 +156,7 @@ export function mapPublicListingSourceLocation(
 
     const roles = PARTY_LOCATION_ROLES.filter((role) => data.roles.includes(role));
     const point =
-        data.precision === "PREMISES" && roles.includes("BUSINESS_PREMISES")
+        data.precision === "PREMISES" && roles.some((role) => role !== "CORRESPONDENCE")
             ? mapToGeographicPoint(data.point)
             : undefined;
     return {

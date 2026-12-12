@@ -5,6 +5,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
 import type { GeographicPoint } from "@/data/internal/geography/GeographicPosition.ts";
+import type { PartyLocationRole } from "@/data/internal/geography/PartyLocation.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { googleMapsEmbedUrl } from "@/features/shop/profile/lib/shopLocationMap.ts";
 import { cn } from "@/lib/utils.ts";
@@ -17,15 +18,17 @@ const TEXT_LINK_CLASS = cn(
 );
 
 type ShopLocationMapProps = {
-    /** The provider's business premises (the profile's `location.point`). */
+    /** The provider's site (the profile's `location.point`). */
     readonly point: GeographicPoint;
+    /** The site's roles: business premises are labelled as such, any other site as the location. */
+    readonly roles: readonly PartyLocationRole[];
     readonly embedKey: string;
     readonly providerName: string;
 };
 
 /**
- * "Business premises" (Redesign, "Provider · Location map"): a fixed section between the header
- * and the listings with a Google Maps embed of the provider's business premises.
+ * "Business premises" or "Location" (Redesign, "Provider · Location map"): a fixed section between
+ * the header and the listings with a Google Maps embed of the provider's site.
  *
  * Nothing is requested from Google before the visitor allows external maps: the server markup,
  * and every visitor without that consent, get a placeholder whose "Load map" saves the same
@@ -34,7 +37,7 @@ type ShopLocationMapProps = {
  * same value to the first client render, so both agree and the map never waits for hydration.
  * The frame keeps its height in every state. The embed carries Google's own link to the larger map, so the section adds none.
  */
-export function ShopLocationMap({ point, embedKey, providerName }: ShopLocationMapProps) {
+export function ShopLocationMap({ point, roles, embedKey, providerName }: ShopLocationMapProps) {
     const { t } = useTranslation();
     const { preferences, updatePreferences } = useUserPreferences();
     // "Load map" replaces itself with the map: focus follows to the frame, so keyboard and screen
@@ -49,7 +52,11 @@ export function ShopLocationMap({ point, embedKey, providerName }: ShopLocationM
             className="flex flex-col gap-3 pt-5 md:pt-7"
         >
             <MonoLabel as="h2" id={HEADING_ID} size="label" className="text-ink-muted">
-                {t("shop.location.map.heading")}
+                {t(
+                    roles.includes("BUSINESS_PREMISES")
+                        ? "shop.location.map.heading"
+                        : "shop.location.map.headingSite",
+                )}
             </MonoLabel>
 
             <div className="relative h-60 overflow-hidden rounded-panel bg-surface-raised shadow-ring md:h-80">
