@@ -161,13 +161,40 @@ describe("cardDeliveryFact", () => {
         ).toMatchObject({ kind: "none", text: "Keine Lieferung zu Ihnen" });
     });
 
-    it("calls an undetermined personal outcome unclear", () => {
-        expect(
-            cardDeliveryFact({ eligibility: "OFFERED" }, { requiredInputs: ["POSTAL_CODE"] }, text),
-        ).toMatchObject({ kind: "unclear", text: "Versand unklar" });
+    it("never calls an undetermined personal outcome unclear (#1505)", () => {
         expect(
             cardDeliveryFact(undefined, { explanations: [{ code: "INCOMPLETE_COVERAGE" }] }, text),
-        ).toMatchObject({ kind: "unclear", text: "Versand unklar" });
+        ).toBeUndefined();
+        expect(
+            cardDeliveryFact(
+                undefined,
+                { requiredInputs: ["POSTAL_CODE"], explanations: [{ code: "UNRESOLVED_TERMS" }] },
+                text,
+            ),
+        ).toBeUndefined();
+    });
+
+    it("falls back to public facts and pick-up when the personal outcome is undetermined", () => {
+        expect(
+            cardDeliveryFact({ eligibility: "OFFERED" }, { requiredInputs: ["POSTAL_CODE"] }, text),
+        ).toMatchObject({ kind: "delivery", text: "Lieferung angeboten" });
+        expect(
+            cardDeliveryFact(
+                { collection: { eligibility: "OFFERED" } },
+                { explanations: [{ code: "INCOMPLETE_COVERAGE" }] },
+                text,
+            ),
+        ).toMatchObject({ kind: "collection", text: "Abholung möglich" });
+        expect(
+            cardDeliveryFact(
+                { collection: { eligibility: "OFFERED" } },
+                {
+                    requiredInputs: ["DESTINATION_COUNTRY"],
+                    collection: { eligibility: "SUBJECT_TO_CONFIRMATION" },
+                },
+                text,
+            ),
+        ).toMatchObject({ kind: "collection", text: "Abholung auf Anfrage" });
     });
 
     it("falls back to public facts when the personal outcome says nothing", () => {
@@ -274,7 +301,6 @@ describe("cardDeliveryFact", () => {
             short(undefined, { eligibility: "SUBJECT_TO_CONFIRMATION", pricePreview: preview }),
         ).toBe("Auf Anfrage 45,00 €");
         expect(short({ eligibility: "SUBJECT_TO_CONFIRMATION" }, undefined)).toBe("Auf Anfrage");
-        expect(short(undefined, { requiredInputs: ["POSTAL_CODE"] })).toBe("Unklar");
         expect(short({ eligibility: "NOT_OFFERED" }, undefined)).toBe("Keine Lieferung");
     });
 

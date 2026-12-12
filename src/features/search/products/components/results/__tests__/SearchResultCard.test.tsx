@@ -162,6 +162,36 @@ describe("SearchResultCard facts line", () => {
         );
     });
 
+    it("leaves out a delivery the backend could not decide for the viewer (#1505)", async () => {
+        const undetermined = {
+            ...makeProductListingUserState(),
+            shipping: {
+                requiredInputs: ["POSTAL_CODE" as const],
+                explanations: [{ code: "INCOMPLETE_COVERAGE" as const }],
+            },
+        };
+        const { unmount } = renderWithRouter(
+            <SearchResultCard product={makeProductListing({ userState: undetermined })} />,
+        );
+        await screen.findByText("Antique Chair");
+        expect(screen.queryByTestId("listing-card-facts")).not.toBeInTheDocument();
+        unmount();
+
+        renderWithRouter(
+            <SearchResultCard
+                product={makeProductListing({
+                    geography: premisesNearby,
+                    userState: undetermined,
+                })}
+                distanceUnit="KILOMETERS"
+            />,
+        );
+        const { line, text } = await factsLine();
+        expect(text).toContain("3,4 km bis zum erfassten Standort des Anbieters");
+        expect(text).not.toMatch(/unklar/i);
+        expect(line.querySelector(".bg-line-strong")).toBeNull();
+    });
+
     it("shows no line on a withdrawn listing", async () => {
         renderWithRouter(
             <SearchResultCard

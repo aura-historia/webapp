@@ -20,12 +20,12 @@ import {
 } from "@/lib/shipping/shippingText.ts";
 
 /** How a delivery fact is drawn: its icon and whether it reads as a negative. */
-export type DeliveryFactKind = "delivery" | "collection" | "none" | "unclear";
+export type DeliveryFactKind = "delivery" | "collection" | "none";
 
 /**
  * The one delivery line a result card shows. `text` and `price` (the preview with its basis) are
  * the full wording that screen readers and the tooltip get; `short` is what the card shows beside
- * its icon ("Delivery €129", "On request", "Unclear"), relying on the icon for the rest.
+ * its icon ("Delivery €129", "On request", "Pick-up only"), relying on the icon for the rest.
  */
 export type CardDeliveryFact = {
     readonly kind: DeliveryFactKind;
@@ -106,23 +106,19 @@ function personalCardFact(
         case "NOT_OFFERED":
             return withCollection(collection, "notToYou", text);
         default:
-            return isUndetermined(personal)
-                ? {
-                      kind: "unclear",
-                      text: t("product.shipping.card.unclear"),
-                      short: t("product.shipping.card.short.unclear"),
-                  }
-                : undefined;
+            // Undecided for the viewer (#1505): a card says nothing it does not know, so the
+            // public facts and pick-up speak instead; the listing page explains why.
+            return undefined;
     }
 }
 
 /**
  * A negative delivery fact with what is known about collection: offered, on request, or nothing
- * (`base` is `notToYou` for the viewer's assessment, `notDelivered` for everyone).
+ * (`base` is `notToYou` for the viewer's assessment, `noDelivery` for everyone).
  */
 function withCollection(
     collection: ShippingEligibility | undefined,
-    base: "notToYou" | "notDelivered",
+    base: "notToYou" | "noDelivery",
     { t }: ShippingText,
 ): CardDeliveryFact {
     if (collection === "OFFERED") {
@@ -154,9 +150,9 @@ function optionsPrice(options: readonly ShippingOption[], text: ShippingText): s
  * The strongest known shipping fact for a card (board "Listing · Delivery line on result
  * cards"). Collection responses never echo the destination, so the personal line says "you",
  * not a country. A price shows only from the backend's `pricePreview`; a missing preview is not
- * free shipping and no price is ever computed or compared here. Without a personal assessment
- * the card only names what is known for every destination, and stays quiet when delivery depends
- * on it.
+ * free shipping and no price is ever computed or compared here. Without a personal assessment,
+ * or with one that cannot decide delivery (#1505: never "Unclear"), the card only names what is
+ * known for every destination, and stays quiet when delivery depends on it.
  */
 export function cardDeliveryFact(
     publicShipping: ListingShippingSummary | undefined,
@@ -172,7 +168,7 @@ export function cardDeliveryFact(
 
     // A destination-independent prohibition holds for every viewer.
     if (publicShipping?.eligibility === "NOT_OFFERED") {
-        return withCollection(collection, "notDelivered", text);
+        return withCollection(collection, "noDelivery", text);
     }
 
     const personalFact = personal && personalCardFact(personal, collection, text);

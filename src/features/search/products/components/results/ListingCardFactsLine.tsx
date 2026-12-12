@@ -15,8 +15,6 @@ const DELIVERY_ICONS: Record<DeliveryFactKind, LucideIcon> = {
     delivery: Truck,
     collection: House,
     none: Truck,
-    // "Unclear" beside the truck: the icon says what is unclear.
-    unclear: Truck,
 };
 
 const ICON_CLASS = "size-3.5 shrink-0 text-ink-muted";
@@ -25,8 +23,9 @@ const ICON_CLASS = "size-3.5 shrink-0 text-ink-muted";
  * The facts line beside a result card's price (boards "Search result card", "Listing ·
  * Delivery line on result cards" and "Search · Location in results"): in a distance search the
  * distance to the provider leads, then a hairline and the strongest known delivery fact, in short
- * wording beside its icon ("Delivery €129", "On request", "Unclear"). No place names: the chips say where the search
- * is centred. Each part shows only what the response returned; with neither there is no line. It
+ * wording beside its icon ("Delivery €129", "On request", "Pick-up only"). No place names: the chips say where the search
+ * is centred. Each part shows only what the response returned, so a delivery the backend could not
+ * decide is left out rather than called unclear (#1505); with neither there is no line. It
  * never claims where the object is or that it ships from there.
  */
 export function ListingCardFactsLine({
