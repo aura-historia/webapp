@@ -20,7 +20,7 @@ import { ContentNoticeReportLink } from "@/features/content-notice/components/Co
 import { contentNoticeSearchForListing } from "@/features/content-notice/lib/contentNoticeSearch.ts";
 import { useWatchlistNotificationMutation } from "@/features/watchlist/api/useWatchlistNotificationMutation.ts";
 import { ListingShippingRows } from "@/features/product/shipping/components/ListingShippingRows.tsx";
-import { ListingProviderLocationRow } from "@/features/product/detail/components/ListingProviderLocationRow.tsx";
+import { ListingProviderLocation } from "@/features/product/detail/components/ListingProviderLocation.tsx";
 import type { ShippingViewer } from "@/features/product/shipping/hooks/useShippingViewer.ts";
 import { cn } from "@/lib/utils.ts";
 import { ToggleBellIcon } from "@/components/common/ToggleBellIcon.tsx";
@@ -121,22 +121,26 @@ export function ProductInfo({
                 </div>
 
                 <div className="flex flex-col gap-3.5">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                        <Link
-                            to="/$lng/providers/$shopSlugId"
-                            params={(current) => ({
-                                ...current,
-                                shopSlugId: product.source.slugId,
-                            })}
-                            from="/$lng"
-                            className={cn(
-                                "inline-flex min-h-6 font-mono text-kicker text-ink-muted uppercase hover:text-brass-ink",
-                                "focus-ring",
-                            )}
-                        >
-                            {product.source.name}
-                        </Link>
-                        {product.source.partner && <PartnerBadge size="md" />}
+                    {/* The provider and where it is based, one group above the title. */}
+                    <div className="flex flex-col gap-1">
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                            <Link
+                                to="/$lng/providers/$shopSlugId"
+                                params={(current) => ({
+                                    ...current,
+                                    shopSlugId: product.source.slugId,
+                                })}
+                                from="/$lng"
+                                className={cn(
+                                    "inline-flex min-h-6 font-mono text-kicker text-ink-muted uppercase hover:text-brass-ink",
+                                    "focus-ring",
+                                )}
+                            >
+                                {product.source.name}
+                            </Link>
+                            {product.source.partner && <PartnerBadge size="md" />}
+                        </div>
+                        <ListingProviderLocation geography={product.geography} />
                     </div>
                     <ProductTitle
                         title={title}
@@ -223,24 +227,17 @@ export function ProductInfo({
                             </span>
                         </div>
                     )}
-                    {/* The Provider row joins the delivery rows below it; empty, it takes no gap. */}
-                    <div className="flex flex-col empty:hidden">
-                        <ListingProviderLocationRow
-                            geography={product.geography}
-                            last={isWithdrawn}
+                    {!isWithdrawn && (
+                        <ListingShippingRows
+                            shipping={product.shipping}
+                            personal={
+                                shippingViewer === "assessed"
+                                    ? product.userState?.shipping
+                                    : undefined
+                            }
+                            viewer={shippingViewer}
                         />
-                        {!isWithdrawn && (
-                            <ListingShippingRows
-                                shipping={product.shipping}
-                                personal={
-                                    shippingViewer === "assessed"
-                                        ? product.userState?.shipping
-                                        : undefined
-                                }
-                                viewer={shippingViewer}
-                            />
-                        )}
-                    </div>
+                    )}
                     <div className="flex flex-col gap-2.5">
                         <ProviderLink
                             product={product}

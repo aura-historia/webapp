@@ -49,7 +49,7 @@ admin workflows in [admin workflows](admin-workflows.md).
     (`ListingGeographyData`: `locationId`, `basis`, `referenceRelease`, `country`, `subdivision`;
     never `point`, `precision` or `distanceKm`). Additive. Decisions: `mapToProductListingDetail`
     maps it with `mapToListingGeography` (an unknown basis or release drops it), and the listing
-    page shows it as the Provider row (see "Provider location" in
+    page shows it under the provider name (see "Provider location" in
     [design guidelines](design-guidelines.md#listing-detail)); the route loader resolves its
     places on the server. The collection details of the watchlist, saved-search matches and the
     auction catalogue carry it too, but `mapPersonalizedProductListingDetails` leaves it unmapped,

@@ -1314,7 +1314,6 @@
       }
     },
     "providerLocation": {
-      "term": "Fournisseur",
       "place": "Implantation : <region>{{region}}</region>, <country>{{country}}</country>",
       "countryOnly": "Implantation : <country>{{country}}</country>"
     }

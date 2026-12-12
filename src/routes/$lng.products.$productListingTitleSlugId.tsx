@@ -31,7 +31,7 @@ export const Route = createFileRoute("/$lng/products/$productListingTitleSlugId"
                 if (isApiNotFoundError(error)) throw notFound();
                 throw error;
             });
-        // The Provider row's place names, so the server renders it.
+        // The place names of the provider's location line, so the server renders it.
         await prefetchLocationPlaces(
             queryClient,
             lng,

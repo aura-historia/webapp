@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { CountryCode, SubdivisionCode } from "@/data/internal/geography/GeographicCodes.ts";
 import type { ListingGeography } from "@/data/internal/geography/ListingGeography.ts";
 import { renderWithQueryClient } from "@/test/utils.tsx";
-import { ListingProviderLocationRow } from "../ListingProviderLocationRow.tsx";
+import { ListingProviderLocation } from "../ListingProviderLocation.tsx";
 
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
     ...(await importOriginal<typeof import("@tanstack/react-router")>()),
@@ -34,13 +34,12 @@ function geography(overrides: Partial<ListingGeography> = {}): ListingGeography 
     };
 }
 
-describe("ListingProviderLocationRow", () => {
+describe("ListingProviderLocation", () => {
     it("names the provider's region and country, each linked to its directory page", async () => {
-        renderWithQueryClient(<ListingProviderLocationRow geography={geography()} />);
+        renderWithQueryClient(<ListingProviderLocation geography={geography()} />);
 
         const value = await screen.findByTestId("listing-provider-location");
         expect(value).toHaveTextContent(/^Standort: Bayern, Deutschland$/);
-        expect(screen.getByRole("term")).toHaveTextContent("Anbieter");
         expect(screen.getByRole("link", { name: "Bayern" })).toHaveAttribute(
             "href",
             "/de/providers/in/deutschland/bayern",
@@ -55,7 +54,7 @@ describe("ListingProviderLocationRow", () => {
         const { subdivision: _subdivision, ...countryOnly } = geography({
             country: "CH" as CountryCode,
         });
-        renderWithQueryClient(<ListingProviderLocationRow geography={countryOnly} />);
+        renderWithQueryClient(<ListingProviderLocation geography={countryOnly} />);
 
         expect(await screen.findByTestId("listing-provider-location")).toHaveTextContent(
             /^Standort: Schweiz$/,
@@ -65,7 +64,7 @@ describe("ListingProviderLocationRow", () => {
 
     it("takes the country from the subdivision when only that is known", async () => {
         const { country: _country, ...subdivisionOnly } = geography();
-        renderWithQueryClient(<ListingProviderLocationRow geography={subdivisionOnly} />);
+        renderWithQueryClient(<ListingProviderLocation geography={subdivisionOnly} />);
 
         expect(await screen.findByTestId("listing-provider-location")).toHaveTextContent(
             /^Standort: Bayern, Deutschland$/,
@@ -74,22 +73,9 @@ describe("ListingProviderLocationRow", () => {
 
     it("renders nothing without a location", () => {
         const { container } = renderWithQueryClient(
-            <ListingProviderLocationRow geography={undefined} />,
+            <ListingProviderLocation geography={undefined} />,
         );
 
         expect(container).toBeEmptyDOMElement();
-    });
-
-    it("joins the delivery rows below it, or closes itself when none follow", async () => {
-        const { unmount } = renderWithQueryClient(
-            <ListingProviderLocationRow geography={geography()} />,
-        );
-        const joined = (await screen.findByTestId("listing-provider-location")).parentElement;
-        expect(joined).toHaveClass("border-b-0");
-        unmount();
-
-        renderWithQueryClient(<ListingProviderLocationRow geography={geography()} last />);
-        const last = (await screen.findByTestId("listing-provider-location")).parentElement;
-        expect(last).not.toHaveClass("border-b-0");
     });
 });

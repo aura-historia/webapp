@@ -1314,7 +1314,6 @@
       }
     },
     "providerLocation": {
-      "term": "Anbieter",
       "place": "Standort: <region>{{region}}</region>, <country>{{country}}</country>",
       "countryOnly": "Standort: <country>{{country}}</country>"
     }

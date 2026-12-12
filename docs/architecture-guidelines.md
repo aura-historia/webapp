@@ -92,7 +92,7 @@ src/features/<feature-name>/
   in `src/features/geography/api/locationPlaceQueries.ts`: only the resolved country and region
   names and paths, never the place tables): awaited on the server so it renders the line, started
   without waiting on a client navigation so the page never waits for the slug tables. The listing
-  loader does the same for the Provider row's places, from the listing's `geography`
+  loader does the same for the places of the provider's location line, from the listing's `geography`
   (`listingGeographyPlace`).
 - The place loader waits for the coverage snapshot (shared with the directory, cached five
   minutes), because it decides whether the page is indexed, and prefetches the first page of the

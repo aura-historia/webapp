@@ -220,36 +220,28 @@ describe("ProductInfo", () => {
         country: "DE" as CountryCode,
         subdivision: "DE-BY" as SubdivisionCode,
     } as const;
-    it("shows the provider's location as the first row under the price", async () => {
+    it("shows where the provider is based under its name, before the title", async () => {
         renderWithQueryClient(<ProductInfo product={{ ...product, geography }} />);
-        const row = await screen.findByTestId("listing-provider-location");
-        expect(row).toHaveTextContent("Standort: Bayern, Deutschland");
-        // Its own list, before the delivery rows, which keep their label.
-        const delivery = screen.getAllByLabelText("Lieferung und Abholung")[0];
+        const line = await screen.findByTestId("listing-provider-location");
+        expect(line).toHaveTextContent("Standort: Bayern, Deutschland");
+        // Grouped with the provider name, above the title, never in the delivery rows.
+        const name = screen.getByRole("link", { name: product.source.name });
+        expect(name.closest("div")?.parentElement).toContainElement(line);
         expect(
-            row.compareDocumentPosition(delivery) & Node.DOCUMENT_POSITION_FOLLOWING,
+            line.compareDocumentPosition(screen.getByRole("heading", { level: 1 })) &
+                Node.DOCUMENT_POSITION_FOLLOWING,
         ).toBeTruthy();
-        expect(delivery).not.toContainElement(row);
+        expect(screen.getAllByLabelText("Lieferung und Abholung")[0]).not.toContainElement(line);
     });
-    it("keeps the provider's location on a withdrawn listing without delivery rows", async () => {
+    it("keeps the provider's location on a withdrawn listing", async () => {
         renderWithQueryClient(
             <ProductInfo product={{ ...product, geography, lifecycle: "WITHDRAWN" }} />,
         );
         expect(await screen.findByTestId("listing-provider-location")).toBeInTheDocument();
-        expect(screen.queryByLabelText("Lieferung und Abholung")).not.toBeInTheDocument();
     });
-    it("shows no provider row without a location", () => {
+    it("shows no location line without a location", () => {
         renderWithQueryClient(<ProductInfo product={product} />);
-        expect(screen.queryByText("Anbieter")).not.toBeInTheDocument();
-    });
-    it("leaves no empty slot on a withdrawn listing without a location", () => {
-        const { container } = renderWithQueryClient(
-            <ProductInfo product={{ ...product, lifecycle: "WITHDRAWN" }} />,
-        );
-        // The ledger slot stays empty, so `empty:hidden` takes it out of the column's gap.
-        const slot = container.querySelector(".empty\\:hidden");
-        expect(slot).not.toBeNull();
-        expect(slot).toBeEmptyDOMElement();
+        expect(screen.queryByTestId("listing-provider-location")).not.toBeInTheDocument();
     });
     it("disables the merchant action for a redacted URL", () => {
         renderWithQueryClient(

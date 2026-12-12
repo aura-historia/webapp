@@ -22,7 +22,7 @@ export type LocationPlaces = {
 
 /**
  * The country and region of a location with the directory pages they link to: the provider page's
- * location line and the listing page's Provider row. A region's page lies under every subdivision
+ * location line and the listing page's provider line. A region's page lies under every subdivision
  * ISO 3166-2 nests it in (`/france/ile-de-france/paris` for Paris); if that chain is broken, the
  * region is left out rather than linked to a page that does not exist. ISO nests subdivisions at
  * most three deep, so a trail with its country fits the four segments a place URL takes.

@@ -17,13 +17,9 @@ import {
 import { ListingShippingDetailsDialog } from "@/features/product/shipping/components/ListingShippingDetailsDialog.tsx";
 import { cn } from "@/lib/utils.ts";
 
-/** One row of the ledger under the listing price; the Provider row above it uses it too. */
-export const SUMMARY_ROW_CLASS =
+const ROW_CLASS =
     "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1.5 border-b border-line-subtle py-3 sm:grid-cols-[7rem_minmax(0,1fr)_auto]";
-export const SUMMARY_TERM_CLASS = cn(monoLabelVariants({ size: "label" }), "text-ink-muted");
-/** A row's value without an action: under its term on phones, beside it from `sm`. */
-export const SUMMARY_VALUE_CLASS =
-    "col-span-2 col-start-1 row-start-2 sm:col-span-1 text-body-sm sm:col-start-2 sm:row-start-1";
+const TERM_CLASS = cn(monoLabelVariants({ size: "label" }), "text-ink-muted");
 
 /**
  * The Delivery and Collection rows under the listing price (board "Listing · Delivery &
@@ -57,8 +53,8 @@ export function ListingShippingRows({
                 aria-label={t("product.shipping.summary.label")}
                 className="flex flex-col border-t border-line-subtle"
             >
-                <div className={SUMMARY_ROW_CLASS}>
-                    <dt className={SUMMARY_TERM_CLASS}>{t("product.shipping.summary.delivery")}</dt>
+                <div className={ROW_CLASS}>
+                    <dt className={TERM_CLASS}>{t("product.shipping.summary.delivery")}</dt>
                     <dd
                         aria-busy={checking || undefined}
                         className="col-span-2 col-start-1 row-start-2 sm:col-span-1 flex min-w-0 items-baseline gap-2 text-body-sm sm:col-start-2 sm:row-start-1"
@@ -101,11 +97,11 @@ export function ListingShippingRows({
                         </button>
                     </dd>
                 </div>
-                <div className={SUMMARY_ROW_CLASS}>
-                    <dt className={SUMMARY_TERM_CLASS}>
-                        {t("product.shipping.summary.collection")}
-                    </dt>
-                    <dd className={SUMMARY_VALUE_CLASS}>{collection}</dd>
+                <div className={ROW_CLASS}>
+                    <dt className={TERM_CLASS}>{t("product.shipping.summary.collection")}</dt>
+                    <dd className="col-span-2 col-start-1 row-start-2 sm:col-span-1 text-body-sm sm:col-start-2 sm:row-start-1">
+                        {collection}
+                    </dd>
                 </div>
             </dl>
             <ListingShippingDetailsDialog
