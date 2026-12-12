@@ -66,7 +66,11 @@ admin workflows in [admin workflows](admin-workflows.md).
     address the email provider cannot reach (display text, spaces, non-ASCII before the `@`),
     and no longer `503`/`500` for email provider failures. Adopted as is: the newsletter form
     shows the generic `apiErrors.BAD_BODY_VALUE` message. Account emails are returned with an
-    international domain in punycode; the account pages show them as returned.
+    international domain in punycode, which the account pages and navigation show in Unicode
+    (`formatEmailForDisplay`); the sign-up refusals that came with it (non-ASCII before the `@`, a
+    domain not in punycode, an unlinked Google sign-in) were adopted by
+    [#1485](https://github.com/aura-historia/webapp/issues/1485) (`normalizeEmail`,
+    `preSignUpRefusal`).
   - **Provider slug `in` reserved**
     ([backend#3337](https://github.com/aura-historia/backend/issues/3337)): descriptions only; no
     provider can take the slug of the directory's `/providers/in/` routes.
