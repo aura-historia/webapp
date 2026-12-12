@@ -220,18 +220,20 @@ describe("ProductInfo", () => {
         country: "DE" as CountryCode,
         subdivision: "DE-BY" as SubdivisionCode,
     } as const;
-    it("shows where the provider is based under its name, before the title", async () => {
+    it("shows where the provider is based inline after its name, as a link of its own", async () => {
         renderWithQueryClient(<ProductInfo product={{ ...product, geography }} />);
-        const line = await screen.findByTestId("listing-provider-location");
-        expect(line).toHaveTextContent("Standort: Bayern, Deutschland");
-        // Grouped with the provider name, above the title, never in the delivery rows.
+        const location = await screen.findByTestId("listing-provider-location");
+        expect(location).toHaveTextContent("Standort: (Bayern, Deutschland)");
+        // In the provider name's row, after the name, and never in the delivery rows.
         const name = screen.getByRole("link", { name: product.source.name });
-        expect(name.closest("div")?.parentElement).toContainElement(line);
+        expect(name.parentElement).toContainElement(location);
         expect(
-            line.compareDocumentPosition(screen.getByRole("heading", { level: 1 })) &
-                Node.DOCUMENT_POSITION_FOLLOWING,
+            name.compareDocumentPosition(location) & Node.DOCUMENT_POSITION_FOLLOWING,
         ).toBeTruthy();
-        expect(screen.getAllByLabelText("Lieferung und Abholung")[0]).not.toContainElement(line);
+        expect(location).not.toContainElement(name);
+        expect(screen.getAllByLabelText("Lieferung und Abholung")[0]).not.toContainElement(
+            location,
+        );
     });
     it("keeps the provider's location on a withdrawn listing", async () => {
         renderWithQueryClient(

@@ -1314,8 +1314,8 @@
       }
     },
     "providerLocation": {
-      "place": "Standort: <region>{{region}}</region>, <country>{{country}}</country>",
-      "countryOnly": "Standort: <country>{{country}}</country>"
+      "label": "Standort:",
+      "place": "{{region}}, {{country}}"
     }
   },
   "listingAvailability": {

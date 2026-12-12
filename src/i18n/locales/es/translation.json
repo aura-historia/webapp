@@ -1314,8 +1314,8 @@
       }
     },
     "providerLocation": {
-      "place": "Con sede en <region>{{region}}</region>, <country>{{country}}</country>",
-      "countryOnly": "Con sede en <country>{{country}}</country>"
+      "label": "Ubicación:",
+      "place": "{{region}}, {{country}}"
     }
   },
   "listingAvailability": {

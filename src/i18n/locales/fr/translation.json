@@ -1314,8 +1314,8 @@
       }
     },
     "providerLocation": {
-      "place": "Implantation : <region>{{region}}</region>, <country>{{country}}</country>",
-      "countryOnly": "Implantation : <country>{{country}}</country>"
+      "label": "Localisation :",
+      "place": "{{region}}, {{country}}"
     }
   },
   "listingAvailability": {

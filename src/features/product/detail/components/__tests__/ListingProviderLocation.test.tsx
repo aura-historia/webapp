@@ -35,18 +35,16 @@ function geography(overrides: Partial<ListingGeography> = {}): ListingGeography 
 }
 
 describe("ListingProviderLocation", () => {
-    it("names the provider's region and country, each linked to its directory page", async () => {
+    it("names the provider's region and country as one link to the region's directory page", async () => {
         renderWithQueryClient(<ListingProviderLocation geography={geography()} />);
 
         const value = await screen.findByTestId("listing-provider-location");
-        expect(value).toHaveTextContent(/^Standort: Bayern, Deutschland$/);
-        expect(screen.getByRole("link", { name: "Bayern" })).toHaveAttribute(
+        // "Standort:" is for screen readers; the brackets and the pin are what sighted readers see.
+        expect(value).toHaveTextContent(/^Standort: \(Bayern, Deutschland\)$/);
+        expect(screen.getAllByRole("link")).toHaveLength(1);
+        expect(screen.getByRole("link", { name: "Bayern, Deutschland" })).toHaveAttribute(
             "href",
             "/de/providers/in/deutschland/bayern",
-        );
-        expect(screen.getByRole("link", { name: "Deutschland" })).toHaveAttribute(
-            "href",
-            "/de/providers/in/deutschland",
         );
     });
 
@@ -57,9 +55,12 @@ describe("ListingProviderLocation", () => {
         renderWithQueryClient(<ListingProviderLocation geography={countryOnly} />);
 
         expect(await screen.findByTestId("listing-provider-location")).toHaveTextContent(
-            /^Standort: Schweiz$/,
+            /^Standort: \(Schweiz\)$/,
         );
-        expect(screen.getAllByRole("link")).toHaveLength(1);
+        expect(screen.getByRole("link", { name: "Schweiz" })).toHaveAttribute(
+            "href",
+            "/de/providers/in/schweiz",
+        );
     });
 
     it("takes the country from the subdivision when only that is known", async () => {
@@ -67,7 +68,7 @@ describe("ListingProviderLocation", () => {
         renderWithQueryClient(<ListingProviderLocation geography={subdivisionOnly} />);
 
         expect(await screen.findByTestId("listing-provider-location")).toHaveTextContent(
-            /^Standort: Bayern, Deutschland$/,
+            /^Standort: \(Bayern, Deutschland\)$/,
         );
     });
 

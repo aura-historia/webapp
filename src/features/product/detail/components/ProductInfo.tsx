@@ -121,26 +121,23 @@ export function ProductInfo({
                 </div>
 
                 <div className="flex flex-col gap-3.5">
-                    {/* The provider and where it is based, one group above the title. */}
-                    <div className="flex flex-col gap-1">
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                            <Link
-                                to="/$lng/providers/$shopSlugId"
-                                params={(current) => ({
-                                    ...current,
-                                    shopSlugId: product.source.slugId,
-                                })}
-                                from="/$lng"
-                                className={cn(
-                                    "inline-flex min-h-6 font-mono text-kicker text-ink-muted uppercase hover:text-brass-ink",
-                                    "focus-ring",
-                                )}
-                            >
-                                {product.source.name}
-                            </Link>
-                            {product.source.partner && <PartnerBadge size="md" />}
-                        </div>
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                        <Link
+                            to="/$lng/providers/$shopSlugId"
+                            params={(current) => ({
+                                ...current,
+                                shopSlugId: product.source.slugId,
+                            })}
+                            from="/$lng"
+                            className={cn(
+                                "inline-flex min-h-6 font-mono text-kicker text-ink-muted uppercase hover:text-brass-ink",
+                                "focus-ring",
+                            )}
+                        >
+                            {product.source.name}
+                        </Link>
                         <ListingProviderLocation geography={product.geography} />
+                        {product.source.partner && <PartnerBadge size="md" />}
                     </div>
                     <ProductTitle
                         title={title}

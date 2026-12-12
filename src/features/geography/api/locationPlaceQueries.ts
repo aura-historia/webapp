@@ -18,7 +18,7 @@ import {
 
 /**
  * A location's country and region, with their directory pages, in `language`: the provider page's
- * location line and the listing page's provider line. Only the resolved places are cached, never
+ * location line and the place after the listing page's provider name. Only the resolved places are cached, never
  * the tables they come from, so a server-rendered page carries a few names rather than every
  * country and region (like the directory's `subdivisionNames`). The generated tables name and slug
  * every country code the mappers accept; a region without a slug is left out (`resolveLocationPlaces`
