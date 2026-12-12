@@ -176,7 +176,7 @@ export function SearchFilterStep({ onDone }: SearchFilterStepProps) {
                         render={({ field }) => (
                             <FormItem className="gap-2">
                                 <FormLabel className={FIELD_LABEL_CLASS}>
-                                    {t("searchFilter.saveDialog.nameLabel")}
+                                    {t("searchFilter.saveDialog.filterNameLabel")}
                                 </FormLabel>
                                 <FormControl>
                                     <Input

@@ -2649,7 +2649,7 @@
     "quotaReached": "Sie haben die maximale Anzahl an Suchaufträgen erreicht. Upgraden Sie Ihr Abonnement für mehr.",
     "saveDialog": {
       "title": "Suche speichern",
-      "nameLabel": "Name des Suchauftrags",
+      "filterNameLabel": "Name des Suchauftrags",
       "namePlaceholder": "z. B. Mater Dolorosa Barockgemälde",
       "queryLabel_one": "Suchbegriff",
       "queryLabel_other": "Suchbegriffe",

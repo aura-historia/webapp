@@ -350,7 +350,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                                     render={({ field }) => (
                                         <FormItem className="gap-2">
                                             <FormLabel className="text-meta font-medium text-ink data-[error=true]:text-oxblood">
-                                                {t("searchFilter.saveDialog.nameLabel")}
+                                                {t("searchFilter.saveDialog.filterNameLabel")}
                                             </FormLabel>
                                             <FormControl>
                                                 <Input

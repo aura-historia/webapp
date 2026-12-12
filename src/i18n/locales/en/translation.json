@@ -2649,7 +2649,7 @@
     "quotaReached": "You have reached the maximum number of search filters. Upgrade your subscription for more.",
     "saveDialog": {
       "title": "Save search",
-      "nameLabel": "Search filter name",
+      "filterNameLabel": "Search filter name",
       "namePlaceholder": "e.g. Mater Dolorosa Baroque Painting",
       "queryLabel_one": "Search Query",
       "queryLabel_other": "Search Queries",
