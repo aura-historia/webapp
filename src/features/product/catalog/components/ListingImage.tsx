@@ -1,4 +1,10 @@
-import { type ImgHTMLAttributes, type ReactNode, useState } from "react";
+import {
+    type ImgHTMLAttributes,
+    type ReactNode,
+    type RefCallback,
+    useCallback,
+    useState,
+} from "react";
 import { isRestrictedImage, type ProductImage } from "@/data/internal/product/ProductImageData.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -12,6 +18,17 @@ type ListingImageState =
     | { readonly status: ListingImageFallback; readonly src?: undefined }
     | { readonly status: "ready"; readonly src: string };
 
+/** Handlers every `<img>` rendered from {@link useListingImage} must carry. */
+type ListingImageHandlers = {
+    readonly onError: () => void;
+    /**
+     * Catches a load that failed before React attached `onError`. A server-rendered image starts
+     * loading while the HTML is parsed; if it errors before hydration, the `error` event is gone
+     * and the browser's broken-image icon stays (#1497).
+     */
+    readonly imageRef: RefCallback<HTMLImageElement>;
+};
+
 /**
  * The sensitive-content gate for one listing image. Every listing photo goes through it, so the
  * consent rule lives in one place: a restricted image is never given a URL to load.
@@ -19,16 +36,25 @@ type ListingImageState =
 export function useListingImage(
     image: ProductImage | undefined,
     showSensitiveContent: boolean,
-): ListingImageState & { readonly onError: () => void } {
-    const [failed, setFailed] = useState(false);
-    const onError = () => setFailed(true);
-    if (image && isRestrictedImage(image, showSensitiveContent)) {
-        return { status: "restricted", onError };
-    }
+): ListingImageState & ListingImageHandlers {
     const src = image?.url?.href;
-    if (!src) return { status: "missing", onError };
-    if (failed) return { status: "failed", onError };
-    return { status: "ready", src, onError };
+    // Keyed by URL so a reused component does not carry one image's failure over to the next.
+    const [failedSrc, setFailedSrc] = useState<string>();
+    const onError = useCallback(() => setFailedSrc(src), [src]);
+    const imageRef = useCallback(
+        (img: HTMLImageElement | null) => {
+            // A finished load with no pixels is a broken image (an error page served as the URL).
+            if (img?.complete && img.naturalWidth === 0) setFailedSrc(src);
+        },
+        [src],
+    );
+    const handlers = { onError, imageRef };
+    if (image && isRestrictedImage(image, showSensitiveContent)) {
+        return { status: "restricted", ...handlers };
+    }
+    if (!src) return { status: "missing", ...handlers };
+    if (failedSrc === src) return { status: "failed", ...handlers };
+    return { status: "ready", src, ...handlers };
 }
 
 type ListingImageProps = Pick<
@@ -64,6 +90,7 @@ export function ListingImage({
             loading={loading}
             decoding={decoding}
             {...imgProps}
+            ref={state.imageRef}
             onError={state.onError}
             className={cn("size-full object-cover", className)}
         />
