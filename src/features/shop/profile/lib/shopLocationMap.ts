@@ -33,14 +33,3 @@ export function googleMapsEmbedUrl(
     url.searchParams.set("language", language);
     return url.toString();
 }
-
-/**
- * Google Maps at the point (Maps URLs, no key). A plain link: following it is the visitor's own
- * navigation to Google, so it needs no external-maps consent.
- */
-export function googleMapsSearchUrl(point: GeographicPoint): string {
-    const url = new URL("https://www.google.com/maps/search/");
-    url.searchParams.set("api", "1");
-    url.searchParams.set("query", pointQuery(point));
-    return url.toString();
-}

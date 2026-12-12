@@ -1,15 +1,12 @@
 import { Link, useHydrated } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { useCallback, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
 import type { GeographicPoint } from "@/data/internal/geography/GeographicPosition.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
-import {
-    googleMapsEmbedUrl,
-    googleMapsSearchUrl,
-} from "@/features/shop/profile/lib/shopLocationMap.ts";
+import { googleMapsEmbedUrl } from "@/features/shop/profile/lib/shopLocationMap.ts";
 import { cn } from "@/lib/utils.ts";
 
 const HEADING_ID = "shop-location-map-heading";
@@ -34,7 +31,7 @@ type ShopLocationMapProps = {
  * and every visitor without that consent, get a placeholder whose "Load map" saves the same
  * consent as the banner (`externalMapConsent`). The iframe is only rendered after hydration, so
  * server and first client render agree whatever the visitor chose. The frame keeps its height in
- * every state. "Open in Google Maps" is a plain link and works without consent.
+ * every state. The embed carries Google's own link to the larger map, so the section adds none.
  */
 export function ShopLocationMap({ point, embedKey, providerName }: ShopLocationMapProps) {
     const { t } = useTranslation();
@@ -51,24 +48,9 @@ export function ShopLocationMap({ point, embedKey, providerName }: ShopLocationM
             data-testid="shop-location-map"
             className="flex flex-col gap-3 pt-5 md:pt-7"
         >
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-                <MonoLabel as="h2" id={HEADING_ID} size="label" className="text-ink-muted">
-                    {t("shop.location.map.heading")}
-                </MonoLabel>
-                <a
-                    href={googleMapsSearchUrl(point)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(
-                        "inline-flex min-h-11 items-center gap-1.5 text-meta font-medium text-ink",
-                        TEXT_LINK_CLASS,
-                    )}
-                >
-                    {t("shop.location.map.open")}
-                    <span className="sr-only"> {t("shop.header.newTab")}</span>
-                    <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
-                </a>
-            </div>
+            <MonoLabel as="h2" id={HEADING_ID} size="label" className="text-ink-muted">
+                {t("shop.location.map.heading")}
+            </MonoLabel>
 
             <div className="relative h-60 overflow-hidden rounded-panel bg-surface-raised shadow-ring md:h-80">
                 {showMap ? (

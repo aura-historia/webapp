@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
-import { googleMapsEmbedUrl, googleMapsSearchUrl, shopMapPoint } from "../shopLocationMap.ts";
+import { googleMapsEmbedUrl, shopMapPoint } from "../shopLocationMap.ts";
 
 const POINT = { latitude: 48.13725, longitude: 11.5754 };
 
@@ -26,13 +26,5 @@ describe("googleMapsEmbedUrl", () => {
             zoom: "15",
             language: "de",
         });
-    });
-});
-
-describe("googleMapsSearchUrl", () => {
-    it("opens Google Maps at the point without a key", () => {
-        expect(googleMapsSearchUrl(POINT)).toBe(
-            "https://www.google.com/maps/search/?api=1&query=48.13725%2C11.5754",
-        );
     });
 });

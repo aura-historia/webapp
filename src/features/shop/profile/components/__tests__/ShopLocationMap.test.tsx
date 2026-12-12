@@ -134,13 +134,13 @@ describe("ShopLocationMap", () => {
         expect(screen.getByRole("button", { name: "Karte laden" })).toBeInTheDocument();
     });
 
-    it("links Google Maps at the point without consent", () => {
+    it("adds no link to Google of its own: the embed carries one", () => {
         renderMap(undefined);
 
-        expect(screen.getByRole("link", { name: /^In Google Maps öffnen/ })).toHaveAttribute(
-            "href",
-            "https://www.google.com/maps/search/?api=1&query=48.13725%2C11.5754",
-        );
+        // Before consent the only link is the one to the cookie settings.
+        expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+            "/de/consent-settings",
+        ]);
     });
 
     it("names the source and no geodata provider: the terms link its attribution", () => {
