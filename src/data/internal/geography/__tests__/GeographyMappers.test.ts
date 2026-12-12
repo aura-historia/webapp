@@ -65,6 +65,13 @@ describe("mapToListingGeography", () => {
             }),
         ).toEqual({ ...base, subdivision: "DE-BY" });
     });
+
+    it("drops a subdivision of another country, so no place is named in the wrong country", () => {
+        expect(mapToListingGeography({ ...base, country: "AT", subdivision: "DE-BY" })).toEqual({
+            ...base,
+            country: "AT",
+        });
+    });
 });
 
 describe("user addresses", () => {

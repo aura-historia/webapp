@@ -242,6 +242,15 @@ describe("ProductInfo", () => {
         renderWithQueryClient(<ProductInfo product={product} />);
         expect(screen.queryByText("Anbieter")).not.toBeInTheDocument();
     });
+    it("leaves no empty slot on a withdrawn listing without a location", () => {
+        const { container } = renderWithQueryClient(
+            <ProductInfo product={{ ...product, lifecycle: "WITHDRAWN" }} />,
+        );
+        // The ledger slot stays empty, so `empty:hidden` takes it out of the column's gap.
+        const slot = container.querySelector(".empty\\:hidden");
+        expect(slot).not.toBeNull();
+        expect(slot).toBeEmptyDOMElement();
+    });
     it("disables the merchant action for a redacted URL", () => {
         renderWithQueryClient(
             <ProductInfo product={{ ...product, url: undefined, viewLink: undefined }} />,

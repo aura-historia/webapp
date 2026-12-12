@@ -20,8 +20,9 @@ import {
  * A location's country and region, with their directory pages, in `language`: the provider page's
  * location line and the listing page's Provider row. Only the resolved places are cached, never
  * the tables they come from, so a server-rendered page carries a few names rather than every
- * country and region (like the directory's `subdivisionNames`). `null` when the country is unknown
- * to the tables; the place is then left out.
+ * country and region (like the directory's `subdivisionNames`). The generated tables name and slug
+ * every country code the mappers accept; a region without a slug is left out (`resolveLocationPlaces`
+ * then finds its chain broken), and a failed query leaves the place out.
  */
 export function locationPlacesQueryOptions(language: string, location: PlaceLocation) {
     return queryOptions({
