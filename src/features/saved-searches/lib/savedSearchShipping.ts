@@ -11,6 +11,9 @@ import {
     type UnsupportedShippingSearch,
 } from "@/data/internal/shipping/ShippingSearch.ts";
 
+/** How the search-filter wizard was opened. */
+export type SavedSearchWizardMode = "create" | "edit" | "duplicate";
+
 /** The shipping predicate a saved search stores, or `UNSUPPORTED` when the app cannot read it. */
 export type StoredShipping = ShippingSearch | UnsupportedShippingSearch;
 
@@ -94,7 +97,7 @@ export function resolveShippingChange({
     touched,
     acceptance,
 }: {
-    readonly mode: "create" | "edit" | "duplicate";
+    readonly mode: SavedSearchWizardMode;
     readonly stored: StoredShipping | undefined;
     readonly value: ShippingSearch | undefined;
     readonly touched: boolean;
@@ -117,7 +120,7 @@ export function resolveShippingChange({
 export function effectiveShipping(
     change: ShippingChange,
     stored: StoredShipping | undefined,
-    mode: "create" | "edit" | "duplicate",
+    mode: SavedSearchWizardMode,
 ): StoredShipping | undefined {
     if (change.kind === "set") return change.shipping ?? undefined;
     return mode === "edit" ? stored : undefined;
@@ -126,7 +129,7 @@ export function effectiveShipping(
 /** The predicate the wizard's controls start from: the stored one, unless it cannot be read. */
 export function initialShippingValue(
     stored: StoredShipping | undefined,
-    mode: "create" | "edit" | "duplicate",
+    mode: SavedSearchWizardMode,
 ): ShippingSearch | undefined {
     if (mode === "create" || stored === UNSUPPORTED_SHIPPING_SEARCH) return undefined;
     return stored;

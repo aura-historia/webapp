@@ -35,7 +35,11 @@ import { ProductStateFilter } from "@/features/search/products/components/filter
 import { useCreateUserSearchFilter } from "@/features/saved-searches/api/useCreateUserSearchFilter.ts";
 import { useUpdateUserSearchFilter } from "@/features/saved-searches/api/useUpdateUserSearchFilter.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import type { UserSearchFilter } from "@/data/internal/search-filter/UserSearchFilter.ts";
+import type {
+    UserSearchFilter,
+    UserSearchFilterCreateData,
+    UserSearchFilterPatchData,
+} from "@/data/internal/search-filter/UserSearchFilter.ts";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { SearchFilterWizardConfirmStep } from "@/features/saved-searches/components/SearchFilterWizardConfirmStep.tsx";
@@ -54,6 +58,7 @@ import {
     type GeographyChange,
     resolveGeographyChange,
     type SavedSearchLocation,
+    type StoredGeography,
     toSavedSearchLocation,
 } from "@/features/saved-searches/lib/savedSearchLocation.ts";
 import {
@@ -71,8 +76,10 @@ import {
     initialShippingValue,
     isShippingDestinationRejection,
     resolveShippingChange,
+    type SavedSearchWizardMode,
     type ShippingChange,
     type ShippingDestinationChoice,
+    type StoredShipping,
     shippingDestinationChoices,
 } from "@/features/saved-searches/lib/savedSearchShipping.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
@@ -208,6 +215,60 @@ function storedOriginPoint(geography: GeographicSearch | UnsupportedGeography | 
         : undefined;
 }
 
+/**
+ * The location and delivery members of an edit: omitted to keep what is stored, `null` to clear
+ * it, a value to replace it, with the acceptance of a chosen account destination.
+ */
+function patchLocationFields(
+    geography: GeographyChange,
+    shipping: ShippingChange,
+): Pick<UserSearchFilterPatchData, "geography" | "shipping" | "acceptShippingDestination"> {
+    return {
+        ...(geography.kind === "set" ? { geography: geography.geography } : {}),
+        ...(shipping.kind === "set" ? { shipping: shipping.shipping } : {}),
+        ...(shipping.kind === "set" && shipping.acceptance
+            ? { acceptShippingDestination: shipping.acceptance }
+            : {}),
+    };
+}
+
+/** The location and delivery members of a new filter: values only, never a clearing `null`. */
+function createLocationFields(
+    geography: GeographyChange,
+    shipping: ShippingChange,
+): Pick<UserSearchFilterCreateData, "geography" | "shipping" | "acceptShippingDestination"> {
+    const shippingValue = shipping.kind === "set" ? shipping.shipping : null;
+    return {
+        ...(geography.kind === "set" && geography.geography
+            ? { geography: geography.geography }
+            : {}),
+        ...(shippingValue ? { shipping: shippingValue } : {}),
+        ...(shippingValue && shipping.kind === "set" && shipping.acceptance
+            ? { acceptShippingDestination: shipping.acceptance }
+            : {}),
+    };
+}
+
+/** What the confirm step's preview sends for the location the filter will hold. */
+function toPreviewGeography(
+    change: GeographyChange,
+    afterSave: StoredGeography | undefined,
+    originKey: string | undefined,
+    filterId: string | undefined,
+): PreviewGeography | "waiting" | "unsupported" | undefined {
+    if (change.kind === "blocked") return "waiting";
+    if (afterSave === UNSUPPORTED_GEOGRAPHY) return "unsupported";
+    if (!afterSave) return undefined;
+    return { geography: afterSave, key: previewGeographyKey(afterSave, originKey, filterId) };
+}
+
+/** What the confirm step's preview sends for the delivery predicate the filter will hold. */
+function toPreviewShipping(
+    afterSave: StoredShipping | undefined,
+): ShippingSearch | "unsupported" | undefined {
+    return afterSave === UNSUPPORTED_SHIPPING_SEARCH ? "unsupported" : afterSave;
+}
+
 const HINT_CLASS = "text-meta text-ink-muted";
 const MESSAGE_CLASS = "text-meta text-oxblood";
 const OPTIONAL_TAG_CLASS =
@@ -311,7 +372,7 @@ function LockedStepNotice() {
 type Props = {
     readonly open: boolean;
     readonly onOpenChange: (open: boolean) => void;
-    readonly mode: "create" | "edit" | "duplicate";
+    readonly mode: SavedSearchWizardMode;
     readonly filter?: UserSearchFilter;
     /**
      * Name and search terms a new filter starts with (create only), e.g. from the registration
@@ -491,26 +552,34 @@ export function CreateSearchFilterWizard({
         }
     }, [step]);
 
+    /** Moves to a step, sliding in from the side it lies on. */
+    const showStep = useCallback(
+        (target: number) => {
+            setDirection(step > target ? -1 : 1);
+            setStep(target);
+        },
+        [step],
+    );
+
+    /** The backend refused the chosen address or search location: keep the country, unclaimed. */
+    const rejectShippingDestination = useCallback(() => {
+        const message = t("searchFilter.shipping.destinationRejected");
+        setShippingDestination(undefined);
+        setShippingProblem(message);
+        toast.error(message);
+        showStep(SHIPPING_STEP);
+    }, [t, showStep]);
+
     const handleSave = useCallback(() => {
         if (geographyChange.kind === "blocked") {
             // The chosen starting point cannot be used: show the Location step and its problem.
             if (geographyChange.reason === "unavailable") {
                 toast.error(t("searchFilter.location.needsStartingPoint"));
-                setDirection(step > LOCATION_STEP ? -1 : 1);
-                setStep(LOCATION_STEP);
+                showStep(LOCATION_STEP);
             }
             return;
         }
-        const geography =
-            geographyChange.kind === "set" ? { geography: geographyChange.geography } : {};
-        const acceptance = shippingChange.kind === "set" ? shippingChange.acceptance : undefined;
-        const shippingPatch =
-            shippingChange.kind === "set"
-                ? {
-                      shipping: shippingChange.shipping,
-                      ...(acceptance ? { acceptShippingDestination: acceptance } : {}),
-                  }
-                : {};
+        const sendsAcceptance = shippingChange.kind === "set" && !!shippingChange.acceptance;
         const { name: filterName, queryTerms, enhancedSearchDescription } = nameForm.getValues();
         const description = enhancedSearchDescription || undefined;
         const search: SearchFilterArguments = {
@@ -526,14 +595,8 @@ export function CreateSearchFilterWizard({
                 onSaved?.();
             },
             onError: (e: Error) => {
-                if (acceptance && isShippingDestinationRejection(e)) {
-                    // The country stays; it is no longer claimed to come from the address.
-                    const message = t("searchFilter.shipping.destinationRejected");
-                    setShippingDestination(undefined);
-                    setShippingProblem(message);
-                    toast.error(message);
-                    setDirection(step > SHIPPING_STEP ? -1 : 1);
-                    setStep(SHIPPING_STEP);
+                if (sendsAcceptance && isShippingDestinationRejection(e)) {
+                    rejectShippingDestination();
                     return;
                 }
                 toast.error(e.message);
@@ -547,8 +610,7 @@ export function CreateSearchFilterWizard({
                         name: filterName,
                         enhancedSearchDescription: description ?? null,
                         search,
-                        ...geography,
-                        ...shippingPatch,
+                        ...patchLocationFields(geographyChange, shippingChange),
                     },
                 },
                 callbacks,
@@ -559,13 +621,7 @@ export function CreateSearchFilterWizard({
                     name: filterName,
                     enhancedSearchDescription: description,
                     search,
-                    ...(geography.geography ? { geography: geography.geography } : {}),
-                    ...(shippingChange.kind === "set" && shippingChange.shipping
-                        ? {
-                              shipping: shippingChange.shipping,
-                              ...(acceptance ? { acceptShippingDestination: acceptance } : {}),
-                          }
-                        : {}),
+                    ...createLocationFields(geographyChange, shippingChange),
                     ...(mode === "create" && initialValues?.notifications !== undefined
                         ? { notifications: initialValues.notifications }
                         : {}),
@@ -576,7 +632,8 @@ export function CreateSearchFilterWizard({
     }, [
         geographyChange,
         shippingChange,
-        step,
+        showStep,
+        rejectShippingDestination,
         filter,
         createFilter,
         updateFilter,
@@ -654,16 +711,13 @@ export function CreateSearchFilterWizard({
         originLabel: newOrigin?.label,
         shipping: shippingAfterSave,
     };
-    const previewShipping =
-        shippingAfterSave === UNSUPPORTED_SHIPPING_SEARCH ? "unsupported" : shippingAfterSave;
-    let previewGeography: PreviewGeography | "waiting" | "unsupported" | undefined;
-    if (geographyChange.kind === "blocked") previewGeography = "waiting";
-    else if (afterSave === UNSUPPORTED_GEOGRAPHY) previewGeography = "unsupported";
-    else if (afterSave)
-        previewGeography = {
-            geography: afterSave,
-            key: previewGeographyKey(afterSave, newOrigin?.key, filter?.id),
-        };
+    const previewShipping = toPreviewShipping(shippingAfterSave);
+    const previewGeography = toPreviewGeography(
+        geographyChange,
+        afterSave,
+        newOrigin?.key,
+        filter?.id,
+    );
 
     /**
      * Returns the content for the current step:

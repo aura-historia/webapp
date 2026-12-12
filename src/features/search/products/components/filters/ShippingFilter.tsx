@@ -67,6 +67,39 @@ type ShippingFilterFieldsProps = {
     readonly children?: ReactNode;
 };
 
+function destinationOptionValue(choice: ShippingDestinationChoice): string {
+    return `${DESTINATION_PREFIX}${choice.key}`;
+}
+
+/**
+ * Any country, then the account destinations (saved searches only), then every country by name
+ * in the page language with its code.
+ */
+function buildCountryOptions(
+    destinations: readonly ShippingDestinationChoice[],
+    language: string,
+    t: TFunction,
+): PickerOption[] {
+    const countries = listCountryCodes()
+        .map((code) => ({ value: code, label: formatCountryName(code, language), detail: code }))
+        .sort((left, right) => left.label.localeCompare(right.label, language));
+    return [
+        { value: ANY_COUNTRY, label: t("search.shipping.anyCountry") },
+        ...destinations.map((choice) => {
+            const name = formatCountryName(choice.country, language);
+            return {
+                value: destinationOptionValue(choice),
+                label: choice.label,
+                description: choice.searchLocation
+                    ? t("searchFilter.shipping.destinationSearchLocation", { country: name })
+                    : name,
+                detail: choice.country,
+            };
+        }),
+        ...countries,
+    ];
+}
+
 /** Why a typed maximum cannot be used: not a number, or more decimals than its currency has. */
 function maximumErrorMessage(error: MaximumError, currency: Currency, t: TFunction): string {
     if (error === "number") return t("search.shipping.validation.number");
@@ -183,28 +216,8 @@ export function ShippingFilterFields({
     }, INPUT_DELAY_MS);
 
     const { currencyOptions } = usePreferenceOptions();
-    const countryOptions = useMemo<PickerOption[]>(
-        () => [
-            { value: ANY_COUNTRY, label: t("search.shipping.anyCountry") },
-            ...destinations.map((choice) => {
-                const name = formatCountryName(choice.country, i18n.language);
-                return {
-                    value: `${DESTINATION_PREFIX}${choice.key}`,
-                    label: choice.label,
-                    description: choice.searchLocation
-                        ? t("searchFilter.shipping.destinationSearchLocation", { country: name })
-                        : name,
-                    detail: choice.country,
-                };
-            }),
-            ...listCountryCodes()
-                .map((code) => ({
-                    value: code,
-                    label: formatCountryName(code, i18n.language),
-                    detail: code,
-                }))
-                .sort((left, right) => left.label.localeCompare(right.label, i18n.language)),
-        ],
+    const countryOptions = useMemo(
+        () => buildCountryOptions(destinations, i18n.language, t),
         [destinations, i18n.language, t],
     );
 
@@ -216,16 +229,15 @@ export function ShippingFilterFields({
     const offerDisabled = !country;
     const countryName = country ? formatCountryName(country, i18n.language) : undefined;
 
-    let pickerValue = country ?? ANY_COUNTRY;
-    if (destination && destination.country === country) {
-        pickerValue = `${DESTINATION_PREFIX}${destination.key}`;
-    }
+    // The account destination is shown only while the country is still the one it gave.
+    const shownDestination = destination?.country === country ? destination : undefined;
+    const pickerValue = shownDestination
+        ? destinationOptionValue(shownDestination)
+        : (country ?? ANY_COUNTRY);
 
     const chooseCountry = (value: string) => {
         applyMaximum.cancel();
-        const chosen = value.startsWith(DESTINATION_PREFIX)
-            ? destinations.find((choice) => `${DESTINATION_PREFIX}${choice.key}` === value)
-            : undefined;
+        const chosen = destinations.find((choice) => destinationOptionValue(choice) === value);
         const next = chosen?.country ?? parseCountryCode(value);
         if (!next) {
             // The maximum belongs to the country's offer.
@@ -278,9 +290,9 @@ export function ShippingFilterFields({
                     triggerContent={
                         <PickerTriggerContent
                             tag={
-                                destination && destination.country === country
+                                shownDestination
                                     ? t("searchFilter.shipping.fromDestination", {
-                                          label: destination.label,
+                                          label: shownDestination.label,
                                       })
                                     : undefined
                             }
@@ -290,7 +302,7 @@ export function ShippingFilterFields({
                     }
                     onChange={chooseCountry}
                 />
-                {destination && destination.country === country && (
+                {shownDestination && (
                     <p className="flex gap-2.5 rounded-md bg-surface-sunken px-3.5 py-3 text-meta text-ink-secondary">
                         <LockKeyhole
                             aria-hidden="true"
@@ -298,7 +310,7 @@ export function ShippingFilterFields({
                             strokeWidth={1.8}
                         />
                         {t(
-                            destination.acceptance.kind === "ADDRESS"
+                            shownDestination.acceptance.kind === "ADDRESS"
                                 ? "searchFilter.shipping.destinationNoteAddress"
                                 : "searchFilter.shipping.destinationNotePreference",
                         )}
