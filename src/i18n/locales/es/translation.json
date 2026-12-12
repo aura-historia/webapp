@@ -3176,7 +3176,7 @@
     "quotaReached": "Ha alcanzado el número máximo de filtros de búsqueda. Actualice su suscripción para más.",
     "saveDialog": {
       "title": "Guardar búsqueda",
-      "nameLabel": "Nombre",
+      "nameLabel": "Nombre del filtro de búsqueda",
       "namePlaceholder": "Ej.: Pintura Barroca Mater Dolorosa",
       "queryLabel_one": "Consulta de Búsqueda",
       "queryLabel_other": "Consultas de Búsqueda",

@@ -210,6 +210,10 @@ describe("SaveSearchFilterDialog", () => {
 
         await user.click(screen.getByRole("button", { name: /Speichern/i }));
         expect(screen.getByRole("textbox", { name: /Name/i })).toBeInTheDocument();
+        const name = screen.getByRole("textbox", { name: /Name/i });
+        expect(name).toHaveAttribute("name", "searchFilterName");
+        expect(name).toHaveAttribute("autocomplete", "off");
+        expect(name).toHaveAttribute("data-1p-ignore");
     });
 
     it("shows validation error when name is empty", async () => {

@@ -54,6 +54,7 @@ import {
 import { cn } from "@/lib/utils.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { Input, textareaVariants } from "@/components/ui/field.tsx";
+import { SEARCH_FILTER_NAME_INPUT_PROPS } from "@/features/saved-searches/lib/searchFilterNameInput.ts";
 
 const createSchema = (t: (key: string) => string) =>
     z.object({
@@ -354,6 +355,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                                             <FormControl>
                                                 <Input
                                                     {...field}
+                                                    {...SEARCH_FILTER_NAME_INPUT_PROPS}
                                                     type="text"
                                                     maxLength={255}
                                                     placeholder={t(

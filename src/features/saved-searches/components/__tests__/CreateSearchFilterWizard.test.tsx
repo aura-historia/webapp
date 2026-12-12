@@ -364,6 +364,19 @@ describe("CreateSearchFilterWizard", () => {
             expect(screen.getByRole("textbox", { name: /Suchbegriff/i })).toHaveValue("");
         });
 
+        it("keeps password managers from filling the filter name (#1492)", async () => {
+            await act(() =>
+                renderWithRouter(
+                    <CreateSearchFilterWizard open onOpenChange={vi.fn()} mode="create" />,
+                ),
+            );
+            const name = screen.getByRole("textbox", { name: /Name des Suchauftrags/i });
+            expect(name).toHaveAttribute("name", "searchFilterName");
+            expect(name).toHaveAttribute("autocomplete", "off");
+            expect(name).toHaveAttribute("data-1p-ignore");
+            expect(name).toHaveAttribute("data-lpignore", "true");
+        });
+
         it("does not advance to step 2 when name and query are empty", async () => {
             const user = userEvent.setup();
             await act(() =>

@@ -86,6 +86,10 @@ import {
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { useUserAddressList } from "@/features/account-management/hooks/useUserAddresses.ts";
 import { useBrowsingDestination } from "@/features/account-management/hooks/useBrowsingDestination.ts";
+import {
+    SEARCH_FILTER_NAME_INPUT_PROPS,
+    SEARCH_FILTER_NAME_INPUT_SELECTOR,
+} from "@/features/saved-searches/lib/searchFilterNameInput.ts";
 
 const createNameSchema = (t: (key: string) => string) =>
     z.object({
@@ -547,7 +551,9 @@ export function CreateSearchFilterWizard({
             scrollRef.current?.focus();
         } else if (cameBack) {
             const nameField = hasFinePointer()
-                ? scrollRef.current?.querySelector<HTMLInputElement>('input[name="name"]')
+                ? scrollRef.current?.querySelector<HTMLInputElement>(
+                      SEARCH_FILTER_NAME_INPUT_SELECTOR,
+                  )
                 : null;
             (nameField ?? scrollRef.current)?.focus();
         }
@@ -756,6 +762,7 @@ export function CreateSearchFilterWizard({
                                     <FormControl>
                                         <input
                                             {...field}
+                                            {...SEARCH_FILTER_NAME_INPUT_PROPS}
                                             required
                                             maxLength={255}
                                             placeholder={t(
@@ -976,7 +983,7 @@ export function CreateSearchFilterWizard({
                     const nameField =
                         event.currentTarget instanceof HTMLElement
                             ? event.currentTarget.querySelector<HTMLInputElement>(
-                                  'input[name="name"]',
+                                  SEARCH_FILTER_NAME_INPUT_SELECTOR,
                               )
                             : null;
                     if (hasFinePointer() && nameField) {
