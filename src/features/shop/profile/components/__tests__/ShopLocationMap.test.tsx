@@ -6,6 +6,7 @@ import {
     UserPreferencesProvider,
     useUserPreferences,
 } from "@/features/preferences/hooks/useUserPreferences.tsx";
+import type { PartyLocationRole } from "@/data/internal/geography/PartyLocation.ts";
 import { ShopLocationMap } from "../ShopLocationMap.tsx";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -28,11 +29,19 @@ function WithdrawConsent() {
     );
 }
 
-function renderMap(externalMapConsent?: boolean) {
+function renderMap(
+    externalMapConsent?: boolean,
+    roles: readonly PartyLocationRole[] = ["BUSINESS_PREMISES"],
+) {
     return render(
         <UserPreferencesProvider locale="de" initialPreferences={{ externalMapConsent }}>
             <WithdrawConsent />
-            <ShopLocationMap point={POINT} embedKey="browser-key" providerName="Hartley & Finch" />
+            <ShopLocationMap
+                point={POINT}
+                roles={roles}
+                embedKey="browser-key"
+                providerName="Hartley & Finch"
+            />
         </UserPreferencesProvider>,
     );
 }
@@ -65,6 +74,12 @@ describe("ShopLocationMap", () => {
 
         expect(document.querySelector("iframe")).toBeNull();
         expect(screen.getByRole("button", { name: "Karte laden" })).toBeInTheDocument();
+    });
+
+    it("labels a site that is not business premises as the provider's location", () => {
+        renderMap(undefined, ["REGISTERED_ADDRESS"]);
+
+        expect(screen.getByRole("heading", { level: 2, name: "Standort" })).toBeInTheDocument();
     });
 
     it("saves the external-maps consent and shows the map when the visitor loads it", () => {
@@ -131,6 +146,7 @@ describe("ShopLocationMap", () => {
                 <UserPreferencesProvider locale="de" initialPreferences={{ externalMapConsent }}>
                     <ShopLocationMap
                         point={POINT}
+                        roles={["BUSINESS_PREMISES"]}
                         embedKey="browser-key"
                         providerName="Hartley & Finch"
                     />

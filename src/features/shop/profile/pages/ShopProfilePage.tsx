@@ -20,8 +20,13 @@ export function ShopProfilePage({ shop, query, onQueryChange }: ShopProfilePageP
         <div className={SHOP_PAGE_CLASS}>
             <ShopHeader shop={shop} />
             {/* Between the header and the listings, never after them: the grid loads more on scroll. */}
-            {mapPoint && embedKey && (
-                <ShopLocationMap point={mapPoint} embedKey={embedKey} providerName={shop.name} />
+            {mapPoint && embedKey && shop.location && (
+                <ShopLocationMap
+                    point={mapPoint}
+                    roles={shop.location.roles}
+                    embedKey={embedKey}
+                    providerName={shop.name}
+                />
             )}
             <ShopListings source={shop} query={query} onQueryChange={onQueryChange} />
         </div>
