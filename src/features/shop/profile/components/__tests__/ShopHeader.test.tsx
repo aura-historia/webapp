@@ -192,15 +192,13 @@ describe("ShopHeader", () => {
             expect(screen.queryByTestId("shop-location")).not.toBeInTheDocument();
         });
 
-        it("links the region and country of the provider's site, with its roles", async () => {
+        it("links the region and country of the provider's site, without naming its roles", async () => {
             renderWithQueryClient(
                 <ShopHeader shop={makePublicListingSource({ location: { ...location } })} />,
             );
 
             const line = await screen.findByTestId("shop-location");
-            await waitFor(() =>
-                expect(line).toHaveTextContent("Standort: Bayern, Deutschland · Geschäftsräume"),
-            );
+            await waitFor(() => expect(line).toHaveTextContent(/^Standort: Bayern, Deutschland$/));
             expect(screen.getByRole("link", { name: "Bayern" })).toHaveAttribute(
                 "href",
                 "/de/providers/in/deutschland/bayern",

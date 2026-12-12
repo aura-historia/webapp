@@ -23,16 +23,11 @@ const GERMANY = { name: "Deutschland", segments: ["deutschland"] };
 const BAVARIA = { name: "Bayern", segments: ["deutschland", "bayern"] };
 
 describe("ShopLocationLine", () => {
-    it("links the region and the country to their directory pages and names the site's roles", () => {
-        render(
-            <ShopLocationLine
-                places={{ country: GERMANY, region: BAVARIA }}
-                roles={["BUSINESS_PREMISES", "WAREHOUSE"]}
-            />,
-        );
+    it("links the region and the country to their directory pages", () => {
+        render(<ShopLocationLine places={{ country: GERMANY, region: BAVARIA }} />);
 
         const line = screen.getByTestId("shop-location");
-        expect(line).toHaveTextContent("Standort: Bayern, Deutschland · Geschäftsräume, Lager");
+        expect(line).toHaveTextContent(/^Standort: Bayern, Deutschland$/);
         expect(screen.getByRole("link", { name: "Bayern" })).toHaveAttribute(
             "href",
             "/de/providers/in/deutschland/bayern",
@@ -43,18 +38,10 @@ describe("ShopLocationLine", () => {
         );
     });
 
-    it("names the country alone and leaves the roles out when the site has none", () => {
-        render(<ShopLocationLine places={{ country: GERMANY }} roles={[]} />);
+    it("names the country alone without a region", () => {
+        render(<ShopLocationLine places={{ country: GERMANY }} />);
 
         expect(screen.getByTestId("shop-location")).toHaveTextContent(/^Standort: Deutschland$/);
         expect(screen.getAllByRole("link")).toHaveLength(1);
-    });
-
-    it("says what a registered or correspondence address is", () => {
-        render(<ShopLocationLine places={{ country: GERMANY }} roles={["REGISTERED_ADDRESS"]} />);
-
-        expect(screen.getByTestId("shop-location")).toHaveTextContent(
-            "Deutschland · Eingetragene Anschrift",
-        );
     });
 });

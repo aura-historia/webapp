@@ -73,9 +73,7 @@ export function ShopHeader({ shop }: ShopHeaderProps) {
                 <p className="text-body-sm text-ink-secondary md:text-body">
                     {t("shop.header.operator", { operator: shop.operatorName })}
                 </p>
-                {places && shop.location && (
-                    <ShopLocationLine places={places} roles={shop.location.roles} />
-                )}
+                {places && <ShopLocationLine places={places} />}
             </div>
 
             {shop.partner ? (
