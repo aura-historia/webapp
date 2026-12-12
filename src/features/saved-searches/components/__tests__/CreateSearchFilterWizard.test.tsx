@@ -141,7 +141,7 @@ const mockFilter: UserSearchFilter = {
     updated: new Date("2024-03-01"),
 };
 
-const TOTAL_STEPS = 6;
+const TOTAL_STEPS = 7;
 
 async function navigateToConfirmStep(user: ReturnType<typeof userEvent.setup>) {
     for (let i = 1; i < TOTAL_STEPS; i++) {
@@ -260,7 +260,7 @@ describe("CreateSearchFilterWizard", () => {
                     <CreateSearchFilterWizard open onOpenChange={vi.fn()} mode="create" />,
                 ),
             );
-            expect(screen.getAllByText(/Schritt 1 von 6/).length).toBeGreaterThan(0);
+            expect(screen.getAllByText(/Schritt 1 von 7/).length).toBeGreaterThan(0);
             expect(
                 screen.getByRole("heading", { level: 3, name: "Suchbegriff & Name" }),
             ).toBeInTheDocument();
@@ -271,7 +271,7 @@ describe("CreateSearchFilterWizard", () => {
             ).toBeInTheDocument();
         });
 
-        it("renders a stepper with all six steps, marking the current one", async () => {
+        it("renders a stepper with all seven steps, marking the current one", async () => {
             await act(() =>
                 renderWithRouter(
                     <CreateSearchFilterWizard open onOpenChange={vi.fn()} mode="create" />,
@@ -279,11 +279,12 @@ describe("CreateSearchFilterWizard", () => {
             );
             const stepper = screen.getByRole("list", { name: "Schritte" });
             const steps = within(stepper).getAllByRole("button");
-            expect(steps).toHaveLength(6);
+            expect(steps).toHaveLength(7);
             expect(steps[0]).toHaveAttribute("aria-current", "step");
             expect(steps[0]).toHaveTextContent("Suchbegriff & Name");
             expect(steps[2]).toHaveTextContent("Standort");
-            expect(steps[5]).toHaveTextContent("Zusammenfassung");
+            expect(steps[3]).toHaveTextContent("Lieferung & Abholung");
+            expect(steps[6]).toHaveTextContent("Zusammenfassung");
         });
 
         it("reports the progress of the current step", async () => {
@@ -319,7 +320,7 @@ describe("CreateSearchFilterWizard", () => {
             const stepper = screen.getByRole("list", { name: "Schritte" });
             await user.click(within(stepper).getByRole("button", { name: /Zusammenfassung/ }));
             expect(screen.getByTestId("confirm-step")).toBeInTheDocument();
-            expect(within(stepper).getAllByRole("button")[5]).toHaveAttribute(
+            expect(within(stepper).getAllByRole("button")[6]).toHaveAttribute(
                 "aria-current",
                 "step",
             );
@@ -487,7 +488,7 @@ describe("CreateSearchFilterWizard", () => {
                 ),
             );
 
-            expect(screen.getAllByText(/Schritt 2 von 6/).length).toBeGreaterThan(0);
+            expect(screen.getAllByText(/Schritt 2 von 7/).length).toBeGreaterThan(0);
             for (let step = 2; step < TOTAL_STEPS; step++) {
                 await user.click(screen.getByRole("button", { name: /^Weiter$/i }));
             }
@@ -790,7 +791,7 @@ describe("CreateSearchFilterWizard", () => {
             await user.click(screen.getByRole("button", { name: /^Weiter$/i }));
             await user.click(screen.getByRole("button", { name: /^Weiter$/i }));
             expect(screen.getByTestId("location-step")).toBeInTheDocument();
-            expect(screen.getAllByText(/Schritt 3 von 6/).length).toBeGreaterThan(0);
+            expect(screen.getAllByText(/Schritt 3 von 7/).length).toBeGreaterThan(0);
         });
 
         it("keeps the Location step usable on Pro", async () => {
@@ -857,7 +858,7 @@ describe("CreateSearchFilterWizard", () => {
     describe("delivery & pick-up", () => {
         const filterWithShipping: UserSearchFilter = { ...mockFilter, shipping: SOURCE_SHIPPING };
 
-        it("shows the delivery group on the Location & delivery step", async () => {
+        it("shows the delivery group on its own fourth step, after Location", async () => {
             await act(() =>
                 renderWithRouter(
                     <CreateSearchFilterWizard
@@ -865,12 +866,16 @@ describe("CreateSearchFilterWizard", () => {
                         onOpenChange={vi.fn()}
                         mode="edit"
                         filter={filterWithShipping}
-                        initialStep={3}
+                        initialStep={4}
                     />,
                 ),
             );
             expect(screen.getByTestId("shipping-section")).toHaveAttribute("data-country", "FR");
-            expect(screen.getAllByText("Standort & Lieferung").length).toBeGreaterThan(0);
+            expect(screen.getAllByText(/Schritt 4 von 7/).length).toBeGreaterThan(0);
+            expect(
+                screen.getByRole("heading", { level: 3, name: "Lieferung & Abholung" }),
+            ).toBeInTheDocument();
+            expect(screen.queryByTestId("location-step")).toBeNull();
         });
 
         it("leaves the saved predicate out of an edit that does not change it", async () => {
@@ -900,7 +905,7 @@ describe("CreateSearchFilterWizard", () => {
                         onOpenChange={vi.fn()}
                         mode="edit"
                         filter={filterWithShipping}
-                        initialStep={3}
+                        initialStep={4}
                     />,
                 ),
             );
@@ -919,7 +924,7 @@ describe("CreateSearchFilterWizard", () => {
                         onOpenChange={vi.fn()}
                         mode="create"
                         initialValues={{ name: "Kommoden", queryTerms: ["Kommode"] }}
-                        initialStep={3}
+                        initialStep={4}
                     />,
                 ),
             );
@@ -939,7 +944,7 @@ describe("CreateSearchFilterWizard", () => {
                         onOpenChange={vi.fn()}
                         mode="create"
                         initialValues={{ name: "Kommoden", queryTerms: ["Kommode"] }}
-                        initialStep={3}
+                        initialStep={4}
                     />,
                 ),
             );
@@ -964,7 +969,7 @@ describe("CreateSearchFilterWizard", () => {
                         onOpenChange={vi.fn()}
                         mode="create"
                         initialValues={{ name: "Kommoden", queryTerms: ["Kommode"] }}
-                        initialStep={3}
+                        initialStep={4}
                     />,
                 ),
             );
@@ -990,7 +995,7 @@ describe("CreateSearchFilterWizard", () => {
                         onOpenChange={vi.fn()}
                         mode="edit"
                         filter={{ ...mockFilter, shipping: "UNSUPPORTED" }}
-                        initialStep={3}
+                        initialStep={4}
                     />,
                 ),
             );
@@ -1018,7 +1023,7 @@ describe("CreateSearchFilterWizard", () => {
             expect(data).not.toHaveProperty("acceptShippingDestination");
         });
 
-        it("locks the group and sends nothing on the Free plan", async () => {
+        it("locks the step and sends nothing on the Free plan", async () => {
             mockSubscription.current = "free";
             const user = userEvent.setup();
             await act(() =>
@@ -1028,7 +1033,7 @@ describe("CreateSearchFilterWizard", () => {
                         onOpenChange={vi.fn()}
                         mode="duplicate"
                         filter={filterWithShipping}
-                        initialStep={3}
+                        initialStep={4}
                     />,
                 ),
             );
@@ -1152,7 +1157,7 @@ describe("CreateSearchFilterWizard", () => {
                 fireEvent.submit(form as HTMLFormElement);
             });
 
-            expect((await screen.findAllByText(/Schritt 2 von 6/)).length).toBeGreaterThan(0);
+            expect((await screen.findAllByText(/Schritt 2 von 7/)).length).toBeGreaterThan(0);
         });
 
         it("does not save when Enter activates an interactive preview control", async () => {

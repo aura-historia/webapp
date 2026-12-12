@@ -1383,7 +1383,7 @@ promises.
   anonymous collection, `b3f172c8` anonymous detail, `fd4795e3` personalized collection, `ae844db7`
   personalized detail). Biome skips the directory (`biome.json`) so they stay byte-identical;
   replace them with the capture when the backend changes them.
-- **Saved searches** (#1121). The wizard's Location & delivery step edits the predicate with the
+- **Saved searches** (#1121). The wizard's own Delivery & pick-up step (step 4) edits the predicate with the
   search page's controls (`ShippingFilterFields`); `resolveShippingChange`
   (`saved-searches/lib/savedSearchShipping.ts`) decides what a save sends: an untouched edit omits
   `shipping`, a reset sends `shipping: null`, a duplicate copies a readable predicate, and a change

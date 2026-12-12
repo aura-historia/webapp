@@ -81,19 +81,19 @@ export function SearchFilterSummary({
             value:
                 criteria.find((criterion) => criterion.id === "shipping")?.values.join(" · ") ??
                 any,
-            step: 3,
+            step: 4,
         },
         {
             id: "providers",
             label: t("search.filter.listingSources"),
             value: describe(criteria, ["include", "exclude"]) || any,
-            step: 4,
+            step: 5,
         },
         {
             id: "date",
             label: t("searchFilter.wizard.step.date"),
             value: describe(criteria, ["auction", "added", "updated"]) || any,
-            step: 5,
+            step: 6,
         },
     ];
 

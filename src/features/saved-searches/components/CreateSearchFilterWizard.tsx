@@ -111,13 +111,16 @@ type FilterStep = {
     readonly restricted?: boolean;
     /** The Location step, which keeps its own state outside the filter form. */
     readonly location?: boolean;
+    /** The Delivery & pick-up step, which keeps its own state outside the filter form. */
+    readonly shipping?: boolean;
     readonly content: (disabled: boolean, currency: Currency) => ReactNode;
 };
 
 /**
- * Filter steps for the wizard (steps 2–5).
+ * Filter steps for the wizard (steps 2–6).
  * `restricted: true` marks steps that require a paid plan; the backend rejects a FREE filter
- * that saves them (the Location step saves the `geography` criterion).
+ * that saves them (the Location step saves the `geography` criterion, the Delivery & pick-up step
+ * the `shipping` criterion).
  * `content` receives `disabled`: on FREE the step and its filter groups stay open and readable,
  * while the filter controls themselves are grayed out and cannot be used.
  */
@@ -133,10 +136,17 @@ const FILTER_STEPS: FilterStep[] = [
         ),
     },
     {
-        label: "searchFilter.wizard.step.locationDelivery",
-        desc: "searchFilter.wizard.step.locationDeliveryDescription",
+        label: "searchFilter.wizard.step.location",
+        desc: "searchFilter.wizard.step.locationDescription",
         restricted: true,
         location: true,
+        content: () => null,
+    },
+    {
+        label: "searchFilter.wizard.step.shipping",
+        desc: "searchFilter.wizard.step.shippingDescription",
+        restricted: true,
+        shipping: true,
         content: () => null,
     },
     {
@@ -163,6 +173,8 @@ const FILTER_STEPS: FilterStep[] = [
 const TOTAL_STEPS = FILTER_STEPS.length + 2;
 /** The wizard step that sets the location. */
 const LOCATION_STEP = FILTER_STEPS.findIndex((filterStep) => filterStep.location) + 2;
+/** The wizard step that sets delivery and pick-up. */
+const SHIPPING_STEP = FILTER_STEPS.findIndex((filterStep) => filterStep.shipping) + 2;
 
 /** The search-page location `useSearchOrigin` resolves; a stored point needs no resolving. */
 function originLocation(location: SavedSearchLocation | undefined): SearchLocation | undefined {
@@ -520,8 +532,8 @@ export function CreateSearchFilterWizard({
                     setShippingDestination(undefined);
                     setShippingProblem(message);
                     toast.error(message);
-                    setDirection(step > LOCATION_STEP ? -1 : 1);
-                    setStep(LOCATION_STEP);
+                    setDirection(step > SHIPPING_STEP ? -1 : 1);
+                    setStep(SHIPPING_STEP);
                     return;
                 }
                 toast.error(e.message);
@@ -843,21 +855,25 @@ export function CreateSearchFilterWizard({
                         savedPoint={storedOriginPoint(storedGeography)}
                         disabled={disabled}
                     />
-                    <div className="mt-8">
-                        <SearchFilterShippingSection
-                            value={shipping}
-                            unsupported={
-                                mode === "edit" &&
-                                !shippingTouched &&
-                                storedShipping === UNSUPPORTED_SHIPPING_SEARCH
-                            }
-                            destinations={shippingDestinations}
-                            destination={shippingDestination}
-                            onChange={changeShipping}
-                            problem={shippingProblem}
-                            disabled={disabled}
-                        />
-                    </div>
+                </>
+            );
+        if (fs.shipping)
+            return (
+                <>
+                    {disabled && <LockedStepNotice />}
+                    <SearchFilterShippingSection
+                        value={shipping}
+                        unsupported={
+                            mode === "edit" &&
+                            !shippingTouched &&
+                            storedShipping === UNSUPPORTED_SHIPPING_SEARCH
+                        }
+                        destinations={shippingDestinations}
+                        destination={shippingDestination}
+                        onChange={changeShipping}
+                        problem={shippingProblem}
+                        disabled={disabled}
+                    />
                 </>
             );
         return (
@@ -1042,7 +1058,7 @@ export function CreateSearchFilterWizard({
                                 aria-valuemin={1}
                                 aria-valuemax={TOTAL_STEPS}
                                 aria-valuenow={step}
-                                className="grid grid-cols-6 gap-1"
+                                className="grid grid-cols-7 gap-1"
                             >
                                 {stepLabels.map((label, index) => (
                                     <span

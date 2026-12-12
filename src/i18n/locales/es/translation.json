@@ -3230,8 +3230,9 @@
         "confirm": "Confirmar",
         "confirmDescription": "Revisa tu filtro de búsqueda antes de guardarlo.",
         "location": "Ubicación",
-        "locationDelivery": "Ubicación y envío",
-        "locationDeliveryDescription": "Dónde está el objeto y si puede llegarle. Ambos son opcionales."
+        "locationDescription": "Limite la búsqueda a países y regiones, o a una distancia desde un punto de partida. Deje «En todas partes» para buscar en todas las ubicaciones.",
+        "shipping": "Envío y recogida",
+        "shippingDescription": "Solo anuncios que envían a un país, hasta un importe máximo por objeto, o que ofrecen recogida. Déjelo en «Cualquier país» para incluir todos los anuncios."
       },
       "titleEdit": "Editar filtro de búsqueda",
       "titleDuplicate": "Duplicar filtro de búsqueda",

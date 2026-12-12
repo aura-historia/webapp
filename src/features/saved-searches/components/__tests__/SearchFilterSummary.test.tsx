@@ -148,10 +148,11 @@ describe("SearchFilterSummary", () => {
         fireEvent.click(screen.getByRole("button", { name: "Suchbegriffe ändern" }));
         fireEvent.click(screen.getByRole("button", { name: "Preis & Status ändern" }));
         fireEvent.click(screen.getByRole("button", { name: "Standort ändern" }));
+        fireEvent.click(screen.getByRole("button", { name: "Lieferung & Abholung ändern" }));
         fireEvent.click(screen.getByRole("button", { name: "Anbieter ändern" }));
         fireEvent.click(screen.getByRole("button", { name: "Zeitraum ändern" }));
 
-        expect(onChangeStep.mock.calls).toEqual([[1], [1], [2], [3], [4], [5]]);
+        expect(onChangeStep.mock.calls).toEqual([[1], [1], [2], [3], [4], [5], [6]]);
     });
 
     describe("delivery & pick-up", () => {
@@ -162,7 +163,7 @@ describe("SearchFilterSummary", () => {
             expect(rowValue("Lieferung & Abholung")).toHaveTextContent("Beliebig");
         });
 
-        it("names the country, a converted maximum and pick-up, and jumps to step 3", () => {
+        it("names the country, a converted maximum and pick-up, and jumps to step 4", () => {
             const onChangeStep = vi.fn();
             renderSummary("Filter", { q: "" }, undefined, {
                 onChangeStep,
@@ -182,7 +183,7 @@ describe("SearchFilterSummary", () => {
             expect(value).toHaveTextContent("jede Währung umgerechnet");
             expect(value).toHaveTextContent("Abholung angeboten");
             fireEvent.click(screen.getByRole("button", { name: /Lieferung & Abholung/ }));
-            expect(onChangeStep).toHaveBeenCalledWith(3);
+            expect(onChangeStep).toHaveBeenCalledWith(4);
         });
 
         it("keeps a source-currency maximum and a stored service apart", () => {

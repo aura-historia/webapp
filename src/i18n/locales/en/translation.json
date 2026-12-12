@@ -2703,8 +2703,9 @@
         "confirm": "Confirm",
         "confirmDescription": "Review your search filter before saving.",
         "location": "Location",
-        "locationDelivery": "Location & delivery",
-        "locationDeliveryDescription": "Where the item is, and whether it can reach you. Both are optional."
+        "locationDescription": "Limit the search to countries and regions, or to a distance from a starting point. Leave it on Everywhere to search all locations.",
+        "shipping": "Delivery & pick-up",
+        "shippingDescription": "Only listings that deliver to a country, within a maximum per item, or that offer pick-up. Leave it on Any country to include every listing."
       },
       "titleEdit": "Edit search filter",
       "titleDuplicate": "Duplicate search filter",

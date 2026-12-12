@@ -2703,8 +2703,9 @@
         "shopDescription": "Wählen Sie gezielt Anbietertypen – renommierte Auktionshäuser, spezialisierte Kunst- und Antiquitätenhändler oder Marktplätze – und schließen Sie einzelne Häuser ein oder aus.",
         "dateDescription": "Grenzen Sie die Suche zeitlich ein – nach Auktionstermin, Datum der Erstveröffentlichung oder der letzten Aktualisierung des Inserats.",
         "location": "Standort",
-        "locationDelivery": "Standort & Lieferung",
-        "locationDeliveryDescription": "Wo sich das Objekt befindet und ob es Sie erreichen kann. Beides ist optional."
+        "locationDescription": "Grenzen Sie die Suche auf Länder und Regionen ein oder auf eine Entfernung von einem Ausgangspunkt. Lassen Sie „Überall“ stehen, um an allen Standorten zu suchen.",
+        "shipping": "Lieferung & Abholung",
+        "shippingDescription": "Nur Angebote, die in ein Land liefern, bis zu einem Höchstbetrag pro Objekt, oder die Abholung anbieten. Lassen Sie „Beliebiges Land“ stehen, um alle Angebote einzubeziehen."
       },
       "titleEdit": "Suchauftrag bearbeiten",
       "titleDuplicate": "Suchauftrag duplizieren",

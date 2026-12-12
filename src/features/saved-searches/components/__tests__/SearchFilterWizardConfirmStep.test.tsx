@@ -206,7 +206,7 @@ describe("SearchFilterWizardConfirmStep", () => {
             const onChangeStep = vi.fn();
             renderConfirmStep("Filter", { q: "" }, onChangeStep);
             fireEvent.click(screen.getByRole("button", { name: "Anbieter ändern" }));
-            expect(onChangeStep).toHaveBeenCalledWith(4);
+            expect(onChangeStep).toHaveBeenCalledWith(5);
         });
     });
 
