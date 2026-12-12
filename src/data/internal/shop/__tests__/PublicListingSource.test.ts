@@ -162,7 +162,7 @@ describe("mapPublicListingSourceProfile", () => {
         expect(source.location).toBeUndefined();
     });
 
-    it("maps the site's place, roles in display order, point and attribution", () => {
+    it("maps the site's place, roles in display order and point, and drops the attribution", () => {
         const source = mapPublicListingSourceProfile(
             profile({
                 country: "DE",
@@ -179,7 +179,6 @@ describe("mapPublicListingSourceProfile", () => {
             subdivision: "DE-BY",
             roles: ["BUSINESS_PREMISES", "WAREHOUSE"],
             point: { latitude: 48.137, longitude: 11.575 },
-            attribution: { provider: "Amazon Location Service", url: ATTRIBUTION.attributionUrl },
         });
     });
 

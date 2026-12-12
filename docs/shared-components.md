@@ -90,7 +90,7 @@ Errors are not live regions: after a failed submit, focus moves to the first inv
 | `ListLoaderRow` | `src/components/common/ListLoaderRow.tsx` | The row under every infinite list: spinner while loading, then the oxblood check. |
 | `PasswordPolicyChecklist` | `src/components/common/PasswordPolicyChecklist.tsx` | The live password policy under a new-password field. |
 | `ProductSectionHeading` | `src/components/common/ProductSectionHeading.tsx` | The heading of a listing-page section (history, price chart, similar, dealer). |
-| `ListingShippingDisclosure` | `src/components/common/ListingShippingDisclosure.tsx` | Under every grid or carousel of listing cards: the geography attribution and shipping-conversion note the viewer's delivery assessments require, each named once; renders nothing without one. |
+| `ListingShippingDisclosure` | `src/components/common/ListingShippingDisclosure.tsx` | Under every grid or carousel of listing cards: the shipping-conversion note the viewer's delivery assessments require, each conversion named once; renders nothing without one. |
 
 ## Primitives (`src/components/ui`)
 

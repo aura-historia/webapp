@@ -635,7 +635,6 @@
         "picked": "Scelto dai suggerimenti",
         "searchAgain": "Cerca di nuovo",
         "listLabel": "Suggerimenti di indirizzi",
-        "attribution": "Suggerimenti: <providerLink>{{provider}}</providerLink>",
         "kinds": {
           "STREET": "Via",
           "LOCALITY": "Località",
@@ -1269,7 +1268,6 @@
         "optionsLabel": "Opzioni di consegna per la vostra posizione di ricerca",
         "confirmedByProvider": "Confermato dal fornitore",
         "collection": "Ritiro: {{collection}}",
-        "attribution": "Il confronto delle zone usa dati di <providerLink>{{provider}}</providerLink>",
         "noTerms": "Il fornitore non ha pubblicato condizioni di consegna per questo annuncio, quindi non possiamo verificare la consegna alla vostra posizione di ricerca. Chiedete al fornitore prima di acquistare.",
         "charge": "Costo per questo annuncio: {{price}}"
       },
@@ -6705,7 +6703,6 @@
     }
   },
   "geography": {
-    "attribution": "Dati di posizione: <providerLink>{{provider}}</providerLink>",
     "disclosure": {
       "privateAddress": "Gli indirizzi salvati sono privati e destinati solo al vostro account. Li utilizziamo per mostrare distanze e risultati regionali e, se ne scegliete uno come posizione di ricerca, per confrontarlo con le condizioni di consegna pubblicate dai fornitori. Non li utilizziamo per verificare la vostra residenza e i fornitori non conoscono mai il vostro indirizzo. Durante la digitazione trasmettiamo il testo inserito ad Amazon Location Service per suggerire indirizzi corrispondenti; non memorizziamo i suggerimenti. Dopo il salvataggio localizziamo l’indirizzo con Amazon Location Service. In assenza di una corrispondenza univoca, l’indirizzo resta utilizzabile senza un punto preciso.",
       "savedOrigin": "Salvando questa ricerca conserviamo una copia privata della sua posizione di ricerca. Le modifiche successive ai vostri indirizzi non la spostano. Modificate o cancellate la ricerca salvata per rimuoverla.",

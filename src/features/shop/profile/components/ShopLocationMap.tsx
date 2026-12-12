@@ -2,11 +2,9 @@ import { Link, useHydrated } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { useCallback, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { GeographyAttribution } from "@/features/geography/components/GeographyAttribution.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
 import type { GeographicPoint } from "@/data/internal/geography/GeographicPosition.ts";
-import type { GeographyAttribution as GeographyAttributionData } from "@/data/internal/geography/GeographyAttribution.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import {
     googleMapsEmbedUrl,
@@ -26,7 +24,6 @@ type ShopLocationMapProps = {
     readonly point: GeographicPoint;
     readonly embedKey: string;
     readonly providerName: string;
-    readonly attribution?: GeographyAttributionData;
 };
 
 /**
@@ -39,12 +36,7 @@ type ShopLocationMapProps = {
  * server and first client render agree whatever the visitor chose. The frame keeps its height in
  * every state. "Open in Google Maps" is a plain link and works without consent.
  */
-export function ShopLocationMap({
-    point,
-    embedKey,
-    providerName,
-    attribution,
-}: ShopLocationMapProps) {
+export function ShopLocationMap({ point, embedKey, providerName }: ShopLocationMapProps) {
     const { t } = useTranslation();
     const { preferences, updatePreferences } = useUserPreferences();
     const hydrated = useHydrated();
@@ -126,10 +118,7 @@ export function ShopLocationMap({
                 )}
             </div>
 
-            <div className="flex flex-wrap gap-x-1.5 text-meta text-ink-muted">
-                <p>{t("shop.location.map.source")}</p>
-                {attribution && <GeographyAttribution attribution={attribution} />}
-            </div>
+            <p className="text-meta text-ink-muted">{t("shop.location.map.source")}</p>
         </section>
     );
 }

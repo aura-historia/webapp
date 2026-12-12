@@ -184,10 +184,6 @@ describe("ShopHeader", () => {
             country: "DE" as CountryCode,
             subdivision: "DE-BY" as SubdivisionCode,
             roles: ["BUSINESS_PREMISES"] as const,
-            attribution: {
-                provider: "Amazon Location Service",
-                url: "https://docs.aws.amazon.com/location/latest/developerguide/data-attribution.html",
-            },
         };
 
         it("shows no location line for a provider without a location", () => {
@@ -215,18 +211,13 @@ describe("ShopHeader", () => {
             );
         });
 
-        it("puts the attribution under the line only when the page shows no map", async () => {
-            const shop = makePublicListingSource({ location: { ...location } });
-            const { unmount } = renderWithQueryClient(<ShopHeader shop={shop} />);
+        it("names no geodata source: the terms link its attribution", async () => {
+            renderWithQueryClient(
+                <ShopHeader shop={makePublicListingSource({ location: { ...location } })} />,
+            );
             await screen.findByTestId("shop-location");
-            expect(
-                screen.getByRole("link", { name: "Amazon Location Service" }),
-            ).toBeInTheDocument();
-            unmount();
 
-            renderWithQueryClient(<ShopHeader shop={shop} showsMap />);
-            await screen.findByTestId("shop-location");
-            expect(screen.queryByRole("link", { name: "Amazon Location Service" })).toBeNull();
+            expect(screen.queryByText(/Amazon Location Service/)).toBeNull();
         });
     });
 });

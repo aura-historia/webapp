@@ -30,23 +30,11 @@ function WithdrawConsent() {
     );
 }
 
-function renderMap(externalMapConsent?: boolean, attribution = false) {
+function renderMap(externalMapConsent?: boolean) {
     return render(
         <UserPreferencesProvider locale="de" initialPreferences={{ externalMapConsent }}>
             <WithdrawConsent />
-            <ShopLocationMap
-                point={POINT}
-                embedKey="browser-key"
-                providerName="Hartley & Finch"
-                attribution={
-                    attribution
-                        ? {
-                              provider: "Amazon Location Service",
-                              url: "https://docs.aws.amazon.com/location/latest/developerguide/data-attribution.html",
-                          }
-                        : undefined
-                }
-            />
+            <ShopLocationMap point={POINT} embedKey="browser-key" providerName="Hartley & Finch" />
         </UserPreferencesProvider>,
     );
 }
@@ -155,13 +143,10 @@ describe("ShopLocationMap", () => {
         );
     });
 
-    it("names the source and, for derived geography, its attribution", () => {
-        const { unmount } = renderMap(undefined);
-        expect(screen.getByText("Wie vom Anbieter veröffentlicht.")).toBeInTheDocument();
-        expect(screen.queryByRole("link", { name: "Amazon Location Service" })).toBeNull();
-        unmount();
+    it("names the source and no geodata provider: the terms link its attribution", () => {
+        renderMap(undefined);
 
-        renderMap(undefined, true);
-        expect(screen.getByRole("link", { name: "Amazon Location Service" })).toBeInTheDocument();
+        expect(screen.getByText("Wie vom Anbieter veröffentlicht.")).toBeInTheDocument();
+        expect(screen.queryByText(/Amazon Location Service/)).toBeNull();
     });
 });

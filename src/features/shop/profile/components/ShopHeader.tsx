@@ -9,17 +9,11 @@ import { contentNoticeSearchForProvider } from "@/features/content-notice/lib/co
 import { outboundLinkRel } from "@/lib/ui/outboundLinkRel.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
-import { GeographyAttribution } from "@/features/geography/components/GeographyAttribution.tsx";
 import { useShopPlaces } from "@/features/shop/profile/api/shopPlaceQueries.ts";
 import { ShopLocationLine } from "@/features/shop/profile/components/ShopLocationLine.tsx";
 
 type ShopHeaderProps = {
     readonly shop: PublicListingSource;
-    /**
-     * Whether the page shows the location map, which then carries the location's attribution;
-     * without it the attribution sits under the location line.
-     */
-    readonly showsMap?: boolean;
 };
 
 /** First letter of the name, shown on the image ground when the provider has no image. */
@@ -36,10 +30,9 @@ function initialOf(name: string): string {
  * rest stacks below; from 768px the tile and the actions column span the text rows, and the first
  * row takes any spare height so the text stays aligned with the bottom of the tile.
  */
-export function ShopHeader({ shop, showsMap = false }: ShopHeaderProps) {
+export function ShopHeader({ shop }: ShopHeaderProps) {
     const { t } = useTranslation();
     const places = useShopPlaces(shop.location);
-    const attribution = showsMap ? undefined : shop.location?.attribution;
     const noticeSearch = contentNoticeSearchForProvider(shop.slugId);
     // `viewLink` carries the referral or UTM tagging; `url` is only the fallback for a response without it.
     const websiteUrl = shop.viewLink?.url ?? shop.url;
@@ -81,10 +74,7 @@ export function ShopHeader({ shop, showsMap = false }: ShopHeaderProps) {
                     {t("shop.header.operator", { operator: shop.operatorName })}
                 </p>
                 {places && shop.location && (
-                    <div className="flex flex-col gap-2">
-                        <ShopLocationLine places={places} roles={shop.location.roles} />
-                        {attribution && <GeographyAttribution attribution={attribution} />}
-                    </div>
+                    <ShopLocationLine places={places} roles={shop.location.roles} />
                 )}
             </div>
 

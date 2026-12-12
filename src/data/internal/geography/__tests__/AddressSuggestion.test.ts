@@ -16,7 +16,7 @@ describe("address suggestions", () => {
         expect(isAddressSuggestionQuery("Tor\nstraße")).toBe(false);
     });
 
-    it("maps suggestions, keeps unknown kinds as places and validates the attribution", () => {
+    it("maps suggestions, keeps unknown kinds as places and drops the attribution", () => {
         const list = mapToAddressSuggestionList({
             suggestions: [
                 { placeId: "pl_1", label: "Torstraße 12, Berlin", kind: "ADDRESS" },

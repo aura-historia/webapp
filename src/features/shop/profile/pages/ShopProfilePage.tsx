@@ -18,15 +18,10 @@ export function ShopProfilePage({ shop, query, onQueryChange }: ShopProfilePageP
     const mapPoint = shopMapPoint(shop.location, embedKey);
     return (
         <div className={SHOP_PAGE_CLASS}>
-            <ShopHeader shop={shop} showsMap={mapPoint !== undefined} />
+            <ShopHeader shop={shop} />
             {/* Between the header and the listings, never after them: the grid loads more on scroll. */}
             {mapPoint && embedKey && (
-                <ShopLocationMap
-                    point={mapPoint}
-                    embedKey={embedKey}
-                    providerName={shop.name}
-                    attribution={shop.location?.attribution}
-                />
+                <ShopLocationMap point={mapPoint} embedKey={embedKey} providerName={shop.name} />
             )}
             <ShopListings source={shop} query={query} onQueryChange={onQueryChange} />
         </div>

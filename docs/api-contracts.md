@@ -187,8 +187,8 @@ admin workflows in [admin workflows](admin-workflows.md).
     `location` is mapped by `mapPublicListingSourceProfile` for the provider page (#1382): roles in
     display order, unknown ones dropped; the country derived from the subdivision when it is
     missing, a contradicting subdivision dropped, and a location without either dropped; the point
-    kept only with `PREMISES` precision on business premises; `attribution` through
-    `mapToGeographyAttribution`, shown beside the geography.
+    kept only with `PREMISES` precision on business premises. `attribution` is not mapped: the
+    terms link the attribution page (see "Geodata attribution" below).
   - **Public listing source filters** (backend#3185): `searchPublicListingSources` accepts
     repeatable `type` and single `country` and `subdivision`, and `PublicListingSourceData` carries a
     required `type` and optional `country` and `subdivision`. Generated only: the provider search
@@ -302,8 +302,7 @@ admin workflows in [admin workflows](admin-workflows.md).
     next query aborts the previous request, nothing in the query cache, no request after a
     complete `ADDRESS` pick or before a prefilled address is edited, a `429` pauses until
     `Retry-After`, any other failure falls back to typing). `AddressSuggestion.ts` maps the
-    list (an unknown `kind` becomes `OTHER`, an invalid attribution is dropped and the static
-    Amazon Location attribution shown instead). `UserAddressInput.placeId` is sent only while
+    list (an unknown `kind` becomes `OTHER`; the list's `attribution` is not mapped). `UserAddressInput.placeId` is sent only while
     the text still equals the picked label; editing the text drops it. Party-location writes send
     `placeId` the same way (#1084): only with `geography.addressText`, never with a position, and
     on a correction also when a new pick keeps the text unchanged. The UI shows no background status: `PENDING` shows no
@@ -1181,7 +1180,7 @@ Shared models live in `src/data/internal/geography`; formatting helpers in
   and regenerate.
 - **Assertions and derived data:** `GeographicAssertions` holds caller-asserted, verbatim text and
   codes; absent and null facts stay absent. A `UserAddress` keeps its asserted `geography`
-  separate from `resolution` (status, provider-derived geography and position, attribution). Party
+  separate from `resolution` (status, provider-derived geography and position). Party
   `geography` and `position` are caller assertions; public discovery keeps its `basis`, and
   listing geography is always `SOURCE_DEFAULT_DERIVED`, never verified custody.
 - **Unsupported values:** an unknown release, code, unit, precision, role, scope or kind is never
@@ -1331,9 +1330,13 @@ promises.
   price (in the requested currency when convertible), not a total and not proof that a shipping
   filter matched; it is dropped when its valuation cannot be read. The client never converts,
   never picks a cheapest rate and never infers zero or exact prices from absence.
-- **Attribution and destination.** A private assessment carries the provider attribution that
-  must be shown with it (`mapToGeographyAttribution`); an unreadable attribution or a destination
-  on an unknown reference release withholds the assessment.
+- **Destination.** A destination on an unknown reference release withholds the assessment. The
+  assessment's `attribution` is not mapped (see "Geodata attribution").
+- **Geodata attribution.** The contract's `attribution` fields (`UserAddressAttribution`,
+  `PublicLocationAttribution`, the address-suggestion list's and the delivery assessments') are
+  not mapped: the terms and privacy policy link the Amazon Location attribution page, which is
+  how AWS asks for attribution (Service Terms §82.10), so no screen repeats it. The backend's
+  "display it next to that geography" wording is tracked in aura-historia/backend#3344.
 - **Protected contracts** keep their own semantics. `ShippingTerms.ts` models the strict
   `SHIP_TERMS_V1` terms with every member present and `null` for "not asserted", and round-trips
   them exactly; zones, services and areas keep their order and IDs stay opaque. A profile or

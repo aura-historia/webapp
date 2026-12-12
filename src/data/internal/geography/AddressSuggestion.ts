@@ -2,10 +2,6 @@ import type {
     AddressSuggestion as AddressSuggestionDto,
     AddressSuggestionList as AddressSuggestionListDto,
 } from "@/client";
-import {
-    type GeographyAttribution,
-    mapToGeographyAttribution,
-} from "@/data/internal/geography/GeographyAttribution.ts";
 
 export const ADDRESS_SUGGESTION_KINDS = [
     "ADDRESS",
@@ -31,8 +27,6 @@ export type AddressSuggestion = {
 
 export type AddressSuggestionList = {
     readonly suggestions: readonly AddressSuggestion[];
-    /** Show it with the suggestions. */
-    readonly attribution?: GeographyAttribution;
 };
 
 /** Backend bounds of a suggestion query, after trimming. */
@@ -50,7 +44,6 @@ export function isAddressSuggestionQuery(query: string): boolean {
 }
 
 export function mapToAddressSuggestionList(data: AddressSuggestionListDto): AddressSuggestionList {
-    const attribution = mapToGeographyAttribution(data.attribution);
     return {
         // An unknown kind is treated as a place without a closer category.
         suggestions: data.suggestions
@@ -62,6 +55,5 @@ export function mapToAddressSuggestionList(data: AddressSuggestionListDto): Addr
                     ? suggestion.kind
                     : "OTHER",
             })),
-        ...(attribution ? { attribution } : {}),
     };
 }

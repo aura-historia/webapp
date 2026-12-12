@@ -1,5 +1,4 @@
 import type {
-    DeliveryAssessmentAttribution,
     DeliveryAssessmentExplanations,
     DeliveryAssessmentGeography,
     DeliveryAssessmentOption,
@@ -32,10 +31,6 @@ import {
     parseSubdivisionCode,
     type SubdivisionCode,
 } from "@/data/internal/geography/GeographicCodes.ts";
-import {
-    type GeographyAttribution,
-    mapToGeographyAttribution,
-} from "@/data/internal/geography/GeographyAttribution.ts";
 import {
     parseEnumValue,
     parseKnownValues,
@@ -264,8 +259,6 @@ export type ShippingPricePreview = {
 export type PersonalizedShippingSummary = ShippingOutcome & {
     readonly pricePreview?: ShippingPricePreview;
     readonly collection?: ShippingOutcome;
-    /** Provider attribution that must accompany the assessment wherever it is shown. */
-    readonly attribution?: GeographyAttribution;
     readonly display?: ShippingDisplayValuation;
 };
 
@@ -288,7 +281,6 @@ export type ShippingOption = ShippingOutcome & {
 /** Private assessment of a single listing for the viewer's selected destination. */
 export type PersonalizedShippingDetail = ShippingOutcome & {
     readonly destination: ShippingDestination;
-    readonly attribution?: GeographyAttribution;
     readonly options?: readonly ShippingOption[];
     readonly collection?: ShippingOutcome;
     readonly display?: ShippingDisplayValuation;
@@ -633,33 +625,17 @@ function mapPricePreview(
     return basis && price ? { service: preview.service, basis, price } : undefined;
 }
 
-/**
- * Required attribution that cannot be read withholds the whole assessment: it may only be shown
- * with its attribution.
- */
-function mapRequiredAttribution(attribution: DeliveryAssessmentAttribution | undefined): {
-    readonly ok: boolean;
-    readonly attribution?: GeographyAttribution;
-} {
-    if (attribution == null) return { ok: true };
-    const mapped = mapToGeographyAttribution(attribution);
-    return mapped ? { ok: true, attribution: mapped } : { ok: false };
-}
-
 /** Private collection assessment; `undefined` when nothing is assessed or disclosed. */
 export function mapToPersonalizedShippingSummary(
     data: PersonalizedShippingSummaryData | undefined,
 ): PersonalizedShippingSummary | undefined {
     if (data == null) return undefined;
-    const { ok, attribution } = mapRequiredAttribution(data.attribution);
-    if (!ok) return undefined;
     const display = mapDisplay(data.display);
     const pricePreview = mapPricePreview(data.pricePreview, display);
     return compact<PersonalizedShippingSummary>({
         ...mapOutcome(data),
         pricePreview,
         collection: mapCollectionOutcome(data.collection),
-        attribution,
         display: display.status === "valid" && pricePreview ? display.display : undefined,
     });
 }
@@ -701,8 +677,7 @@ export function mapToPersonalizedShippingDetail(
 ): PersonalizedShippingDetail | undefined {
     if (data == null) return undefined;
     const destination = mapDestination(data.destination);
-    const { ok, attribution } = mapRequiredAttribution(data.attribution);
-    if (!destination || !ok) return undefined;
+    if (!destination) return undefined;
     const display = mapDisplay(data.display);
     const options = nonEmpty(
         (data.options ?? []).flatMap((option) => {
@@ -715,7 +690,6 @@ export function mapToPersonalizedShippingDetail(
         destination,
         ...compact({
             ...mapOutcome(data),
-            attribution,
             options,
             collection: mapCollectionOutcome(data.collection),
             display: display.status === "valid" && hasConvertedValue ? display.display : undefined,

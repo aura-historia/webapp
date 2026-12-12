@@ -46,17 +46,8 @@ vi.mock("@/env.ts", () => ({
 }));
 
 vi.mock("@/features/shop/profile/components/ShopLocationMap.tsx", () => ({
-    ShopLocationMap: ({
-        point,
-        attribution,
-    }: {
-        point: { latitude: number; longitude: number };
-        attribution?: { provider: string; url: string };
-    }) => (
-        <section data-testid="shop-location-map">
-            {`${point.latitude},${point.longitude}`}
-            {attribution && <a href={attribution.url}>{attribution.provider}</a>}
-        </section>
+    ShopLocationMap: ({ point }: { point: { latitude: number; longitude: number } }) => (
+        <section data-testid="shop-location-map">{`${point.latitude},${point.longitude}`}</section>
     ),
 }));
 
@@ -175,31 +166,6 @@ describe("ShopProfilePage", () => {
                     query=""
                     onQueryChange={vi.fn()}
                 />,
-            );
-            expect(screen.queryByTestId("shop-location-map")).not.toBeInTheDocument();
-        });
-        it("names the geocoding attribution once, under the map or under the line", async () => {
-            const attribution = {
-                provider: "Amazon Location Service",
-                url: "https://docs.aws.amazon.com/location/latest/developerguide/data-attribution.html",
-            };
-            const shop = makePublicListingSource({ location: { ...premises, attribution } });
-
-            config.embedKey = "browser-key";
-            const { unmount } = renderWithQueryClient(
-                <ShopProfilePage shop={shop} query="" onQueryChange={vi.fn()} />,
-            );
-            await screen.findByTestId("shop-location");
-            const inMap = screen.getAllByRole("link", { name: "Amazon Location Service" });
-            expect(inMap).toHaveLength(1);
-            expect(screen.getByTestId("shop-location-map")).toContainElement(inMap[0]);
-            unmount();
-
-            config.embedKey = undefined;
-            renderWithQueryClient(<ShopProfilePage shop={shop} query="" onQueryChange={vi.fn()} />);
-            await screen.findByTestId("shop-location");
-            expect(screen.getAllByRole("link", { name: "Amazon Location Service" })).toHaveLength(
-                1,
             );
             expect(screen.queryByTestId("shop-location-map")).not.toBeInTheDocument();
         });

@@ -12,10 +12,6 @@ import {
     type SubdivisionCode,
 } from "@/data/internal/geography/GeographicCodes.ts";
 import {
-    type GeographyAttribution,
-    mapToGeographyAttribution,
-} from "@/data/internal/geography/GeographyAttribution.ts";
-import {
     type GeographicPoint,
     mapToGeographicPoint,
 } from "@/data/internal/geography/GeographicPosition.ts";
@@ -74,8 +70,6 @@ export type PublicListingSourceLocation = {
     /** The site's public roles in a fixed order (business premises, warehouse, registered, correspondence). */
     readonly roles: readonly PartyLocationRole[];
     readonly point?: GeographicPoint;
-    /** Present when a returned value was derived by geocoding; show it next to that geography. */
-    readonly attribution?: GeographyAttribution;
 };
 
 export type PublicListingSourceViewLink = {
@@ -163,13 +157,11 @@ export function mapPublicListingSourceLocation(
         data.precision === "PREMISES" && roles.includes("BUSINESS_PREMISES")
             ? mapToGeographicPoint(data.point)
             : undefined;
-    const attribution = mapToGeographyAttribution(data.attribution);
     return {
         country,
         ...(consistentSubdivision && { subdivision: consistentSubdivision }),
         roles,
         ...(point && { point }),
-        ...(attribution && { attribution }),
     };
 }
 

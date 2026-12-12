@@ -576,7 +576,7 @@ describe("shipping prices", () => {
 });
 
 describe("private destination assessments", () => {
-    it("keeps minimal destination facts and the required attribution", () => {
+    it("keeps minimal destination facts and drops the attribution", () => {
         expect(
             mapToPersonalizedShippingDetail({
                 destination: {
@@ -599,21 +599,18 @@ describe("private destination assessments", () => {
                 subdivision: "DE-BY",
                 postalCode: "80331",
             },
-            attribution: {
-                provider: "Amazon Location Service",
-                url: "https://docs.aws.amazon.com/location/latest/developerguide/data-attribution.html",
-            },
             requiredInputs: ["VARIANT"],
         });
     });
 
-    it("withholds an assessment whose required attribution or destination cannot be read", () => {
+    it("withholds an assessment whose destination cannot be read, whatever its attribution", () => {
+        // The attribution is linked from the terms, so an unreadable one no longer hides anything.
         expect(
             mapToPersonalizedShippingSummary({
                 eligibility: "OFFERED",
                 attribution: { provider: "AMAZON_LOCATION", attributionUrl: "javascript:alert(1)" },
             }),
-        ).toBeUndefined();
+        ).toEqual({ eligibility: "OFFERED" });
         expect(
             mapToPersonalizedShippingDetail({
                 destination: { referenceRelease: "iso-codes-9.0" as never, country: "DE" },
