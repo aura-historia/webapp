@@ -162,6 +162,13 @@
       "description_one": "Art and antique dealers {{place}}: the {{value}} dealer whose online stock Aura Historia monitors, with a page of its objects.",
       "description_other": "Art and antique dealers {{place}}: the {{value}} dealers whose online stock Aura Historia monitors, from A to Z, each with a page of its objects.",
       "descriptionFallback": "Art and antique dealers {{place}}, from A to Z, each with a page of the objects Aura Historia found on its website."
+    },
+    "careers": {
+      "title": "Careers | Aura Historia",
+      "description": "Open roles at Aura Historia, a global platform for search and discovery in art and antiques based in Leipzig: every role described in full, and how to apply."
+    },
+    "careerRole": {
+      "title": "{{title}} | Careers at Aura Historia"
     }
   },
   "validation": {
@@ -266,7 +273,8 @@
     "socialNavigation": "Social media",
     "aiAgents": "AI agents",
     "providerDirectory": "Provider directory",
-    "press": "Press & Brand"
+    "press": "Press & Brand",
+    "careers": "Careers"
   },
   "aboutPage": {
     "hero": {
@@ -8810,6 +8818,84 @@
         "countries_one": "See the {{value}} country we cover",
         "countries_other": "See the {{value}} countries we cover",
         "countriesFallback": "See the countries we cover"
+      }
+    }
+  },
+  "careersPage": {
+    "hero": {
+      "eyebrow": "Careers",
+      "title": "Build Aura Historia <em>with us.</em>",
+      "subtitle": "We are a small team in Leipzig building a global platform for search and discovery in art and antiques. Every open role is described here in full, and you apply to us directly.",
+      "openRoles_one": "{{count}} open role",
+      "openRoles_other": "{{count}} open roles",
+      "noOpenRoles": "No open roles",
+      "location": "Remote or Leipzig, Germany",
+      "languages": "Working languages: German and English"
+    },
+    "roles": {
+      "eyebrow": "I — Open roles",
+      "title": "Open <em>roles.</em>",
+      "description": "Read the full description, then write to us. We also post each role on university and specialist job boards; the description on this page is the one we keep current.",
+      "tagsLabel": "Role details",
+      "applyBy": "Apply by {{date}}",
+      "empty": {
+        "title": "No open roles <em>right now.</em>",
+        "description": "New roles appear on this page when we open them. You are welcome to write to us in the meantime.",
+        "action": "Write to us"
+      }
+    },
+    "team": {
+      "eyebrow": "II — The team",
+      "title": "Who you would <em>work with.</em>",
+      "description": "A young company with a working product, which collectors already use to search, save and follow listings.",
+      "aboutLink": "More about us",
+      "founded": {
+        "label": "Founded in Leipzig",
+        "text": "Based in Leipzig, Germany. Roles can be fully remote."
+      },
+      "people": {
+        "label": "People",
+        "text": "Across web engineering, data automation and interface design. You would be the first person focused on marketing."
+      },
+      "languages": {
+        "label": "Languages",
+        "text": "Aura Historia speaks English, German, French, Spanish and Italian. We work in German and English."
+      }
+    },
+    "write": {
+      "eyebrow": "Unsolicited applications",
+      "title": "Nothing that fits? <em>Write anyway.</em>",
+      "description": "Tell us what you would do at Aura Historia and send a link to something you have built, written or grown."
+    },
+    "copyLabel": "Copy email address",
+    "copiedLabel": "Email address copied",
+    "privacyLead": "How we handle applications:",
+    "privacyLink": "Privacy Policy",
+    "role": {
+      "back": "All open roles",
+      "eyebrow": "Careers · {{kicker}}",
+      "dates": "Posted {{posted}} · Apply by {{deadline}}",
+      "open": "Open",
+      "closed": "Closed",
+      "closedNote": {
+        "title": "This role is closed.",
+        "description": "We keep the description here for reference."
+      },
+      "closedText": "Applications for this role closed on {{date}}. Thank you for your interest.",
+      "allRoles": "See open roles",
+      "apply": "Apply by email",
+      "applySubject": "Application: {{title}}",
+      "postedOn": "Also posted on",
+      "opensInNewTab": "(opens in a new tab)",
+      "facts": {
+        "heading": "At a glance",
+        "location": "Where",
+        "hours": "Time",
+        "start": "Start",
+        "compensation": "Pay",
+        "languages": "Languages",
+        "applyBy": "Apply by",
+        "contact": "Contact"
       }
     }
   }

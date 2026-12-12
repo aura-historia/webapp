@@ -147,6 +147,8 @@ describe("static pages", () => {
 
     it("lists a page in the sitemap exactly when its route allows indexing", () => {
         for (const { path, indexable } of STATIC_PAGES) {
+            // A careers role shares one route; its file's status decides (careerRoles.test.ts).
+            if (path.startsWith("/careers/")) continue;
             expect(sendsNoIndex(staticPageRouteFile(path)), path).toBe(!indexable);
         }
 

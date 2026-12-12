@@ -221,7 +221,30 @@ La retirada de su consentimiento no afecta a la licitud del tratamiento efectuad
 
 ---
 
-## 9. Cookies, almacenamiento local y almacenamiento de sesión
+## 9. Candidaturas
+
+Si presenta su candidatura a un puesto en Aura Historia, incluido un puesto de cofundador o cofundadora, o nos envía una candidatura espontánea, tratamos los datos que nos facilita, en particular:
+
+- su nombre y sus datos de contacto
+- su carta de presentación, currículum, certificados y referencias
+- enlaces a sus trabajos, proyectos o perfiles, y lo que podemos ver en ellos
+- cualquier otra información que decida compartir, nuestra correspondencia con usted y nuestras notas sobre su candidatura
+
+Las candidaturas se envían por correo electrónico a contact@aura-historia.com y llegan a nuestro buzón de correo. Utilizamos estos datos únicamente para valorar su candidatura y comunicarnos con usted al respecto. Solo tienen acceso las personas de Aura Historia que participan en la decisión. No utilizamos las candidaturas con fines de marketing ni tomamos decisiones automatizadas sobre ellas.
+
+Le rogamos que no nos envíe categorías especiales de datos personales en el sentido del art. 9 RGPD, como información sobre su salud, su religión o sus opiniones políticas, salvo que sean necesarias para su candidatura.
+
+Si encuentra un puesto en una bolsa de empleo de terceros, su proveedor trata sus datos conforme a su propia política de privacidad. Nosotros solo recibimos lo que usted nos envía directamente.
+
+**Base jurídica:**
+
+- **Art. 6 apdo. 1 letra b RGPD** – aplicación de medidas precontractuales a petición suya, por ejemplo para un contrato laboral, de servicios o de socios
+- **Art. 6 apdo. 1 letra f RGPD** – nuestro interés legítimo en defendernos frente a reclamaciones legales, para conservar su candidatura una vez concluido el proceso
+- **Art. 6 apdo. 1 letra a RGPD** – su consentimiento, si nos pide que conservemos su candidatura para futuros puestos; puede retirarlo en cualquier momento
+
+---
+
+## 10. Cookies, almacenamiento local y almacenamiento de sesión
 
 Utilizamos almacenamiento técnicamente necesario en su navegador. Podemos guardar en cookies o almacenamiento local el idioma elegido, las preferencias funcionales y sus decisiones sobre el consentimiento para recordar y aplicar sus ajustes en visitas posteriores. El inicio de sesión y el registro también pueden requerir almacenamiento temporal en el navegador. Las funciones opcionales de analítica y los mapas externos solo se utilizan cuando la ley lo permite y tras su consentimiento.
 
@@ -232,7 +255,7 @@ Utilizamos almacenamiento técnicamente necesario en su navegador. Podemos guard
 
 ---
 
-## 10. Gestión del consentimiento, Google Analytics y mapas externos
+## 11. Gestión del consentimiento, Google Analytics y mapas externos
 
 Nuestro sitio web utiliza un banner de consentimiento y ajustes específicos de consentimiento. Las funciones opcionales de analítica y los contenidos externos solo se activan en la medida legalmente permitida y tras su consentimiento. Puede decidir por separado sobre analítica/seguimiento y mapas externos.
 
@@ -260,7 +283,7 @@ Para más información, consulte la [Política de Privacidad de Google](https://
 
 ---
 
-## 11. Fuentes accesibles públicamente, web scraping y contenidos históricos
+## 12. Fuentes accesibles públicamente, web scraping y contenidos históricos
 
 Nuestra plataforma también trata información procedente de fuentes accesibles públicamente en internet. Según la fuente, esto puede incluir en particular:
 
@@ -292,7 +315,7 @@ Tras la revisión, eliminaremos, bloquearemos o restringiremos contenidos cuando
 
 ---
 
-## 12. Tratamiento asistido por IA y ausencia de decisiones individuales automatizadas
+## 13. Tratamiento asistido por IA y ausencia de decisiones individuales automatizadas
 
 Algunas funciones utilizan procedimientos automatizados o asistidos por IA para organizar contenidos y encontrar resultados de búsqueda pertinentes. Para mejorar la búsqueda de coincidencias con búsquedas guardadas, enviamos a Cloudflare la descripción de búsqueda que usted introduce, descripciones pertinentes de anuncios y, en ocasiones, una imagen para evaluar posibles coincidencias. Estos datos pueden contener información personal si se refieren a una persona identificable.
 
@@ -305,7 +328,7 @@ Este tratamiento sirve de apoyo a las búsquedas. No adoptamos decisiones basada
 
 ---
 
-## 13. Destinatarios, proveedores de servicios y transferencias a terceros países
+## 14. Destinatarios, proveedores de servicios y transferencias a terceros países
 
 Utilizamos proveedores de servicios e infraestructura externos. Los datos personales pueden transferirse o revelarse a las siguientes categorías de destinatarios:
 
@@ -333,7 +356,7 @@ Contacte con nosotros para obtener información sobre las garantías aplicables 
 
 ---
 
-## 14. Duración del almacenamiento
+## 15. Duración del almacenamiento
 
 Conservamos los datos personales solo durante el tiempo necesario para las finalidades respectivas o mientras existan obligaciones legales de conservación.
 
@@ -343,6 +366,7 @@ Normalmente se aplican en particular los siguientes criterios:
 - **Direcciones y ubicación de búsqueda:** hasta que elimine la dirección o la ubicación de búsqueda o elimine su cuenta. Al eliminar una dirección, suprimimos su denominación y sus datos de dirección; si ninguna otra de sus direcciones utiliza los mismos datos, también suprimimos de nuestros registros los datos enviados a Amazon Location Service y el resultado. No conservamos versiones anteriores como historial. Una solicitud ya en curso a Amazon Location Service no puede retirarse, pero su resultado ya no se almacena tras la eliminación. Las coordenadas de las búsquedas guardadas se conservan hasta que modifique o elimine la búsqueda o su cuenta. Estos datos se eliminan de las copias de seguridad al expirar el período de copia correspondiente.
 - **Datos contractuales, de facturación y fiscales:** durante el tiempo de las obligaciones legales de conservación mercantil y fiscal
 - **Datos del boletín:** mientras esté suscrito; las pruebas de su consentimiento y baja pueden conservarse más tiempo cuando sea necesario para documentar su elección y atender reclamaciones legales
+- **Datos de candidaturas:** si no llegamos a un acuerdo con usted, eliminamos su candidatura seis meses después de comunicarle nuestra decisión, salvo que haya consentido un plazo más largo. Si llegamos a un acuerdo, conservamos lo que requiera la relación de trabajo mientras dure
 - **Datos técnicos y de seguridad:** durante el tiempo necesario para proteger y mantener el servicio o investigar un incidente
 - **Conexiones de asistentes de IA y otras aplicaciones:** hasta que usted desconecte la aplicación; en lo demás, como los datos de la cuenta. Los tokens de acceso y de actualización se eliminan al desconectarla y, en los demás casos, mediante una limpieza periódica tras su expiración
 - **Datos procedentes de fuentes públicas:** mientras sean necesarios para fines de documentación, investigación o plataforma, o hasta que deba atenderse una solicitud justificada de supresión o bloqueo
@@ -350,7 +374,7 @@ Normalmente se aplican en particular los siguientes criterios:
 
 ---
 
-## 15. Derechos de las personas afectadas
+## 16. Derechos de las personas afectadas
 
 Sujeto a los requisitos legales, usted dispone en particular de los siguientes derechos:
 
@@ -374,7 +398,7 @@ Tenga en cuenta que la eliminación no es posible en la medida o durante el tiem
 
 ---
 
-## 16. Derecho a presentar una reclamación ante una autoridad de control
+## 17. Derecho a presentar una reclamación ante una autoridad de control
 
 Tiene derecho a presentar una reclamación ante una autoridad de control de protección de datos. La autoridad particularmente competente para nosotros es:
 
@@ -389,10 +413,10 @@ También puede dirigirse a cualquier otra autoridad de control competente, en pa
 
 ---
 
-## 17. Cambios en estas notas de privacidad
+## 18. Cambios en estas notas de privacidad
 
 Podemos adaptar estas notas de privacidad cuando sea necesario por cambios legales, técnicos, organizativos o de contenido. Será determinante la versión publicada en nuestro sitio web.
 
 ---
 
-_Estado: 07.12.2026_
+_Estado: 12.12.2026_

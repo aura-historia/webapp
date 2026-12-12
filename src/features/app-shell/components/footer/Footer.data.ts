@@ -14,6 +14,7 @@ export type FooterRoute =
     | "/$lng/about-us"
     | "/$lng/providers"
     | "/$lng/press"
+    | "/$lng/careers"
     | "/$lng/ai-agents"
     | "/$lng/imprint"
     | "/$lng/privacy"
@@ -148,6 +149,7 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
         links: [
             { kind: "route", translationKey: "footer.about", to: "/$lng/about-us" },
             { kind: "route", translationKey: "footer.press", to: "/$lng/press" },
+            { kind: "route", translationKey: "footer.careers", to: "/$lng/careers" },
             { kind: "route", translationKey: "footer.imprint", to: "/$lng/imprint" },
             { kind: "route", translationKey: "footer.privacy", to: "/$lng/privacy" },
             { kind: "route", translationKey: "footer.terms", to: "/$lng/terms-and-conditions" },

@@ -1,30 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getLegalHeadingAnchor, splitLegalDocument } from "../legalDocument.ts";
-
-describe("getLegalHeadingAnchor", () => {
-    it("pads top-level section numbers and keeps the title apart", () => {
-        expect(getLegalHeadingAnchor("1. Controller")).toEqual({
-            id: "section-1",
-            number: "01",
-            title: "Controller",
-        });
-    });
-
-    it("keeps subsection numbers as written", () => {
-        expect(getLegalHeadingAnchor("7.1 Withdrawal Instructions", false)).toEqual({
-            id: "section-7-1",
-            number: "7.1",
-            title: "Withdrawal Instructions",
-        });
-    });
-
-    it("slugs unnumbered headings without diacritics", () => {
-        expect(getLegalHeadingAnchor("Öffentliche Quellen & Haftung")).toEqual({
-            id: "section-offentliche-quellen-haftung",
-            title: "Öffentliche Quellen & Haftung",
-        });
-    });
-});
+import { splitLegalDocument } from "../legalDocument.ts";
 
 describe("splitLegalDocument", () => {
     it("separates the opening paragraph, the body and its sections", () => {

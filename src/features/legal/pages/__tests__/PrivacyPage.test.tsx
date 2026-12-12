@@ -207,7 +207,7 @@ describe("Privacy Page Logic", () => {
         it("should keep the same numbered sections in every locale", () => {
             const sectionNumbers = (content: string) =>
                 [...content.matchAll(/^## (\d+)\. /gm)].map((match) => Number(match[1]));
-            const expected = Array.from({ length: 17 }, (_, index) => index + 1);
+            const expected = Array.from({ length: 18 }, (_, index) => index + 1);
 
             for (const content of Object.values(PRIVACY_LOCALE_MAP)) {
                 expect(sectionNumbers(content)).toEqual(expected);
