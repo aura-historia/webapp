@@ -1,37 +1,52 @@
-import { render, screen } from "@testing-library/react";
-import type { ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, screen, waitFor } from "@testing-library/react";
+import type { ReactElement, ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
+import type { CountryCode, SubdivisionCode } from "@/data/internal/geography/GeographicCodes.ts";
 import { makePublicListingSource } from "@/test/fixtures.ts";
 import { ShopHeader } from "../ShopHeader.tsx";
+
+function renderWithQueryClient(ui: ReactElement) {
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    return render(<QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>);
+}
 
 vi.mock("@tanstack/react-router", () => ({
     Link: ({
         to,
         search,
+        params,
         children,
         className,
     }: {
         to: string;
-        search: Record<string, string | boolean>;
-        children: ReactNode;
+        search?: Record<string, string | boolean>;
+        params?: true | ((current: Record<string, string>) => Record<string, string>);
+        children?: ReactNode;
         className?: string;
-    }) => (
-        <a
-            href={`${to.replace("$lng", "de")}?${new URLSearchParams(
-                Object.entries(search).map(([key, value]) => [key, String(value)]),
-            ).toString()}`}
-            className={className}
-        >
-            {children}
-        </a>
-    ),
+    }) => {
+        // Place links (`/providers/in/$`) name their path in `_splat`.
+        const splat = typeof params === "function" ? params({ lng: "de" })._splat : undefined;
+        // `/$lng/providers/in/$`: the language, then the splat as the last segment.
+        const path = to.replace(/^\/\$lng\//, "/de/").replace(/\/\$$/, splat ? `/${splat}` : "");
+        const query = search
+            ? `?${new URLSearchParams(
+                  Object.entries(search).map(([key, value]) => [key, String(value)]),
+              ).toString()}`
+            : "";
+        return (
+            <a href={`${path}${query}`} className={className}>
+                {children}
+            </a>
+        );
+    },
 }));
 
 const WEBSITE_LINK = /^Website besuchen/;
 
 describe("ShopHeader", () => {
     it("renders the eyebrow, provider name, operator, partner badge and buying note for a partner", () => {
-        render(<ShopHeader shop={makePublicListingSource({ partner: true })} />);
+        renderWithQueryClient(<ShopHeader shop={makePublicListingSource({ partner: true })} />);
 
         expect(screen.getByText("Anbieter")).toBeInTheDocument();
         expect(
@@ -48,7 +63,7 @@ describe("ShopHeader", () => {
     });
 
     it("replaces the buying note with the non-partner notice and shows no badge", () => {
-        render(<ShopHeader shop={makePublicListingSource()} />);
+        renderWithQueryClient(<ShopHeader shop={makePublicListingSource()} />);
 
         const notice = screen.getByRole("complementary", { name: "Anbieterstatus" });
         expect(notice).toHaveTextContent(
@@ -69,7 +84,7 @@ describe("ShopHeader", () => {
     it.each([true, false])(
         "links every provider (partner: %s) to the notice form under the partner line",
         (partner) => {
-            render(<ShopHeader shop={makePublicListingSource({ partner })} />);
+            renderWithQueryClient(<ShopHeader shop={makePublicListingSource({ partner })} />);
 
             expect(screen.getByRole("link", { name: "Anbieter melden" })).toHaveAttribute(
                 "href",
@@ -79,13 +94,13 @@ describe("ShopHeader", () => {
     );
 
     it("no longer renders a separate profile heading", () => {
-        render(<ShopHeader shop={makePublicListingSource()} />);
+        renderWithQueryClient(<ShopHeader shop={makePublicListingSource()} />);
 
         expect(screen.getAllByRole("heading")).toHaveLength(1);
     });
 
     it("links the source's view link in a new tab using nofollow", () => {
-        render(<ShopHeader shop={makePublicListingSource()} />);
+        renderWithQueryClient(<ShopHeader shop={makePublicListingSource()} />);
 
         // jsdom's name computation drops the leading space inside the sr-only span.
         const link = screen.getByRole("link", {
@@ -101,7 +116,7 @@ describe("ShopHeader", () => {
 
     it("sends visitors to an affiliate view link instead of the raw url, marked sponsored", () => {
         const url = "https://prf.hn/click/camref:1100lAbCd/destination:https%3A%2F%2Fexample.com";
-        render(
+        renderWithQueryClient(
             <ShopHeader shop={makePublicListingSource({ viewLink: { url, affiliate: true } })} />,
         );
 
@@ -111,7 +126,9 @@ describe("ShopHeader", () => {
     });
 
     it("falls back to the raw url when the response has no view link", () => {
-        render(<ShopHeader shop={makePublicListingSource({ viewLink: undefined })} />);
+        renderWithQueryClient(
+            <ShopHeader shop={makePublicListingSource({ viewLink: undefined })} />,
+        );
 
         expect(screen.getByRole("link", { name: WEBSITE_LINK })).toHaveAttribute(
             "href",
@@ -120,7 +137,7 @@ describe("ShopHeader", () => {
     });
 
     it("omits the website action when no public URL exists", () => {
-        render(
+        renderWithQueryClient(
             <ShopHeader shop={makePublicListingSource({ url: undefined, viewLink: undefined })} />,
         );
 
@@ -129,7 +146,7 @@ describe("ShopHeader", () => {
     });
 
     it("links operators to a new application with this provider chosen", () => {
-        render(<ShopHeader shop={makePublicListingSource()} />);
+        renderWithQueryClient(<ShopHeader shop={makePublicListingSource()} />);
 
         expect(screen.getByText(/^Ist das Ihr Unternehmen\?/)).toBeInTheDocument();
         expect(screen.getByRole("link", { name: "Als Partner bewerben" })).toHaveAttribute(
@@ -139,7 +156,7 @@ describe("ShopHeader", () => {
     });
 
     it("shows the provider's initial without an image", () => {
-        const { container } = render(
+        const { container } = renderWithQueryClient(
             <ShopHeader shop={makePublicListingSource({ name: "  ébéniste Paris" })} />,
         );
 
@@ -150,7 +167,7 @@ describe("ShopHeader", () => {
     });
 
     it("renders the public image as decoration instead of the initial", () => {
-        const { container } = render(
+        const { container } = renderWithQueryClient(
             <ShopHeader
                 shop={makePublicListingSource({ image: "https://example.com/source.jpg" })}
             />,
@@ -160,5 +177,45 @@ describe("ShopHeader", () => {
         expect(image).toHaveAttribute("src", "https://example.com/source.jpg");
         expect(image).toHaveAttribute("alt", "");
         expect(screen.queryByTestId("shop-header-initial")).not.toBeInTheDocument();
+    });
+
+    describe("location (#1382)", () => {
+        const location = {
+            country: "DE" as CountryCode,
+            subdivision: "DE-BY" as SubdivisionCode,
+            roles: ["BUSINESS_PREMISES"] as const,
+        };
+
+        it("shows no location line for a provider without a location", () => {
+            renderWithQueryClient(<ShopHeader shop={makePublicListingSource()} />);
+
+            expect(screen.queryByTestId("shop-location")).not.toBeInTheDocument();
+        });
+
+        it("links the region and country of the provider's site, without naming its roles", async () => {
+            renderWithQueryClient(
+                <ShopHeader shop={makePublicListingSource({ location: { ...location } })} />,
+            );
+
+            const line = await screen.findByTestId("shop-location");
+            await waitFor(() => expect(line).toHaveTextContent(/^Standort: Bayern, Deutschland$/));
+            expect(screen.getByRole("link", { name: "Bayern" })).toHaveAttribute(
+                "href",
+                "/de/providers/in/deutschland/bayern",
+            );
+            expect(screen.getByRole("link", { name: "Deutschland" })).toHaveAttribute(
+                "href",
+                "/de/providers/in/deutschland",
+            );
+        });
+
+        it("names no geodata source: the terms link its attribution", async () => {
+            renderWithQueryClient(
+                <ShopHeader shop={makePublicListingSource({ location: { ...location } })} />,
+            );
+            await screen.findByTestId("shop-location");
+
+            expect(screen.queryByText(/Amazon Location Service/)).toBeNull();
+        });
     });
 });

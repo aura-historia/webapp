@@ -12,7 +12,7 @@ import {
     type CoverageEstimateDate,
     CoverageEstimateInfo,
 } from "@/features/provider-directory/components/CoverageEstimateInfo.tsx";
-import { PlaceLink } from "@/features/provider-directory/components/place/PlaceLink.tsx";
+import { PlaceLink } from "@/components/common/PlaceLink.tsx";
 import { Figure } from "@/features/provider-directory/components/ProviderDirectoryHeader.tsx";
 import { coverageColor } from "@/features/provider-directory/lib/coverageColor.ts";
 import {

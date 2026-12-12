@@ -60,7 +60,6 @@ function coverage(overrides: Partial<ListingShippingCoverage> = {}): ListingShip
 const assessed: PersonalizedShippingDetail = {
     destination: { referenceRelease: release, country: "AT" as CountryCode, postalCode: "1010" },
     eligibility: "OFFERED",
-    attribution: { provider: "Amazon Location Service", url: "https://example.com/attribution" },
     options: [
         {
             service: "PARCEL",
@@ -131,7 +130,7 @@ describe("ListingShippingSection viewer states", () => {
         expect(screen.queryByRole("status")).not.toBeInTheDocument();
     });
 
-    it("shows the assessment: headline, chip, options and attribution", async () => {
+    it("shows the assessment: headline, chip and options, without a geodata credit", async () => {
         renderWithRouter(
             <ListingShippingSection viewer="assessed" personal={assessed} shipping={coverage()} />,
         );
@@ -155,10 +154,8 @@ describe("ListingShippingSection viewer states", () => {
         // Collection shows once: in the assessment, not again under the terms.
         expect(screen.queryByText("Abholung", { selector: "dt" })).not.toBeInTheDocument();
 
-        const attribution = screen.getByRole("link", { name: "Amazon Location Service" });
-        expect(attribution).toHaveAttribute("href", "https://example.com/attribution");
-        expect(attribution).toHaveAttribute("target", "_blank");
-        expect(attribution).toHaveAttribute("rel", "noopener noreferrer");
+        // The terms link the geodata attribution (AWS Service Terms §82.10); not repeated here.
+        expect(screen.queryByText(/Amazon Location Service/)).not.toBeInTheDocument();
     });
 
     it("lists every option of a refused assessment, refused ones unpriced, and the reasons for an undetermined one", async () => {

@@ -24,10 +24,6 @@ import {
     mapToGeographicPosition,
     type GeographicPosition,
 } from "@/data/internal/geography/GeographicPosition.ts";
-import {
-    mapToGeographyAttribution,
-    type GeographyAttribution,
-} from "@/data/internal/geography/GeographyAttribution.ts";
 
 export const USER_ADDRESS_RESOLUTION_STATUSES = [
     "PENDING",
@@ -47,8 +43,6 @@ export type UserAddressResolution = {
     readonly status: UserAddressResolutionStatus;
     readonly derivedGeography?: GeographicAssertions;
     readonly derivedPosition?: GeographicPosition;
-    /** Show wherever derived geography is shown. */
-    readonly attribution?: GeographyAttribution;
 };
 
 /** A private, named bookmark. `geography` holds only what the user asserted. */
@@ -89,12 +83,10 @@ export type UserAddressValidationError = "LABEL_INVALID" | GeographicAssertionsV
 export function mapToUserAddressResolution(data: UserAddressResolutionDto): UserAddressResolution {
     const derivedGeography = mapToGeographicAssertions(data.derived?.geography);
     const derivedPosition = mapToGeographicPosition(data.derived?.position);
-    const attribution = mapToGeographyAttribution(data.attribution);
     return {
         status: USER_ADDRESS_RESOLUTION_STATUSES.find((s) => s === data.status) ?? "UNKNOWN",
         ...(derivedGeography ? { derivedGeography } : {}),
         ...(derivedPosition ? { derivedPosition } : {}),
-        ...(attribution ? { attribution } : {}),
     };
 }
 

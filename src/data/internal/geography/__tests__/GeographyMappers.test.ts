@@ -107,8 +107,9 @@ describe("user addresses", () => {
                 point: { latitude: 48.137, longitude: 11.575 },
                 precision: "PREMISES",
             },
-            attribution: { provider: "Amazon Location Service", url: "https://a.test" },
         });
+        // The geodata attribution is linked from the terms, not carried to the UI.
+        expect(address.resolution).not.toHaveProperty("attribution");
     });
 
     it("maps unknown resolution states without inventing derived data", () => {

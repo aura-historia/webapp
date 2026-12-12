@@ -3,9 +3,6 @@ import { describe, expect, it } from "vitest";
 import { ListingShippingDisclosure } from "@/components/common/ListingShippingDisclosure.tsx";
 import type { PersonalizedShippingSummary } from "@/data/internal/shipping/ListingShipping.ts";
 
-const amazon = { provider: "Amazon Location Service", url: "https://example.com/amazon" };
-const other = { provider: "Other Geodata", url: "https://example.com/other" };
-
 function display(currency: "EUR" | "CHF", capturedAt: string) {
     return { currency, fxRateId: `fxr-${capturedAt}`, capturedAt: new Date(capturedAt) };
 }
@@ -26,26 +23,18 @@ describe("ListingShippingDisclosure", () => {
         expect(screen.queryByTestId("listing-shipping-disclosure")).not.toBeInTheDocument();
     });
 
-    it("names each distinct attribution once, linked by its provider name", () => {
-        render(
+    it("names no geodata source: the terms link its attribution", () => {
+        const { container } = render(
             <ListingShippingDisclosure
                 listings={[
-                    listing({ eligibility: "OFFERED", attribution: amazon }),
-                    listing({ eligibility: "NOT_OFFERED", attribution: amazon }),
-                    listing({ eligibility: "OFFERED", attribution: other }),
+                    listing({ eligibility: "OFFERED" }),
+                    listing({ eligibility: "NOT_OFFERED" }),
                 ]}
             />,
         );
 
-        const links = screen.getAllByRole("link");
-        expect(links.map((link) => link.textContent)).toEqual([amazon.provider, other.provider]);
-        const link = screen.getByRole("link", { name: amazon.provider });
-        expect(link).toHaveAttribute("href", amazon.url);
-        expect(link).toHaveAttribute("target", "_blank");
-        expect(link).toHaveAttribute("rel", "noopener noreferrer");
-        expect(link.parentElement).toHaveTextContent(
-            "Der Gebietsabgleich nutzt Daten von Amazon Location Service",
-        );
+        expect(container).toBeEmptyDOMElement();
+        expect(screen.queryByText(/Amazon Location Service/)).not.toBeInTheDocument();
     });
 
     it("notes one conversion per currency and UTC date", () => {

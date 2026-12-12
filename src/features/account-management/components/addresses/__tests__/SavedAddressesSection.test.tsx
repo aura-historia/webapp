@@ -121,17 +121,15 @@ describe("SavedAddressesSection", () => {
         expect(row.getByText(t("account.addresses.yourDetails"))).toBeInTheDocument();
         expect(row.getByText(t("account.addresses.location"))).toBeInTheDocument();
         expect(row.getByText(/DE-BE/)).toBeInTheDocument();
-        expect(row.getByRole("link", { name: "Amazon Location Service" })).toHaveAttribute(
-            "href",
-            "https://example.com/attr",
-        );
+        // The terms link the geodata attribution (AWS Service Terms §82.10); no credit here.
+        expect(row.queryByText(/Amazon Location Service/)).toBeNull();
 
         const storage = within(
             screen.getByRole("heading", { name: "Storage unit" }).closest("li") as HTMLElement,
         );
         expect(storage.getByText(t("account.addresses.notLocated.label"))).toBeInTheDocument();
         expect(storage.getByText(t("account.addresses.notLocated.hint"))).toBeInTheDocument();
-        // No provider values or attribution without an accepted resolution.
+        // No provider values without an accepted resolution.
         expect(storage.queryByRole("link")).toBeNull();
         expect(storage.queryByText(t("account.addresses.yourDetails"))).toBeNull();
         expect(storage.getByRole("switch")).not.toBeChecked();
@@ -178,9 +176,8 @@ describe("SavedAddressesSection", () => {
                 signal: expect.any(AbortSignal),
             }),
         );
-        expect(
-            within(dialog).getByRole("link", { name: "Amazon Location Service" }),
-        ).toBeInTheDocument();
+        // The privacy disclosure names the service; no credit link with the suggestions.
+        expect(within(dialog).queryByRole("link", { name: "Amazon Location Service" })).toBeNull();
         expect(
             within(dialog).getByText(t("account.addresses.search.kinds.STREET")),
         ).toBeInTheDocument();

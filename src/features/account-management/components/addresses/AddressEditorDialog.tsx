@@ -30,7 +30,6 @@ import {
     type UserAddressFormValues,
     validateUserAddressForm,
 } from "@/features/account-management/lib/userAddressForm.ts";
-import { GeographyAttribution } from "@/features/geography/components/GeographyAttribution.tsx";
 import { GeographyDisclosure } from "@/features/geography/components/GeographyDisclosure.tsx";
 import { formatCountryName } from "@/features/geography/lib/formatGeography.ts";
 import { cn } from "@/lib/utils.ts";
@@ -368,7 +367,7 @@ function oneLine(text: string): string {
  */
 function LocationPanel({ address }: { readonly address: UserAddress }) {
     const { t, i18n } = useTranslation();
-    const { status, derivedGeography, attribution } = address.resolution;
+    const { status, derivedGeography } = address.resolution;
     const display = locationDisplay(status);
     if (display === "pending") return null;
     const rows =
@@ -425,7 +424,6 @@ function LocationPanel({ address }: { readonly address: UserAddress }) {
                     ) : (
                         <p className="text-body-sm">{t("account.addresses.located")}</p>
                     )}
-                    <GeographyAttribution attribution={attribution} className="text-ink-muted" />
                 </>
             ) : (
                 <>

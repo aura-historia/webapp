@@ -115,6 +115,8 @@ jobs:
             VITE_COGNITO_DOMAIN: ${{ vars.VITE_COGNITO_DOMAIN }}
             VITE_COGNITO_REDIRECT_SIGN_IN: ${{ vars.VITE_COGNITO_REDIRECT_SIGN_IN }}
             VITE_COGNITO_REDIRECT_SIGN_OUT: ${{ vars.VITE_COGNITO_REDIRECT_SIGN_OUT }}
+            # Referrer-restricted browser key for the provider page map (#1382); unset, no map.
+            VITE_GOOGLE_MAPS_EMBED_KEY: ${{ vars.VITE_GOOGLE_MAPS_EMBED_KEY }}
         steps:
             - name: Checkout code
               uses: actions/checkout@v7
@@ -161,6 +163,8 @@ jobs:
             VITE_COGNITO_DOMAIN: ${{ vars.VITE_COGNITO_DOMAIN }}
             VITE_COGNITO_REDIRECT_SIGN_IN: ${{ vars.VITE_COGNITO_REDIRECT_SIGN_IN }}
             VITE_COGNITO_REDIRECT_SIGN_OUT: ${{ vars.VITE_COGNITO_REDIRECT_SIGN_OUT }}
+            # Referrer-restricted browser key for the provider page map (#1382); unset, no map.
+            VITE_GOOGLE_MAPS_EMBED_KEY: ${{ vars.VITE_GOOGLE_MAPS_EMBED_KEY }}
         steps:
             - name: Checkout code
               uses: actions/checkout@v7
@@ -209,6 +213,8 @@ jobs:
             VITE_COGNITO_DOMAIN: ${{ vars.VITE_COGNITO_DOMAIN }}
             VITE_COGNITO_REDIRECT_SIGN_IN: ${{ vars.VITE_COGNITO_REDIRECT_SIGN_IN }}
             VITE_COGNITO_REDIRECT_SIGN_OUT: ${{ vars.VITE_COGNITO_REDIRECT_SIGN_OUT }}
+            # Referrer-restricted browser key for the provider page map (#1382); unset, no map.
+            VITE_GOOGLE_MAPS_EMBED_KEY: ${{ vars.VITE_GOOGLE_MAPS_EMBED_KEY }}
         steps:
             - name: Checkout release tag
               uses: actions/checkout@v7

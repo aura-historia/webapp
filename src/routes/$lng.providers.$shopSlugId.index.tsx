@@ -1,7 +1,8 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { getPublicListingSourceBySlugOptions } from "@/client/@tanstack/react-query.gen";
-import { mapPublicListingSource } from "@/data/internal/shop/PublicListingSource.ts";
+import { mapPublicListingSourceProfile } from "@/data/internal/shop/PublicListingSource.ts";
+import { prefetchShopPlaces } from "@/features/shop/profile/api/shopPlaceQueries.ts";
 import { generateShopHeadMeta } from "@/features/shop/profile/lib/shopHeadMeta.ts";
 import { validateShopProfileSearch } from "@/features/shop/profile/lib/shopProfileSearch.ts";
 import { ShopNotFound } from "@/features/shop/profile/components/ShopNotFound.tsx";
@@ -23,7 +24,10 @@ export const Route = createFileRoute("/$lng/providers/$shopSlugId/")({
                     path: { listingSourceSlugId: shopSlugId },
                 }),
             );
-            return mapPublicListingSource(data);
+            const shop = mapPublicListingSourceProfile(data);
+            // The location line's place names, so the server renders it.
+            await prefetchShopPlaces(queryClient, lng, shop.location);
+            return shop;
         } catch (error) {
             if (isApiNotFoundError(error)) {
                 // Country pages lived at `/providers/{country}` before they moved under `/in/`.
@@ -67,7 +71,7 @@ function ShopProfileRoute() {
         }),
     );
 
-    const shop = useMemo(() => mapPublicListingSource(data), [data]);
+    const shop = useMemo(() => mapPublicListingSourceProfile(data), [data]);
 
     // Replace rather than push, so typing a search does not fill the history.
     const handleQueryChange = useCallback(

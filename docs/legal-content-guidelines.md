@@ -16,6 +16,6 @@ Apply this guide to terms, imprint, and privacy content in every locale.
 
 ## Provider Attribution And Dates
 
-- Keep the conspicuous [Amazon Location Service attribution](https://docs.aws.amazon.com/location/latest/developerguide/data-attribution.html) link in the privacy policy and terms for every locale while retained geocoding is in use.
+- Keep the conspicuous [Amazon Location Service attribution](https://docs.aws.amazon.com/location/latest/developerguide/data-attribution.html) link in the privacy policy and terms for every locale while retained geocoding is in use. It is the attribution AWS asks for ("a reference in the End-User Terms", Service Terms §82.10), so the product shows no geodata credit on its screens; removing it from either document needs another way to attribute first.
 - Update the `Stand`/status date in every locale of a document whenever its content changes.
 - Keep section numbering identical across locales; tests check the privacy policy sections.

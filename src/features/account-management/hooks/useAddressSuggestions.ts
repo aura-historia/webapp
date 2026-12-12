@@ -7,7 +7,6 @@ import {
     isAddressSuggestionQuery,
     mapToAddressSuggestionList,
 } from "@/data/internal/geography/AddressSuggestion.ts";
-import type { GeographyAttribution } from "@/data/internal/geography/GeographyAttribution.ts";
 
 /** Wait after the last keystroke before asking; the next keystroke is the retry. */
 export const ADDRESS_SUGGESTION_DEBOUNCE_MS = 300;
@@ -19,12 +18,10 @@ export type AddressSuggestionsState =
     | {
           readonly status: "loading";
           readonly suggestions: readonly AddressSuggestion[];
-          readonly attribution?: GeographyAttribution;
       }
     | {
           readonly status: "ready";
           readonly suggestions: readonly AddressSuggestion[];
-          readonly attribution?: GeographyAttribution;
       }
     /** `429`: paused until the backend's `Retry-After`; the user keeps typing. */
     | { readonly status: "limited" }

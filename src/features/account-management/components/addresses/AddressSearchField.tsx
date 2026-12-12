@@ -1,9 +1,8 @@
 import { CircleAlert, Check, MapPin, Search } from "lucide-react";
-import { type KeyboardEvent, type ReactNode, useId, useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { type KeyboardEvent, useId, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Spinner } from "@/components/ui/spinner";
 import type { AddressSuggestion } from "@/data/internal/geography/AddressSuggestion.ts";
-import { AMAZON_LOCATION_ATTRIBUTION } from "@/data/internal/geography/GeographyAttribution.ts";
 import {
     type AddressSuggestionsState,
     useAddressSuggestions,
@@ -35,7 +34,7 @@ const LINK_CLASS =
 
 /**
  * Search-as-you-type address field (board "Account · Address editor — add & edit dialog"): a
- * combobox with up to five suggestions and their attribution. Picking a complete address stops
+ * combobox with up to five suggestions. Picking a complete address stops
  * the requests; typing again drops the pick. When suggestions are limited or unavailable the
  * field stays an ordinary text field.
  */
@@ -66,10 +65,6 @@ export function AddressSearchField({
         suggestions.status === "ready" || suggestions.status === "loading"
             ? suggestions.suggestions
             : [];
-    const attribution =
-        (suggestions.status === "ready" || suggestions.status === "loading"
-            ? suggestions.attribution
-            : undefined) ?? AMAZON_LOCATION_ATTRIBUTION;
     const open = focused && !dismissed && !pickCurrent && items.length > 0;
 
     // A shorter list than the last one never points past its end.
@@ -155,7 +150,7 @@ export function AddressSearchField({
             {open && (
                 <div className="absolute inset-x-0 top-[78px] z-50 flex flex-col gap-1 rounded-panel bg-surface-raised p-2 shadow-menu">
                     {/* WAI-ARIA combobox pattern: a native <datalist> cannot show kind tags, the
-                        typed prefix or the required attribution, nor control request timing. */}
+                        typed prefix, nor control request timing. */}
                     <div // NOSONAR
                         id={listboxId}
                         role="listbox"
@@ -174,7 +169,6 @@ export function AddressSearchField({
                             />
                         ))}
                     </div>
-                    <SuggestionAttribution provider={attribution.provider} url={attribution.url} />
                 </div>
             )}
 
@@ -280,44 +274,6 @@ function SuggestionOption({
                 </span>
             )}
         </div>
-    );
-}
-
-function ProviderLink({
-    href,
-    children,
-}: {
-    readonly href: string;
-    readonly children?: ReactNode;
-}) {
-    return (
-        <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseDown={(event) => event.preventDefault()}
-            className={LINK_CLASS}
-        >
-            {children}
-        </a>
-    );
-}
-
-function SuggestionAttribution({
-    provider,
-    url,
-}: {
-    readonly provider: string;
-    readonly url: string;
-}) {
-    return (
-        <p className="border-t border-line-subtle px-2.5 pt-2 pb-1 text-meta text-ink-muted">
-            <Trans
-                i18nKey="account.addresses.search.attribution"
-                values={{ provider }}
-                components={{ providerLink: <ProviderLink href={url} /> }}
-            />
-        </p>
     );
 }
 

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
-import { PlaceLink } from "@/features/provider-directory/components/place/PlaceLink.tsx";
+import { PlaceLink } from "@/components/common/PlaceLink.tsx";
 import type { PlaceLink as PlaceLinkData } from "@/features/provider-directory/lib/placeDirectory.ts";
 import { cn, formatNumber } from "@/lib/utils.ts";
 

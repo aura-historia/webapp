@@ -170,6 +170,29 @@ html {
 }
 
 /*
+ * A bar that stays on screen (`data-sticky-bar`, and the listing page's action bar) lies inside that
+ * padding itself. While focus is in one, the page drops the padding: otherwise the browser scrolls
+ * to bring the focused control clear of a bar that never moves, on focus and again on every
+ * keystroke in its search field.
+ */
+:root:has([data-sticky-bar]:focus-within) {
+    scroll-padding-top: 0;
+}
+
+/* From `lg` up the landing header scrolls away: focus on its section links keeps the padding. */
+@media (width >= 64rem) {
+    :root:has([data-sticky-bar][data-scrolls-away-from="lg"]:focus-within) {
+        scroll-padding-top: var(--anchor-offset);
+    }
+}
+
+@media (width < 64rem) {
+    :root:has([data-sticky-action-bar]:focus-within) {
+        scroll-padding-bottom: 0;
+    }
+}
+
+/*
  * ── Legacy semantic aliases (shadcn + previous Heritage palette) ──
  *
  * Existing components still use these names. They now resolve to the design-system
