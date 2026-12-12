@@ -9,7 +9,7 @@ import { useLocationPlaces } from "@/features/geography/api/locationPlaceQueries
 import { cn } from "@/lib/utils.ts";
 
 /**
- * "• ⌖ Bavaria, Germany" inline after the provider name, in its mono kicker type (Redesign,
+ * "· ⌖ Bavaria, Germany" inline after the provider name, in its mono kicker type (Redesign,
  * "Listing · Provider name with location"): where the provider advertises the listing's
  * inventory, never the object's position or a collection site. The place is one link of its own,
  * separate from the name's, to its most specific provider-directory page: the region, else the
@@ -35,8 +35,7 @@ export function ListingProviderLocation({ geography }: { readonly geography?: Li
             data-testid="listing-provider-location"
             className="inline-flex min-h-6 gap-1.5 font-mono text-kicker text-ink-muted uppercase"
         >
-            {/* The round dot of the provider-status bullets, centred on the kicker's line. */}
-            <span aria-hidden="true" className="mt-1.5 size-1 shrink-0 rounded-pill bg-ink-muted" />
+            <span aria-hidden="true">·</span>
             <MapPin aria-hidden="true" className="mt-0.5 size-3 shrink-0" strokeWidth={2} />
             <span className="sr-only">{t("product.providerLocation.label")} </span>
             <PlaceLink

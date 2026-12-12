@@ -39,8 +39,8 @@ describe("ListingProviderLocation", () => {
         renderWithQueryClient(<ListingProviderLocation geography={geography()} />);
 
         const value = await screen.findByTestId("listing-provider-location");
-        // "Standort:" is for screen readers; sighted readers see a dot and a pin instead.
-        expect(value).toHaveTextContent(/^Standort: Bayern, Deutschland$/);
+        // "Standort:" is for screen readers; sighted readers see a middle dot and a pin instead.
+        expect(value).toHaveTextContent(/^·Standort: Bayern, Deutschland$/);
         expect(screen.getAllByRole("link")).toHaveLength(1);
         expect(screen.getByRole("link", { name: "Bayern, Deutschland" })).toHaveAttribute(
             "href",
@@ -55,7 +55,7 @@ describe("ListingProviderLocation", () => {
         renderWithQueryClient(<ListingProviderLocation geography={countryOnly} />);
 
         expect(await screen.findByTestId("listing-provider-location")).toHaveTextContent(
-            /^Standort: Schweiz$/,
+            /^·Standort: Schweiz$/,
         );
         expect(screen.getByRole("link", { name: "Schweiz" })).toHaveAttribute(
             "href",
@@ -68,7 +68,7 @@ describe("ListingProviderLocation", () => {
         renderWithQueryClient(<ListingProviderLocation geography={subdivisionOnly} />);
 
         expect(await screen.findByTestId("listing-provider-location")).toHaveTextContent(
-            /^Standort: Bayern, Deutschland$/,
+            /^·Standort: Bayern, Deutschland$/,
         );
     });
 
