@@ -902,7 +902,7 @@
       "currencyLabel": "Currency of the maximum",
       "maximumHint": "Prices in any currency count, converted to {{currency}} at the exchange rate when you search.",
       "pickup": "Pick-up offered",
-      "pickupHint": "The provider states that you can collect it.",
+      "pickupHint": "Only listings you can collect from the provider.",
       "summaryPickup": "Pick-up",
       "validation": {
         "number": "Enter an amount such as 40.",

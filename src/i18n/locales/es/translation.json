@@ -902,7 +902,7 @@
       "currencyLabel": "Moneda del importe máximo",
       "maximumHint": "Cuentan los precios en cualquier moneda, convertidos a {{currency}} al tipo de cambio del momento de tu búsqueda.",
       "pickup": "Recogida ofrecida",
-      "pickupHint": "El proveedor indica que puedes recogerlo.",
+      "pickupHint": "Solo anuncios que puedes recoger en el proveedor.",
       "summaryPickup": "Recogida",
       "validation": {
         "number": "Introduce un importe, por ejemplo 40.",

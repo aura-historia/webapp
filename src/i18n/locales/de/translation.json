@@ -902,7 +902,7 @@
       "currencyLabel": "Währung des Höchstbetrags",
       "maximumHint": "Preise in jeder Währung zählen, umgerechnet in {{currency}} zum Wechselkurs Ihrer Suche.",
       "pickup": "Abholung angeboten",
-      "pickupHint": "Der Anbieter gibt an, dass Sie das Objekt abholen können.",
+      "pickupHint": "Nur Angebote, die Sie beim Anbieter abholen können.",
       "summaryPickup": "Abholung",
       "validation": {
         "number": "Geben Sie einen Betrag ein, etwa 40.",

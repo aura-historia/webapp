@@ -902,7 +902,7 @@
       "currencyLabel": "Valuta dell’importo massimo",
       "maximumHint": "Contano i prezzi in qualsiasi valuta, convertiti in {{currency}} al tasso di cambio del momento della ricerca.",
       "pickup": "Ritiro offerto",
-      "pickupHint": "Il fornitore indica che puoi ritirarlo di persona.",
+      "pickupHint": "Solo annunci da ritirare presso il fornitore.",
       "summaryPickup": "Ritiro",
       "validation": {
         "number": "Inserisci un importo, ad esempio 40.",

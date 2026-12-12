@@ -902,7 +902,7 @@
       "currencyLabel": "Devise du montant maximal",
       "maximumHint": "Les prix dans toutes les devises comptent, convertis en {{currency}} au taux de change du moment de votre recherche.",
       "pickup": "Retrait proposé",
-      "pickupHint": "Le fournisseur indique que vous pouvez venir le chercher.",
+      "pickupHint": "Uniquement les annonces à retirer chez le fournisseur.",
       "summaryPickup": "Retrait",
       "validation": {
         "number": "Saisissez un montant, par exemple 40.",
