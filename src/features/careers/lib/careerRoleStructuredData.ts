@@ -73,7 +73,7 @@ export function buildCareerRoleStructuredData({
 }: CareerRoleStructuredDataInput) {
     if (role.status !== "open") return [];
 
-    const telecommute = role.workplace !== "onsite";
+    const telecommute = role.workplace === "remote";
     const jobPosting = {
         "@context": "https://schema.org",
         "@type": "JobPosting",
@@ -95,7 +95,7 @@ export function buildCareerRoleStructuredData({
             },
         },
         ...(telecommute ? { jobLocationType: "TELECOMMUTE" } : {}),
-        ...(telecommute && role.applicantCountries.length > 0
+        ...(telecommute
             ? {
                   applicantLocationRequirements: role.applicantCountries.map((country) => ({
                       "@type": "Country",

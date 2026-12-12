@@ -8876,7 +8876,7 @@
       "eyebrow": "Karriere · {{kicker}}",
       "dates": "Veröffentlicht am {{posted}} · Bewerbung bis {{deadline}}",
       "open": "Offen",
-      "closed": "Beendet",
+      "closed": "Geschlossen",
       "closedNote": {
         "title": "Diese Stelle ist nicht mehr ausgeschrieben.",
         "description": "Wir lassen die Beschreibung zur Information hier stehen."
@@ -8894,7 +8894,7 @@
         "start": "Beginn",
         "compensation": "Vergütung",
         "languages": "Sprachen",
-        "applyBy": "Bewerben bis",
+        "applyBy": "Bewerbung bis",
         "contact": "Kontakt"
       }
     }

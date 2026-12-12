@@ -36,6 +36,7 @@ Selon votre utilisation, cela peut notamment inclure :
 - des données de contenu et d’interaction au sein du service
 - des données d’adresse et de localisation, lorsque vous utilisez des fonctionnalités géographiques
 - des données provenant de sources accessibles publiquement, y compris des contenus historiques ou d’antiquités
+- des données de candidature, si vous postulez à un poste chez Aura Historia
 
 ---
 
@@ -232,7 +233,9 @@ Si vous postulez à un poste chez Aura Historia, y compris un poste de cofondate
 
 Les candidatures nous parviennent par e-mail à contact@aura-historia.com, dans notre boîte de réception. Nous utilisons ces données uniquement pour examiner votre candidature et communiquer avec vous à son sujet. Seules les personnes d’Aura Historia qui participent à la décision y ont accès. Nous n’utilisons pas les candidatures à des fins de marketing et ne prenons aucune décision automatisée à leur sujet.
 
-Merci de ne pas nous envoyer de catégories particulières de données personnelles au sens de l’art. 9 RGPD, comme des informations sur votre santé, votre religion ou vos opinions politiques, sauf si elles sont nécessaires à votre candidature.
+Merci de ne pas nous envoyer de catégories particulières de données personnelles au sens de l’art. 9 RGPD, comme des informations sur votre santé, votre religion ou vos opinions politiques, sauf si elles sont nécessaires à votre candidature. Si vous nous les envoyez malgré tout, nous ne les traitons que dans la mesure où votre candidature l’exige (art. 9, par. 2, point b RGPD, ou avec votre consentement explicite au titre de l’art. 9, par. 2, point a RGPD).
+
+Vous n’êtes tenu par aucune obligation légale ou contractuelle de nous envoyer une candidature ou certaines données. Sans les données nécessaires à son examen, nous ne pouvons toutefois pas prendre votre candidature en compte. Les e-mails ne sont pas chiffrés de bout en bout ; si vous préférez nous transmettre vos documents autrement, écrivez-nous brièvement et nous conviendrons d’un autre moyen.
 
 Si vous trouvez un poste sur une plateforme d’emploi tierce, son fournisseur traite vos données selon sa propre politique de confidentialité. Nous ne recevons que ce que vous nous envoyez directement.
 
@@ -366,7 +369,7 @@ Les critères suivants s’appliquent généralement en particulier :
 - **Adresses et lieu de recherche :** jusqu’à ce que vous supprimiez l’adresse ou le lieu de recherche, ou votre compte. Lorsque vous supprimez une adresse, nous supprimons son libellé et ses données d’adresse ; si aucune autre de vos adresses n’utilise les mêmes données, nous supprimons également de nos registres les données transmises à Amazon Location Service et le résultat. Nous ne conservons pas les versions antérieures sous forme d’historique. Une requête déjà en cours auprès d’Amazon Location Service ne peut pas être annulée, mais son résultat n’est plus enregistré après la suppression. Les coordonnées des recherches enregistrées sont conservées jusqu’à la modification ou la suppression de la recherche ou de votre compte. Ces données sont retirées des sauvegardes à l’expiration de la période de sauvegarde correspondante.
 - **Données contractuelles, de facturation et fiscales :** pendant la durée des obligations légales de conservation en droit commercial et fiscal
 - **Données de newsletter :** tant que vous êtes inscrit ; les preuves de votre consentement et de votre désinscription peuvent être conservées plus longtemps si nécessaire pour documenter votre choix et traiter des réclamations juridiques
-- **Données de candidature :** si aucun accord n’est conclu avec vous, nous supprimons votre candidature six mois après vous avoir communiqué notre décision, sauf si vous avez consenti à une durée plus longue. Si un accord est conclu, nous conservons ce qu’exige la relation de travail pendant toute sa durée
+- **Données de candidature :** si aucun accord n’est conclu avec vous, nous supprimons votre candidature six mois après vous avoir communiqué notre décision. Si vous avez consenti à ce que nous la conservions pour de futurs postes, nous la conservons jusqu’au retrait de votre consentement, pendant deux ans au plus. Si un accord est conclu, nous conservons ce qu’exigent la collaboration ou la relation contractuelle pendant toute leur durée, puis uniquement dans la mesure où des obligations légales de conservation l’exigent
 - **Données techniques et de sécurité :** aussi longtemps que nécessaire pour protéger et maintenir le service ou enquêter sur un incident
 - **Connexions d’assistants IA et d’autres applications :** jusqu’à ce que vous déconnectiez l’application ; à défaut, comme pour les données du compte. Les jetons d’accès et d’actualisation sont supprimés lors de la déconnexion et, à défaut, par un nettoyage périodique après leur expiration
 - **Données provenant de sources publiques :** aussi longtemps qu’elles sont nécessaires à des fins de documentation, de recherche ou de plateforme, ou jusqu’à ce qu’une demande justifiée de suppression ou de blocage doive être satisfaite

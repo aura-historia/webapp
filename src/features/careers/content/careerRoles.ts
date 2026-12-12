@@ -41,10 +41,16 @@ export function getCareerRole(slug: string, language: string): CareerRole | unde
     return byLanguage?.[language] ?? byLanguage?.en;
 }
 
-/** The open roles in `language`, newest first. */
-export function listOpenCareerRoles(language: string): CareerRole[] {
-    return [...CAREER_ROLES.keys()]
-        .map((slug) => getCareerRole(slug, language))
+/** The open roles among `roles`, newest first; slug order breaks a tie. */
+export function openRolesNewestFirst(roles: readonly (CareerRole | undefined)[]): CareerRole[] {
+    return roles
         .filter((role): role is CareerRole => role?.status === "open")
         .sort((a, b) => b.datePosted.localeCompare(a.datePosted) || a.slug.localeCompare(b.slug));
+}
+
+/** The open roles in `language`, newest first. */
+export function listOpenCareerRoles(language: string): CareerRole[] {
+    return openRolesNewestFirst(
+        [...CAREER_ROLES.keys()].map((slug) => getCareerRole(slug, language)),
+    );
 }

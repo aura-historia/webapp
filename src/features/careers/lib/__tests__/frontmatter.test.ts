@@ -41,6 +41,23 @@ describe("parseFrontmatter", () => {
         expect(body).toBe("## Heading\n\n---\n\nText.");
     });
 
+    it("keeps a # and commas inside quotes, and apostrophes inside words", () => {
+        const { data } = parseFrontmatter(
+            [
+                "---",
+                'title: "Role # 2"',
+                "kicker: Founder's role  # a comment",
+                "tags: ['Paris, France', Remote]",
+                "---",
+            ].join("\n"),
+        );
+        expect(data).toEqual({
+            title: "Role # 2",
+            kicker: "Founder's role",
+            tags: ["Paris, France", "Remote"],
+        });
+    });
+
     it("names the file and line of a mistake", () => {
         expect(() => parseFrontmatter("no frontmatter", "a.md")).toThrow(
             /a\.md: missing the opening/,
@@ -58,5 +75,12 @@ describe("parseFrontmatter", () => {
         expect(() => parseFrontmatter("---\n    url: x\n---\n", "a.md")).toThrow(
             /indented field outside a list item/,
         );
+        expect(() => parseFrontmatter('---\ntitle: "open\n---\n', "a.md")).toThrow(
+            /a\.md:2: unbalanced quotes/,
+        );
+        expect(() => parseFrontmatter("---\nconstructor: x\n---\n", "a.md")).not.toThrow();
+        expect(() =>
+            parseFrontmatter("---\nlist:\n  - label: A\n    label: B\n---\n", "a.md"),
+        ).toThrow(/"label" is set twice in one item/);
     });
 });

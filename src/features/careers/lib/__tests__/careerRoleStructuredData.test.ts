@@ -35,14 +35,18 @@ describe("buildCareerRoleStructuredData", () => {
         ).toEqual([]);
     });
 
-    it("leaves telecommuting out for an on-site role", () => {
-        const [posting] = buildCareerRoleStructuredData({
-            ...INPUT,
-            role: { ...ROLE, workplace: "onsite" },
-        });
-        expect(posting).not.toHaveProperty("jobLocationType");
-        expect(posting).not.toHaveProperty("applicantLocationRequirements");
-    });
+    it.each(["onsite", "hybrid"] as const)(
+        "leaves telecommuting out for a %s role",
+        (workplace) => {
+            const [posting] = buildCareerRoleStructuredData({
+                ...INPUT,
+                role: { ...ROLE, workplace },
+            });
+            expect(posting).not.toHaveProperty("jobLocationType");
+            expect(posting).not.toHaveProperty("applicantLocationRequirements");
+            expect(posting).toHaveProperty("jobLocation");
+        },
+    );
 });
 
 describe("roleDescriptionHtml", () => {

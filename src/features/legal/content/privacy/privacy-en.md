@@ -36,6 +36,7 @@ Depending on your use, this may include in particular:
 - content and interaction data within the service
 - address and location data where you use geographic features
 - data from publicly accessible sources, including historical or antiquarian content
+- application data, where you apply for a role at Aura Historia
 
 ---
 
@@ -232,7 +233,9 @@ If you apply for a role at Aura Historia, including a co-founder role, or send u
 
 You send applications by email to contact@aura-historia.com; they reach our email inbox. We use these data only to assess your application and to communicate with you about it. Only the people at Aura Historia involved in the decision see them. We do not use applications for marketing, and we make no automated decisions about them.
 
-Please do not send special categories of personal data within the meaning of Art. 9 GDPR, such as information about your health, religion, or political opinions, unless they are needed for your application.
+Please do not send special categories of personal data within the meaning of Art. 9 GDPR, such as information about your health, religion, or political opinions, unless they are needed for your application. If you send them nonetheless, we process them only as far as your application requires (Art. 9 para. 2 lit. b GDPR, or with your explicit consent under Art. 9 para. 2 lit. a GDPR).
+
+You are not legally or contractually obliged to send us an application or particular data. Without the data we need to assess you, however, we cannot consider your application. Email is not end-to-end encrypted; if you would rather send your documents another way, write to us briefly and we will agree on one.
 
 If you find a role on a third-party job board, its provider processes your data under its own privacy policy. We receive only what you send us directly.
 
@@ -366,7 +369,7 @@ The following criteria typically apply in particular:
 - **Addresses and search location:** until you remove the address or search location or delete your account. When you delete an address, we remove its label and address details; if none of your other addresses uses the same input, we also delete the details sent to Amazon Location Service and the result from our records. We do not keep earlier versions as history. A request already in progress at Amazon Location Service cannot be recalled, but its result is no longer stored after deletion. Coordinates in saved searches remain stored until you change or delete the search or your account. These data are removed from backups when the relevant backup period expires.
 - **Contract, billing, and tax data:** for the duration of statutory commercial-law and tax-law retention periods
 - **Newsletter data:** while you are subscribed; evidence of your consent and unsubscription may be kept longer where needed to document your choice and handle legal claims
-- **Applications:** if we do not enter into an agreement with you, we delete your application six months after we have told you our decision, unless you have agreed to a longer period. If we do, we keep what the working relationship requires for its duration
+- **Applications:** if we do not enter into an agreement with you, we delete your application six months after we have told you our decision. If you have agreed to us keeping it for future roles, we keep it until you withdraw your consent, for two years at most. If we do enter into an agreement, we keep what the working relationship or contract requires for as long as it lasts, and beyond that only as statutory retention obligations require
 - **Technical and security data:** for as long as needed to protect and maintain the service or investigate an incident
 - **Connections of AI assistants and other applications:** until you disconnect the application, otherwise as for account data. Access and refresh tokens are deleted when you disconnect, and otherwise by scheduled cleanup after they expire
 - **Data from public sources:** as long as required for documentation, research, or platform purposes, or until a justified deletion or blocking request must be complied with

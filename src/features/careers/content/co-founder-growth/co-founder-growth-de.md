@@ -1,19 +1,19 @@
 ---
 slug: co-founder-growth
 status: open
-title: Mitgründer:in *Growth* (m/w/d)
+title: Mitgründer *Growth* (m/w/d)
 kicker: Mitgründung · Marketing
 summary: Sie bauen unsere Präsenz bei Sammlerinnen und Sammlern auf, zuerst auf Social Media, dann in Presse, Partnerschaften und bezahlter Akquise. Mit Unternehmensbeteiligung von Anfang an.
-tags: [Remote oder Leipzig, Ab 15 Stunden pro Woche, Beteiligung]
+tags: [Remote (Deutschland) oder Leipzig, Ab 15 Stunden pro Woche, Beteiligung]
 datePosted: 2026-12-12
 validThrough: 2027-03-31
 employmentType: OTHER
 workplace: remote
 applicantCountries: [DE]
-location: Remote oder bei uns in Leipzig
+location: Remote innerhalb Deutschlands oder bei uns in Leipzig
 hours: Mindestens 15 Stunden pro Woche
 start: Ab sofort
-compensation: Unternehmensbeteiligung als Mitgründer:in
+compensation: Unternehmensbeteiligung als Mitgründerin oder Mitgründer
 languages: Deutsch und Englisch
 contact: Julian Bruder
 applyEmail: contact@aura-historia.com
@@ -26,13 +26,13 @@ postedOn:
 
 ## Über Aura Historia
 
-Aura Historia ist eine Plattform für die Suche und Entdeckung von Kunst, Antiquitäten und Sammlerstücken. Wir führen Angebote von Händler-Websites, Auktionshäusern und spezialisierten Marktplätzen in einer Suche zusammen, übersetzen sie automatisch und verfolgen ihre Preise und Verfügbarkeit. Sammlerinnen und Sammler speichern Suchen, erhalten Benachrichtigungen und führen Merklisten.
+Aura Historia ist eine Plattform für die Suche und Entdeckung von Kunst, Antiquitäten und Designobjekten. Wir führen Angebote von Händler-Websites, Auktionshäusern und spezialisierten Marktplätzen in einer Suche zusammen, übersetzen sie automatisch und verfolgen ihre Preise und Verfügbarkeit. Sammlerinnen und Sammler speichern Suchen, erhalten Benachrichtigungen und führen Merklisten.
 
 ---
 
 ## Die Rolle
 
-Sie beginnen mit Social Media und wachsen in das gesamte Marketing hinein: Presse, Partnerschaften, bezahlte Akquise und später ein Marketingteam in ganz Europa. Als Mitgründer:in sind Sie am Unternehmen beteiligt und gestalten es mit uns.
+Sie beginnen mit Social Media und wachsen in das gesamte Marketing hinein: Presse, Partnerschaften, bezahlte Akquise und später ein Marketingteam in ganz Europa. Als Mitgründerin oder Mitgründer sind Sie am Unternehmen beteiligt und gestalten es mit uns.
 
 ---
 
@@ -67,9 +67,9 @@ Sie beginnen mit Social Media und wachsen in das gesamte Marketing hinein: Press
 
 ## Was wir bieten
 
-- Status als Mitgründer:in mit Unternehmensbeteiligung.
+- Status als Mitgründerin oder Mitgründer mit Unternehmensbeteiligung.
 - Einen möglichen Platz im EXIST-Gründungsprogramm ab Q4 2027.
-- So viel Ihrer Zeit, wie Sie einbringen können, mindestens 15 Stunden pro Woche, remote oder bei uns in Leipzig.
+- So viel Ihrer Zeit, wie Sie einbringen können, mindestens 15 Stunden pro Woche, remote innerhalb Deutschlands oder bei uns in Leipzig.
 
 ---
 

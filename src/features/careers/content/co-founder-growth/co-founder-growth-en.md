@@ -4,13 +4,13 @@ status: open
 title: Co-founder, *Growth*
 kicker: Co-founder · Marketing
 summary: Build our presence with collectors, first on social platforms, then across press, partnerships and paid acquisition. Equity from the start.
-tags: [Remote or Leipzig, From 15 hours a week, Equity]
+tags: [Remote (Germany) or Leipzig, From 15 hours a week, Equity]
 datePosted: 2026-12-12
 validThrough: 2027-03-31
 employmentType: OTHER
 workplace: remote
 applicantCountries: [DE]
-location: Remote, or with us in Leipzig
+location: Remote within Germany, or with us in Leipzig
 hours: At least 15 hours a week
 start: As soon as possible
 compensation: Equity, as a co-founder
@@ -26,7 +26,7 @@ postedOn:
 
 ## About Aura Historia
 
-Aura Historia is a search and discovery platform for art, antiques and collectibles. We bring listings from dealer websites, auction houses and specialist marketplaces into one search, translate them automatically and follow their prices and availability. Collectors save searches, get alerts and keep watchlists.
+Aura Historia is a search and discovery platform for art, antiques and design objects. We bring listings from dealer websites, auction houses and specialist marketplaces into one search, translate them automatically and follow their prices and availability. Collectors save searches, get alerts and keep watchlists.
 
 ---
 
@@ -69,7 +69,7 @@ You start with social media and grow into the whole of marketing: press, partner
 
 - Co-founder status with equity.
 - A potential place in the EXIST founder programme from Q4 2027.
-- As much of your time as you can give, at least 15 hours a week, remote or with us in Leipzig.
+- As much of your time as you can give, at least 15 hours a week, remote within Germany or with us in Leipzig.
 
 ---
 

@@ -1,23 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { BriefcaseBusiness } from "lucide-react";
-import { useRef } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
-import { CopyTextButton } from "@/components/common/CopyTextButton.tsx";
+import { EmailCopyField } from "@/components/common/EmailCopyField.tsx";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { StatePanel } from "@/components/common/StatePanel.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
-import { MonoLabel } from "@/components/ui/mono-label.tsx";
+import { MonoLabel, monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { StatusMark } from "@/components/ui/status-mark.tsx";
 import { CareerRoleRow } from "@/features/careers/components/CareerRoleRow.tsx";
-import { listOpenCareerRoles } from "@/features/careers/content/careerRoles.ts";
+import { CareersPrivacyNote } from "@/features/careers/components/CareersPrivacyNote.tsx";
+import type { DatedCareerRole } from "@/features/careers/lib/careerRole.ts";
+import { ABOUT_TEAM_MEMBERS } from "@/features/about/config/aboutPage.data.ts";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
+import { CHAPTER_INTRO_CLASS, CHAPTER_SPLIT_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
-
-/** The heading beside its intro from 1080px, as on the press page. */
-const SPLIT_CLASS =
-    "grid gap-4 sm:gap-6 min-[1080px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[1080px]:items-end min-[1080px]:gap-[clamp(40px,6vw,96px)]";
 
 const TEXT_LINK_CLASS = cn(
     "inline-flex min-h-11 items-center text-body-sm text-ink underline decoration-line-strong underline-offset-4 hover:decoration-current",
@@ -30,7 +28,11 @@ const TEAM_FACTS = [
         label: "careersPage.team.founded.label",
         text: "careersPage.team.founded.text",
     },
-    { figure: "4", label: "careersPage.team.people.label", text: "careersPage.team.people.text" },
+    {
+        figure: String(ABOUT_TEAM_MEMBERS.length),
+        label: "careersPage.team.people.label",
+        text: "careersPage.team.people.text",
+    },
     {
         figure: "5",
         label: "careersPage.team.languages.label",
@@ -42,13 +44,13 @@ export const CAREERS_WRITE_SECTION_ID = "write";
 
 interface CareersPageProps {
     readonly language: string;
+    /** The open roles, newest first, from the route loader. */
+    readonly roles: readonly DatedCareerRole[];
 }
 
 /** `/{lang}/careers`: the open roles, the team they would join and a way to write without one. */
-export function CareersPage({ language }: CareersPageProps) {
+export function CareersPage({ language, roles }: CareersPageProps) {
     const { t } = useTranslation();
-    const roles = listOpenCareerRoles(language);
-    const emailRef = useRef<HTMLAnchorElement>(null);
 
     return (
         <div className="bg-surface">
@@ -79,7 +81,10 @@ export function CareersPage({ language }: CareersPageProps) {
                                     ? t("careersPage.hero.openRoles", { count: roles.length })
                                     : t("careersPage.hero.noOpenRoles")
                             }
-                            className="font-mono text-label whitespace-normal text-ink uppercase"
+                            className={cn(
+                                monoLabelVariants({ size: "label" }),
+                                "whitespace-normal text-ink",
+                            )}
                         />
                         <MonoLabel size="label" className="text-ink-muted">
                             {t("careersPage.hero.location")}
@@ -93,7 +98,7 @@ export function CareersPage({ language }: CareersPageProps) {
 
             <LandingSection ground="surface" id="roles" labelledBy="careers-roles-heading">
                 <div className="flex flex-col gap-9 sm:gap-14">
-                    <div className={SPLIT_CLASS}>
+                    <div className={CHAPTER_SPLIT_CLASS}>
                         <SectionHeading
                             id="careers-roles-heading"
                             eyebrow={t("careersPage.roles.eyebrow")}
@@ -104,9 +109,7 @@ export function CareersPage({ language }: CareersPageProps) {
                                 />
                             }
                         />
-                        <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
-                            {t("careersPage.roles.description")}
-                        </p>
+                        <p className={CHAPTER_INTRO_CLASS}>{t("careersPage.roles.description")}</p>
                     </div>
                     {roles.length > 0 ? (
                         <ul>
@@ -140,7 +143,7 @@ export function CareersPage({ language }: CareersPageProps) {
 
             <LandingSection ground="raised" id="team" labelledBy="careers-team-heading">
                 <div className="flex flex-col gap-9 sm:gap-14">
-                    <div className={SPLIT_CLASS}>
+                    <div className={CHAPTER_SPLIT_CLASS}>
                         <SectionHeading
                             id="careers-team-heading"
                             eyebrow={t("careersPage.team.eyebrow")}
@@ -152,7 +155,7 @@ export function CareersPage({ language }: CareersPageProps) {
                             }
                         />
                         <div className="flex flex-col items-start gap-4">
-                            <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
+                            <p className={CHAPTER_INTRO_CLASS}>
                                 {t("careersPage.team.description")}
                             </p>
                             <Link
@@ -194,7 +197,7 @@ export function CareersPage({ language }: CareersPageProps) {
             >
                 <div
                     id={CAREERS_WRITE_SECTION_ID}
-                    className={cn(SPLIT_CLASS, "mx-auto w-full max-w-content gap-8")}
+                    className={cn(CHAPTER_SPLIT_CLASS, "mx-auto w-full max-w-content gap-8")}
                 >
                     <SectionHeading
                         id="careers-write-heading"
@@ -210,38 +213,12 @@ export function CareersPage({ language }: CareersPageProps) {
                         intro={t("careersPage.write.description")}
                     />
                     <div className="flex flex-col gap-4">
-                        <div className="flex flex-wrap items-center gap-3 rounded-panel bg-surface-raised py-2.5 pr-2.5 pl-5 shadow-ring">
-                            <a
-                                ref={emailRef}
-                                href={`mailto:${CONTACT_EMAIL}`}
-                                className={cn(
-                                    "inline-flex min-h-11 min-w-0 flex-1 items-center font-serif text-object-title [overflow-wrap:anywhere] underline-offset-4 hover:underline sm:text-title-md",
-                                    "focus-ring",
-                                )}
-                            >
-                                {CONTACT_EMAIL}
-                            </a>
-                            <CopyTextButton
-                                text={CONTACT_EMAIL}
-                                targetRef={emailRef}
-                                label={t("careersPage.copyLabel")}
-                                copiedLabel={t("careersPage.copiedLabel")}
-                            />
-                        </div>
-                        <p className="text-body-sm text-ink-muted">
-                            {t("careersPage.privacyLead")}{" "}
-                            <Link
-                                to="/$lng/privacy"
-                                params={{ lng: language }}
-                                hash="section-9"
-                                className={cn(
-                                    "text-ink-secondary underline decoration-line-strong underline-offset-3 hover:decoration-current",
-                                    "focus-ring",
-                                )}
-                            >
-                                {t("careersPage.privacyLink")}
-                            </Link>
-                        </p>
+                        <EmailCopyField
+                            email={CONTACT_EMAIL}
+                            copyLabel={t("careersPage.copyLabel")}
+                            copiedLabel={t("careersPage.copiedLabel")}
+                        />
+                        <CareersPrivacyNote language={language} className="text-body-sm" />
                     </div>
                 </div>
             </section>

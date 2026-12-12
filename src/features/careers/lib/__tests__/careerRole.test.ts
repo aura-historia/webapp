@@ -13,7 +13,7 @@ summary: A summary.
 datePosted: 2026-12-12
 validThrough: 2027-03-31
 employmentType: OTHER
-workplace: remote
+workplace: onsite
 applyEmail: jobs@example.com
 ---
 
@@ -46,6 +46,21 @@ describe("parseCareerRole", () => {
                 "t.md",
             ),
         ).toThrow(/validThrough is before datePosted/);
+        expect(() =>
+            parseCareerRole(VALID.replace("workplace: onsite", "workplace: remote"), "t.md"),
+        ).toThrow(/applicantCountries: a remote role names at least one applicant country/);
+        expect(() =>
+            parseCareerRole(
+                VALID.replace("workplace: onsite", "workplace: remote\napplicantCountries: [DE]"),
+                "t.md",
+            ),
+        ).not.toThrow();
+        expect(() =>
+            parseCareerRole(
+                VALID.replace("validThrough: 2027-03-31", "validThrough: 2027-02-31"),
+                "t.md",
+            ),
+        ).toThrow(/validThrough/);
         expect(() =>
             parseCareerRole(
                 VALID.replace(

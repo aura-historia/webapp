@@ -36,6 +36,7 @@ Según el uso que haga del servicio, esto puede incluir en particular:
 - datos de contenido e interacción dentro del servicio
 - datos de dirección y ubicación, cuando utilice funciones geográficas
 - datos procedentes de fuentes accesibles públicamente, incluidos contenidos históricos o de antigüedades
+- datos de candidaturas, si presenta su candidatura a un puesto en Aura Historia
 
 ---
 
@@ -232,7 +233,9 @@ Si presenta su candidatura a un puesto en Aura Historia, incluido un puesto de c
 
 Las candidaturas se envían por correo electrónico a contact@aura-historia.com y llegan a nuestro buzón de correo. Utilizamos estos datos únicamente para valorar su candidatura y comunicarnos con usted al respecto. Solo tienen acceso las personas de Aura Historia que participan en la decisión. No utilizamos las candidaturas con fines de marketing ni tomamos decisiones automatizadas sobre ellas.
 
-Le rogamos que no nos envíe categorías especiales de datos personales en el sentido del art. 9 RGPD, como información sobre su salud, su religión o sus opiniones políticas, salvo que sean necesarias para su candidatura.
+Le rogamos que no nos envíe categorías especiales de datos personales en el sentido del art. 9 RGPD, como información sobre su salud, su religión o sus opiniones políticas, salvo que sean necesarias para su candidatura. Si aun así nos las envía, solo las tratamos en la medida en que lo requiera su candidatura (art. 9 apdo. 2 letra b RGPD, o con su consentimiento explícito conforme al art. 9 apdo. 2 letra a RGPD).
+
+No está obligado legal ni contractualmente a enviarnos una candidatura ni determinados datos. Sin embargo, sin los datos que necesitamos para valorarla, no podemos tener en cuenta su candidatura. El correo electrónico no está cifrado de extremo a extremo; si prefiere enviarnos sus documentos por otra vía, escríbanos brevemente y acordaremos una.
 
 Si encuentra un puesto en una bolsa de empleo de terceros, su proveedor trata sus datos conforme a su propia política de privacidad. Nosotros solo recibimos lo que usted nos envía directamente.
 
@@ -366,7 +369,7 @@ Normalmente se aplican en particular los siguientes criterios:
 - **Direcciones y ubicación de búsqueda:** hasta que elimine la dirección o la ubicación de búsqueda o elimine su cuenta. Al eliminar una dirección, suprimimos su denominación y sus datos de dirección; si ninguna otra de sus direcciones utiliza los mismos datos, también suprimimos de nuestros registros los datos enviados a Amazon Location Service y el resultado. No conservamos versiones anteriores como historial. Una solicitud ya en curso a Amazon Location Service no puede retirarse, pero su resultado ya no se almacena tras la eliminación. Las coordenadas de las búsquedas guardadas se conservan hasta que modifique o elimine la búsqueda o su cuenta. Estos datos se eliminan de las copias de seguridad al expirar el período de copia correspondiente.
 - **Datos contractuales, de facturación y fiscales:** durante el tiempo de las obligaciones legales de conservación mercantil y fiscal
 - **Datos del boletín:** mientras esté suscrito; las pruebas de su consentimiento y baja pueden conservarse más tiempo cuando sea necesario para documentar su elección y atender reclamaciones legales
-- **Datos de candidaturas:** si no llegamos a un acuerdo con usted, eliminamos su candidatura seis meses después de comunicarle nuestra decisión, salvo que haya consentido un plazo más largo. Si llegamos a un acuerdo, conservamos lo que requiera la relación de trabajo mientras dure
+- **Datos de candidaturas:** si no llegamos a un acuerdo con usted, eliminamos su candidatura seis meses después de comunicarle nuestra decisión. Si ha consentido que la conservemos para futuros puestos, la conservamos hasta que retire su consentimiento, como máximo dos años. Si llegamos a un acuerdo, conservamos lo que requieran la colaboración o la relación contractual mientras duren y, después, solo en la medida en que lo exijan las obligaciones legales de conservación
 - **Datos técnicos y de seguridad:** durante el tiempo necesario para proteger y mantener el servicio o investigar un incidente
 - **Conexiones de asistentes de IA y otras aplicaciones:** hasta que usted desconecte la aplicación; en lo demás, como los datos de la cuenta. Los tokens de acceso y de actualización se eliminan al desconectarla y, en los demás casos, mediante una limpieza periódica tras su expiración
 - **Datos procedentes de fuentes públicas:** mientras sean necesarios para fines de documentación, investigación o plataforma, o hasta que deba atenderse una solicitud justificada de supresión o bloqueo

@@ -6,13 +6,14 @@ import { useTranslation } from "react-i18next";
 import { CopyTextButton } from "@/components/common/CopyTextButton.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
-import { StatusMark } from "@/components/ui/status-mark.tsx";
 import {
     CAREER_ROLE_FACTS,
     type CareerRole,
-    formatRoleDay,
+    type DatedCareerRole,
     plainRoleTitle,
 } from "@/features/careers/lib/careerRole.ts";
+import { CareersPrivacyNote } from "@/features/careers/components/CareersPrivacyNote.tsx";
+import { RoleStatusMark } from "@/features/careers/components/RoleStatusMark.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const FACT_LABEL_KEYS = {
@@ -29,7 +30,7 @@ export function careerApplyHref(role: CareerRole, subject: string): string {
 }
 
 interface CareerRoleFactsProps {
-    readonly role: CareerRole;
+    readonly role: DatedCareerRole;
     readonly language: string;
 }
 
@@ -41,7 +42,7 @@ export function CareerRoleFacts({ role, language }: CareerRoleFactsProps) {
     const { t } = useTranslation();
     const emailRef = useRef<HTMLSpanElement>(null);
     const open = role.status === "open";
-    const deadline = formatRoleDay(role.validThrough, language, "long");
+    const deadline = role.dates.deadlineLong;
 
     const rows = [
         ...CAREER_ROLE_FACTS.flatMap((field) => {
@@ -63,15 +64,7 @@ export function CareerRoleFacts({ role, language }: CareerRoleFactsProps) {
                 <MonoLabel as="h2" id="career-role-facts" size="kicker" className="text-ink-muted">
                     {t("careersPage.role.facts.heading")}
                 </MonoLabel>
-                <StatusMark
-                    tone={open ? "ink" : "hollow"}
-                    size="sm"
-                    label={open ? t("careersPage.role.open") : t("careersPage.role.closed")}
-                    className={cn(
-                        "rounded-sm bg-surface-sunken px-2 py-0.5 font-mono text-legend uppercase",
-                        open ? "text-ink" : "text-ink-muted",
-                    )}
-                />
+                <RoleStatusMark open={open} />
             </div>
 
             <dl className="border-b border-line-subtle">
@@ -119,20 +112,7 @@ export function CareerRoleFacts({ role, language }: CareerRoleFactsProps) {
                             className="flex-none"
                         />
                     </div>
-                    <p className="pl-1 text-meta text-ink-muted">
-                        {t("careersPage.privacyLead")}{" "}
-                        <Link
-                            to="/$lng/privacy"
-                            params={{ lng: language }}
-                            hash="section-9"
-                            className={cn(
-                                "text-ink-secondary underline decoration-line-strong underline-offset-3 hover:decoration-current",
-                                "focus-ring",
-                            )}
-                        >
-                            {t("careersPage.privacyLink")}
-                        </Link>
-                    </p>
+                    <CareersPrivacyNote language={language} className="pl-1 text-meta" />
                 </div>
             ) : (
                 <div className="flex flex-col gap-3">

@@ -18,6 +18,7 @@ together with the design system.
 | `scroll-fade-x` | Tailwind utility, `src/styles.css` | Edge fades on a row that scrolls sideways with its scrollbar hidden; pair with `ref={observeScrollFade}`. `[--fade-size:var(--page-gutter)]` on a snap rail. |
 | `result-card-gap-*` and `data-result-card-grid` | Tailwind utility and attribute, `src/styles.css` | A grid of `SearchResultCard`s: the attribute lets the cards share the grid's rows (subgrid), so titles, prices and footers line up per row; `result-card-gap-7` sets the row spacing in place of `gap-y-7`. A wrapper around a card (a saved-search match) is `data-result-card-wrap`. |
 | `PAGE_COLUMN_CLASS` | `src/lib/ui/layoutClasses.ts` | The page column: content width plus the page gutter. Add the page's own padding with `cn(PAGE_COLUMN_CLASS, "pt-8 pb-24")`. |
+| `CHAPTER_SPLIT_CLASS`, `CHAPTER_INTRO_CLASS` | `src/lib/ui/layoutClasses.ts` | A chapter opener split in two from 1080px (heading left, intro or action right) and its intro paragraph: press and careers pages. |
 | `HATCHED_PLACEHOLDER_CLASS` | `src/lib/ui/layoutClasses.ts` | The hatched ground behind a missing or hidden object photo. |
 | `cn` | `src/lib/utils.ts` | Class composition; knows the design-system type styles, radii and shadows, so overrides win. |
 
@@ -35,6 +36,7 @@ together with the design system.
 | `LoadMoreButton` | `src/components/common/LoadMoreButton.tsx` | The secondary pill under a list read page by page (ledgers, pickers, saved addresses): pending while the next page loads, gone once every page is in. Lists that load on scroll use `useInfiniteScroll` and `ListLoaderRow`. |
 | `ConfirmDialog` | `src/components/common/ConfirmDialog.tsx` | Every "Are you sure?": title, consequence, the named action (`tone="danger"` for destructive ones), Cancel; locks with `pending` (no Escape, no Cancel, `aria-busy`) and shows a translated `error`. |
 | `CopyTextButton` | `src/components/common/CopyTextButton.tsx` | Copy a text to the clipboard: "Copied" for two seconds, the text selected and an error toast when the clipboard is refused. |
+| `EmailCopyField` | `src/components/common/EmailCopyField.tsx` | An email address in serif on a raised field, as a mailto link, with `CopyTextButton`: the contact bands of the press and careers pages. |
 | `ToggleBellIcon` | `src/components/common/ToggleBellIcon.tsx` | The bell of every notification-alert toggle. |
 
 Do not alias `buttonVariants(...)` in a constant: call it where the class is used, or render

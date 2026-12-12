@@ -4,13 +4,13 @@ status: open
 title: Cofondateur *Growth* (H/F)
 kicker: Cofondation · Marketing
 summary: Développez notre présence auprès des collectionneurs, d’abord sur les réseaux sociaux, puis dans la presse, les partenariats et l’acquisition payante. Avec une participation au capital dès le départ.
-tags: [À distance ou à Leipzig, À partir de 15 heures par semaine, Participation au capital]
+tags: [À distance (Allemagne) ou à Leipzig, À partir de 15 heures par semaine, Participation au capital]
 datePosted: 2026-12-12
 validThrough: 2027-03-31
 employmentType: OTHER
 workplace: remote
 applicantCountries: [DE]
-location: À distance, ou avec nous à Leipzig
+location: À distance depuis l’Allemagne, ou avec nous à Leipzig
 hours: Au moins 15 heures par semaine
 start: Dès que possible
 compensation: Participation au capital en tant que cofondateur ou cofondatrice
@@ -26,7 +26,7 @@ postedOn:
 
 ## À propos d’Aura Historia
 
-Aura Historia est une plateforme de recherche et de découverte d’art, d’antiquités et d’objets de collection. Nous réunissons dans une seule recherche les annonces de sites de marchands, de maisons de ventes aux enchères et de places de marché spécialisées, nous les traduisons automatiquement et nous suivons leurs prix et leur disponibilité. Les collectionneurs enregistrent des recherches, reçoivent des alertes et tiennent des listes de suivi.
+Aura Historia est une plateforme de recherche et de découverte d’art, d’antiquités et d’objets de design. Nous réunissons dans une seule recherche les annonces de sites de marchands, de maisons de ventes aux enchères et de places de marché spécialisées, nous les traduisons automatiquement et nous suivons leurs prix et leur disponibilité. Les collectionneurs enregistrent des recherches, reçoivent des alertes et tiennent des listes de suivi.
 
 ---
 
@@ -69,10 +69,10 @@ Vous commencez par les réseaux sociaux et prenez peu à peu en charge tout le m
 
 - Le statut de cofondateur ou cofondatrice, avec une participation au capital.
 - Une place possible dans le programme de création d’entreprise EXIST à partir du quatrième trimestre 2027.
-- Autant de votre temps que vous pouvez en consacrer, au moins 15 heures par semaine, à distance ou avec nous à Leipzig.
+- Autant de votre temps que vous pouvez en consacrer, au moins 15 heures par semaine, à distance depuis l’Allemagne ou avec nous à Leipzig.
 
 ---
 
 ## Comment postuler
 
-Écrivez-nous à [contact@aura-historia.com](mailto:contact@aura-historia.com) avant le **31 mars 2027**. Dites-nous brièvement qui vous êtes et pourquoi ce poste, et joignez un lien vers quelque chose que vous avez fait grandir. La manière dont nous traitons votre candidature est décrite à la section 9 de notre [Politique de confidentialité](/fr/privacy#section-9).
+Écrivez-nous à [contact@aura-historia.com](mailto:contact@aura-historia.com) au plus tard le **31 mars 2027**. Dites-nous brièvement qui vous êtes et pourquoi ce poste, et joignez un lien vers quelque chose que vous avez fait grandir. La manière dont nous traitons votre candidature est décrite à la section 9 de notre [Politique de confidentialité](/fr/privacy#section-9).

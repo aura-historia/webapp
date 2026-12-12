@@ -2,8 +2,6 @@ import { z } from "zod";
 
 import { parseFrontmatter } from "@/features/careers/lib/frontmatter.ts";
 
-const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
-
 /** The schema.org `employmentType` values Google Jobs reads. */
 export const EMPLOYMENT_TYPES = [
     "FULL_TIME",
@@ -32,12 +30,15 @@ const careerRoleSchema = z
         kicker: z.string().min(1),
         summary: z.string().min(1),
         tags: z.array(z.string().min(1)).max(3).default([]),
-        datePosted: z.string().regex(ISO_DAY),
-        validThrough: z.string().regex(ISO_DAY),
+        datePosted: z.iso.date(),
+        validThrough: z.iso.date(),
         employmentType: z.enum(EMPLOYMENT_TYPES),
-        /** `remote` and `hybrid` roles are offered as telecommuting in the structured data. */
+        /** Only `remote` roles are offered as telecommuting (fully remote) in the structured data. */
         workplace: z.enum(["remote", "hybrid", "onsite"]),
-        /** ISO 3166-1 alpha-2 codes of the countries applicants may work from (remote roles). */
+        /**
+         * ISO 3166-1 alpha-2 codes of the countries applicants may work from; at least one for a
+         * `remote` role, as Google Jobs requires for telecommuting.
+         */
         applicantCountries: z.array(z.string().regex(/^[A-Z]{2}$/)).default([]),
         location: z.string().min(1).optional(),
         hours: z.string().min(1).optional(),
@@ -50,7 +51,11 @@ const careerRoleSchema = z
             .array(z.object({ label: z.string().min(1), url: z.url({ protocol: /^https$/ }) }))
             .default([]),
     })
-    .strict();
+    .strict()
+    .refine((role) => role.workplace !== "remote" || role.applicantCountries.length > 0, {
+        message: "a remote role names at least one applicant country",
+        path: ["applicantCountries"],
+    });
 
 export type CareerRoleFields = z.infer<typeof careerRoleSchema>;
 
@@ -100,4 +105,32 @@ export function formatRoleDay(day: string, language: string, style: "medium" | "
         dateStyle: style,
         timeZone: "UTC",
     }).format(new Date(Date.UTC(year, month - 1, date)));
+}
+
+/** A role with its dates written out in the page language. */
+export interface DatedCareerRole extends CareerRole {
+    readonly dates: {
+        /** "12 Dec 2026", for the mono date line. */
+        readonly posted: string;
+        /** "31 Mar 2027", for the mono date lines and the index row. */
+        readonly deadline: string;
+        /** "31 March 2027", for the facts card and running text. */
+        readonly deadlineLong: string;
+    };
+}
+
+/**
+ * The role with its dates formatted, for a route loader. The loader's result is serialized into
+ * the page, so the browser shows the server's strings and never formats a date itself: two ICU
+ * versions can spell a month differently ("Sep", "Sept").
+ */
+export function withRoleDates(role: CareerRole, language: string): DatedCareerRole {
+    return {
+        ...role,
+        dates: {
+            posted: formatRoleDay(role.datePosted, language, "medium"),
+            deadline: formatRoleDay(role.validThrough, language, "medium"),
+            deadlineLong: formatRoleDay(role.validThrough, language, "long"),
+        },
+    };
 }

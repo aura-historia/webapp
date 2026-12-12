@@ -2,13 +2,17 @@ import { act, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { getCareerRole } from "@/features/careers/content/careerRoles.ts";
-import type { CareerRole } from "@/features/careers/lib/careerRole.ts";
+import {
+    type CareerRole,
+    type DatedCareerRole,
+    withRoleDates,
+} from "@/features/careers/lib/careerRole.ts";
 import { CareerRolePage } from "@/features/careers/pages/CareerRolePage.tsx";
 import { renderWithRouter } from "@/test/utils";
 
-const ROLE = getCareerRole("co-founder-growth", "de") as CareerRole;
+const ROLE = withRoleDates(getCareerRole("co-founder-growth", "de") as CareerRole, "de");
 
-async function renderPage(role: CareerRole = ROLE) {
+async function renderPage(role: DatedCareerRole = ROLE) {
     await act(async () => {
         renderWithRouter(<CareerRolePage role={role} language="de" />);
     });
@@ -19,7 +23,7 @@ describe("CareerRolePage", () => {
         await renderPage();
 
         const title = screen.getByRole("heading", { level: 1 });
-        expect(title).toHaveTextContent("Mitgründer:in Growth (m/w/d)");
+        expect(title).toHaveTextContent("Mitgründer Growth (m/w/d)");
         expect(within(title).getByText("Growth").tagName).toBe("EM");
         expect(screen.getByText(ROLE.summary)).toBeInTheDocument();
         expect(
@@ -57,7 +61,7 @@ describe("CareerRolePage", () => {
         for (const link of applyLinks) {
             expect(link).toHaveAttribute(
                 "href",
-                `mailto:contact@aura-historia.com?subject=${encodeURIComponent("Bewerbung: Mitgründer:in Growth (m/w/d)")}`,
+                `mailto:contact@aura-historia.com?subject=${encodeURIComponent("Bewerbung: Mitgründer Growth (m/w/d)")}`,
             );
         }
         const board = within(facts).getByRole("link", { name: /Collect Talent/ });
@@ -70,7 +74,7 @@ describe("CareerRolePage", () => {
 
         expect(screen.getByText("Diese Stelle ist nicht mehr ausgeschrieben.")).toBeInTheDocument();
         expect(screen.queryByRole("link", { name: "Per E-Mail bewerben" })).not.toBeInTheDocument();
-        expect(screen.getAllByText("Beendet").length).toBeGreaterThan(0);
+        expect(screen.getAllByText("Geschlossen").length).toBeGreaterThan(0);
         expect(
             screen.getByText(
                 "Die Bewerbungsfrist für diese Stelle endete am 31. März 2027. Vielen Dank für Ihr Interesse.",

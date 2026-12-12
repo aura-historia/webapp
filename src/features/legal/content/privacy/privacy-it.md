@@ -36,6 +36,7 @@ A seconda dell’utilizzo, ciò può includere in particolare:
 - dati di contenuto e interazione all’interno del servizio
 - dati di indirizzo e posizione, se utilizzate funzionalità geografiche
 - dati provenienti da fonti pubblicamente accessibili, inclusi contenuti storici o antiquariali
+- dati delle candidature, se vi candidate a una posizione in Aura Historia
 
 ---
 
@@ -232,7 +233,9 @@ Se vi candidate a una posizione in Aura Historia, anche come co-founder, o ci in
 
 Le candidature si inviano via email a contact@aura-historia.com e arrivano nella nostra casella di posta. Utilizziamo questi dati solo per valutare la vostra candidatura e comunicare con voi in merito. Vi accedono solo le persone di Aura Historia coinvolte nella decisione. Non utilizziamo le candidature per finalità di marketing e non prendiamo decisioni automatizzate su di esse.
 
-Vi preghiamo di non inviarci categorie particolari di dati personali ai sensi dell’art. 9 GDPR, come informazioni sulla salute, sulla religione o sulle opinioni politiche, salvo che siano necessarie per la candidatura.
+Vi preghiamo di non inviarci categorie particolari di dati personali ai sensi dell’art. 9 GDPR, come informazioni sulla salute, sulla religione o sulle opinioni politiche, salvo che siano necessarie per la candidatura. Se ce le inviate comunque, le trattiamo solo nella misura richiesta dalla candidatura (art. 9 par. 2 lett. b GDPR, o con il vostro consenso esplicito ai sensi dell’art. 9 par. 2 lett. a GDPR).
+
+Non siete obbligati per legge o per contratto a inviarci una candidatura o determinati dati. Senza i dati di cui abbiamo bisogno per valutarla, tuttavia, non possiamo prendere in considerazione la vostra candidatura. Le email non sono cifrate end-to-end; se preferite inviarci i documenti in un altro modo, scriveteci brevemente e ne concorderemo uno.
 
 Se trovate una posizione su una bacheca di lavoro di terzi, il suo gestore tratta i vostri dati secondo la propria informativa sulla privacy. Noi riceviamo solo ciò che ci inviate direttamente.
 
@@ -366,7 +369,7 @@ In particolare, si applicano di norma i seguenti criteri:
 - **Indirizzi e posizione di ricerca:** finché non rimuovete l’indirizzo o la posizione di ricerca o non cancellate il vostro account. Quando cancellate un indirizzo, rimuoviamo la sua denominazione e i dati dell’indirizzo; se nessun altro vostro indirizzo utilizza gli stessi dati, cancelliamo dai nostri archivi anche i dati trasmessi ad Amazon Location Service e il risultato. Non conserviamo versioni precedenti come cronologia. Una richiesta già in corso presso Amazon Location Service non può essere revocata, ma il suo risultato non viene più memorizzato dopo la cancellazione. Le coordinate nelle ricerche salvate restano memorizzate fino alla modifica o cancellazione della ricerca o del vostro account. Questi dati vengono rimossi dai backup alla scadenza del relativo periodo di backup.
 - **Dati contrattuali, di fatturazione e fiscali:** per la durata degli obblighi legali di conservazione in materia commerciale e fiscale
 - **Dati della newsletter:** finché l’iscrizione è attiva; le prove del consenso e della disiscrizione possono essere conservate più a lungo ove necessario per documentare la vostra scelta e gestire pretese legali
-- **Dati delle candidature:** se non concludiamo un accordo con voi, cancelliamo la candidatura sei mesi dopo avervi comunicato la nostra decisione, salvo che abbiate acconsentito a un periodo più lungo. Se lo concludiamo, conserviamo ciò che il rapporto di lavoro richiede per tutta la sua durata
+- **Dati delle candidature:** se non concludiamo un accordo con voi, cancelliamo la candidatura sei mesi dopo avervi comunicato la nostra decisione. Se avete acconsentito a che la conserviamo per posizioni future, la conserviamo fino alla revoca del consenso, al massimo per due anni. Se concludiamo un accordo, conserviamo ciò che la collaborazione o il rapporto contrattuale richiedono per tutta la loro durata e, in seguito, solo nella misura in cui lo impongano obblighi legali di conservazione
 - **Dati tecnici e di sicurezza:** per il tempo necessario a proteggere e mantenere il servizio o indagare su un incidente
 - **Collegamenti di assistenti IA e altre applicazioni:** finché non scollegate l’applicazione; per il resto, come per i dati dell’account. I token di accesso e di aggiornamento vengono cancellati allo scollegamento e, negli altri casi, tramite una pulizia periodica dopo la loro scadenza
 - **Dati provenienti da fonti pubbliche:** finché necessari per finalità di documentazione, ricerca o piattaforma, oppure fino a quando una richiesta giustificata di cancellazione o blocco debba essere soddisfatta

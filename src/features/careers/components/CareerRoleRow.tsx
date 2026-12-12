@@ -3,15 +3,11 @@ import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
-import {
-    type CareerRole,
-    formatRoleDay,
-    plainRoleTitle,
-} from "@/features/careers/lib/careerRole.ts";
+import { type DatedCareerRole, plainRoleTitle } from "@/features/careers/lib/careerRole.ts";
 import { cn } from "@/lib/utils.ts";
 
 interface CareerRoleRowProps {
-    readonly role: CareerRole;
+    readonly role: DatedCareerRole;
     readonly language: string;
 }
 
@@ -65,9 +61,7 @@ export function CareerRoleRow({ role, language }: CareerRoleRowProps) {
                 </div>
                 <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
                     <MonoLabel size="label" className="whitespace-nowrap text-ink-muted">
-                        {t("careersPage.roles.applyBy", {
-                            date: formatRoleDay(role.validThrough, language, "medium"),
-                        })}
+                        {t("careersPage.roles.applyBy", { date: role.dates.deadline })}
                     </MonoLabel>
                     <span
                         aria-hidden="true"

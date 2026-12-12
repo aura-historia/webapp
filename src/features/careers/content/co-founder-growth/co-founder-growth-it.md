@@ -3,14 +3,14 @@ slug: co-founder-growth
 status: open
 title: Co-founder *Growth* (m/f)
 kicker: Co-fondazione · Marketing
-summary: Costruisci la nostra presenza tra i collezionisti, prima sui social, poi nella stampa, nelle partnership e nell’acquisizione a pagamento. Con una partecipazione nella società fin dall’inizio.
-tags: [Da remoto o a Lipsia, Da 15 ore a settimana, Partecipazione]
+summary: Costruite la nostra presenza tra i collezionisti, prima sui social, poi nella stampa, nelle partnership e nell’acquisizione a pagamento. Con una partecipazione nella società fin dall’inizio.
+tags: [Da remoto (Germania) o a Lipsia, Da 15 ore a settimana, Partecipazione]
 datePosted: 2026-12-12
 validThrough: 2027-03-31
 employmentType: OTHER
 workplace: remote
 applicantCountries: [DE]
-location: Da remoto, o con noi a Lipsia
+location: Da remoto dalla Germania, o con noi a Lipsia
 hours: Almeno 15 ore a settimana
 start: Il prima possibile
 compensation: Partecipazione nella società come co-founder
@@ -26,17 +26,17 @@ postedOn:
 
 ## Chi è Aura Historia
 
-Aura Historia è una piattaforma di ricerca e scoperta di arte, antiquariato e oggetti da collezione. Riuniamo in un’unica ricerca gli annunci dei siti dei mercanti, delle case d’asta e dei marketplace specializzati, li traduciamo automaticamente e ne seguiamo prezzi e disponibilità. I collezionisti salvano ricerche, ricevono avvisi e tengono liste di osservazione.
+Aura Historia è una piattaforma di ricerca e scoperta di arte, antiquariato e oggetti di design. Riuniamo in un’unica ricerca gli annunci dei siti degli antiquari, delle case d’asta e dei marketplace specializzati, li traduciamo automaticamente e ne seguiamo prezzi e disponibilità. I collezionisti salvano ricerche, ricevono avvisi e tengono liste di osservazione.
 
 ---
 
 ## Il ruolo
 
-Inizi dai social e cresci fino a occuparti di tutto il marketing: stampa, partnership, acquisizione a pagamento e, più avanti, un team di marketing in tutta Europa. Come co-founder hai una partecipazione nella società e la costruisci insieme a noi.
+Iniziate dai social e crescete fino a occuparvi di tutto il marketing: stampa, partnership, acquisizione a pagamento e, più avanti, un team di marketing in tutta Europa. Come co-founder avete una partecipazione nella società e la costruite insieme a noi.
 
 ---
 
-## Di cosa ti occuperai
+## Di cosa vi occuperete
 
 - Costruire da zero la nostra presenza su Instagram, TikTok, Facebook e altre piattaforme: quali piattaforme, quali formati, quale tono e con quale frequenza.
 - Creare modelli, automazioni e strumenti di IA perché una sola persona possa pubblicare su larga scala.
@@ -46,13 +46,13 @@ Inizi dai social e cresci fino a occuparti di tutto il marketing: stampa, partne
 
 ---
 
-## Cosa porti con te
+## Cosa portate con voi
 
 - Un interesse autentico per l’arte, l’antiquariato o il collezionismo.
 - La prova di aver fatto crescere qualcosa: un account, una newsletter, una community o un progetto personale. **Non è richiesta esperienza formale nel marketing.**
 - Sensibilità per i formati propri di ogni piattaforma, e per il motivo per cui funzionano.
 - Un’opinione ponderata sui contenuti generati dall’IA e sull’UGC creato con l’IA, e su quanto costano in fiducia.
-- La disponibilità a esporre in pubblico il tuo giudizio, e magari il tuo volto e la tua voce, e a gestire un canale in autonomia.
+- La disponibilità a esporre in pubblico il vostro giudizio, e magari il vostro volto e la vostra voce, e a gestire un canale in autonomia.
 - Inglese fluente, idealmente anche tedesco, e una buona scrittura in entrambe le lingue.
 
 ---
@@ -60,8 +60,8 @@ Inizi dai social e cresci fino a occuparti di tutto il marketing: stampa, partne
 ## Costituisce un plus
 
 - Esperienza di automazione: script, n8n o Make, API, strumenti di IA per immagini e video.
-- Segui quello che succede nella tecnologia e nell’IA.
-- Conosci il mercato, da Catawiki e Barnebys a Lot-tissimo, 1stDibs e Artsy.
+- Seguite quello che succede nella tecnologia e nell’IA.
+- Conoscete il mercato, da Catawiki e Barnebys a Lot-tissimo, 1stDibs e Artsy.
 
 ---
 
@@ -69,10 +69,10 @@ Inizi dai social e cresci fino a occuparti di tutto il marketing: stampa, partne
 
 - Lo status di co-founder con una partecipazione nella società.
 - Un possibile posto nel programma per startup EXIST dal quarto trimestre 2027.
-- Tutto il tempo che puoi dedicare, almeno 15 ore a settimana, da remoto o con noi a Lipsia.
+- Tutto il tempo che potete dedicare, almeno 15 ore a settimana, da remoto dalla Germania o con noi a Lipsia.
 
 ---
 
 ## Come candidarsi
 
-Scrivici a [contact@aura-historia.com](mailto:contact@aura-historia.com) entro il **31 marzo 2027**. Raccontaci in breve chi sei e perché questo ruolo, e aggiungi un link a qualcosa che hai fatto crescere. Come trattiamo la tua candidatura è descritto nella sezione 9 della nostra [Informativa sulla privacy](/it/privacy#section-9).
+Scriveteci a [contact@aura-historia.com](mailto:contact@aura-historia.com) entro il **31 marzo 2027**. Raccontateci in breve chi siete e perché questo ruolo, e aggiungete un link a qualcosa che avete fatto crescere. Come trattiamo la vostra candidatura è descritto nella sezione 9 della nostra [Informativa sulla privacy](/it/privacy#section-9).

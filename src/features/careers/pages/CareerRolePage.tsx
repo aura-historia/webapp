@@ -1,23 +1,20 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, CircleAlert, Mail } from "lucide-react";
+import { CircleAlert, Mail } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import Markdown from "react-markdown";
 
+import { BackLink } from "@/components/common/PageHeader.tsx";
 import { PROSE_MARKDOWN_COMPONENTS } from "@/components/common/ProseMarkdown.tsx";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { InlineAlert } from "@/components/ui/inline-alert.tsx";
-import { MonoLabel } from "@/components/ui/mono-label.tsx";
-import { StatusMark } from "@/components/ui/status-mark.tsx";
+import { MonoLabel, monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import {
     CareerRoleFacts,
     careerApplyHref,
 } from "@/features/careers/components/CareerRoleFacts.tsx";
-import {
-    type CareerRole,
-    formatRoleDay,
-    plainRoleTitle,
-} from "@/features/careers/lib/careerRole.ts";
+import { RoleStatusMark } from "@/features/careers/components/RoleStatusMark.tsx";
+import { type DatedCareerRole, plainRoleTitle } from "@/features/careers/lib/careerRole.ts";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -27,7 +24,7 @@ const TITLE_COMPONENTS = {
 };
 
 interface CareerRolePageProps {
-    readonly role: CareerRole;
+    readonly role: DatedCareerRole;
     readonly language: string;
 }
 
@@ -38,35 +35,24 @@ interface CareerRolePageProps {
 export function CareerRolePage({ role, language }: CareerRolePageProps) {
     const { t } = useTranslation();
     const open = role.status === "open";
-    const deadline = formatRoleDay(role.validThrough, language, "medium");
+    const deadline = role.dates.deadline;
 
     return (
         <div className={cn(PAGE_COLUMN_CLASS, "pt-5 pb-24 sm:pt-10 sm:pb-36")}>
-            <Link
+            <BackLink
                 to="/$lng/careers"
                 params={{ lng: language }}
-                className={cn(
-                    "mb-2 inline-flex min-h-11 items-center gap-2 rounded-xs font-mono text-label text-ink-muted uppercase transition-colors hover:text-ink",
-                    "focus-ring",
-                )}
+                className={cn(monoLabelVariants({ size: "label" }), "mb-2 text-ink-muted")}
             >
-                <ArrowLeft aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
                 {t("careersPage.role.back")}
-            </Link>
+            </BackLink>
 
             <header className="mb-6 flex flex-col gap-4 border-b border-line-subtle pb-6 sm:pb-9 lg:mb-14">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <MonoLabel as="p" size="eyebrow" className="text-brass-ink">
                         {t("careersPage.role.eyebrow", { kicker: role.kicker })}
                     </MonoLabel>
-                    {!open && (
-                        <StatusMark
-                            tone="hollow"
-                            size="sm"
-                            label={t("careersPage.role.closed")}
-                            className="rounded-sm bg-surface-sunken px-2 py-0.5 font-mono text-legend text-ink-muted uppercase"
-                        />
-                    )}
+                    {!open && <RoleStatusMark open={false} />}
                 </div>
                 <h1 className="font-serif text-display-section font-normal text-balance text-ink [&_em]:italic">
                     <Markdown
@@ -82,14 +68,14 @@ export function CareerRolePage({ role, language }: CareerRolePageProps) {
                 </p>
                 <MonoLabel as="p" size="label" className="text-ink-muted">
                     {t("careersPage.role.dates", {
-                        posted: formatRoleDay(role.datePosted, language, "medium"),
+                        posted: role.dates.posted,
                         deadline,
                     })}
                 </MonoLabel>
             </header>
 
             <div className="flex flex-col gap-9 lg:grid lg:grid-cols-[minmax(0,720px)_360px] lg:items-start lg:justify-between lg:gap-16">
-                <div className="lg:sticky lg:top-[88px] lg:order-1">
+                <div className="lg:order-1 lg:[@media(min-height:860px)]:sticky lg:[@media(min-height:860px)]:top-[88px]">
                     <CareerRoleFacts role={role} language={language} />
                 </div>
 
@@ -131,7 +117,7 @@ export function CareerRolePage({ role, language }: CareerRolePageProps) {
                                         title: plainRoleTitle(role.title),
                                     }),
                                 )}
-                                className={buttonVariants({ variant: "primary", size: "lg" })}
+                                className={buttonVariants({ variant: "secondary", size: "lg" })}
                             >
                                 <Mail aria-hidden="true" className="size-4" strokeWidth={1.8} />
                                 {t("careersPage.role.apply")}

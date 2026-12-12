@@ -26,7 +26,7 @@ describe("careers head", () => {
     it("titles an open role from its file, with its JobPosting and hreflang", () => {
         const head = buildCareerRoleHead(ROLE, "de");
         expect(head.meta[0]).toEqual({
-            title: "Mitgründer:in Growth (m/w/d) | Karriere bei Aura Historia",
+            title: "Mitgründer Growth (m/w/d) | Karriere bei Aura Historia",
         });
         expect(metaContent(head, "description")).toBe(ROLE.summary);
         expect(metaContent(head, "robots")).toBeUndefined();

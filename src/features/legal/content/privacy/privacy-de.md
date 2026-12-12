@@ -36,6 +36,7 @@ Je nach Nutzung können insbesondere folgende Kategorien betroffen sein:
 - Inhalts- und Interaktionsdaten innerhalb des Dienstes
 - Adress- und Standortdaten, soweit Sie geografische Funktionen nutzen
 - Daten aus öffentlich zugänglichen Quellen einschließlich historischer oder antiquarischer Inhalte
+- Bewerbungsdaten, wenn Sie sich bei Aura Historia bewerben
 
 ---
 
@@ -232,7 +233,9 @@ Wenn Sie sich bei Aura Historia auf eine Stelle bewerben, auch als Mitgründer:i
 
 Bewerbungen senden Sie per E-Mail an contact@aura-historia.com; sie gehen in unserem E-Mail-Postfach ein. Wir verwenden diese Daten nur, um Ihre Bewerbung zu prüfen und mit Ihnen darüber zu kommunizieren. Einsicht haben nur die Personen bei Aura Historia, die an der Entscheidung beteiligt sind. Wir nutzen Bewerbungen nicht für Werbung und treffen keine automatisierten Entscheidungen über sie.
 
-Bitte senden Sie uns keine besonderen Kategorien personenbezogener Daten im Sinne von Art. 9 DSGVO, etwa Angaben zu Gesundheit, Religion oder politischer Meinung, sofern sie für Ihre Bewerbung nicht erforderlich sind.
+Bitte senden Sie uns keine besonderen Kategorien personenbezogener Daten im Sinne von Art. 9 DSGVO, etwa Angaben zu Gesundheit, Religion oder politischer Meinung, sofern sie für Ihre Bewerbung nicht erforderlich sind. Senden Sie sie dennoch, verarbeiten wir sie nur, soweit Ihre Bewerbung es erfordert (Art. 9 Abs. 2 lit. b DSGVO oder mit Ihrer ausdrücklichen Einwilligung nach Art. 9 Abs. 2 lit. a DSGVO).
+
+Sie sind weder gesetzlich noch vertraglich verpflichtet, uns eine Bewerbung oder bestimmte Daten zu senden. Ohne die Angaben, die wir für die Prüfung benötigen, können wir Ihre Bewerbung jedoch nicht berücksichtigen. E-Mails sind nicht Ende-zu-Ende-verschlüsselt; möchten Sie Ihre Unterlagen auf anderem Weg senden, schreiben Sie uns kurz, und wir vereinbaren einen.
 
 Finden Sie eine Stelle über eine Jobbörse eines Dritten, verarbeitet deren Anbieter Ihre Daten nach seiner eigenen Datenschutzerklärung. Wir erhalten nur, was Sie uns direkt senden.
 
@@ -366,7 +369,7 @@ Im Regelfall gelten insbesondere folgende Kriterien:
 - **Adressen und Suchstandort:** bis Sie die Adresse oder den Suchstandort entfernen oder Ihr Konto löschen. Beim Löschen einer Adresse entfernen wir ihre Bezeichnung und Adressangaben; nutzt keine andere Ihrer Adressen dieselbe Eingabe, löschen wir auch die an Amazon Location Service übermittelten Angaben und das Ergebnis aus unserem Bestand. Frühere Fassungen bewahren wir nicht als Verlauf auf. Eine bereits laufende Anfrage an Amazon Location Service lässt sich nicht zurückrufen; ihr Ergebnis wird nach der Löschung aber nicht mehr gespeichert. Koordinaten in gespeicherten Suchen bleiben bis zur Änderung oder Löschung der Suche oder Ihres Kontos gespeichert. Aus Datensicherungen werden diese Daten nach Ablauf des jeweiligen Sicherungszeitraums entfernt.
 - **Vertrags-, Abrechnungs- und Steuerdaten:** für die Dauer gesetzlicher handels- und steuerrechtlicher Aufbewahrungsfristen
 - **Newsletterdaten:** solange Sie angemeldet sind; Nachweise Ihrer Einwilligung und Abmeldung können darüber hinaus so lange aufbewahrt werden, wie dies erforderlich ist, um Ihre Wahl zu dokumentieren und Rechtsansprüche zu behandeln
-- **Bewerbungsdaten:** Kommt keine Vereinbarung mit Ihnen zustande, löschen wir Ihre Bewerbung sechs Monate, nachdem wir Ihnen unsere Entscheidung mitgeteilt haben, sofern Sie nicht in eine längere Aufbewahrung eingewilligt haben. Kommt sie zustande, bewahren wir auf, was das Arbeitsverhältnis erfordert, für dessen Dauer
+- **Bewerbungsdaten:** Kommt keine Vereinbarung mit Ihnen zustande, löschen wir Ihre Bewerbung sechs Monate, nachdem wir Ihnen unsere Entscheidung mitgeteilt haben. Haben Sie eingewilligt, dass wir sie für künftige Stellen aufbewahren, bewahren wir sie bis zu Ihrem Widerruf auf, höchstens zwei Jahre. Kommt eine Vereinbarung zustande, bewahren wir auf, was die Zusammenarbeit oder das Vertragsverhältnis erfordert, für dessen Dauer und darüber hinaus nur, soweit gesetzliche Aufbewahrungspflichten es verlangen
 - **Technische und Sicherheitsdaten:** solange sie für den sicheren und stabilen Betrieb oder die Untersuchung eines Vorfalls erforderlich sind
 - **Verbindungen von KI-Assistenten und anderen Anwendungen:** bis Sie die Anwendung trennen, im Übrigen wie bei den Kontodaten. Zugriffs- und Aktualisierungstoken werden beim Trennen gelöscht, im Übrigen nach ihrem Ablauf durch eine regelmäßige Bereinigung
 - **Daten aus öffentlichen Quellen:** solange dies für die Dokumentations-, Recherche- oder Plattformzwecke erforderlich ist oder bis einer berechtigten Löschungs- bzw. Sperrungsanforderung entsprochen werden muss
