@@ -1,4 +1,4 @@
-import { Link, useHydrated } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { useCallback, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -29,18 +29,18 @@ type ShopLocationMapProps = {
  *
  * Nothing is requested from Google before the visitor allows external maps: the server markup,
  * and every visitor without that consent, get a placeholder whose "Load map" saves the same
- * consent as the banner (`externalMapConsent`). The iframe is only rendered after hydration, so
- * server and first client render agree whatever the visitor chose. The frame keeps its height in
- * every state. The embed carries Google's own link to the larger map, so the section adds none.
+ * consent as the banner (`externalMapConsent`). A visitor who has allowed it gets the map in the
+ * server markup already: the server reads the consent from the preferences cookie and hands the
+ * same value to the first client render, so both agree and the map never waits for hydration.
+ * The frame keeps its height in every state. The embed carries Google's own link to the larger map, so the section adds none.
  */
 export function ShopLocationMap({ point, embedKey, providerName }: ShopLocationMapProps) {
     const { t } = useTranslation();
     const { preferences, updatePreferences } = useUserPreferences();
-    const hydrated = useHydrated();
     // "Load map" replaces itself with the map: focus follows to the frame, so keyboard and screen
     // reader users keep their place and hear the map's title.
     const [allowedHere, setAllowedHere] = useState(false);
-    const showMap = hydrated && preferences.externalMapConsent === true;
+    const showMap = preferences.externalMapConsent === true;
 
     return (
         <section

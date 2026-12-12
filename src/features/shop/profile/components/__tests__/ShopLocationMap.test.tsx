@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
     UserPreferencesProvider,
@@ -7,10 +8,7 @@ import {
 } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { ShopLocationMap } from "../ShopLocationMap.tsx";
 
-const hydration = vi.hoisted(() => ({ hydrated: true }));
-
 vi.mock("@tanstack/react-router", () => ({
-    useHydrated: () => hydration.hydrated,
     Link: ({ children, className }: { children?: ReactNode; className?: string }) => (
         <a href="/de/consent-settings" className={className}>
             {children}
@@ -41,7 +39,6 @@ function renderMap(externalMapConsent?: boolean) {
 
 describe("ShopLocationMap", () => {
     beforeEach(() => {
-        hydration.hydrated = true;
         localStorage.clear();
     });
 
@@ -126,12 +123,24 @@ describe("ShopLocationMap", () => {
         expect(screen.queryByTestId("shop-location-map-loading")).not.toBeInTheDocument();
     });
 
-    it("renders the placeholder until hydration, whatever the visitor chose", () => {
-        hydration.hydrated = false;
-        renderMap(true);
+    it("puts the map in the server markup for a visitor who allowed external maps", () => {
+        // The server reads the consent from the preferences cookie (`initialPreferences`), so the
+        // map never waits for hydration; without consent the markup holds only the placeholder.
+        const serverMarkup = (externalMapConsent?: boolean) =>
+            renderToString(
+                <UserPreferencesProvider locale="de" initialPreferences={{ externalMapConsent }}>
+                    <ShopLocationMap
+                        point={POINT}
+                        embedKey="browser-key"
+                        providerName="Hartley & Finch"
+                    />
+                </UserPreferencesProvider>,
+            );
 
-        expect(document.querySelector("iframe")).toBeNull();
-        expect(screen.getByRole("button", { name: "Karte laden" })).toBeInTheDocument();
+        expect(serverMarkup(true)).toContain("https://www.google.com/maps/embed/v1/place?");
+        expect(serverMarkup(true)).not.toContain("Karte laden");
+        expect(serverMarkup(undefined)).not.toContain("<iframe");
+        expect(serverMarkup(false)).toContain("Karte laden");
     });
 
     it("adds no link to Google of its own: the embed carries one", () => {
