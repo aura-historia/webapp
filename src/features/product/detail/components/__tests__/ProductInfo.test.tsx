@@ -223,7 +223,7 @@ describe("ProductInfo", () => {
     it("shows where the provider is based inline after its name, as a link of its own", async () => {
         renderWithQueryClient(<ProductInfo product={{ ...product, geography }} />);
         const location = await screen.findByTestId("listing-provider-location");
-        expect(location).toHaveTextContent("Standort: (Bayern, Deutschland)");
+        expect(location).toHaveTextContent("Standort: Bayern, Deutschland");
         // In the provider name's row, after the name, and never in the delivery rows.
         const name = screen.getByRole("link", { name: product.source.name });
         expect(name.parentElement).toContainElement(location);

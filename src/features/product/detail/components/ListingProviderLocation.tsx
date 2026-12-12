@@ -9,7 +9,7 @@ import { useLocationPlaces } from "@/features/geography/api/locationPlaceQueries
 import { cn } from "@/lib/utils.ts";
 
 /**
- * "⌖ (Bavaria, Germany)" inline after the provider name, in its mono kicker type (Redesign,
+ * "· ⌖ Bavaria, Germany" inline after the provider name, in its mono kicker type (Redesign,
  * "Listing · Provider name with location"): where the provider advertises the listing's
  * inventory, never the object's position or a collection site. The place is one link of its own,
  * separate from the name's, to its most specific provider-directory page: the region, else the
@@ -33,23 +33,20 @@ export function ListingProviderLocation({ geography }: { readonly geography?: Li
     return (
         <span
             data-testid="listing-provider-location"
-            className="inline-flex min-h-6 gap-1 font-mono text-kicker text-ink-muted uppercase"
+            className="inline-flex min-h-6 gap-1.5 font-mono text-kicker text-ink-muted uppercase"
         >
+            <span aria-hidden="true">·</span>
             <MapPin aria-hidden="true" className="mt-0.5 size-3 shrink-0" strokeWidth={2} />
             <span className="sr-only">{t("product.providerLocation.label")} </span>
-            <span>
-                (
-                <PlaceLink
-                    segments={target.segments}
-                    className={cn(
-                        "underline decoration-line-strong underline-offset-3 transition-colors hover:text-brass-ink hover:decoration-brass-ink",
-                        "focus-ring",
-                    )}
-                >
-                    {name}
-                </PlaceLink>
-                )
-            </span>
+            <PlaceLink
+                segments={target.segments}
+                className={cn(
+                    "underline decoration-line-strong underline-offset-3 transition-colors hover:text-brass-ink hover:decoration-brass-ink",
+                    "focus-ring",
+                )}
+            >
+                {name}
+            </PlaceLink>
         </span>
     );
 }
