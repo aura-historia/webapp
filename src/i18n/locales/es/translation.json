@@ -635,7 +635,6 @@
         "picked": "Elegida de las sugerencias",
         "searchAgain": "Buscar de nuevo",
         "listLabel": "Sugerencias de direcciones",
-        "attribution": "Sugerencias: <providerLink>{{provider}}</providerLink>",
         "kinds": {
           "STREET": "Calle",
           "LOCALITY": "Localidad",
@@ -1269,7 +1268,6 @@
         "optionsLabel": "Opciones de envío para su ubicación de búsqueda",
         "confirmedByProvider": "Lo confirma el proveedor",
         "collection": "Recogida: {{collection}}",
-        "attribution": "La comparación de zonas usa datos de <providerLink>{{provider}}</providerLink>",
         "noTerms": "El proveedor no ha publicado condiciones de envío para este anuncio, así que no podemos comprobar el envío a su ubicación de búsqueda. Consulte al proveedor antes de comprar.",
         "charge": "Coste para este anuncio: {{price}}"
       },
@@ -2560,6 +2558,17 @@
       "headline": "Proveedor <em>no encontrado.</em>",
       "description": "Esta página de proveedor no existe o ya no figura en Aura Historia.",
       "cta": "Explorar proveedores"
+    },
+    "location": {
+      "label": "Ubicación:",
+      "place": "<region>{{region}}</region>, <country>{{country}}</country>",
+      "map": {
+        "heading": "Local comercial",
+        "title": "Mapa: ubicación de {{provider}}",
+        "load": "Cargar mapa",
+        "consentNote": "Así permite los mapas externos en todas las páginas. Puede cambiarlo en la <settings>configuración de cookies</settings>.",
+        "source": "Según lo publicado por el proveedor."
+      }
     }
   },
   "notifications": {
@@ -6693,7 +6702,6 @@
     }
   },
   "geography": {
-    "attribution": "Datos de ubicación: <providerLink>{{provider}}</providerLink>",
     "disclosure": {
       "privateAddress": "Las direcciones guardadas son privadas y solo están destinadas a su cuenta. Las utilizamos para mostrar distancias y resultados regionales y, si elige una como ubicación de búsqueda, para compararla con las condiciones de envío publicadas por los proveedores. No las usamos para verificar su domicilio, y los proveedores nunca conocen su dirección. Mientras escribe, enviamos lo que introduce a Amazon Location Service para sugerir direcciones coincidentes; no almacenamos las sugerencias. Después de guardar, localizamos la dirección con Amazon Location Service. Si no hay una coincidencia inequívoca, la dirección sigue pudiendo utilizarse sin un punto exacto.",
       "savedOrigin": "Al guardar esta búsqueda, conservamos una copia privada de su ubicación de búsqueda. Los cambios posteriores en sus direcciones no la desplazan. Modifique o elimine la búsqueda guardada para eliminarla.",

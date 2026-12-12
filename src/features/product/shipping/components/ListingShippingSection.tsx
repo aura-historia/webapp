@@ -2,7 +2,7 @@ import { destinationZoneIndex } from "@/lib/shipping/destinationZone.ts";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { House, Info, MapPin } from "lucide-react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { MonoLabel, monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -328,27 +328,6 @@ function Assessment({
                         <li key={reason}>{reason}</li>
                     ))}
                 </ul>
-            )}
-
-            {personal.attribution && (
-                <MonoLabel as="p" size="tag" className="text-ink-muted">
-                    <Trans
-                        i18nKey="product.shipping.forYou.attribution"
-                        values={{ provider: personal.attribution.provider }}
-                        components={{
-                            providerLink: (
-                                <a
-                                    href={personal.attribution.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="underline decoration-line-strong underline-offset-3 hover:text-brass-ink focus-ring"
-                                >
-                                    {personal.attribution.provider}
-                                </a>
-                            ),
-                        }}
-                    />
-                </MonoLabel>
             )}
         </div>
     );

@@ -635,7 +635,6 @@
         "picked": "Picked from suggestions",
         "searchAgain": "Search again",
         "listLabel": "Address suggestions",
-        "attribution": "Suggestions: <providerLink>{{provider}}</providerLink>",
         "kinds": {
           "STREET": "Street",
           "LOCALITY": "Town",
@@ -1269,7 +1268,6 @@
         "optionsLabel": "Delivery options for your search location",
         "confirmedByProvider": "Confirmed by the provider",
         "collection": "Pick-up: {{collection}}",
-        "attribution": "Area matching uses data from <providerLink>{{provider}}</providerLink>",
         "noTerms": "The provider has published no delivery terms for this listing, so we can’t check delivery to your search location. Ask the provider before you buy.",
         "charge": "Charge for this listing: {{price}}"
       },
@@ -2634,6 +2632,17 @@
       "headline": "Provider <em>not found.</em>",
       "description": "This provider page does not exist or is no longer listed on Aura Historia.",
       "cta": "Browse providers"
+    },
+    "location": {
+      "label": "Location:",
+      "place": "<region>{{region}}</region>, <country>{{country}}</country>",
+      "map": {
+        "heading": "Business premises",
+        "title": "Map: location of {{provider}}",
+        "load": "Load map",
+        "consentNote": "This allows external maps on every page. You can change it in the <settings>cookie settings</settings>.",
+        "source": "As published by the provider."
+      }
     }
   },
   "searchFilter": {
@@ -6693,7 +6702,6 @@
     }
   },
   "geography": {
-    "attribution": "Location data: <providerLink>{{provider}}</providerLink>",
     "disclosure": {
       "privateAddress": "Saved addresses are private to your account. We use them to show distances and regional results and, if you choose one as your search location, to compare providers’ published delivery terms with it. We do not use them to verify your residence, and providers never learn your address. While you type, we send your entry to Amazon Location Service to suggest matching addresses; we do not store the suggestions. After you save, we locate the address with Amazon Location Service. If there is no clear match, the address remains usable without a precise point.",
       "savedOrigin": "Saving this search keeps a private copy of its search location. Later changes to your addresses do not move it. Change or delete the saved search to remove it.",

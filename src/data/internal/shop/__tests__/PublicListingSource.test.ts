@@ -1,9 +1,10 @@
-import type { PublicListingSourceData } from "@/client";
+import type { PublicListingSourceData, PublicListingSourceProfileData } from "@/client";
 import { describe, expect, it } from "vitest";
 import {
     InvalidPublicListingSourcePageError,
     mapPublicListingSource,
     mapPublicListingSourcePage,
+    mapPublicListingSourceProfile,
 } from "../PublicListingSource.ts";
 
 const base: PublicListingSourceData = {
@@ -138,5 +139,107 @@ describe("mapPublicListingSourcePage", () => {
         expect(() =>
             mapPublicListingSourcePage({ items: [], size: 0, total: total as number }),
         ).toThrow(InvalidPublicListingSourcePageError);
+    });
+});
+
+describe("mapPublicListingSourceProfile", () => {
+    const ATTRIBUTION = {
+        provider: "AMAZON_LOCATION",
+        attributionUrl:
+            "https://docs.aws.amazon.com/location/latest/developerguide/data-attribution.html",
+    };
+
+    function profile(
+        location: PublicListingSourceProfileData["location"],
+    ): PublicListingSourceProfileData {
+        return { ...base, location };
+    }
+
+    it("keeps the card's fields and adds no location when the profile has none", () => {
+        const source = mapPublicListingSourceProfile(profile(undefined));
+
+        expect(source.slugId).toBe("antique-store");
+        expect(source.location).toBeUndefined();
+    });
+
+    it("maps the site's place, roles in display order and point, and drops the attribution", () => {
+        const source = mapPublicListingSourceProfile(
+            profile({
+                country: "DE",
+                subdivision: "DE-BY",
+                roles: ["WAREHOUSE", "BUSINESS_PREMISES"],
+                point: { latitude: 48.137, longitude: 11.575 },
+                precision: "PREMISES",
+                attribution: ATTRIBUTION,
+            }),
+        );
+
+        expect(source.location).toEqual({
+            country: "DE",
+            subdivision: "DE-BY",
+            roles: ["BUSINESS_PREMISES", "WAREHOUSE"],
+            point: { latitude: 48.137, longitude: 11.575 },
+        });
+    });
+
+    it("never keeps a point of a site that is not business premises", () => {
+        const source = mapPublicListingSourceProfile(
+            profile({
+                country: "DE",
+                roles: ["REGISTERED_ADDRESS"],
+                point: { latitude: 48.137, longitude: 11.575 },
+                precision: "PREMISES",
+            }),
+        );
+
+        expect(source.location?.point).toBeUndefined();
+        expect(source.location?.roles).toEqual(["REGISTERED_ADDRESS"]);
+    });
+
+    it("drops a point without premises precision or outside the globe", () => {
+        expect(
+            mapPublicListingSourceProfile(
+                profile({
+                    country: "DE",
+                    roles: ["BUSINESS_PREMISES"],
+                    point: { latitude: 48.137, longitude: 11.575 },
+                }),
+            ).location?.point,
+        ).toBeUndefined();
+        expect(
+            mapPublicListingSourceProfile(
+                profile({
+                    country: "DE",
+                    roles: ["BUSINESS_PREMISES"],
+                    point: { latitude: 95, longitude: 11.575 },
+                    precision: "PREMISES",
+                }),
+            ).location?.point,
+        ).toBeUndefined();
+    });
+
+    it("derives the country from the subdivision and drops a contradicting subdivision", () => {
+        expect(
+            mapPublicListingSourceProfile(profile({ subdivision: "FR-IDF", roles: [] })).location,
+        ).toEqual({ country: "FR", subdivision: "FR-IDF", roles: [] });
+        expect(
+            mapPublicListingSourceProfile(
+                profile({ country: "DE", subdivision: "FR-IDF", roles: [] }),
+            ).location,
+        ).toEqual({ country: "DE", roles: [] });
+    });
+
+    it("drops a location known only by its roles, and unknown roles", () => {
+        expect(
+            mapPublicListingSourceProfile(profile({ roles: ["BUSINESS_PREMISES"] })).location,
+        ).toBeUndefined();
+        expect(
+            mapPublicListingSourceProfile(
+                profile({
+                    country: "DE",
+                    roles: ["SHOWROOM" as never, "CORRESPONDENCE"],
+                }),
+            ).location?.roles,
+        ).toEqual(["CORRESPONDENCE"]);
     });
 });

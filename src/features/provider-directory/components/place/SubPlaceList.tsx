@@ -1,7 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
-import { PlaceLink } from "@/features/provider-directory/components/place/PlaceLink.tsx";
+import { PlaceLink } from "@/components/common/PlaceLink.tsx";
 import type { PlaceLink as PlaceLinkData } from "@/features/provider-directory/lib/placeDirectory.ts";
 import { formatNumber } from "@/lib/utils.ts";
 

@@ -635,7 +635,6 @@
         "picked": "Choisie parmi les suggestions",
         "searchAgain": "Rechercher à nouveau",
         "listLabel": "Suggestions d’adresses",
-        "attribution": "Suggestions : <providerLink>{{provider}}</providerLink>",
         "kinds": {
           "STREET": "Rue",
           "LOCALITY": "Ville",
@@ -1269,7 +1268,6 @@
         "optionsLabel": "Options de livraison pour votre lieu de recherche",
         "confirmedByProvider": "Confirmé par le fournisseur",
         "collection": "Retrait : {{collection}}",
-        "attribution": "La correspondance des zones utilise des données de <providerLink>{{provider}}</providerLink>",
         "noTerms": "Le fournisseur n’a publié aucune condition de livraison pour cette annonce : nous ne pouvons donc pas vérifier la livraison vers votre lieu de recherche. Renseignez-vous auprès du fournisseur avant d’acheter.",
         "charge": "Frais pour cette annonce : {{price}}"
       },
@@ -2560,6 +2558,17 @@
       "headline": "Fournisseur <em>introuvable.</em>",
       "description": "Cette page de fournisseur n’existe pas ou n’est plus référencée sur Aura Historia.",
       "cta": "Parcourir les fournisseurs"
+    },
+    "location": {
+      "label": "Localisation :",
+      "place": "<region>{{region}}</region>, <country>{{country}}</country>",
+      "map": {
+        "heading": "Locaux commerciaux",
+        "title": "Carte : emplacement de {{provider}}",
+        "load": "Charger la carte",
+        "consentNote": "Cela autorise les cartes externes sur toutes les pages. Vous pouvez le modifier dans les <settings>paramètres des cookies</settings>.",
+        "source": "Tel que publié par le fournisseur."
+      }
     }
   },
   "notifications": {
@@ -6693,7 +6702,6 @@
     }
   },
   "geography": {
-    "attribution": "Données de localisation : <providerLink>{{provider}}</providerLink>",
     "disclosure": {
       "privateAddress": "Les adresses enregistrées sont privées et réservées à votre compte. Nous les utilisons pour afficher des distances et des résultats régionaux et, si vous en choisissez une comme lieu de recherche, pour la comparer aux conditions de livraison publiées par les fournisseurs. Nous ne les utilisons pas pour vérifier votre domicile, et les fournisseurs ne connaissent jamais votre adresse. Pendant la saisie, nous transmettons votre texte à Amazon Location Service afin de proposer des adresses correspondantes ; nous n’enregistrons pas les suggestions. Après l’enregistrement, nous localisons l’adresse avec Amazon Location Service. En l’absence de correspondance univoque, l’adresse reste utilisable sans point précis.",
       "savedOrigin": "En enregistrant cette recherche, nous conservons une copie privée de son lieu de recherche. Les modifications ultérieures de vos adresses ne le déplacent pas. Modifiez ou supprimez la recherche enregistrée pour le retirer.",

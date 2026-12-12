@@ -2,7 +2,6 @@ import { Pencil, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Spinner } from "@/components/ui/spinner";
 import type { UserAddress } from "@/data/internal/geography/UserAddress.ts";
-import { GeographyAttribution } from "@/features/geography/components/GeographyAttribution.tsx";
 import {
     formatGeographyFacts,
     locationDisplay,
@@ -107,12 +106,6 @@ export function SavedAddressRow({
                         </>
                     )}
                 </dl>
-                {display === "located" && (
-                    <GeographyAttribution
-                        attribution={resolution.attribution}
-                        className="text-ink-muted"
-                    />
-                )}
                 <div className="mt-1 flex border-t border-dashed border-line-subtle pt-3">
                     <SearchLocationSwitch {...searchLocation} />
                 </div>
