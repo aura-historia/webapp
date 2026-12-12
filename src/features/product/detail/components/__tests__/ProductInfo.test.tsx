@@ -1,5 +1,6 @@
 import { makeProductListingDetail, makeProductListingUserState } from "@/test/fixtures.ts";
 import type React from "react";
+import type { CountryCode, SubdivisionCode } from "@/data/internal/geography/GeographicCodes.ts";
 vi.mock("@/env", () => ({
     env: { VITE_APP_URL: "https://aura-historia.com" },
 }));
@@ -211,6 +212,38 @@ describe("ProductInfo", () => {
     it("shows the delivery and collection rows for an active listing", () => {
         renderWithQueryClient(<ProductInfo product={product} />);
         expect(screen.getAllByLabelText("Lieferung und Abholung").length).toBeGreaterThan(0);
+    });
+    const geography = {
+        locationId: "ploc_1",
+        basis: "SOURCE_DEFAULT_DERIVED",
+        referenceRelease: "iso-codes-4.20.1",
+        country: "DE" as CountryCode,
+        subdivision: "DE-BY" as SubdivisionCode,
+    } as const;
+    it("shows where the provider is based inline after its name, as a link of its own", async () => {
+        renderWithQueryClient(<ProductInfo product={{ ...product, geography }} />);
+        const location = await screen.findByTestId("listing-provider-location");
+        expect(location).toHaveTextContent("Standort: Bayern, Deutschland");
+        // In the provider name's row, after the name, and never in the delivery rows.
+        const name = screen.getByRole("link", { name: product.source.name });
+        expect(name.parentElement).toContainElement(location);
+        expect(
+            name.compareDocumentPosition(location) & Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
+        expect(location).not.toContainElement(name);
+        expect(screen.getAllByLabelText("Lieferung und Abholung")[0]).not.toContainElement(
+            location,
+        );
+    });
+    it("keeps the provider's location on a withdrawn listing", async () => {
+        renderWithQueryClient(
+            <ProductInfo product={{ ...product, geography, lifecycle: "WITHDRAWN" }} />,
+        );
+        expect(await screen.findByTestId("listing-provider-location")).toBeInTheDocument();
+    });
+    it("shows no location line without a location", () => {
+        renderWithQueryClient(<ProductInfo product={product} />);
+        expect(screen.queryByTestId("listing-provider-location")).not.toBeInTheDocument();
     });
     it("disables the merchant action for a redacted URL", () => {
         renderWithQueryClient(

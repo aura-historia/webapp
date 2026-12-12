@@ -1310,6 +1310,10 @@
       "disclosure": {
         "converted": "Versandpreise in {{currency}} sind mit Wechselkursen vom {{date}} umgerechnet."
       }
+    },
+    "providerLocation": {
+      "label": "Standort:",
+      "place": "{{region}}, {{country}}"
     }
   },
   "listingAvailability": {

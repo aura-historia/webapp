@@ -88,9 +88,12 @@ src/features/<feature-name>/
   under `/in/`, in any language's slugs (`legacyPlacePath`), each with its search; `/partners/shop-access` to
   `/partners/providers`.
   The provider loader maps the profile with its `location` (`mapPublicListingSourceProfile`) and
-  prefetches the location line's places (`shopPlacesQueryOptions`: only the resolved country and
-  region names and paths, never the place tables): awaited on the server so it renders the line,
-  started without waiting on a client navigation so the page never waits for the slug tables.
+  prefetches the location line's places (`prefetchLocationPlaces` with `locationPlacesQueryOptions`
+  in `src/features/geography/api/locationPlaceQueries.ts`: only the resolved country and region
+  names and paths, never the place tables): awaited on the server so it renders the line, started
+  without waiting on a client navigation so the page never waits for the slug tables. The listing
+  loader does the same for the places of the provider's location line, from the listing's `geography`
+  (`listingGeographyPlace`).
 - The place loader waits for the coverage snapshot (shared with the directory, cached five
   minutes), because it decides whether the page is indexed, and prefetches the first page of the
   place's dealers (`providerDirectoryFilters(search, scope)`: `ingested=true`, `type=DEALER`, the

@@ -1310,6 +1310,10 @@
       "disclosure": {
         "converted": "I costi di spedizione in {{currency}} sono convertiti ai tassi di cambio del {{date}}."
       }
+    },
+    "providerLocation": {
+      "label": "Posizione:",
+      "place": "{{region}}, {{country}}"
     }
   },
   "listingAvailability": {

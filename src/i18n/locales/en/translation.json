@@ -1310,6 +1310,10 @@
       "disclosure": {
         "converted": "Shipping prices shown in {{currency}} are converted at exchange rates from {{date}}."
       }
+    },
+    "providerLocation": {
+      "label": "Location:",
+      "place": "{{region}}, {{country}}"
     }
   },
   "listingAvailability": {

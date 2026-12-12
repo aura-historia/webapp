@@ -37,6 +37,10 @@ import {
     type ListingPricing,
     type ListingViewLink,
 } from "@/data/internal/product/ProductListingDomain.ts";
+import {
+    mapToListingGeography,
+    type ListingGeography,
+} from "@/data/internal/geography/ListingGeography.ts";
 import { parseHttpUrl } from "@/lib/httpUrl.ts";
 
 export type ProductListingDetail = {
@@ -70,6 +74,11 @@ export type ProductListingDetail = {
      * nothing is asserted, which is never a no-shipping assertion.
      */
     readonly shipping?: ListingShippingDetail;
+    /**
+     * Where the provider advertises the listing's inventory (country and subdivision only, never a
+     * point). It describes the provider, not the object or a collection site. Absent when unknown.
+     */
+    readonly geography?: ListingGeography;
 };
 
 /**
@@ -89,6 +98,7 @@ export function mapToProductListingDetail(
     };
     const displayPrice = displayPricing.price;
     const shipping = mapToListingShippingDetail(item.shipping);
+    const geography = mapToListingGeography(item.geography);
 
     return {
         productListingId: item.productListingId,
@@ -115,5 +125,6 @@ export function mapToProductListingDetail(
         updated: new Date(item.updated),
         userState: mapDetailListingUserState(apiData.userState),
         ...(shipping ? { shipping } : {}),
+        ...(geography ? { geography } : {}),
     };
 }

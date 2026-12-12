@@ -1310,6 +1310,10 @@
       "disclosure": {
         "converted": "Les frais de livraison en {{currency}} sont convertis aux taux de change du {{date}}."
       }
+    },
+    "providerLocation": {
+      "label": "Localisation :",
+      "place": "{{region}}, {{country}}"
     }
   },
   "listingAvailability": {

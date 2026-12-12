@@ -10,13 +10,13 @@ admin workflows in [admin workflows](admin-workflows.md).
   (`public/partner-products.openapi.json`) from the same pinned contract, `openapi/swagger.yaml`.
   Generation never fetches a moving contract. Never hand-edit either output.
 - The pinned capture is the complete backend `docs/swagger.yaml` at `develop`
-  `f97ace925326bc2f5bd99ec8a6e84ced1aab1f66` (2026-12-09; its last contract change is
-  [backend#3296](https://github.com/aura-historia/backend/pull/3296)). Git blob
-  `d10507a936ec4664fd176087fa87029f3568ce25`; file SHA-256
-  `220ba5ed92221f0daf76fcc7e962fbd89b134d97f81e03f93fb4f08b8f948bc6`; canonical parsed-JSON
+  `d2eb07850dc8aadae1ec6ab8d9160f27ba1de5a2` (2026-12-12; its last contract change is
+  [backend#3355](https://github.com/aura-historia/backend/pull/3355)). Git blob
+  `42fdc4de3bdd315094e0a8e14554811339045488`; file SHA-256
+  `b2253d9303ae3620b5c227b2ca2b4229c16d51ffff1730c272ceeefb7efad11a`; canonical parsed-JSON
   SHA-256 (recorded as `x-source-contract-sha256` in the partner reference):
-  `b916ce6767f24b99f0dd82a1756569e76e16cdf1a8f62067f649e4db05aae6d4`. It replaces the
-  `be4bd0a1` capture (2026-12-06).
+  `df4cad485632e7c67c6f3fde39c9ceed4485cbe02ec6ac7621c737270f864f60`. It replaces the
+  `f97ace92` capture (2026-12-09).
 - Every REST operation lives under `/v1/...` on `https://api.aura-historia.com` (production) and
   `https://api.stage.aura-historia.com`; `/api/v1/...` is gone without aliases
   ([backend#2216](https://github.com/aura-historia/backend/issues/2216)). The generated client and
@@ -41,7 +41,40 @@ admin workflows in [admin workflows](admin-workflows.md).
   Treat the sentence as stale until the backend corrects it. A duplicate Shopify domain answers
   with the same `409 CONFLICT` as a concurrent edit, so the form cannot tell them apart and
   reports both as "changed elsewhere".
-- Changes against the previous pin (`be4bd0a1`, 2026-12-06), with their decisions
+- Changes against the previous pin (`f97ace92`, 2026-12-09), with their decisions
+  ([#1383](https://github.com/aura-historia/webapp/issues/1383)):
+  - **Listing geography on listing details**
+    ([backend#3354](https://github.com/aura-historia/backend/issues/3354)): the `item` of
+    `getProductListing` and `getProductListingByTitleSlug` carries an optional `geography`
+    (`ListingGeographyData`: `locationId`, `basis`, `referenceRelease`, `country`, `subdivision`;
+    never `point`, `precision` or `distanceKm`). Additive. Decisions: `mapToProductListingDetail`
+    maps it with `mapToListingGeography` (an unknown basis or release drops it), and the listing
+    page shows it under the provider name (see "Provider location" in
+    [design guidelines](design-guidelines.md#listing-detail)); the route loader resolves its
+    places on the server. The collection details of the watchlist, saved-search matches and the
+    auction catalogue carry it too, but `mapPersonalizedProductListingDetails` leaves it unmapped,
+    so their cards keep showing a place only on geographic searches.
+  - **Advertised inventory at subdivision or country level**
+    ([backend#3189](https://github.com/aura-historia/backend/issues/3189)): location-default
+    `advertisedInventory` evidence takes an optional `granularity` (`SITE`, the default,
+    `SUBDIVISION` or `COUNTRY`), and responses state it. Not adopted: see "Location-default
+    granularity" under [Known gaps and decisions](#known-gaps-and-decisions). Listing geography of
+    a coarser source has no point, which the result cards' facts line already handles.
+  - **Newsletter confirmation sent after the request**
+    ([backend#2964](https://github.com/aura-historia/backend/issues/2964)):
+    `putNewsletterSubscription` answers `400 BAD_BODY_VALUE` with `source.field` `email` for an
+    address the email provider cannot reach (display text, spaces, non-ASCII before the `@`),
+    and no longer `503`/`500` for email provider failures. Adopted as is: the newsletter form
+    shows the generic `apiErrors.BAD_BODY_VALUE` message. Account emails are returned with an
+    international domain in punycode, which the account pages and navigation show in Unicode
+    (`formatEmailForDisplay`); the sign-up refusals that came with it (non-ASCII before the `@`, a
+    domain not in punycode, an unlinked Google sign-in) were adopted by
+    [#1485](https://github.com/aura-historia/webapp/issues/1485) (`normalizeEmail`,
+    `preSignUpRefusal`).
+  - **Provider slug `in` reserved**
+    ([backend#3337](https://github.com/aura-historia/backend/issues/3337)): descriptions only; no
+    provider can take the slug of the directory's `/providers/in/` routes.
+- Changes against the pin before (`be4bd0a1`, 2026-12-06), with their decisions
   ([#1474](https://github.com/aura-historia/webapp/issues/1474)):
   - **Total and monitored filter for the public provider search**
     ([backend#3291](https://github.com/aura-historia/backend/issues/3291)):
@@ -795,8 +828,15 @@ To adopt a backend revision:
   and it is the same for production and stage (backend `docs/mcp.md`, "Tool snapshot"). The sync
   keeps `name`, `description`, `inputSchema`, `annotations` and `_meta` and drops the output
   schemas, which make up most of the 710 KB. Never hand-edit the result.
-- The synced capture is backend `develop` `f97ace925326bc2f5bd99ec8a6e84ced1aab1f66` (2026-12-09),
+- The synced capture is backend `develop` `d2eb07850dc8aadae1ec6ab8d9160f27ba1de5a2` (2026-12-12),
   the same commit as the pinned `openapi/swagger.yaml`. Git blob
+  `7d02b2c8ce6f0fc38cb241b2023815a30728d583`; file SHA-256
+  `b50ed89959320c176edcc043d1b6a0ec05a3180692e38771fc185a38c42cda0d`. Same 38 tools, 12 of them
+  public: `getProductListing` describes the listing's country and region (backend#3354) and
+  `getPublicListingSourceBySlug` names the `/providers/{slug}` URL (backend#3337). No tool was
+  renamed or removed.
+- The capture before was backend `develop` `f97ace925326bc2f5bd99ec8a6e84ced1aab1f66` (2026-12-09),
+  the same commit as the pinned `openapi/swagger.yaml` then. Git blob
   `987dd1af9fb9ad05d4ac9afb3342c9ca9a8c912c`; file SHA-256
   `9c726551cdc040f90b11e53f8ca51efdcf32db0befb8826850c3d5e518a349d4`. 38 tools, 12 of them
   public: the public `getPublicListingSourceCoverage` (backend#3292, #3295) is new and WebMCP
@@ -884,6 +924,13 @@ To sync a backend revision:
 
 ## Known gaps and decisions
 
+- **Location-default granularity** ([backend#3189](https://github.com/aura-historia/backend/issues/3189)):
+  the backend accepts and returns `granularity` on `advertisedInventory` evidence, but
+  `SourceLocationDefault` does not map it and the partner and admin location-default editors do
+  not send it. A write that sends inventory evidence (an assignment, or an applicability change
+  that sets the reference) therefore resets a `SUBDIVISION` or `COUNTRY` granularity set through
+  the API to the `SITE` default. Map it, mark a non-`SITE` value in the editors and pass it
+  through unchanged before those editors offer it.
 - Public auction browsing, detail and catalogue pages are deferred to
   [#1060](https://github.com/aura-historia/webapp/issues/1060); `listAuctions`, `getAuction` and
   `getAuctionCatalogue` are generated only. Listing-level auction summaries and typed history are

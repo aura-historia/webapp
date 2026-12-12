@@ -9,26 +9,31 @@ import {
     placeLanguage,
     type PlaceSlugs,
 } from "@/data/internal/geography/PlaceReference.ts";
-import type { PublicListingSourceLocation } from "@/data/internal/shop/PublicListingSource.ts";
 import { placeQueryKeys, type SubdivisionPlace } from "@/features/geography/api/placeQueries.ts";
-import { resolveShopPlaces, type ShopPlaces } from "@/features/shop/profile/lib/shopLocation.ts";
+import {
+    type LocationPlaces,
+    type PlaceLocation,
+    resolveLocationPlaces,
+} from "@/features/geography/lib/locationPlaces.ts";
 
 /**
- * The provider's country and region, with their directory pages, in `language`. Only the resolved
- * places are cached, never the tables they come from, so a server-rendered provider page carries a
- * few names rather than every country and region (like the directory's `subdivisionNames`).
- * `null` when the country is unknown to the tables; the line is then left out.
+ * A location's country and region, with their directory pages, in `language`: the provider page's
+ * location line and the place after the listing page's provider name. Only the resolved places are cached, never
+ * the tables they come from, so a server-rendered page carries a few names rather than every
+ * country and region (like the directory's `subdivisionNames`). The generated tables name and slug
+ * every country code the mappers accept; a region without a slug is left out (`resolveLocationPlaces`
+ * then finds its chain broken), and a failed query leaves the place out.
  */
-export function shopPlacesQueryOptions(language: string, location: PublicListingSourceLocation) {
+export function locationPlacesQueryOptions(language: string, location: PlaceLocation) {
     return queryOptions({
         queryKey: [
             ...placeQueryKeys.all,
             placeLanguage(language),
-            "shopPlaces",
+            "locationPlaces",
             location.country,
             location.subdivision ?? null,
         ] as const,
-        queryFn: async (): Promise<ShopPlaces | null> => {
+        queryFn: async (): Promise<LocationPlaces | null> => {
             const [slugs, countryNames] = await Promise.all([
                 loadPlaceSlugs(language),
                 loadCountryNames(language),
@@ -41,7 +46,7 @@ export function shopPlacesQueryOptions(language: string, location: PublicListing
             const trail = location.subdivision
                 ? await subdivisionTrail(language, slugs, location.subdivision)
                 : undefined;
-            return resolveShopPlaces(location, [country], trail) ?? null;
+            return resolveLocationPlaces(location, [country], trail) ?? null;
         },
         // Generated tables change only with a deployment.
         staleTime: Number.POSITIVE_INFINITY,
@@ -70,7 +75,7 @@ async function subdivisionTrail(
                 ...(parent && { parent }),
             });
         } catch {
-            // No slug: `resolveShopPlaces` finds the chain broken and leaves the region out.
+            // No slug: `resolveLocationPlaces` finds the chain broken and leaves the region out.
             break;
         }
         current = parent;
@@ -79,30 +84,28 @@ async function subdivisionTrail(
 }
 
 /**
- * Loads the provider's places for the first render. The server awaits it, so it renders the
- * location line; a client navigation starts it without waiting, so the page never waits for the
- * place tables (the line appears when they arrive). It never fails the page.
+ * Loads a location's places for the first render. The server awaits it, so it renders the place;
+ * a client navigation starts it without waiting, so the page never waits for the place tables (the
+ * place appears when they arrive). It never fails the page.
  */
-export async function prefetchShopPlaces(
+export async function prefetchLocationPlaces(
     queryClient: QueryClient,
     language: string,
-    location: PublicListingSourceLocation | undefined,
+    location: PlaceLocation | undefined,
 ): Promise<void> {
     if (!location) return;
-    const prefetch = queryClient.prefetchQuery(shopPlacesQueryOptions(language, location));
+    const prefetch = queryClient.prefetchQuery(locationPlacesQueryOptions(language, location));
     if (typeof window === "undefined") await prefetch;
 }
 
-/** The country and region of the provider's location in the page language, with their pages. */
-export function useShopPlaces(
-    location: PublicListingSourceLocation | undefined,
-): ShopPlaces | undefined {
+/** The country and region of a location in the page language, with their pages. */
+export function useLocationPlaces(location: PlaceLocation | undefined): LocationPlaces | undefined {
     const { i18n } = useTranslation();
     const { data } = useQuery({
         // Disabled without a location; the placeholder key is never fetched.
-        ...shopPlacesQueryOptions(
+        ...locationPlacesQueryOptions(
             i18n.language,
-            location ?? ({ country: "", roles: [] } as unknown as PublicListingSourceLocation),
+            location ?? ({ country: "" } as unknown as PlaceLocation),
         ),
         enabled: location !== undefined,
     });

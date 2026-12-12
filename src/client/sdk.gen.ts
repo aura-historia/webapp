@@ -1482,8 +1482,9 @@ export const adminSearchListingSources = <ThrowOnError extends boolean = false>(
  * provider uniqueness, presentation, and referral validation remain service-owned.
  * The ListingSource and a `NEW` operator Party each get a slug generated once from their own
  * canonical name, such as `antiques-and-more`; when that slug is already taken, the first free
- * of `antiques-and-more-2`, `antiques-and-more-3`, and so on is used. Slugs never change on
- * rename.
+ * of `antiques-and-more-2`, `antiques-and-more-3`, and so on is used. A ListingSource never
+ * gets the slug `in`, which the webapp's provider directory uses (`in-2` instead). Slugs never
+ * change on rename.
  * A WooCommerce ingestion configuration carries its required `webhookSecret` as a write-only
  * member; it is never returned or logged.
  *
@@ -2480,8 +2481,9 @@ export const submitContentNotice = <ThrowOnError extends boolean = false>(option
  *
  * The body is limited to 8 KiB. Every result is `Cache-Control: no-store`. Empty 204 means the request was
  * handled, including when rate suppression applies. It does not reveal account or pending-challenge state,
- * confirm a subscription, or mean that email was delivered or Loops was called. Loops synchronization occurs
- * asynchronously after confirmation.
+ * confirm a subscription, or mean that email was delivered or Loops was called. The confirmation email is
+ * queued with the request and sent afterwards, so email provider failures never change the response. Loops
+ * synchronization occurs asynchronously after confirmation.
  *
  */
 export const putNewsletterSubscription = <ThrowOnError extends boolean = false>(options: Options<PutNewsletterSubscriptionData2, ThrowOnError>): RequestResult<PutNewsletterSubscriptionResponses, PutNewsletterSubscriptionErrors, ThrowOnError> => (options.client ?? client).put<PutNewsletterSubscriptionResponses, PutNewsletterSubscriptionErrors, ThrowOnError>({
@@ -3875,7 +3877,8 @@ export const adminMarkPartnershipApplicationInReview = <ThrowOnError extends boo
  * ListingSource access, updates the application, and creates the applicant notification.
  * A Party and ListingSource created by approval each get a slug generated from their own name,
  * such as `antiques-and-more`; when that slug is already taken, the first free of
- * `antiques-and-more-2`, `antiques-and-more-3`, and so on is used.
+ * `antiques-and-more-2`, `antiques-and-more-3`, and so on is used. A ListingSource never gets
+ * the slug `in` (`in-2` instead).
  * Rejection preserves the existing application and notification semantics. Responses always
  * use `Cache-Control: no-store`.
  *

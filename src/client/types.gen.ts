@@ -1243,6 +1243,10 @@ export type ProductListingDetailsData = {
   contentPolicy?: ContentPolicyData;
   auction?: AuctionSummaryData;
   lot?: ProductListingLotData;
+  /**
+   * Where the provider advertises the listing's inventory: the same advertised-inventory geography, selected by the backend, that geographic search summaries return, with the same `locationId`, `basis`, `referenceRelease`, `country` and `subdivision`. It never carries `point`, `precision` or `distanceKm`. Omitted when the listing has none, or when only coordinates locate its inventory, so neither `country` nor `subdivision` is known.
+   */
+  geography?: ListingGeographyData;
   created: string;
   /**
    * Time of the last committed change to listing-owned state, including enrichment (translations, embedding, geography, shipping summary, content assessment and delivery evidence). Strictly increasing per listing, with each new value at millisecond precision; FX changes and response-time composition do not advance it.
@@ -1286,6 +1290,10 @@ export type ProductListingCollectionDetailsData = {
   contentPolicy?: ContentPolicyData;
   auction?: AuctionSummaryData;
   lot?: ProductListingLotData;
+  /**
+   * Where the provider advertises the listing's inventory: the same advertised-inventory geography, selected by the backend, that geographic search summaries return, with the same `locationId`, `basis`, `referenceRelease`, `country` and `subdivision`. It never carries `point`, `precision` or `distanceKm`. Omitted when the listing has none, or when only coordinates locate its inventory, so neither `country` nor `subdivision` is known.
+   */
+  geography?: ListingGeographyData;
   created: string;
   /**
    * Time of the last committed change to listing-owned state, including enrichment (translations, embedding, geography, shipping summary, content assessment and delivery evidence). Strictly increasing per listing, with each new value at millisecond precision; FX changes and response-time composition do not advance it.
@@ -3164,7 +3172,7 @@ export type AdminUserSummaryData = {
    */
   userId: string;
   /**
-   * User's email address.
+   * User's email address in the ASCII form email is sent to: an international domain in its punycode form, such as `ada@xn--mller-kva.example`.
    */
   email: string;
   /**
@@ -3192,7 +3200,7 @@ export type OwnUserAccountData = {
    */
   userId: string;
   /**
-   * User's email address.
+   * User's email address in the ASCII form email is sent to: an international domain in its punycode form, such as `ada@xn--mller-kva.example`.
    */
   email: string;
   firstName?: string;
@@ -6456,6 +6464,10 @@ export type SourceLocationDefaultEvidence = {
    */
   reference: string;
   scope: 'ASSOCIATED_BUSINESS' | 'ADVERTISED_INVENTORY';
+  /**
+   * ADVERTISED_INVENTORY only; rejected for ASSOCIATED_BUSINESS. SITE (the default when omitted) places the stock at the selected site. SUBDIVISION or COUNTRY asserts only that the stock is within that site's subdivision or country, for a dealer with stock at several sites there; listing geography then carries no point. Responses state it for every inventory assertion.
+   */
+  granularity?: 'SITE' | 'SUBDIVISION' | 'COUNTRY';
 };
 
 export type SourceLocationDefaultAssignment = {
@@ -6768,6 +6780,9 @@ export type PartyLocationManagersPage = {
 
 export type PartyLocationManagerData = {
   userId: string;
+  /**
+   * The manager's account email, in the form `OwnUserAccountData.email` describes.
+   */
   email: string;
   firstName?: string;
   lastName?: string;
@@ -6873,7 +6888,7 @@ export type GeographicSearchData = {
 };
 
 /**
- * Public advertised-inventory geography selected by the backend. Distance is to recorded evidence, not verified object position or journey distance. Display is rounded to 0.1 km for premises, 1 km for street and 10 km for locality/representative evidence.
+ * Public advertised-inventory geography selected by the backend. Distance is to recorded evidence, not verified object position or journey distance. Display is rounded to 0.1 km for premises, 1 km for street and 10 km for locality/representative evidence. When the source asserts inventory only at subdivision or country level, point and precision are absent (and subdivision too at country level), and locationId names the source's selected site rather than the object's site.
  */
 export type ListingGeographyData = {
   locationId: string;
@@ -7059,7 +7074,7 @@ export type OwnUserAccountDataWritable = {
    */
   userId: string;
   /**
-   * User's email address.
+   * User's email address in the ASCII form email is sent to: an international domain in its punycode form, such as `ada@xn--mller-kva.example`.
    */
   email: string;
   firstName?: string;
@@ -12227,7 +12242,11 @@ export type PutNewsletterSubscriptionData2 = {
 
 export type PutNewsletterSubscriptionErrors = {
   /**
-   * Missing, malformed, oversized, or invalid request body.
+   * Missing, malformed, oversized, or invalid request body, or an `email` the confirmation email cannot be
+   * sent to, with source field `email`: the email provider needs a bare address without display text or
+   * spaces and with only ASCII characters before the `@`. An international domain is accepted; the email is
+   * sent to, and the subscription requested for, its punycode form.
+   *
    */
   400: ApiError;
   /**
@@ -12235,11 +12254,11 @@ export type PutNewsletterSubscriptionErrors = {
    */
   401: ApiError;
   /**
-   * Internal/configuration failure, including a permanent definite SES rejection.
+   * Internal failure, such as invalid persisted newsletter state.
    */
   500: ApiError;
   /**
-   * Newsletter persistence, confirmation-template retrieval, or SES is temporarily unavailable, SES throttling was rejected, or SES acceptance is ambiguous.
+   * Newsletter persistence is temporarily unavailable.
    */
   503: ApiError;
 };

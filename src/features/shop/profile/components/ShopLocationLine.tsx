@@ -1,7 +1,7 @@
 import { MapPin } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { PlaceLink } from "@/components/common/PlaceLink.tsx";
-import type { ShopPlaces } from "@/features/shop/profile/lib/shopLocation.ts";
+import type { LocationPlaces } from "@/features/geography/lib/locationPlaces.ts";
 import { cn } from "@/lib/utils.ts";
 
 /** The header's underlined ink links ("Apply as a partner"), oxblood on hover. */
@@ -11,7 +11,7 @@ const PLACE_LINK_CLASS = cn(
 );
 
 type ShopLocationLineProps = {
-    readonly places: ShopPlaces;
+    readonly places: LocationPlaces;
     readonly className?: string;
 };
 

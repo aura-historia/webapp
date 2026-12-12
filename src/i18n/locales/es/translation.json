@@ -1310,6 +1310,10 @@
       "disclosure": {
         "converted": "Los precios de envío en {{currency}} se han convertido con tipos de cambio del {{date}}."
       }
+    },
+    "providerLocation": {
+      "label": "Ubicación:",
+      "place": "{{region}}, {{country}}"
     }
   },
   "listingAvailability": {

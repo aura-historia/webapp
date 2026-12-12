@@ -20,6 +20,7 @@ import { ContentNoticeReportLink } from "@/features/content-notice/components/Co
 import { contentNoticeSearchForListing } from "@/features/content-notice/lib/contentNoticeSearch.ts";
 import { useWatchlistNotificationMutation } from "@/features/watchlist/api/useWatchlistNotificationMutation.ts";
 import { ListingShippingRows } from "@/features/product/shipping/components/ListingShippingRows.tsx";
+import { ListingProviderLocation } from "@/features/product/detail/components/ListingProviderLocation.tsx";
 import type { ShippingViewer } from "@/features/product/shipping/hooks/useShippingViewer.ts";
 import { cn } from "@/lib/utils.ts";
 import { ToggleBellIcon } from "@/components/common/ToggleBellIcon.tsx";
@@ -135,6 +136,7 @@ export function ProductInfo({
                         >
                             {product.source.name}
                         </Link>
+                        <ListingProviderLocation geography={product.geography} />
                         {product.source.partner && <PartnerBadge size="md" />}
                     </div>
                     <ProductTitle

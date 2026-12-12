@@ -6308,8 +6308,9 @@ paths:
         provider uniqueness, presentation, and referral validation remain service-owned.
         The ListingSource and a `NEW` operator Party each get a slug generated once from their own
         canonical name, such as `antiques-and-more`; when that slug is already taken, the first free
-        of `antiques-and-more-2`, `antiques-and-more-3`, and so on is used. Slugs never change on
-        rename.
+        of `antiques-and-more-2`, `antiques-and-more-3`, and so on is used. A ListingSource never
+        gets the slug `in`, which the webapp's provider directory uses (`in-2` instead). Slugs never
+        change on rename.
         A WooCommerce ingestion configuration carries its required `webhookSecret` as a write-only
         member; it is never returned or logged.
       operationId: adminCreateListingSource
@@ -11165,8 +11166,9 @@ paths:
 
         The body is limited to 8 KiB. Every result is `Cache-Control: no-store`. Empty 204 means the request was
         handled, including when rate suppression applies. It does not reveal account or pending-challenge state,
-        confirm a subscription, or mean that email was delivered or Loops was called. Loops synchronization occurs
-        asynchronously after confirmation.
+        confirm a subscription, or mean that email was delivered or Loops was called. The confirmation email is
+        queued with the request and sent afterwards, so email provider failures never change the response. Loops
+        synchronization occurs asynchronously after confirmation.
       operationId: putNewsletterSubscription
       tags:
         - Newsletter
@@ -11203,7 +11205,11 @@ paths:
                 type: string
               example: no-store
         "400":
-          description: Missing, malformed, oversized, or invalid request body.
+          description: |
+            Missing, malformed, oversized, or invalid request body, or an `email` the confirmation email cannot be
+            sent to, with source field `email`: the email provider needs a bare address without display text or
+            spaces and with only ASCII characters before the `@`. An international domain is accepted; the email is
+            sent to, and the subscription requested for, its punycode form.
           headers:
             Cache-Control:
               description: Shared caching is disabled for the response.
@@ -11227,6 +11233,15 @@ paths:
                     status: 400
                     title: Bad Request
                     error: BAD_BODY_VALUE
+                undeliverable_email:
+                  summary: Email address the confirmation email cannot be sent to
+                  value:
+                    status: 400
+                    title: Bad Request
+                    error: BAD_BODY_VALUE
+                    source:
+                      field: email
+                      type: BODY
         "401":
           description: A supplied bearer credential is invalid.
           headers:
@@ -11244,7 +11259,7 @@ paths:
                 title: Unauthorized
                 error: INVALID_CREDENTIALS
         "503":
-          description: Newsletter persistence, confirmation-template retrieval, or SES is temporarily unavailable, SES throttling was rejected, or SES acceptance is ambiguous.
+          description: Newsletter persistence is temporarily unavailable.
           headers:
             Cache-Control:
               description: Shared caching is disabled for the response.
@@ -11260,7 +11275,7 @@ paths:
                 title: Service Unavailable
                 error: NEWSLETTER_TEMPORARILY_UNAVAILABLE
         "500":
-          description: Internal/configuration failure, including a permanent definite SES rejection.
+          description: Internal failure, such as invalid persisted newsletter state.
           headers:
             Cache-Control:
               description: Shared caching is disabled for the response.
@@ -16840,7 +16855,8 @@ paths:
         ListingSource access, updates the application, and creates the applicant notification.
         A Party and ListingSource created by approval each get a slug generated from their own name,
         such as `antiques-and-more`; when that slug is already taken, the first free of
-        `antiques-and-more-2`, `antiques-and-more-3`, and so on is used.
+        `antiques-and-more-2`, `antiques-and-more-3`, and so on is used. A ListingSource never gets
+        the slug `in` (`in-2` instead).
         Rejection preserves the existing application and notification semantics. Responses always
         use `Cache-Control: no-store`.
       operationId: adminDecidePartnershipApplication
@@ -23700,6 +23716,20 @@ components:
         lot:
           $ref: '#/components/schemas/ProductListingLotData'
           description: Listing-owned lot facts. Omitted when the listing has no lot facts.
+        geography:
+          description: >-
+            Where the provider advertises the listing's inventory: the same advertised-inventory
+            geography, selected by the backend, that geographic search summaries return, with the
+            same `locationId`, `basis`, `referenceRelease`, `country` and `subdivision`. It never
+            carries `point`, `precision` or `distanceKm`. Omitted when the listing has none, or when
+            only coordinates locate its inventory, so neither `country` nor `subdivision` is known.
+          allOf: [{$ref: '#/components/schemas/ListingGeographyData'}]
+          example:
+            locationId: ploc_01kcd2r7hsfvbs4t2y3kz6m8qa
+            basis: SOURCE_DEFAULT_DERIVED
+            referenceRelease: iso-codes-4.20.1
+            country: DE
+            subdivision: DE-BY
         created:
           type: string
           format: date-time
@@ -23782,6 +23812,20 @@ components:
         lot:
           $ref: '#/components/schemas/ProductListingLotData'
           description: Listing-owned lot facts. Omitted when the listing has no lot facts.
+        geography:
+          description: >-
+            Where the provider advertises the listing's inventory: the same advertised-inventory
+            geography, selected by the backend, that geographic search summaries return, with the
+            same `locationId`, `basis`, `referenceRelease`, `country` and `subdivision`. It never
+            carries `point`, `precision` or `distanceKm`. Omitted when the listing has none, or when
+            only coordinates locate its inventory, so neither `country` nor `subdivision` is known.
+          allOf: [{$ref: '#/components/schemas/ListingGeographyData'}]
+          example:
+            locationId: ploc_01kcd2r7hsfvbs4t2y3kz6m8qa
+            basis: SOURCE_DEFAULT_DERIVED
+            referenceRelease: iso-codes-4.20.1
+            country: DE
+            subdivision: DE-BY
         created:
           type: string
           format: date-time
@@ -26707,7 +26751,9 @@ components:
         email:
           type: string
           format: email
-          description: User's email address.
+          description: >-
+            User's email address in the ASCII form email is sent to: an international domain in its
+            punycode form, such as `ada@xn--mller-kva.example`.
         firstName:
           type: string
           maxLength: 64
@@ -26741,7 +26787,9 @@ components:
         email:
           type: string
           format: email
-          description: User's email address.
+          description: >-
+            User's email address in the ASCII form email is sent to: an international domain in its
+            punycode form, such as `ada@xn--mller-kva.example`.
         firstName:
           type: string
           maxLength: 64
@@ -31379,6 +31427,17 @@ components:
           enum:
           - ASSOCIATED_BUSINESS
           - ADVERTISED_INVENTORY
+        granularity:
+          type: string
+          enum:
+          - SITE
+          - SUBDIVISION
+          - COUNTRY
+          description: ADVERTISED_INVENTORY only; rejected for ASSOCIATED_BUSINESS. SITE (the
+            default when omitted) places the stock at the selected site. SUBDIVISION or COUNTRY
+            asserts only that the stock is within that site's subdivision or country, for a
+            dealer with stock at several sites there; listing geography then carries no point.
+            Responses state it for every inventory assertion.
     SourceLocationDefaultAssignment:
       type: object
       additionalProperties: false
@@ -32011,6 +32070,7 @@ components:
         email:
           type: string
           format: email
+          description: The manager's account email, in the form `OwnUserAccountData.email` describes.
         firstName:
           type: string
           maxLength: 64
@@ -32196,6 +32256,9 @@ components:
         Public advertised-inventory geography selected by the backend. Distance is to recorded
         evidence, not verified object position or journey distance. Display is rounded to
         0.1 km for premises, 1 km for street and 10 km for locality/representative evidence.
+        When the source asserts inventory only at subdivision or country level, point and
+        precision are absent (and subdivision too at country level), and locationId names the
+        source's selected site rather than the object's site.
       properties:
         locationId: {type: string}
         basis: {type: string, enum: [SOURCE_DEFAULT_DERIVED]}
