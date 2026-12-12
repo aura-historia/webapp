@@ -34,7 +34,9 @@ export function SectionNavLayout({
 }) {
     return (
         <div className="bg-surface text-ink">
-            <div className="sticky top-15 z-40 sm:top-16 lg:hidden">{menu}</div>
+            <div data-sticky-bar className="sticky top-15 z-40 sm:top-16 lg:hidden">
+                {menu}
+            </div>
             <div
                 className={cn(
                     PAGE_COLUMN_CLASS,

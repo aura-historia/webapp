@@ -187,6 +187,38 @@ describe("listingUserStateCache", () => {
         expect(second.userState.searchFilter).toEqual({ matched: false });
     });
 
+    it("keeps a match's captured shipping valuation through feedback", () => {
+        const captured = {
+            interpretation: "WHOLE_COUNTRY_PER_ITEM_FX_V1" as const,
+            fxRateId: "fx-old",
+            capturedAt: new Date("2026-03-03T14:20:00Z"),
+            maximumPerItem: { amount: 4000, currency: "EUR" as const },
+        };
+        const state = userState({ filterId: "filter-1" });
+        const searchFilter = { ...state.searchFilter, shippingMatchValuation: captured };
+        queryClient.setQueryData(listKey, [
+            listing("listing-1", { ...state, searchFilter }),
+            listing("listing-2", userState({ filterId: "filter-1" })),
+        ]);
+
+        // The response's copy never replaces a cached one; it only fills in a missing one.
+        patchListingUserState(
+            queryClient,
+            "allListings",
+            withSearchFilterMatchFeedback("filter-1", false, { ...captured, fxRateId: "fx-new" }),
+        );
+
+        const [first, second] =
+            queryClient.getQueryData<{ userState: { searchFilter: object } }[]>(listKey) ?? [];
+        expect(first.userState.searchFilter).toMatchObject({
+            matchFeedback: false,
+            shippingMatchValuation: captured,
+        });
+        expect(second.userState.searchFilter).toMatchObject({
+            shippingMatchValuation: { fxRateId: "fx-new" },
+        });
+    });
+
     it("removes a listing only from the given queries", () => {
         removeListingFromQueries(queryClient, pagesKey, "listing-1");
 

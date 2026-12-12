@@ -137,6 +137,7 @@ function MainSlide({
                 alt={t("product.gallery.imageAlt", { title, index: index + 1 })}
                 loading={index === 0 ? "eager" : "lazy"}
                 decoding="async"
+                ref={state.imageRef}
                 onError={state.onError}
                 // The whole object stays visible; the image ground pads the frame around it.
                 className="size-full object-contain"
@@ -177,6 +178,7 @@ const Thumbnail = memo(function Thumbnail({
                 alt=""
                 loading="lazy"
                 decoding="async"
+                ref={state.imageRef}
                 onError={state.onError}
                 className="size-full object-cover"
             />
@@ -206,6 +208,53 @@ const Thumbnail = memo(function Thumbnail({
         </button>
     );
 });
+
+/** The last grid tile when there are more images: a dimmed photo under "+N" that opens the lightbox. */
+function OverflowTile({
+    image,
+    hiddenCount,
+    totalCount,
+    showSensitiveContent,
+    onOpen,
+}: {
+    readonly image: ProductImage;
+    readonly hiddenCount: number;
+    readonly totalCount: number;
+    readonly showSensitiveContent: boolean;
+    readonly onOpen: () => void;
+}) {
+    const { t } = useTranslation();
+    const state = useListingImage(image, showSensitiveContent);
+    return (
+        <button
+            type="button"
+            aria-label={t("product.gallery.showAll", { count: totalCount })}
+            onClick={onOpen}
+            className={cn(
+                "relative aspect-square cursor-pointer overflow-hidden rounded-md bg-image-ground",
+                "focus-ring",
+            )}
+        >
+            {state.status === "ready" && (
+                <img
+                    src={state.src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    ref={state.imageRef}
+                    onError={state.onError}
+                    className="size-full object-cover"
+                />
+            )}
+            <span
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-center bg-[rgba(23,13,14,0.62)] font-serif text-question text-[#F4EEE3]"
+            >
+                +{hiddenCount}
+            </span>
+        </button>
+    );
+}
 
 interface ProductImageGalleryProps {
     readonly images: readonly ProductImage[];
@@ -478,35 +527,14 @@ export function ProductImageGallery({
                         >
                             {gridThumbnails.map((img, idx) =>
                                 overflowing && idx === lastTileIndex ? (
-                                    <button
+                                    <OverflowTile
                                         key={imageKey(img, idx)}
-                                        type="button"
-                                        aria-label={t("product.gallery.showAll", {
-                                            count: images.length,
-                                        })}
-                                        onClick={() => openLightboxAt(overflowTarget)}
-                                        className={cn(
-                                            "relative aspect-square cursor-pointer overflow-hidden rounded-md bg-image-ground",
-                                            "focus-ring",
-                                        )}
-                                    >
-                                        {img.url?.href &&
-                                            !isRestrictedImage(img, showSensitiveContent) && (
-                                                <img
-                                                    src={img.url.href}
-                                                    alt=""
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                    className="size-full object-cover"
-                                                />
-                                            )}
-                                        <span
-                                            aria-hidden="true"
-                                            className="absolute inset-0 flex items-center justify-center bg-[rgba(23,13,14,0.62)] font-serif text-question text-[#F4EEE3]"
-                                        >
-                                            +{images.length - lastTileIndex}
-                                        </span>
-                                    </button>
+                                        image={img}
+                                        hiddenCount={images.length - lastTileIndex}
+                                        totalCount={images.length}
+                                        showSensitiveContent={showSensitiveContent}
+                                        onOpen={() => openLightboxAt(overflowTarget)}
+                                    />
                                 ) : (
                                     <Thumbnail
                                         key={imageKey(img, idx)}

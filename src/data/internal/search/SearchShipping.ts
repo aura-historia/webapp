@@ -1,11 +1,13 @@
 import { type Currency, isCurrency } from "@/data/internal/common/Currency.ts";
 import {
+    type CountryCode,
     GEOGRAPHIC_REFERENCE_RELEASE,
     parseCountryCode,
 } from "@/data/internal/geography/GeographicCodes.ts";
 import { currencyMinorUnitDigits } from "@/data/internal/price/Price.ts";
 import {
     type ShippingSearch,
+    type ShippingSearchMaximum,
     validateShippingSearch,
 } from "@/data/internal/shipping/ShippingSearch.ts";
 
@@ -144,5 +146,47 @@ export function withoutShippingPickup(
 ): ShippingSearch | undefined {
     if (!shipping?.country) return undefined;
     const { collectionOffered: _collectionOffered, ...rest } = shipping;
+    return rest;
+}
+
+/**
+ * The predicate after the delivery controls changed, or `undefined` when it selects nothing. What
+ * the controls do not offer stays as it was: a maximum saved to compare one source currency keeps
+ * that interpretation, a stored service stays while there is a country, and an unchanged country
+ * keeps its reference release. A new maximum compares any currency after conversion.
+ */
+export function editShippingSearch(
+    previous: ShippingSearch | undefined,
+    parts: {
+        readonly country: CountryCode | undefined;
+        readonly maximumPerItem: ShippingSearchMaximum | undefined;
+        readonly pickup: boolean;
+    },
+): ShippingSearch | undefined {
+    const offer = parts.country !== undefined;
+    const maximum = offer ? parts.maximumPerItem : undefined;
+    const keepsSourceCurrency =
+        previous?.maximumPerItem !== undefined &&
+        previous.interpretation === "WHOLE_COUNTRY_PER_ITEM_V1";
+    let interpretation: ShippingSearch["interpretation"] = "WHOLE_COUNTRY_PER_ITEM_V1";
+    if (maximum && !keepsSourceCurrency) interpretation = "WHOLE_COUNTRY_PER_ITEM_FX_V1";
+    const service = offer ? previous?.service : undefined;
+    const search: ShippingSearch = {
+        ...(offer ? { country: parts.country } : {}),
+        referenceRelease:
+            previous && previous.country === parts.country
+                ? previous.referenceRelease
+                : GEOGRAPHIC_REFERENCE_RELEASE,
+        interpretation,
+        ...(service === undefined ? {} : { service }),
+        ...(maximum ? { maximumPerItem: maximum } : {}),
+        ...(parts.pickup ? { collectionOffered: true as const } : {}),
+    };
+    return validateShippingSearch(search) === undefined ? search : undefined;
+}
+
+/** Drops a stored service and keeps the rest of the predicate. */
+export function withoutShippingService(search: ShippingSearch): ShippingSearch {
+    const { service: _service, ...rest } = search;
     return rest;
 }

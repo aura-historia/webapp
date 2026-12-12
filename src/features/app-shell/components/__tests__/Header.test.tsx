@@ -110,6 +110,16 @@ describe("Header", () => {
             expect(screen.getByRole("banner")).toHaveClass("sticky", "lg:relative");
         });
 
+        it("marks itself as a sticky bar that scrolls away from lg up", async () => {
+            setupViewer();
+            await renderHeader("/");
+
+            // `src/styles.css` drops the page's scroll padding while focus is in a sticky bar (#1504).
+            const banner = screen.getByRole("banner");
+            expect(banner).toHaveAttribute("data-sticky-bar");
+            expect(banner).toHaveAttribute("data-scrolls-away-from", "lg");
+        });
+
         it("lies transparently over the ink hero", async () => {
             setupViewer();
             await renderHeader("/");
@@ -126,6 +136,8 @@ describe("Header", () => {
             await renderHeader("/search");
 
             expect(screen.getByRole("banner")).toHaveClass("sticky");
+            // Typing in its search must not scroll the page (#1504): see `data-sticky-bar` in `src/styles.css`.
+            expect(screen.getByRole("banner")).toHaveAttribute("data-sticky-bar");
             expect(within(desktopNavigation()).getByRole("search")).toBeInTheDocument();
             expect(
                 within(desktopNavigation()).getByPlaceholderText(

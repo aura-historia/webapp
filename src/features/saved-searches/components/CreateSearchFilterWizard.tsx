@@ -35,7 +35,11 @@ import { ProductStateFilter } from "@/features/search/products/components/filter
 import { useCreateUserSearchFilter } from "@/features/saved-searches/api/useCreateUserSearchFilter.ts";
 import { useUpdateUserSearchFilter } from "@/features/saved-searches/api/useUpdateUserSearchFilter.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import type { UserSearchFilter } from "@/data/internal/search-filter/UserSearchFilter.ts";
+import type {
+    UserSearchFilter,
+    UserSearchFilterCreateData,
+    UserSearchFilterPatchData,
+} from "@/data/internal/search-filter/UserSearchFilter.ts";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { SearchFilterWizardConfirmStep } from "@/features/saved-searches/components/SearchFilterWizardConfirmStep.tsx";
@@ -54,6 +58,7 @@ import {
     type GeographyChange,
     resolveGeographyChange,
     type SavedSearchLocation,
+    type StoredGeography,
     toSavedSearchLocation,
 } from "@/features/saved-searches/lib/savedSearchLocation.ts";
 import {
@@ -63,6 +68,24 @@ import {
 import { FIELD_LABEL_CLASS, inputVariants } from "@/components/ui/field.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { isImeConfirm } from "@/lib/ui/imeComposition.ts";
+import { withoutShippingOffer } from "@/data/internal/search/SearchShipping.ts";
+import type { ShippingSearch } from "@/data/internal/shipping/ShippingSearch.ts";
+import { UNSUPPORTED_SHIPPING_SEARCH } from "@/data/internal/shipping/ShippingSearch.ts";
+import { SearchFilterShippingSection } from "@/features/saved-searches/components/SearchFilterShippingSection.tsx";
+import {
+    effectiveShipping,
+    initialShippingValue,
+    isShippingDestinationRejection,
+    resolveShippingChange,
+    type SavedSearchWizardMode,
+    type ShippingChange,
+    type ShippingDestinationChoice,
+    type StoredShipping,
+    shippingDestinationChoices,
+} from "@/features/saved-searches/lib/savedSearchShipping.ts";
+import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
+import { useUserAddressList } from "@/features/account-management/hooks/useUserAddresses.ts";
+import { useBrowsingDestination } from "@/features/account-management/hooks/useBrowsingDestination.ts";
 
 const createNameSchema = (t: (key: string) => string) =>
     z.object({
@@ -96,13 +119,16 @@ type FilterStep = {
     readonly restricted?: boolean;
     /** The Location step, which keeps its own state outside the filter form. */
     readonly location?: boolean;
+    /** The Delivery & pick-up step, which keeps its own state outside the filter form. */
+    readonly shipping?: boolean;
     readonly content: (disabled: boolean, currency: Currency) => ReactNode;
 };
 
 /**
- * Filter steps for the wizard (steps 2–5).
+ * Filter steps for the wizard (steps 2–6).
  * `restricted: true` marks steps that require a paid plan; the backend rejects a FREE filter
- * that saves them (the Location step saves the `geography` criterion).
+ * that saves them (the Location step saves the `geography` criterion, the Delivery & pick-up step
+ * the `shipping` criterion).
  * `content` receives `disabled`: on FREE the step and its filter groups stay open and readable,
  * while the filter controls themselves are grayed out and cannot be used.
  */
@@ -122,6 +148,13 @@ const FILTER_STEPS: FilterStep[] = [
         desc: "searchFilter.wizard.step.locationDescription",
         restricted: true,
         location: true,
+        content: () => null,
+    },
+    {
+        label: "searchFilter.wizard.step.shipping",
+        desc: "searchFilter.wizard.step.shippingDescription",
+        restricted: true,
+        shipping: true,
         content: () => null,
     },
     {
@@ -148,6 +181,8 @@ const FILTER_STEPS: FilterStep[] = [
 const TOTAL_STEPS = FILTER_STEPS.length + 2;
 /** The wizard step that sets the location. */
 const LOCATION_STEP = FILTER_STEPS.findIndex((filterStep) => filterStep.location) + 2;
+/** The wizard step that sets delivery and pick-up. */
+const SHIPPING_STEP = FILTER_STEPS.findIndex((filterStep) => filterStep.shipping) + 2;
 
 /** The search-page location `useSearchOrigin` resolves; a stored point needs no resolving. */
 function originLocation(location: SavedSearchLocation | undefined): SearchLocation | undefined {
@@ -179,6 +214,60 @@ function storedOriginPoint(geography: GeographicSearch | UnsupportedGeography | 
     return stored?.kind === "DISTANCE" && stored.near.kind === "SAVED"
         ? stored.near.point
         : undefined;
+}
+
+/**
+ * The location and delivery members of an edit: omitted to keep what is stored, `null` to clear
+ * it, a value to replace it, with the acceptance of a chosen account destination.
+ */
+function patchLocationFields(
+    geography: GeographyChange,
+    shipping: ShippingChange,
+): Pick<UserSearchFilterPatchData, "geography" | "shipping" | "acceptShippingDestination"> {
+    return {
+        ...(geography.kind === "set" ? { geography: geography.geography } : {}),
+        ...(shipping.kind === "set" ? { shipping: shipping.shipping } : {}),
+        ...(shipping.kind === "set" && shipping.acceptance
+            ? { acceptShippingDestination: shipping.acceptance }
+            : {}),
+    };
+}
+
+/** The location and delivery members of a new filter: values only, never a clearing `null`. */
+function createLocationFields(
+    geography: GeographyChange,
+    shipping: ShippingChange,
+): Pick<UserSearchFilterCreateData, "geography" | "shipping" | "acceptShippingDestination"> {
+    const shippingValue = shipping.kind === "set" ? shipping.shipping : null;
+    return {
+        ...(geography.kind === "set" && geography.geography
+            ? { geography: geography.geography }
+            : {}),
+        ...(shippingValue ? { shipping: shippingValue } : {}),
+        ...(shippingValue && shipping.kind === "set" && shipping.acceptance
+            ? { acceptShippingDestination: shipping.acceptance }
+            : {}),
+    };
+}
+
+/** What the confirm step's preview sends for the location the filter will hold. */
+function toPreviewGeography(
+    change: GeographyChange,
+    afterSave: StoredGeography | undefined,
+    originKey: string | undefined,
+    filterId: string | undefined,
+): PreviewGeography | "waiting" | "unsupported" | undefined {
+    if (change.kind === "blocked") return "waiting";
+    if (afterSave === UNSUPPORTED_GEOGRAPHY) return "unsupported";
+    if (!afterSave) return undefined;
+    return { geography: afterSave, key: previewGeographyKey(afterSave, originKey, filterId) };
+}
+
+/** What the confirm step's preview sends for the delivery predicate the filter will hold. */
+function toPreviewShipping(
+    afterSave: StoredShipping | undefined,
+): ShippingSearch | "unsupported" | undefined {
+    return afterSave === UNSUPPORTED_SHIPPING_SEARCH ? "unsupported" : afterSave;
 }
 
 const HINT_CLASS = "text-meta text-ink-muted";
@@ -284,7 +373,7 @@ function LockedStepNotice() {
 type Props = {
     readonly open: boolean;
     readonly onOpenChange: (open: boolean) => void;
-    readonly mode: "create" | "edit" | "duplicate";
+    readonly mode: SavedSearchWizardMode;
     readonly filter?: UserSearchFilter;
     /**
      * Name and search terms a new filter starts with (create only), e.g. from the registration
@@ -320,6 +409,12 @@ export function CreateSearchFilterWizard({
     const [location, setLocation] = useState<SavedSearchLocation | undefined>();
     const [locationTouched, setLocationTouched] = useState(false);
     const origin: SearchOrigin = useSearchOrigin(originLocation(location));
+    const [shipping, setShipping] = useState<ShippingSearch | undefined>();
+    const [shippingDestination, setShippingDestination] = useState<
+        ShippingDestinationChoice | undefined
+    >();
+    const [shippingTouched, setShippingTouched] = useState(false);
+    const [shippingProblem, setShippingProblem] = useState<string | undefined>();
 
     const { mutate: createFilter, isPending: isCreating } = useCreateUserSearchFilter();
     const { mutate: updateFilter, isPending: isUpdating } = useUpdateUserSearchFilter();
@@ -351,6 +446,10 @@ export function CreateSearchFilterWizard({
         setFilters(filter?.search ?? EMPTY_FILTERS);
         setLocation(mode === "create" ? undefined : toSavedSearchLocation(filter?.geography));
         setLocationTouched(false);
+        setShipping(initialShippingValue(filter?.shipping, mode));
+        setShippingDestination(undefined);
+        setShippingTouched(false);
+        setShippingProblem(undefined);
         setStep(initialStep);
         setDirection(1);
     }, [open, filter, mode, nameForm.reset, t, initialValues, initialStep]);
@@ -385,6 +484,50 @@ export function CreateSearchFilterWizard({
     const preparingLocation =
         geographyChange.kind === "blocked" && geographyChange.reason === "loading";
 
+    // The account's addresses and search location are offered as delivery countries. Only the
+    // country is saved, confirmed by the backend through `acceptShippingDestination`.
+    const { user } = useResolvedAuth();
+    const viewerKey = user?.userId ?? "";
+    const accountDestinations = open && Boolean(user) && !isFree;
+    const addressList = useUserAddressList(viewerKey, accountDestinations);
+    const browsingDestination = useBrowsingDestination(viewerKey, accountDestinations);
+    const searchLocationLabel = t("searchFilter.shipping.searchLocation");
+    const shippingDestinations = useMemo(
+        () =>
+            shippingDestinationChoices(
+                addressList.data?.pages.flatMap((page) => page.items) ?? [],
+                browsingDestination.data?.destination,
+                searchLocationLabel,
+            ),
+        [addressList.data, browsingDestination.data, searchLocationLabel],
+    );
+
+    const storedShipping = mode === "create" ? undefined : filter?.shipping;
+    // FREE cannot save delivery criteria, so its filters never send them (an edit keeps them).
+    const shippingChange = useMemo<ShippingChange>(
+        () =>
+            isFree
+                ? { kind: "keep" }
+                : resolveShippingChange({
+                      mode,
+                      stored: storedShipping,
+                      value: shipping,
+                      touched: shippingTouched,
+                      acceptance: shippingDestination?.acceptance,
+                  }),
+        [isFree, mode, storedShipping, shipping, shippingTouched, shippingDestination],
+    );
+
+    const changeShipping = useCallback(
+        (next: ShippingSearch | undefined, destination: ShippingDestinationChoice | undefined) => {
+            setShipping(next);
+            setShippingDestination(next?.country ? destination : undefined);
+            setShippingTouched(true);
+            setShippingProblem(undefined);
+        },
+        [],
+    );
+
     const changeLocation = useCallback((next: SavedSearchLocation | undefined) => {
         setLocation(next);
         setLocationTouched(true);
@@ -410,18 +553,39 @@ export function CreateSearchFilterWizard({
         }
     }, [step]);
 
+    /** Moves to a step, sliding in from the side it lies on. */
+    const showStep = useCallback(
+        (target: number) => {
+            setDirection(step > target ? -1 : 1);
+            setStep(target);
+        },
+        [step],
+    );
+
+    /**
+     * The backend refused the chosen address or search location. Its country is cleared with the
+     * maximum that belongs to it (pick-up stays), so the user picks the address again rather than
+     * saving a country nothing confirmed.
+     */
+    const rejectShippingDestination = useCallback(() => {
+        const message = t("searchFilter.shipping.destinationRejected");
+        setShipping((current) => withoutShippingOffer(current));
+        setShippingDestination(undefined);
+        setShippingProblem(message);
+        toast.error(message);
+        showStep(SHIPPING_STEP);
+    }, [t, showStep]);
+
     const handleSave = useCallback(() => {
         if (geographyChange.kind === "blocked") {
             // The chosen starting point cannot be used: show the Location step and its problem.
             if (geographyChange.reason === "unavailable") {
                 toast.error(t("searchFilter.location.needsStartingPoint"));
-                setDirection(step > LOCATION_STEP ? -1 : 1);
-                setStep(LOCATION_STEP);
+                showStep(LOCATION_STEP);
             }
             return;
         }
-        const geography =
-            geographyChange.kind === "set" ? { geography: geographyChange.geography } : {};
+        const sendsAcceptance = shippingChange.kind === "set" && !!shippingChange.acceptance;
         const { name: filterName, queryTerms, enhancedSearchDescription } = nameForm.getValues();
         const description = enhancedSearchDescription || undefined;
         const search: SearchFilterArguments = {
@@ -436,7 +600,13 @@ export function CreateSearchFilterWizard({
                 onOpenChange(false);
                 onSaved?.();
             },
-            onError: (e: Error) => toast.error(e.message),
+            onError: (e: Error) => {
+                if (sendsAcceptance && isShippingDestinationRejection(e)) {
+                    rejectShippingDestination();
+                    return;
+                }
+                toast.error(e.message);
+            },
         };
         if (mode === "edit" && filter) {
             updateFilter(
@@ -446,7 +616,7 @@ export function CreateSearchFilterWizard({
                         name: filterName,
                         enhancedSearchDescription: description ?? null,
                         search,
-                        ...geography,
+                        ...patchLocationFields(geographyChange, shippingChange),
                     },
                 },
                 callbacks,
@@ -457,7 +627,7 @@ export function CreateSearchFilterWizard({
                     name: filterName,
                     enhancedSearchDescription: description,
                     search,
-                    ...(geography.geography ? { geography: geography.geography } : {}),
+                    ...createLocationFields(geographyChange, shippingChange),
                     ...(mode === "create" && initialValues?.notifications !== undefined
                         ? { notifications: initialValues.notifications }
                         : {}),
@@ -467,7 +637,9 @@ export function CreateSearchFilterWizard({
         }
     }, [
         geographyChange,
-        step,
+        shippingChange,
+        showStep,
+        rejectShippingDestination,
         filter,
         createFilter,
         updateFilter,
@@ -539,15 +711,19 @@ export function CreateSearchFilterWizard({
         origin.status === "ready"
             ? origin
             : undefined;
-    const confirmLocation = { geography: afterSave, originLabel: newOrigin?.label };
-    let previewGeography: PreviewGeography | "waiting" | "unsupported" | undefined;
-    if (geographyChange.kind === "blocked") previewGeography = "waiting";
-    else if (afterSave === UNSUPPORTED_GEOGRAPHY) previewGeography = "unsupported";
-    else if (afterSave)
-        previewGeography = {
-            geography: afterSave,
-            key: previewGeographyKey(afterSave, newOrigin?.key, filter?.id),
-        };
+    const shippingAfterSave = effectiveShipping(shippingChange, storedShipping, mode);
+    const confirmLocation = {
+        geography: afterSave,
+        originLabel: newOrigin?.label,
+        shipping: shippingAfterSave,
+    };
+    const previewShipping = toPreviewShipping(shippingAfterSave);
+    const previewGeography = toPreviewGeography(
+        geographyChange,
+        afterSave,
+        newOrigin?.key,
+        filter?.id,
+    );
 
     /**
      * Returns the content for the current step:
@@ -717,6 +893,7 @@ export function CreateSearchFilterWizard({
                     onChangeStep={goTo}
                     location={confirmLocation}
                     preview={previewGeography}
+                    previewShipping={previewShipping}
                     filters={{
                         ...filters,
                         currency: filters.currency ?? preferences.currency,
@@ -736,6 +913,25 @@ export function CreateSearchFilterWizard({
                         onChange={changeLocation}
                         origin={origin}
                         savedPoint={storedOriginPoint(storedGeography)}
+                        disabled={disabled}
+                    />
+                </>
+            );
+        if (fs.shipping)
+            return (
+                <>
+                    {disabled && <LockedStepNotice />}
+                    <SearchFilterShippingSection
+                        value={shipping}
+                        unsupported={
+                            mode === "edit" &&
+                            !shippingTouched &&
+                            storedShipping === UNSUPPORTED_SHIPPING_SEARCH
+                        }
+                        destinations={shippingDestinations}
+                        destination={shippingDestination}
+                        onChange={changeShipping}
+                        problem={shippingProblem}
                         disabled={disabled}
                     />
                 </>
@@ -922,7 +1118,7 @@ export function CreateSearchFilterWizard({
                                 aria-valuemin={1}
                                 aria-valuemax={TOTAL_STEPS}
                                 aria-valuenow={step}
-                                className="grid grid-cols-6 gap-1"
+                                className="grid grid-cols-7 gap-1"
                             >
                                 {stepLabels.map((label, index) => (
                                     <span

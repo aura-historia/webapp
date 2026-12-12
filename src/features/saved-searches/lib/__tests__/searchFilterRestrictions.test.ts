@@ -1,4 +1,7 @@
-import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
+import {
+    type CountryCode,
+    GEOGRAPHIC_REFERENCE_RELEASE,
+} from "@/data/internal/geography/GeographicCodes.ts";
 import { describe, expect, it } from "vitest";
 import {
     canSaveLocationFilter,
@@ -135,5 +138,28 @@ describe("location", () => {
     it("is stripped for a free user and kept for pro", () => {
         expect(stripRestrictedFilters(argsWithLocation, "free")).not.toHaveProperty("location");
         expect(stripRestrictedFilters(argsWithLocation, "pro")).toBe(argsWithLocation);
+    });
+});
+
+describe("delivery & pick-up", () => {
+    const argsWithShipping: SearchFilterArguments = {
+        q: "",
+        shipping: {
+            referenceRelease: GEOGRAPHIC_REFERENCE_RELEASE,
+            interpretation: "WHOLE_COUNTRY_PER_ITEM_V1",
+            collectionOffered: true,
+        },
+    };
+
+    it("is listed as restricted for a free user, like the backend's shipping criterion", () => {
+        expect(getActiveRestrictedFilterLabels(argsWithShipping, "free")).toEqual([
+            "search.shipping.title",
+        ]);
+        expect(getActiveRestrictedFilterLabels(argsWithShipping, "pro")).toEqual([]);
+    });
+
+    it("is stripped for a free user and kept for pro", () => {
+        expect(stripRestrictedFilters(argsWithShipping, "free")).not.toHaveProperty("shipping");
+        expect(stripRestrictedFilters(argsWithShipping, "pro")).toBe(argsWithShipping);
     });
 });

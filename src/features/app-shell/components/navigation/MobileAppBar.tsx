@@ -14,7 +14,10 @@ interface MobileAppBarProps {
     readonly className?: string;
 }
 
-/** The phone search bar under the header: full-width search and the filter button. */
+/**
+ * The phone search bar under the header: full-width search and the filter button. Its page pins it
+ * below the header, so it is marked as a sticky bar (see `data-sticky-bar` in `src/styles.css`).
+ */
 export function MobileAppBar({
     filterCount = 0,
     filtersOpen = false,
@@ -26,6 +29,7 @@ export function MobileAppBar({
 
     return (
         <div
+            data-sticky-bar
             className={cn(
                 "flex items-center gap-2 bg-surface-bar px-3.5 py-2.5 shadow-[inset_0_-1px_0_var(--line-subtle)]",
                 className,

@@ -902,7 +902,7 @@
       "currencyLabel": "Valuta dell’importo massimo",
       "maximumHint": "Contano i prezzi in qualsiasi valuta, convertiti in {{currency}} al tasso di cambio del momento della ricerca.",
       "pickup": "Ritiro offerto",
-      "pickupHint": "Il fornitore indica che puoi ritirarlo di persona.",
+      "pickupHint": "Solo annunci da ritirare presso il fornitore.",
       "summaryPickup": "Ritiro",
       "validation": {
         "number": "Inserisci un importo, ad esempio 40.",
@@ -1200,13 +1200,12 @@
         "onRequest": "Consegna da voi su richiesta",
         "notToYou": "Nessuna consegna da voi",
         "notToYouCollection": "Nessuna consegna da voi · ritiro possibile",
-        "notDelivered": "Nessuna consegna",
-        "notDeliveredCollection": "Solo ritiro",
+        "noDelivery": "Nessuna consegna",
+        "noDeliveryCollection": "Solo ritiro",
         "collectionPossible": "Ritiro possibile",
-        "unclear": "Consegna da voi non chiara",
         "withPrice": "{{text}}, {{price}}",
         "notToYouCollectionOnRequest": "Nessuna consegna da voi · ritiro su richiesta",
-        "notDeliveredCollectionOnRequest": "Nessuna consegna · ritiro su richiesta",
+        "noDeliveryCollectionOnRequest": "Nessuna consegna · ritiro su richiesta",
         "collectionOnRequest": "Ritiro su richiesta",
         "short": {
           "deliveryPrice": "Spedizione {{price}}",
@@ -1214,7 +1213,6 @@
           "onRequest": "Su richiesta",
           "onRequestPrice": "Su richiesta {{price}}",
           "onRequestFree": "Su richiesta, gratuita",
-          "unclear": "Da chiarire",
           "from": "da {{amount}}"
         }
       },
@@ -1223,7 +1221,7 @@
         "delivery": "Consegna",
         "collection": "Ritiro",
         "details": "Dettagli",
-        "notDelivered": "Nessuna consegna",
+        "noDelivery": "Nessuna consegna",
         "to": "Verso {{place}}",
         "onRequestTo": "Verso {{place}}, su richiesta",
         "notTo": "Non verso {{place}}",
@@ -3243,7 +3241,9 @@
         "confirm": "Conferma",
         "confirmDescription": "Controlla il tuo filtro di ricerca prima di salvarlo.",
         "location": "Località",
-        "locationDescription": "Limita la ricerca a paesi e regioni, oppure a una distanza da un punto di partenza. Lascia «Ovunque» per cercare in tutte le località."
+        "locationDescription": "Limita la ricerca a paesi e regioni, oppure a una distanza da un punto di partenza. Lascia «Ovunque» per cercare in tutte le località.",
+        "shipping": "Consegna e ritiro",
+        "shippingDescription": "Solo annunci che consegnano in un paese, entro un importo massimo per oggetto, o che offrono il ritiro. Lascia «Qualsiasi paese» per includere tutti gli annunci."
       },
       "titleEdit": "Modifica filtro di ricerca",
       "titleDuplicate": "Duplica filtro di ricerca",
@@ -3280,6 +3280,29 @@
       "previewWaiting": "L’anteprima compare quando il punto di partenza è pronto.",
       "previewUnsupported": "Nessuna anteprima: questo filtro di ricerca ha una località che non può essere mostrata qui.",
       "nauticalMilesUnit": "mn"
+    },
+    "shipping": {
+      "destinationSearchLocation": "{{country}} · Posizione di ricerca",
+      "fromDestination": "Da {{label}}",
+      "destinationNoteAddress": "Viene salvato solo il paese. Modificare o eliminare questo indirizzo in seguito non cambia questo filtro di ricerca.",
+      "destinationNotePreference": "Viene salvato solo il paese. Modificare la posizione di ricerca in seguito non cambia questo filtro di ricerca.",
+      "destinationRejected": "Non è stato possibile confermare il tuo indirizzo. Scegli di nuovo l’indirizzo.",
+      "sourceCurrencyHint": "Contano solo i prezzi in {{currency}}. Mantenuto come salvato.",
+      "serviceKept": "Servizio: {{service}}. Salvato altrove e mantenuto come salvato.",
+      "removeService": "Rimuovi servizio",
+      "unsupported": "Criteri di consegna impostati – non visualizzabili qui",
+      "unsupportedEdit": "Questo filtro di ricerca ha criteri di consegna che non possono essere visualizzati qui. Restano salvati finché non li rimuovi.",
+      "remove": "Rimuovi criteri di consegna",
+      "matchingNote": "La consegna viene verificata rispetto alle condizioni pubblicate da ciascun fornitore man mano che si cercano corrispondenze, quindi le corrispondenze arrivano nel tempo e gli annunci senza condizioni pubblicate non sono inclusi. Una variazione dei tassi di cambio da sola non riporta annunci precedenti.",
+      "deliversTo": "Consegna in {{country}}",
+      "service": "Servizio {{service}}",
+      "maximumConverted": "Fino a {{amount}} per oggetto, qualsiasi valuta convertita",
+      "maximumSourceOnly": "Fino a {{amount}} per oggetto, solo prezzi in {{currency}}",
+      "pickupOffered": "Ritiro offerto",
+      "previewUnsupported": "Nessuna anteprima: questo filtro di ricerca ha criteri di consegna che questa pagina non può mostrare.",
+      "previewNote": "I fornitori senza condizioni di consegna pubblicate possono mancare nell’anteprima.",
+      "matchEvidence": "Consegna corrispondente fino a {{amount}} per oggetto, ai tassi di cambio del {{capturedAt}}.",
+      "searchLocation": "Posizione di ricerca"
     }
   },
   "searchFilters": {

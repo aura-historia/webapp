@@ -37,7 +37,11 @@ export function useSearchFilterMatchFeedback(filterId: string, productListingId:
             patchListingUserState(
                 queryClient,
                 { productListingId },
-                withSearchFilterMatchFeedback(filterId, match.feedback),
+                withSearchFilterMatchFeedback(
+                    filterId,
+                    match.feedback,
+                    match.shippingMatchValuation,
+                ),
             );
             queryClient.invalidateQueries({
                 queryKey: productListingQueryKeys.savedSearchMatches(filterId),
