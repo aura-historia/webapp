@@ -47,7 +47,11 @@ export function Header() {
 
     if (isLandingPage) {
         return (
-            <header data-scrolls-away-from="lg" className="sticky top-0 z-50 lg:relative">
+            <header
+                data-sticky-bar
+                data-scrolls-away-from="lg"
+                className="sticky top-0 z-50 lg:relative"
+            >
                 <SiteHeader
                     tone={LANDING_HEADER_TONE}
                     activeSection={activeSection}
@@ -68,7 +72,7 @@ export function Header() {
     }
 
     return (
-        <header className="sticky top-0 z-50">
+        <header data-sticky-bar className="sticky top-0 z-50">
             <AppNavBar
                 viewer={viewer}
                 showSearch={showSearch}
