@@ -23,6 +23,6 @@ describe("MobileAppBar", () => {
 
     it("marks itself as a sticky bar, so typing in its field does not scroll the page", () => {
         render(<MobileAppBar onFilters={vi.fn()} />);
-        expect(screen.getByRole("search").parentElement).toHaveAttribute("data-sticky-bar");
+        expect(screen.getByRole("search").closest("[data-sticky-bar]")).not.toBeNull();
     });
 });
