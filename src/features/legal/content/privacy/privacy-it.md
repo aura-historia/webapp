@@ -36,6 +36,7 @@ A seconda dell’utilizzo, ciò può includere in particolare:
 - dati di contenuto e interazione all’interno del servizio
 - dati di indirizzo e posizione, se utilizzate funzionalità geografiche
 - dati provenienti da fonti pubblicamente accessibili, inclusi contenuti storici o antiquariali
+- dati delle candidature, se vi candidate a una posizione in Aura Historia
 
 ---
 
@@ -221,7 +222,32 @@ La revoca del consenso non pregiudica la liceità del trattamento effettuato pri
 
 ---
 
-## 9. Cookie, archiviazione locale e archiviazione di sessione
+## 9. Candidature
+
+Se vi candidate a una posizione in Aura Historia, anche come co-founder, o ci inviate una candidatura spontanea, trattiamo i dati che ci trasmettete, in particolare:
+
+- il vostro nome e i vostri dati di contatto
+- la lettera di presentazione, il curriculum, i certificati e le referenze
+- i link ai vostri lavori, progetti o profili, e ciò che vi possiamo vedere
+- ogni altra informazione che scegliete di condividere, la nostra corrispondenza con voi e le nostre note sulla vostra candidatura
+
+Le candidature si inviano via email a contact@aura-historia.com e arrivano nella nostra casella di posta. Utilizziamo questi dati solo per valutare la vostra candidatura e comunicare con voi in merito. Vi accedono solo le persone di Aura Historia coinvolte nella decisione. Non utilizziamo le candidature per finalità di marketing e non prendiamo decisioni automatizzate su di esse.
+
+Vi preghiamo di non inviarci categorie particolari di dati personali ai sensi dell’art. 9 GDPR, come informazioni sulla salute, sulla religione o sulle opinioni politiche, salvo che siano necessarie per la candidatura. Se ce le inviate comunque, le trattiamo solo nella misura richiesta dalla candidatura (art. 9 par. 2 lett. b GDPR, o con il vostro consenso esplicito ai sensi dell’art. 9 par. 2 lett. a GDPR).
+
+Non siete obbligati per legge o per contratto a inviarci una candidatura o determinati dati. Senza i dati di cui abbiamo bisogno per valutarla, tuttavia, non possiamo prendere in considerazione la vostra candidatura. Le email non sono cifrate end-to-end; se preferite inviarci i documenti in un altro modo, scriveteci brevemente e ne concorderemo uno.
+
+Se trovate una posizione su una bacheca di lavoro di terzi, il suo gestore tratta i vostri dati secondo la propria informativa sulla privacy. Noi riceviamo solo ciò che ci inviate direttamente.
+
+**Base giuridica:**
+
+- **Art. 6 par. 1 lett. b GDPR** – misure precontrattuali adottate su vostra richiesta, ad esempio per un contratto di lavoro, di servizi o tra soci
+- **Art. 6 par. 1 lett. f GDPR** – il nostro legittimo interesse a difenderci da pretese legali, per conservare la vostra candidatura dopo la conclusione della procedura
+- **Art. 6 par. 1 lett. a GDPR** – il vostro consenso, se ci chiedete di conservare la candidatura per posizioni future; potete revocarlo in qualsiasi momento
+
+---
+
+## 10. Cookie, archiviazione locale e archiviazione di sessione
 
 Utilizziamo memorizzazioni tecnicamente necessarie nel vostro browser. Possiamo salvare in cookie o nell’archiviazione locale la lingua selezionata, le preferenze funzionali e le vostre scelte di consenso per ricordarle e applicarle nelle visite successive. L’accesso e la registrazione possono inoltre richiedere una memorizzazione temporanea nel browser. Le funzionalità opzionali di analisi e le mappe esterne vengono utilizzate solo ove consentito dalla legge e dopo il vostro consenso.
 
@@ -232,7 +258,7 @@ Utilizziamo memorizzazioni tecnicamente necessarie nel vostro browser. Possiamo 
 
 ---
 
-## 10. Gestione del consenso, Google Analytics e mappe esterne
+## 11. Gestione del consenso, Google Analytics e mappe esterne
 
 Il nostro sito web utilizza un banner di consenso e impostazioni di consenso dedicate. Le funzionalità opzionali di analisi e i contenuti esterni vengono attivati solo nei limiti consentiti dalla legge e dopo il vostro consenso. Potete scegliere separatamente analytics / tracking e mappe esterne.
 
@@ -260,7 +286,7 @@ Per ulteriori informazioni, consultate l’[Informativa sulla privacy di Google]
 
 ---
 
-## 11. Fonti pubblicamente accessibili, web scraping e contenuti storici
+## 12. Fonti pubblicamente accessibili, web scraping e contenuti storici
 
 La nostra piattaforma tratta anche informazioni provenienti da fonti pubblicamente accessibili su internet. A seconda della fonte, ciò può includere in particolare:
 
@@ -292,7 +318,7 @@ Dopo la verifica, rimuoviamo, blocchiamo o limitiamo i contenuti quando ciò è 
 
 ---
 
-## 12. Trattamento assistito dall’IA e assenza di decisioni individuali automatizzate
+## 13. Trattamento assistito dall’IA e assenza di decisioni individuali automatizzate
 
 Alcune funzionalità utilizzano procedure automatizzate o assistite dall’IA per organizzare i contenuti e trovare risultati di ricerca pertinenti. Per migliorare la corrispondenza delle ricerche salvate, inviamo a Cloudflare la descrizione di ricerca che inserite, descrizioni pertinenti degli annunci e, talvolta, un’immagine per valutare possibili corrispondenze. Questi dati possono contenere dati personali se si riferiscono a una persona identificabile.
 
@@ -305,7 +331,7 @@ Questo trattamento supporta le ricerche. Non adottiamo decisioni basate esclusiv
 
 ---
 
-## 13. Destinatari, prestatori di servizi e trasferimenti verso paesi terzi
+## 14. Destinatari, prestatori di servizi e trasferimenti verso paesi terzi
 
 Ci avvaliamo di prestatori di servizi e fornitori di infrastruttura esterni. I dati personali possono essere trasferiti o comunicati alle seguenti categorie di destinatari:
 
@@ -333,7 +359,7 @@ Contattateci per informazioni sulle garanzie applicabili a uno specifico trasfer
 
 ---
 
-## 14. Durata della conservazione
+## 15. Durata della conservazione
 
 Conserviamo i dati personali solo per il tempo necessario alle rispettive finalità o finché sussistano obblighi legali di conservazione.
 
@@ -343,6 +369,7 @@ In particolare, si applicano di norma i seguenti criteri:
 - **Indirizzi e posizione di ricerca:** finché non rimuovete l’indirizzo o la posizione di ricerca o non cancellate il vostro account. Quando cancellate un indirizzo, rimuoviamo la sua denominazione e i dati dell’indirizzo; se nessun altro vostro indirizzo utilizza gli stessi dati, cancelliamo dai nostri archivi anche i dati trasmessi ad Amazon Location Service e il risultato. Non conserviamo versioni precedenti come cronologia. Una richiesta già in corso presso Amazon Location Service non può essere revocata, ma il suo risultato non viene più memorizzato dopo la cancellazione. Le coordinate nelle ricerche salvate restano memorizzate fino alla modifica o cancellazione della ricerca o del vostro account. Questi dati vengono rimossi dai backup alla scadenza del relativo periodo di backup.
 - **Dati contrattuali, di fatturazione e fiscali:** per la durata degli obblighi legali di conservazione in materia commerciale e fiscale
 - **Dati della newsletter:** finché l’iscrizione è attiva; le prove del consenso e della disiscrizione possono essere conservate più a lungo ove necessario per documentare la vostra scelta e gestire pretese legali
+- **Dati delle candidature:** se non concludiamo un accordo con voi, cancelliamo la candidatura sei mesi dopo avervi comunicato la nostra decisione. Se avete acconsentito a che la conserviamo per posizioni future, la conserviamo fino alla revoca del consenso, al massimo per due anni. Se concludiamo un accordo, conserviamo ciò che la collaborazione o il rapporto contrattuale richiedono per tutta la loro durata e, in seguito, solo nella misura in cui lo impongano obblighi legali di conservazione
 - **Dati tecnici e di sicurezza:** per il tempo necessario a proteggere e mantenere il servizio o indagare su un incidente
 - **Collegamenti di assistenti IA e altre applicazioni:** finché non scollegate l’applicazione; per il resto, come per i dati dell’account. I token di accesso e di aggiornamento vengono cancellati allo scollegamento e, negli altri casi, tramite una pulizia periodica dopo la loro scadenza
 - **Dati provenienti da fonti pubbliche:** finché necessari per finalità di documentazione, ricerca o piattaforma, oppure fino a quando una richiesta giustificata di cancellazione o blocco debba essere soddisfatta
@@ -350,7 +377,7 @@ In particolare, si applicano di norma i seguenti criteri:
 
 ---
 
-## 15. Diritti degli interessati
+## 16. Diritti degli interessati
 
 Fatti salvi i requisiti di legge, avete in particolare i seguenti diritti:
 
@@ -374,7 +401,7 @@ Si prega di notare che la cancellazione non è possibile nella misura o per il t
 
 ---
 
-## 16. Diritto di proporre reclamo a un’autorità di controllo
+## 17. Diritto di proporre reclamo a un’autorità di controllo
 
 Avete il diritto di proporre reclamo a un’autorità di controllo in materia di protezione dei dati. L’autorità particolarmente competente per noi è:
 
@@ -389,10 +416,10 @@ Potete inoltre rivolgervi a qualsiasi altra autorità di controllo competente, i
 
 ---
 
-## 17. Modifiche alle presenti note sulla privacy
+## 18. Modifiche alle presenti note sulla privacy
 
 Possiamo adeguare le presenti note sulla privacy quando ciò si renda necessario a seguito di modifiche legali, tecniche, organizzative o di contenuto. Fa fede la versione pubblicata sul nostro sito web.
 
 ---
 
-_Stato: 07.12.2026_
+_Stato: 12.12.2026_

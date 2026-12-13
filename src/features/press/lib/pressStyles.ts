@@ -1,13 +1,5 @@
 import { cn } from "@/lib/utils.ts";
 
-/** A chapter opener split in two from 1080px: the heading on the left, its companion on the right. */
-export const PRESS_SPLIT_CLASS =
-    "grid gap-4 sm:gap-6 min-[1080px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[1080px]:items-end min-[1080px]:gap-[clamp(40px,6vw,96px)]";
-
-/** The intro paragraph beside a chapter heading. */
-export const PRESS_INTRO_CLASS =
-    "max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg";
-
 /** A raised panel with the hairline ring. */
 export const PRESS_PANEL_CLASS = "rounded-card bg-surface-raised shadow-ring";
 

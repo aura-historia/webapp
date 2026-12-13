@@ -162,6 +162,13 @@
       "description_one": "Kunst- und Antiquitätenhändler {{place}}: {{value}} Händler, dessen Online-Angebot Aura Historia erfasst, mit einer Seite seiner Objekte.",
       "description_other": "Kunst- und Antiquitätenhändler {{place}}: {{value}} Händler, deren Online-Angebot Aura Historia erfasst, von A bis Z, jeder mit einer Seite seiner Objekte.",
       "descriptionFallback": "Kunst- und Antiquitätenhändler {{place}}, von A bis Z, jeder mit einer Seite der Objekte, die Aura Historia auf seiner Website gefunden hat."
+    },
+    "careers": {
+      "title": "Karriere | Aura Historia",
+      "description": "Offene Stellen bei Aura Historia, einer globalen Plattform für die Suche und Entdeckung von Kunst und Antiquitäten aus Leipzig: jede Stelle vollständig beschrieben, und wie Du Dich bewirbst."
+    },
+    "careerRole": {
+      "title": "{{title}} | Karriere bei Aura Historia"
     }
   },
   "validation": {
@@ -266,7 +273,8 @@
     "socialNavigation": "Soziale Medien",
     "aiAgents": "KI-Assistenten",
     "providerDirectory": "Anbieterverzeichnis",
-    "press": "Presse & Marke"
+    "press": "Presse & Marke",
+    "careers": "Karriere"
   },
   "aboutPage": {
     "hero": {
@@ -8811,6 +8819,65 @@
         "countries_one": "Das {{value}} Land ansehen, das wir abdecken",
         "countries_other": "Die {{value}} Länder ansehen, die wir abdecken",
         "countriesFallback": "Die Länder ansehen, die wir abdecken"
+      }
+    }
+  },
+  "careersPage": {
+    "hero": {
+      "eyebrow": "Karriere",
+      "title": "Bau Aura Historia mit uns auf",
+      "subtitle": "Wir sind ein kleines Team in Leipzig und bauen eine globale Plattform für die Suche und Entdeckung von Kunst und Antiquitäten.",
+      "openRoles_one": "{{count}} offene Stelle",
+      "openRoles_other": "{{count}} offene Stellen",
+      "noOpenRoles": "Keine offenen Stellen",
+      "location": "Remote oder Leipzig",
+      "languages": "Arbeitssprachen: Deutsch und Englisch"
+    },
+    "roles": {
+      "eyebrow": "I — Offene Stellen",
+      "title": "Offene Stellen",
+      "tagsLabel": "Eckdaten",
+      "applyBy": "Bewerbung bis {{date}}",
+      "empty": {
+        "title": "Gerade keine offenen Stellen",
+        "description": "Neue Stellen erscheinen auf dieser Seite, sobald wir sie ausschreiben. Schreib uns gern auch in der Zwischenzeit.",
+        "action": "Schreib uns"
+      }
+    },
+    "write": {
+      "eyebrow": "Initiativbewerbungen",
+      "title": "Nichts Passendes dabei? Schreib uns trotzdem",
+      "description": "Erzähl uns, was Du bei Aura Historia tun würdest, und schick uns einen Link zu etwas, das Du gebaut, geschrieben oder aufgebaut hast."
+    },
+    "copyLabel": "E-Mail-Adresse kopieren",
+    "copiedLabel": "E-Mail-Adresse kopiert",
+    "privacyLead": "Wie wir mit Bewerbungen umgehen:",
+    "privacyLink": "Datenschutzerklärung",
+    "role": {
+      "back": "Alle offenen Stellen",
+      "eyebrow": "Karriere · {{kicker}}",
+      "dates": "Veröffentlicht am {{posted}} · Bewerbung bis {{deadline}}",
+      "open": "Offen",
+      "closed": "Geschlossen",
+      "closedNote": {
+        "title": "Diese Stelle ist nicht mehr ausgeschrieben",
+        "description": "Wir lassen die Beschreibung zur Information hier stehen."
+      },
+      "closedText": "Die Bewerbungsfrist für diese Stelle endete am {{date}}. Vielen Dank für Dein Interesse.",
+      "allRoles": "Offene Stellen ansehen",
+      "apply": "Per E-Mail bewerben",
+      "applySubject": "Bewerbung: {{title}}",
+      "postedOn": "Auch ausgeschrieben auf",
+      "opensInNewTab": "(öffnet in einem neuen Tab)",
+      "facts": {
+        "heading": "Auf einen Blick",
+        "location": "Ort",
+        "hours": "Umfang",
+        "start": "Beginn",
+        "compensation": "Vergütung",
+        "languages": "Sprachen",
+        "applyBy": "Bewerbung bis",
+        "contact": "Kontakt"
       }
     }
   }

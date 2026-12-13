@@ -18,7 +18,8 @@
       "!**/src/client",
       "!**/src/data/internal/shipping/__tests__/fixtures",
       "!**/src/assets",
-      "!**/src/features/**/assets"
+      "!**/src/features/**/assets",
+      "!**/src/features/careers/content/**/*.md"
     ]
   },
   "formatter": {

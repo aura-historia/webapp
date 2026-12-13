@@ -14,6 +14,7 @@ import { Route as LngIndexRouteImport } from './routes/$lng.index'
 import { Route as LngAuthRouteImport } from './routes/$lng._auth'
 import { Route as LngAboutUsRouteImport } from './routes/$lng.about-us'
 import { Route as LngAiAgentsRouteImport } from './routes/$lng.ai-agents'
+import { Route as LngCareersRouteImport } from './routes/$lng.careers'
 import { Route as LngConsentSettingsRouteImport } from './routes/$lng.consent-settings'
 import { Route as LngContentNoticeRouteImport } from './routes/$lng.content-notice'
 import { Route as LngImprintRouteImport } from './routes/$lng.imprint'
@@ -25,6 +26,8 @@ import { Route as LngSearchRouteImport } from './routes/$lng.search'
 import { Route as LngTermsAndConditionsRouteImport } from './routes/$lng.terms-and-conditions'
 import { Route as LngAuthAdminRouteImport } from './routes/$lng._auth.admin'
 import { Route as LngAuthPartnersRouteImport } from './routes/$lng._auth.partners'
+import { Route as LngCareersIndexRouteImport } from './routes/$lng.careers.index'
+import { Route as LngCareersRoleSlugRouteImport } from './routes/$lng.careers.$roleSlug'
 import { Route as LngCompare1stdibsRouteImport } from './routes/$lng.compare.1stdibs'
 import { Route as LngCompareArtPriceDatabasesRouteImport } from './routes/$lng.compare.art-price-databases'
 import { Route as LngCompareArtsyRouteImport } from './routes/$lng.compare.artsy'
@@ -112,6 +115,11 @@ const LngAiAgentsRoute = LngAiAgentsRouteImport.update({
   path: '/ai-agents',
   getParentRoute: () => LngRoute,
 } as any)
+const LngCareersRoute = LngCareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
+  getParentRoute: () => LngRoute,
+} as any)
 const LngConsentSettingsRoute = LngConsentSettingsRouteImport.update({
   id: '/consent-settings',
   path: '/consent-settings',
@@ -166,6 +174,16 @@ const LngAuthPartnersRoute = LngAuthPartnersRouteImport.update({
   id: '/partners',
   path: '/partners',
   getParentRoute: () => LngAuthRoute,
+} as any)
+const LngCareersIndexRoute = LngCareersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LngCareersRoute,
+} as any)
+const LngCareersRoleSlugRoute = LngCareersRoleSlugRouteImport.update({
+  id: '/$roleSlug',
+  path: '/$roleSlug',
+  getParentRoute: () => LngCareersRoute,
 } as any)
 const LngCompare1stdibsRoute = LngCompare1stdibsRouteImport.update({
   id: '/compare/1stdibs',
@@ -520,6 +538,7 @@ export interface FileRoutesByFullPath {
   '/$lng': typeof LngRouteWithChildren
   '/$lng/about-us': typeof LngAboutUsRoute
   '/$lng/ai-agents': typeof LngAiAgentsRoute
+  '/$lng/careers': typeof LngCareersRouteWithChildren
   '/$lng/consent-settings': typeof LngConsentSettingsRoute
   '/$lng/content-notice': typeof LngContentNoticeRoute
   '/$lng/imprint': typeof LngImprintRoute
@@ -532,6 +551,7 @@ export interface FileRoutesByFullPath {
   '/$lng/': typeof LngIndexRoute
   '/$lng/admin': typeof LngAuthAdminRouteWithChildren
   '/$lng/partners': typeof LngAuthPartnersRouteWithChildren
+  '/$lng/careers/$roleSlug': typeof LngCareersRoleSlugRoute
   '/$lng/compare/1stdibs': typeof LngCompare1stdibsRoute
   '/$lng/compare/art-price-databases': typeof LngCompareArtPriceDatabasesRoute
   '/$lng/compare/artsy': typeof LngCompareArtsyRoute
@@ -547,6 +567,7 @@ export interface FileRoutesByFullPath {
   '/$lng/products/$productListingTitleSlugId': typeof LngProductsProductListingTitleSlugIdRoute
   '/$lng/providers/$': typeof LngProvidersSplatRoute
   '/$lng/search/shops': typeof LngSearchShopsRoute
+  '/$lng/careers/': typeof LngCareersIndexRoute
   '/$lng/partner-program/': typeof LngPartnerProgramIndexRoute
   '/$lng/providers/': typeof LngProvidersIndexRoute
   '/$lng/admin/content-notices': typeof LngAuthAdminContentNoticesRoute
@@ -607,6 +628,7 @@ export interface FileRoutesByTo {
   '/$lng/privacy': typeof LngPrivacyRoute
   '/$lng/search': typeof LngSearchRoute
   '/$lng/terms-and-conditions': typeof LngTermsAndConditionsRoute
+  '/$lng/careers/$roleSlug': typeof LngCareersRoleSlugRoute
   '/$lng/compare/1stdibs': typeof LngCompare1stdibsRoute
   '/$lng/compare/art-price-databases': typeof LngCompareArtPriceDatabasesRoute
   '/$lng/compare/artsy': typeof LngCompareArtsyRoute
@@ -622,6 +644,7 @@ export interface FileRoutesByTo {
   '/$lng/products/$productListingTitleSlugId': typeof LngProductsProductListingTitleSlugIdRoute
   '/$lng/providers/$': typeof LngProvidersSplatRoute
   '/$lng/search/shops': typeof LngSearchShopsRoute
+  '/$lng/careers': typeof LngCareersIndexRoute
   '/$lng/partner-program': typeof LngPartnerProgramIndexRoute
   '/$lng/providers': typeof LngProvidersIndexRoute
   '/$lng/admin/content-notices': typeof LngAuthAdminContentNoticesRoute
@@ -676,6 +699,7 @@ export interface FileRoutesById {
   '/$lng/_auth': typeof LngAuthRouteWithChildren
   '/$lng/about-us': typeof LngAboutUsRoute
   '/$lng/ai-agents': typeof LngAiAgentsRoute
+  '/$lng/careers': typeof LngCareersRouteWithChildren
   '/$lng/consent-settings': typeof LngConsentSettingsRoute
   '/$lng/content-notice': typeof LngContentNoticeRoute
   '/$lng/imprint': typeof LngImprintRoute
@@ -688,6 +712,7 @@ export interface FileRoutesById {
   '/$lng/': typeof LngIndexRoute
   '/$lng/_auth/admin': typeof LngAuthAdminRouteWithChildren
   '/$lng/_auth/partners': typeof LngAuthPartnersRouteWithChildren
+  '/$lng/careers/$roleSlug': typeof LngCareersRoleSlugRoute
   '/$lng/compare/1stdibs': typeof LngCompare1stdibsRoute
   '/$lng/compare/art-price-databases': typeof LngCompareArtPriceDatabasesRoute
   '/$lng/compare/artsy': typeof LngCompareArtsyRoute
@@ -703,6 +728,7 @@ export interface FileRoutesById {
   '/$lng/products/$productListingTitleSlugId': typeof LngProductsProductListingTitleSlugIdRoute
   '/$lng/providers/$': typeof LngProvidersSplatRoute
   '/$lng/search_/shops': typeof LngSearchShopsRoute
+  '/$lng/careers/': typeof LngCareersIndexRoute
   '/$lng/partner-program/': typeof LngPartnerProgramIndexRoute
   '/$lng/providers/': typeof LngProvidersIndexRoute
   '/$lng/_auth/admin/content-notices': typeof LngAuthAdminContentNoticesRoute
@@ -757,6 +783,7 @@ export interface FileRouteTypes {
     | '/$lng'
     | '/$lng/about-us'
     | '/$lng/ai-agents'
+    | '/$lng/careers'
     | '/$lng/consent-settings'
     | '/$lng/content-notice'
     | '/$lng/imprint'
@@ -769,6 +796,7 @@ export interface FileRouteTypes {
     | '/$lng/'
     | '/$lng/admin'
     | '/$lng/partners'
+    | '/$lng/careers/$roleSlug'
     | '/$lng/compare/1stdibs'
     | '/$lng/compare/art-price-databases'
     | '/$lng/compare/artsy'
@@ -784,6 +812,7 @@ export interface FileRouteTypes {
     | '/$lng/products/$productListingTitleSlugId'
     | '/$lng/providers/$'
     | '/$lng/search/shops'
+    | '/$lng/careers/'
     | '/$lng/partner-program/'
     | '/$lng/providers/'
     | '/$lng/admin/content-notices'
@@ -844,6 +873,7 @@ export interface FileRouteTypes {
     | '/$lng/privacy'
     | '/$lng/search'
     | '/$lng/terms-and-conditions'
+    | '/$lng/careers/$roleSlug'
     | '/$lng/compare/1stdibs'
     | '/$lng/compare/art-price-databases'
     | '/$lng/compare/artsy'
@@ -859,6 +889,7 @@ export interface FileRouteTypes {
     | '/$lng/products/$productListingTitleSlugId'
     | '/$lng/providers/$'
     | '/$lng/search/shops'
+    | '/$lng/careers'
     | '/$lng/partner-program'
     | '/$lng/providers'
     | '/$lng/admin/content-notices'
@@ -912,6 +943,7 @@ export interface FileRouteTypes {
     | '/$lng/_auth'
     | '/$lng/about-us'
     | '/$lng/ai-agents'
+    | '/$lng/careers'
     | '/$lng/consent-settings'
     | '/$lng/content-notice'
     | '/$lng/imprint'
@@ -924,6 +956,7 @@ export interface FileRouteTypes {
     | '/$lng/'
     | '/$lng/_auth/admin'
     | '/$lng/_auth/partners'
+    | '/$lng/careers/$roleSlug'
     | '/$lng/compare/1stdibs'
     | '/$lng/compare/art-price-databases'
     | '/$lng/compare/artsy'
@@ -939,6 +972,7 @@ export interface FileRouteTypes {
     | '/$lng/products/$productListingTitleSlugId'
     | '/$lng/providers/$'
     | '/$lng/search_/shops'
+    | '/$lng/careers/'
     | '/$lng/partner-program/'
     | '/$lng/providers/'
     | '/$lng/_auth/admin/content-notices'
@@ -1036,6 +1070,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LngAiAgentsRouteImport
       parentRoute: typeof LngRoute
     }
+    '/$lng/careers': {
+      id: '/$lng/careers'
+      path: '/careers'
+      fullPath: '/$lng/careers'
+      preLoaderRoute: typeof LngCareersRouteImport
+      parentRoute: typeof LngRoute
+    }
     '/$lng/consent-settings': {
       id: '/$lng/consent-settings'
       path: '/consent-settings'
@@ -1112,6 +1153,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/$lng/partners'
       preLoaderRoute: typeof LngAuthPartnersRouteImport
       parentRoute: typeof LngAuthRoute
+    }
+    '/$lng/careers/': {
+      id: '/$lng/careers/'
+      path: '/'
+      fullPath: '/$lng/careers/'
+      preLoaderRoute: typeof LngCareersIndexRouteImport
+      parentRoute: typeof LngCareersRoute
+    }
+    '/$lng/careers/$roleSlug': {
+      id: '/$lng/careers/$roleSlug'
+      path: '/$roleSlug'
+      fullPath: '/$lng/careers/$roleSlug'
+      preLoaderRoute: typeof LngCareersRoleSlugRouteImport
+      parentRoute: typeof LngCareersRoute
     }
     '/$lng/compare/1stdibs': {
       id: '/$lng/compare/1stdibs'
@@ -1658,6 +1713,20 @@ const LngAuthRouteChildren: LngAuthRouteChildren = {
 const LngAuthRouteWithChildren =
   LngAuthRoute._addFileChildren(LngAuthRouteChildren)
 
+interface LngCareersRouteChildren {
+  LngCareersRoleSlugRoute: typeof LngCareersRoleSlugRoute
+  LngCareersIndexRoute: typeof LngCareersIndexRoute
+}
+
+const LngCareersRouteChildren: LngCareersRouteChildren = {
+  LngCareersRoleSlugRoute: LngCareersRoleSlugRoute,
+  LngCareersIndexRoute: LngCareersIndexRoute,
+}
+
+const LngCareersRouteWithChildren = LngCareersRoute._addFileChildren(
+  LngCareersRouteChildren,
+)
+
 interface LngPartnerProgramRouteChildren {
   LngPartnerProgramApplyRoute: typeof LngPartnerProgramApplyRoute
   LngPartnerProgramCustomIntegrationRoute: typeof LngPartnerProgramCustomIntegrationRoute
@@ -1678,6 +1747,7 @@ interface LngRouteChildren {
   LngAuthRoute: typeof LngAuthRouteWithChildren
   LngAboutUsRoute: typeof LngAboutUsRoute
   LngAiAgentsRoute: typeof LngAiAgentsRoute
+  LngCareersRoute: typeof LngCareersRouteWithChildren
   LngConsentSettingsRoute: typeof LngConsentSettingsRoute
   LngContentNoticeRoute: typeof LngContentNoticeRoute
   LngImprintRoute: typeof LngImprintRoute
@@ -1711,6 +1781,7 @@ const LngRouteChildren: LngRouteChildren = {
   LngAuthRoute: LngAuthRouteWithChildren,
   LngAboutUsRoute: LngAboutUsRoute,
   LngAiAgentsRoute: LngAiAgentsRoute,
+  LngCareersRoute: LngCareersRouteWithChildren,
   LngConsentSettingsRoute: LngConsentSettingsRoute,
   LngContentNoticeRoute: LngContentNoticeRoute,
   LngImprintRoute: LngImprintRoute,

@@ -162,6 +162,13 @@
       "description_one": "Anticuarios y comerciantes de arte {{place}}: el comerciante cuyo catálogo en línea sigue Aura Historia, con una página de sus objetos.",
       "description_other": "Anticuarios y comerciantes de arte {{place}}: los {{value}} comerciantes cuyo catálogo en línea sigue Aura Historia, de la A a la Z, cada uno con una página de sus objetos.",
       "descriptionFallback": "Anticuarios y comerciantes de arte {{place}}, de la A a la Z, cada uno con una página de los objetos que Aura Historia encontró en su sitio web."
+    },
+    "careers": {
+      "title": "Empleo | Aura Historia",
+      "description": "Puestos abiertos en Aura Historia, una plataforma global de búsqueda y descubrimiento de arte y antigüedades con sede en Leipzig: cada puesto descrito por completo y cómo presentar tu candidatura."
+    },
+    "careerRole": {
+      "title": "{{title}} | Empleo en Aura Historia"
     }
   },
   "validation": {
@@ -266,7 +273,8 @@
     "socialNavigation": "Redes sociales",
     "aiAgents": "Agentes de IA",
     "providerDirectory": "Directorio de proveedores",
-    "press": "Prensa y marca"
+    "press": "Prensa y marca",
+    "careers": "Empleo"
   },
   "aboutPage": {
     "hero": {
@@ -8811,6 +8819,65 @@
         "countries_one": "Ver el {{value}} país que cubrimos",
         "countries_other": "Ver los {{value}} países que cubrimos",
         "countriesFallback": "Ver los países que cubrimos"
+      }
+    }
+  },
+  "careersPage": {
+    "hero": {
+      "eyebrow": "Empleo",
+      "title": "Construye Aura Historia con nosotros",
+      "subtitle": "Somos un equipo pequeño en Leipzig que construye una plataforma global de búsqueda y descubrimiento de arte y antigüedades.",
+      "openRoles_one": "{{count}} puesto abierto",
+      "openRoles_other": "{{count}} puestos abiertos",
+      "noOpenRoles": "Ningún puesto abierto",
+      "location": "En remoto o en Leipzig, Alemania",
+      "languages": "Idiomas de trabajo: alemán e inglés"
+    },
+    "roles": {
+      "eyebrow": "I — Puestos abiertos",
+      "title": "Puestos abiertos",
+      "tagsLabel": "Datos del puesto",
+      "applyBy": "Candidaturas hasta el {{date}}",
+      "empty": {
+        "title": "Ningún puesto abierto por ahora",
+        "description": "Los nuevos puestos aparecen en esta página cuando los abrimos. Mientras tanto, puedes escribirnos.",
+        "action": "Escríbenos"
+      }
+    },
+    "write": {
+      "eyebrow": "Candidaturas espontáneas",
+      "title": "¿No encuentras tu puesto? Escríbenos igualmente",
+      "description": "Cuéntanos qué harías en Aura Historia y envíanos un enlace a algo que hayas construido, escrito o hecho crecer."
+    },
+    "copyLabel": "Copiar la dirección de correo",
+    "copiedLabel": "Dirección de correo copiada",
+    "privacyLead": "Cómo tratamos las candidaturas:",
+    "privacyLink": "Política de privacidad",
+    "role": {
+      "back": "Todos los puestos abiertos",
+      "eyebrow": "Empleo · {{kicker}}",
+      "dates": "Publicado el {{posted}} · Candidaturas hasta el {{deadline}}",
+      "open": "Abierto",
+      "closed": "Cerrado",
+      "closedNote": {
+        "title": "Este puesto está cerrado",
+        "description": "Mantenemos aquí la descripción como referencia."
+      },
+      "closedText": "El plazo para este puesto terminó el {{date}}. Gracias por tu interés.",
+      "allRoles": "Ver los puestos abiertos",
+      "apply": "Enviar candidatura por correo",
+      "applySubject": "Candidatura: {{title}}",
+      "postedOn": "También publicado en",
+      "opensInNewTab": "(se abre en una pestaña nueva)",
+      "facts": {
+        "heading": "De un vistazo",
+        "location": "Dónde",
+        "hours": "Dedicación",
+        "start": "Inicio",
+        "compensation": "Retribución",
+        "languages": "Idiomas",
+        "applyBy": "Plazo",
+        "contact": "Contacto"
       }
     }
   }

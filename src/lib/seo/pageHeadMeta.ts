@@ -19,6 +19,7 @@ export type PageMetaKey =
     | "about"
     | "aiAgents"
     | "press"
+    | "careers"
     | "search"
     | "providers"
     | "login"
@@ -66,6 +67,10 @@ const PAGE_META_KEYS: Record<PageMetaKey, { title: string; description?: string 
     press: {
         title: "meta.press.title",
         description: "meta.press.description",
+    },
+    careers: {
+        title: "meta.careers.title",
+        description: "meta.careers.description",
     },
     search: {
         title: "meta.search.title",
@@ -188,6 +193,13 @@ type PageMetaOptions = {
     language: string;
     /** The canonical URL for the page */
     url?: string;
+    /**
+     * A title already in `language`, in place of the page key's: for pages whose title comes from
+     * content, such as a careers role.
+     */
+    title?: string;
+    /** A description already in `language`, in place of the page key's. */
+    description?: string;
     /** Optional image URL for Open Graph/Twitter cards */
     image?: string;
     /** The Open Graph type (defaults to "website") */
@@ -216,6 +228,8 @@ export function generatePageHeadMeta(options: PageMetaOptions): HeadMeta {
         pageKey,
         language,
         url,
+        title: titleOverride,
+        description: descriptionOverride,
         image = BANNER_IMAGE_URL,
         type = "website",
         noIndex = false,
@@ -225,8 +239,8 @@ export function generatePageHeadMeta(options: PageMetaOptions): HeadMeta {
 
     const t = i18n.getFixedT(language);
     const keys = PAGE_META_KEYS[pageKey];
-    const title = t(keys.title);
-    const description = keys.description ? t(keys.description) : undefined;
+    const title = titleOverride ?? t(keys.title);
+    const description = descriptionOverride ?? (keys.description ? t(keys.description) : undefined);
 
     const meta: HeadMeta["meta"] = [
         { title },

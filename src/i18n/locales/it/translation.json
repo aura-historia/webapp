@@ -162,6 +162,13 @@
       "description_one": "Antiquari e commercianti d’arte {{place}}: il commerciante di cui Aura Historia segue l’offerta online, con una pagina dei suoi oggetti.",
       "description_other": "Antiquari e commercianti d’arte {{place}}: i {{value}} commercianti di cui Aura Historia segue l’offerta online, dalla A alla Z, ognuno con una pagina dei suoi oggetti.",
       "descriptionFallback": "Antiquari e commercianti d’arte {{place}}, dalla A alla Z, ognuno con una pagina degli oggetti che Aura Historia ha trovato sul suo sito."
+    },
+    "careers": {
+      "title": "Lavora con noi | Aura Historia",
+      "description": "Posizioni aperte in Aura Historia, piattaforma globale di ricerca e scoperta di arte e antiquariato con sede a Lipsia: ogni posizione descritta per intero, e come candidarsi."
+    },
+    "careerRole": {
+      "title": "{{title}} | Lavora con noi in Aura Historia"
     }
   },
   "validation": {
@@ -266,7 +273,8 @@
     "socialNavigation": "Social media",
     "aiAgents": "Agenti IA",
     "providerDirectory": "Elenco dei fornitori",
-    "press": "Stampa e marchio"
+    "press": "Stampa e marchio",
+    "careers": "Lavora con noi"
   },
   "aboutPage": {
     "hero": {
@@ -8811,6 +8819,65 @@
         "countries_one": "Vedi il {{value}} paese che copriamo",
         "countries_other": "Vedi i {{value}} paesi che copriamo",
         "countriesFallback": "Vedi i paesi che copriamo"
+      }
+    }
+  },
+  "careersPage": {
+    "hero": {
+      "eyebrow": "Lavora con noi",
+      "title": "Costruisci Aura Historia con noi",
+      "subtitle": "Siamo un piccolo team a Lipsia che costruisce una piattaforma globale di ricerca e scoperta di arte e antiquariato.",
+      "openRoles_one": "{{count}} posizione aperta",
+      "openRoles_other": "{{count}} posizioni aperte",
+      "noOpenRoles": "Nessuna posizione aperta",
+      "location": "Da remoto o a Lipsia, Germania",
+      "languages": "Lingue di lavoro: tedesco e inglese"
+    },
+    "roles": {
+      "eyebrow": "I — Posizioni aperte",
+      "title": "Posizioni aperte",
+      "tagsLabel": "Dettagli della posizione",
+      "applyBy": "Candidature entro il {{date}}",
+      "empty": {
+        "title": "Nessuna posizione aperta al momento",
+        "description": "Le nuove posizioni compaiono su questa pagina quando le apriamo. Nel frattempo puoi comunque scriverci.",
+        "action": "Scrivici"
+      }
+    },
+    "write": {
+      "eyebrow": "Candidature spontanee",
+      "title": "Niente che faccia per te? Scrivici comunque",
+      "description": "Raccontaci cosa faresti in Aura Historia e inviaci un link a qualcosa che hai costruito, scritto o fatto crescere."
+    },
+    "copyLabel": "Copia l’indirizzo email",
+    "copiedLabel": "Indirizzo email copiato",
+    "privacyLead": "Come trattiamo le candidature:",
+    "privacyLink": "Informativa sulla privacy",
+    "role": {
+      "back": "Tutte le posizioni aperte",
+      "eyebrow": "Lavora con noi · {{kicker}}",
+      "dates": "Pubblicato il {{posted}} · Candidature entro il {{deadline}}",
+      "open": "Aperta",
+      "closed": "Chiusa",
+      "closedNote": {
+        "title": "Questa posizione è chiusa",
+        "description": "Lasciamo qui la descrizione come riferimento."
+      },
+      "closedText": "Le candidature per questa posizione si sono chiuse il {{date}}. Grazie per l’interesse.",
+      "allRoles": "Vedi le posizioni aperte",
+      "apply": "Candidati via email",
+      "applySubject": "Candidatura: {{title}}",
+      "postedOn": "Pubblicata anche su",
+      "opensInNewTab": "(si apre in una nuova scheda)",
+      "facts": {
+        "heading": "In breve",
+        "location": "Dove",
+        "hours": "Impegno",
+        "start": "Inizio",
+        "compensation": "Compenso",
+        "languages": "Lingue",
+        "applyBy": "Scadenza",
+        "contact": "Contatto"
       }
     }
   }
