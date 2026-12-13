@@ -1210,7 +1210,7 @@ describe("OAuthAuthorizePage for a metadata document client", () => {
         ).toBeInTheDocument();
     });
 
-    it("shows the logo and home page only on the verified client host", async () => {
+    it("shows the logo and links the home page on the verified client host", async () => {
         await renderAgentConsent();
 
         expect(
@@ -1224,7 +1224,7 @@ describe("OAuthAuthorizePage for a metadata document client", () => {
         expect(screen.queryByRole("link", { name: "Nutzungsbedingungen" })).not.toBeInTheDocument();
     });
 
-    it("shows no logo or home page from another host, as for VS Code", async () => {
+    it("shows a logo hosted elsewhere but links no home page from another host, as for VS Code (#1508)", async () => {
         mockAgentClient({
             clientId: "https://vscode.dev/oauth/client-metadata.json",
             clientName: "Visual Studio Code",
@@ -1236,8 +1236,32 @@ describe("OAuthAuthorizePage for a metadata document client", () => {
         await renderAgentConsent({ client_id: "https://vscode.dev/oauth/client-metadata.json" });
 
         expect(screen.getByText("Visual Studio Code")).toBeInTheDocument();
-        expect(document.querySelector("img")).not.toBeInTheDocument();
+        const logo = screen.getByAltText(
+            t("oauth.authorize.logoAlt", { appName: "Visual Studio Code" }),
+        );
+        expect(logo).toHaveAttribute("src", "https://code.visualstudio.com/assets/favicon.png");
+        expect(logo).toHaveAttribute("referrerpolicy", "no-referrer");
         expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    });
+
+    it("never loads a logo that is not an HTTPS address", async () => {
+        mockAgentClient({ logoUri: "http://claude.ai/images/claude-logo.png" });
+
+        await renderAgentConsent();
+
+        expect(document.querySelector("img")).not.toBeInTheDocument();
+    });
+
+    it("falls back to the shield when the logo does not load", async () => {
+        await renderAgentConsent();
+
+        const logo = screen.getByAltText(t("oauth.authorize.logoAlt", { appName: "Claude" }));
+        act(() => {
+            fireEvent.error(logo);
+        });
+
+        expect(document.querySelector("img")).not.toBeInTheDocument();
+        expect(screen.getByText("Claude")).toBeInTheDocument();
     });
 
     it("warns prominently when every callback returns to the user's device", async () => {

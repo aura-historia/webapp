@@ -59,7 +59,7 @@ Source: the backend's `docs/oauth.md` and `docs/mcp.md` ([backend#2815](https://
 
 - **Connections:** one per user and agent, with the agent's client document URL and self-declared name, the approved permissions, and when it was created and last used. The user disconnects under Access tokens, Connected apps; that revokes every token of the agent at once. Disconnecting does not delete what the agent already received. The policy states no deletion with the account beyond the account-data rule; confirm with the backend before promising one.
 - **Tokens:** stored only as hashes; deleted on disconnect, otherwise by scheduled cleanup after expiry. Never render, log or send them to analytics.
-- **Client document:** fetched from the agent's own domain to validate it, without user data, and cached for at most one hour. The consent page may load the agent's logo from that domain, which exposes the user's IP address to it.
+- **Client document:** fetched from the agent's own domain to validate it, without user data, and cached for at most one hour. The consent page may load the agent's logo from the HTTPS address the document names, on any host, without a `Referer`, which exposes the user's IP address to that host.
 - **Tool calls and logs:** processed like API calls; logs record the agent's host and security events such as a reused refresh token, never token values or tool results. The agent's vendor processes the results it receives under its own privacy policy.
 - The public AI agents page (`/{lang}/ai-agents`) repeats these facts in plain words and links the privacy policy. A new kind of data, a longer retention, a sign-in that asks for other permissions or an agent-side processor needs a privacy review before release.
 

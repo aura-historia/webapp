@@ -89,8 +89,8 @@ export function getOAuthDenialRedirectUrl(
 }
 
 /**
- * The URL when it is HTTPS on exactly `host`. A metadata document's logo and home page are
- * self-asserted on any host, so they are shown only on the verified host of its `client_id`.
+ * The URL when it is HTTPS on exactly `host`. A metadata document's home page is self-asserted on
+ * any host, so it is linked only on the verified host of its `client_id`.
  */
 export function getSafeHttpsUrlOnHost(url: string | undefined, host: string): string | undefined {
     const safeUrl = getSafeHttpsUrl(url);

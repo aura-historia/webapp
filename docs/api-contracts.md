@@ -926,6 +926,16 @@ To sync a backend revision:
 
 ## Known gaps and decisions
 
+- **Connected apps carry no logo** ([#1508](https://github.com/aura-historia/webapp/issues/1508)):
+  `AccessTokenClientData` (`clientId`, `name`, `kind`, `host`) has no logo, so the connected-app
+  rows of the partner dashboard and the admin user dialog draw a kind icon, and only the
+  consent card shows a client's logo. The webapp cannot fill the gap itself: the consent metadata
+  of a metadata document client is read for one of its callbacks, which a listing does not have, and
+  fetching each client's document from the browser would expose the user's IP address to every
+  connected app on every visit. The backend would need to return the logo address with the client
+  (`logoUri`); map it into `CredentialClient` and show it in `ConnectedAppRow` and
+  `AdminUserCredentialList` (both draw a kind icon today), falling back to the kind icon the way
+  the consent card's `OAuthClientLogo` falls back to its shield, once it does.
 - **Location-default granularity** ([backend#3189](https://github.com/aura-historia/backend/issues/3189)):
   the backend accepts and returns `granularity` on `advertisedInventory` evidence, but
   `SourceLocationDefault` does not map it and the partner and admin location-default editors do
