@@ -22,10 +22,29 @@ describe("buildCareerRoleStructuredData", () => {
             validThrough: "2027-03-31",
             employmentType: "OTHER",
             directApply: false,
-            jobLocationType: "TELECOMMUTE",
-            applicantLocationRequirements: [{ "@type": "Country", name: "DE" }],
             hiringOrganization: { "@type": "Organization", name: "Aura Historia" },
             jobLocation: { address: { addressLocality: "Leipzig", addressCountry: "DE" } },
+        });
+    });
+
+    it("leaves telecommuting out for a remote role open anywhere, which names no country", () => {
+        const [posting] = buildCareerRoleStructuredData(INPUT);
+        expect(ROLE.applicantCountries).toEqual([]);
+        expect(posting).not.toHaveProperty("jobLocationType");
+        expect(posting).not.toHaveProperty("applicantLocationRequirements");
+    });
+
+    it("marks a remote role limited to named countries as telecommuting", () => {
+        const [posting] = buildCareerRoleStructuredData({
+            ...INPUT,
+            role: { ...ROLE, applicantCountries: ["DE", "AT"] },
+        });
+        expect(posting).toMatchObject({
+            jobLocationType: "TELECOMMUTE",
+            applicantLocationRequirements: [
+                { "@type": "Country", name: "DE" },
+                { "@type": "Country", name: "AT" },
+            ],
         });
     });
 
@@ -40,7 +59,7 @@ describe("buildCareerRoleStructuredData", () => {
         (workplace) => {
             const [posting] = buildCareerRoleStructuredData({
                 ...INPUT,
-                role: { ...ROLE, workplace },
+                role: { ...ROLE, workplace, applicantCountries: ["DE"] },
             });
             expect(posting).not.toHaveProperty("jobLocationType");
             expect(posting).not.toHaveProperty("applicantLocationRequirements");

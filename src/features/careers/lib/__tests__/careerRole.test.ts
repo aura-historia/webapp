@@ -48,13 +48,13 @@ describe("parseCareerRole", () => {
         ).toThrow(/validThrough is before datePosted/);
         expect(() =>
             parseCareerRole(VALID.replace("workplace: onsite", "workplace: remote"), "t.md"),
-        ).toThrow(/applicantCountries: a remote role names at least one applicant country/);
+        ).not.toThrow();
         expect(() =>
             parseCareerRole(
-                VALID.replace("workplace: onsite", "workplace: remote\napplicantCountries: [DE]"),
+                VALID.replace("workplace: onsite", "workplace: remote\napplicantCountries: [de]"),
                 "t.md",
             ),
-        ).not.toThrow();
+        ).toThrow(/applicantCountries/);
         expect(() =>
             parseCareerRole(
                 VALID.replace("validThrough: 2027-03-31", "validThrough: 2027-02-31"),

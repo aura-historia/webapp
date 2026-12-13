@@ -165,7 +165,7 @@
     },
     "careers": {
       "title": "Karriere | Aura Historia",
-      "description": "Offene Stellen bei Aura Historia, einer globalen Plattform für die Suche und Entdeckung von Kunst und Antiquitäten aus Leipzig: jede Stelle vollständig beschrieben, und wie Sie sich bewerben."
+      "description": "Offene Stellen bei Aura Historia, einer globalen Plattform für die Suche und Entdeckung von Kunst und Antiquitäten aus Leipzig: jede Stelle vollständig beschrieben, und wie Du Dich bewirbst."
     },
     "careerRole": {
       "title": "{{title}} | Karriere bei Aura Historia"
@@ -8825,8 +8825,8 @@
   "careersPage": {
     "hero": {
       "eyebrow": "Karriere",
-      "title": "Bauen Sie Aura Historia <em>mit uns auf.</em>",
-      "subtitle": "Wir sind ein kleines Team in Leipzig und bauen eine globale Plattform für die Suche und Entdeckung von Kunst und Antiquitäten. Jede offene Stelle ist hier vollständig beschrieben, und Sie bewerben sich direkt bei uns.",
+      "title": "Bau Aura Historia <em>mit uns auf.</em>",
+      "subtitle": "Wir sind ein kleines Team in Leipzig und bauen eine globale Plattform für die Suche und Entdeckung von Kunst und Antiquitäten. Jede offene Stelle ist hier vollständig beschrieben, und Du bewirbst Dich direkt bei uns.",
       "openRoles_one": "{{count}} offene Stelle",
       "openRoles_other": "{{count}} offene Stellen",
       "noOpenRoles": "Keine offenen Stellen",
@@ -8836,18 +8836,18 @@
     "roles": {
       "eyebrow": "I — Offene Stellen",
       "title": "Offene <em>Stellen.</em>",
-      "description": "Lesen Sie die vollständige Beschreibung und schreiben Sie uns dann. Wir veröffentlichen jede Stelle auch bei Hochschulen und auf spezialisierten Jobbörsen; aktuell halten wir die Beschreibung auf dieser Seite.",
+      "description": "Lies die vollständige Beschreibung und schreib uns dann. Wir veröffentlichen jede Stelle auch bei Hochschulen und auf spezialisierten Jobbörsen; aktuell halten wir die Beschreibung auf dieser Seite.",
       "tagsLabel": "Eckdaten",
       "applyBy": "Bewerbung bis {{date}}",
       "empty": {
         "title": "Gerade keine <em>offenen Stellen.</em>",
-        "description": "Neue Stellen erscheinen auf dieser Seite, sobald wir sie ausschreiben. Schreiben Sie uns gern auch in der Zwischenzeit.",
-        "action": "Schreiben Sie uns"
+        "description": "Neue Stellen erscheinen auf dieser Seite, sobald wir sie ausschreiben. Schreib uns gern auch in der Zwischenzeit.",
+        "action": "Schreib uns"
       }
     },
     "team": {
       "eyebrow": "II — Das Team",
-      "title": "Mit wem Sie <em>arbeiten würden.</em>",
+      "title": "Mit wem Du <em>arbeiten würdest.</em>",
       "description": "Ein junges Unternehmen mit einem funktionierenden Produkt, mit dem Sammlerinnen und Sammler bereits Angebote suchen, speichern und verfolgen.",
       "aboutLink": "Mehr über uns",
       "founded": {
@@ -8856,7 +8856,7 @@
       },
       "people": {
         "label": "Personen",
-        "text": "Aus Webentwicklung, Datenautomatisierung und Interface-Design. Sie wären die erste Person mit Schwerpunkt Marketing."
+        "text": "Aus Webentwicklung, Datenautomatisierung und Interface-Design. Du wärst die erste Person mit Schwerpunkt Marketing."
       },
       "languages": {
         "label": "Sprachen",
@@ -8865,8 +8865,8 @@
     },
     "write": {
       "eyebrow": "Initiativbewerbungen",
-      "title": "Nichts Passendes dabei? <em>Schreiben Sie trotzdem.</em>",
-      "description": "Erzählen Sie uns, was Sie bei Aura Historia tun würden, und schicken Sie einen Link zu etwas, das Sie gebaut, geschrieben oder aufgebaut haben."
+      "title": "Nichts Passendes dabei? <em>Schreib uns trotzdem.</em>",
+      "description": "Erzähl uns, was Du bei Aura Historia tun würdest, und schick uns einen Link zu etwas, das Du gebaut, geschrieben oder aufgebaut hast."
     },
     "copyLabel": "E-Mail-Adresse kopieren",
     "copiedLabel": "E-Mail-Adresse kopiert",
@@ -8882,7 +8882,7 @@
         "title": "Diese Stelle ist nicht mehr ausgeschrieben.",
         "description": "Wir lassen die Beschreibung zur Information hier stehen."
       },
-      "closedText": "Die Bewerbungsfrist für diese Stelle endete am {{date}}. Vielen Dank für Ihr Interesse.",
+      "closedText": "Die Bewerbungsfrist für diese Stelle endete am {{date}}. Vielen Dank für Dein Interesse.",
       "allRoles": "Offene Stellen ansehen",
       "apply": "Per E-Mail bewerben",
       "applySubject": "Bewerbung: {{title}}",

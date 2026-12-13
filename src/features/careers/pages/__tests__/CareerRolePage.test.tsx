@@ -38,9 +38,9 @@ describe("CareerRolePage", () => {
     it("renders the Markdown body with anchored sections", async () => {
         await renderPage();
 
-        expect(screen.getByRole("heading", { level: 2, name: "Ihre Aufgaben" })).toHaveAttribute(
+        expect(screen.getByRole("heading", { level: 2, name: "Deine Aufgaben" })).toHaveAttribute(
             "id",
-            "section-ihre-aufgaben",
+            "section-deine-aufgaben",
         );
         expect(screen.getByText("Formale Marketingerfahrung ist nicht erforderlich.").tagName).toBe(
             "STRONG",
@@ -64,7 +64,19 @@ describe("CareerRolePage", () => {
                 `mailto:contact@aura-historia.com?subject=${encodeURIComponent("Bewerbung: Mitgründer Growth (m/w/d)")}`,
             );
         }
-        const board = within(facts).getByRole("link", { name: /Collect Talent/ });
+        expect(within(facts).queryByText("Auch ausgeschrieben auf")).not.toBeInTheDocument();
+    });
+
+    it("lists the job boards that also carry the role, opening in a new tab", async () => {
+        await renderPage({
+            ...ROLE,
+            postedOn: [{ label: "Example Jobs", url: "https://jobs.example/role" }],
+        });
+
+        const facts = screen.getByRole("complementary", { name: "Auf einen Blick" });
+        expect(within(facts).getByText("Auch ausgeschrieben auf")).toBeInTheDocument();
+        const board = within(facts).getByRole("link", { name: /Example Jobs/ });
+        expect(board).toHaveAttribute("href", "https://jobs.example/role");
         expect(board).toHaveAttribute("target", "_blank");
         expect(board).toHaveAttribute("rel", "noopener noreferrer");
     });
@@ -77,7 +89,7 @@ describe("CareerRolePage", () => {
         expect(screen.getAllByText("Geschlossen").length).toBeGreaterThan(0);
         expect(
             screen.getByText(
-                "Die Bewerbungsfrist für diese Stelle endete am 31. März 2027. Vielen Dank für Ihr Interesse.",
+                "Die Bewerbungsfrist für diese Stelle endete am 31. März 2027. Vielen Dank für Dein Interesse.",
             ),
         ).toBeInTheDocument();
     });

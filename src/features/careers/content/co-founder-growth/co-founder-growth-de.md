@@ -9,8 +9,8 @@ datePosted: 2026-12-12
 validThrough: 2027-03-31
 employmentType: OTHER
 workplace: remote
-applicantCountries: [DE]
-location: Remote innerhalb Deutschlands oder bei uns in Leipzig
+applicantCountries: []
+location: Remote (idealerweise in der EU oder in Deutschland) oder bei uns in Leipzig
 hours: Mindestens 15 Stunden pro Woche
 start: Ab sofort
 compensation: Unternehmensbeteiligung als Mitgründerin oder Mitgründer
@@ -27,7 +27,7 @@ Aura Historia ist eine Plattform für die Suche und Entdeckung von Kunst, Antiqu
 
 ## Die Rolle
 
-Du beginnst mit Social Media und wächst zum CMO: Presse, Partnerschaften, bezahlte Akquise und später ein Marketingteam in ganz Europa. Als Mitgründerin oder Mitgründer sind bist Du am Unternehmen beteiligt und gestaltest es mit uns. Du bringst mindestens 15 Stunden pro Woche mit, remote oder bei uns in Leipzig.
+Du beginnst mit Social Media und wächst zum CMO: Presse, Partnerschaften, bezahlte Akquise und später ein Marketingteam in ganz Europa. Als Mitgründerin oder Mitgründer bist Du am Unternehmen beteiligt und gestaltest es mit uns. Du bringst mindestens 15 Stunden pro Woche mit, remote oder bei uns in Leipzig.
 
 ---
 
@@ -55,7 +55,7 @@ Du beginnst mit Social Media und wächst zum CMO: Presse, Partnerschaften, bezah
 ## Von Vorteil
 
 - Erfahrung mit Automatisierung: Skripte, n8n oder Make, APIs, KI-Werkzeuge für Bild und Video.
-- Du verfolgst (besonders auf X), was in Tech und KI passiert und weißt so immer mit als erstes Bescheid, was (neues) funktioniert.
+- Du verfolgst (besonders auf X), was in Tech und KI passiert und weißt so immer mit als erstes Bescheid, was (Neues) funktioniert.
 - Du kennst den Markt, von Catawiki und Barnebys bis zu Lot-tissimo, 1stDibs und Artsy.
 
 ---
@@ -67,6 +67,6 @@ Du beginnst mit Social Media und wächst zum CMO: Presse, Partnerschaften, bezah
 
 ---
 
-## So bewerben Sie sich
+## So bewirbst Du Dich
 
-Schreib uns ganz informell bis zum **31.03.2027** an [contact@aura-historia.com](mailto:contact@aura-historia.com). Erzähl uns kurz wer Du bist und wir vereinbaren einen Termin für ein erstes Gespräch. Wie wir mit Deiner Bewerbung umgehen, beschreibt Abschnitt 9 unserer [Datenschutzerklärung](/de/privacy#section-9).
+Schreib uns ganz informell bis zum **31.03.2027** an [contact@aura-historia.com](mailto:contact@aura-historia.com). Erzähl uns kurz, wer Du bist, und wir vereinbaren einen Termin für ein erstes Gespräch. Wie wir mit Deiner Bewerbung umgehen, beschreibt Abschnitt 9 unserer [Datenschutzerklärung](/de/privacy#section-9).

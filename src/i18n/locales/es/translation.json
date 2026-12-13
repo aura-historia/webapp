@@ -8825,8 +8825,8 @@
   "careersPage": {
     "hero": {
       "eyebrow": "Empleo",
-      "title": "Construya Aura Historia <em>con nosotros.</em>",
-      "subtitle": "Somos un equipo pequeño en Leipzig que construye una plataforma global de búsqueda y descubrimiento de arte y antigüedades. Cada puesto abierto se describe aquí por completo y usted presenta su candidatura directamente a nosotros.",
+      "title": "Construye Aura Historia <em>con nosotros.</em>",
+      "subtitle": "Somos un equipo pequeño en Leipzig que construye una plataforma global de búsqueda y descubrimiento de arte y antigüedades. Cada puesto abierto se describe aquí por completo y presentas tu candidatura directamente a nosotros.",
       "openRoles_one": "{{count}} puesto abierto",
       "openRoles_other": "{{count}} puestos abiertos",
       "noOpenRoles": "Ningún puesto abierto",
@@ -8836,18 +8836,18 @@
     "roles": {
       "eyebrow": "I — Puestos abiertos",
       "title": "Puestos <em>abiertos.</em>",
-      "description": "Lea la descripción completa y después escríbanos. También publicamos cada puesto en bolsas de empleo universitarias y especializadas; la descripción que mantenemos al día es la de esta página.",
+      "description": "Lee la descripción completa y después escríbenos. También publicamos cada puesto en bolsas de empleo universitarias y especializadas; la descripción que mantenemos al día es la de esta página.",
       "tagsLabel": "Datos del puesto",
       "applyBy": "Candidaturas hasta el {{date}}",
       "empty": {
         "title": "Ningún puesto abierto <em>por ahora.</em>",
-        "description": "Los nuevos puestos aparecen en esta página cuando los abrimos. Mientras tanto, puede escribirnos.",
-        "action": "Escríbanos"
+        "description": "Los nuevos puestos aparecen en esta página cuando los abrimos. Mientras tanto, puedes escribirnos.",
+        "action": "Escríbenos"
       }
     },
     "team": {
       "eyebrow": "II — El equipo",
-      "title": "Con quién <em>trabajaría.</em>",
+      "title": "Con quién <em>trabajarías.</em>",
       "description": "Una empresa joven con un producto que funciona y que los coleccionistas ya usan para buscar, guardar y seguir anuncios.",
       "aboutLink": "Más sobre nosotros",
       "founded": {
@@ -8856,7 +8856,7 @@
       },
       "people": {
         "label": "Personas",
-        "text": "Entre desarrollo web, automatización de datos y diseño de interfaces. Sería la primera persona centrada en el marketing."
+        "text": "Entre desarrollo web, automatización de datos y diseño de interfaces. Serías la primera persona centrada en el marketing."
       },
       "languages": {
         "label": "Idiomas",
@@ -8865,8 +8865,8 @@
     },
     "write": {
       "eyebrow": "Candidaturas espontáneas",
-      "title": "¿No encuentra su puesto? <em>Escríbanos igualmente.</em>",
-      "description": "Cuéntenos qué haría en Aura Historia y envíenos un enlace a algo que haya construido, escrito o hecho crecer."
+      "title": "¿No encuentras tu puesto? <em>Escríbenos igualmente.</em>",
+      "description": "Cuéntanos qué harías en Aura Historia y envíanos un enlace a algo que hayas construido, escrito o hecho crecer."
     },
     "copyLabel": "Copiar la dirección de correo",
     "copiedLabel": "Dirección de correo copiada",
@@ -8882,7 +8882,7 @@
         "title": "Este puesto está cerrado.",
         "description": "Mantenemos aquí la descripción como referencia."
       },
-      "closedText": "El plazo para este puesto terminó el {{date}}. Gracias por su interés.",
+      "closedText": "El plazo para este puesto terminó el {{date}}. Gracias por tu interés.",
       "allRoles": "Ver los puestos abiertos",
       "apply": "Enviar candidatura por correo",
       "applySubject": "Candidatura: {{title}}",

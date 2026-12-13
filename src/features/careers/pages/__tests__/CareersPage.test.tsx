@@ -19,15 +19,15 @@ describe("CareersPage", () => {
         await renderPage();
 
         expect(
-            screen.getByRole("heading", { level: 1, name: "Bauen Sie Aura Historia mit uns auf." }),
+            screen.getByRole("heading", { level: 1, name: "Bau Aura Historia mit uns auf." }),
         ).toBeInTheDocument();
         expect(screen.getByText("1 offene Stelle")).toBeInTheDocument();
         expect(
             screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
         ).toEqual([
             "Offene Stellen.",
-            "Mit wem Sie arbeiten würden.",
-            "Nichts Passendes dabei? Schreiben Sie trotzdem.",
+            "Mit wem Du arbeiten würdest.",
+            "Nichts Passendes dabei? Schreib uns trotzdem.",
         ]);
         expect(screen.getByText("4")).toBeInTheDocument();
     });
@@ -48,10 +48,7 @@ describe("CareersPage", () => {
         expect(
             screen.getByRole("heading", { level: 3, name: "Gerade keine offenen Stellen." }),
         ).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: "Schreiben Sie uns" })).toHaveAttribute(
-            "href",
-            "#write",
-        );
+        expect(screen.getByRole("link", { name: "Schreib uns" })).toHaveAttribute("href", "#write");
     });
 
     it("offers the address with Copy and links the privacy policy's applications section", async () => {

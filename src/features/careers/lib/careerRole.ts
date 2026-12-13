@@ -33,11 +33,12 @@ const careerRoleSchema = z
         datePosted: z.iso.date(),
         validThrough: z.iso.date(),
         employmentType: z.enum(EMPLOYMENT_TYPES),
-        /** Only `remote` roles are offered as telecommuting (fully remote) in the structured data. */
+        /** `remote`: the role can be done fully remotely; `hybrid`: partly at the office; `onsite`. */
         workplace: z.enum(["remote", "hybrid", "onsite"]),
         /**
-         * ISO 3166-1 alpha-2 codes of the countries applicants may work from; at least one for a
-         * `remote` role, as Google Jobs requires for telecommuting.
+         * ISO 3166-1 alpha-2 codes of the only countries applicants may work from, for a `remote`
+         * role limited to them. Leave it empty when anyone may apply from anywhere: preferences
+         * ("ideally in the EU") go in `location`, not here.
          */
         applicantCountries: z.array(z.string().regex(/^[A-Z]{2}$/)).default([]),
         location: z.string().min(1).optional(),
@@ -51,11 +52,7 @@ const careerRoleSchema = z
             .array(z.object({ label: z.string().min(1), url: z.url({ protocol: /^https$/ }) }))
             .default([]),
     })
-    .strict()
-    .refine((role) => role.workplace !== "remote" || role.applicantCountries.length > 0, {
-        message: "a remote role names at least one applicant country",
-        path: ["applicantCountries"],
-    });
+    .strict();
 
 export type CareerRoleFields = z.infer<typeof careerRoleSchema>;
 

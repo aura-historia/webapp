@@ -73,7 +73,9 @@ export function buildCareerRoleStructuredData({
 }: CareerRoleStructuredDataInput) {
     if (role.status !== "open") return [];
 
-    const telecommute = role.workplace === "remote";
+    // Google Jobs accepts TELECOMMUTE only with the countries applicants may work from; a role open
+    // to anyone, anywhere, has none to name, so it is published at its Leipzig location only.
+    const telecommute = role.workplace === "remote" && role.applicantCountries.length > 0;
     const jobPosting = {
         "@context": "https://schema.org",
         "@type": "JobPosting",
