@@ -20,7 +20,6 @@ import {
 } from "@/features/account-management/hooks/useUserAddresses.ts";
 import { CARD_CLASS } from "@/features/account-management/lib/accountStyles.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
@@ -121,7 +120,10 @@ function SavedAddressesCard({ viewerCacheKey }: { readonly viewerCacheKey: strin
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <span
                     id="saved-addresses-list-label"
-                    className={monoLabelVariants({ size: "kicker", className: "text-ink-muted" })}
+                    className={monoLabelVariants({
+                        size: "kicker",
+                        className: "text-ink-muted",
+                    })}
                 >
                     {t("account.addresses.listLabel")}
                 </span>
@@ -203,7 +205,10 @@ function useSearchLocationSwitches(viewerCacheKey: string) {
     const { t } = useTranslation();
     const destination = useBrowsingDestination(viewerCacheKey);
     const save = useSetBrowsingDestination(viewerCacheKey);
-    const [target, setTarget] = useState<{ readonly addressId: string; readonly on: boolean }>();
+    const [target, setTarget] = useState<{
+        readonly addressId: string;
+        readonly on: boolean;
+    }>();
 
     const view = destination.data;
     const savedId = view?.destination.kind === "ADDRESS" ? view.destination.addressId : undefined;
@@ -295,7 +300,7 @@ function StatePanel({
             >
                 {icon}
             </span>
-            <p className="font-serif text-title-md [&_em]:italic">{title}</p>
+            <p className="font-serif text-title-md">{title}</p>
             <p className="max-w-[420px] text-body-sm text-ink-secondary">{description}</p>
             {children}
         </div>
@@ -307,9 +312,7 @@ function EmptyPanel() {
     return (
         <StatePanel
             icon={<MapPin className="size-[22px]" strokeWidth={1.6} />}
-            title={
-                <Trans i18nKey="account.addresses.empty.title" components={HEADLINE_COMPONENTS} />
-            }
+            title={<Trans i18nKey="account.addresses.empty.title" />}
             description={t("account.addresses.empty.description")}
         />
     );
@@ -322,9 +325,7 @@ function ListErrorPanel({ onRetry }: { readonly onRetry: () => void }) {
             role="alert"
             tone="danger"
             icon={<TriangleAlert className="size-[22px]" strokeWidth={1.8} />}
-            title={
-                <Trans i18nKey="account.addresses.error.title" components={HEADLINE_COMPONENTS} />
-            }
+            title={<Trans i18nKey="account.addresses.error.title" />}
             description={t("account.addresses.error.description")}
         >
             <Button onClick={onRetry} variant="secondary" className="mt-1 px-[22px]">
@@ -340,12 +341,7 @@ function AccessLostPanel() {
         <StatePanel
             role="alert"
             icon={<Lock className="size-[22px]" strokeWidth={1.6} />}
-            title={
-                <Trans
-                    i18nKey="account.addresses.accessLost.title"
-                    components={HEADLINE_COMPONENTS}
-                />
-            }
+            title={<Trans i18nKey="account.addresses.accessLost.title" />}
             description={t("account.addresses.accessLost.description")}
         >
             <Link
@@ -391,7 +387,12 @@ function CardSkeleton() {
     const { t } = useTranslation();
     return (
         <div className={cn(CARD_CLASS, "flex flex-col gap-5")}>
-            <span className={monoLabelVariants({ size: "kicker", className: "text-ink-muted" })}>
+            <span
+                className={monoLabelVariants({
+                    size: "kicker",
+                    className: "text-ink-muted",
+                })}
+            >
                 {t("account.addresses.listLabel")}
             </span>
             <RowsSkeleton />

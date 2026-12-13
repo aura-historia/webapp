@@ -15,7 +15,6 @@ import {
     AI_AGENTS_DEV_TAG_CLASS,
     AI_AGENTS_TEXT_LINK_CLASS,
 } from "@/features/ai-agents/lib/aiAgentsStyles.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { StatusDot } from "@/components/ui/status-mark.tsx";
@@ -69,7 +68,9 @@ function SetupSteps({ assistant }: { readonly assistant: AssistantSetup }) {
 
     return (
         <ol
-            aria-label={t("aiAgentsPage.connect.stepsLabel", { name: assistant.name })}
+            aria-label={t("aiAgentsPage.connect.stepsLabel", {
+                name: assistant.name,
+            })}
             className="border-t border-ink"
         >
             {assistant.steps.map((step, index) => (
@@ -108,11 +109,10 @@ function ComingSoon({
     return (
         <div className="flex flex-col gap-5 border-t border-ink pt-7">
             <DevelopmentTag />
-            <p className="font-serif text-title-md [&_em]:italic">
+            <p className="font-serif text-title-md">
                 <Trans
                     i18nKey="aiAgentsPage.connect.soon.title"
                     values={{ name: assistant.name }}
-                    components={HEADLINE_COMPONENTS}
                 />
             </p>
             <p className="text-body text-ink-secondary">

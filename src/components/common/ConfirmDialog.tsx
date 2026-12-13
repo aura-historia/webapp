@@ -70,7 +70,7 @@ export function ConfirmDialog({
                 className="flex flex-col gap-5 p-6 sm:max-w-[480px] sm:p-7"
             >
                 <div className="flex flex-col gap-2">
-                    <AlertDialogTitle className="font-serif text-title-md font-normal wrap-anywhere [&_em]:italic">
+                    <AlertDialogTitle className="font-serif text-title-md font-normal wrap-anywhere">
                         {title}
                     </AlertDialogTitle>
                     <AlertDialogDescription asChild>

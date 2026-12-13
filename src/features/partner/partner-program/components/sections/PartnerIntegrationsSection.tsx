@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ShopifyBagIcon, WordPressIcon } from "@/components/icons/PlatformIcons.tsx";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_CREATE_EXAMPLE } from "@/features/partner/partner-program/config/partnerRequestExamples.ts";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 import {
@@ -128,14 +128,8 @@ export default function PartnerIntegrationsSection() {
             <div className="grid items-end gap-4 sm:gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-[clamp(40px,6vw,96px)]">
                 <SectionHeading
                     id="partner-integrations-heading"
-                    onInk
                     eyebrow={`IV — ${t("partnerProgram.integrations.eyebrow")}`}
-                    title={
-                        <Trans
-                            i18nKey="partnerProgram.integrations.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="partnerProgram.integrations.title" />}
                 />
                 <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {t("partnerProgram.integrations.subtitle")}

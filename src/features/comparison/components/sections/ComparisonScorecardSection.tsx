@@ -7,7 +7,6 @@ import {
     ComparisonSection,
 } from "@/features/comparison/components/ComparisonLayout.tsx";
 import type { ComparisonDefinition } from "@/features/comparison/config/comparisonDefinition.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const CELL_CLASS = "block lg:table-cell lg:border-t lg:border-line lg:px-6 lg:py-[22px]";
@@ -35,7 +34,7 @@ export function ComparisonScorecardSection({
         >
             <div className={cn(COMPARISON_SPLIT_CLASS, "items-end")}>
                 <ComparisonHeading id="comparison-scorecard-heading">
-                    <Trans i18nKey={`${ns}.scorecard.title`} components={HEADLINE_COMPONENTS} />
+                    <Trans i18nKey={`${ns}.scorecard.title`} />
                 </ComparisonHeading>
                 <p className="max-w-[560px] text-body text-ink-secondary sm:text-body-lg">
                     {t(`${ns}.scorecard.description`)}

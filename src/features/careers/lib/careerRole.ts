@@ -25,7 +25,7 @@ const careerRoleSchema = z
         slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
         /** `closed` takes the role off the index and out of search; its page stays. */
         status: z.enum(["open", "closed"]),
-        /** The page heading, plain text (as the Redesign boards set it: no italic close). */
+        /** The page heading, plain text (see "Headings" in docs/design-guidelines.md). */
         title: z.string().min(1),
         kicker: z.string().min(1),
         summary: z.string().min(1),

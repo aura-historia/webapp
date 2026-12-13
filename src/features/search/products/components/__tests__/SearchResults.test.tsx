@@ -104,7 +104,7 @@ describe("SearchResults", () => {
             <SearchResults searchFilters={{ q: "test" }} onResetFilters={vi.fn()} />,
         );
         expect(
-            screen.getByRole("heading", { name: "Fehler beim Laden der Ergebnisse." }),
+            screen.getByRole("heading", { name: "Ergebnisse konnten nicht geladen werden" }),
         ).toBeInTheDocument();
         await userEvent.click(screen.getByRole("button", { name: "Erneut versuchen" }));
         expect(refetch).toHaveBeenCalledTimes(1);
@@ -122,7 +122,7 @@ describe("SearchResults", () => {
             <SearchResults searchFilters={{ q: "test" }} onResetFilters={onResetFilters} />,
         );
         expect(
-            screen.getByRole("heading", { name: "Keine Ergebnisse gefunden." }),
+            screen.getByRole("heading", { name: "Keine Ergebnisse gefunden" }),
         ).toBeInTheDocument();
         expect(
             screen.getByText(/Versuchen Sie, Ihren Suchbegriff oder Ihre Filter anzupassen./),
@@ -263,7 +263,7 @@ describe("SearchResults", () => {
             );
 
             expect(screen.getByRole("alert")).toHaveTextContent(
-                "Diese Liefersuche ließ sich nicht ausführen.",
+                "Diese Liefersuche ließ sich nicht ausführen",
             );
             await userEvent.click(
                 screen.getByRole("button", { name: "Lieferfilter zurücksetzen" }),

@@ -94,7 +94,7 @@ function mockSources(
 
 async function renderOverview() {
     renderWithRouter(<PartnerOverviewPage />, { initialEntries: ["/de/partners"] });
-    await screen.findByRole("heading", { level: 1, name: "Partner-Dashboard." });
+    await screen.findByRole("heading", { level: 1, name: "Partner-Dashboard" });
 }
 
 /** A glance tile is the block that carries `aria-busy` around its mono label. */
@@ -109,7 +109,7 @@ function tile(label: string) {
 }
 
 function step(title: string) {
-    const steps = screen.getByRole("region", { name: "So verbinden Sie sich." });
+    const steps = screen.getByRole("region", { name: "So verbinden Sie sich" });
     const element = within(steps).getByRole("heading", { level: 3, name: title }).closest("li");
     if (!element) throw new Error(`No step ${title}`);
     return element;

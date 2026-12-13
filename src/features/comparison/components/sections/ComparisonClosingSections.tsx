@@ -12,7 +12,6 @@ import {
     type ComparisonDefinition,
     getComparisonFaq,
 } from "@/features/comparison/config/comparisonDefinition.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 function toNumber(index: number) {
@@ -41,7 +40,7 @@ export function ComparisonSourcesSection({
         >
             <div className="flex flex-col gap-5 sm:gap-6">
                 <ComparisonHeading id="comparison-sources-heading" size="sm">
-                    <Trans i18nKey={`${ns}.downstream.title`} components={HEADLINE_COMPONENTS} />
+                    <Trans i18nKey={`${ns}.downstream.title`} />
                 </ComparisonHeading>
                 <ul
                     aria-label={t(`${ns}.downstream.sourcesLabel`)}
@@ -120,7 +119,7 @@ export function ComparisonNarrativeSection({
                 <Icon className="size-[18px] sm:size-5" strokeWidth={1.7} aria-hidden="true" />
             </span>
             <ComparisonHeading id={headingId}>
-                <Trans i18nKey={`${ns}.${chapter}.title`} components={HEADLINE_COMPONENTS} />
+                <Trans i18nKey={`${ns}.${chapter}.title`} />
             </ComparisonHeading>
             <div className="flex flex-col gap-4 border-t border-ink pt-5 text-body sm:gap-5 sm:pt-7 sm:text-body-lg">
                 <p className="text-ink-secondary">{t(`${ns}.${chapter}.paragraph1`)}</p>
@@ -147,7 +146,7 @@ export function ComparisonFaqSection({
             containerClassName={cn(COMPARISON_SPLIT_CLASS, "items-start")}
         >
             <ComparisonHeading id="comparison-faq-heading" size="sm">
-                <Trans i18nKey={`${ns}.faq.title`} components={HEADLINE_COMPONENTS} />
+                <Trans i18nKey={`${ns}.faq.title`} />
             </ComparisonHeading>
             <ol className="mt-2 border-t border-ink sm:mt-0">
                 {getComparisonFaq(definition).map((item, index) => (
@@ -196,8 +195,8 @@ export function ComparisonVerdictSection({
             containerClassName="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-end gap-7 sm:gap-12"
         >
             <div className="flex flex-col gap-5 sm:gap-[22px]">
-                <ComparisonHeading id="comparison-verdict-heading" size="verdict" onDark>
-                    <Trans i18nKey={`${ns}.finalCta.title`} components={HEADLINE_COMPONENTS} />
+                <ComparisonHeading id="comparison-verdict-heading" size="verdict">
+                    <Trans i18nKey={`${ns}.finalCta.title`} />
                 </ComparisonHeading>
                 <p className="max-w-[520px] text-body text-on-oxblood-muted sm:text-body-lg">
                     {t(`${ns}.finalCta.description`)}

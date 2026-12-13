@@ -73,8 +73,6 @@ const HEADING_SIZE_CLASS = {
 interface ComparisonHeadingProps {
     readonly id: string;
     readonly size?: keyof typeof HEADING_SIZE_CLASS;
-    /** On the ink or oxblood ground the italic phrase is set in brass-light. */
-    readonly onDark?: boolean;
     readonly className?: string;
     readonly children: ReactNode;
 }
@@ -83,7 +81,6 @@ interface ComparisonHeadingProps {
 export function ComparisonHeading({
     id,
     size = "md",
-    onDark = false,
     className,
     children,
 }: ComparisonHeadingProps) {
@@ -91,9 +88,8 @@ export function ComparisonHeading({
         <h2
             id={id}
             className={cn(
-                "font-serif font-normal tracking-[-0.02em] text-balance [&_em]:italic",
+                "font-serif font-normal tracking-[-0.02em] text-balance",
                 HEADING_SIZE_CLASS[size],
-                onDark && "[&_em]:text-brass-light",
                 className,
             )}
         >

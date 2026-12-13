@@ -1,6 +1,5 @@
 import { Trans, useTranslation } from "react-i18next";
 import { TEXT_LINK_CLASS } from "@/features/content-notice/lib/contentNoticeStyles.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
@@ -21,14 +20,16 @@ export function ContentNoticeAside() {
             aria-labelledby="content-notice-how"
             className="flex flex-col gap-5 rounded-panel bg-surface-raised p-5 shadow-ring lg:sticky lg:top-24 lg:p-6"
         >
-            <span className={monoLabelVariants({ size: "label", className: "text-ink-muted" })}>
+            <span
+                className={monoLabelVariants({
+                    size: "label",
+                    className: "text-ink-muted",
+                })}
+            >
                 {t("contentNotice.aside.eyebrow")}
             </span>
-            <h2
-                id="content-notice-how"
-                className="font-serif text-title-sm font-normal [&_em]:italic"
-            >
-                <Trans i18nKey="contentNotice.aside.title" components={HEADLINE_COMPONENTS} />
+            <h2 id="content-notice-how" className="font-serif text-title-sm font-normal">
+                <Trans i18nKey="contentNotice.aside.title" />
             </h2>
             <ol className="m-0 flex list-none flex-col border-t border-line-subtle p-0">
                 {STEPS.map((step) => (

@@ -21,8 +21,8 @@ describe("NewsletterSection", () => {
     it("renders the closing band on oxblood with its headline and intro", () => {
         const heading = screen.getByRole("heading", { level: 2 });
 
-        expect(heading).toHaveTextContent("Die besten Funde, bevor sie weg sind.");
-        expect(heading.querySelector("em")).toHaveTextContent("bevor sie weg sind.");
+        expect(heading).toHaveTextContent("Ausgewählte Funde per E-Mail");
+        expect(heading.querySelector("em")).toBeNull();
         expect(heading.closest("section")).toHaveClass("bg-oxblood");
         expect(
             screen.getByText(/Ausgewählte Objekte, Marktbewegungen und neue Funktionen/),

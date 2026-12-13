@@ -127,7 +127,7 @@ describe("WatchlistPage", () => {
 
             expect(screen.getByRole("alert")).toBeInTheDocument();
             expect(
-                screen.getByRole("heading", { name: "Merkliste nicht erreichbar." }),
+                screen.getByRole("heading", { name: "Merkliste nicht erreichbar" }),
             ).toBeInTheDocument();
             expect(
                 screen.getByText(
@@ -153,7 +153,7 @@ describe("WatchlistPage", () => {
             renderWithQueryClient(<WatchlistPage />);
 
             expect(
-                screen.getByRole("heading", { name: "Ihre Merkliste ist leer." }),
+                screen.getByRole("heading", { name: "Ihre Merkliste ist leer" }),
             ).toBeInTheDocument();
             expect(
                 screen.getByText(
@@ -191,7 +191,7 @@ describe("WatchlistPage", () => {
             renderWithQueryClient(<WatchlistPage />);
 
             expect(
-                screen.getByRole("heading", { level: 1, name: "Meine Merkliste." }),
+                screen.getByRole("heading", { level: 1, name: "Meine Merkliste" }),
             ).toBeInTheDocument();
             expect(screen.queryByText("2 Artikel")).not.toBeInTheDocument();
         });

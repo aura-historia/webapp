@@ -306,7 +306,7 @@ describe("WooCommerceBrokerConsentPage", () => {
 
             expect(screen.getByText("shop.example")).toBeInTheDocument();
             expect(screen.getByText(/Ihr Konto hat/)).toHaveTextContent(
-                "Ihr Konto hat noch keinen Anbieter.",
+                "Ihr Konto hat noch keinen Anbieter",
             );
             expect(screen.queryByText("product-listings:write")).not.toBeInTheDocument();
             expect(

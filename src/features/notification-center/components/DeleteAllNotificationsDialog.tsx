@@ -1,5 +1,4 @@
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useDeleteAllNotifications } from "@/features/notification-center/api/useDeleteAllNotifications.ts";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog.tsx";
 
@@ -19,12 +18,7 @@ export function DeleteAllNotificationsDialog({ open, onOpenChange }: Props) {
         <ConfirmDialog
             open={open}
             onOpenChange={onOpenChange}
-            title={
-                <Trans
-                    i18nKey="notifications.deleteAllConfirm.title"
-                    components={HEADLINE_COMPONENTS}
-                />
-            }
+            title={<Trans i18nKey="notifications.deleteAllConfirm.title" />}
             description={t("notifications.deleteAllConfirm.description")}
             confirmLabel={t("notifications.deleteAll")}
             pendingLabel={t("notifications.deleteAllConfirm.deleting")}

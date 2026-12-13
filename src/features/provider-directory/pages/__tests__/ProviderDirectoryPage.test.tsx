@@ -167,7 +167,7 @@ describe("ProviderDirectoryPage", () => {
         ).toBeInTheDocument();
         const header = screen.getByRole("banner");
         expect(within(header).getByRole("heading", { level: 1 })).toHaveTextContent(
-            "Alle Anbieter, die wir durchsuchen, Land für Land.",
+            "Alle Anbieter, die wir durchsuchen, nach Land",
         );
         expect(within(header).getByText("Erfasste Händler").closest("div")).toHaveTextContent(
             "452",
@@ -188,9 +188,9 @@ describe("ProviderDirectoryPage", () => {
         respond({ list: () => json(page([], 0)) });
         renderPage();
 
-        const section = (
-            await screen.findByRole("heading", { name: "Händler nach Land." })
-        ).closest("section") as HTMLElement;
+        const section = (await screen.findByRole("heading", { name: "Händler nach Land" })).closest(
+            "section",
+        ) as HTMLElement;
         const rows = await within(section).findAllByRole("link");
         expect(rows.map((row) => row.textContent)).toEqual([
             expect.stringMatching(/^Deutschland.*ca\. 1\.000 geschätzt.*200/),
@@ -351,7 +351,7 @@ describe("ProviderDirectoryPage", () => {
         renderPage({ q: "Casa Ybycuí", country: "DE" as never });
 
         expect(
-            await screen.findByRole("heading", { name: "Kein gelisteter Händler passt." }),
+            await screen.findByRole("heading", { name: "Kein gelisteter Händler passt" }),
         ).toBeInTheDocument();
         expect(
             screen.getByText(
@@ -374,7 +374,7 @@ describe("ProviderDirectoryPage", () => {
         expect(
             await screen.findByText("Für dieses Land ist noch kein Händler gelistet: Polen."),
         ).toBeInTheDocument();
-        const panel = screen.getByRole("heading", { name: "Kein gelisteter Händler passt." })
+        const panel = screen.getByRole("heading", { name: "Kein gelisteter Händler passt" })
             .parentElement as HTMLElement;
         const suggest = within(panel).getByRole("link", { name: "Händler vorschlagen" });
         expect(new URL(suggest.getAttribute("href") ?? "").searchParams.get("subject")).toBe(
@@ -397,8 +397,8 @@ describe("ProviderDirectoryPage", () => {
         renderPage();
 
         const alert = await screen.findByRole("alert");
-        expect(alert).toHaveTextContent("Das Verzeichnis konnte nicht geladen werden.");
-        expect(screen.getByRole("heading", { name: "Händler nach Land." })).toBeInTheDocument();
+        expect(alert).toHaveTextContent("Das Verzeichnis konnte nicht geladen werden");
+        expect(screen.getByRole("heading", { name: "Händler nach Land" })).toBeInTheDocument();
 
         fail = false;
         fireEvent.click(within(alert).getByRole("button", { name: "Erneut versuchen" }));
@@ -414,27 +414,27 @@ describe("ProviderDirectoryPage", () => {
 
         expect(await screen.findByText("Antik & Stil")).toBeInTheDocument();
         expect(await screen.findByRole("alert")).toHaveTextContent(
-            "Die Zahlen konnten nicht geladen werden.",
+            "Die Zahlen konnten nicht geladen werden",
         );
         expect(
             screen.getByText(/Aura Historia erfasst das Online-Angebot von Händlern Land für Land/),
         ).toBeInTheDocument();
         expect(screen.queryByText("Erfasste Händler")).not.toBeInTheDocument();
         expect(
-            screen.queryByRole("heading", { name: "Händler nach Land." }),
+            screen.queryByRole("heading", { name: "Händler nach Land" }),
         ).not.toBeInTheDocument();
     });
 
     it("says that auction houses are not covered yet when they are chosen", async () => {
         respond({ list: () => json(page([], 0)) });
         renderPage();
-        await screen.findByRole("heading", { name: "Händler nach Land." });
+        await screen.findByRole("heading", { name: "Händler nach Land" });
 
         const auctionHouses = screen.getByRole("button", { name: /^Auktionshäuser/ });
         fireEvent.click(auctionHouses);
 
         expect(auctionHouses).toHaveAttribute("aria-pressed", "true");
-        expect(screen.getByText("Auktionshäuser sind noch nicht erfasst.")).toBeInTheDocument();
+        expect(screen.getByText("Auktionshäuser sind noch nicht erfasst")).toBeInTheDocument();
         // The explainer speaks of dealers only, so the auction-house legend leaves it out.
         expect(
             within(screen.getByRole("list", { name: "Legende" })).queryByRole("button", {
@@ -442,14 +442,14 @@ describe("ProviderDirectoryPage", () => {
             }),
         ).not.toBeInTheDocument();
         expect(
-            screen.queryByRole("heading", { name: "Händler nach Land." }),
+            screen.queryByRole("heading", { name: "Händler nach Land" }),
         ).not.toBeInTheDocument();
 
         fireEvent.click(screen.getByRole("button", { name: "Händler anzeigen" }));
         const dealers = screen.getByRole("button", { name: /^Händler/ });
         expect(dealers).toHaveAttribute("aria-pressed", "true");
         expect(dealers).toHaveFocus();
-        expect(screen.getByRole("heading", { name: "Händler nach Land." })).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Händler nach Land" })).toBeInTheDocument();
     });
 
     it("offers a suggestion e-mail and the partner application", async () => {

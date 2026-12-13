@@ -7,7 +7,7 @@ import {
     AI_AGENTS_SPLIT_CLASS,
 } from "@/features/ai-agents/lib/aiAgentsStyles.ts";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 /** II — Connect: one tab per assistant, then the plain trademark disclaimer. */
@@ -25,12 +25,7 @@ export function AiAgentsConnectSection() {
                 <SectionHeading
                     id="ai-agents-connect-heading"
                     eyebrow={`II — ${t("aiAgentsPage.connect.eyebrow")}`}
-                    title={
-                        <Trans
-                            i18nKey="aiAgentsPage.connect.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="aiAgentsPage.connect.title" />}
                 />
                 <p className={AI_AGENTS_INTRO_CLASS}>{t("aiAgentsPage.connect.description")}</p>
             </div>

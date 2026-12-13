@@ -6,7 +6,6 @@ import { DeleteAccountForm } from "@/features/account-management/components/Dele
 import { PersonalDataForm } from "@/features/account-management/components/PersonalDataForm.tsx";
 import { SubscriptionPlanSection } from "@/features/account-management/components/SubscriptionPlanSection.tsx";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 import { formatEmailForDisplay } from "@/lib/emailDisplay.ts";
@@ -29,15 +28,19 @@ export function AccountPage() {
                 <p className="font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow">
                     {t("account.eyebrow")}
                 </p>
-                <h1 className="font-serif text-display-section [&_em]:italic">
-                    <Trans i18nKey="account.heading" components={HEADLINE_COMPONENTS} />
+                <h1 className="font-serif text-display-section">
+                    <Trans i18nKey="account.heading" />
                 </h1>
                 {userAccount?.email && (
                     <p className="text-body-sm text-ink-muted wrap-anywhere">
                         <Trans
                             i18nKey="account.signedInAs"
-                            values={{ email: formatEmailForDisplay(userAccount.email) }}
-                            components={{ email: <span className="text-ink" /> }}
+                            values={{
+                                email: formatEmailForDisplay(userAccount.email),
+                            }}
+                            components={{
+                                email: <span className="text-ink" />,
+                            }}
                         />
                     </p>
                 )}

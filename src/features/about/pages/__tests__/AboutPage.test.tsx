@@ -30,7 +30,7 @@ describe("AboutPage", () => {
 
         expect(
             screen.getByRole("heading", {
-                name: "Wir geben dem Kunst- und Antiquitätenmarkt mehr Übersicht.",
+                name: "Wir machen den Kunst- und Antiquitätenmarkt verständlicher",
                 level: 1,
             }),
         ).toBeInTheDocument();
@@ -42,11 +42,11 @@ describe("AboutPage", () => {
             .getAllByRole("heading", { level: 2 })
             .map((heading) => heading.textContent);
         expect(chapterHeadings).toEqual([
-            "Was Aura Historia bietet.",
-            "Was Aura Historia unterscheidet.",
-            "Wer Aura Historia nutzt.",
-            "Das Team hinter Aura Historia.",
-            "Häufig gestellte Fragen.",
+            "Was Aura Historia bietet",
+            "Was Aura Historia unterscheidet",
+            "Wer Aura Historia nutzt",
+            "Das Team hinter Aura Historia",
+            "Häufig gestellte Fragen",
         ]);
     });
 

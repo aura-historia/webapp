@@ -65,12 +65,17 @@ function dialogCopy(
         };
     }
     if (mode.kind === "applicability") {
-        return { titleKey: "applicabilityTitle", lead: t(`${prefix}.applicabilityLead`) };
+        return {
+            titleKey: "applicabilityTitle",
+            lead: t(`${prefix}.applicabilityLead`),
+        };
     }
     const retired = opened.eligibility === "RETIRED";
     return {
         titleKey: retired ? "clearRetiredTitle" : "clearTitle",
-        lead: t(`${prefix}.${retired ? "clearRetiredLead" : "clearLead"}`, { name: providerName }),
+        lead: t(`${prefix}.${retired ? "clearRetiredLead" : "clearLead"}`, {
+            name: providerName,
+        }),
     };
 }
 
@@ -134,7 +139,9 @@ export function ProviderDefaultLocationDialog({
 
     const eyebrow = (
         <p className="font-mono text-legend break-words text-brass-ink uppercase">
-            {t(`partnerListingSources.defaultLocation.dialog.eyebrow`, { name: providerName })}
+            {t(`partnerListingSources.defaultLocation.dialog.eyebrow`, {
+                name: providerName,
+            })}
         </p>
     );
     const onOpenChange = (next: boolean) => {
@@ -237,11 +244,8 @@ function AccessEnded({ onDone }: { readonly onDone: () => void }) {
     const { t } = useTranslation();
     return (
         <div role="alert" className="flex flex-col items-start gap-3">
-            <h3 className="font-serif text-title-sm font-normal [&_em]:italic">
-                <Trans
-                    i18nKey={`partnerListingSources.defaultLocation.accessEndedHeading`}
-                    components={{ em: <em /> }}
-                />
+            <h3 className="font-serif text-title-sm font-normal">
+                <Trans i18nKey={`partnerListingSources.defaultLocation.accessEndedHeading`} />
             </h3>
             <p className="text-body-sm text-ink-secondary">
                 {t(`partnerListingSources.defaultLocation.accessEndedDescription`)}
@@ -317,7 +321,9 @@ function Footer({
     return (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
             <span className="font-mono text-legend text-ink-muted uppercase">
-                {t(`partnerListingSources.defaultLocation.dialog.revision`, { revision })}
+                {t(`partnerListingSources.defaultLocation.dialog.revision`, {
+                    revision,
+                })}
             </span>
             <div className="flex w-full flex-wrap gap-2 sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none">
                 <Button onClick={onCancel} disabled={pending} variant="secondary">
@@ -716,7 +722,10 @@ function StatementFields({
                                 checked={assertion.asserted}
                                 aria-describedby={`${id}-description`}
                                 onChange={(event) =>
-                                    onChange(key, { ...assertion, asserted: event.target.checked })
+                                    onChange(key, {
+                                        ...assertion,
+                                        asserted: event.target.checked,
+                                    })
                                 }
                                 className="mt-0.5"
                             />

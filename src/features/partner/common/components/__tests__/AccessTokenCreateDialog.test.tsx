@@ -272,7 +272,7 @@ describe("AccessTokenCreateDialog", () => {
         const dialog = screen.getByRole("dialog");
         expect(within(dialog).getByText("Token erstellt")).toBeInTheDocument();
         expect(
-            within(dialog).getByRole("heading", { name: "Kopieren Sie Ihr Token jetzt." }),
+            within(dialog).getByRole("heading", { name: "Kopieren Sie Ihr Token jetzt" }),
         ).toBeInTheDocument();
         expect(dialog).toHaveAccessibleDescription(/„Product sync“ ist bereit/);
         const tokenInput = screen.getByLabelText("Access-Token");

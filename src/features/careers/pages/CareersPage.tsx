@@ -114,7 +114,6 @@ export function CareersPage({ language, roles }: CareersPageProps) {
                 >
                     <SectionHeading
                         id="careers-write-heading"
-                        onInk
                         eyebrowClassName="text-brass-light"
                         eyebrow={t("careersPage.write.eyebrow")}
                         title={t("careersPage.write.title")}

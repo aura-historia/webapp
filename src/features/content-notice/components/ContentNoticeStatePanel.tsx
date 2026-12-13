@@ -3,7 +3,6 @@ import { Link2, Trash2 } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { PRIMARY_BUTTON_CLASS } from "@/features/content-notice/lib/contentNoticeStyles.ts";
 import type { ContentNoticeTargetKind } from "@/features/content-notice/lib/contentNoticeTarget.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
@@ -22,11 +21,8 @@ export function ContentNoticeTargetGone({ kind }: { readonly kind: ContentNotice
             <span aria-hidden="true" className={ICON_CLASS}>
                 <Trash2 className="size-[22px]" strokeWidth={1.6} />
             </span>
-            <h2 className="font-serif text-title-md font-normal [&_em]:italic">
-                <Trans
-                    i18nKey={`contentNotice.notFound.${kind}Title`}
-                    components={HEADLINE_COMPONENTS}
-                />
+            <h2 className="font-serif text-title-md font-normal">
+                <Trans i18nKey={`contentNotice.notFound.${kind}Title`} />
             </h2>
             <p className="max-w-[440px] text-body text-ink-secondary">
                 {t(`contentNotice.notFound.${kind}Body`)}
@@ -54,8 +50,8 @@ export function ContentNoticeMissingTarget() {
             <span aria-hidden="true" className={ICON_CLASS}>
                 <Link2 className="size-[22px]" strokeWidth={1.6} />
             </span>
-            <h2 className="font-serif text-title-md font-normal [&_em]:italic">
-                <Trans i18nKey="contentNotice.missing.title" components={HEADLINE_COMPONENTS} />
+            <h2 className="font-serif text-title-md font-normal">
+                <Trans i18nKey="contentNotice.missing.title" />
             </h2>
             <p className="max-w-[460px] text-body text-ink-secondary">
                 {t("contentNotice.missing.body")}

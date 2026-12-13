@@ -84,7 +84,7 @@ describe("CareerRolePage", () => {
     it("keeps a closed role readable without an apply action", async () => {
         await renderPage({ ...ROLE, status: "closed" });
 
-        expect(screen.getByText("Diese Stelle ist nicht mehr ausgeschrieben.")).toBeInTheDocument();
+        expect(screen.getByText("Diese Stelle ist nicht mehr ausgeschrieben")).toBeInTheDocument();
         expect(screen.queryByRole("link", { name: "Per E-Mail bewerben" })).not.toBeInTheDocument();
         expect(screen.getAllByText("Geschlossen").length).toBeGreaterThan(0);
         expect(

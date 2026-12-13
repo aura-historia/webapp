@@ -2,7 +2,6 @@ import { Trans, useTranslation } from "react-i18next";
 
 import { OnThisPageNav } from "@/components/common/OnThisPageNav.tsx";
 import { ABOUT_SECTION_IDS, type AboutSectionId } from "@/features/about/config/aboutPage.data";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 
 const JUMP_LINKS: readonly AboutSectionId[] = Object.values(ABOUT_SECTION_IDS);
 
@@ -22,16 +21,19 @@ export function AboutHeroSection() {
                 </p>
                 <h1
                     id="about-title"
-                    className="max-w-[1000px] font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
+                    className="max-w-[1000px] font-serif text-display-hero font-normal text-balance"
                 >
-                    <Trans i18nKey="aboutPage.hero.title" components={HEADLINE_COMPONENTS} />
+                    <Trans i18nKey="aboutPage.hero.title" />
                 </h1>
                 <p className="max-w-[760px] text-lead text-pretty text-ink-secondary">
                     {t("aboutPage.hero.subtitle")}
                 </p>
                 <OnThisPageNav
                     label={t("aboutPage.hero.navLabel")}
-                    links={JUMP_LINKS.map((id) => ({ id, label: t(`aboutPage.hero.nav.${id}`) }))}
+                    links={JUMP_LINKS.map((id) => ({
+                        id,
+                        label: t(`aboutPage.hero.nav.${id}`),
+                    }))}
                 />
             </div>
         </section>

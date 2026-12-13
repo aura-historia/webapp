@@ -38,20 +38,20 @@ describe("PressPage", () => {
         expect(
             screen.getByRole("heading", {
                 level: 1,
-                name: "Sie schreiben über Aura Historia? Beginnen Sie hier.",
+                name: "Material für die Berichterstattung über Aura Historia",
             }),
         ).toBeInTheDocument();
         expect(
             screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
         ).toEqual([
-            "Aura Historia auf einen Blick.",
-            "Beschreibungen, bereit zum Zitieren.",
-            "Die Wortmarke.",
-            "Pergament, Tinte und Ochsenblut.",
-            "Drei Schriften, eine Stimme.",
-            "Screenshots und Porträts.",
-            "Nutzung dieser Materialien.",
-            "Fragen, Interviews, Bilder.",
+            "Aura Historia auf einen Blick",
+            "Beschreibungen zum Zitieren",
+            "Die Wortmarke",
+            "Pergament, Tinte und Ochsenblut",
+            "Drei Schriften",
+            "Screenshots und Porträts",
+            "Nutzung dieser Materialien",
+            "Fragen, Interviews und Bilder",
         ]);
     });
 

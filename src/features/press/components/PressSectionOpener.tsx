@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Trans } from "react-i18next";
 
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { CHAPTER_INTRO_CLASS, CHAPTER_SPLIT_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 interface PressSectionOpenerProps {
@@ -9,10 +9,9 @@ interface PressSectionOpenerProps {
     readonly headingId: string;
     /** "I — Fact sheet", already translated. */
     readonly eyebrow: string;
-    /** Translation key of the headline; its closing phrase is in `<em>`. */
+    /** Translation key of the headline. */
     readonly titleKey: string;
     readonly intro: ReactNode;
-    readonly onInk?: boolean;
     /** Shown under the intro, such as a download link. */
     readonly children?: ReactNode;
 }
@@ -23,17 +22,11 @@ export function PressSectionOpener({
     eyebrow,
     titleKey,
     intro,
-    onInk = false,
     children,
 }: PressSectionOpenerProps) {
     return (
         <div className={CHAPTER_SPLIT_CLASS}>
-            <SectionHeading
-                id={headingId}
-                onInk={onInk}
-                eyebrow={eyebrow}
-                title={<Trans i18nKey={titleKey} components={HEADLINE_COMPONENTS} />}
-            />
+            <SectionHeading id={headingId} eyebrow={eyebrow} title={<Trans i18nKey={titleKey} />} />
             <div className="flex flex-col items-start gap-5">
                 <p className={CHAPTER_INTRO_CLASS}>{intro}</p>
                 {children}

@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/form";
 import { Spinner } from "@/components/ui/spinner";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { cn } from "@/lib/utils.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
@@ -102,15 +102,9 @@ export default function NewsletterSection() {
         >
             <SectionHeading
                 id="newsletter-heading"
-                onInk
                 eyebrowClassName="text-brass-light"
                 eyebrow={t("landingPage.newsletter.eyebrow")}
-                title={
-                    <Trans
-                        i18nKey="landingPage.newsletter.title"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="landingPage.newsletter.title" />}
                 intro={
                     <span className="text-on-oxblood-muted">
                         {t("landingPage.newsletter.description")}
@@ -134,7 +128,9 @@ export default function NewsletterSection() {
                         {t("landingPage.newsletter.successMessage")}
                     </p>
                     <p className="text-body-sm text-on-oxblood-muted">
-                        {t("landingPage.newsletter.successEmailSent", { email: requestedEmail })}
+                        {t("landingPage.newsletter.successEmailSent", {
+                            email: requestedEmail,
+                        })}
                     </p>
                     <p className="text-meta text-on-oxblood-muted">
                         {t("landingPage.newsletter.successTiming")}

@@ -7,7 +7,7 @@ import { Trans, useTranslation } from "react-i18next";
 import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
 import { ObjectCard } from "@/features/landing/components/common/ObjectCard.tsx";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import {
     RECENTLY_ADDED_COUNT,
@@ -83,9 +83,7 @@ function RailHeader({
                 id="latest-heading"
                 size="rail"
                 eyebrow={t("landingPage.latest.eyebrow")}
-                title={
-                    <Trans i18nKey="landingPage.latest.title" components={HEADLINE_COMPONENTS} />
-                }
+                title={<Trans i18nKey="landingPage.latest.title" />}
             />
             <div className="hidden items-center gap-2.5 md:flex">
                 <Link
@@ -227,7 +225,10 @@ function LatestAcquisitionsRail({ products }: { readonly products: readonly Prod
     const page = (direction: -1 | 1) => {
         const track = trackRef.current;
         if (!track) return;
-        track.scrollBy({ left: direction * track.clientWidth, behavior: scrollBehavior() });
+        track.scrollBy({
+            left: direction * track.clientWidth,
+            behavior: scrollBehavior(),
+        });
     };
 
     return (
@@ -266,7 +267,10 @@ function LatestAcquisitionsRail({ products }: { readonly products: readonly Prod
                     <div
                         data-theme="dark"
                         className="absolute inset-y-0 rounded-xs bg-surface transition-[left] duration-250 ease-out motion-reduce:transition-none"
-                        style={{ left: `${rail.progressLeft}%`, width: `${rail.progressWidth}%` }}
+                        style={{
+                            left: `${rail.progressLeft}%`,
+                            width: `${rail.progressWidth}%`,
+                        }}
                     />
                 </div>
                 <span className="font-mono text-label whitespace-nowrap text-ink-secondary">

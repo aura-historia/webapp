@@ -5,12 +5,11 @@ export const TEXT_LINK_CLASS = cn(
     "focus-ring",
 );
 
-export const SECTION_HEADING_CLASS =
-    "font-serif text-title-sm font-normal sm:text-title-md [&_em]:italic";
+export const SECTION_HEADING_CLASS = "font-serif text-title-sm font-normal sm:text-title-md";
 
 export const DIALOG_CONTENT_CLASS = "gap-0 p-0";
 
-export const DIALOG_TITLE_CLASS = "font-serif text-title-md font-normal [&_em]:italic";
+export const DIALOG_TITLE_CLASS = "font-serif text-title-md font-normal";
 
 export const DIALOG_DESCRIPTION_CLASS = "text-body-sm text-ink-secondary";
 

@@ -7,7 +7,7 @@ describe("parseFrontmatter", () => {
         const { data, body } = parseFrontmatter(
             [
                 "---",
-                "title: Co-founder, *Growth*   # the italic close",
+                "title: Co-founder, *Growth*   # a trailing comment",
                 'quoted: "a: b"',
                 "tags: [Remote, 'From 15 hours', Equity]",
                 "empty: []",

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import {
     AgentDemo,
     AlertsDemo,
@@ -77,12 +77,7 @@ export function PlatformSection() {
                     id="platform-heading"
                     className="max-w-[720px]"
                     eyebrow={t("landingPage.platform.eyebrow")}
-                    title={
-                        <Trans
-                            i18nKey="landingPage.platform.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="landingPage.platform.title" />}
                 />
                 <p className="max-w-[420px] text-body text-ink-secondary sm:text-body-lg">
                     {t("landingPage.platform.intro")}

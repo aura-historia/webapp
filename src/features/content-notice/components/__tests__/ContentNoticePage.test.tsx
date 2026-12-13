@@ -28,17 +28,17 @@ describe("ContentNoticePage", () => {
     it("asks to start from a listing or provider when the link names none", () => {
         render(<ContentNoticePage data={{ status: "missing" }} />);
         expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-            "Entfernung beantragen oder Inhalt melden.",
+            "Entfernung beantragen oder Inhalt melden",
         );
         expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-            "Beginnen Sie beim Angebot oder Anbieter.",
+            "Beginnen Sie beim Angebot oder Anbieter",
         );
         expect(screen.queryByRole("form")).toBeNull();
     });
 
     it("says when the listing is gone", () => {
         render(<ContentNoticePage data={{ status: "notFound", kind: "listing" }} />);
-        expect(screen.getByRole("alert")).toHaveTextContent("Dieses Angebot gibt es nicht mehr.");
+        expect(screen.getByRole("alert")).toHaveTextContent("Dieses Angebot gibt es nicht mehr");
     });
 });
 

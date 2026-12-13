@@ -1,7 +1,6 @@
 import { Trans, useTranslation } from "react-i18next";
 
 import { EmailCopyField } from "@/components/common/EmailCopyField.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { PRESS_SECTION_IDS } from "@/features/press/config/pressPage.data.ts";
 import { CHAPTER_INTRO_CLASS, CHAPTER_SPLIT_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
@@ -30,9 +29,9 @@ export function PressContactSection() {
                     </p>
                     <h2
                         id="press-contact-heading"
-                        className="font-serif text-display-section font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
+                        className="font-serif text-display-section font-normal text-balance"
                     >
-                        <Trans i18nKey="pressPage.contact.title" components={HEADLINE_COMPONENTS} />
+                        <Trans i18nKey="pressPage.contact.title" />
                     </h2>
                     <p className={CHAPTER_INTRO_CLASS}>{t("pressPage.contact.description")}</p>
                 </div>

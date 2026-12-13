@@ -8,8 +8,8 @@
 // changes.json:
 // {
 //   "set": {
-//     "en": { "searchFilters": { "heading": "My <em>search filters.</em>" } },
-//     "de": { "searchFilters": { "heading": "Meine <em>Suchaufträge.</em>" } },
+//     "en": { "searchFilters": { "heading": "My search filters" } },
+//     "de": { "searchFilters": { "heading": "Meine Suchaufträge" } },
 //     "es": { … }, "fr": { … }, "it": { … }
 //   },
 //   "delete": ["searchFilters.title", "searchFilters.totalElements_one"]

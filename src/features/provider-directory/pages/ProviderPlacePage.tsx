@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { ErrorState } from "@/components/common/StatePanel.tsx";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import type { PlaceLocative } from "@/data/internal/geography/PlaceLocative.ts";
@@ -125,12 +124,7 @@ export function ProviderPlacePage({
 
                 {coverageQuery.isError && !coverage && (
                     <ErrorState
-                        title={
-                            <Trans
-                                i18nKey="providerDirectory.page.countries.error.title"
-                                components={HEADLINE_COMPONENTS}
-                            />
-                        }
+                        title={<Trans i18nKey="providerDirectory.page.countries.error.title" />}
                         description={t("providerDirectory.page.countries.error.text")}
                         onRetry={() => void coverageQuery.refetch()}
                         className="mt-9 rounded-panel shadow-ring sm:mt-12 sm:py-16"

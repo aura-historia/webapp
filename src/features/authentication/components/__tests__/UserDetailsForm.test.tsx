@@ -295,7 +295,7 @@ describe("UserDetailsForm", () => {
             expect(mockUpdateAccount.mock.invocationCallOrder[0]).toBeLessThan(
                 mockSubscribe.mock.invocationCallOrder[0],
             );
-            expect(mockToastSuccess).toHaveBeenCalledWith("Bitte prüfen Sie Ihr Postfach.", {
+            expect(mockToastSuccess).toHaveBeenCalledWith("Prüfen Sie Ihr Postfach", {
                 description:
                     "Sofern user@example.com unseren Newsletter empfangen kann, senden wir einen Bestätigungslink an diese Adresse. Ihr Abonnement beginnt erst, wenn Sie den Link öffnen und bestätigen.",
                 duration: 10_000,

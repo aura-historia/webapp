@@ -7,11 +7,12 @@ import {
     WinnerBadge,
 } from "@/features/comparison/components/ComparisonLayout.tsx";
 import type { ComparisonDefinition } from "@/features/comparison/config/comparisonDefinition.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const GRID_COLUMNS = Array.from({ length: 12 }, (_, index) => index);
-const STRONG_COMPONENTS = { strong: <strong className="font-semibold text-ink" /> };
+const STRONG_COMPONENTS = {
+    strong: <strong className="font-semibold text-ink" />,
+};
 
 /**
  * Formats the fixed review date in the page language. UTC keeps server and browser on the same
@@ -58,8 +59,8 @@ export function ComparisonHeroSection({
                     <p className="font-mono text-kicker text-brass-light uppercase sm:text-eyebrow">
                         {t(`${ns}.hero.eyebrow`)}
                     </p>
-                    <h1 className="font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic">
-                        <Trans i18nKey={`${ns}.hero.title`} components={HEADLINE_COMPONENTS} />
+                    <h1 className="font-serif text-display-hero font-normal text-balance">
+                        <Trans i18nKey={`${ns}.hero.title`} />
                     </h1>
                     <p className="max-w-[620px] text-lead text-pretty text-ink-secondary">
                         {t(`${ns}.hero.subtitle`)}
@@ -117,12 +118,9 @@ function QuickAnswer({ definition }: { readonly definition: ComparisonDefinition
                 </p>
                 <h2
                     id="comparison-quick-answer-heading"
-                    className="font-serif text-title-md font-normal text-balance [&_em]:italic"
+                    className="font-serif text-title-md font-normal text-balance"
                 >
-                    <Trans
-                        i18nKey={`${ns}.hero.quickAnswerTitle`}
-                        components={HEADLINE_COMPONENTS}
-                    />
+                    <Trans i18nKey={`${ns}.hero.quickAnswerTitle`} />
                 </h2>
             </div>
             <dl className="border-t border-ink">

@@ -2,7 +2,6 @@ import type { LucideIcon } from "lucide-react";
 import { TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { Trans } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { StatePanel } from "@/components/common/StatePanel.tsx";
 
 /** An empty or error state in a hairline panel (board "Partner dashboard · States"). */
@@ -24,7 +23,7 @@ export function PartnerStatePanel({
             <StatePanel
                 tone={tone}
                 icon={Icon}
-                title={<Trans i18nKey={titleKey} components={HEADLINE_COMPONENTS} />}
+                title={<Trans i18nKey={titleKey} />}
                 description={description}
             >
                 {children}

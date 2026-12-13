@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
@@ -32,12 +32,7 @@ export default function PartnerHowEasySection() {
                 id="partner-how-easy-heading"
                 align="center"
                 eyebrow={`III — ${t("partnerProgram.howEasy.eyebrow")}`}
-                title={
-                    <Trans
-                        i18nKey="partnerProgram.howEasy.title"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="partnerProgram.howEasy.title" />}
                 intro={t("partnerProgram.howEasy.subtitle")}
             />
 

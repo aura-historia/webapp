@@ -60,14 +60,14 @@ describe("ComparisonPage with the Barnebys definition", () => {
         }
     });
 
-    it("sets the closing phrase of a headline in italics", async () => {
+    it("sets headlines upright, without italics", async () => {
         await renderPage();
 
         const heading = screen.getByRole("heading", {
             level: 2,
             name: plain("compareBarnebysPage.summary.title"),
         });
-        expect(heading.querySelector("em")).toHaveTextContent("Kurzfassung");
+        expect(heading.querySelector("em")).toBeNull();
     });
 
     it("links every chapter in the nav, derived from the definition", async () => {

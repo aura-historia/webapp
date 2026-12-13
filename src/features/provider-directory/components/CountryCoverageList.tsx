@@ -2,7 +2,6 @@ import { ChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
@@ -53,7 +52,10 @@ export function CountryCoverageList({
     const list = useRef<HTMLUListElement>(null);
     const format = (value: number) => formatNumber(value, i18n.language);
     const sources = (count: number) =>
-        t(`providerDirectory.coverageMap.counts.${type}`, { count, value: format(count) });
+        t(`providerDirectory.coverageMap.counts.${type}`, {
+            count,
+            value: format(count),
+        });
     // The row's name for assistive technology: the map's sentence, with units and no "~".
     const rowLabel = (row: CountryDirectoryRow) =>
         row.estimated === undefined
@@ -83,12 +85,9 @@ export function CountryCoverageList({
             <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <h2
                     id="provider-directory-countries"
-                    className="font-serif text-title-md font-normal sm:text-title-lg [&_em]:italic"
+                    className="font-serif text-title-md font-normal sm:text-title-lg"
                 >
-                    <Trans
-                        i18nKey={`providerDirectory.page.countries.title.${type}`}
-                        components={HEADLINE_COMPONENTS}
-                    />
+                    <Trans i18nKey={`providerDirectory.page.countries.title.${type}`} />
                 </h2>
                 <MonoLabel size="label" className="text-ink-muted max-sm:hidden">
                     {t(`providerDirectory.page.countries.meta.${type}`, {

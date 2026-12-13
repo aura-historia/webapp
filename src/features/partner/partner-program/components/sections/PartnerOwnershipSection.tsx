@@ -1,6 +1,6 @@
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 
 const OWNERSHIP_ITEMS = [
@@ -28,12 +28,7 @@ export default function PartnerOwnershipSection() {
                 id="partner-ownership-heading"
                 className="max-w-[820px]"
                 eyebrow={`V — ${t("partnerProgram.ownership.eyebrow")}`}
-                title={
-                    <Trans
-                        i18nKey="partnerProgram.ownership.title"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="partnerProgram.ownership.title" />}
                 intro={t("partnerProgram.ownership.subtitle")}
             />
             <dl className="border-t border-ink">

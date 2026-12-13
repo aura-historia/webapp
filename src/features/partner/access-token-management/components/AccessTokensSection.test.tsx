@@ -158,11 +158,11 @@ function rowFor(name: string) {
 }
 
 function connectedAppsSection() {
-    return screen.getByRole("region", { name: "Verbundene Apps." });
+    return screen.getByRole("region", { name: "Verbundene Apps" });
 }
 
 function personalSection() {
-    return screen.getByRole("region", { name: "Persönliche Access-Token." });
+    return screen.getByRole("region", { name: "Persönliche Access-Token" });
 }
 
 describe("AccessTokensSection", () => {
@@ -179,7 +179,7 @@ describe("AccessTokensSection", () => {
             render(<AccessTokensSection />);
 
             expect(
-                screen.getByRole("heading", { level: 1, name: "Ihre Access-Token." }),
+                screen.getByRole("heading", { level: 1, name: "Access-Token" }),
             ).toBeInTheDocument();
             expect(screen.getByText(/^Alles, was für Ihr Konto handeln kann/)).toBeInTheDocument();
             expect(screen.getAllByRole("button", { name: "Neues Access-Token" })).toHaveLength(1);
@@ -423,7 +423,7 @@ describe("AccessTokensSection", () => {
             render(<AccessTokensSection />);
 
             const section = personalSection();
-            expect(within(section).getByText("Keine persönlichen Access-Token.")).toBeVisible();
+            expect(within(section).getByText("Keine persönlichen Access-Token")).toBeVisible();
             expect(
                 within(section).getByText(/Erstellen Sie eines, sobald Ihre eigene Integration/),
             ).toBeVisible();
@@ -642,7 +642,7 @@ describe("AccessTokensSection", () => {
             render(<AccessTokensSection />);
 
             const section = connectedAppsSection();
-            expect(within(section).getByText("Keine verbundenen Apps.")).toBeVisible();
+            expect(within(section).getByText("Keine verbundenen Apps")).toBeVisible();
             expect(within(section).queryByText(/verbunden$/)).not.toBeInTheDocument();
             expect(within(section).queryByRole("list")).not.toBeInTheDocument();
             expect(rowFor("Product sync")).toBeInTheDocument();
@@ -653,9 +653,9 @@ describe("AccessTokensSection", () => {
         mockCredentials([], []);
         render(<AccessTokensSection />);
 
-        expect(within(connectedAppsSection()).getByText("Keine verbundenen Apps.")).toBeVisible();
+        expect(within(connectedAppsSection()).getByText("Keine verbundenen Apps")).toBeVisible();
         expect(
-            within(personalSection()).getByText("Keine persönlichen Access-Token."),
+            within(personalSection()).getByText("Keine persönlichen Access-Token"),
         ).toBeVisible();
         expect(screen.queryByRole("button", { name: "Alle löschen…" })).not.toBeInTheDocument();
         expect(screen.getByRole("button", { name: "Neues Access-Token" })).toBeInTheDocument();
@@ -669,10 +669,10 @@ describe("AccessTokensSection", () => {
         const status = screen.getByRole("status");
         expect(status).toHaveTextContent("Access-Token und verbundene Apps werden geladen…");
         expect(
-            within(status).getByRole("heading", { level: 2, name: "Verbundene Apps." }),
+            within(status).getByRole("heading", { level: 2, name: "Verbundene Apps" }),
         ).toBeInTheDocument();
         expect(
-            within(status).getByRole("heading", { level: 2, name: "Persönliche Access-Token." }),
+            within(status).getByRole("heading", { level: 2, name: "Persönliche Access-Token" }),
         ).toBeInTheDocument();
         expect(
             screen.queryByRole("button", { name: "Neues Access-Token" }),
@@ -688,13 +688,13 @@ describe("AccessTokensSection", () => {
             "Ihre Access-Token und verbundenen Apps konnten nicht geladen werden.",
         );
         expect(
-            screen.getByRole("heading", { name: "Access-Token nicht verfügbar." }),
+            screen.getByRole("heading", { name: "Access-Token nicht verfügbar" }),
         ).toBeInTheDocument();
         expect(
-            screen.queryByRole("heading", { level: 2, name: "Verbundene Apps." }),
+            screen.queryByRole("heading", { level: 2, name: "Verbundene Apps" }),
         ).not.toBeInTheDocument();
         expect(
-            screen.queryByRole("heading", { level: 2, name: "Persönliche Access-Token." }),
+            screen.queryByRole("heading", { level: 2, name: "Persönliche Access-Token" }),
         ).not.toBeInTheDocument();
         await user.click(screen.getByRole("button", { name: "Erneut versuchen" }));
 

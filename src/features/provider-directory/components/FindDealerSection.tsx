@@ -6,7 +6,6 @@ import { type FormEvent, type MouseEvent, useEffect, useMemo, useRef } from "rea
 import { Trans, useTranslation } from "react-i18next";
 import { useDebouncedCallback } from "use-debounce";
 import { OptionPicker, type PickerOption } from "@/components/common/OptionPicker.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { ErrorState, StatePanel } from "@/components/common/StatePanel.tsx";
 import { Button, buttonVariants } from "@/components/ui/button.tsx";
 import { Field, Input, inputVariants, useFieldControl } from "@/components/ui/field.tsx";
@@ -90,7 +89,10 @@ function useLocationLabel(
         const country = source.country ? places.get(source.country)?.name : undefined;
         const region = source.subdivision ? regionNames?.[source.subdivision] : undefined;
         if (region && country)
-            return t("providerDirectory.page.find.location", { region, country });
+            return t("providerDirectory.page.find.location", {
+                region,
+                country,
+            });
         return region ?? country;
     };
 }
@@ -193,13 +195,9 @@ export function FindDealerSection({
             <div className="flex flex-col gap-2">
                 <h2
                     id={FIND_DEALER_HEADING_ID}
-                    className="font-serif text-title-md font-normal sm:text-title-lg [&_em]:italic"
+                    className="font-serif text-title-md font-normal sm:text-title-lg"
                 >
-                    <Trans
-                        i18nKey={headingKeys(scope).title}
-                        values={scope?.title}
-                        components={HEADLINE_COMPONENTS}
-                    />
+                    <Trans i18nKey={headingKeys(scope).title} values={scope?.title} />
                 </h2>
                 <p className={cn("text-body-sm text-ink-secondary", !scope && "max-sm:hidden")}>
                     {t(headingKeys(scope).intro)}
@@ -216,7 +214,9 @@ export function FindDealerSection({
                 <Field
                     label={
                         scope
-                            ? t("providerDirectory.place.list.nameLabel", { place: scope.locative })
+                            ? t("providerDirectory.place.list.nameLabel", {
+                                  place: scope.locative,
+                              })
                             : t("providerDirectory.page.find.nameLabel")
                     }
                     className={cn("flex-[1_1_360px]", scope && "sm:max-w-[480px]")}
@@ -280,12 +280,7 @@ export function FindDealerSection({
             {list.isError && !list.data && (
                 <ErrorState
                     headingLevel={3}
-                    title={
-                        <Trans
-                            i18nKey="providerDirectory.page.find.error.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="providerDirectory.page.find.error.title" />}
                     description={t("providerDirectory.page.find.error.text")}
                     onRetry={() => void list.refetch()}
                     className="rounded-panel bg-surface shadow-ring sm:py-16"
@@ -298,7 +293,9 @@ export function FindDealerSection({
                                 to="."
                                 search={{
                                     ...(search.q && { q: search.q }),
-                                    ...(search.country && { country: search.country }),
+                                    ...(search.country && {
+                                        country: search.country,
+                                    }),
                                 }}
                             >
                                 {t("providerDirectory.page.find.fromStart")}
@@ -311,12 +308,7 @@ export function FindDealerSection({
             {settled && sources.length === 0 && (
                 <StatePanel
                     headingLevel={3}
-                    title={
-                        <Trans
-                            i18nKey="providerDirectory.page.find.noMatch.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="providerDirectory.page.find.noMatch.title" />}
                     description={noMatchText(t, search.q, countryName, scope)}
                     className="rounded-panel bg-surface shadow-ring sm:py-16"
                 >
@@ -361,7 +353,10 @@ export function FindDealerSection({
                         resetScroll={false}
                         onClick={(event) => void showMore(event)}
                         aria-disabled={list.isFetchingNextPage || undefined}
-                        className={buttonVariants({ variant: "secondary", size: "lg" })}
+                        className={buttonVariants({
+                            variant: "secondary",
+                            size: "lg",
+                        })}
                     >
                         {list.isFetchingNextPage && <Spinner />}
                         {list.isFetchingNextPage
@@ -412,14 +407,26 @@ function noMatchText(
     scope: DealerListScope | undefined,
 ) {
     if (scope && query) {
-        return t("providerDirectory.place.noMatch.textNamePlace", { query, place: scope.locative });
+        return t("providerDirectory.place.noMatch.textNamePlace", {
+            query,
+            place: scope.locative,
+        });
     }
-    if (scope) return t("providerDirectory.place.noMatch.textPlace", { place: scope.locative });
+    if (scope)
+        return t("providerDirectory.place.noMatch.textPlace", {
+            place: scope.locative,
+        });
     if (query && country) {
-        return t("providerDirectory.page.find.noMatch.textNameCountry", { query, country });
+        return t("providerDirectory.page.find.noMatch.textNameCountry", {
+            query,
+            country,
+        });
     }
     if (query) return t("providerDirectory.page.find.noMatch.text", { query });
-    if (country) return t("providerDirectory.page.find.noMatch.textCountry", { country });
+    if (country)
+        return t("providerDirectory.page.find.noMatch.textCountry", {
+            country,
+        });
     return t("providerDirectory.page.find.noMatch.textNone");
 }
 
@@ -437,7 +444,10 @@ function CountrySelect({
     readonly onChange: (country: CountryCode | undefined) => void;
 }) {
     const { t } = useTranslation();
-    const control = useFieldControl<{ id?: string; "aria-describedby"?: string }>({});
+    const control = useFieldControl<{
+        id?: string;
+        "aria-describedby"?: string;
+    }>({});
     const allCountries = t("providerDirectory.page.find.allCountries");
     const pickerOptions = useMemo<PickerOption[]>(
         () => [

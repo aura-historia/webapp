@@ -55,7 +55,7 @@ describe("buildComparisonStructuredData", () => {
 
         expect(article).toMatchObject({
             "@type": "Article",
-            headline: "Mehr vom Kunst- und Antiquitätenmarkt sehen als nur Auktionskataloge",
+            headline: "Eine breitere Suche für Kunst und Antiquitäten als ein Auktionsaggregator",
             description: t("compareBarnebysPage.hero.subtitle"),
             dateModified: BARNEBYS_COMPARISON_LAST_REVIEWED,
             inLanguage: "de",

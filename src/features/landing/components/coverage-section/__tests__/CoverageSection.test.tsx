@@ -110,7 +110,7 @@ describe("CoverageSection", () => {
         respond(() => json(coverageBody()));
         render(section());
 
-        const chapter = screen.getByRole("region", { name: "Wo Aura Historia heute sucht." });
+        const chapter = screen.getByRole("region", { name: "Wo Aura Historia heute sucht" });
         expect(within(chapter).getByText("IV — Abdeckung")).toBeInTheDocument();
         expect(
             within(chapter).getByText(

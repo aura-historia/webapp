@@ -10,7 +10,6 @@ import {
 import type { UserSearchFilter } from "@/data/internal/search-filter/UserSearchFilter.ts";
 import { countActiveSearchFilters } from "@/data/internal/search-filter/UserSearchFilterCollection.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useUserSearchFilters } from "@/features/saved-searches/api/useUserSearchFilters.ts";
 import { CreateSearchFilterWizard } from "@/features/saved-searches/components/CreateSearchFilterWizard.tsx";
 import {
@@ -42,7 +41,10 @@ export function SearchFiltersPage() {
     const { data, isPending, error, refetch } = useUserSearchFilters();
     const { data: account, isPending: isAccountPending } = useUserAccount();
     const [query, setQuery] = useState("");
-    const [wizard, setWizard] = useState<WizardState>({ open: false, mode: "create" });
+    const [wizard, setWizard] = useState<WizardState>({
+        open: false,
+        mode: "create",
+    });
 
     const items = data?.items ?? [];
     const activeCount = countActiveSearchFilters(data);
@@ -116,12 +118,7 @@ export function SearchFiltersPage() {
         content = (
             <div className={cn(PAGE_COLUMN_CLASS, "pb-24")}>
                 <ErrorState
-                    title={
-                        <Trans
-                            i18nKey="searchFilters.loadingError.headline"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="searchFilters.loadingError.headline" />}
                     description={t("searchFilters.loadingError.description")}
                     onRetry={() => refetch()}
                 />
@@ -132,12 +129,7 @@ export function SearchFiltersPage() {
             <div className={cn(PAGE_COLUMN_CLASS, "pb-24")}>
                 <StatePanel
                     icon={Bell}
-                    title={
-                        <Trans
-                            i18nKey="searchFilters.noResults.headline"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="searchFilters.noResults.headline" />}
                     description={t("searchFilters.noResults.description")}
                 >
                     {(canCreate || isAccountPending) && (
@@ -166,15 +158,16 @@ export function SearchFiltersPage() {
         content = (
             <div className={cn(PAGE_COLUMN_CLASS, "pb-24")}>
                 <div className="flex flex-col items-center gap-3 border-t border-line-subtle px-4 py-16 text-center">
-                    <h2 className="font-serif text-title-sm font-normal [&_em]:italic">
+                    <h2 className="font-serif text-title-sm font-normal">
                         <Trans
                             i18nKey="searchFilters.noNameMatch.headline"
                             values={{ query: query.trim() }}
-                            components={HEADLINE_COMPONENTS}
                         />
                     </h2>
                     <p className="text-body-sm text-ink-secondary">
-                        {t("searchFilters.noNameMatch.description", { count: items.length })}
+                        {t("searchFilters.noNameMatch.description", {
+                            count: items.length,
+                        })}
                     </p>
                     <Button onClick={() => setQuery("")} variant="secondary" className="mt-1 h-10">
                         {t("searchFilters.noNameMatch.clear")}
@@ -228,7 +221,9 @@ export function SearchFiltersPage() {
                                         className: "text-ink-muted",
                                     })}
                                 >
-                                    {t("searchFilters.resting.meta", { count: resting.length })}
+                                    {t("searchFilters.resting.meta", {
+                                        count: resting.length,
+                                    })}
                                 </span>
                             )}
                         </div>
@@ -249,11 +244,8 @@ export function SearchFiltersPage() {
                                         <Pause className="size-[15px]" strokeWidth={1.8} />
                                     </span>
                                     <div className="flex flex-col gap-1">
-                                        <p className="font-serif text-object-title-sm text-ink-secondary sm:text-object-title [&_em]:italic">
-                                            <Trans
-                                                i18nKey="searchFilters.resting.emptyHeadline"
-                                                components={HEADLINE_COMPONENTS}
-                                            />
+                                        <p className="font-serif text-object-title-sm text-ink-secondary sm:text-object-title">
+                                            <Trans i18nKey="searchFilters.resting.emptyHeadline" />
                                         </p>
                                         <p className="text-meta text-ink-muted">
                                             {t("searchFilters.resting.empty")}
@@ -278,8 +270,8 @@ export function SearchFiltersPage() {
                 )}
             >
                 <div className="flex min-w-0 max-w-[720px] flex-col gap-3 sm:gap-4">
-                    <h1 className="font-serif text-display-section [&_em]:italic">
-                        <Trans i18nKey="searchFilters.heading" components={HEADLINE_COMPONENTS} />
+                    <h1 className="font-serif text-display-section">
+                        <Trans i18nKey="searchFilters.heading" />
                     </h1>
                     <p className="text-body-sm text-ink-secondary sm:text-body">
                         {t("searchFilters.lead")}
@@ -403,7 +395,7 @@ function WatchingBand({
                         id="search-filters-watching"
                         className={cn(
                             SECTION_HEADING_CLASS,
-                            "inline-flex items-center gap-3 text-title-lg sm:gap-4 [&_em]:text-brass-light",
+                            "inline-flex items-center gap-3 text-title-lg sm:gap-4",
                         )}
                     >
                         <span
@@ -411,16 +403,16 @@ function WatchingBand({
                             className="size-[9px] shrink-0 animate-live-pulse rounded-pill bg-signal-live motion-reduce:animate-none sm:size-2.5"
                         />
                         <span>
-                            <Trans
-                                i18nKey="searchFilters.watching.heading"
-                                components={HEADLINE_COMPONENTS}
-                            />
+                            <Trans i18nKey="searchFilters.watching.heading" />
                         </span>
                     </h2>
                     {count != null && (
                         <span
                             className={cn(
-                                monoLabelVariants({ size: "label", className: "text-ink-muted" }),
+                                monoLabelVariants({
+                                    size: "label",
+                                    className: "text-ink-muted",
+                                }),
                                 "text-tag sm:text-kicker",
                             )}
                         >

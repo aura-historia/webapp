@@ -3,7 +3,7 @@ import { Link, useHydrated } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -119,7 +119,10 @@ export function CoverageFiguresSkeleton() {
 export function CoverageSection() {
     const { t } = useTranslation();
     const hydrated = useHydrated();
-    const { data, isPending } = useQuery({ ...providerCoverageQueryOptions(), enabled: hydrated });
+    const { data, isPending } = useQuery({
+        ...providerCoverageQueryOptions(),
+        enabled: hydrated,
+    });
     // Never a snapshot before hydration, so the browser's first render matches the prerendered
     // HTML even when the cache already holds one.
     const coverage = hydrated ? data : undefined;
@@ -142,12 +145,7 @@ export function CoverageSection() {
                     <SectionHeading
                         id="coverage-heading"
                         eyebrow={t("landingPage.coverage.eyebrow")}
-                        title={
-                            <Trans
-                                i18nKey="landingPage.coverage.title"
-                                components={HEADLINE_COMPONENTS}
-                            />
-                        }
+                        title={<Trans i18nKey="landingPage.coverage.title" />}
                         intro={t("landingPage.coverage.lead")}
                     />
                     <Button asChild size="lg" className="sm:self-start">

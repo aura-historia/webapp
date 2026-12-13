@@ -2,7 +2,6 @@ import { Download } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { OnThisPageNav } from "@/components/common/OnThisPageNav.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { BRAND_KIT_URL, PRESS_SECTION_IDS } from "@/features/press/config/pressPage.data.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 
@@ -22,9 +21,9 @@ export function PressHeroSection() {
                 </p>
                 <h1
                     id="press-title"
-                    className="max-w-[980px] font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
+                    className="max-w-[980px] font-serif text-display-hero font-normal text-balance"
                 >
-                    <Trans i18nKey="pressPage.hero.title" components={HEADLINE_COMPONENTS} />
+                    <Trans i18nKey="pressPage.hero.title" />
                 </h1>
                 <p className="max-w-[720px] text-lead text-pretty text-ink-secondary">
                     {t("pressPage.hero.subtitle")}
@@ -33,14 +32,20 @@ export function PressHeroSection() {
                     <a
                         href={BRAND_KIT_URL}
                         download
-                        className={buttonVariants({ variant: "primary", size: "lg" })}
+                        className={buttonVariants({
+                            variant: "primary",
+                            size: "lg",
+                        })}
                     >
                         <Download aria-hidden="true" className="size-4" strokeWidth={1.8} />
                         {t("pressPage.hero.downloadKit")}
                     </a>
                     <a
                         href={`#${PRESS_SECTION_IDS.contact}`}
-                        className={buttonVariants({ variant: "secondary", size: "lg" })}
+                        className={buttonVariants({
+                            variant: "secondary",
+                            size: "lg",
+                        })}
                     >
                         {t("pressPage.hero.contactLink")}
                     </a>

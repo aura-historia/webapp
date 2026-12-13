@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { suggestionMailto } from "@/features/provider-directory/lib/dealerSuggestion.ts";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
@@ -10,9 +9,14 @@ export function useDealerSuggestionHref(place?: string): string {
     const { t } = useTranslation();
     return suggestionMailto(
         place
-            ? t("providerDirectory.coverageMap.panel.suggestSubject.DEALER", { country: place })
+            ? t("providerDirectory.coverageMap.panel.suggestSubject.DEALER", {
+                  country: place,
+              })
             : t("providerDirectory.page.suggestion.subject"),
-        t("providerDirectory.page.suggestion.body", { name: "", country: place ?? "" }),
+        t("providerDirectory.page.suggestion.body", {
+            name: "",
+            country: place ?? "",
+        }),
     );
 }
 
@@ -44,19 +48,15 @@ export function MissingDealerSection({
             <div className="flex flex-col gap-3">
                 <h2
                     id="provider-directory-missing"
-                    className="font-serif text-title-md font-normal sm:text-title-lg [&_em]:italic"
+                    className="font-serif text-title-md font-normal sm:text-title-lg"
                 >
                     {locative ? (
                         <Trans
                             i18nKey="providerDirectory.place.missing.title"
                             values={{ place: locative }}
-                            components={HEADLINE_COMPONENTS}
                         />
                     ) : (
-                        <Trans
-                            i18nKey="providerDirectory.page.missing.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
+                        <Trans i18nKey="providerDirectory.page.missing.title" />
                     )}
                 </h2>
                 <p className="max-w-[560px] text-body-sm text-ink-secondary sm:text-body">
@@ -73,7 +73,9 @@ export function MissingDealerSection({
                     </Link>
                 </Button>
                 <p className="basis-full text-center text-meta text-ink-muted sm:text-right">
-                    {t("providerDirectory.page.missing.writeTo", { email: CONTACT_EMAIL })}
+                    {t("providerDirectory.page.missing.writeTo", {
+                        email: CONTACT_EMAIL,
+                    })}
                 </p>
             </div>
         </section>

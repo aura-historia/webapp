@@ -17,17 +17,17 @@ describe("PartnerProgramPage", () => {
         expect(
             screen.getByRole("heading", {
                 level: 1,
-                name: "Ein ausgewählter Kreis von Händlern und Auktionshäusern.",
+                name: "Das Partnerprogramm für Händler und Auktionshäuser",
             }),
         ).toBeInTheDocument();
         for (const name of [
-            "Sammler suchen bereits. Gehören Sie zu denen, die gefunden werden.",
-            "Auffindbar bleiben, wenn sich die Suche wandelt.",
-            "Jeder kann sich bewerben. Nicht jeder kommt rein.",
-            "Ihren Bestand anbinden.",
-            "Wir bringen die Sammler. Ihr Shop bleibt Ihrer.",
-            "Was Partner am häufigsten fragen.",
-            "Ihre Objekte, in ausgewählter Gesellschaft.",
+            "Was Partner gewinnen",
+            "Auffindbar, während sich die Suche wandelt",
+            "Aufnahme nach Prüfung anhand veröffentlichter Standards",
+            "Ihren Bestand anbinden",
+            "Ihre Kunden, Ihr Checkout und Ihre Umsätze bleiben bei Ihnen",
+            "Fragen von Partnern",
+            "Bewerben Sie sich als Partner",
         ]) {
             expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
         }
@@ -71,7 +71,7 @@ describe("PartnerProgramPage", () => {
         const section = screen
             .getByRole("heading", {
                 level: 2,
-                name: "Jeder kann sich bewerben. Nicht jeder kommt rein.",
+                name: "Aufnahme nach Prüfung anhand veröffentlichter Standards",
             })
             .closest("section") as HTMLElement;
         const headings = within(section)
@@ -238,7 +238,7 @@ describe("PartnerProgramPage", () => {
 
     it("opens the FAQ with who is admitted and how long the review takes", () => {
         const faq = screen
-            .getByRole("heading", { level: 2, name: "Was Partner am häufigsten fragen." })
+            .getByRole("heading", { level: 2, name: "Fragen von Partnern" })
             .closest("section") as HTMLElement;
         const buttons = within(faq).getAllByRole("button");
         expect(buttons.slice(0, 3)).toEqual([

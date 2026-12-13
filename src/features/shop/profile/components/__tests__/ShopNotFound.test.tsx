@@ -8,7 +8,7 @@ describe("ShopNotFound", () => {
         await act(async () => renderWithRouter(<ShopNotFound />));
 
         expect(
-            screen.getByRole("heading", { name: "Anbieter nicht gefunden." }),
+            screen.getByRole("heading", { name: "Anbieter nicht gefunden" }),
         ).toBeInTheDocument();
         expect(
             screen.getByText(

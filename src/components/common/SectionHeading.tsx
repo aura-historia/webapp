@@ -1,21 +1,16 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils.ts";
 
-/** Components for `<Trans>`: the closing phrase of a headline is wrapped in `<em>`. */
-export const HEADLINE_COMPONENTS = { em: <em /> };
-
 interface SectionHeadingProps {
     /** Mono eyebrow, e.g. "II — The opportunity"; it is uppercased. */
     readonly eyebrow: string;
-    /** The headline; put its closing phrase in `<em>`. */
+    /** The headline: one plain statement, upright, without a full stop (see "Headings" in docs/design-guidelines.md). */
     readonly title: ReactNode;
     readonly intro?: ReactNode;
     readonly id?: string;
     /** `section` for chapter headlines, `rail` for the smaller headline above a carousel. */
     readonly size?: "section" | "rail";
     readonly align?: "start" | "center";
-    /** On the ink or oxblood ground the italic phrase is set in brass-light. */
-    readonly onInk?: boolean;
     readonly eyebrowClassName?: string;
     readonly className?: string;
 }
@@ -28,7 +23,6 @@ export function SectionHeading({
     id,
     size = "section",
     align = "start",
-    onInk = false,
     eyebrowClassName,
     className,
 }: SectionHeadingProps) {
@@ -51,9 +45,8 @@ export function SectionHeading({
             <h2
                 id={id}
                 className={cn(
-                    "font-serif font-normal text-balance [&_em]:italic",
+                    "font-serif font-normal text-balance",
                     size === "section" ? "text-display-section" : "text-stat sm:text-display-rail",
-                    onInk && "[&_em]:text-brass-light",
                 )}
             >
                 {title}

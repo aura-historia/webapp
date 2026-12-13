@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { SearchX, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
@@ -70,11 +69,8 @@ export function FallbackPage({
                     <span className="font-mono text-label text-brass-ink uppercase">
                         {t(`fallback.${kind}.eyebrow`)}
                     </span>
-                    <h1 className="font-serif text-display-section text-ink [&_em]:italic">
-                        <Trans
-                            i18nKey={`fallback.${kind}.headline`}
-                            components={HEADLINE_COMPONENTS}
-                        />
+                    <h1 className="font-serif text-display-section text-ink">
+                        <Trans i18nKey={`fallback.${kind}.headline`} />
                     </h1>
                     <p className="max-w-[540px] text-body text-ink-secondary">
                         {t(`fallback.${kind}.description`)}

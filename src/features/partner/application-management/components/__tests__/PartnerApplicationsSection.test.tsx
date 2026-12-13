@@ -84,7 +84,7 @@ async function renderSection(props: Parameters<typeof PartnerApplicationsSection
     // An open dialog hides the page from the accessibility tree.
     await (props.createOpen
         ? screen.findByRole("dialog", { name: "Neuer Antrag" })
-        : screen.findByRole("heading", { level: 1, name: "Partner-Anträge." }));
+        : screen.findByRole("heading", { level: 1, name: "Partner-Anträge" }));
 }
 
 async function openCreateDialog() {
@@ -215,7 +215,7 @@ describe("immutable application workflow", () => {
 
             const alert = screen.getByRole("alert");
             expect(
-                within(alert).getByRole("heading", { name: "Anträge nicht verfügbar." }),
+                within(alert).getByRole("heading", { name: "Anträge nicht verfügbar" }),
             ).toBeInTheDocument();
             expect(alert).toHaveTextContent("Ihre Partneranträge konnten nicht geladen werden.");
             await userEvent.click(within(alert).getByRole("button", { name: "Erneut versuchen" }));
@@ -226,9 +226,7 @@ describe("immutable application workflow", () => {
             mockList([]);
             await renderSection();
 
-            expect(
-                screen.getByRole("heading", { name: "Noch keine Anträge." }),
-            ).toBeInTheDocument();
+            expect(screen.getByRole("heading", { name: "Noch keine Anträge" })).toBeInTheDocument();
             expect(screen.getAllByRole("button", { name: "Neuer Antrag" })).toHaveLength(2);
             expect(
                 screen.getByRole("link", { name: "So funktioniert das Programm" }),

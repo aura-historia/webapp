@@ -3,7 +3,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { ABOUT_SECTION_IDS } from "@/features/about/config/aboutPage.data";
 import { ABOUT_SPLIT_CLASS } from "@/features/about/lib/aboutStyles.ts";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const AUDIENCE_GROUPS = [
@@ -30,11 +30,8 @@ export function AboutAudienceSection() {
         >
             <SectionHeading
                 id="about-audience-heading"
-                onInk
                 eyebrow={`III — ${t("aboutPage.audience.eyebrow")}`}
-                title={
-                    <Trans i18nKey="aboutPage.audience.title" components={HEADLINE_COMPONENTS} />
-                }
+                title={<Trans i18nKey="aboutPage.audience.title" />}
                 intro={t("aboutPage.audience.description")}
             />
             <div className="grid gap-9 min-[760px]:grid-cols-2 min-[760px]:gap-12">

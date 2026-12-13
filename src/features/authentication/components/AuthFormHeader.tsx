@@ -1,6 +1,5 @@
 import { type ReactNode, useContext, useEffect, useRef } from "react";
 import { Trans } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { AuthStepFocusContext } from "@/features/authentication/components/authStepFocus.ts";
 
 type AuthFormHeaderProps = {
@@ -32,9 +31,9 @@ export function AuthFormHeader({ eyebrow, titleKey, lead }: AuthFormHeaderProps)
             <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="outline-none font-serif text-display-section font-normal text-ink [&_em]:italic"
+                className="outline-none font-serif text-display-section font-normal text-ink"
             >
-                <Trans i18nKey={titleKey} components={HEADLINE_COMPONENTS} />
+                <Trans i18nKey={titleKey} />
             </h1>
             <p className="text-body text-ink-secondary wrap-anywhere">{lead}</p>
         </header>

@@ -3,7 +3,6 @@ import { ArrowRight, Bell, Bookmark, CheckCheck, Trash2 } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useNotifications } from "@/features/notification-center/api/useNotifications.ts";
 import { useMarkAllNotificationsSeen } from "@/features/notification-center/api/useMarkAllNotificationsSeen.ts";
 import { DeleteAllNotificationsDialog } from "@/features/notification-center/components/DeleteAllNotificationsDialog.tsx";
@@ -101,12 +100,7 @@ export function NotificationCenterPage() {
     } else if (error) {
         content = (
             <ErrorState
-                title={
-                    <Trans
-                        i18nKey="notifications.loadingError.headline"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="notifications.loadingError.headline" />}
                 description={t("notifications.loadingError.description")}
                 onRetry={() => refetch()}
             />
@@ -115,12 +109,7 @@ export function NotificationCenterPage() {
         content = (
             <StatePanel
                 icon={Bell}
-                title={
-                    <Trans
-                        i18nKey="notifications.noResults.headline"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="notifications.noResults.headline" />}
                 description={t("notifications.noResults.description")}
             >
                 <Link
@@ -153,7 +142,9 @@ export function NotificationCenterPage() {
                     >
                         <GroupLabel
                             label={t(`notifications.groups.${group}`)}
-                            count={t("notifications.totalElements", { count: items.length })}
+                            count={t("notifications.totalElements", {
+                                count: items.length,
+                            })}
                         />
                         <div className={GROUP_CLASS}>
                             {items.map((notification, index) => (
@@ -189,8 +180,8 @@ export function NotificationCenterPage() {
         <div className={cn(PAGE_COLUMN_CLASS, "pt-8 pb-24 sm:pt-14 sm:pb-36")}>
             <header className="mb-6 flex flex-col gap-3 border-b border-line-subtle pb-6 sm:mb-12 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-6 sm:pb-9">
                 <div className="flex max-w-[720px] min-w-0 flex-col gap-3 sm:gap-4">
-                    <h1 className="font-serif text-display-section [&_em]:italic">
-                        <Trans i18nKey="notifications.heading" components={HEADLINE_COMPONENTS} />
+                    <h1 className="font-serif text-display-section">
+                        <Trans i18nKey="notifications.heading" />
                     </h1>
                     <p className="text-body-sm text-ink-secondary sm:text-body">
                         {t("notifications.lead")}
@@ -204,13 +195,19 @@ export function NotificationCenterPage() {
                                     i18nKey="notifications.overview.unreadInline"
                                     count={unseenCount}
                                     values={{ count: unseenCount }}
-                                    components={{ count: <span className="text-oxblood" /> }}
+                                    components={{
+                                        count: <span className="text-oxblood" />,
+                                    }}
                                 />
                             </span>
                             {allLoaded && (
                                 <>
                                     <span aria-hidden="true">·</span>
-                                    <span>{t("notifications.inTotal", { count: total })}</span>
+                                    <span>
+                                        {t("notifications.inTotal", {
+                                            count: total,
+                                        })}
+                                    </span>
                                 </>
                             )}
                         </p>

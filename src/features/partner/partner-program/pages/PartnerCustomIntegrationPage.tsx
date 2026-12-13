@@ -1,7 +1,7 @@
 import { PendingPartnershipApplications } from "@/features/partner/application-management/components/PendingPartnershipApplications.tsx";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import {
     type OwnListingSource,
     type OwnListingSources,
@@ -22,7 +22,10 @@ import { Radio } from "@/components/ui/radio.tsx";
 
 type GuideStepKey = "selectSource" | "requestKey" | "preparePayload" | "verifyResults";
 
-const GUIDE_STEPS: readonly { readonly key: GuideStepKey; readonly numeral: string }[] = [
+const GUIDE_STEPS: readonly {
+    readonly key: GuideStepKey;
+    readonly numeral: string;
+}[] = [
     { key: "selectSource", numeral: "I" },
     { key: "requestKey", numeral: "II" },
     { key: "preparePayload", numeral: "III" },
@@ -70,7 +73,9 @@ const BATCH_OUTCOMES: Record<BatchMode, readonly BatchOutcome[]> = {
 
 const MODE_ROWS = ["response", "failures", "retry", "afterwards"] as const;
 const SUMMARY_ITEMS = ["accessToken", "listingSourceId", "listingBatch", "idempotencyKey"] as const;
-const CODE_COMPONENTS = { code: <code className="font-mono text-meta text-ink" /> };
+const CODE_COMPONENTS = {
+    code: <code className="font-mono text-meta text-ink" />,
+};
 
 const MONO_LABEL_CLASS = "font-mono text-label text-ink-muted uppercase";
 const INK_BUTTON_CLASS = cn(
@@ -129,7 +134,10 @@ export default function PartnerCustomIntegrationPage() {
                     listingSources={listingSources}
                     selectedListingSourceId={selectedListingSource?.listingSourceId}
                     onSelectListingSource={(listingSourceId) =>
-                        setSelection({ viewerId: user?.userId, listingSourceId })
+                        setSelection({
+                            viewerId: user?.userId,
+                            listingSourceId,
+                        })
                     }
                 />
                 <PendingPartnershipApplications enabled={isAuthenticated && isResolved} />
@@ -194,12 +202,9 @@ export default function PartnerCustomIntegrationPage() {
                         </nav>
                         <h1
                             id="custom-integration-title"
-                            className="font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
+                            className="font-serif text-display-hero font-normal text-balance"
                         >
-                            <Trans
-                                i18nKey="partnerProgram.customIntegrationPage.hero.title"
-                                components={HEADLINE_COMPONENTS}
-                            />
+                            <Trans i18nKey="partnerProgram.customIntegrationPage.hero.title" />
                         </h1>
                         <p className="max-w-[580px] text-lead text-pretty text-ink-secondary">
                             {t("partnerProgram.customIntegrationPage.hero.subtitle")}
@@ -259,10 +264,7 @@ export default function PartnerCustomIntegrationPage() {
                             id="custom-integration-concept-heading"
                             eyebrow={`I — ${t("partnerProgram.customIntegrationPage.concept.eyebrow")}`}
                             title={
-                                <Trans
-                                    i18nKey="partnerProgram.customIntegrationPage.concept.title"
-                                    components={HEADLINE_COMPONENTS}
-                                />
+                                <Trans i18nKey="partnerProgram.customIntegrationPage.concept.title" />
                             }
                             intro={t("partnerProgram.customIntegrationPage.concept.description")}
                             className="[&>p:last-child]:max-w-[560px]"
@@ -283,12 +285,7 @@ export default function PartnerCustomIntegrationPage() {
                     id="custom-integration-guide-heading"
                     className="max-w-[820px]"
                     eyebrow={`II — ${t("partnerProgram.customIntegrationPage.guide.eyebrow")}`}
-                    title={
-                        <Trans
-                            i18nKey="partnerProgram.customIntegrationPage.guide.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="partnerProgram.customIntegrationPage.guide.title" />}
                     intro={t("partnerProgram.customIntegrationPage.guide.subtitle")}
                 />
                 <ol>
@@ -351,12 +348,7 @@ export default function PartnerCustomIntegrationPage() {
                     id="custom-integration-reference-heading"
                     className="max-w-[820px]"
                     eyebrow={`III — ${t("partnerProgram.customIntegrationPage.endpoints.eyebrow")}`}
-                    title={
-                        <Trans
-                            i18nKey="partnerProgram.customIntegrationPage.endpoints.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="partnerProgram.customIntegrationPage.endpoints.title" />}
                     intro={t("partnerProgram.customIntegrationPage.endpoints.subtitle")}
                 />
 
@@ -706,17 +698,8 @@ function BatchModeCard({ mode }: { mode: BatchMode }) {
                     {t(`partnerProgram.customIntegrationPage.modes.${mode}.status`)}
                 </span>
             </div>
-            <h3
-                id={titleId}
-                className={cn(
-                    "font-serif text-title-lg font-normal sm:font-normal [&_em]:italic",
-                    isRecommended && "[&_em]:text-brass-light",
-                )}
-            >
-                <Trans
-                    i18nKey={`partnerProgram.customIntegrationPage.modes.${mode}.title`}
-                    components={HEADLINE_COMPONENTS}
-                />
+            <h3 id={titleId} className={cn("font-serif text-title-lg font-normal sm:font-normal")}>
+                <Trans i18nKey={`partnerProgram.customIntegrationPage.modes.${mode}.title`} />
             </h3>
             <div className="flex flex-col gap-1.5 rounded-lg px-3.5 py-3 shadow-field sm:gap-2 sm:px-4 sm:py-3.5">
                 <span className={MONO_LABEL_CLASS}>

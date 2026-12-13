@@ -47,7 +47,7 @@ vi.mock("../ProviderDefaultLocationField.tsx", () => ({
     ),
 }));
 
-const EMPTY_HEADING = "Noch keine Anbieter.";
+const EMPTY_HEADING = "Noch keine Anbieter";
 const EMPTY_MESSAGE =
     "Sie haben noch keinen Zugriff auf einen Anbieter. Eine frühere Freigabe wurde möglicherweise widerrufen.";
 const LOAD_ERROR =
@@ -64,7 +64,7 @@ function Harness() {
 
 async function renderSection() {
     renderWithRouter(<Harness />);
-    await screen.findByRole("heading", { level: 1, name: "Ihre Anbieter." });
+    await screen.findByRole("heading", { level: 1, name: "Ihre Anbieter" });
 }
 
 function rerender() {
@@ -232,7 +232,7 @@ describe("granted-source portfolio", () => {
         const alert = screen.getByRole("alert");
         expect(alert).toHaveTextContent(LOAD_ERROR);
         expect(
-            within(alert).getByRole("heading", { name: "Zugriff konnte nicht geprüft werden." }),
+            within(alert).getByRole("heading", { name: "Zugriff konnte nicht geprüft werden" }),
         ).toBeInTheDocument();
         expect(screen.queryByText("Aurora Antiques")).not.toBeInTheDocument();
         expect(screen.queryByText("ls_dealer")).not.toBeInTheDocument();

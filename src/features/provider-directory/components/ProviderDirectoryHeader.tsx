@@ -1,5 +1,4 @@
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
 import {
     countDealerCountries,
@@ -64,11 +63,8 @@ export function ProviderDirectoryHeader({
                 <MonoLabel as="p" size="eyebrow" className="text-brass-ink">
                     {t("providerDirectory.page.eyebrow")}
                 </MonoLabel>
-                <h1 className="font-serif text-display-section font-normal text-balance [&_em]:italic">
-                    <Trans
-                        i18nKey="providerDirectory.page.title"
-                        components={HEADLINE_COMPONENTS}
-                    />
+                <h1 className="font-serif text-display-section font-normal text-balance">
+                    <Trans i18nKey="providerDirectory.page.title" />
                 </h1>
                 <p className="max-w-[600px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {coverage

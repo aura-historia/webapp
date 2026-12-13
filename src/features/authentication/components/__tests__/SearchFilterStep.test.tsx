@@ -53,7 +53,7 @@ describe("SearchFilterStep", () => {
 
         expect(screen.getByRole("list", { name: "Registrierung, Schritt 3 von 5" })).toBeVisible();
         expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-            "Erstellen Sie Ihren ersten Suchauftrag.",
+            "Erstellen Sie Ihren ersten Suchauftrag",
         );
         expect(screen.getByRole("button", { name: "Alle überspringen" })).toBeVisible();
         expect(screen.getByRole("button", { name: "Vorerst überspringen" })).toBeVisible();

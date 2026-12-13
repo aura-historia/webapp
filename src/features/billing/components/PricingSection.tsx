@@ -16,7 +16,7 @@ import {
 import { useStripeBilling } from "@/features/billing/hooks/useStripeBilling.ts";
 import { type PricingCta, pricingCtaFor } from "@/features/billing/lib/pricingCta.ts";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { cn } from "@/lib/utils.ts";
@@ -247,12 +247,7 @@ export default function PricingSection() {
                     id="pricing-heading"
                     className="max-w-[720px]"
                     eyebrow={t("landingPage.pricing.eyebrow")}
-                    title={
-                        <Trans
-                            i18nKey="landingPage.pricing.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="landingPage.pricing.title" />}
                     intro={t("landingPage.pricing.subtitle")}
                 />
                 <IntervalToggle value={billingInterval} onChange={setBillingInterval} />

@@ -4,7 +4,6 @@ import { useCallback, useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import { MobileAppBar } from "@/features/app-shell/components/navigation/MobileAppBar.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { SaveSearchButton } from "@/features/saved-searches/components/SaveSearchButton.tsx";
 import { ScrollToTopButton } from "@/features/search/common/components/ScrollToTopButton.tsx";
 import { ActiveFilterChips } from "@/features/search/products/components/ActiveFilterChips.tsx";
@@ -70,7 +69,10 @@ export function ProductSearchPage({ searchArgs }: ProductSearchPageProps) {
     const hasQuery = searchArgs.q.trim() !== "";
 
     const countLabel = totalResults
-        ? t("search.totalObjects", { count: totalResults, formattedCount: formattedTotal })
+        ? t("search.totalObjects", {
+              count: totalResults,
+              formattedCount: formattedTotal,
+          })
         : undefined;
     // Filters apply as they change, so the new count is announced from one polite region that
     // stays mounted; it is empty while results load.
@@ -116,7 +118,7 @@ export function ProductSearchPage({ searchArgs }: ProductSearchPageProps) {
                                     />
                                 </div>
                             </div>
-                            <h1 className="font-serif text-title-lg font-normal wrap-break-word [&_em]:italic">
+                            <h1 className="font-serif text-title-lg font-normal wrap-break-word">
                                 <Trans
                                     i18nKey={
                                         searchArgs.q
@@ -124,7 +126,6 @@ export function ProductSearchPage({ searchArgs }: ProductSearchPageProps) {
                                             : "search.resultsAll"
                                     }
                                     values={{ query: searchArgs.q }}
-                                    components={HEADLINE_COMPONENTS}
                                 />
                             </h1>
                             {/* Phones: count and ranking link share a wrapping line. Each item stays

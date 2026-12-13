@@ -35,7 +35,7 @@ describe("AccountPage", () => {
 
         render(<AccountPage />);
 
-        expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Mein Account.");
+        expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Mein Account");
         expect(screen.getByText("test@example.com")).toBeInTheDocument();
 
         const nav = screen.getByRole("navigation", { name: "Account-Bereiche" });

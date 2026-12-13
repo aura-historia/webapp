@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Store } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { SHOP_PAGE_CLASS } from "@/features/shop/profile/lib/shopStyles.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { StatePanel } from "@/components/common/StatePanel.tsx";
@@ -14,7 +13,7 @@ export function ShopNotFound() {
         <div className={SHOP_PAGE_CLASS}>
             <StatePanel
                 icon={Store}
-                title={<Trans i18nKey="shop.notFound.headline" components={HEADLINE_COMPONENTS} />}
+                title={<Trans i18nKey="shop.notFound.headline" />}
                 description={t("shop.notFound.description")}
             >
                 <Link

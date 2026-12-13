@@ -133,7 +133,7 @@ describe("SearchFilterDetailPage", () => {
             renderWithQueryClient(<SearchFilterDetailPage filterId="filter-1" />);
             expect(screen.getByRole("alert")).toBeInTheDocument();
             expect(
-                screen.getByRole("heading", { name: "Suchaufträge nicht verfügbar." }),
+                screen.getByRole("heading", { name: "Suchaufträge nicht verfügbar" }),
             ).toBeInTheDocument();
             expect(screen.queryByTestId("section-matches")).not.toBeInTheDocument();
             expect(screen.getByRole("link", { name: "Meine Suchaufträge" })).toHaveAttribute(

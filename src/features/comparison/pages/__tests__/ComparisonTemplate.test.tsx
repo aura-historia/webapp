@@ -99,7 +99,7 @@ describe("ComparisonPage with a second definition", () => {
             expect(together).not.toHaveTextContent(alertsCopy);
         }
         expect(together?.querySelector("h2#comparison-together-heading")).toHaveTextContent(
-            i18n.t(`${FIXTURE_NAMESPACE}.together.title`).replace(/<\/?em>/g, ""),
+            i18n.t(`${FIXTURE_NAMESPACE}.together.title`),
         );
         expect(alerts?.querySelector("h2#comparison-alerts-heading")).toHaveTextContent(
             i18n.t(`${FIXTURE_NAMESPACE}.alerts.title`).replace(/<\/?em>/g, ""),

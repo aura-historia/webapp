@@ -5,7 +5,6 @@ import { Trans, useTranslation } from "react-i18next";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import type { SearchResultData } from "@/data/internal/search/SearchResultData.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { SaveSearchButton } from "@/features/saved-searches/components/SaveSearchButton.tsx";
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
 import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
@@ -94,12 +93,7 @@ export function SearchResults({
             <StatePanel
                 icon={TriangleAlert}
                 alert
-                title={
-                    <Trans
-                        i18nKey="search.location.rejected.headline"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="search.location.rejected.headline" />}
                 description={t("search.location.rejected.description")}
             >
                 <Button variant="secondary" onClick={() => changeLocation(undefined)}>
@@ -114,12 +108,7 @@ export function SearchResults({
             <StatePanel
                 icon={TriangleAlert}
                 alert
-                title={
-                    <Trans
-                        i18nKey="search.shipping.rejected.headline"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="search.shipping.rejected.headline" />}
                 description={t("search.shipping.rejected.description")}
             >
                 <Button variant="secondary" onClick={removeShipping}>
@@ -133,12 +122,7 @@ export function SearchResults({
         console.error(error);
         return (
             <ErrorState
-                title={
-                    <Trans
-                        i18nKey="search.messages.error.headline"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="search.messages.error.headline" />}
                 description={t("search.messages.error.description")}
                 onRetry={() => refetch()}
             />
@@ -158,13 +142,7 @@ export function SearchResults({
         return (
             <StatePanel
                 icon={SearchX}
-                title={
-                    <Trans
-                        i18nKey="search.location.noResults.headline"
-                        values={{ distance }}
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="search.location.noResults.headline" values={{ distance }} />}
                 description={t("search.location.noResults.description", {
                     distance,
                     origin: origin.label,
@@ -172,7 +150,12 @@ export function SearchResults({
             >
                 {wider && (
                     <Button
-                        onClick={() => changeLocation({ ...distanceLocation, radius: wider })}
+                        onClick={() =>
+                            changeLocation({
+                                ...distanceLocation,
+                                radius: wider,
+                            })
+                        }
                         variant="secondary"
                     >
                         {t("search.location.noResults.widen", {
@@ -255,7 +238,6 @@ function EmptyResults({
                             ? "search.shipping.noResults.headline"
                             : "search.messages.noResults.headline"
                     }
-                    components={HEADLINE_COMPONENTS}
                 />
             }
             description={

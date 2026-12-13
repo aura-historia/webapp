@@ -691,7 +691,7 @@ describe("OAuthAuthorizePage", () => {
             );
 
             expect(screen.getByText(/Ihr Konto hat/)).toHaveTextContent(
-                "Ihr Konto hat noch keinen Anbieter.",
+                "Ihr Konto hat noch keinen Anbieter",
             );
             expect(screen.getByRole("list", { name: "So verbinden Sie Ihren Shop" })).toBeVisible();
             expect(
@@ -746,7 +746,7 @@ describe("OAuthAuthorizePage", () => {
             );
 
             expect(screen.getByText(/Ihr Antrag ist/)).toHaveTextContent(
-                "Ihr Antrag ist in Prüfung.",
+                "Ihr Antrag ist in Prüfung",
             );
             expect(screen.getByText("Galerie 1")).toBeInTheDocument();
             expect(
@@ -766,9 +766,7 @@ describe("OAuthAuthorizePage", () => {
             const { unmount } = await act(async () =>
                 renderWithRouter(<OAuthAuthorizePage searchParams={providerSearch} />),
             );
-            expect(screen.getByText(/Genehmigt\./)).toHaveTextContent(
-                "Genehmigt. Der Zugriff folgt.",
-            );
+            expect(screen.getByText("Antrag genehmigt")).toBeInTheDocument();
             expect(screen.getByRole("button", { name: "Zugriff erneut prüfen" })).toBeVisible();
             unmount();
 

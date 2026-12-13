@@ -13,7 +13,7 @@ describe("FAQSection", () => {
     it("renders the chapter heading and the contact address", () => {
         expect(screen.getByText("VIII — Fragen")).toBeInTheDocument();
         expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-            "Gefragt, und beantwortet.",
+            "Häufig gestellte Fragen",
         );
         expect(screen.getByRole("link", { name: "contact@aura-historia.com" })).toHaveAttribute(
             "href",

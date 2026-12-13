@@ -1,6 +1,6 @@
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 
 const MOTIVATION_ITEMS = [
@@ -28,12 +28,7 @@ export default function PartnerMotivationSection() {
                 <SectionHeading
                     id="partner-motivation-heading"
                     eyebrow={`I — ${t("partnerProgram.motivation.eyebrow")}`}
-                    title={
-                        <Trans
-                            i18nKey="partnerProgram.motivation.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="partnerProgram.motivation.title" />}
                 />
                 <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {t("partnerProgram.motivation.subtitle")}

@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { ErrorState } from "@/components/common/StatePanel.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
@@ -88,12 +87,9 @@ export function ProviderDirectoryPage({
                         <div className="flex flex-col gap-2">
                             <h2
                                 id="provider-directory-map"
-                                className="font-serif text-title-md font-normal sm:text-title-lg [&_em]:italic"
+                                className="font-serif text-title-md font-normal sm:text-title-lg"
                             >
-                                <Trans
-                                    i18nKey="providerDirectory.page.map.title"
-                                    components={HEADLINE_COMPONENTS}
-                                />
+                                <Trans i18nKey="providerDirectory.page.map.title" />
                             </h2>
                             <p className="max-w-[560px] text-body-sm text-ink-secondary max-sm:hidden">
                                 {t("providerDirectory.page.map.intro")}
@@ -141,12 +137,7 @@ export function ProviderDirectoryPage({
 
                 {coverageQuery.isError && !coverage && (
                     <ErrorState
-                        title={
-                            <Trans
-                                i18nKey="providerDirectory.page.countries.error.title"
-                                components={HEADLINE_COMPONENTS}
-                            />
-                        }
+                        title={<Trans i18nKey="providerDirectory.page.countries.error.title" />}
                         description={t("providerDirectory.page.countries.error.text")}
                         onRetry={() => void coverageQuery.refetch()}
                         className="mb-9 rounded-panel shadow-ring sm:mb-16 sm:py-16"

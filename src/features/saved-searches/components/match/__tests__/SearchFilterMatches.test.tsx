@@ -102,7 +102,7 @@ describe("SearchFilterMatches", () => {
         renderWithQueryClient(<SearchFilterMatches filterId="filter-1" />);
         expect(observedRef).toHaveBeenCalledWith(expect.any(HTMLElement));
         expect(
-            screen.queryByRole("heading", { name: "Noch keine Treffer." }),
+            screen.queryByRole("heading", { name: "Noch keine Treffer" }),
         ).not.toBeInTheDocument();
     });
 
@@ -127,7 +127,7 @@ describe("SearchFilterMatches", () => {
             renderWithQueryClient(<SearchFilterMatches filterId="filter-1" />);
             expect(screen.getByRole("alert")).toBeInTheDocument();
             expect(
-                screen.getByRole("heading", { name: "Treffer nicht verfügbar." }),
+                screen.getByRole("heading", { name: "Treffer nicht verfügbar" }),
             ).toBeInTheDocument();
             expect(
                 screen.getByText(
@@ -149,9 +149,7 @@ describe("SearchFilterMatches", () => {
         it("renders the no-matches panel when there are no products", () => {
             setMatchesMock({ products: [], total: 0 });
             renderWithQueryClient(<SearchFilterMatches filterId="filter-1" />);
-            expect(
-                screen.getByRole("heading", { name: "Noch keine Treffer." }),
-            ).toBeInTheDocument();
+            expect(screen.getByRole("heading", { name: "Noch keine Treffer" })).toBeInTheDocument();
             expect(
                 screen.getByText(
                     "Für diesen Suchauftrag wurden noch keine passenden Objekte gefunden. Passen Sie den Suchauftrag gegebenenfalls an.",
@@ -193,7 +191,7 @@ describe("SearchFilterMatches", () => {
             setMatchesMock({ products: [buildProduct()], total: 1 });
             renderWithQueryClient(<SearchFilterMatches filterId="filter-1" />);
             expect(
-                screen.getByRole("heading", { level: 2, name: "Gefundene Objekte." }),
+                screen.getByRole("heading", { level: 2, name: "Passende Angebote" }),
             ).toBeInTheDocument();
         });
 

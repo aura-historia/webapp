@@ -223,7 +223,7 @@ describe("ProviderPlacePage", () => {
             "page",
         );
         expect(
-            screen.getByRole("heading", { level: 1, name: "Händler in Deutschland." }),
+            screen.getByRole("heading", { level: 1, name: "Händler in Deutschland" }),
         ).toBeInTheDocument();
 
         expect(
@@ -239,7 +239,7 @@ describe("ProviderPlacePage", () => {
         ).toBeInTheDocument();
         // "How we estimate" opens the explainer, dated with the country's estimate.
         await userEvent.click(screen.getByRole("button", { name: "So schätzen wir" }));
-        const explainer = await screen.findByRole("dialog", { name: "So schätzen wir." });
+        const explainer = await screen.findByRole("dialog", { name: "So schätzen wir" });
         expect(within(explainer).getByTestId("coverage-estimate-note")).toHaveTextContent(
             "Deutschland: geschätzt im Dezember 2026.",
         );
@@ -313,7 +313,7 @@ describe("ProviderPlacePage", () => {
             "/de/providers/in/deutschland",
         );
         expect(
-            screen.getByRole("heading", { level: 1, name: "Händler in Bayern." }),
+            screen.getByRole("heading", { level: 1, name: "Händler in Bayern" }),
         ).toBeInTheDocument();
         expect(
             await screen.findByText(
@@ -332,9 +332,7 @@ describe("ProviderPlacePage", () => {
             "/de/providers/in/deutschland/berlin",
             "/de/providers/in/deutschland/bremen",
         ]);
-        expect(
-            screen.getByRole("heading", { name: "Alle Händler in Bayern." }),
-        ).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Alle Händler in Bayern" })).toBeInTheDocument();
         expect(
             screen.getByRole("searchbox", { name: "Einen Händler in Bayern finden" }),
         ).toBeVisible();
@@ -408,10 +406,10 @@ describe("ProviderPlacePage", () => {
         await renderPlace("italien");
 
         expect(
-            await screen.findByRole("heading", { name: "Noch keine Händler in Italien gelistet." }),
+            await screen.findByRole("heading", { name: "Noch keine Händler in Italien gelistet" }),
         ).toBeInTheDocument();
         expect(
-            screen.getByRole("heading", { level: 1, name: "Händler in Italien." }),
+            screen.getByRole("heading", { level: 1, name: "Händler in Italien" }),
         ).toBeInTheDocument();
         expect(
             screen.getByRole("link", { name: "Die 4 Länder ansehen, die wir abdecken" }),
@@ -435,7 +433,7 @@ describe("ProviderPlacePage", () => {
         expect(await screen.findByText("Antik & Stil")).toBeInTheDocument();
         expect(
             await screen.findByRole("heading", {
-                name: "Die Zahlen konnten nicht geladen werden.",
+                name: "Die Zahlen konnten nicht geladen werden",
             }),
         ).toBeInTheDocument();
         expect(
