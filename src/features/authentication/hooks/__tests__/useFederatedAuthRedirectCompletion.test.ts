@@ -171,7 +171,7 @@ describe("useFederatedAuthRedirectCompletion", () => {
         expect(mockReadFederatedIdentity).not.toHaveBeenCalled();
     });
 
-    it.each(["localPartNotAscii", "invalid"] as const)(
+    it.each(["localPartNotAscii", "invalid", "disposableEmail"] as const)(
         "returns a %s refusal to the sign-up step to explain it there",
         async (refusal) => {
             emit({ status: "failure", refusal });

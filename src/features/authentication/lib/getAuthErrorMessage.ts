@@ -8,6 +8,8 @@ function getLambdaValidationMessage(message: string, t: TFunction): string {
             return t("auth.errors.emailLocalPartNotAscii");
         case "invalid":
             return t("validation.email.invalid");
+        case "disposableEmail":
+            return t("auth.errors.emailDisposable");
         default:
             // Never show the trigger's raw English text.
             return t("apiErrors.unknown");

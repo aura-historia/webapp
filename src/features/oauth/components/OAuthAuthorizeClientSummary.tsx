@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { OAuthConsentClient } from "@/data/internal/oauth/OAuthClient.ts";
+import { OAuthClientLogo } from "@/features/oauth/components/OAuthClientLogo.tsx";
 import { getSafeHttpsUrl, getSafeHttpsUrlOnHost } from "@/features/oauth/lib/oauthAuthorizeUrls.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -29,17 +30,12 @@ export function OAuthAuthorizeClientSummary({ client, nameId }: OAuthAuthorizeCl
             )}
         >
             <span className="inline-flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface text-oxblood shadow-field">
-                {clientLogoUri ? (
-                    <img
-                        src={clientLogoUri}
-                        alt={t("oauth.authorize.logoAlt", {
-                            appName: client.clientName,
-                        })}
-                        className="size-full object-cover"
-                    />
-                ) : (
-                    <ShieldCheck className="size-7" strokeWidth={1.6} aria-hidden="true" />
-                )}
+                <OAuthClientLogo
+                    src={clientLogoUri}
+                    alt={t("oauth.authorize.logoAlt", {
+                        appName: client.clientName,
+                    })}
+                />
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-2 pt-0.5">
                 <h2
@@ -76,9 +72,12 @@ export function OAuthAuthorizeClientSummary({ client, nameId }: OAuthAuthorizeCl
 
 /**
  * A registered client's logo and links were registered by an administrator. A metadata document
- * client asserts its own, on any host: they are shown only on the verified host of its `client_id`,
- * so a document cannot borrow another app's logo or home page (board "OAuth · Consent — agent
- * clients identified by a metadata document").
+ * client asserts its own, on any host. Its logo is shown from whatever HTTPS address the document
+ * names, because apps keep their marks on a CDN or a sibling domain (ChatGPT, Claude, VS Code), and
+ * a logo is only a picture beside the verified hosts. Its home page is a link a user would follow,
+ * so it is offered only on the verified host of its `client_id`, which keeps a document from
+ * sending users to another app's site (board "OAuth · Consent — agent clients identified by a
+ * metadata document").
  */
 function getClientPresentation(client: OAuthConsentClient): {
     readonly logoUri: string | undefined;
@@ -90,7 +89,7 @@ function getClientPresentation(client: OAuthConsentClient): {
 } {
     if (client.kind === "metadataDocument") {
         return {
-            logoUri: getSafeHttpsUrlOnHost(client.logoUri, client.clientHost),
+            logoUri: getSafeHttpsUrl(client.logoUri),
             links: { clientUri: getSafeHttpsUrlOnHost(client.clientUri, client.clientHost) },
         };
     }

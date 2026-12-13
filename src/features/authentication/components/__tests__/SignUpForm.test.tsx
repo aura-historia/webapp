@@ -101,6 +101,29 @@ describe("SignUpForm", () => {
         expect(screen.queryByText(/PreSignUp failed/)).not.toBeInTheDocument();
     });
 
+    it("asks for another address when Cognito refuses a disposable one", async () => {
+        const refusal = new Error(
+            "PreSignUp failed with error disposable email addresses are not accepted.",
+        );
+        refusal.name = "UserLambdaValidationException";
+        mockSignUp.mockRejectedValue(refusal);
+        const user = userEvent.setup();
+        const onSuccess = vi.fn();
+        await renderSignUpForm(onSuccess);
+
+        await fillCredentials(user, "jane@mailinator.com");
+        await user.click(screen.getByRole("button", { name: "Konto erstellen" }));
+
+        expect(
+            await screen.findByText(
+                "Wegwerf-E-Mail-Adressen können nicht verwendet werden. Bitte registrieren Sie sich mit einer Adresse, die Sie dauerhaft nutzen.",
+            ),
+        ).toBeInTheDocument();
+        expect(screen.getByLabelText("E-Mail")).toHaveAttribute("aria-invalid", "true");
+        expect(screen.queryByText(/PreSignUp failed/)).not.toBeInTheDocument();
+        expect(onSuccess).not.toHaveBeenCalled();
+    });
+
     async function renderSignUpForm(onSuccess = vi.fn()) {
         await act(async () => {
             renderWithRouter(

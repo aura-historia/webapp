@@ -2283,7 +2283,8 @@
       "redirectFailure": "No se pudo completar el inicio de sesión. Inténtelo de nuevo o inicie sesión con su correo electrónico.",
       "redirectTooLong": "Esta solicitud es demasiado larga para continuar con esta opción de inicio de sesión. Inicie sesión con su correo electrónico.",
       "emailLocalPartNotAscii": "La dirección de correo electrónico que ha facilitado su proveedor de inicio de sesión contiene caracteres como ü, é, ß o letras no latinas antes de la @, por lo que no podemos enviar correos a esa dirección. Regístrese con otra dirección de correo electrónico.",
-      "emailInvalid": "La dirección de correo electrónico que ha facilitado su proveedor de inicio de sesión no es válida. Regístrese con otra dirección de correo electrónico."
+      "emailInvalid": "La dirección de correo electrónico que ha facilitado su proveedor de inicio de sesión no es válida. Regístrese con otra dirección de correo electrónico.",
+      "emailDisposable": "La dirección de correo electrónico que ha facilitado su proveedor de inicio de sesión es desechable y no se admite. Regístrese con una dirección que vaya a seguir utilizando."
     },
     "signUp": {
       "firstName": "Nombre",
@@ -2374,7 +2375,8 @@
       "InvalidParameterException": "Parámetro proporcionado no válido.",
       "EmptySignInUsername": "Por favor introduce tu correo electrónico.",
       "EmptySignInPassword": "Por favor introduce tu contraseña.",
-      "emailLocalPartNotAscii": "No podemos enviar correos a una dirección con caracteres como ü, é, ß o letras no latinas antes de la @. Usa otra dirección de correo electrónico."
+      "emailLocalPartNotAscii": "No podemos enviar correos a una dirección con caracteres como ü, é, ß o letras no latinas antes de la @. Usa otra dirección de correo electrónico.",
+      "emailDisposable": "No se admiten direcciones de correo electrónico desechables. Regístrate con una dirección que vayas a seguir utilizando."
     },
     "resetPassword": {
       "title": "¿Olvidaste tu contraseña?",

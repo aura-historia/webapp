@@ -106,6 +106,14 @@ describe("getAuthErrorMessage", () => {
         expect(getAuthErrorMessage(e, t)).toBe("validation.email.invalid");
     });
 
+    it("explains a disposable address refused by the pre-sign-up trigger", () => {
+        const e = makeError(
+            "UserLambdaValidationException",
+            "PreSignUp failed with error disposable email addresses are not accepted.",
+        );
+        expect(getAuthErrorMessage(e, t)).toBe("auth.errors.emailDisposable");
+    });
+
     it.each([
         "PreSignUp failed with error email address domain must be in punycode form.",
         "PreSignUp failed with error something unexpected.",

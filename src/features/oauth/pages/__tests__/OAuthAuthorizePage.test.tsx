@@ -161,7 +161,9 @@ describe("OAuthAuthorizePage", () => {
             renderWithRouter(<OAuthAuthorizePage searchParams={defaultSearchParams} />),
         );
 
-        expect(screen.getByAltText("Logo von Test Partner App")).toBeInTheDocument();
+        const logo = screen.getByAltText("Logo von Test Partner App");
+        expect(logo).toHaveAttribute("src", "https://client.example/logo.png");
+        expect(logo).toHaveAttribute("referrerpolicy", "no-referrer");
         expect(
             screen.getByRole("link", {
                 name: "Mehr über diese App",
@@ -1208,7 +1210,7 @@ describe("OAuthAuthorizePage for a metadata document client", () => {
         ).toBeInTheDocument();
     });
 
-    it("shows the logo and home page only on the verified client host", async () => {
+    it("shows the logo and links the home page on the verified client host", async () => {
         await renderAgentConsent();
 
         expect(
@@ -1222,7 +1224,7 @@ describe("OAuthAuthorizePage for a metadata document client", () => {
         expect(screen.queryByRole("link", { name: "Nutzungsbedingungen" })).not.toBeInTheDocument();
     });
 
-    it("shows no logo or home page from another host, as for VS Code", async () => {
+    it("shows a logo hosted elsewhere but links no home page from another host, as for VS Code (#1508)", async () => {
         mockAgentClient({
             clientId: "https://vscode.dev/oauth/client-metadata.json",
             clientName: "Visual Studio Code",
@@ -1234,8 +1236,45 @@ describe("OAuthAuthorizePage for a metadata document client", () => {
         await renderAgentConsent({ client_id: "https://vscode.dev/oauth/client-metadata.json" });
 
         expect(screen.getByText("Visual Studio Code")).toBeInTheDocument();
-        expect(document.querySelector("img")).not.toBeInTheDocument();
+        const logo = screen.getByAltText(
+            t("oauth.authorize.logoAlt", { appName: "Visual Studio Code" }),
+        );
+        expect(logo).toHaveAttribute("src", "https://code.visualstudio.com/assets/favicon.png");
+        expect(logo).toHaveAttribute("referrerpolicy", "no-referrer");
         expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    });
+
+    it.each([
+        ["plain HTTP", "http://cdn.example/claude-logo.png"],
+        ["a data URL", "data:image/png;base64,AAAA"],
+        ["a script URL", "javascript:alert(1)"],
+        ["a protocol-relative address", "//cdn.example/claude-logo.png"],
+        ["a scheme without slashes", "https:cdn.example/claude-logo.png"],
+    ])("never loads a logo given as %s", async (_, logoUri) => {
+        mockAgentClient({ logoUri });
+
+        await renderAgentConsent();
+
+        expect(screen.getByRole("heading", { name: "Claude" })).toBeInTheDocument();
+        expect(document.querySelector("img")).not.toBeInTheDocument();
+    });
+
+    it("shows the shield when the document names no logo", async () => {
+        mockAgentClient({ logoUri: undefined });
+
+        await renderAgentConsent();
+
+        expect(screen.getByRole("heading", { name: "Claude" })).toBeInTheDocument();
+        expect(document.querySelector("img")).not.toBeInTheDocument();
+    });
+
+    it("falls back to the shield when the logo does not load", async () => {
+        await renderAgentConsent();
+
+        fireEvent.error(screen.getByAltText(t("oauth.authorize.logoAlt", { appName: "Claude" })));
+
+        expect(document.querySelector("img")).not.toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Claude" })).toBeInTheDocument();
     });
 
     it("warns prominently when every callback returns to the user's device", async () => {
