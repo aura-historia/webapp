@@ -25,7 +25,7 @@ const careerRoleSchema = z
         slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
         /** `closed` takes the role off the index and out of search; its page stays. */
         status: z.enum(["open", "closed"]),
-        /** The page heading; `*…*` marks the italic close. */
+        /** The page heading, plain text (as the Redesign boards set it: no italic close). */
         title: z.string().min(1),
         kicker: z.string().min(1),
         summary: z.string().min(1),
@@ -86,7 +86,7 @@ export function parseCareerRole(source: string, fileName: string): CareerRole {
     return { ...result.data, body };
 }
 
-/** The title without its Markdown emphasis, for the tab title, the mail subject and JSON-LD. */
+/** The title as plain text, without any stray Markdown emphasis: page, tab, mail subject, JSON-LD. */
 export function plainRoleTitle(title: string): string {
     return title.replace(/[*_]/g, "").replace(/\s+/g, " ").trim();
 }

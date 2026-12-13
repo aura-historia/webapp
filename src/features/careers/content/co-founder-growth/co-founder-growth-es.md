@@ -1,7 +1,7 @@
 ---
 slug: co-founder-growth
 status: open
-title: Cofundador/a de *Growth*
+title: Cofundador/a de Growth
 kicker: Cofundación · Marketing
 summary: Construyes nuestra presencia en redes sociales y, después, en prensa, con alianzas y adquisición de pago. Con participación en la empresa desde el inicio.
 tags: [En remoto o en Leipzig, Desde 15 horas a la semana, Con participación]

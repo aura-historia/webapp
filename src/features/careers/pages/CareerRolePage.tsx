@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { CircleAlert, Mail } from "lucide-react";
-import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import Markdown from "react-markdown";
 
@@ -17,11 +16,6 @@ import { RoleStatusMark } from "@/features/careers/components/RoleStatusMark.tsx
 import { type DatedCareerRole, plainRoleTitle } from "@/features/careers/lib/careerRole.ts";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 import { cn } from "@/lib/utils.ts";
-
-/** Only the italic close of a role title is Markdown; everything else is plain text. */
-const TITLE_COMPONENTS = {
-    p: ({ children }: { readonly children?: ReactNode }) => <>{children}</>,
-};
 
 interface CareerRolePageProps {
     readonly role: DatedCareerRole;
@@ -54,14 +48,8 @@ export function CareerRolePage({ role, language }: CareerRolePageProps) {
                     </MonoLabel>
                     {!open && <RoleStatusMark open={false} />}
                 </div>
-                <h1 className="font-serif text-display-section font-normal text-balance text-ink [&_em]:italic">
-                    <Markdown
-                        allowedElements={["p", "em"]}
-                        unwrapDisallowed
-                        components={TITLE_COMPONENTS}
-                    >
-                        {role.title}
-                    </Markdown>
+                <h1 className="font-serif text-display-section font-normal text-balance text-ink">
+                    {plainRoleTitle(role.title)}
                 </h1>
                 <p className="max-w-[760px] text-lead text-pretty text-ink-secondary">
                     {role.summary}

@@ -1,7 +1,7 @@
 ---
 slug: co-founder-growth
 status: open
-title: Co-founder *Growth* (m/f)
+title: Co-founder Growth (m/f)
 kicker: Co-fondazione · Marketing
 summary: Costruisci la nostra presenza sui social, poi nella stampa, con partnership e acquisizione a pagamento. Con una partecipazione nella società fin dall’inizio.
 tags: [Da remoto o a Lipsia, Da 15 ore a settimana, Con partecipazione]

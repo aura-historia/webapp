@@ -19,12 +19,12 @@ async function renderPage(role: DatedCareerRole = ROLE) {
 }
 
 describe("CareerRolePage", () => {
-    it("renders the title with its italic close, the summary and the dates", async () => {
+    it("renders the plain title, the summary and the dates", async () => {
         await renderPage();
 
         const title = screen.getByRole("heading", { level: 1 });
         expect(title).toHaveTextContent("Mitgründer Growth (m/w/d)");
-        expect(within(title).getByText("Growth").tagName).toBe("EM");
+        expect(title.querySelector("em")).toBeNull();
         expect(screen.getByText(ROLE.summary)).toBeInTheDocument();
         expect(
             screen.getByText("Veröffentlicht am 12.12.2026 · Bewerbung bis 31.03.2027"),

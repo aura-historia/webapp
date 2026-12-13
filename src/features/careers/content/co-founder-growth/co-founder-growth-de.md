@@ -1,7 +1,7 @@
 ---
 slug: co-founder-growth
 status: open
-title: Mitgründer *Growth* (m/w/d)
+title: Mitgründer Growth (m/w/d)
 kicker: Mitgründung · Marketing
 summary: Du baust unsere Präsenz auf Social Media auf, dann in Presse, mit Partnerschaften und bezahlter Akquise. Mit Unternehmensbeteiligung von Anfang an.
 tags: [Remote oder Leipzig, Ab 15 Stunden pro Woche, mit Beteiligung]

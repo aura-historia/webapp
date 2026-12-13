@@ -15,21 +15,16 @@ async function renderPage(roles: readonly DatedCareerRole[] = ROLES) {
 }
 
 describe("CareersPage", () => {
-    it("renders the hero, the open roles, the team and the closing band", async () => {
+    it("renders the hero, the open roles and the closing band", async () => {
         await renderPage();
 
         expect(
-            screen.getByRole("heading", { level: 1, name: "Bau Aura Historia mit uns auf." }),
+            screen.getByRole("heading", { level: 1, name: "Bau Aura Historia mit uns auf" }),
         ).toBeInTheDocument();
         expect(screen.getByText("1 offene Stelle")).toBeInTheDocument();
         expect(
             screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
-        ).toEqual([
-            "Offene Stellen.",
-            "Mit wem Du arbeiten würdest.",
-            "Nichts Passendes dabei? Schreib uns trotzdem.",
-        ]);
-        expect(screen.getByText("4")).toBeInTheDocument();
+        ).toEqual(["Offene Stellen", "Nichts Passendes dabei? Schreib uns trotzdem"]);
     });
 
     it("links each open role to its page, named by its title", async () => {
@@ -46,7 +41,7 @@ describe("CareersPage", () => {
 
         expect(screen.getByText("Keine offenen Stellen")).toBeInTheDocument();
         expect(
-            screen.getByRole("heading", { level: 3, name: "Gerade keine offenen Stellen." }),
+            screen.getByRole("heading", { level: 3, name: "Gerade keine offenen Stellen" }),
         ).toBeInTheDocument();
         expect(screen.getByRole("link", { name: "Schreib uns" })).toHaveAttribute("href", "#write");
     });

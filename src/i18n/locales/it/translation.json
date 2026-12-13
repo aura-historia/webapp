@@ -8825,8 +8825,8 @@
   "careersPage": {
     "hero": {
       "eyebrow": "Lavora con noi",
-      "title": "Costruisci Aura Historia <em>con noi.</em>",
-      "subtitle": "Siamo un piccolo team a Lipsia che costruisce una piattaforma globale di ricerca e scoperta di arte e antiquariato. Ogni posizione aperta è descritta qui per intero e ti candidi direttamente da noi.",
+      "title": "Costruisci Aura Historia con noi",
+      "subtitle": "Siamo un piccolo team a Lipsia che costruisce una piattaforma globale di ricerca e scoperta di arte e antiquariato.",
       "openRoles_one": "{{count}} posizione aperta",
       "openRoles_other": "{{count}} posizioni aperte",
       "noOpenRoles": "Nessuna posizione aperta",
@@ -8835,37 +8835,18 @@
     },
     "roles": {
       "eyebrow": "I — Posizioni aperte",
-      "title": "Posizioni <em>aperte.</em>",
-      "description": "Leggi la descrizione completa, poi scrivici. Pubblichiamo ogni posizione anche su bacheche universitarie e specializzate; la descrizione aggiornata è quella di questa pagina.",
+      "title": "Posizioni aperte",
       "tagsLabel": "Dettagli della posizione",
       "applyBy": "Candidature entro il {{date}}",
       "empty": {
-        "title": "Nessuna posizione aperta <em>al momento.</em>",
+        "title": "Nessuna posizione aperta al momento",
         "description": "Le nuove posizioni compaiono su questa pagina quando le apriamo. Nel frattempo puoi comunque scriverci.",
         "action": "Scrivici"
       }
     },
-    "team": {
-      "eyebrow": "II — Il team",
-      "title": "Con chi <em>lavoreresti.</em>",
-      "description": "Una giovane azienda con un prodotto funzionante, che i collezionisti usano già per cercare, salvare e seguire annunci.",
-      "aboutLink": "Scopri chi siamo",
-      "founded": {
-        "label": "Fondata a Lipsia",
-        "text": "Con sede a Lipsia, in Germania. Le posizioni possono essere interamente da remoto."
-      },
-      "people": {
-        "label": "Persone",
-        "text": "Tra sviluppo web, automazione dei dati e design delle interfacce. Saresti la prima persona dedicata al marketing."
-      },
-      "languages": {
-        "label": "Lingue",
-        "text": "Aura Historia è disponibile in inglese, tedesco, francese, spagnolo e italiano. Lavoriamo in tedesco e in inglese."
-      }
-    },
     "write": {
       "eyebrow": "Candidature spontanee",
-      "title": "Niente che faccia per te? <em>Scrivici comunque.</em>",
+      "title": "Niente che faccia per te? Scrivici comunque",
       "description": "Raccontaci cosa faresti in Aura Historia e inviaci un link a qualcosa che hai costruito, scritto o fatto crescere."
     },
     "copyLabel": "Copia l’indirizzo email",

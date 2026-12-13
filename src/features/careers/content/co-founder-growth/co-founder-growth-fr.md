@@ -1,7 +1,7 @@
 ---
 slug: co-founder-growth
 status: open
-title: Cofondateur *Growth* (H/F)
+title: Cofondateur Growth (H/F)
 kicker: Cofondation · Marketing
 summary: Tu développes notre présence sur les réseaux sociaux, puis dans la presse, avec des partenariats et de l’acquisition payante. Avec une participation au capital dès le départ.
 tags: [À distance ou à Leipzig, À partir de 15 heures par semaine, Avec participation au capital]

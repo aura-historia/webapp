@@ -1,7 +1,7 @@
 ---
 slug: co-founder-growth
 status: open
-title: Co-founder, *Growth*
+title: Co-founder, Growth
 kicker: Co-founder · Marketing
 summary: You build our presence on social media, then in the press, through partnerships and with paid acquisition. Equity from the start.
 tags: [Remote or Leipzig, From 15 hours a week, With equity]

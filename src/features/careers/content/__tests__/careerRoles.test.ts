@@ -113,7 +113,7 @@ describe("career roles", () => {
 describe("getCareerRole", () => {
     it("returns the role in the language, English for a missing language, nothing for a wrong slug", () => {
         expect(getCareerRole("co-founder-growth", "de")?.title).toContain("(m/w/d)");
-        expect(getCareerRole("co-founder-growth", "xx")?.title).toBe("Co-founder, *Growth*");
+        expect(getCareerRole("co-founder-growth", "xx")?.title).toBe("Co-founder, Growth");
         expect(getCareerRole("no-such-role", "en")).toBeUndefined();
     });
 });

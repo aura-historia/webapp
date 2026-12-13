@@ -8825,8 +8825,8 @@
   "careersPage": {
     "hero": {
       "eyebrow": "Carrières",
-      "title": "Construis Aura Historia <em>avec nous.</em>",
-      "subtitle": "Nous sommes une petite équipe à Leipzig qui construit une plateforme mondiale de recherche et de découverte d’art et d’antiquités. Chaque poste ouvert est décrit ici en entier, et tu postules directement auprès de nous.",
+      "title": "Construis Aura Historia avec nous",
+      "subtitle": "Nous sommes une petite équipe à Leipzig qui construit une plateforme mondiale de recherche et de découverte d’art et d’antiquités.",
       "openRoles_one": "{{count}} poste ouvert",
       "openRoles_other": "{{count}} postes ouverts",
       "noOpenRoles": "Aucun poste ouvert",
@@ -8835,37 +8835,18 @@
     },
     "roles": {
       "eyebrow": "I — Postes ouverts",
-      "title": "Postes <em>ouverts.</em>",
-      "description": "Lis la description complète, puis écris-nous. Nous publions aussi chaque poste sur des plateformes universitaires et spécialisées ; la description tenue à jour est celle de cette page.",
+      "title": "Postes ouverts",
       "tagsLabel": "Informations sur le poste",
       "applyBy": "Candidatures jusqu’au {{date}}",
       "empty": {
-        "title": "Aucun poste ouvert <em>pour le moment.</em>",
+        "title": "Aucun poste ouvert pour le moment",
         "description": "Les nouveaux postes apparaissent sur cette page dès que nous les ouvrons. Tu peux nous écrire en attendant.",
         "action": "Nous écrire"
       }
     },
-    "team": {
-      "eyebrow": "II — L’équipe",
-      "title": "Avec qui tu <em>travaillerais.</em>",
-      "description": "Une jeune entreprise avec un produit qui fonctionne, que les collectionneurs utilisent déjà pour rechercher, enregistrer et suivre des annonces.",
-      "aboutLink": "En savoir plus sur nous",
-      "founded": {
-        "label": "Fondée à Leipzig",
-        "text": "Basée à Leipzig, en Allemagne. Les postes peuvent être entièrement à distance."
-      },
-      "people": {
-        "label": "Personnes",
-        "text": "Entre développement web, automatisation des données et design d’interface. Tu serais la première personne dédiée au marketing."
-      },
-      "languages": {
-        "label": "Langues",
-        "text": "Aura Historia existe en anglais, allemand, français, espagnol et italien. Nous travaillons en allemand et en anglais."
-      }
-    },
     "write": {
       "eyebrow": "Candidatures spontanées",
-      "title": "Rien qui te corresponde ? <em>Écris-nous quand même.</em>",
+      "title": "Rien qui te corresponde ? Écris-nous quand même",
       "description": "Dis-nous ce que tu ferais chez Aura Historia et envoie-nous un lien vers quelque chose que tu as construit, écrit ou fait grandir."
     },
     "copyLabel": "Copier l’adresse e-mail",
