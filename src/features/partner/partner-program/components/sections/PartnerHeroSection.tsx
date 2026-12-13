@@ -1,6 +1,5 @@
 import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -107,12 +106,9 @@ export default function PartnerHeroSection() {
                         </p>
                         <h1
                             id="partner-hero-title"
-                            className="font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
+                            className="font-serif text-display-hero font-normal text-balance"
                         >
-                            <Trans
-                                i18nKey="partnerProgram.hero.title"
-                                components={HEADLINE_COMPONENTS}
-                            />
+                            <Trans i18nKey="partnerProgram.hero.title" />
                         </h1>
                         <p className="max-w-[600px] text-lead text-pretty text-ink-secondary">
                             {t("partnerProgram.hero.subtitle")}

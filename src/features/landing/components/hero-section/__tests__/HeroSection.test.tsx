@@ -13,13 +13,13 @@ describe("HeroSection", () => {
         });
     });
 
-    it("renders the headline with its italic closing phrase on the ink ground", () => {
+    it("renders the upright headline on the ink ground", () => {
         const heading = screen.getByRole("heading", { level: 1 });
 
         expect(heading).toHaveTextContent(
-            "Der weltweite Kunst- und Antiquitätenmarkt, in einer einzigen Suche.",
+            "Der weltweite Kunst- und Antiquitätenmarkt in einer Suche",
         );
-        expect(heading.querySelector("em")).toHaveTextContent("in einer einzigen Suche.");
+        expect(heading.querySelector("em")).toBeNull();
         expect(heading.closest("section")).toHaveAttribute("data-theme", "dark");
     });
 

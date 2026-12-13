@@ -13,7 +13,6 @@ import {
     useOwnCredentials,
 } from "@/features/partner/access-token-management/api/useAccessTokens.ts";
 import { AccessTokenEditDialog } from "@/features/partner/access-token-management/components/AccessTokenEditDialog.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { AccessTokenCreateDialog } from "@/features/partner/common/components/AccessTokenCreateDialog.tsx";
 import { PartnerPageHeader } from "@/features/partner/common/components/PartnerPageHeader.tsx";
 import { PartnerStatePanel } from "@/features/partner/common/components/PartnerStatePanel.tsx";
@@ -81,11 +80,19 @@ export function AccessTokensSection({
         const name = displayName(app);
         disconnectApp.mutate(app.client.clientId, {
             onSuccess: () => {
-                toast.success(t("partnerAccessTokens.connectedApps.disconnect.success", { name }));
+                toast.success(
+                    t("partnerAccessTokens.connectedApps.disconnect.success", {
+                        name,
+                    }),
+                );
                 setDisconnectTarget(null);
             },
             onError: () => {
-                toast.error(t("partnerAccessTokens.connectedApps.disconnect.error", { name }));
+                toast.error(
+                    t("partnerAccessTokens.connectedApps.disconnect.error", {
+                        name,
+                    }),
+                );
             },
         });
     };
@@ -295,7 +302,9 @@ export function AccessTokensSection({
             <DeleteConfirmationDialog
                 open={deleteTarget !== null}
                 isPending={deleteAccessToken.isPending}
-                title={t("partnerAccessTokens.delete.heading", { name: deleteTarget?.name })}
+                title={t("partnerAccessTokens.delete.heading", {
+                    name: deleteTarget?.name,
+                })}
                 description={t("partnerAccessTokens.delete.lead")}
                 confirmLabel={t("partnerAccessTokens.delete.confirmShort")}
                 pendingLabel={t("partnerAccessTokens.delete.pending")}
@@ -403,7 +412,7 @@ function CredentialSection({
             <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
                 <div className="flex max-w-[620px] flex-col gap-2">
                     <h2 id={id} className={SECTION_HEADING_CLASS}>
-                        <Trans i18nKey={titleKey} components={HEADLINE_COMPONENTS} />
+                        <Trans i18nKey={titleKey} />
                     </h2>
                     {lead && <p className="text-body-sm text-ink-secondary">{lead}</p>}
                 </div>

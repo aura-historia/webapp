@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { FaqItem } from "@/features/landing/components/faq-section/FAQSection.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
@@ -33,9 +33,7 @@ export default function PartnerFAQSection() {
             <SectionHeading
                 id="partner-faq-heading"
                 eyebrow={`VI — ${t("partnerProgram.faq.eyebrow")}`}
-                title={
-                    <Trans i18nKey="partnerProgram.faq.title" components={HEADLINE_COMPONENTS} />
-                }
+                title={<Trans i18nKey="partnerProgram.faq.title" />}
                 intro={
                     <Trans
                         i18nKey="partnerProgram.faq.contact"

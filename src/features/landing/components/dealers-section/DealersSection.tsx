@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ShopifyBagIcon, WordPressIcon } from "@/components/icons/PlatformIcons.tsx";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import {
     SHOPIFY_APP_STORE_URL,
@@ -91,15 +91,9 @@ export function DealersSection() {
             <div className="flex flex-col gap-7">
                 <SectionHeading
                     id="dealers-heading"
-                    onInk
                     eyebrowClassName="text-brass"
                     eyebrow={t("landingPage.dealers.eyebrow")}
-                    title={
-                        <Trans
-                            i18nKey="landingPage.dealers.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="landingPage.dealers.title" />}
                     intro={t("landingPage.dealers.body")}
                 />
                 <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">

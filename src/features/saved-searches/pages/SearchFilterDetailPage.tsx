@@ -4,7 +4,6 @@ import { Lock, Pause, Pencil, Play, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ToggleBellIcon } from "@/components/common/ToggleBellIcon.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useUserSearchFilter } from "@/features/saved-searches/api/useUserSearchFilter.ts";
 import { useUpdateUserSearchFilter } from "@/features/saved-searches/api/useUpdateUserSearchFilter.ts";
 import { CreateSearchFilterWizard } from "@/features/saved-searches/components/CreateSearchFilterWizard.tsx";
@@ -46,12 +45,7 @@ export function SearchFilterDetailPage({ filterId }: Props) {
             <div className={cn(PAGE_COLUMN_CLASS, "pt-5 pb-24 sm:pt-8")}>
                 {backLink}
                 <ErrorState
-                    title={
-                        <Trans
-                            i18nKey="searchFilters.loadingError.headline"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="searchFilters.loadingError.headline" />}
                     description={t("searchFilters.loadingError.description")}
                     onRetry={() => refetch()}
                 />
@@ -124,7 +118,9 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                                 onClick={() =>
                                     updateFilter.mutate({
                                         id: filter.id,
-                                        patch: { notifications: !filter.notifications },
+                                        patch: {
+                                            notifications: !filter.notifications,
+                                        },
                                     })
                                 }
                                 variant="secondary"

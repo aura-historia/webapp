@@ -1,6 +1,6 @@
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { HOW_IT_WORKS_STEPS } from "@/features/landing/components/how-it-works-section/HowItWorksSection.data.ts";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 
@@ -20,12 +20,7 @@ export default function HowItWorksSection() {
                 align="center"
                 className="sm:[&_h2]:max-w-[900px]"
                 eyebrow={t("landingPage.howItWorks.eyebrow")}
-                title={
-                    <Trans
-                        i18nKey="landingPage.howItWorks.title"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="landingPage.howItWorks.title" />}
             />
             <ol className="grid grid-cols-1 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4">
                 {HOW_IT_WORKS_STEPS.map((step) => (

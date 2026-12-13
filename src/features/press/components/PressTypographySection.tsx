@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { PressSectionOpener } from "@/features/press/components/PressSectionOpener.tsx";
 import {
     BRAND_TYPEFACES,
@@ -29,6 +28,9 @@ const SPECIMEN: Record<BrandTypeface["id"], { specimen: string; sample: string }
         sample: "font-mono text-meta uppercase",
     },
 };
+
+/** The Newsreader sample demonstrates the italic, so its translation keeps `<em>`. */
+const SPECIMEN_SAMPLE_COMPONENTS = { em: <em /> };
 
 /** The large "Aa" in each typeface: upright and italic, regular and semibold, or with figures. */
 const SPECIMEN_TEXT: Record<BrandTypeface["id"], ReactNode> = {
@@ -58,7 +60,6 @@ export function PressTypographySection() {
         >
             <PressSectionOpener
                 headingId="press-typography-heading"
-                onInk
                 eyebrow={`V — ${t("pressPage.typography.eyebrow")}`}
                 titleKey="pressPage.typography.title"
                 intro={t("pressPage.typography.description")}
@@ -92,7 +93,7 @@ export function PressTypographySection() {
                         <p className={cn("text-ink-secondary", SPECIMEN[typeface.id].sample)}>
                             <Trans
                                 i18nKey={`pressPage.typography.fonts.${typeface.id}.sample`}
-                                components={HEADLINE_COMPONENTS}
+                                components={SPECIMEN_SAMPLE_COMPONENTS}
                             />
                         </p>
                         <a
@@ -101,7 +102,9 @@ export function PressTypographySection() {
                             rel="noopener noreferrer"
                             className={cn(PRESS_TEXT_LINK_CLASS, "mt-auto")}
                         >
-                            {t("pressPage.typography.googleFonts", { name: typeface.name })}
+                            {t("pressPage.typography.googleFonts", {
+                                name: typeface.name,
+                            })}
                             <ArrowUpRight
                                 aria-hidden="true"
                                 className="size-[13px]"

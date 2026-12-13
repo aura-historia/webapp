@@ -278,7 +278,7 @@ describe("PartnerCustomIntegrationPage", () => {
         expect(
             screen.getByRole("heading", {
                 level: 1,
-                name: "Verbinden Sie Ihren Shop mit unserer API.",
+                name: "Verbinden Sie Ihren Shop mit unserer API",
             }),
         ).toBeInTheDocument();
         expect(screen.getByRole("link", { name: /Access-Token verwalten/i })).toHaveAttribute(
@@ -418,7 +418,7 @@ describe("PartnerCustomIntegrationPage", () => {
 
     it("presents asynchronous batches first and recommended, then synchronous", () => {
         expect(
-            screen.getByRole("heading", { name: "Zwei Wege, einen Batch zu senden." }),
+            screen.getByRole("heading", { name: "Zwei Wege, einen Batch zu senden" }),
         ).toBeInTheDocument();
         const asyncCard = screen.getByRole("article", {
             name: "Direkte Antwort",

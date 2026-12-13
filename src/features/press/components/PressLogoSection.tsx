@@ -7,7 +7,6 @@ import {
     Wordmark,
 } from "@/features/app-shell/components/navigation/Wordmark.tsx";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { PressLogoCard } from "@/features/press/components/PressLogoCard.tsx";
 import { PressSectionOpener } from "@/features/press/components/PressSectionOpener.tsx";
 import {
@@ -22,7 +21,9 @@ import { PRESS_CARD_TITLE_CLASS, PRESS_PANEL_CLASS } from "@/features/press/lib/
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 
-const STRONG_COMPONENTS = { strong: <strong className="font-medium text-ink" /> };
+const STRONG_COMPONENTS = {
+    strong: <strong className="font-medium text-ink" />,
+};
 
 /** Each wrong example drawn as it would look; the marks are decoration, the caption says it. */
 function MisuseMark({ misuse }: { readonly misuse: LogoMisuse }) {
@@ -58,7 +59,7 @@ function ClearSpaceFigure() {
     return (
         <figure className={cn(PRESS_PANEL_CLASS, "m-0 flex flex-col gap-5 p-5 sm:p-8")}>
             <h3 className={cn(PRESS_CARD_TITLE_CLASS, "sm:text-title-md")}>
-                <Trans i18nKey="pressPage.logo.clearSpace.title" components={HEADLINE_COMPONENTS} />
+                <Trans i18nKey="pressPage.logo.clearSpace.title" />
             </h3>
             <div
                 aria-hidden="true"
@@ -101,7 +102,7 @@ function MisusePanel() {
     return (
         <div className={cn(PRESS_PANEL_CLASS, "flex flex-col gap-5 p-5 sm:p-8")}>
             <h3 className={cn(PRESS_CARD_TITLE_CLASS, "sm:text-title-md")}>
-                <Trans i18nKey="pressPage.logo.misuse.title" components={HEADLINE_COMPONENTS} />
+                <Trans i18nKey="pressPage.logo.misuse.title" />
             </h3>
             <ul className="grid grid-cols-2 gap-4">
                 {LOGO_MISUSES.map((misuse) => (

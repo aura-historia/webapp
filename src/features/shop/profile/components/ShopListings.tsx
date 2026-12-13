@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { PublicListingSource } from "@/data/internal/shop/PublicListingSource.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import {
     serializeSearchParams,
     validateSearchParams,
@@ -110,9 +109,7 @@ function ListingsError({ onRetry }: { readonly onRetry: () => void }) {
 
     return (
         <ErrorState
-            title={
-                <Trans i18nKey="shop.listings.error.headline" components={HEADLINE_COMPONENTS} />
-            }
+            title={<Trans i18nKey="shop.listings.error.headline" />}
             description={t("shop.listings.error.description")}
             onRetry={onRetry}
         />
@@ -133,10 +130,11 @@ function ListingsNoMatches({
     return (
         <StatePanel
             icon={Search}
-            title={
-                <Trans i18nKey="shop.search.noMatches.headline" components={HEADLINE_COMPONENTS} />
-            }
-            description={t("shop.search.noMatches.description", { provider: providerName, query })}
+            title={<Trans i18nKey="shop.search.noMatches.headline" />}
+            description={t("shop.search.noMatches.description", {
+                provider: providerName,
+                query,
+            })}
         >
             <Link
                 to="/$lng/search"
@@ -160,10 +158,10 @@ function ListingsEmpty({ providerName }: { readonly providerName: string }) {
     return (
         <StatePanel
             icon={ImageIcon}
-            title={
-                <Trans i18nKey="shop.listings.empty.headline" components={HEADLINE_COMPONENTS} />
-            }
-            description={t("shop.listings.empty.description", { provider: providerName })}
+            title={<Trans i18nKey="shop.listings.empty.headline" />}
+            description={t("shop.listings.empty.description", {
+                provider: providerName,
+            })}
         >
             <Link
                 to="/$lng/search"
@@ -252,9 +250,9 @@ export function ShopListings({ source, query, onQueryChange }: ShopListingsProps
                 <div className="flex flex-col gap-2 sm:gap-2.5">
                     <h2
                         id={HEADING_ID}
-                        className="font-serif text-title-md font-normal sm:text-stat [&_em]:italic"
+                        className="font-serif text-title-md font-normal sm:text-stat"
                     >
-                        <Trans i18nKey="shop.listings.heading" components={HEADLINE_COMPONENTS} />
+                        <Trans i18nKey="shop.listings.heading" />
                     </h2>
                     <span
                         className={monoLabelVariants({

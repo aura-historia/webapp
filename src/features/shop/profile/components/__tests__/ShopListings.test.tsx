@@ -125,7 +125,7 @@ describe("ShopListings", () => {
             renderListings();
 
             expect(
-                screen.getByRole("heading", { level: 2, name: "Erfasste Angebote." }),
+                screen.getByRole("heading", { level: 2, name: "Erfasste Angebote" }),
             ).toBeInTheDocument();
             expect(screen.getByText("Zuletzt aktualisierte zuerst")).toBeInTheDocument();
             expect(screen.queryByText("Beste Treffer zuerst")).not.toBeInTheDocument();
@@ -197,7 +197,7 @@ describe("ShopListings", () => {
 
             const alert = screen.getByRole("alert");
             expect(
-                within(alert).getByRole("heading", { name: "Angebote nicht verfügbar." }),
+                within(alert).getByRole("heading", { name: "Angebote nicht verfügbar" }),
             ).toBeInTheDocument();
             expect(
                 within(alert).getByText(
@@ -230,7 +230,7 @@ describe("ShopListings", () => {
             renderListings();
 
             expect(
-                screen.getByRole("heading", { name: "Zurzeit keine Angebote." }),
+                screen.getByRole("heading", { name: "Zurzeit keine Angebote" }),
             ).toBeInTheDocument();
             expect(
                 screen.getByText(
@@ -249,7 +249,7 @@ describe("ShopListings", () => {
             renderListings();
 
             expect(
-                screen.queryByRole("heading", { name: "Zurzeit keine Angebote." }),
+                screen.queryByRole("heading", { name: "Zurzeit keine Angebote" }),
             ).not.toBeInTheDocument();
         });
     });
@@ -259,7 +259,7 @@ describe("ShopListings", () => {
             renderListings("vase");
 
             expect(
-                screen.getByRole("heading", { name: "Hier keine Treffer." }),
+                screen.getByRole("heading", { name: "Keine passenden Angebote" }),
             ).toBeInTheDocument();
             expect(
                 screen.getByText(
@@ -267,7 +267,7 @@ describe("ShopListings", () => {
                 ),
             ).toBeInTheDocument();
             expect(
-                screen.queryByRole("heading", { name: "Zurzeit keine Angebote." }),
+                screen.queryByRole("heading", { name: "Zurzeit keine Angebote" }),
             ).not.toBeInTheDocument();
         });
 

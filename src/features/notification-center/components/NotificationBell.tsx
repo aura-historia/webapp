@@ -9,7 +9,6 @@ import { Link } from "@tanstack/react-router";
 import { NotificationItem } from "./NotificationItem.tsx";
 import { type ReactNode, useState } from "react";
 import { cn } from "@/lib/utils.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 
 const SKELETON_IDS = ["skeleton-1", "skeleton-2", "skeleton-3"] as const;
 const POPOVER_LIMIT = 5;
@@ -68,7 +67,7 @@ function PopoverState({
             className="flex flex-col items-center gap-3 px-8 pt-10 pb-11 text-center"
         >
             {icon}
-            <h3 className="font-serif text-question font-normal [&_em]:italic">{title}</h3>
+            <h3 className="font-serif text-question font-normal">{title}</h3>
             <p className="max-w-[300px] text-body-sm text-ink-secondary">{description}</p>
             {children}
         </div>
@@ -166,7 +165,9 @@ export function NotificationBell({
                         </h2>
                         {hasUnseenNotifications && (
                             <span className="relative -top-0.5 shrink-0 rounded-pill bg-oxblood px-[7px] py-[3px] font-mono text-tag whitespace-nowrap text-on-oxblood uppercase">
-                                {t("notifications.newCount", { count: unseenCount })}
+                                {t("notifications.newCount", {
+                                    count: unseenCount,
+                                })}
                             </span>
                         )}
                     </div>
@@ -256,12 +257,7 @@ export function NotificationBell({
                                 <Bell className="size-5" strokeWidth={1.7} />
                             </span>
                         }
-                        title={
-                            <Trans
-                                i18nKey="notifications.noResults.headline"
-                                components={HEADLINE_COMPONENTS}
-                            />
-                        }
+                        title={<Trans i18nKey="notifications.noResults.headline" />}
                         description={t("notifications.noResults.popoverDescription")}
                     />
                 )}
@@ -277,12 +273,7 @@ export function NotificationBell({
                                 <TriangleAlert className="size-5" strokeWidth={1.8} />
                             </span>
                         }
-                        title={
-                            <Trans
-                                i18nKey="notifications.loadingError.headline"
-                                components={HEADLINE_COMPONENTS}
-                            />
-                        }
+                        title={<Trans i18nKey="notifications.loadingError.headline" />}
                         description={t("notifications.loadingError.description")}
                     >
                         <button

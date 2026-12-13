@@ -4,7 +4,6 @@ import { Trans, useTranslation } from "react-i18next";
 
 import type { ComparisonDefinition } from "@/features/comparison/config/comparisonDefinition.ts";
 import { COMPARISON_REGISTRY } from "@/features/comparison/config/comparisonRegistry.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 interface ComparisonOtherComparisonsSectionProps {
@@ -36,12 +35,9 @@ export function ComparisonOtherComparisonsSection({
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                     <h2
                         id="comparison-other-heading"
-                        className="font-serif text-title-md font-normal sm:text-stat [&_em]:italic"
+                        className="font-serif text-title-md font-normal sm:text-stat"
                     >
-                        <Trans
-                            i18nKey="comparison.otherComparisons.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
+                        <Trans i18nKey="comparison.otherComparisons.title" />
                     </h2>
                     <p className="text-body-sm text-ink-muted">
                         {t("comparison.otherComparisons.description")}

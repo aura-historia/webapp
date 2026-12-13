@@ -5,7 +5,6 @@ import { Trans, useTranslation } from "react-i18next";
 import type { ContentNoticeSubmission } from "@/features/content-notice/components/ContentNoticeForm.tsx";
 import { ContentNoticeBackLink } from "@/features/content-notice/components/ContentNoticeBackLink.tsx";
 import type { ContentNoticeTarget } from "@/features/content-notice/lib/contentNoticeTarget.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
@@ -41,7 +40,9 @@ export function ContentNoticeConfirmation({
 
     const wholeProvider = submission.scope === "provider" || target.kind === "provider";
     const targetValue = wholeProvider
-        ? t("contentNotice.confirmation.allListings", { provider: target.providerName })
+        ? t("contentNotice.confirmation.allListings", {
+              provider: target.providerName,
+          })
         : t("contentNotice.confirmation.listingValue", {
               title:
                   target.kind === "listing"
@@ -66,14 +67,11 @@ export function ContentNoticeConfirmation({
                     ref={headingRef}
                     tabIndex={-1}
                     className={cn(
-                        "font-serif text-display-section font-normal text-balance [&_em]:italic",
+                        "font-serif text-display-section font-normal text-balance",
                         "focus-ring",
                     )}
                 >
-                    <Trans
-                        i18nKey="contentNotice.confirmation.title"
-                        components={HEADLINE_COMPONENTS}
-                    />
+                    <Trans i18nKey="contentNotice.confirmation.title" />
                 </h1>
                 <output className="block max-w-[620px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {submission.email ? (
@@ -119,7 +117,9 @@ export function ContentNoticeConfirmation({
 
             {submission.email && (
                 <p className="mt-5 text-meta text-ink-muted">
-                    {t("contentNotice.confirmation.spam", { email: CONTACT_EMAIL })}
+                    {t("contentNotice.confirmation.spam", {
+                        email: CONTACT_EMAIL,
+                    })}
                 </p>
             )}
 
@@ -129,7 +129,10 @@ export function ContentNoticeConfirmation({
                     to="/$lng/search"
                     params={true}
                     from="/$lng"
-                    className={buttonVariants({ variant: "secondary", size: "lg" })}
+                    className={buttonVariants({
+                        variant: "secondary",
+                        size: "lg",
+                    })}
                 >
                     {t("contentNotice.confirmation.continue")}
                 </Link>
@@ -158,7 +161,10 @@ function ConfirmationRow({
         >
             <dt
                 className={cn(
-                    monoLabelVariants({ size: "label", className: "text-ink-muted" }),
+                    monoLabelVariants({
+                        size: "label",
+                        className: "text-ink-muted",
+                    }),
                     "leading-[1.8]",
                 )}
             >

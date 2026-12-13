@@ -41,17 +41,17 @@ describe("AiAgentsPage", () => {
         expect(
             screen.getByRole("heading", {
                 level: 1,
-                name: "Den Markt durchsuchen, mit Ihrem KI-Assistenten.",
+                name: "Durchsuchen Sie den Markt mit Ihrem KI-Assistenten",
             }),
         ).toBeInTheDocument();
         expect(screen.getAllByText(MCP_SERVER_URL).length).toBeGreaterThan(0);
         expect(
             screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
         ).toEqual([
-            "Ihr Assistent, unser Katalog.",
-            "In wenigen Schritten verbunden.",
-            "Angemeldet, wie Sie es wollen.",
-            "Wir helfen beim Finden. Sie kaufen beim Anbieter.",
+            "Suche, Merkliste und Benachrichtigungen aus Ihrem Assistenten",
+            "Verbinden Sie Ihren Assistenten",
+            "Was Ihr Assistent in Ihrem Konto tun darf",
+            "Sie kaufen beim Anbieter",
         ]);
     });
 

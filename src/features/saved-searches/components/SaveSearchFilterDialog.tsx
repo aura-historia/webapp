@@ -29,7 +29,6 @@ import type { GeographicSearch } from "@/data/internal/geography/GeographicSearc
 import type { SearchFilterArguments } from "@/data/internal/search/SearchFilterArguments.ts";
 import type { SearchDistance } from "@/data/internal/search/SearchLocation.ts";
 import { useUserAccount } from "@/features/account-management/hooks/useUserAccount.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useCreateUserSearchFilter } from "@/features/saved-searches/api/useCreateUserSearchFilter.ts";
 import {
     canSaveLocationFilter,
@@ -236,11 +235,8 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                             <p className="font-mono text-kicker text-brass-ink uppercase">
                                 {t("searchFilter.saveDialog.restrictedEyebrow")}
                             </p>
-                            <DialogTitle className="pr-8 font-serif text-title-md font-normal [&_em]:italic">
-                                <Trans
-                                    i18nKey="searchFilter.saveDialog.restrictedTitle"
-                                    components={HEADLINE_COMPONENTS}
-                                />
+                            <DialogTitle className="pr-8 font-serif text-title-md font-normal">
+                                <Trans i18nKey="searchFilter.saveDialog.restrictedTitle" />
                             </DialogTitle>
                             <DialogDescription className="text-body-sm text-ink-secondary">
                                 {t("searchFilter.saveDialog.restrictedFiltersHint")}
@@ -495,11 +491,8 @@ function NoStartingPointView({
                 <p className="font-mono text-kicker text-brass-ink uppercase">
                     {t("searchFilter.saveDialog.location.eyebrow")}
                 </p>
-                <DialogTitle className="pr-8 font-serif text-title-md font-normal [&_em]:italic">
-                    <Trans
-                        i18nKey="searchFilter.saveDialog.location.title"
-                        components={HEADLINE_COMPONENTS}
-                    />
+                <DialogTitle className="pr-8 font-serif text-title-md font-normal">
+                    <Trans i18nKey="searchFilter.saveDialog.location.title" />
                 </DialogTitle>
                 <DialogDescription className="text-body-sm text-ink-secondary">
                     {t(`searchFilter.saveDialog.location.problems.${problem}`)}

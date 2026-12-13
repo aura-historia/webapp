@@ -5,7 +5,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { ABOUT_SECTION_IDS } from "@/features/about/config/aboutPage.data";
 import { ABOUT_SPLIT_CLASS, ABOUT_TEXT_LINK_CLASS } from "@/features/about/lib/aboutStyles.ts";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const SERVICES = [
@@ -30,12 +30,7 @@ export function AboutServicesSection() {
                 <SectionHeading
                     id="about-services-heading"
                     eyebrow={`I — ${t("aboutPage.services.eyebrow")}`}
-                    title={
-                        <Trans
-                            i18nKey="aboutPage.services.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="aboutPage.services.title" />}
                 />
                 <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {t("aboutPage.services.description")}

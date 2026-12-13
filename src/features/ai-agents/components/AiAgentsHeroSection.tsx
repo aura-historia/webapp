@@ -5,7 +5,6 @@ import {
     AI_AGENTS_SECTION_IDS,
     type AiAgentsSectionId,
 } from "@/features/ai-agents/config/aiAgentsPage.data.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 
@@ -28,9 +27,9 @@ export function AiAgentsHeroSection() {
                 </p>
                 <h1
                     id="ai-agents-title"
-                    className="max-w-[980px] font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
+                    className="max-w-[980px] font-serif text-display-hero font-normal text-balance"
                 >
-                    <Trans i18nKey="aiAgentsPage.hero.title" components={HEADLINE_COMPONENTS} />
+                    <Trans i18nKey="aiAgentsPage.hero.title" />
                 </h1>
                 <p className="max-w-[720px] text-lead text-pretty text-ink-secondary">
                     {t("aiAgentsPage.hero.subtitle")}

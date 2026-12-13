@@ -4,7 +4,6 @@ import { Trans, useTranslation } from "react-i18next";
 
 import { ABOUT_SECTION_IDS } from "@/features/about/config/aboutPage.data";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { PressSectionOpener } from "@/features/press/components/PressSectionOpener.tsx";
 import { PRESS_SECTION_IDS } from "@/features/press/config/pressPage.data.ts";
 import { PRESS_PANEL_CLASS, PRESS_TEXT_LINK_CLASS } from "@/features/press/lib/pressStyles.ts";
@@ -44,8 +43,8 @@ export function PressImagesSection() {
                 >
                     <Image className="size-6" strokeWidth={1.6} />
                 </span>
-                <h3 className="font-serif text-title-md font-normal [&_em]:italic">
-                    <Trans i18nKey="pressPage.images.emptyTitle" components={HEADLINE_COMPONENTS} />
+                <h3 className="font-serif text-title-md font-normal">
+                    <Trans i18nKey="pressPage.images.emptyTitle" />
                 </h3>
                 <p className="max-w-[520px] text-body text-ink-secondary">
                     {t("pressPage.images.emptyBody")}

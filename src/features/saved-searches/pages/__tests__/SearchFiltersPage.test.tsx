@@ -153,7 +153,7 @@ describe("SearchFiltersPage", () => {
             setMock({ filters: [buildFilter()] });
             renderWithQueryClient(<SearchFiltersPage />);
             expect(
-                screen.getByRole("heading", { level: 1, name: "Meine Suchaufträge." }),
+                screen.getByRole("heading", { level: 1, name: "Meine Suchaufträge" }),
             ).toBeInTheDocument();
             expect(
                 screen.getByText(
@@ -217,7 +217,7 @@ describe("SearchFiltersPage", () => {
             renderWithQueryClient(<SearchFiltersPage />);
             expect(screen.getByRole("alert")).toBeInTheDocument();
             expect(
-                screen.getByRole("heading", { name: "Suchaufträge nicht verfügbar." }),
+                screen.getByRole("heading", { name: "Suchaufträge nicht verfügbar" }),
             ).toBeInTheDocument();
             expect(
                 screen.getByText(
@@ -243,7 +243,7 @@ describe("SearchFiltersPage", () => {
             setMock({ filters: [], total: 0 });
             renderWithQueryClient(<SearchFiltersPage />);
             expect(
-                screen.getByRole("heading", { name: "Noch keine Suchaufträge." }),
+                screen.getByRole("heading", { name: "Noch keine Suchaufträge" }),
             ).toBeInTheDocument();
             expect(
                 screen.getByText(
@@ -271,7 +271,7 @@ describe("SearchFiltersPage", () => {
             });
             renderWithQueryClient(<SearchFiltersPage />);
             expect(
-                screen.getByRole("heading", { name: "Noch keine Suchaufträge." }),
+                screen.getByRole("heading", { name: "Noch keine Suchaufträge" }),
             ).toBeInTheDocument();
         });
     });
@@ -306,7 +306,7 @@ describe("SearchFiltersPage", () => {
             await userEvent.type(screen.getByPlaceholderText(SEARCH_PLACEHOLDER), "xyz");
 
             expect(
-                screen.getByRole("heading", { name: "Kein Suchauftrag passt zu „xyz“." }),
+                screen.getByRole("heading", { name: "Kein Suchauftrag passt zu „xyz“" }),
             ).toBeInTheDocument();
             expect(
                 screen.getByText(
@@ -341,7 +341,7 @@ describe("SearchFiltersPage", () => {
             });
             renderWithQueryClient(<SearchFiltersPage />);
 
-            const watching = screen.getByRole("region", { name: "Im Einsatz." });
+            const watching = screen.getByRole("region", { name: "Aktuell aktiv" });
             expect(
                 within(watching)
                     .getAllByTestId("search-filter-card")
@@ -405,7 +405,7 @@ describe("SearchFiltersPage", () => {
 
             await userEvent.type(screen.getByPlaceholderText(SEARCH_PLACEHOLDER), "münzen");
 
-            expect(screen.queryByRole("region", { name: "Im Einsatz." })).not.toBeInTheDocument();
+            expect(screen.queryByRole("region", { name: "Aktuell aktiv" })).not.toBeInTheDocument();
             expect(screen.getByTestId("search-filter-resting-row")).toBeInTheDocument();
         });
 

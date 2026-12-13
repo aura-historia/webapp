@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Mail } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 import { cn } from "@/lib/utils.ts";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
@@ -21,15 +21,9 @@ export default function PartnerFinalCtaSection() {
         >
             <SectionHeading
                 id="partner-final-cta-title"
-                onInk
                 eyebrowClassName="text-brass-light"
                 eyebrow={t("partnerProgram.finalCta.eyebrow")}
-                title={
-                    <Trans
-                        i18nKey="partnerProgram.finalCta.title"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="partnerProgram.finalCta.title" />}
                 intro={
                     <span className="text-on-oxblood-muted">
                         {t("partnerProgram.finalCta.subtitle")}

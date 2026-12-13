@@ -3,7 +3,6 @@ import { useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { DrawerTitle } from "@/components/ui/drawer.tsx";
 import { ResponsivePopover } from "@/components/common/ResponsivePopover.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 function LocationInfoBody() {
@@ -40,7 +39,7 @@ export function LocationInfo() {
         </button>
     );
 
-    const title = <Trans i18nKey="search.location.info.title" components={HEADLINE_COMPONENTS} />;
+    const title = <Trans i18nKey="search.location.info.title" />;
 
     return (
         <ResponsivePopover
@@ -66,10 +65,7 @@ export function LocationInfo() {
                 mode === "popover" ? (
                     <>
                         <div className="flex items-start justify-between gap-3">
-                            <h3
-                                id={titleId}
-                                className="font-serif text-title-sm font-normal [&_em]:italic"
-                            >
+                            <h3 id={titleId} className="font-serif text-title-sm font-normal">
                                 {title}
                             </h3>
                             <button
@@ -88,7 +84,7 @@ export function LocationInfo() {
                     </>
                 ) : (
                     <div className="flex flex-col gap-4 px-5 pt-2 pb-6">
-                        <DrawerTitle className="font-serif text-title-md font-normal text-ink [&_em]:italic">
+                        <DrawerTitle className="font-serif text-title-md font-normal text-ink">
                             {title}
                         </DrawerTitle>
                         <LocationInfoBody />

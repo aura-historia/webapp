@@ -24,7 +24,7 @@ describe("SearchRankingInfo", () => {
         expect(trigger).toHaveAttribute("aria-expanded", "false");
         await userEvent.click(trigger);
 
-        const dialog = screen.getByRole("dialog", { name: "Wie wir sortieren." });
+        const dialog = screen.getByRole("dialog", { name: "Wie die Ergebnisse sortiert werden" });
         expect(trigger).toHaveAttribute("aria-expanded", "true");
         // Every sort mode the page offers is described.
         expect(
@@ -71,7 +71,9 @@ describe("SearchRankingInfo", () => {
         render(<SearchRankingInfo sortField="CREATION_DATE" hasQuery layout="compact" />);
 
         await userEvent.click(screen.getByRole("button", { name: "So sortieren wir" }));
-        const sheet = await screen.findByRole("dialog", { name: "Wie wir sortieren." });
+        const sheet = await screen.findByRole("dialog", {
+            name: "Wie die Ergebnisse sortiert werden",
+        });
         expect(within(sheet).getAllByRole("term")[1]).toHaveTextContent("Hinzugefügt amAusgewählt");
         expect(
             within(sheet).getByText(

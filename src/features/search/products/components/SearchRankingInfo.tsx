@@ -3,7 +3,6 @@ import { useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { DrawerDescription, DrawerTitle } from "@/components/ui/drawer.tsx";
 import type { SortMode } from "@/data/internal/search/SortMode.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { ResponsivePopover } from "@/components/common/ResponsivePopover.tsx";
 
@@ -167,10 +166,10 @@ function SearchRankingSections({
 function PanelHeading({ titleId, mobile }: { readonly titleId: string; readonly mobile: boolean }) {
     const { t } = useTranslation();
     const className = cn(
-        "font-serif leading-[1.1] font-normal tracking-[-0.01em] text-ink [&_em]:italic",
+        "font-serif leading-[1.1] font-normal tracking-[-0.01em] text-ink",
         mobile ? "text-title-md" : "text-title-sm",
     );
-    const title = <Trans i18nKey="search.ranking.title" components={HEADLINE_COMPONENTS} />;
+    const title = <Trans i18nKey="search.ranking.title" />;
     return (
         <div className="flex flex-col gap-2">
             <span className={cn(MONO_LABEL_CLASS, "text-brass-ink")}>

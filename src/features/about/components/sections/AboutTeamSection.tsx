@@ -4,7 +4,7 @@ import { AboutTeamMemberCard } from "@/features/about/components/AboutTeamMember
 import { ABOUT_SECTION_IDS, ABOUT_TEAM_MEMBERS } from "@/features/about/config/aboutPage.data";
 import { ABOUT_SPLIT_CLASS } from "@/features/about/lib/aboutStyles.ts";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 /** IV — People: the origin story beside the heading, then one card per team member. */
@@ -23,9 +23,7 @@ export function AboutTeamSection() {
                 <SectionHeading
                     id="about-team-heading"
                     eyebrow={`IV — ${t("aboutPage.team.eyebrow")}`}
-                    title={
-                        <Trans i18nKey="aboutPage.team.title" components={HEADLINE_COMPONENTS} />
-                    }
+                    title={<Trans i18nKey="aboutPage.team.title" />}
                 />
                 <div className="flex flex-col gap-4 text-body text-pretty text-ink-secondary sm:gap-5 sm:text-body-lg min-[1080px]:pt-2">
                     <p>{t("aboutPage.team.story.origin")}</p>

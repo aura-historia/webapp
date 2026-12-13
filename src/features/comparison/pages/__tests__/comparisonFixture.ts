@@ -56,14 +56,14 @@ export const FIXTURE_TOGETHER_LABEL = "Zusammenspiel";
  */
 export function registerFixtureTranslations() {
     const base = structuredClone(translationDE.compareBarnebysPage);
-    base.hero.title = `Aura Historia und <em>${FIXTURE_COMPETITOR}</em>`;
+    base.hero.title = `Aura Historia und ${FIXTURE_COMPETITOR}`;
     base.scorecard.headers.competitor = FIXTURE_COMPETITOR;
     base.positioning = "Ein Testdienst für die Vorlage.";
     const copy = {
         ...base,
         // Unrelated to the alerts copy, so a test can tell which chapter rendered which strings.
         together: {
-            title: "Zusammenspiel im <em>Testkapitel</em>",
+            title: "Zusammenspiel im Testkapitel",
             paragraph1: "Erster Absatz des Zusammenspiel-Kapitels.",
             paragraph2: "Zweiter Absatz des Zusammenspiel-Kapitels.",
         },

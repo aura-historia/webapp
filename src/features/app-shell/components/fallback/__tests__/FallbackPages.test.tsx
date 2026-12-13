@@ -20,7 +20,7 @@ describe("NotFoundPage", () => {
 
         expect(screen.getByText("Fehler 404")).toBeInTheDocument();
         expect(
-            screen.getByRole("heading", { level: 1, name: "Seite nicht gefunden." }),
+            screen.getByRole("heading", { level: 1, name: "Seite nicht gefunden" }),
         ).toBeInTheDocument();
         expect(screen.getAllByTestId("fallback-icon")).toHaveLength(2);
     });
@@ -47,7 +47,7 @@ describe("ErrorPage", () => {
 
         expect(screen.getByText("Unerwarteter Fehler")).toBeInTheDocument();
         expect(
-            screen.getByRole("heading", { level: 1, name: "Etwas ist schiefgelaufen." }),
+            screen.getByRole("heading", { level: 1, name: "Etwas ist schiefgelaufen" }),
         ).toBeInTheDocument();
         expect(screen.getByRole("button", { name: "Erneut versuchen" })).toBeInTheDocument();
         expect(screen.getByRole("link", { name: "Zur Startseite" })).toBeInTheDocument();

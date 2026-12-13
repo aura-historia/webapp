@@ -89,8 +89,8 @@ Write the index first with all new entries, then publish **one board per call** 
 appear and a mistake costs one file. Don't verify by rendering unless the user asks; the type
 instructions say so and it saves a lot of time.
 
-Copy rules: reuse existing strings where they fit; rewrite headings in the house pattern
-("My *watchlist.*", closing phrase in `<em>`); never invent figures, matches, counts or prices beyond
+Copy rules: reuse existing strings where they fit; write headings by "Headings" in
+`docs/design-guidelines.md` ("My watchlist": upright, no `<em>`, no full stop, one plain statement); never invent figures, matches, counts or prices beyond
 clearly fake sample data; mark missing facts as `[PLACEHOLDER]`.
 
 ### 4. Present and iterate
@@ -150,8 +150,8 @@ If the working tree has someone else's uncommitted work, stop and ask — don't 
   next to the component that uses them.
 - Reuse what earlier redesigns built before writing anything new: `StatePanel` / `ErrorState`,
   `SearchResultCard(Skeleton)` and `SearchHiddenMatchCard`
-  (`search/products/components/results/`), `ListLoaderRow`, `ToggleBellIcon`, `HEADLINE_COMPONENTS`
-  for `<em>` headings, `useDescribeActiveFilter` / `useFilterFormatters` for filter values,
+  (`search/products/components/results/`), `ListLoaderRow`, `ToggleBellIcon`,
+  `useDescribeActiveFilter` / `useFilterFormatters` for filter values,
   `data-theme="dark"` sections for ink bands. Import these; when something you need lives inside
   another feature, move it to the shared layer in the same change instead of copying it.
 - Before building an interactive or structural part (dialog, popover, form, tabs, carousel, table,

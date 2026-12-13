@@ -4,7 +4,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { ABOUT_FAQ_ITEMS, ABOUT_SECTION_IDS } from "@/features/about/config/aboutPage.data";
 import { ABOUT_SPLIT_CLASS } from "@/features/about/lib/aboutStyles.ts";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { FaqItem } from "@/features/landing/components/faq-section/FAQSection.tsx";
 import { cn } from "@/lib/utils.ts";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
@@ -24,7 +24,7 @@ export function AboutFaqSection() {
             <SectionHeading
                 id="about-faq-heading"
                 eyebrow={`V — ${t("aboutPage.faq.eyebrow")}`}
-                title={<Trans i18nKey="aboutPage.faq.title" components={HEADLINE_COMPONENTS} />}
+                title={<Trans i18nKey="aboutPage.faq.title" />}
                 intro={
                     <Trans
                         i18nKey="aboutPage.faq.contact"

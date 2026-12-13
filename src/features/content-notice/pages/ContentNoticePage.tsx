@@ -12,7 +12,6 @@ import {
     ContentNoticeTargetGone,
 } from "@/features/content-notice/components/ContentNoticeStatePanel.tsx";
 import type { ContentNoticeLoaderData } from "@/features/content-notice/lib/contentNoticeTarget.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { PAGE_COLUMN_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 /**
@@ -37,8 +36,8 @@ export function ContentNoticePage({ data }: { readonly data: ContentNoticeLoader
                 <span className="font-mono text-eyebrow text-brass-ink uppercase">
                     {t("contentNotice.eyebrow")}
                 </span>
-                <h1 className="font-serif text-display-section text-balance [&_em]:italic">
-                    <Trans i18nKey="contentNotice.title" components={HEADLINE_COMPONENTS} />
+                <h1 className="font-serif text-display-section text-balance">
+                    <Trans i18nKey="contentNotice.title" />
                 </h1>
                 <p className="max-w-[720px] text-lead text-pretty text-ink-secondary">
                     {t("contentNotice.lead")}

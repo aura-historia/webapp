@@ -10,7 +10,7 @@ import {
     AI_AGENTS_SPLIT_CLASS,
 } from "@/features/ai-agents/lib/aiAgentsStyles.ts";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 
@@ -30,12 +30,7 @@ export function AiAgentsCapabilitiesSection() {
                     <SectionHeading
                         id="ai-agents-capabilities-heading"
                         eyebrow={`I — ${t("aiAgentsPage.capabilities.eyebrow")}`}
-                        title={
-                            <Trans
-                                i18nKey="aiAgentsPage.capabilities.title"
-                                components={HEADLINE_COMPONENTS}
-                            />
-                        }
+                        title={<Trans i18nKey="aiAgentsPage.capabilities.title" />}
                     />
                     <p className={AI_AGENTS_INTRO_CLASS}>
                         {t("aiAgentsPage.capabilities.description")}
@@ -81,7 +76,12 @@ export function AiAgentsCapabilitiesSection() {
             </div>
 
             <div className="flex flex-col gap-4">
-                <h3 className={monoLabelVariants({ size: "kicker", className: "text-ink-muted" })}>
+                <h3
+                    className={monoLabelVariants({
+                        size: "kicker",
+                        className: "text-ink-muted",
+                    })}
+                >
                     {t("aiAgentsPage.capabilities.examples.label")}
                 </h3>
                 <ul className="grid grid-cols-1 gap-4 min-[760px]:grid-cols-2 min-[1180px]:grid-cols-4">

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { HERO_SEARCH_ID } from "@/features/landing/components/hero-section/HeroSearch.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { cn } from "@/lib/utils.ts";
@@ -13,11 +13,18 @@ import { cn } from "@/lib/utils.ts";
  */
 const MARKET_SEGMENTS = [
     { key: "dealer", share: 58.3, color: "bg-oxblood", rule: "border-oxblood" },
-    { key: "publicAuction", share: 34.7, color: "bg-brass", rule: "border-brass" },
+    {
+        key: "publicAuction",
+        share: 34.7,
+        color: "bg-brass",
+        rule: "border-brass",
+    },
     { key: "privateAuction", share: 7, color: "bg-sand", rule: "border-sand" },
 ] as const;
 
-const STRONG_COMPONENTS = { strong: <strong className="font-semibold text-ink" /> };
+const STRONG_COMPONENTS = {
+    strong: <strong className="font-semibold text-ink" />,
+};
 
 function MarketFigure() {
     const { t } = useTranslation();
@@ -122,14 +129,8 @@ export function OpportunitySection() {
             <div className="flex flex-col gap-7">
                 <SectionHeading
                     id="opportunity-heading"
-                    onInk
                     eyebrow={t("landingPage.opportunity.eyebrow")}
-                    title={
-                        <Trans
-                            i18nKey="landingPage.opportunity.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="landingPage.opportunity.title" />}
                     intro={t("landingPage.opportunity.body")}
                 />
                 <Link

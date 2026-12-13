@@ -97,8 +97,8 @@ Catalogue × Terminal: serif headlines, mono uppercase labels, hairlines instead
 - Grounds: parchment `var(--surface)`; a full-width ink band is a section with `data-theme="dark"` and
   `background: var(--surface)` (tokens switch inside it). Raised cards `var(--surface-raised)` +
   `box-shadow: var(--shadow-ring)`, radius `var(--radius-panel)` (14) or `var(--radius-card)` (18).
-- Page header: serif h1 `clamp(40px, 4.6vw, 68px)`, `letter-spacing: -0.02em`, closing phrase in
-  `<em>` ("My <em>watchlist.</em>"), 15px lead in `--ink-secondary`, ruled bottom when content follows
+- Page header: serif h1 `clamp(40px, 4.6vw, 68px)`, `letter-spacing: -0.02em`, upright, no
+  `<em>` and no full stop ("My watchlist"), 15px lead in `--ink-secondary`, ruled bottom when content follows
   on parchment.
 - Section headings: serif 30px; mono labels 10–12px, `letter-spacing: 0.14em`, uppercase,
   `--ink-muted` (eyebrows `--brass-ink`, on ink `--brass-light`).
@@ -111,7 +111,7 @@ Catalogue × Terminal: serif headlines, mono uppercase labels, hairlines instead
 - Status dots: ink filled = active/available, brass = reserved, hollow = ended/paused, oxblood lock =
   plan-locked. `--signal-live` only on the ink ground, always with a text label.
 - States panels (empty/error): centred, 56px round icon (raised ring, or oxblood fill for errors),
-  serif 30px headline with `<em>`, 15px copy, one action. Toasts: raised, `--shadow-menu`, 24px round
+  serif 30px headline (no `<em>`, no full stop), 15px copy, one action. Toasts: raised, `--shadow-menu`, 24px round
   icon (oxblood fill = success, oxblood ring = error).
 - Skeletons: `--surface-sunken` bars / `--image-ground` images, pulse animation off under reduced
   motion.
@@ -134,4 +134,3 @@ Catalogue × Terminal: serif headlines, mono uppercase labels, hairlines instead
 - Put data in methods (`filters() { return [...] }`), not top-level `const`s outside the class.
 - `{{ hole }}` cannot be an expression; compute booleans like `noActive` in `renderVals()`.
 - `aria-labelledby` should point at the heading, not a wrapper with extra text.
-- Text split by `<em>` is several nodes — fine on boards, but remember it in code tests.

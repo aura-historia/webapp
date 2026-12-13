@@ -5,7 +5,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { ABOUT_SECTION_IDS } from "@/features/about/config/aboutPage.data";
 import { ABOUT_SPLIT_CLASS, ABOUT_TEXT_LINK_CLASS } from "@/features/about/lib/aboutStyles.ts";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V"] as const;
@@ -37,12 +37,7 @@ export function AboutDifferenceSection() {
                 <SectionHeading
                     id="about-difference-heading"
                     eyebrow={`II — ${t("aboutPage.difference.eyebrow")}`}
-                    title={
-                        <Trans
-                            i18nKey="aboutPage.difference.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="aboutPage.difference.title" />}
                 />
                 <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {t("aboutPage.difference.description")}

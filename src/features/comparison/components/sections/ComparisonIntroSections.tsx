@@ -6,7 +6,6 @@ import {
     ComparisonSection,
 } from "@/features/comparison/components/ComparisonLayout.tsx";
 import type { ComparisonDefinition } from "@/features/comparison/config/comparisonDefinition.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 /** I — Summary on parchment: the heading beside the serif answer and its supporting line. */
@@ -26,7 +25,7 @@ export function ComparisonSummarySection({
             containerClassName={cn(COMPARISON_SPLIT_CLASS, "items-start")}
         >
             <ComparisonHeading id="comparison-summary-heading" size="lg">
-                <Trans i18nKey={`${ns}.summary.title`} components={HEADLINE_COMPONENTS} />
+                <Trans i18nKey={`${ns}.summary.title`} />
             </ComparisonHeading>
             <div className="flex flex-col gap-5 border-t border-ink pt-5 sm:gap-7 sm:pt-7">
                 <p className="font-serif text-question text-pretty sm:text-stat">
@@ -61,7 +60,7 @@ export function ComparisonRespectSection({
                 size="lg"
                 className="sm:mx-auto sm:max-w-[900px] sm:text-center"
             >
-                <Trans i18nKey={`${ns}.respect.title`} components={HEADLINE_COMPONENTS} />
+                <Trans i18nKey={`${ns}.respect.title`} />
             </ComparisonHeading>
             <div className="grid gap-4 border-t border-line pt-5 text-body text-ink-secondary sm:gap-[clamp(32px,4vw,64px)] sm:pt-9 sm:text-body-lg min-[720px]:grid-cols-2">
                 <p>{t(`${ns}.respect.paragraph1`)}</p>
@@ -96,8 +95,8 @@ export function ComparisonAdvantagesSection({
             containerClassName="flex flex-col gap-8 sm:gap-16"
         >
             <div className={cn(COMPARISON_SPLIT_CLASS, "items-end")}>
-                <ComparisonHeading id="comparison-advantages-heading" onDark>
-                    <Trans i18nKey={`${ns}.advantages.title`} components={HEADLINE_COMPONENTS} />
+                <ComparisonHeading id="comparison-advantages-heading">
+                    <Trans i18nKey={`${ns}.advantages.title`} />
                 </ComparisonHeading>
                 <p className="max-w-[540px] text-body text-ink-secondary sm:text-body-lg">
                     {t(`${ns}.advantages.description`)}

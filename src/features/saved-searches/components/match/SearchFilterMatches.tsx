@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useSearchFilterMatchedProducts } from "@/features/saved-searches/api/useSearchFilterMatchedProducts.ts";
 import { SearchFilterMatchCard } from "@/features/saved-searches/components/match/SearchFilterMatchCard.tsx";
 import { SECTION_HEADING_CLASS } from "@/features/saved-searches/lib/searchFilterStyles.ts";
@@ -64,12 +63,7 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
     } else if (error) {
         content = (
             <ErrorState
-                title={
-                    <Trans
-                        i18nKey="searchFilters.matchesError.headline"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="searchFilters.matchesError.headline" />}
                 description={t("searchFilters.matchesError.description")}
                 onRetry={() => refetch()}
             />
@@ -80,12 +74,7 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
         content = (
             <StatePanel
                 icon={Search}
-                title={
-                    <Trans
-                        i18nKey="searchFilters.noMatches.headline"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="searchFilters.noMatches.headline" />}
                 description={t("searchFilters.noMatches.description")}
             >
                 {onEdit && (
@@ -138,10 +127,7 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                         id="search-filter-matches"
                         className={cn(SECTION_HEADING_CLASS, "text-title-md")}
                     >
-                        <Trans
-                            i18nKey="searchFilters.matchesHeading"
-                            components={HEADLINE_COMPONENTS}
-                        />
+                        <Trans i18nKey="searchFilters.matchesHeading" />
                     </h2>
                     <p className="text-body-sm text-ink-secondary">
                         {t("searchFilters.matchesHint")}
@@ -150,11 +136,16 @@ export function SearchFilterMatches({ filterId, onEdit }: Props) {
                 {!isPending && !error && (
                     <span
                         className={cn(
-                            monoLabelVariants({ size: "label", className: "text-ink-muted" }),
+                            monoLabelVariants({
+                                size: "label",
+                                className: "text-ink-muted",
+                            }),
                             "text-ink",
                         )}
                     >
-                        {t("searchFilters.matchesCount", { count: totalProducts })}
+                        {t("searchFilters.matchesCount", {
+                            count: totalProducts,
+                        })}
                     </span>
                 )}
             </div>

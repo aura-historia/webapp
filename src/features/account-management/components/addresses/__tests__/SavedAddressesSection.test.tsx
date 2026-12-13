@@ -266,7 +266,7 @@ describe("SavedAddressesSection", () => {
     it("shows the empty state", async () => {
         serve();
         renderSection();
-        expect(await screen.findByText(/Adressen/, { selector: "em" })).toBeInTheDocument();
+        expect(await screen.findByText("Noch keine Adressen gespeichert")).toBeInTheDocument();
         expect(screen.getByRole("button", { name: t("account.addresses.add") })).toBeEnabled();
     });
 

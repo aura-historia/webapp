@@ -271,7 +271,7 @@
   "aboutPage": {
     "hero": {
       "eyebrow": "Chi è Aura Historia",
-      "title": "Portiamo più chiarezza <em>nel mercato dell’arte e dell’antiquariato.</em>",
+      "title": "Rendiamo più comprensibile il mercato dell’arte e dell’antiquariato",
       "subtitle": "Aura Historia è un motore di ricerca globale per l’arte e l’antiquariato: riunisce antiquari, case d’asta e marketplace in un’unica ricerca multilingue, per collezionisti, arredatori e professionisti del settore. Nasce per chi cerca con cura, dà valore a un contesto affidabile e desidera una lettura calma di un mercato internazionale disperso.",
       "navLabel": "In questa pagina",
       "nav": {
@@ -284,7 +284,7 @@
     },
     "services": {
       "eyebrow": "Servizi",
-      "title": "Cosa fa <em>Aura Historia.</em>",
+      "title": "Cosa fa Aura Historia",
       "description": "Quattro servizi con un solo scopo: aiutarti a trovare l’oggetto giusto e tenerlo d’occhio finché non decidi.",
       "items": {
         "search": {
@@ -311,7 +311,7 @@
     },
     "difference": {
       "eyebrow": "La differenza",
-      "title": "Cosa distingue <em>Aura Historia.</em>",
+      "title": "Cosa distingue Aura Historia",
       "description": "Cinque differenze che puoi verificare. Quando ci confrontiamo per nome con un’altra piattaforma, il confronto è pubblicato per intero.",
       "comparisonLink": "Leggi il confronto completo: Aura Historia e Barnebys",
       "items": {
@@ -351,7 +351,7 @@
     },
     "audience": {
       "eyebrow": "Pubblico",
-      "title": "Chi usa <em>Aura Historia.</em>",
+      "title": "Chi usa Aura Historia",
       "description": "Collezionisti e professionisti che seguono l’arte e l’antiquariato su più di una fonte. Partiamo dall’Europa e dagli Stati Uniti ed estendiamo continuamente la copertura ad altri mercati.",
       "groups": {
         "collectors": {
@@ -376,7 +376,7 @@
     },
     "team": {
       "eyebrow": "Persone",
-      "title": "Il team dietro <em>Aura Historia.</em>",
+      "title": "Il team dietro Aura Historia",
       "story": {
         "origin": "Aura Historia è nata a Lipsia nel 2026, dall’esperienza di un collezionista: gli oggetti che vale la pena trovare emergono lontano dai canali più ovvi, presso antiquari specializzati, piccoli negozi, case d’asta e marketplace, ciascuno con la propria lingua e le proprie abitudini di catalogazione.",
         "today": "Abbiamo voluto mettere ordine in questa ricerca senza trasformarla in un’esperienza d’acquisto qualunque. Oggi un team di quattro persone sviluppa Aura Historia, tra ingegneria web, automazione dei dati e design delle interfacce."
@@ -408,7 +408,7 @@
     },
     "faq": {
       "eyebrow": "Domande",
-      "title": "Domande <em>frequenti.</em>",
+      "title": "Domande frequenti",
       "contact": "Hai un’altra domanda? Scrivi a <mail>{{email}}</mail>",
       "items": {
         "whatIs": {
@@ -444,7 +444,7 @@
   },
   "account": {
     "eyebrow": "Account e impostazioni",
-    "heading": "Il mio <em>account.</em>",
+    "heading": "Il mio account",
     "signedInAs": "Accesso effettuato come <email>{{email}}</email>",
     "sectionsNav": "Sezioni dell'account",
     "personalData": {
@@ -523,15 +523,15 @@
       "retry": "Riprova",
       "loading": "Caricamento degli indirizzi salvati",
       "empty": {
-        "title": "Nessun <em>indirizzo</em> salvato.",
+        "title": "Ancora nessun indirizzo salvato",
         "description": "Salvate i luoghi che vi stanno a cuore, come la vostra casa o un magazzino, con un nome a vostra scelta."
       },
       "error": {
-        "title": "Non è stato possibile <em>caricare</em> gli indirizzi.",
+        "title": "Non è stato possibile caricare gli indirizzi",
         "description": "Riprovate tra un momento."
       },
       "accessLost": {
-        "title": "I vostri indirizzi non sono <em>disponibili.</em>",
+        "title": "I vostri indirizzi non sono disponibili",
         "description": "La vostra sessione non consente più di accedervi. Accedete di nuovo per vedere i vostri indirizzi salvati.",
         "action": "Accedi di nuovo"
       },
@@ -560,29 +560,29 @@
         "delete": "Elimina indirizzo",
         "close": "Chiudi",
         "conflict": {
-          "title": "Questo indirizzo è stato modificato altrove.",
+          "title": "Questo indirizzo è stato modificato altrove",
           "body": "Le vostre modifiche restano qui sopra. Confrontatele con la versione salvata, poi salvate di nuovo per sostituirla.",
           "saved": "Versione salvata"
         },
         "uncertain": {
-          "checkingTitle": "Non abbiamo potuto confermare se l’indirizzo è stato salvato.",
+          "checkingTitle": "Non abbiamo potuto confermare se l’indirizzo è stato salvato",
           "checkingBody": "Verifica degli indirizzi salvati in corso…",
-          "checkedTitle": "I vostri indirizzi sono aggiornati.",
+          "checkedTitle": "I vostri indirizzi sono aggiornati",
           "checkedBody": "Se questo indirizzo non è nel vostro elenco, salvatelo di nuovo. Salvandolo due volte se ne conservano due copie.",
-          "failedTitle": "Non abbiamo potuto verificare se l’indirizzo è stato salvato.",
+          "failedTitle": "Non abbiamo potuto verificare se l’indirizzo è stato salvato",
           "failedBody": "Verificate di nuovo prima di salvare, così l’indirizzo non viene salvato due volte.",
           "checkAgain": "Verifica di nuovo"
         },
         "saveError": {
-          "title": "Non è stato possibile salvare l’indirizzo.",
+          "title": "Non è stato possibile salvare l’indirizzo",
           "body": "I dati inseriti restano. Riprovate."
         },
         "missing": {
-          "title": "Questo indirizzo non esiste più.",
+          "title": "Questo indirizzo non esiste più",
           "body": "Potrebbe essere stato eliminato su un altro dispositivo. Il vostro elenco è stato aggiornato."
         },
         "unsupported": {
-          "title": "Alcuni dati di questo indirizzo non possono essere mostrati qui.",
+          "title": "Alcuni dati di questo indirizzo non possono essere mostrati qui",
           "body": "Per conservarli, questo indirizzo non può essere modificato qui. Potete comunque eliminarlo."
         }
       },
@@ -734,11 +734,11 @@
     "messages": {
       "error": {
         "description": "I risultati di ricerca non hanno potuto essere caricati. Riprova più tardi.",
-        "headline": "Errore nel caricamento dei <em>risultati.</em>"
+        "headline": "Non è stato possibile caricare i risultati"
       },
       "noResults": {
         "description": "Prova a modificare il termine di ricerca o i filtri.",
-        "headline": "Nessun risultato <em>trovato.</em>",
+        "headline": "Nessun risultato trovato",
         "saveHint": "Salva la ricerca e ti avviseremo via e-mail non appena compare un risultato."
       },
       "loadingMore": "Caricamento di altri risultati…",
@@ -767,8 +767,8 @@
       "distance": "Distanza"
     },
     "eyebrow": "Risultati della ricerca",
-    "resultsForQuery": "Risultati per <em>«{{query}}»</em>",
-    "resultsAll": "Tutti gli <em>oggetti</em>",
+    "resultsForQuery": "Risultati per «{{query}}»",
+    "resultsAll": "Tutti gli oggetti",
     "totalObjects_one": "{{formattedCount}} oggetto",
     "totalObjects_other": "{{formattedCount}} oggetti",
     "liveFiltersHint": "I filtri si applicano non appena li modifichi",
@@ -800,7 +800,7 @@
       "trigger": "Come ordiniamo i risultati",
       "triggerShort": "Come ordiniamo",
       "eyebrow": "Ordine",
-      "title": "Come <em>ordiniamo.</em>",
+      "title": "Come ordiniamo i risultati",
       "close": "Chiudi",
       "selected": "Selezionato",
       "relevanceLead": "Due classifiche contano allo stesso modo:",
@@ -873,7 +873,7 @@
       "useLocationAgain": "Usa di nuovo la mia posizione",
       "editAddress": "Modifica indirizzo",
       "info": {
-        "title": "Dove si <em>trova</em> un annuncio",
+        "title": "Dove si trova un annuncio",
         "source": "Il luogo di un annuncio proviene dal fornitore, non dall’oggetto. Registriamo dove ha sede ciascun fornitore e lo usiamo per tutti i suoi annunci. Un oggetto può essere conservato o spedito da un altro luogo.",
         "lag": "Le distanze sono in linea d’aria, non percorsi, e sono arrotondate in base alla precisione con cui è noto il luogo. Una sede del fornitore nuova o modificata può richiedere un po’ di tempo per comparire in queste ricerche.",
         "approximate": "Contano anche i fornitori di cui si conosce solo la via, la località o la regione, quindi le loro distanze possono variare di diversi chilometri."
@@ -882,13 +882,13 @@
         "distanceOnlyLabel": "{{distance}} dal luogo registrato del fornitore"
       },
       "noResults": {
-        "headline": "Niente entro <em>{{distance}}.</em>",
+        "headline": "Niente entro {{distance}}",
         "description": "Niente entro {{distance}} da {{origin}}. Amplia la distanza o includi le località approssimative.",
         "widen": "Cerca entro {{distance}}",
         "removeDistance": "Rimuovi la distanza"
       },
       "rejected": {
-        "headline": "Questa ricerca per località <em>non è riuscita.</em>",
+        "headline": "Non è stato possibile eseguire questa ricerca per località",
         "description": "Controlla luoghi e distanza oppure reimposta il filtro di località."
       }
     },
@@ -916,11 +916,11 @@
         "pickupOffered": "offerto"
       },
       "rejected": {
-        "headline": "Questa ricerca per consegna <em>non è riuscita.</em>",
+        "headline": "Non è stato possibile eseguire questa ricerca per consegna",
         "description": "Controlla paese e importo massimo oppure reimposta il filtro di consegna."
       },
       "noResults": {
-        "headline": "Nessuna offerta di consegna <em>corrisponde.</em>",
+        "headline": "Nessuna offerta di consegna corrisponde",
         "description": "Molti fornitori non pubblicano le condizioni di consegna, quindi qui possono mancare annunci che invece consegnano. Aumenta l’importo massimo o rimuovi il filtro di consegna.",
         "remove": "Rimuovi il filtro di consegna"
       }
@@ -1331,7 +1331,7 @@
   },
   "landingPage": {
     "howItWorks": {
-      "title": "Dalla curiosità <em>all’acquisto ponderato.</em>",
+      "title": "Dalla prima ricerca all’acquisto",
       "step1": {
         "title": "Descrivi l’oggetto",
         "description": "Cerca per epoca, stile, categoria, artista, regione o semplicemente per idea, nella tua lingua."
@@ -1351,7 +1351,7 @@
       "eyebrow": "V — Come funziona"
     },
     "newsletter": {
-      "title": "Le scoperte migliori, <em>prima che spariscano.</em>",
+      "title": "Scoperte selezionate via email",
       "description": "Oggetti selezionati, movimenti di mercato e nuove funzioni, direttamente nella tua casella di posta. Puoi annullare l’iscrizione in qualsiasi momento.",
       "placeholder": "tu@esempio.it",
       "button": "Iscriviti",
@@ -1366,7 +1366,7 @@
       "successTiming": "Potrebbero volerci alcuni minuti prima che l'email arrivi. Il link è valido per 24 ore."
     },
     "faq": {
-      "title": "Domande, <em>e risposte.</em>",
+      "title": "Domande frequenti",
       "items": {
         "howItWorks": {
           "question": "Che cos’è Aura Historia?",
@@ -1409,7 +1409,7 @@
       "contact": "Hai un’altra domanda? Scrivi a <mail>{{email}}</mail>"
     },
     "pricing": {
-      "title": "Scegli il tuo <em>accesso.</em>",
+      "title": "Piani e prezzi",
       "subtitle": "Inizia gratis. Passa a un piano superiore quando liste private, avvisi e osservazione del mercato diventano parte della tua ricerca abituale.",
       "mostPopular": "Più popolare",
       "free": {
@@ -1463,7 +1463,7 @@
       "regularPrice": "Prezzo mensile normale:"
     },
     "hero": {
-      "title": "Il mercato mondiale dell’arte e dell’antiquariato, <em>in un’unica ricerca.</em>",
+      "title": "Il mercato mondiale dell’arte e dell’antiquariato in un’unica ricerca",
       "lead": "Aura Historia indicizza e collabora con antiquari, case d’asta e venditori specializzati di tutto il mondo, perché tu trovi il pezzo giusto prima che lo compri qualcun altro.",
       "searchLabel": "Cerca nel mercato mondiale",
       "searchSubmit": "Cerca nel mercato",
@@ -1484,7 +1484,7 @@
     },
     "latest": {
       "eyebrow": "Nuovo nell’indice · Aggiornato ogni giorno",
-      "title": "Ultime <em>acquisizioni.</em>",
+      "title": "Ultime acquisizioni",
       "viewAll": "Vedi tutte le novità",
       "previous": "Oggetti precedenti",
       "next": "Oggetti successivi",
@@ -1495,7 +1495,7 @@
     },
     "opportunity": {
       "eyebrow": "II — L’opportunità",
-      "title": "Un mercato da 59,6 miliardi di dollari, ancora esplorato <em>un sito alla volta.</em>",
+      "title": "Un mercato da 59,6 miliardi di dollari, ancora esplorato un sito alla volta",
       "body": "L’arte e l’antiquariato non si trovano più solo nei negozi locali: buona parte del mercato è ormai online. Trovarli è un’altra questione. L’offerta è sparsa tra siti di antiquari, cataloghi d’asta e marketplace, ognuno con la sua lingua e i suoi termini, e un oggetto resta spesso disponibile per poco tempo. Aura Historia riunisce questa offerta dispersa in una visione chiara.",
       "cta": "Cerca nel mercato",
       "market": {
@@ -1528,13 +1528,13 @@
     },
     "platform": {
       "eyebrow": "III — La piattaforma",
-      "title": "Pensata per chi <em>guarda più da vicino.</em>",
+      "title": "Pensata per collezionisti, arredatori e commercianti",
       "intro": "Un luogo per collezionisti, arredatori e mercanti, per un mercato troppo vasto, troppo locale e troppo frammentato da seguire per abitudine.",
       "moreTools": "Altri strumenti · {{count}}",
       "moreToolsLabel": "Altri strumenti della piattaforma",
       "agent": {
         "kicker": "Istruzioni di ricerca dettagliate",
-        "title": "Descrivi una volta ciò che cerchi e noi osserviamo il mercato per te.",
+        "title": "Descrivi ciò che cerchi e noi osserviamo il mercato per te",
         "body": "Aggiungi a un avviso di ricerca istruzioni per il nostro agente IA, con parole tue: epoca, forma, dimensioni, condizioni, uso previsto. Tutti gli annunci vengono valutati in base al testo e alle foto, e ti avvisiamo dei risultati.",
         "demoLabel": "Esempio di istruzioni di ricerca dettagliate per un avviso e i suoi due risultati più recenti",
         "review": "Vedi",
@@ -1577,14 +1577,14 @@
       },
       "languages": {
         "kicker": "Ogni lingua",
-        "title": "Cerca nella tua lingua. Trovalo nella loro.",
+        "title": "Trova annunci in altre lingue cercando nella tua",
         "body": "Leggiamo titoli internazionali e il lessico degli antiquari locali, così non devi imparare la terminologia di ogni paese.",
         "demoLabel": "Una ricerca che trova porcellana di Meissen in tre lingue",
         "query": "Servizio in porcellana di Meissen"
       },
       "alerts": {
         "kicker": "Avvisi di ricerca",
-        "title": "Sappi quando riaffiora.",
+        "title": "Avvisi quando compare una corrispondenza",
         "body": "Descrivi una volta ciò che cerchi. Osserviamo l’offerta appena indicizzata e aggiornata e riportiamo alla tua attenzione gli oggetti giusti.",
         "demoLabel": "Un avviso di ricerca attivo per dipinti di antichi maestri tra 5.000 € e 15.000 €",
         "name": "Dipinto di antico maestro",
@@ -1597,7 +1597,7 @@
       },
       "watchlist": {
         "kicker": "Lista privata",
-        "title": "Non perdere mai di vista una scoperta.",
+        "title": "Una lista dei preferiti per gli oggetti che segui",
         "body": "Salva singoli oggetti nella tua lista dei preferiti e torna quando meritano un secondo sguardo. Ti avvisiamo delle variazioni di prezzo e disponibilità.",
         "demoLabel": "Tre oggetti salvati con modifiche recenti: prezzo ridotto, rimesso in vendita e venduto",
         "items": {
@@ -1613,7 +1613,7 @@
       },
       "timeline": {
         "kicker": "Cronologia dell’oggetto",
-        "title": "L’intera vita commerciale di un oggetto.",
+        "title": "La cronologia di prezzo e stato di un oggetto",
         "body": "Indicizzato, battuto all’asta, venduto, ritirato, rimesso in vendita, riprezzato: ogni evento di mercato resta visibile dopo la prima scoperta. Ti aiuta soprattutto a valutare un prezzo.",
         "demoLabel": "Cronologia di un annuncio: indicizzato, offerto all’asta e invenduto, rimesso in vendita da un antiquario",
         "events": {
@@ -1633,7 +1633,7 @@
       },
       "marketWatch": {
         "kicker": "Osservatorio di mercato",
-        "title": "Guarda muoversi il mercato, non solo l’annuncio.",
+        "title": "Come si muovono prezzi e offerte sul mercato",
         "body": "Nuovi oggetti, variazioni di prezzo e di disponibilità vengono seguiti di continuo, così ti è più facile individuare gli annunci rilevanti.",
         "demoLabel": "Grafico dei prezzi: il prezzo richiesto mediano cala leggermente in dodici mesi",
         "measure": "Prezzo richiesto mediano",
@@ -1642,7 +1642,7 @@
     },
     "coverage": {
       "eyebrow": "IV — Copertura",
-      "title": "Dove cerca Aura Historia <em>oggi.</em>",
+      "title": "Dove cerca Aura Historia oggi",
       "lead": "Indicizziamo l’offerta online dei commercianti d’arte e antiquariato paese per paese e aggiungiamo continuamente nuovi paesi. Case d’asta e marketplace arriveranno presto. Verifica quali commercianti del tuo paese sono presenti e segnalaci quelli che ancora ti mancano.",
       "cta": "Sfoglia i fornitori",
       "figures": {
@@ -1657,7 +1657,7 @@
     },
     "dealers": {
       "eyebrow": "VII — Per antiquari e case d’asta",
-      "title": "Porta il tuo inventario dove i collezionisti di tutto il mondo <em>cercano già.</em>",
+      "title": "Mostra il tuo inventario dove cercano i collezionisti",
       "body": "Aura Historia non sostituisce il tuo negozio: ti inviamo acquirenti qualificati. Diventa partner, collega il tuo negozio e i tuoi oggetti appariranno a chi li sta già cercando.",
       "apply": "Richiedi l’ammissione",
       "overview": "Panoramica partner",
@@ -1712,7 +1712,7 @@
   },
   "partnerProgram": {
     "hero": {
-      "title": "Una cerchia selezionata di mercanti e <em>case d’asta.</em>",
+      "title": "Il programma partner per commercianti e case d’asta",
       "subtitle": "I partner di Aura Historia vengono ammessi solo dopo un’attenta valutazione. Leggiamo ogni candidatura e ammettiamo i mercanti e le case d’asta specializzati che arricchiscono la nostra piattaforma. Una volta ammesso, colleghi il tuo shop in pochi minuti con un’integrazione pronta o con la nostra API REST, mentre i clienti continuano ad acquistare sul tuo sito.",
       "primaryCta": "Richiedi l’ammissione",
       "secondaryCta": "Come funziona l’ammissione",
@@ -1746,7 +1746,7 @@
       }
     },
     "motivation": {
-      "title": "I collezionisti stanno già cercando. <em>Sii tra chi viene trovato.</em>",
+      "title": "Cosa ottengono i partner",
       "subtitle": "I partner sono evidenziati come particolarmente affidabili. Questo aiuta i tuoi potenziali nuovi clienti a fidarsi di te.",
       "items": {
         "audience": {
@@ -1778,11 +1778,11 @@
     },
     "discovery": {
       "eyebrow": "La ricerca sta cambiando",
-      "title": "Fatti trovare mentre la ricerca <em>evolve.</em>",
+      "title": "Visibili mentre la ricerca cambia",
       "subtitle": "Sempre più persone scoprono prodotti tramite risposte e assistenti di IA, non più con una ricerca classica. Aura Historia si prepara a questi nuovi percorsi con dati di catalogo strutturati e accesso aperto per gli strumenti di IA, così i pezzi che pubblichi con noi possono essere trovati in più modi.",
       "shift": {
         "label": "Dalla ricerca agli agenti · Il cambiamento in cifre",
-        "title": "Ricerca e scoperta si spostano dai risultati di ricerca classici alle risposte e agli assistenti di IA, <em>anche per i pezzi di valore.</em>",
+        "title": "Ricerca e scoperta si spostano dai risultati di ricerca classici alle risposte e agli assistenti di IA, anche per i pezzi di valore",
         "items": {
           "search": {
             "stage": "Ricerca",
@@ -1853,14 +1853,14 @@
       },
       "disclaimer": "Non decidiamo cosa mostrano i motori di ricerca o gli assistenti di IA: se e come presentare i tuoi annunci lo scelgono loro. Le app in sviluppo non sono ancora disponibili e ciascuna dipende dalla revisione del fornitore. Aura Historia non è affiliata a OpenAI, Anthropic, Google, xAI o Meta né da loro approvata; i nomi dei prodotti sono marchi dei rispettivi titolari.",
       "closing": {
-        "title": "Nessuna configurazione IA <em>da parte tua.</em>",
+        "title": "Nessuna configurazione IA da parte tua",
         "body": "Collegati una volta tramite Shopify, WooCommerce o la nostra API. In qualunque modo gli acquirenti trovino i tuoi pezzi, acquistano nel tuo negozio.",
         "apply": "Richiedi l’ammissione",
         "connect": "Scopri come collegarti"
       }
     },
     "integrations": {
-      "title": "Collega il tuo <em>inventario.</em>",
+      "title": "Collega il tuo inventario",
       "subtitle": "Usa l’app o il plugin del sistema di shop che usi già, oppure crea un’integrazione personalizzata con accesso limitato al tuo fornitore.",
       "woocommerce": {
         "title": "Partner Connect per WooCommerce®",
@@ -1890,7 +1890,7 @@
       "trademarks": "Shopify è un marchio di Shopify Inc. WooCommerce® e i design associati sono marchi di Automattic Inc. WordPress è un marchio della WordPress Foundation."
     },
     "howEasy": {
-      "title": "Chiunque può candidarsi. <em>Non tutti entrano.</em>",
+      "title": "Ammissione previa verifica secondo criteri pubblicati",
       "subtitle": "Ammettiamo mercanti e case d’asta solo dopo un’attenta valutazione, secondo i criteri qui sotto. Una volta ammesso, colleghi il tuo shop senza codice con l’integrazione Shopify o WooCommerce, oppure tramite la nostra API REST.",
       "steps": {
         "connect": {
@@ -1933,7 +1933,7 @@
       }
     },
     "faq": {
-      "title": "Ciò che i partner <em>ci chiedono più spesso.</em>",
+      "title": "Domande dei partner",
       "items": {
         "free": {
           "question": "Quanto costa il programma Partner?",
@@ -1976,7 +1976,7 @@
       "contact": "Hai un’altra domanda? Scrivi a <mail>{{email}}</mail>"
     },
     "finalCta": {
-      "title": "I tuoi pezzi, in <em>compagnia scelta.</em>",
+      "title": "Candidati per diventare partner",
       "subtitle": "Raccontaci della tua attività. Un membro del nostro team valuta ogni candidatura e ti comunica la decisione. Gratuito, senza contratto, e puoi uscire in qualsiasi momento.",
       "primary": "Richiedi l’ammissione",
       "secondary": "Scrivi al team partner",
@@ -1984,7 +1984,7 @@
     },
     "customIntegrationPage": {
       "hero": {
-        "title": "Colleghi il suo negozio alla <em>nostra API.</em>",
+        "title": "Colleghi il suo negozio alla nostra API",
         "subtitle": "Invii batch di annunci per il suo shop, in modo asincrono o sincrono. Consigliamo i batch asincroni: vengono accettati subito ed elaborati da noi in background.",
         "primaryCta": "Gestisci i token di accesso",
         "secondaryCta": "Apri la documentazione API",
@@ -1993,7 +1993,7 @@
         "newTab": "(si apre in una nuova scheda)"
       },
       "concept": {
-        "title": "Due modi per <em>inviare un batch.</em>",
+        "title": "Due modi per inviare un batch",
         "description": "Entrambe le modalità accettano gli stessi batch di annunci per lo stesso fornitore: fino a 100 voci, POST per creare, PATCH per aggiornare, PUT per l’upsert e DELETE per rimuovere.",
         "flowLabel": "Flusso tipico",
         "flow": {
@@ -2037,7 +2037,7 @@
         "kicker": "Checklist · entrambe le modalità"
       },
       "guide": {
-        "title": "Dal token di accesso al <em>primo batch di annunci.</em>",
+        "title": "Dal token di accesso al primo batch di annunci",
         "subtitle": "Come collegare il suo sistema di shop ad Aura Historia, in entrambe le modalità.",
         "stepLabel": "Passo {{number}}",
         "endpointLabel": "Endpoint rilevanti",
@@ -2101,7 +2101,7 @@
         "eyebrow": "Guida alla configurazione"
       },
       "endpoints": {
-        "title": "Riferimento <em>API prodotti partner.</em>",
+        "title": "Riferimento API prodotti partner",
         "subtitle": "Il riferimento OpenAPI integrato per gli endpoint dei batch asincroni e sincroni, i profili di spedizione e la consegna dei singoli annunci.",
         "embedTitle": "Riferimento API prodotti partner",
         "eyebrow": "Riferimento",
@@ -2139,7 +2139,7 @@
     },
     "ownership": {
       "eyebrow": "Ciò che resta tuo",
-      "title": "Noi portiamo i collezionisti. <em>Il tuo shop resta tuo.</em>",
+      "title": "Clienti, checkout e ricavi restano tuoi",
       "subtitle": "Aura Historia ti aiuta con la visibilità e con potenziali acquirenti. Non si frappone tra te e i tuoi acquirenti.",
       "items": {
         "customers": {
@@ -2228,19 +2228,19 @@
     "SHIPPING_REFERENCE_INELIGIBLE": "Un profilo o un luogo usato qui non può più essere utilizzato. Scegline un altro."
   },
   "watchlist": {
-    "heading": "La mia <em>lista dei preferiti.</em>",
+    "heading": "La mia lista dei preferiti",
     "lead": "Gli oggetti che segui sul mercato. Attiva la campanella per essere avvisato delle variazioni di prezzo e disponibilità.",
     "loading": "Caricamento della lista dei preferiti",
     "loginRequired": "Effettua l'accesso per utilizzare la lista dei preferiti.",
     "loadingError": {
-      "headline": "Lista <em>non raggiungibile.</em>",
+      "headline": "Lista dei preferiti non disponibile",
       "description": "La lista dei preferiti non è raggiungibile al momento. Riprova più tardi."
     },
     "loadingMore": "Caricamento di altri risultati…",
     "allLoaded_one": "Hai visualizzato {{count}} articolo dalla tua lista dei preferiti.",
     "allLoaded_other": "Hai visualizzato tutti i {{count}} articoli dalla tua lista dei preferiti.",
     "noResults": {
-      "headline": "La tua lista dei preferiti è <em>vuota.</em>",
+      "headline": "La tua lista dei preferiti è vuota",
       "description": "Usa il segnalibro su qualsiasi annuncio per seguirlo qui, con avvisi facoltativi sulle variazioni di prezzo e disponibilità.",
       "cta": "Cerca oggetti"
     }
@@ -2254,11 +2254,11 @@
   "serviceStatus": {
     "notice": {
       "maintenance": {
-        "title": "Manutenzione in corso.",
+        "title": "Manutenzione in corso",
         "description": "Alcune funzionalità potrebbero non essere al momento disponibili."
       },
       "disruption": {
-        "title": "Disservizio in corso.",
+        "title": "Disservizio in corso",
         "description": "Alcune funzionalità potrebbero non essere al momento disponibili."
       }
     }
@@ -2292,7 +2292,7 @@
       "pleaseSelect": "Seleziona",
       "showUnassessedOrSensitiveContentLabel": "Mostrare contenuti non valutati o sensibili",
       "showUnassessedOrSensitiveContentTooltip": "Mostrare contenuti non ancora valutati o classificati come sensibili. Le immagini possono includere nudità, contenuti erotici o simboli contemplati dal § 86a StGB. Se disattivata, queste immagini rimangono nascoste. I contenuti oscurati dal servizio restano non disponibili.",
-      "title": "Unisciti ad Aura <em>Historia.</em>",
+      "title": "Crea un account",
       "subtitle": "Salva oggetti, segui i loro prezzi e lascia attive le tue ricerche mentre sei via.",
       "passwordPlaceholder": "Scegli una password",
       "confirmPasswordPlaceholder": "Ripeti la tua password",
@@ -2306,7 +2306,7 @@
       "emailPlaceholder": "tu@esempio.com",
       "password": "Password",
       "passwordPlaceholder": "La tua password",
-      "title": "Felice di <em>rivederti.</em>",
+      "title": "Accedi",
       "subtitle": "Accedi per ritrovare la tua lista di osservazione, gli avvisi di prezzo e le ricerche salvate.",
       "submit": "Accedi",
       "noAccount": "Nuovo su Aura Historia?",
@@ -2326,7 +2326,7 @@
       "IMPERIAL": "Imperiale"
     },
     "confirm": {
-      "title": "Controlla la tua <em>casella.</em>",
+      "title": "Controlla la tua casella di posta",
       "subtitle": "Abbiamo inviato un codice di 6 cifre a <email>{{email}}</email>. Inseriscilo qui sotto per confermare il tuo indirizzo.",
       "codeLabel": "Codice di verifica",
       "submit": "Verifica e-mail",
@@ -2339,13 +2339,13 @@
       "confirmedSignInRequired": "Il tuo indirizzo e-mail è confermato. Accedi per continuare."
     },
     "userDetails": {
-      "title": "Completa il tuo <em>profilo.</em>",
+      "title": "Completa il tuo profilo",
       "subtitle": "Tutto è facoltativo. Puoi modificarlo in seguito in Account e impostazioni.",
       "submit": "Salva e continua",
       "skip": "Salta per ora",
       "newsletter": {
         "doubleOptIn": "Invieremo prima un link di conferma a {{email}}. L'iscrizione inizia solo dopo averlo confermato. Maggiori informazioni sono disponibili nella nostra <privacyLink>informativa sulla privacy</privacyLink>.",
-        "requestedTitle": "Controlla la tua casella di posta.",
+        "requestedTitle": "Controlla la tua casella di posta",
         "requestedDescription": "Se {{email}} può ricevere la nostra newsletter, invieremo un link di conferma a questo indirizzo. L'iscrizione inizia solo dopo che avrai aperto il link e confermato.",
         "requestFailed": "I tuoi dati sono stati salvati, ma non è stato possibile richiedere la conferma della newsletter. Riprova o salta questo passaggio per ora."
       },
@@ -2369,13 +2369,13 @@
       "emailLocalPartNotAscii": "Non possiamo inviare e-mail a un indirizzo con caratteri come ü, é, ß o lettere non latine prima della @. Usa un altro indirizzo e-mail."
     },
     "resetPassword": {
-      "title": "Password <em>dimenticata?</em>",
+      "title": "Password dimenticata?",
       "subtitle": "Inserisci l'indirizzo e-mail del tuo account e ti invieremo un codice di 6 cifre.",
       "emailLabel": "Email",
       "emailPlaceholder": "tu@esempio.com",
       "submit": "Invia codice di reimpostazione",
       "backToSignIn": "Torna all'accesso",
-      "confirmTitle": "Scegli una nuova <em>password.</em>",
+      "confirmTitle": "Scegli una nuova password",
       "confirmSubtitle": "Inserisci il codice inviato a <email>{{email}}</email>, poi la tua nuova password.",
       "codeLabel": "Codice di reimpostazione",
       "newPasswordLabel": "Nuova password",
@@ -2387,7 +2387,7 @@
     },
     "page": {
       "eyebrow": "L'indice mondiale dell'arte e dell'antiquariato",
-      "heading": "Una ricerca tra molti fornitori, <em>un solo account.</em>",
+      "heading": "Un solo account per molti fornitori",
       "lead": "Aura Historia cerca contemporaneamente tra antiquari, case d'aste e marketplace. Il tuo account conserva ciò che trovi."
     },
     "steps": {
@@ -2403,7 +2403,7 @@
     },
     "searchFilter": {
       "eyebrow": "La tua ricerca",
-      "title": "Crea il tuo primo <em>filtro di ricerca.</em>",
+      "title": "Crea il tuo primo filtro di ricerca",
       "lead": "Dicci cosa stai cercando. Continuiamo a cercare per te e ti scriviamo quando arriva un nuovo annuncio corrispondente. Puoi modificare il filtro in qualsiasi momento in Filtri di ricerca.",
       "nameHint": "Compare nel tuo elenco di filtri di ricerca e nelle email che lo riguardano.",
       "moreCriteria": "Aggiungi prezzo, luogo e altro",
@@ -2416,7 +2416,7 @@
     },
     "address": {
       "eyebrow": "Ultimo passaggio",
-      "title": "Aggiungi un <em>indirizzo.</em>",
+      "title": "Dove ti trovi?",
       "lead": "Salva un indirizzo per trovare oggetti nelle vicinanze. Solo tu vedi i tuoi indirizzi salvati e puoi modificarli in seguito in Account e impostazioni.",
       "defaultLabel": "Casa",
       "searchLocationHint": "Lo usiamo per mostrare se gli annunci possono esserti spediti e come punto di partenza per le ricerche per distanza.",
@@ -2492,7 +2492,7 @@
     "saveSelection": "Salva selezione",
     "rejectAll": "Rifiuta tutto",
     "eyebrow": "Privacy",
-    "heading": "Rispettiamo la tua <em>privacy.</em>",
+    "heading": "Le tue scelte sulla privacy",
     "changeLater": "Puoi modificare la tua scelta in qualsiasi momento nelle <1>impostazioni dei cookie</1>.",
     "choosePurposes": "Scegli le finalità",
     "hidePurposes": "Nascondi le finalità"
@@ -2523,19 +2523,19 @@
     },
     "loading": "Caricamento del fornitore",
     "listings": {
-      "heading": "Annunci <em>indicizzati.</em>",
+      "heading": "Annunci indicizzati",
       "sortRecent": "Aggiornati di recente per primi",
       "sortRelevance": "Migliori corrispondenze per prime",
       "loading": "Caricamento degli annunci",
       "loadingMore": "Caricamento di altri annunci…",
       "allLoaded": "Hai visto tutti gli annunci di {{provider}}.",
       "empty": {
-        "headline": "Nessun annuncio <em>al momento.</em>",
+        "headline": "Nessun annuncio al momento",
         "description": "{{provider}} non ha annunci indicizzati al momento. I nuovi annunci compariranno qui non appena li indicizzeremo.",
         "cta": "Cerca tra tutti gli oggetti"
       },
       "error": {
-        "headline": "Annunci <em>non disponibili.</em>",
+        "headline": "Annunci non disponibili",
         "description": "Non è stato possibile caricare gli annunci di questo fornitore. Riprova più tardi."
       }
     },
@@ -2551,13 +2551,13 @@
       "showAll": "Mostra tutti gli annunci",
       "allLoaded": "Hai visto tutti i risultati per «{{query}}».",
       "noMatches": {
-        "headline": "Nessuna corrispondenza <em>qui.</em>",
+        "headline": "Nessun annuncio corrispondente",
         "description": "Nessun annuncio di {{provider}} corrisponde a «{{query}}». Prova un altro termine o cerca tra tutti i fornitori.",
         "searchAll": "Cerca tra tutti i fornitori"
       }
     },
     "notFound": {
-      "headline": "Fornitore <em>non trovato.</em>",
+      "headline": "Fornitore non trovato",
       "description": "Questa pagina del fornitore non esiste o non è più presente su Aura Historia.",
       "cta": "Esplora i fornitori"
     },
@@ -2592,7 +2592,7 @@
     "markRead": "Segna come letto",
     "loadingError": {
       "description": "Le notifiche non possono essere caricate. Riprova più tardi.",
-      "headline": "Notifiche <em>non raggiungibili.</em>",
+      "headline": "Notifiche non disponibili",
       "retry": "Riprova"
     },
     "loadingMore": "Caricamento di altre notifiche...",
@@ -2600,13 +2600,13 @@
     "allLoaded_other": "Tutte le {{count}} notifiche caricate",
     "noResults": {
       "description": "Attiva la campanella su un oggetto dei preferiti o gli avvisi di un filtro di ricerca, e le variazioni arriveranno qui.",
-      "headline": "Ancora nessuna <em>notifica.</em>",
+      "headline": "Ancora nessuna notifica",
       "popoverDescription": "Qui compaiono le variazioni di prezzo e disponibilità dei tuoi preferiti e le nuove corrispondenze dei tuoi filtri di ricerca."
     },
     "totalElements_one": "{{count}} notifica",
     "totalElements_other": "{{count}} notifiche",
     "showAll": "Mostra tutte le notifiche",
-    "heading": "Le mie <em>notifiche.</em>",
+    "heading": "Le mie notifiche",
     "lead": "Variazioni di prezzo e disponibilità nella tua lista dei preferiti, nuove corrispondenze per i tuoi filtri di ricerca e novità sulla tua domanda di partnership, dalle più recenti.",
     "loading": "Caricamento delle notifiche",
     "unread": "Non letta",
@@ -2641,7 +2641,7 @@
       "searchFiltersLink": "I miei filtri di ricerca"
     },
     "deleteAllConfirm": {
-      "title": "Eliminare tutte le <em>notifiche?</em>",
+      "title": "Eliminare tutte le notifiche?",
       "description": "Tutte le tue notifiche verranno rimosse. La lista dei preferiti e i filtri di ricerca restano invariati. L’operazione non può essere annullata.",
       "short": "Eliminare tutte le notifiche? L’operazione non può essere annullata.",
       "cancel": "Annulla",
@@ -3203,12 +3203,12 @@
       "optional": "(facoltativa)",
       "ultimateBadge": "Ultimate",
       "restrictedEyebrow": "Pro & Ultimate",
-      "restrictedTitle": "Alcuni filtri richiedono <em>Pro.</em>",
+      "restrictedTitle": "Alcuni filtri richiedono Pro",
       "close": "Chiudi",
       "preparing": "Preparazione…",
       "location": {
         "eyebrow": "Località",
-        "title": "Nessun punto di partenza <em>da salvare.</em>",
+        "title": "Nessun punto di partenza da salvare",
         "within": "Entro {{distance}}",
         "chooseAnother": "Scegli un altro punto di partenza",
         "saveWithout": "Salva senza località",
@@ -3324,16 +3324,16 @@
     "moreActions": "Altre azioni",
     "loadingError": {
       "description": "I filtri di ricerca non possono essere caricati. Riprova più tardi.",
-      "headline": "Filtri di ricerca <em>non disponibili.</em>"
+      "headline": "Filtri di ricerca non disponibili"
     },
     "noResults": {
       "description": "Non hai ancora salvato alcun filtro di ricerca. Salva una ricerca e ti scriveremo quando compaiono nuovi oggetti corrispondenti.",
-      "headline": "Ancora nessun <em>filtro di ricerca.</em>",
+      "headline": "Ancora nessun filtro di ricerca",
       "searchCta": "Cerca oggetti"
     },
     "noMatches": {
       "description": "Non sono ancora stati trovati oggetti per questo filtro di ricerca. Prova a modificare il filtro di ricerca.",
-      "headline": "Ancora nessuna <em>corrispondenza.</em>",
+      "headline": "Ancora nessuna corrispondenza",
       "editCta": "Modifica filtro di ricerca"
     },
     "matchesCount_one": "{{count}} prodotto",
@@ -3372,7 +3372,7 @@
       "moreMayMatch": "Potrebbero corrispondere più annunci di quelli mostrati qui."
     },
     "searchLabel": "Cerca nei tuoi filtri di ricerca",
-    "heading": "I miei <em>filtri di ricerca.</em>",
+    "heading": "I miei filtri di ricerca",
     "lead": "Ricerche salvate che continuano a osservare il mercato. Ti scriviamo quando compaiono nuovi oggetti corrispondenti.",
     "loading": "Caricamento dei filtri di ricerca",
     "quota": "{{used}} di {{limit}} con il tuo piano {{plan}}",
@@ -3384,7 +3384,7 @@
       "locked": "Bloccato dal piano"
     },
     "watching": {
-      "heading": "In osservazione <em>ora.</em>",
+      "heading": "In osservazione ora",
       "meta_one": "{{count}} attivo · confrontato con ogni nuovo annuncio",
       "meta_other": "{{count}} attivi · confrontati con ogni nuovo annuncio",
       "empty": "Al momento nulla è in osservazione. Riprendi un filtro di ricerca qui sotto o creane uno nuovo."
@@ -3393,7 +3393,7 @@
       "heading": "A riposo",
       "meta_one": "{{count}} non cerca corrispondenze",
       "meta_other": "{{count}} non cercano corrispondenze",
-      "emptyHeadline": "Nulla è <em>a riposo.</em>",
+      "emptyHeadline": "Nessun filtro di ricerca a riposo",
       "empty": "I filtri di ricerca che metti in pausa, o che il tuo piano blocca, restano qui senza cercare corrispondenze."
     },
     "pauseFilter": "Metti in pausa {{name}}",
@@ -3404,19 +3404,19 @@
     "emailAlertsOn": "Avvisi e-mail attivi",
     "emailAlertsOff": "Avvisi e-mail disattivati",
     "noNameMatch": {
-      "headline": "Nessun filtro di ricerca corrisponde a <em>«{{query}}».</em>",
+      "headline": "Nessun filtro di ricerca corrisponde a «{{query}}»",
       "description_one": "Controlla l’ortografia o cancella la ricerca per vedere il tuo filtro di ricerca.",
       "description_other": "Controlla l’ortografia o cancella la ricerca per vedere tutti i {{count}} filtri di ricerca.",
       "clear": "Cancella ricerca"
     },
-    "matchesHeading": "Prodotti <em>trovati.</em>",
+    "matchesHeading": "Annunci corrispondenti",
     "matchesLoading": "Caricamento delle corrispondenze",
     "matchesLoadingMore": "Caricamento di altre corrispondenze…",
     "matchesProgress": "{{loaded}} di {{total}}",
     "matchesAllLoaded_one": "Hai visto {{count}} corrispondenza.",
     "matchesAllLoaded_other": "Hai visto tutte le {{count}} corrispondenze.",
     "matchesError": {
-      "headline": "Corrispondenze <em>non disponibili.</em>",
+      "headline": "Corrispondenze non disponibili",
       "description": "Non è stato possibile caricare le corrispondenze. Riprova più tardi."
     },
     "createCta": "Crea filtro di ricerca"
@@ -3551,27 +3551,27 @@
         },
         "stages": {
           "none": {
-            "title": "Il Suo account non ha <em>ancora un fornitore.</em>",
+            "title": "Il Suo account non ha ancora un fornitore",
             "description": "Questa app si collega a un fornitore: il Suo negozio come appare su Aura Historia. Richieda l’ammissione con il Suo negozio. Ogni richiesta viene esaminata da una persona; quando avrà l’accesso, potrà completare questo collegamento."
           },
           "submitted": {
-            "title": "Richiesta inviata. <em>La ricontatteremo.</em>",
+            "title": "Richiesta inviata",
             "description": "La avviseremo via e-mail e in Aura Historia quando sarà decisa. Quando avrà l’accesso, verifichi di nuovo qui o riavvii il collegamento dall’amministrazione del Suo negozio."
           },
           "inReview": {
-            "title": "La Sua richiesta è <em>in revisione.</em>",
+            "title": "La Sua richiesta è in revisione",
             "description": "La avviseremo via e-mail e in Aura Historia quando sarà decisa. Quando avrà l’accesso, verifichi di nuovo qui o riavvii il collegamento dall’amministrazione del Suo negozio."
           },
           "approved": {
-            "title": "Approvata. <em>L’accesso arriverà a breve.</em>",
+            "title": "Richiesta approvata",
             "description": "Stiamo configurando il Suo accesso al fornitore. Verifichi di nuovo tra poco o riavvii più tardi il collegamento dall’amministrazione del Suo negozio."
           },
           "rejected": {
-            "title": "Il Suo account non ha <em>ancora un fornitore.</em>",
+            "title": "Il Suo account non ha ancora un fornitore",
             "description": "La Sua ultima richiesta non è stata approvata. Può inviarne una nuova."
           },
           "withdrawn": {
-            "title": "Il Suo account non ha <em>ancora un fornitore.</em>",
+            "title": "Il Suo account non ha ancora un fornitore",
             "description": "Ha ritirato la Sua ultima richiesta. Può inviarne una nuova."
           }
         },
@@ -3606,7 +3606,7 @@
       "partnerProgram": "Programma partner",
       "locations": "Sedi"
     },
-    "heading": "Dashboard <em>partner.</em>",
+    "heading": "Dashboard partner",
     "navLabel": "Dashboard partner",
     "close": "Chiudi",
     "tryAgain": "Riprova",
@@ -3638,7 +3638,7 @@
       }
     },
     "steps": {
-      "heading": "Come <em>collegarsi.</em>",
+      "heading": "Come collegarsi",
       "lead": "Tre passaggi qui, poi il collegamento al tuo negozio.",
       "apply": {
         "title": "Candida il tuo negozio",
@@ -3737,11 +3737,11 @@
         "PARTNER_API": "API partner"
       }
     },
-    "heading": "Richieste <em>partner.</em>",
+    "heading": "Richieste partner",
     "lead": "Richiedi l’accesso a un fornitore che gestisci, o proponine uno nuovo. Esaminiamo ogni richiesta; una volta inviata, puoi consultarla o ritirarla, ma non modificarla.",
-    "loadErrorHeading": "Richieste <em>non disponibili.</em>",
+    "loadErrorHeading": "Richieste non disponibili",
     "loadErrorDescription": "Impossibile caricare le tue richieste partner. Riprova.",
-    "emptyHeading": "Ancora nessuna <em>richiesta.</em>",
+    "emptyHeading": "Ancora nessuna richiesta",
     "emptyDescription": "Richiedi un fornitore che gestisci, o proponine uno nuovo. Esaminiamo ogni richiesta.",
     "howItWorks": "Come funziona il programma",
     "loadingDetails": "Caricamento della richiesta…",
@@ -4058,12 +4058,12 @@
     },
     "hero": {
       "eyebrow": "Confronto: Aura Historia vs Artsy",
-      "title": "Una ricerca su tutto il mercato, non solo sugli <em>annunci delle gallerie</em>",
+      "title": "Una ricerca su tutto il mercato, non solo sugli annunci delle gallerie",
       "subtitle": "Artsy è un marketplace online che mette in contatto gallerie, case d’asta e fiere con gli acquirenti e descrive la sua offerta in termini di arte contemporanea e moderna. Aura Historia parte da un presupposto più ampio: chi colleziona dovrebbe poter cercare arte, antiquariato e oggetti di design presso commercianti, case d’asta e marketplace in un unico posto.",
       "primaryCta": "Cerca in tutto il mercato",
       "secondaryCta": "Vedi il confronto",
       "quickAnswerEyebrow": "In breve",
-      "quickAnswerTitle": "Artsy è il luogo in cui le gallerie mostrano l’arte. <em>Aura Historia è più ampia.</em>",
+      "quickAnswerTitle": "Artsy mostra l’arte delle gallerie, Aura Historia il mercato più ampio",
       "quickAnswerDescription": "<strong>Verdetto:</strong> scegli Artsy per l’arte contemporanea presentata dalle sue gallerie partner. Scegli Aura Historia se vuoi arte, antiquariato e oggetti di design da molti tipi di fornitori in un’unica ricerca multilingue."
     },
     "quickVerdicts": {
@@ -4085,18 +4085,18 @@
       }
     },
     "summary": {
-      "title": "La versione <em>breve</em>",
+      "title": "In breve",
       "paragraph1": "Aura Historia è un’alternativa più ampia ad Artsy per chi colleziona e vuole antiquariato e oggetti di design accanto all’arte, e vedere commercianti, case d’asta e marketplace invece dei partner di una sola piattaforma.",
       "paragraph2": "Artsy resta il luogo naturale per seguire gli artisti contemporanei attraverso le loro gallerie, con il contesto editoriale e sull’artista intorno alle opere. Aura Historia cerca tra fornitori e lingue e ti permette di seguire tra i fornitori invece che all’interno di un solo inventario."
     },
     "respect": {
-      "title": "Artsy ha portato <em>l’arte delle gallerie</em> a un pubblico ampio",
+      "title": "Artsy ha portato l’arte delle gallerie a un pubblico ampio",
       "paragraph1": "Un confronto onesto parte da qui: Artsy ha portato l’inventario delle gallerie, le informazioni sugli artisti e i contenuti editoriali a un pubblico ampio. Secondo il suo stesso sito (novembre 2026) offre oltre 1 milione di opere di migliaia di gallerie e case d’asta, e oltre 3,4 milioni di collezionisti e appassionati usano il servizio.",
       "paragraph2": "I profili degli artisti, le mostre, le fiere e i contenuti editoriali collocano le opere nel loro contesto. Aura Historia non intende sostituirli. Risponde a un’altra domanda: che cosa è in offerta presso commercianti, case d’asta e marketplace.",
       "status": "Il 15 aprile 2026 Artsy e Artnet hanno annunciato di aver unito le forze sotto una guida condivisa. Secondo l’annuncio, entrambi i marchi continueranno a operare come marchi e siti web distinti."
     },
     "advantages": {
-      "title": "Antiquariato e design, diversi tipi di fornitori, <em>un solo posto da cui seguire</em>",
+      "title": "Arte, antiquariato e design da molti tipi di fornitori in un unico posto",
       "description": "La differenza sta nell’ampiezza: antiquariato e oggetti di design accanto all’arte, molti tipi di fornitori e una ricerca che li attraversa.",
       "cards": {
         "antiquesAndDesign": {
@@ -4118,7 +4118,7 @@
       }
     },
     "scorecard": {
-      "title": "Aura Historia e Artsy, <em>punto per punto</em>",
+      "title": "Aura Historia e Artsy a confronto",
       "description": "Artsy ha un posto chiaro per l’arte contemporanea presentata dalle gallerie. Aura Historia è pensata per chi vuole il mercato più ampio, compresi antiquariato e oggetti di design.",
       "caption": "Confronto tra Aura Historia e Artsy per la scoperta di arte e antiquariato",
       "headers": {
@@ -4166,7 +4166,7 @@
       }
     },
     "downstream": {
-      "title": "Molti tipi di fornitori cambiano <em>ciò che puoi vedere</em>",
+      "title": "Perché conta la varietà dei fornitori",
       "sourcesLabel": "Tipi di fornitori",
       "sources": {
         "auctionHouses": "Case d’asta",
@@ -4195,12 +4195,12 @@
       }
     },
     "alerts": {
-      "title": "Seguire gli artisti o <em>seguire tra i fornitori</em>",
+      "title": "Seguire gli artisti e seguire gli oggetti tra i fornitori a confronto",
       "paragraph1": "Su Artsy i collezionisti possono seguire gli artisti e creare avvisi per le nuove opere di un artista su Artsy. Per chi si interessa a un artista contemporaneo in particolare e alle sue gallerie, è un modo naturale per restare aggiornati.",
       "paragraph2": "Aura Historia tiene d’occhio un’altra cosa: una ricerca salvata o una lista dei preferiti copre tutti i fornitori dell’indice. Vieni a sapere dei nuovi annunci corrispondenti e dei cambiamenti di prezzo e disponibilità degli oggetti che segui, qualunque sia il fornitore che li pubblica."
     },
     "faq": {
-      "title": "Domande frequenti su <em>Aura Historia e Artsy</em>",
+      "title": "Domande frequenti su Aura Historia e Artsy",
       "items": {
         "alternative": {
           "question": "Aura Historia è un’alternativa ad Artsy?",
@@ -4225,7 +4225,7 @@
       }
     },
     "finalCta": {
-      "title": "Artsy è adatta all’arte di galleria. <em>Aura Historia è pensata per il mercato più ampio.</em>",
+      "title": "Cerca nel mercato più ampio con Aura Historia",
       "description": "Se la tua ricerca deve includere commercianti, case d’asta e marketplace oltre alle gallerie, comincia da Aura Historia.",
       "button": "Cerca arte e antiquariato"
     },
@@ -4254,12 +4254,12 @@
     },
     "hero": {
       "eyebrow": "Confronto: Aura Historia vs Barnebys",
-      "title": "Vedere più mercato dell’arte e dell’antiquariato, non solo <em>cataloghi d’asta</em>",
+      "title": "Un motore di ricerca per arte e antiquariato più ampio di un aggregatore d’aste",
       "subtitle": "Barnebys ha contribuito a rendere i cataloghi delle case d’asta più facili da consultare. Aura Historia parte da un’idea più ampia: chi colleziona con attenzione dovrebbe poter seguire l’intero mercato online dell’arte e dell’antiquariato, non solo le fonti d’asta più note.",
       "primaryCta": "Cerca in tutto il mercato",
       "secondaryCta": "Vedi il confronto",
       "quickAnswerEyebrow": "In breve",
-      "quickAnswerTitle": "Barnebys è affermato. <em>Aura Historia guarda più lontano.</em>",
+      "quickAnswerTitle": "Aura Historia cerca in un mercato più ampio di Barnebys",
       "quickAnswerDescription": "<strong>Verdetto:</strong> Barnebys va bene se vuoi soprattutto consultare cataloghi d’asta noti. Aura Historia è più adatto se vuoi riunire case d’asta, commercianti, marketplace, venditori privati, traduzioni e monitoraggio del mercato in un’unica ricerca."
     },
     "quickVerdicts": {
@@ -4281,18 +4281,18 @@
       }
     },
     "summary": {
-      "title": "La versione <em>breve</em>",
+      "title": "In breve",
       "paragraph1": "Aura Historia è l’alternativa più completa a Barnebys per collezionisti, commercianti, ricercatori e per chi vuole trovare arte e antiquariato oltre i soli cataloghi d’asta.",
       "paragraph2": "Barnebys merita riconoscimento per il suo ruolo nella ricerca di aste. Nell’uso pratico, Aura Historia guadagna vantaggio grazie a più tipi di fonti, annunci tradotti e armonizzati, notifiche sulle variazioni di prezzo e disponibilità degli oggetti seguiti e ricerca moderna assistita dall’IA."
     },
     "respect": {
-      "title": "Barnebys ha segnato la <em>ricerca nelle aste</em>",
+      "title": "Barnebys ha contribuito a definire l’aggregazione delle aste",
       "paragraph1": "Un confronto equilibrato parte da qui: Barnebys è un nome noto nel mondo delle aste di arte e antiquariato. Per molti acquirenti ha reso cataloghi sparsi più accessibili e più semplici da consultare.",
       "paragraph2": "È utile. Ma non equivale a vedere l’intero mercato online. Gli oggetti ricercati compaiono presso grandi case d’asta, banditori regionali, commercianti specializzati, negozi indipendenti, marketplace e talvolta venditori privati. Aura Historia è progettato per questa realtà più ampia.",
       "status": "Barnebys Group AB è stata dichiarata fallita dal tribunale distrettuale di Stoccolma l’11 marzo 2026, su propria istanza. Secondo l’informativa sulla privacy di Barnebys (aggiornata al 3 agosto 2026), Boje Group AB ha acquisito l’attività e continua a gestire il servizio Barnebys."
     },
     "advantages": {
-      "title": "Più fonti. Dati più puliti. <em>Meno barriere linguistiche.</em>",
+      "title": "Più fonti, dati più puliti e meno barriere linguistiche",
       "description": "La differenza non sta in una singola funzione. Nasce dall’unione di un indice più ampio, dati preparati meglio e avvisi sia sui nuovi annunci sia sugli oggetti che segui.",
       "cards": {
         "marketBeyondAuctions": {
@@ -4314,7 +4314,7 @@
       }
     },
     "scorecard": {
-      "title": "Aura Historia e Barnebys, <em>punto per punto</em>",
+      "title": "Aura Historia e Barnebys a confronto",
       "description": "Barnebys mantiene un ruolo chiaro per la ricerca orientata alle aste. Aura Historia è pensato per acquirenti che vogliono vedere il mercato dell’arte e dell’antiquariato con maggiore ampiezza e contare su un monitoraggio più moderno.",
       "caption": "Confronto tra Aura Historia e Barnebys per la ricerca di arte e antiquariato",
       "headers": {
@@ -4362,7 +4362,7 @@
       }
     },
     "downstream": {
-      "title": "Coprire più delle aste <em>cambia la visione del mercato</em>",
+      "title": "Perché conta coprire più delle sole aste",
       "sourcesLabel": "Tipi di fonti",
       "sources": {
         "auctionHouses": "Case d’asta",
@@ -4391,12 +4391,12 @@
       }
     },
     "alerts": {
-      "title": "Un avviso dovrebbe <em>meritarsi il suo posto nella casella di posta</em>",
+      "title": "Gli avvisi a confronto",
       "paragraph1": "Gli avvisi di Barnebys sono utili per seguire ricerche legate alle aste, soprattutto se ampie: Barnebys invia un’e-mail quando vengono pubblicati nuovi oggetti che corrispondono a una ricerca salvata. Un matching ampio per parole chiave può talvolta mostrare lotti solo vicini al tema.",
       "paragraph2": "Aura Historia punta a un altro standard: terminologia tradotta, dati normalizzati e avvisi che restano pertinenti mentre osservano più mercato. Se una notifica chiede attenzione, non dovrebbe meritarla?"
     },
     "faq": {
-      "title": "Domande frequenti su <em>Aura Historia e Barnebys</em>",
+      "title": "Domande frequenti su Aura Historia e Barnebys",
       "items": {
         "alternative": {
           "question": "Aura Historia è un’alternativa a Barnebys?",
@@ -4425,7 +4425,7 @@
       }
     },
     "finalCta": {
-      "title": "Barnebys è solido per le aste. <em>Aura Historia è pensato per il mercato dell’arte e dell’antiquariato.</em>",
+      "title": "Cerca nel mercato dell’arte e dell’antiquariato con Aura Historia",
       "description": "Se la tua ricerca deve includere i luoghi in cui l’arte e l’antiquariato vengono davvero proposti online, inizia da Aura Historia.",
       "button": "Cerca arte e antiquariato"
     },
@@ -4454,12 +4454,12 @@
     },
     "hero": {
       "eyebrow": "Confronto: Aura Historia vs Invaluable",
-      "title": "Una ricerca neutrale tra luoghi di vendita, oltre un solo <em>marketplace d’asta</em>",
+      "title": "Una ricerca neutrale tra luoghi di vendita, oltre un solo marketplace d’asta",
       "subtitle": "Invaluable è un marketplace affermato in cui i collezionisti fanno offerte presso migliaia di case d’asta. Aura Historia è un livello di ricerca tra case d’asta, commercianti e marketplace: mostra che cosa viene offerto e dove, e non organizza aste in proprio.",
       "primaryCta": "Cerca tra i luoghi di vendita",
       "secondaryCta": "Vedi il confronto",
       "quickAnswerEyebrow": "In breve",
-      "quickAnswerTitle": "Invaluable è un luogo in cui fare offerte. <em>Aura Historia è una ricerca tra luoghi di vendita.</em>",
+      "quickAnswerTitle": "Invaluable è un luogo in cui fare offerte, Aura Historia una ricerca tra luoghi di vendita",
       "quickAnswerDescription": "<strong>Verdetto:</strong> scegli Invaluable per registrarti e fare offerte presso case d’asta affermate sulla sua piattaforma. Scegli Aura Historia per cercare fianco a fianco tra case d’asta, commercianti e marketplace, annunci a prezzo fisso compresi, e per seguire gli oggetti tra più fornitori."
     },
     "quickVerdicts": {
@@ -4481,18 +4481,18 @@
       }
     },
     "summary": {
-      "title": "La versione <em>breve</em>",
+      "title": "In breve",
       "paragraph1": "Aura Historia è un’alternativa a Invaluable per chi vuole cercare oltre un solo marketplace d’asta: case d’asta, commercianti, negozi e marketplace in un unico posto, con gli annunci a prezzo fisso accanto a quelli d’asta.",
       "paragraph2": "Invaluable resta un luogo in cui registrarsi e fare offerte presso case d’asta affermate sulla sua piattaforma. Aura Historia non organizza aste e non accetta offerte. Mostra che cosa viene offerto e dove, e si fa un’offerta o si acquista presso il fornitore."
     },
     "respect": {
-      "title": "Invaluable è un <em>luogo affermato in cui fare offerte</em>",
+      "title": "Invaluable è un luogo affermato in cui fare offerte",
       "paragraph1": "Un confronto corretto parte da qui: su Invaluable i collezionisti si registrano e fanno offerte presso case d’asta di tutto il mondo. Secondo l’annuncio di Liquidity Services del 1° ottobre 2026, le attività Invaluable e AuctionZip servono migliaia di case d’asta e danno accesso a circa quattro milioni di offerenti registrati in tutto il mondo; nell’esercizio chiuso il 31 dicembre 2025 hanno gestito più di 500 milioni di dollari statunitensi di vendite lorde di merci.",
       "paragraph2": "Aura Historia non cerca di sostituire tutto questo. Risponde a un’altra domanda: che cosa viene offerto tra case d’asta, commercianti, negozi e marketplace, annunci a prezzo fisso compresi. Invaluable offre anche i suoi dati sui prezzi come servizio in abbonamento. È uno strumento diverso e completa una ricerca come la nostra.",
       "status": "Il 1° ottobre 2026 Liquidity Services (Nasdaq: LQDT) ha annunciato di aver completato l’acquisizione di Auction Holdings, Inc., che gestisce Invaluable, AuctionZip e RFC Auction Systems."
     },
     "advantages": {
-      "title": "Più dei lotti d’asta, <em>una ricerca tra luoghi di vendita</em>",
+      "title": "Una ricerca tra luoghi di vendita, oltre i lotti d’asta",
       "description": "La differenza sta nell’ampiezza: commercianti e negozi accanto alle case d’asta, oggetti di molti luoghi di vendita affiancati, terminologia allineata in cinque lingue e monitoraggio tra più fornitori.",
       "cards": {
         "moreThanAuctionLots": {
@@ -4514,7 +4514,7 @@
       }
     },
     "scorecard": {
-      "title": "Aura Historia e Invaluable, <em>punto per punto</em>",
+      "title": "Aura Historia e Invaluable a confronto",
       "description": "Invaluable è pensato per fare offerte presso case d’asta sulla sua piattaforma. Aura Historia è pensata per cercare tra luoghi di vendita, commercianti e annunci a prezzo fisso compresi.",
       "caption": "Confronto tra Aura Historia e Invaluable per la scoperta di arte e antiquariato",
       "headers": {
@@ -4568,7 +4568,7 @@
       }
     },
     "downstream": {
-      "title": "Molti tipi di fornitori cambiano <em>ciò che puoi vedere</em>",
+      "title": "Perché conta la varietà dei fornitori",
       "sourcesLabel": "Tipi di fornitori",
       "sources": {
         "auctionHouses": "Case d’asta",
@@ -4597,12 +4597,12 @@
       }
     },
     "together": {
-      "title": "Trova gli oggetti qui, <em>fai offerte dove vengono proposti</em>",
+      "title": "Trova gli oggetti qui e fai offerte dove vengono proposti",
       "paragraph1": "I due servizi hanno compiti diversi. Aura Historia mostra che cosa viene offerto e dove. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
       "paragraph2": "Aura Historia non organizza aste e non accetta offerte, quindi registrarsi, fare un’offerta o acquistare avviene presso il fornitore. Per fare offerte su Invaluable, registrati e fai l’offerta lì, sulla sua piattaforma. Aura Historia non è affiliata a Invaluable."
     },
     "faq": {
-      "title": "Domande frequenti su <em>Aura Historia e Invaluable</em>",
+      "title": "Domande frequenti su Aura Historia e Invaluable",
       "items": {
         "alternative": {
           "question": "Aura Historia è un’alternativa a Invaluable?",
@@ -4627,7 +4627,7 @@
       }
     },
     "finalCta": {
-      "title": "Invaluable è un luogo per le aste. <em>Aura Historia è una ricerca su tutto il mercato.</em>",
+      "title": "Cerca tra i luoghi di vendita con Aura Historia",
       "description": "Se la tua ricerca deve includere commercianti, negozi e marketplace oltre alle case d’asta, comincia da Aura Historia.",
       "button": "Cerca arte e antiquariato"
     },
@@ -4656,12 +4656,12 @@
     },
     "hero": {
       "eyebrow": "Confronto: Aura Historia vs 1stDibs",
-      "title": "Più mercato in una sola ricerca che in <em>una singola vetrina curata</em>",
+      "title": "Più mercato in una sola ricerca che in una singola vetrina curata",
       "subtitle": "1stDibs è un marketplace curato in cui venditori approvati offrono, tra l’altro, mobili, gioielli e arte. Aura Historia cerca fianco a fianco tra commercianti, case d’asta e marketplace, così puoi vedere a quanto vengono offerti oggetti comparabili oltre una singola vetrina.",
       "primaryCta": "Cerca tra i fornitori",
       "secondaryCta": "Vedi il confronto",
       "quickAnswerEyebrow": "In breve",
-      "quickAnswerTitle": "1stDibs è curato. <em>Aura Historia è più ampia.</em>",
+      "quickAnswerTitle": "1stDibs è una singola vetrina curata, Aura Historia cerca nel mercato più ampio",
       "quickAnswerDescription": "<strong>Verdetto:</strong> scegli 1stDibs per una vetrina curata di venditori approvati. Scegli Aura Historia per cercare fianco a fianco tra commercianti, case d’asta e marketplace, confrontare oggetti comparabili tra più fornitori e seguire le variazioni di prezzo e disponibilità."
     },
     "quickVerdicts": {
@@ -4683,17 +4683,17 @@
       }
     },
     "summary": {
-      "title": "La versione <em>breve</em>",
+      "title": "In breve",
       "paragraph1": "Aura Historia è un’alternativa a 1stDibs per chi vuole vedere più mercato in una sola ricerca: commercianti, case d’asta, negozi e marketplace di arte, antiquariato e oggetti di design, fianco a fianco.",
       "paragraph2": "1stDibs resta una vetrina curata di venditori approvati, e quella selezione è il suo punto di forza. Aura Historia non valuta né autentica gli oggetti e non li vende: mostra che cosa viene offerto e dove, così come lo pubblicano i fornitori, e si acquista presso il fornitore."
     },
     "respect": {
-      "title": "1stDibs è un <em>marketplace curato di venditori approvati</em>",
+      "title": "1stDibs è un marketplace curato di venditori approvati",
       "paragraph1": "Un confronto equo parte da qui: la selezione è il punto di forza di 1stDibs. Secondo il suo rapporto annuale 2025 (Form 10-K), 1stDibs aveva circa 5.700 venditori al 31 dicembre 2025 e circa 60.700 acquirenti attivi nell’esercizio chiuso il 31 dicembre 2025, intendendo per acquirenti attivi chi ha effettuato almeno un acquisto in un periodo di dodici mesi. Dichiara che i suoi venditori superano una valutazione da parte di esperti interni che verifica la qualità del loro inventario, e offre agli acquirenti ciò che chiama 1stDibs Promise.",
       "paragraph2": "Aura Historia non intende sostituirlo. Risponde a un’altra domanda: quali oggetti comparabili offrono commercianti, case d’asta, negozi e marketplace, e dove. Mostra gli annunci così come li pubblicano i fornitori e non valuta né autentica gli oggetti."
     },
     "advantages": {
-      "title": "Oltre una vetrina, <em>su tutto il mercato</em>",
+      "title": "Confrontare le offerte oltre una sola vetrina",
       "description": "La differenza sta nell’ampiezza: una ricerca tra tipi di fornitori, oggetti comparabili affiancati, case d’asta accanto ai commercianti e monitoraggio tra più fornitori.",
       "cards": {
         "beyondOneStorefront": {
@@ -4715,7 +4715,7 @@
       }
     },
     "scorecard": {
-      "title": "Aura Historia e 1stDibs, <em>punto per punto</em>",
+      "title": "Aura Historia e 1stDibs a confronto",
       "description": "1stDibs è costruito attorno alla selezione: i venditori sono scelti e gli acquirenti acquistano sul suo marketplace. Aura Historia è costruita per l’ampiezza: una ricerca tra fornitori, con storico dei prezzi e oggetti simili nelle pagine degli annunci.",
       "caption": "Confronto tra Aura Historia e 1stDibs per la scoperta di arte, antiquariato e oggetti di design",
       "headers": {
@@ -4769,7 +4769,7 @@
       }
     },
     "downstream": {
-      "title": "Molti tipi di fornitori cambiano <em>ciò che puoi vedere</em>",
+      "title": "Perché conta la varietà dei fornitori",
       "sourcesLabel": "Tipi di fornitori",
       "sources": {
         "auctionHouses": "Case d’asta",
@@ -4798,12 +4798,12 @@
       }
     },
     "alerts": {
-      "title": "Confrontare gli oggetti <em>tra fornitori</em>",
+      "title": "Confrontare gli oggetti tra fornitori",
       "paragraph1": "Aura Historia riunisce gli oggetti di molti fornitori in un’unica lista di risultati, così i prezzi richiesti per oggetti comparabili si leggono affiancati, oltre una singola vetrina. La pagina di un annuncio aggiunge lo storico dei prezzi di quell’annuncio e gli oggetti simili.",
       "paragraph2": "Seguire un oggetto aggiunge i cambiamenti nel tempo: Aura Historia ti avvisa delle variazioni di prezzo e disponibilità, qualunque fornitore lo proponga. Mostra gli annunci così come li pubblicano i fornitori e non fornisce valutazioni."
     },
     "faq": {
-      "title": "Domande frequenti su <em>Aura Historia e 1stDibs</em>",
+      "title": "Domande frequenti su Aura Historia e 1stDibs",
       "items": {
         "alternative": {
           "question": "Aura Historia è un’alternativa a 1stDibs?",
@@ -4824,7 +4824,7 @@
       }
     },
     "finalCta": {
-      "title": "1stDibs è una vetrina curata. <em>Aura Historia cerca su tutto il mercato.</em>",
+      "title": "Cerca oltre una sola vetrina con Aura Historia",
       "description": "Se la tua ricerca deve raggiungere commercianti, case d’asta e marketplace oltre a una vetrina curata, comincia da Aura Historia.",
       "button": "Cerca arte e antiquariato"
     },
@@ -4853,12 +4853,12 @@
     },
     "hero": {
       "eyebrow": "Confronto: Aura Historia vs LiveAuctioneers",
-      "title": "Una ricerca tra molti fornitori, oltre una <em>singola piattaforma d’asta</em>",
+      "title": "Una ricerca tra molti fornitori, oltre una singola piattaforma d’asta",
       "subtitle": "LiveAuctioneers è una piattaforma d’asta online per fare offerte dal vivo e nelle aste a tempo; The Saleroom e Lot-tissimo sono marketplace dello stesso gruppo. Aura Historia cerca fianco a fianco tra case d’asta, commercianti e marketplace e non organizza aste in proprio.",
       "primaryCta": "Cerca su tutto il mercato",
       "secondaryCta": "Vedi il confronto",
       "quickAnswerEyebrow": "In breve",
-      "quickAnswerTitle": "LiveAuctioneers serve per fare offerte. <em>Aura Historia serve per cercare sul mercato.</em>",
+      "quickAnswerTitle": "LiveAuctioneers serve per fare offerte, Aura Historia per cercare sul mercato",
       "quickAnswerDescription": "<strong>Verdetto:</strong> scegli LiveAuctioneers, The Saleroom o Lot-tissimo per registrarti e fare offerte presso case d’asta sulle loro piattaforme. Scegli Aura Historia per cercare fianco a fianco tra case d’asta, commercianti e marketplace, annunci a prezzo fisso compresi, e per seguire gli oggetti tra più fornitori."
     },
     "quickVerdicts": {
@@ -4880,18 +4880,18 @@
       }
     },
     "summary": {
-      "title": "La versione <em>breve</em>",
+      "title": "In breve",
       "paragraph1": "Aura Historia è un’alternativa a LiveAuctioneers, The Saleroom e Lot-tissimo per chi vuole cercare oltre una sola piattaforma d’asta: case d’asta, commercianti, negozi e marketplace in un unico posto, con gli annunci a prezzo fisso accanto a quelli d’asta.",
       "paragraph2": "LiveAuctioneers, The Saleroom e Lot-tissimo restano luoghi in cui registrarsi e fare offerte nelle aste sulle loro piattaforme. Aura Historia non organizza aste e non accetta offerte. Mostra che cosa viene offerto e dove, e si fa un’offerta o si acquista presso il fornitore."
     },
     "respect": {
-      "title": "LiveAuctioneers è una <em>piattaforma affermata per fare offerte</em>",
+      "title": "LiveAuctioneers è una piattaforma affermata per fare offerte",
       "paragraph1": "Un confronto corretto parte da qui: LiveAuctioneers, fondato nel 2002, dichiara di permettere alle case d’asta di tenere online aste dal vivo e a tempo, e descrive il proprio pubblico di offerenti come il più grande del Nord America. The Saleroom e Lot-tissimo sono gli altri marketplace d’asta di arte e antiquariato del gruppo; il gruppo descrive Lot-tissimo come tedesco.",
       "paragraph2": "Aura Historia non cerca di sostituire tutto questo. Risponde a un’altra domanda: che cosa viene offerto tra case d’asta, commercianti, negozi e marketplace, annunci a prezzo fisso compresi. Vedere un oggetto qui non rende Aura Historia un luogo in cui fare offerte. Si fa l’offerta dove l’oggetto è proposto.",
       "status": "Auction Technology Group (ATG) gestisce LiveAuctioneers, The Saleroom e Lot-tissimo. Il suo rapporto annuale per l’esercizio chiuso il 30 settembre 2025 li elenca tutti e tre tra i suoi marketplace e colloca l’acquisizione di Lot-tissimo nel 2018 e quella di LiveAuctioneers a ottobre 2021."
     },
     "advantages": {
-      "title": "Una ricerca tra fornitori, <em>non il catalogo di una piattaforma</em>",
+      "title": "Una ricerca tra fornitori invece del catalogo di una sola piattaforma",
       "description": "La differenza sta nell’ampiezza: oggetti di molti fornitori affiancati, commercianti e negozi accanto alle case d’asta, terminologia allineata in cinque lingue e monitoraggio tra più fornitori.",
       "cards": {
         "oneSearchAcrossVenues": {
@@ -4913,7 +4913,7 @@
       }
     },
     "scorecard": {
-      "title": "Aura Historia e LiveAuctioneers, <em>punto per punto</em>",
+      "title": "Aura Historia e LiveAuctioneers a confronto",
       "description": "LiveAuctioneers è pensato per fare offerte presso case d’asta sulla sua piattaforma, con The Saleroom e Lot-tissimo come altri marketplace del gruppo. Aura Historia è pensata per cercare tra fornitori, compresi commercianti e annunci a prezzo fisso.",
       "caption": "Confronto tra Aura Historia e LiveAuctioneers, con The Saleroom e Lot-tissimo, per la scoperta di arte e antiquariato",
       "headers": {
@@ -4961,7 +4961,7 @@
       }
     },
     "downstream": {
-      "title": "Molti tipi di fornitori cambiano <em>ciò che puoi vedere</em>",
+      "title": "Perché conta la varietà dei fornitori",
       "sourcesLabel": "Tipi di fornitori",
       "sources": {
         "auctionHouses": "Case d’asta",
@@ -4990,12 +4990,12 @@
       }
     },
     "together": {
-      "title": "Trova gli oggetti qui, <em>fai offerte dove vengono proposti</em>",
+      "title": "Trova gli oggetti qui e fai offerte dove vengono proposti",
       "paragraph1": "I due servizi hanno compiti diversi. Aura Historia mostra che cosa viene offerto e dove. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
       "paragraph2": "Aura Historia non organizza aste e non accetta offerte, quindi registrarsi, fare un’offerta o acquistare avviene presso il fornitore. Per fare offerte su LiveAuctioneers, The Saleroom o Lot-tissimo, registrati e fai l’offerta lì, sulle loro piattaforme. Aura Historia non è affiliata a LiveAuctioneers, The Saleroom né a Lot-tissimo."
     },
     "faq": {
-      "title": "Domande frequenti su <em>Aura Historia e LiveAuctioneers</em>",
+      "title": "Domande frequenti su Aura Historia e LiveAuctioneers",
       "items": {
         "alternative": {
           "question": "Aura Historia è un’alternativa a LiveAuctioneers?",
@@ -5020,7 +5020,7 @@
       }
     },
     "finalCta": {
-      "title": "LiveAuctioneers è una piattaforma per le aste. <em>Aura Historia è una ricerca su tutto il mercato.</em>",
+      "title": "Cerca su tutto il mercato con Aura Historia",
       "description": "Se la tua ricerca deve includere commercianti, negozi e marketplace oltre alle case d’asta, comincia da Aura Historia.",
       "button": "Cerca arte e antiquariato"
     },
@@ -5049,12 +5049,12 @@
     },
     "hero": {
       "eyebrow": "Confronto: Aura Historia vs Catawiki",
-      "title": "Oltre le aste settimanali: <em>arte e antiquariato tra molti fornitori</em>",
+      "title": "Arte e antiquariato da molti fornitori, oltre le aste settimanali",
       "subtitle": "Catawiki è un marketplace di aste online che dichiara che ogni oggetto delle sue aste settimanali è selezionato dai suoi esperti interni. Aura Historia cerca fianco a fianco tra case d’asta, commercianti e marketplace, con un’attenzione particolare ad arte, antiquariato e oggetti di design.",
       "primaryCta": "Cerca su tutto il mercato",
       "secondaryCta": "Vedi il confronto",
       "quickAnswerEyebrow": "In breve",
-      "quickAnswerTitle": "Catawiki è un luogo d’asta di oggetti selezionati. <em>Aura Historia è una ricerca tra più luoghi di vendita.</em>",
+      "quickAnswerTitle": "Catawiki è un luogo d’asta di oggetti selezionati, Aura Historia una ricerca tra luoghi di vendita",
       "quickAnswerDescription": "<strong>Verdetto:</strong> scegli Catawiki per fare offerte nelle sue aste online settimanali, in cui dichiara che i suoi esperti selezionano gli oggetti, con la protezione dell’acquirente che descrive. Scegli Aura Historia per cercare fianco a fianco tra case d’asta, commercianti e marketplace, con un’attenzione particolare ad arte, antiquariato e oggetti di design, e per seguire gli oggetti tra più fornitori."
     },
     "quickVerdicts": {
@@ -5076,17 +5076,17 @@
       }
     },
     "summary": {
-      "title": "La versione <em>breve</em>",
+      "title": "In breve",
       "paragraph1": "Aura Historia è un’alternativa a Catawiki per chi vuole cercare oltre un solo luogo d’asta: case d’asta, commercianti, negozi e marketplace in un unico posto, con un’attenzione particolare ad arte, antiquariato e oggetti di design.",
       "paragraph2": "Catawiki resta un luogo in cui fare offerte nelle aste online sul proprio marketplace. Aura Historia non organizza aste e non accetta offerte. Mostra che cosa viene offerto e dove, e si fa un’offerta o si acquista presso il fornitore."
     },
     "respect": {
-      "title": "Catawiki è un <em>marketplace di aste con selezione degli oggetti</em>",
+      "title": "Catawiki è un marketplace di aste con selezione degli oggetti",
       "paragraph1": "Un confronto equo parte da qui. Nei suoi Termini di utilizzo, nella versione del 18 marzo 2024, Catawiki dichiara che ogni settimana vengono proposti all’asta oltre 75.000 oggetti, ciascuno selezionato dai suoi esperti interni. Nei suoi Termini per l’acquirente della stessa data dichiara che la sua protezione dell’acquirente significa che i pagamenti sono sicuri, gli oggetti sono sottoposti a un controllo di qualità e i venditori sono verificati.",
       "paragraph2": "Aura Historia non cerca di sostituire tutto questo. Risponde a un’altra domanda: che cosa viene offerto tra case d’asta, commercianti, negozi e marketplace. Vedere un oggetto qui non fa di Aura Historia un luogo in cui fare offerte. Gli annunci compaiono come li pubblicano i fornitori, e si fa un’offerta o si acquista dove l’oggetto viene proposto."
     },
     "advantages": {
-      "title": "Molti fornitori affiancati, <em>non le aste di un solo luogo</em>",
+      "title": "Molti fornitori affiancati invece delle aste di un solo luogo",
       "description": "La differenza sta nell’ampiezza e nell’attenzione: oggetti di case d’asta, commercianti e marketplace in un’unica ricerca, l’offerta dei commercianti sui loro siti web, un’attenzione particolare ad arte, antiquariato e oggetti di design e monitoraggio tra più fornitori.",
       "cards": {
         "openMarket": {
@@ -5108,7 +5108,7 @@
       }
     },
     "scorecard": {
-      "title": "Aura Historia e Catawiki, <em>punto per punto</em>",
+      "title": "Aura Historia e Catawiki a confronto",
       "description": "Catawiki è pensato per fare offerte nelle sue aste online settimanali, in cui dichiara che i suoi esperti selezionano gli oggetti. Aura Historia è pensata per cercare tra più fornitori, con un’attenzione particolare ad arte, antiquariato e oggetti di design.",
       "caption": "Confronto tra Aura Historia e Catawiki per la scoperta di arte e antiquariato",
       "headers": {
@@ -5156,7 +5156,7 @@
       }
     },
     "downstream": {
-      "title": "Molti tipi di fornitori cambiano <em>ciò che puoi vedere</em>",
+      "title": "Perché conta la varietà dei fornitori",
       "sourcesLabel": "Tipi di fornitori",
       "sources": {
         "auctionHouses": "Case d’asta",
@@ -5185,12 +5185,12 @@
       }
     },
     "together": {
-      "title": "Trova gli oggetti qui, <em>fai offerte dove vengono proposti</em>",
+      "title": "Trova gli oggetti qui e fai offerte dove vengono proposti",
       "paragraph1": "I due servizi hanno compiti diversi. Aura Historia mostra che cosa viene offerto e dove. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
       "paragraph2": "Aura Historia non organizza aste e non accetta offerte, quindi registrarsi, fare un’offerta o acquistare avviene presso il fornitore. Per fare offerte su Catawiki, registrati e fai l’offerta lì, sul suo marketplace. Aura Historia non è affiliata a Catawiki."
     },
     "faq": {
-      "title": "Domande frequenti su <em>Aura Historia e Catawiki</em>",
+      "title": "Domande frequenti su Aura Historia e Catawiki",
       "items": {
         "alternative": {
           "question": "Aura Historia è un’alternativa a Catawiki?",
@@ -5215,7 +5215,7 @@
       }
     },
     "finalCta": {
-      "title": "Catawiki è un luogo d’asta di oggetti selezionati. <em>Aura Historia cerca in un mercato più ampio.</em>",
+      "title": "Cerca nel mercato più ampio con Aura Historia",
       "description": "Se la tua ricerca deve includere commercianti, negozi e marketplace oltre alle case d’asta, comincia da Aura Historia.",
       "button": "Cerca arte e antiquariato"
     },
@@ -5244,12 +5244,12 @@
     },
     "hero": {
       "eyebrow": "Confronto: Aura Historia vs eBay",
-      "title": "Una ricerca pensata per arte e antiquariato, <em>non un marketplace di molte categorie</em>",
+      "title": "Una ricerca pensata per arte e antiquariato, non per ogni categoria",
       "subtitle": "Nel suo rapporto annuale 2025 eBay descrive il proprio marketplace come uno dei più grandi al mondo e cita gli oggetti da collezione tra le sue categorie prioritarie. Aura Historia è pensata per arte, antiquariato e oggetti di design: cerca fianco a fianco tra commercianti, case d’asta e marketplace e allinea la terminologia in cinque lingue.",
       "primaryCta": "Cerca tra i fornitori",
       "secondaryCta": "Vedi il confronto",
       "quickAnswerEyebrow": "In breve",
-      "quickAnswerTitle": "eBay copre molte categorie. <em>Aura Historia è per arte e antiquariato.</em>",
+      "quickAnswerTitle": "eBay copre molte categorie, Aura Historia si concentra su arte e antiquariato",
       "quickAnswerDescription": "<strong>Verdetto:</strong> scegli eBay per la sua portata e per la selezione molto ampia in molte categorie, con i programmi di protezione degli acquirenti che eBay descrive nel suo rapporto annuale 2025. Scegli Aura Historia per cercare arte, antiquariato e oggetti di design fianco a fianco tra commercianti, case d’asta e marketplace, e per seguire gli oggetti tra più fornitori."
     },
     "quickVerdicts": {
@@ -5271,17 +5271,17 @@
       }
     },
     "summary": {
-      "title": "La versione <em>breve</em>",
+      "title": "In breve",
       "paragraph1": "Aura Historia è un’alternativa a eBay per chi vuole una ricerca pensata per arte, antiquariato e oggetti di design: commercianti, case d’asta, negozi e marketplace in un unico posto, con la terminologia allineata in cinque lingue.",
       "paragraph2": "eBay resta un marketplace di molte categorie, dove si acquista e si vende su eBay. Aura Historia non è un marketplace e non vende oggetti. Mostra che cosa viene offerto e dove, e si acquista presso il fornitore."
     },
     "respect": {
-      "title": "eBay è un marketplace di <em>portata molto ampia</em>",
+      "title": "eBay è un marketplace di portata molto ampia",
       "paragraph1": "Un confronto equo parte da qui. Nel suo rapporto annuale 2025 eBay descrive il proprio marketplace come uno dei più grandi al mondo, indica 135 milioni di acquirenti attivi e 2,5 miliardi di annunci attivi nel mondo a fine 2025 e cita gli oggetti da collezione tra le sue categorie prioritarie.",
       "paragraph2": "Aura Historia non cerca di sostituire tutto questo. Risponde a un’altra domanda: che cosa offrono commercianti, case d’asta, negozi e marketplace in arte, antiquariato e oggetti di design. Vedere un oggetto qui non fa di Aura Historia un luogo in cui acquistare. Gli annunci compaiono come li pubblicano i fornitori, e si acquista presso il fornitore."
     },
     "advantages": {
-      "title": "Una ricerca specializzata, <em>pensata per arte e antiquariato</em>",
+      "title": "Una ricerca specializzata in arte e antiquariato",
       "description": "La differenza sta nell’attenzione e nell’ampiezza: una ricerca di arte, antiquariato e oggetti di design tra commercianti, case d’asta e marketplace, con terminologia allineata in cinque lingue e monitoraggio tra più fornitori.",
       "cards": {
         "specialisedIndex": {
@@ -5303,7 +5303,7 @@
       }
     },
     "scorecard": {
-      "title": "Aura Historia ed eBay, <em>punto per punto</em>",
+      "title": "Aura Historia ed eBay a confronto",
       "description": "eBay è un marketplace di molte categorie, con la portata e i programmi di protezione degli acquirenti che descrive il suo rapporto annuale 2025. Aura Historia è una ricerca tra più fornitori, pensata per arte, antiquariato e oggetti di design.",
       "caption": "Confronto tra Aura Historia ed eBay per la scoperta di arte e antiquariato",
       "headers": {
@@ -5345,7 +5345,7 @@
       }
     },
     "downstream": {
-      "title": "Molti tipi di fornitori cambiano <em>ciò che puoi vedere</em>",
+      "title": "Perché conta la varietà dei fornitori",
       "sourcesLabel": "Tipi di fornitori",
       "sources": {
         "auctionHouses": "Case d’asta",
@@ -5374,12 +5374,12 @@
       }
     },
     "together": {
-      "title": "eBay per il suo marketplace, <em>Aura Historia per i fornitori</em>",
+      "title": "Usare eBay e Aura Historia insieme",
       "paragraph1": "I due servizi hanno compiti diversi. eBay è un marketplace di molte categorie, e l’acquisto avviene su eBay. Aura Historia mostra che cosa offrono commercianti, case d’asta e marketplace in arte, antiquariato e oggetti di design. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
       "paragraph2": "Aura Historia non vende oggetti, quindi l’acquisto avviene presso il fornitore. Per acquistare su eBay, usa eBay. Aura Historia non è affiliata a eBay."
     },
     "faq": {
-      "title": "Domande frequenti su <em>Aura Historia ed eBay</em>",
+      "title": "Domande frequenti su Aura Historia ed eBay",
       "items": {
         "alternative": {
           "question": "Aura Historia è un’alternativa a eBay per l’antiquariato?",
@@ -5404,7 +5404,7 @@
       }
     },
     "finalCta": {
-      "title": "eBay copre molte categorie. <em>Aura Historia è pensata per arte e antiquariato.</em>",
+      "title": "Cerca arte e antiquariato con Aura Historia",
       "description": "Se la tua ricerca deve coprire commercianti, case d’asta e marketplace per arte, antiquariato e oggetti di design, comincia da Aura Historia.",
       "button": "Cerca arte e antiquariato"
     },
@@ -5433,12 +5433,12 @@
     },
     "hero": {
       "eyebrow": "Confronto: Aura Historia vs Vinted",
-      "title": "Un marketplace dell’usato, <em>una ricerca di arte e antiquariato</em>",
+      "title": "Una ricerca di arte e antiquariato invece di un marketplace dell’usato",
       "subtitle": "Nel suo comunicato sui risultati annuali 2025 Vinted si descrive come il marketplace internazionale C2C dell’usato. Aura Historia è pensata per arte, antiquariato e oggetti di design: mostra che cosa offrono commercianti, case d’asta, negozi e marketplace online, in un’unica lista di risultati e con la terminologia allineata in cinque lingue.",
       "primaryCta": "Cerca ciò che offrono i commercianti",
       "secondaryCta": "Vedi il confronto",
       "quickAnswerEyebrow": "In breve",
-      "quickAnswerTitle": "Vinted è un marketplace dell’usato. <em>Aura Historia è una ricerca di arte e antiquariato.</em>",
+      "quickAnswerTitle": "Vinted è un marketplace dell’usato, Aura Historia una ricerca di arte e antiquariato",
       "quickAnswerDescription": "<strong>Verdetto:</strong> scegli Vinted per acquistare e vendere moda e beni di consumo usati tra membri, con i servizi di spedizione e di pagamento che descrive il suo comunicato sui risultati annuali 2025. Scegli Aura Historia per cercare ciò che offrono commercianti, case d’asta e marketplace in arte, antiquariato e oggetti di design, e per seguire gli oggetti tra più fornitori."
     },
     "quickVerdicts": {
@@ -5460,17 +5460,17 @@
       }
     },
     "summary": {
-      "title": "La versione <em>breve</em>",
+      "title": "In breve",
       "paragraph1": "Aura Historia è un’alternativa a Vinted per i collezionisti che vogliono una ricerca pensata per arte, antiquariato e oggetti di design: commercianti, case d’asta, negozi e marketplace in un unico posto, con la terminologia allineata in cinque lingue.",
       "paragraph2": "Vinted resta un marketplace dove i membri acquistano e vendono articoli usati su Vinted. Aura Historia non è un marketplace e non vende oggetti. Mostra che cosa offrono i commercianti e dove, e si acquista presso il fornitore."
     },
     "respect": {
-      "title": "Vinted è un marketplace dell’usato <em>per i suoi membri</em>",
+      "title": "Vinted è un marketplace dell’usato per i suoi membri",
       "paragraph1": "Un confronto equo parte da qui. Nel suo comunicato sui risultati annuali 2025 Vinted si descrive come il marketplace internazionale C2C dell’usato, afferma che i suoi membri acquistano e vendono ormai una gamma più ampia di articoli e cita il proprio servizio di trasporto, Vinted Go, e la propria soluzione di portafoglio digitale, Vinted Pay.",
       "paragraph2": "Aura Historia non cerca di sostituire tutto questo. Risponde a un’altra domanda: che cosa offrono commercianti, case d’asta, negozi e marketplace in arte, antiquariato e oggetti di design. Vedere un oggetto qui non fa di Aura Historia un luogo in cui acquistare o vendere. Gli annunci compaiono come li pubblicano i fornitori, e si acquista presso il fornitore."
     },
     "advantages": {
-      "title": "Una ricerca specializzata, <em>pensata per arte e antiquariato</em>",
+      "title": "Una ricerca specializzata in arte e antiquariato",
       "description": "La differenza sta nell’attenzione e nell’ampiezza: una ricerca di arte, antiquariato e oggetti di design tra commercianti, case d’asta e marketplace, con terminologia allineata in cinque lingue e monitoraggio tra più fornitori.",
       "cards": {
         "specialisedIndex": {
@@ -5492,7 +5492,7 @@
       }
     },
     "scorecard": {
-      "title": "Aura Historia e Vinted, <em>punto per punto</em>",
+      "title": "Aura Historia e Vinted a confronto",
       "description": "Vinted è un marketplace dell’usato per i suoi membri, con i servizi di spedizione e di pagamento che descrive il suo comunicato sui risultati annuali 2025. Aura Historia è una ricerca tra più fornitori, pensata per arte, antiquariato e oggetti di design.",
       "caption": "Confronto tra Aura Historia e Vinted per la scoperta di arte e antiquariato",
       "headers": {
@@ -5534,7 +5534,7 @@
       }
     },
     "downstream": {
-      "title": "Dove Aura Historia <em>pone l’attenzione</em>",
+      "title": "Su cosa si concentra Aura Historia",
       "sourcesLabel": "Principali ambiti di attenzione",
       "sources": {
         "antiquesDecorativeArts": "Antiquariato e arti decorative",
@@ -5562,12 +5562,12 @@
       }
     },
     "together": {
-      "title": "Vinted per il suo marketplace, <em>Aura Historia per i commercianti</em>",
+      "title": "Usare Vinted e Aura Historia insieme",
       "paragraph1": "I due servizi hanno compiti diversi. Vinted è un marketplace dove i membri acquistano e vendono articoli usati, e si compra e si vende su Vinted. Aura Historia mostra che cosa offrono commercianti, case d’asta e marketplace in arte, antiquariato e oggetti di design. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
       "paragraph2": "Aura Historia non vende oggetti, quindi l’acquisto avviene presso il fornitore. Per acquistare o vendere su Vinted, usa Vinted. Aura Historia non è affiliata a Vinted."
     },
     "faq": {
-      "title": "Domande frequenti su <em>Aura Historia e Vinted</em>",
+      "title": "Domande frequenti su Aura Historia e Vinted",
       "items": {
         "alternative": {
           "question": "Aura Historia è un’alternativa a Vinted per l’antiquariato?",
@@ -5592,7 +5592,7 @@
       }
     },
     "finalCta": {
-      "title": "Vinted è un marketplace di articoli usati. <em>Aura Historia è pensata per arte e antiquariato.</em>",
+      "title": "Cerca arte e antiquariato con Aura Historia",
       "description": "Se la tua ricerca deve coprire ciò che offrono commercianti, case d’asta e marketplace in arte, antiquariato e oggetti di design, comincia da Aura Historia.",
       "button": "Cerca arte e antiquariato"
     },
@@ -5620,12 +5620,12 @@
     },
     "hero": {
       "eyebrow": "Confronto: Aura Historia vs banche dati dei prezzi dell’arte",
-      "title": "I prezzi del passato raccontano una storia. <em>Ciò che è offerto oggi ne racconta un’altra.</em>",
+      "title": "Ciò che è stato venduto e ciò che è in vendita oggi",
       "subtitle": "Le banche dati dei prezzi come l’Artnet Price Database, WorthPoint, MutualArt e Artprice registrano a quanto sono stati venduti gli oggetti. Aura Historia mostra ciò che commercianti, case d’asta e marketplace offrono oggi e che cosa è cambiato da allora. I due servizi rispondono a domande diverse.",
       "primaryCta": "Cerca ciò che è offerto oggi",
       "secondaryCta": "Vedi il confronto",
       "quickAnswerEyebrow": "In breve",
-      "quickAnswerTitle": "Le banche dati mostrano ciò che è stato venduto. <em>Aura Historia mostra ciò che è disponibile.</em>",
+      "quickAnswerTitle": "Le banche dati dei prezzi mostrano ciò che è stato venduto, Aura Historia ciò che è disponibile oggi",
       "quickAnswerDescription": "<strong>Verdetto:</strong> usa una banca dati dei prezzi per ricercare a quanto sono stati venduti oggetti comparabili. Usa Aura Historia per vedere ciò che commercianti, case d’asta e marketplace offrono oggi e per seguire le variazioni di prezzo e disponibilità tra più fornitori. Anche Artnet e MutualArt descrivono avvisi. Aura Historia non fornisce valutazioni."
     },
     "quickVerdicts": {
@@ -5647,18 +5647,18 @@
       }
     },
     "summary": {
-      "title": "La versione <em>breve</em>",
+      "title": "In breve",
       "paragraph1": "Aura Historia è più un complemento che un’alternativa a una banca dati dei prezzi. Banche dati come l’Artnet Price Database, WorthPoint, MutualArt e Artprice registrano a quanto sono stati venduti gli oggetti. Aura Historia mostra ciò che commercianti, case d’asta, negozi e marketplace offrono oggi e registra come cambia ogni annuncio.",
       "paragraph2": "I collezionisti possono usare entrambe: una banca dati per sapere quanto ha ottenuto un oggetto, Aura Historia per vedere dove sono offerti oggetti comparabili e come cambiano. Aura Historia non fornisce valutazioni."
     },
     "respect": {
-      "title": "Le banche dati dei prezzi danno <em>accesso ai risultati d’asta</em>",
+      "title": "Le banche dati dei prezzi danno accesso ai risultati d’asta",
       "paragraph1": "Un confronto equo parte da qui. Artnet descrive il suo Price Database come circa 18 milioni di risultati d’asta, con registrazioni che risalgono al 1985 (la pagina del suo Price Database, novembre 2026). La società madre di Artprice dichiara che le sue banche dati contengono oltre 30 milioni di indici e risultati d’asta, con aste tracciabili dal 1700 (novembre 2026). Il comunicato sui risultati di WorthPoint del gennaio 2022 citava oltre 610 milioni di prezzi archiviati. MutualArt dichiara di avere dati su oltre 900.000 artisti (novembre 2026).",
       "paragraph2": "Sono cifre delle stesse aziende. Contano cose diverse, per questo questa pagina non le somma e non le confronta con alcuna cifra di Aura Historia. La ricerca dei prezzi è il loro lavoro. Aura Historia risponde a un’altra domanda: che cosa è offerto oggi, da chi e che cosa è cambiato da allora. Non fornisce valutazioni.",
       "status": "Il 15 aprile 2026 Artsy e Artnet hanno annunciato di aver unito le forze sotto una guida condivisa. Secondo l’annuncio, entrambi i marchi continueranno a operare come marchi e siti web distinti. Il comunicato continua a indicare l’Artnet Price Database tra i servizi di Artnet."
     },
     "advantages": {
-      "title": "Ciò che è offerto oggi, <em>e ciò che cambia</em>",
+      "title": "Ciò che è in vendita oggi e ciò che cambia",
       "description": "La differenza sta nella domanda a cui ciascuno risponde: le banche dati dei prezzi guardano ai risultati passati, Aura Historia guarda alle offerte attuali tra più fornitori e segue come cambiano.",
       "cards": {
         "offeredNow": {
@@ -5680,7 +5680,7 @@
       }
     },
     "scorecard": {
-      "title": "Aura Historia e le banche dati dei prezzi, <em>punto per punto</em>",
+      "title": "Aura Historia e le banche dati dei prezzi a confronto",
       "description": "Le banche dati dei prezzi come Artnet, WorthPoint, MutualArt e Artprice ricercano a quanto sono stati venduti gli oggetti. Aura Historia mostra ciò che è offerto oggi. Dove le quattro differiscono, la cella indica quale.",
       "caption": "Confronto tra Aura Historia e le banche dati dei prezzi dell’arte",
       "headers": {
@@ -5722,7 +5722,7 @@
       }
     },
     "downstream": {
-      "title": "Due strumenti rispondono a <em>due domande</em>",
+      "title": "Due strumenti per due domande",
       "sourcesLabel": "Domande",
       "sources": {
         "pastSale": "A quanto è stato venduto?",
@@ -5751,12 +5751,12 @@
       }
     },
     "together": {
-      "title": "Una banca dati per ciò che è stato venduto, <em>Aura Historia per ciò che è offerto</em>",
+      "title": "Usare insieme una banca dati dei prezzi e Aura Historia",
       "paragraph1": "Usa una banca dati dei prezzi per sapere quanto ha ottenuto un oggetto. Usa Aura Historia per vedere dove sono offerti oggi oggetti comparabili e come cambiano. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
       "paragraph2": "Aura Historia non fornisce valutazioni. Per una valutazione, rivolgiti a un perito. Aura Historia non è affiliata ad Artnet, WorthPoint, MutualArt né ad Artprice."
     },
     "faq": {
-      "title": "Domande frequenti su <em>Aura Historia e le banche dati dei prezzi</em>",
+      "title": "Domande frequenti su Aura Historia e le banche dati dei prezzi",
       "items": {
         "alternativeArtnet": {
           "question": "Aura Historia è un’alternativa ad Artnet?",
@@ -5785,7 +5785,7 @@
       }
     },
     "finalCta": {
-      "title": "Le banche dati dicono ciò che è stato venduto. <em>Aura Historia mostra ciò che è sul mercato.</em>",
+      "title": "Scopri cosa c’è oggi sul mercato con Aura Historia",
       "description": "Per vedere ciò che commercianti, case d’asta e marketplace offrono oggi e seguire come cambia, comincia da Aura Historia.",
       "button": "Vedi ciò che è sul mercato"
     },
@@ -5851,7 +5851,7 @@
         "expirationInvalid": "Inserisci una data e un'ora di scadenza valide."
       },
       "createdLabel": "Token creato",
-      "createdHeading": "Copia il tuo token <em>ora.</em>",
+      "createdHeading": "Copia ora il tuo token",
       "createdDescription": "«{{name}}» è pronto. Mostriamo il token una sola volta e non potremo mostrarlo di nuovo dopo la chiusura di questa finestra.",
       "copyShort": "Copia",
       "copied": "Copiato",
@@ -5936,9 +5936,9 @@
       "groupClearLabel": "Deseleziona tutto in {{group}}",
       "allSelectedNote": "Questo token riceve tutte le autorizzazioni, incluso l’accesso in scrittura. Deseleziona quelle di cui l’integrazione non ha bisogno."
     },
-    "heading": "Token <em>di accesso.</em>",
+    "heading": "Token di accesso",
     "lead": "Tutto ciò che può agire per il tuo account: le app e gli agenti IA che hai collegato con l’accesso e i token che hai creato per le tue integrazioni.",
-    "loadErrorHeading": "Token di accesso <em>non disponibili.</em>",
+    "loadErrorHeading": "Token di accesso non disponibili",
     "loadErrorDescription": "Impossibile caricare i tuoi token di accesso e le app collegate. Riprova.",
     "permissions": "Autorizzazioni",
     "showMore_one": "+{{count}} altra",
@@ -5953,7 +5953,7 @@
       "expiredCount_other": "{{count}} non funzionano più"
     },
     "connectedApps": {
-      "heading": "App <em>collegate.</em>",
+      "heading": "App collegate",
       "lead": "App e agenti IA a cui hai permesso di usare il tuo account. Scollegarne uno ne termina subito l’accesso; puoi ricollegarlo in qualsiasi momento.",
       "count_one": "{{count}} collegata",
       "count_other": "{{count}} collegate",
@@ -5970,7 +5970,7 @@
         "expiry": "Scadenza"
       },
       "empty": {
-        "title": "Nessuna app collegata.",
+        "title": "Nessuna app collegata",
         "description": "Quando permetti a un’app o a un agente IA di usare il tuo account, compare qui e puoi scollegarlo in qualsiasi momento."
       },
       "disconnect": {
@@ -5988,10 +5988,10 @@
       }
     },
     "personal": {
-      "heading": "Token di accesso <em>personali.</em>",
+      "heading": "Token di accesso personali",
       "lead": "Token che hai creato perché la tua integrazione possa chiamare l’API di Aura Historia. Assegna a ciascuno solo le autorizzazioni necessarie.",
       "empty": {
-        "title": "Nessun token di accesso personale.",
+        "title": "Nessun token di accesso personale",
         "description": "Creane uno quando la tua integrazione deve chiamare l’API di Aura Historia."
       }
     }
@@ -5999,7 +5999,7 @@
   "partnerListingSources": {
     "loading": "Caricamento dei fornitori accessibili.",
     "loadError": "Non è stato possibile verificare l’accesso ai fornitori. I permessi potrebbero essere cambiati. Riprovi.",
-    "heading": "I tuoi <em>fornitori.</em>",
+    "heading": "I tuoi fornitori",
     "lead": "I fornitori per cui il tuo account può inviare annunci. Usa l’ID di un fornitore nell’API o quando colleghi il tuo negozio, e scegli la sede a cui appartengono i suoi annunci.",
     "applyForAnother": "Richiedi un altro fornitore",
     "withAccess": "Con accesso",
@@ -6014,8 +6014,8 @@
     "idCopyError": "Non è stato possibile copiare l'ID del fornitore. Selezionalo e copialo manualmente.",
     "publicPage": "Pagina pubblica",
     "accessNote": "L’accesso non è proprietà: comparire qui non ti rende proprietario né partner del fornitore, e non ti consente di modificarne i dati. Per impostare una sede predefinita serve anche l’appartenenza alla partnership dell’organizzazione che lo gestisce.",
-    "loadErrorHeading": "Accesso <em>non verificato.</em>",
-    "emptyHeading": "Ancora nessun <em>fornitore.</em>",
+    "loadErrorHeading": "Non è stato possibile verificare l’accesso",
+    "emptyHeading": "Ancora nessun fornitore",
     "emptyDescription": "Non hai ancora accesso ad alcun fornitore. Un accesso precedente potrebbe essere stato revocato.",
     "viewApplications": "Vedi richieste",
     "defaultLocation": {
@@ -6120,7 +6120,7 @@
         "unavailable": "Le sedi predefinite non sono temporaneamente disponibili. Riprova tra poco.",
         "requestFailed": "Impossibile completare la richiesta. Riprova."
       },
-      "accessEndedHeading": "Non puoi più <em>impostare questa predefinita.</em>",
+      "accessEndedHeading": "Non puoi più impostare questa sede predefinita",
       "accessEndedDescription": "Il tuo accesso a questo fornitore o alla partnership dell’organizzazione è terminato. La predefinita mostrata prima è stata rimossa da questa pagina.",
       "success": {
         "assigned": "Sede predefinita impostata. I risultati di ricerca si aggiorneranno a breve.",
@@ -6415,7 +6415,7 @@
     },
     "secret": {
       "eyebrow": "Client creato",
-      "title": "Copia ora il secret. Viene mostrato una sola volta.",
+      "title": "Il secret viene mostrato una sola volta",
       "copyNamed": "Copia {{field}}",
       "copyFailed": "Impossibile copiare. Seleziona il valore e copialo manualmente."
     }
@@ -6919,7 +6919,7 @@
       "label": "In questa pagina"
     },
     "otherComparisons": {
-      "title": "Altri <em>confronti</em>",
+      "title": "Altri confronti",
       "description": "Come si colloca Aura Historia rispetto ad altri servizi del mercato dell’arte e dell’antiquariato.",
       "linkTitle": "Aura Historia vs {{name}}"
     }
@@ -6927,12 +6927,12 @@
   "fallback": {
     "notFound": {
       "eyebrow": "Errore 404",
-      "headline": "Pagina <em>non trovata.</em>",
+      "headline": "Pagina non trovata",
       "description": "L’indirizzo potrebbe essere errato, oppure la pagina è stata spostata o rimossa. Cerca nel catalogo o torna alla homepage."
     },
     "error": {
       "eyebrow": "Errore imprevisto",
-      "headline": "Qualcosa <em>è andato storto.</em>",
+      "headline": "Qualcosa è andato storto",
       "description": "Non è stato possibile caricare questa pagina. Riprova — se il problema persiste, torna alla homepage.",
       "retry": "Riprova",
       "retrying": "Nuovo tentativo…"
@@ -6943,7 +6943,7 @@
   "aiAgentsPage": {
     "hero": {
       "eyebrow": "Agenti IA",
-      "title": "Esplorate il mercato con <em>il vostro assistente IA.</em>",
+      "title": "Esplorate il mercato dal vostro assistente IA",
       "subtitle": "Aggiungete Aura Historia a Claude, ChatGPT o Muse e chiedete con parole vostre. Il vostro assistente cerca per voi tra antiquari e case d’asta e vi mostra ciò che è in offerta ora.",
       "addressLabel": "Indirizzo del server per altri assistenti",
       "noAccount": "Per cercare non serve un account. Accedete solo se volete che il vostro assistente usi la vostra lista, i vostri avvisi di ricerca o le notifiche.",
@@ -6960,7 +6960,7 @@
     },
     "capabilities": {
       "eyebrow": "Cosa può fare",
-      "title": "Il vostro assistente, <em>il nostro catalogo.</em>",
+      "title": "Ricerca, lista dei preferiti e avvisi dal vostro assistente",
       "description": "Il vostro assistente può usare la stessa ricerca del nostro sito. Con il vostro permesso, può anche occuparsi della vostra lista e dei vostri avvisi di ricerca.",
       "groups": {
         "public": {
@@ -6998,7 +6998,7 @@
     },
     "connect": {
       "eyebrow": "Collegare",
-      "title": "Collegato <em>in pochi passi.</em>",
+      "title": "Collegate il vostro assistente",
       "description": "Scegliete il vostro assistente. La nostra app è pubblicata per Claude, ChatGPT e Muse: aggiungetela dalle loro directory in circa due minuti. Le nostre app per Gemini e Grok sono in arrivo.",
       "tabsLabel": "Scegliete il vostro assistente",
       "stepsLabel": "Passi per {{name}}",
@@ -7009,7 +7009,7 @@
       },
       "soon": {
         "status": "In sviluppo",
-        "title": "La nostra app per {{name}} <em>è in arrivo.</em>",
+        "title": "La nostra app per {{name}} è in arrivo",
         "today": "Usate Aura Historia già oggi in",
         "tab": "Presto",
         "tabLabel": ", presto disponibile"
@@ -7022,15 +7022,15 @@
           "directoryLink": "Vedi nella directory di Claude",
           "steps": {
             "directory": {
-              "title": "Aprite Aura Historia nella directory di Claude.",
+              "title": "Aprite Aura Historia nella directory di Claude",
               "body": "Usate il link alla scheda, oppure in Claude aprite «Personalizza», poi «Connettori», e sfogliate la directory."
             },
             "signIn": {
-              "title": "Scegliete «Connetti» e accedete quando richiesto.",
+              "title": "Scegliete «Connetti» e accedete quando richiesto",
               "body": "Approvate sulla nostra pagina. Con l’accesso il vostro assistente può usare la vostra lista, gli avvisi di ricerca e le notifiche."
             },
             "ask": {
-              "title": "Chiedete in una chat.",
+              "title": "Chiedete in una chat",
               "body": "Attivate Aura Historia nel menu strumenti della chat e chiedete con parole vostre."
             }
           }
@@ -7042,15 +7042,15 @@
           "directoryLink": "Vedi nella directory dei plugin di ChatGPT",
           "steps": {
             "directory": {
-              "title": "Aprite Aura Historia nella directory dei plugin di ChatGPT.",
+              "title": "Aprite Aura Historia nella directory dei plugin di ChatGPT",
               "body": "Usate il link alla scheda, oppure aprite «Plugin» in ChatGPT e cercate Aura Historia."
             },
             "signIn": {
-              "title": "Aggiungetela e accedete quando richiesto.",
+              "title": "Aggiungetela e accedete quando richiesto",
               "body": "Scegliete «Connetti» se ChatGPT lo chiede e approvate sulla nostra pagina. Con l’accesso il vostro assistente può usare la vostra lista, gli avvisi di ricerca e le notifiche."
             },
             "ask": {
-              "title": "Chiedete in una chat.",
+              "title": "Chiedete in una chat",
               "body": "Digitate @ e scegliete Aura Historia, oppure selezionatela dal menu +, e chiedete con parole vostre."
             }
           }
@@ -7061,15 +7061,15 @@
           "appNote": "La nostra app compare tra i connettori di Muse. Meta mostra questo elenco solo all’interno dell’app Muse.",
           "steps": {
             "settings": {
-              "title": "Aprite Impostazioni, poi Connettori.",
+              "title": "Aprite Impostazioni, poi Connettori",
               "body": "Nell’app Muse, scegliete «Connetti» accanto ad Aura Historia. Potete anche chiedere a Muse di collegare Aura Historia."
             },
             "signIn": {
-              "title": "Scegliete «Continua» e accedete.",
+              "title": "Scegliete «Continua» e accedete",
               "body": "Approvate sulla nostra pagina. Con l’accesso Muse può usare la vostra lista, gli avvisi di ricerca e le notifiche."
             },
             "ask": {
-              "title": "Chiedete in una chat.",
+              "title": "Chiedete in una chat",
               "body": "Chiedete con parole vostre."
             }
           }
@@ -7088,7 +7088,7 @@
     },
     "account": {
       "eyebrow": "Il vostro account",
-      "title": "L’accesso, <em>alle vostre condizioni.</em>",
+      "title": "Cosa può fare il vostro assistente nel vostro account",
       "description": "Approvate una sola volta sulla nostra pagina, vedete chi lo chiede e potete chiudere il collegamento quando volete.",
       "signIn": {
         "title": "Cosa chiede l’accesso",
@@ -7117,7 +7117,7 @@
       "privacy": "Il fornitore del vostro assistente tratta i risultati che riceve secondo la propria informativa sulla privacy. Come gestiamo collegamenti e accessi è descritto nella nostra <privacyLink>informativa sulla privacy</privacyLink>."
     },
     "closing": {
-      "title": "Vi aiutiamo a trovarlo. <em>Acquistate dal venditore.</em>",
+      "title": "Acquistate dal venditore",
       "body": "Aura Historia è un servizio di ricerca. Per acquistare o fare un’offerta, proseguite sul sito dell’antiquario o della casa d’asta, come dalla nostra ricerca.",
       "cta": "Esplora il mercato",
       "agentsLabel": "Per agenti IA",
@@ -7202,7 +7202,7 @@
   },
   "contentNotice": {
     "eyebrow": "Segnalazione e rimozione",
-    "title": "Richiedi la rimozione o <em>segnala un contenuto.</em>",
+    "title": "Richiedi la rimozione o segnala un contenuto",
     "lead": "Indicaci a quale annuncio o fornitore si riferisce la tua segnalazione e perché. Chiunque può inviare una segnalazione: il fornitore, i titolari di diritti come fotografi o autori, e chiunque trovi contenuti illeciti.",
     "backToListing": "Torna all’annuncio",
     "backToProvider": "Torna al fornitore",
@@ -7324,22 +7324,22 @@
     },
     "alerts": {
       "rateLimited": {
-        "title": "Troppe segnalazioni da questo indirizzo oggi.",
+        "title": "Troppe segnalazioni da questo indirizzo oggi",
         "body": "Invia invece questa segnalazione via e-mail a <email>{{email}}</email>."
       },
       "unavailable": {
-        "title": "Non è stato possibile inviare la segnalazione.",
+        "title": "Non è stato possibile inviare la segnalazione",
         "body": "I tuoi dati sono ancora qui. Riprova tra un momento oppure invia la segnalazione via e-mail a <email>{{email}}</email>."
       },
       "writeEmail": "Scrivi un’e-mail",
       "rateLimitedAnonymous": {
-        "title": "Troppe segnalazioni anonime su questo contenuto oggi.",
+        "title": "Troppe segnalazioni anonime su questo contenuto oggi",
         "body": "Invia la segnalazione via e-mail a <email>{{email}}</email> oppure riprova domani."
       }
     },
     "aside": {
       "eyebrow": "Cosa succede dopo",
-      "title": "Come gestiamo <em>la tua segnalazione.</em>",
+      "title": "Come gestiamo la tua segnalazione",
       "steps": {
         "confirmation": {
           "title": "Conferma",
@@ -7358,7 +7358,7 @@
     },
     "confirmation": {
       "eyebrow": "Segnalazione ricevuta",
-      "title": "Grazie per <em>la tua segnalazione.</em>",
+      "title": "Abbiamo ricevuto la tua segnalazione",
       "body": "Abbiamo ricevuto la tua richiesta. Abbiamo inviato una conferma a <email>{{email}}</email> e ti comunicheremo la nostra decisione via e-mail.",
       "allListings": "{{provider}}, tutti gli annunci",
       "listingValue": "{{title}} · {{provider}}",
@@ -7371,14 +7371,14 @@
       "nextTextAnonymous": "Un membro del nostro team verifica la tua segnalazione."
     },
     "notFound": {
-      "listingTitle": "Questo annuncio <em>non c’è più.</em>",
-      "providerTitle": "Questo fornitore <em>non c’è più.</em>",
+      "listingTitle": "Questo annuncio non esiste più",
+      "providerTitle": "Questo fornitore non esiste più",
       "listingBody": "È stato rimosso o non è più disponibile su Aura Historia, quindi non c’è più nulla da segnalare.",
       "providerBody": "È stato rimosso o non è più disponibile su Aura Historia, quindi non c’è più nulla da segnalare.",
       "search": "Vai alla ricerca"
     },
     "missing": {
-      "title": "Parti dall’<em>annuncio o dal fornitore.</em>",
+      "title": "Parti dall’annuncio o dal fornitore",
       "body": "Una segnalazione riguarda sempre un annuncio o un fornitore su Aura Historia. Aprilo e scegli «Segnala questo annuncio» o «Segnala questo fornitore».",
       "searchListings": "Cerca annunci",
       "searchProviders": "Cerca fornitori",
@@ -7394,7 +7394,7 @@
     "loading": "Caricamento delle segnalazioni…",
     "loadingDetail": "Caricamento della segnalazione…",
     "loadFailed": "Impossibile caricare le segnalazioni.",
-    "emptyTitle": "Ancora nessuna segnalazione.",
+    "emptyTitle": "Ancora nessuna segnalazione di contenuti",
     "noMatches": "Nessuna segnalazione corrisponde.",
     "errors": {
       "missing": "Questa segnalazione non esiste.",
@@ -7604,7 +7604,7 @@
   "pressPage": {
     "hero": {
       "eyebrow": "Stampa e marchio",
-      "title": "Scrivete di Aura Historia? <em>Iniziate da qui.</em>",
+      "title": "Materiali per chi scrive di Aura Historia",
       "subtitle": "Fatti, descrizioni, loghi, colori e caratteri per parlare di Aura Historia. Tutto ciò che trovate in questa pagina può essere usato così com’è nel lavoro editoriale; per qualsiasi altro uso, scriveteci prima.",
       "downloadKit": "Scarica il kit del marchio",
       "contactLink": "Contatto stampa",
@@ -7623,7 +7623,7 @@
     },
     "facts": {
       "eyebrow": "Scheda informativa",
-      "title": "Aura Historia <em>in breve.</em>",
+      "title": "Aura Historia in breve",
       "description": "L’essenziale per un primo paragrafo. I numeri del catalogo provengono dalle nostre statistiche pubbliche e vengono ricalcolati più volte al giorno; citateli con la loro data.",
       "figures": {
         "liveObjects_one": "Oggetto attivo",
@@ -7676,7 +7676,7 @@
     },
     "descriptions": {
       "eyebrow": "Testo di presentazione",
-      "title": "Descrizioni <em>pronte da citare.</em>",
+      "title": "Descrizioni da citare",
       "description": "Una descrizione breve e una estesa, da usare così come sono o abbreviate, purché il senso resti invariato. Le teniamo aggiornate qui.",
       "short": {
         "heading": "Descrizione breve",
@@ -7709,7 +7709,7 @@
     },
     "logo": {
       "eyebrow": "Logo",
-      "title": "Il <em>logotipo.</em>",
+      "title": "Il logotipo",
       "description": "Aura Historia ha un solo logo: il logotipo, di cui fa parte la lente sulla O. Usatelo in inchiostro su fondi chiari e in pergamena su fondi scuri; su una riga nei layout correnti, impilato negli spazi quadrati.",
       "downloadAll": "Tutti i loghi (ZIP)",
       "downloadAs": "Scarica {{name}} in {{format}}",
@@ -7740,12 +7740,12 @@
         }
       },
       "clearSpace": {
-        "title": "Area di rispetto e <em>dimensione minima</em>",
+        "title": "Area di rispetto e dimensione minima",
         "spacing": "Lasciate su ogni lato uno spazio libero di almeno <strong>x</strong>, l’altezza di una lettera maiuscola.",
         "minimum": "Larghezza minima: <strong>96 px</strong> su schermo, <strong>25 mm</strong> in stampa. Al di sotto, scrivete il nome come testo."
       },
       "misuse": {
-        "title": "Per favore <em>non</em>",
+        "title": "Cosa evitare",
         "stretched": "Allungarlo o comprimerlo.",
         "recoloured": "Ricolorarlo al di fuori di inchiostro e pergamena.",
         "effects": "Aggiungere ombre, contorni o effetti.",
@@ -7755,7 +7755,7 @@
     },
     "colour": {
       "eyebrow": "Colori",
-      "title": "Pergamena, inchiostro e <em>sangue di bue.</em>",
+      "title": "Pergamena, inchiostro e sangue di bue",
       "description": "Soprattutto pergamena e inchiostro. Il sangue di bue è il colore del marchio e si usa come campitura; l’ottone è un accento discreto, come testo solo sull’inchiostro.",
       "swatches": {
         "parchment": {
@@ -7790,7 +7790,7 @@
     },
     "typography": {
       "eyebrow": "Tipografia",
-      "title": "Tre caratteri, <em>una sola voce.</em>",
+      "title": "Tre caratteri tipografici",
       "description": "Tutti e tre sono open source con licenza SIL Open Font License e si scaricano gratuitamente da Google Fonts. Il logotipo è disegnato, non composto: usate i file del logo.",
       "fonts": {
         "newsreader": {
@@ -7810,16 +7810,16 @@
     },
     "images": {
       "eyebrow": "Immagini",
-      "title": "Screenshot e <em>ritratti.</em>",
+      "title": "Screenshot e ritratti",
       "description": "Qui troverete screenshot del prodotto e ritratti del team, ciascuno con i crediti.",
-      "emptyTitle": "Immagini <em>su richiesta.</em>",
+      "emptyTitle": "Immagini su richiesta",
       "emptyBody": "Finché i nostri screenshot e ritratti non saranno pubblicati, vi inviamo via e-mail le immagini per il vostro articolo, con i crediti da indicare.",
       "request": "Richiedi immagini",
       "team": "Scopri il team"
     },
     "usage": {
       "eyebrow": "Utilizzo",
-      "title": "Come usare <em>questi materiali.</em>",
+      "title": "Come usare questi materiali",
       "description": "Il kit è pensato per parlare di Aura Historia. Qualsiasi altro uso richiede prima il nostro consenso scritto.",
       "allowed": {
         "heading": "Potete",
@@ -7843,7 +7843,7 @@
     },
     "contact": {
       "eyebrow": "Contatto stampa",
-      "title": "Domande, interviste, <em>immagini.</em>",
+      "title": "Domande, interviste e immagini",
       "description": "Scriveteci per informazioni di contesto, un’intervista o immagini per il vostro articolo. Indicate la vostra testata e la scadenza.",
       "copyLabel": "Copia l’indirizzo e-mail",
       "copiedLabel": "Indirizzo e-mail copiato",
@@ -8503,7 +8503,7 @@
     }
   },
   "partnerLocations": {
-    "heading": "Le tue <em>sedi.</em>",
+    "heading": "Le tue sedi",
     "lead": "Registra dove operano le organizzazioni che gestisci. Le sedi attive possono comparire nei risultati di ricerca; indirizzi, prove e dati di gestione restano privati.",
     "loading": "Caricamento delle tue organizzazioni.",
     "organization": "Organizzazione",
@@ -8533,14 +8533,14 @@
       "managers": "Chi gestisce queste sedi"
     },
     "accessNote": "Puoi gestire queste sedi perché sei membro della partnership dell’organizzazione o perché Aura Historia ti ha dato accesso alle sedi. Solo Aura Historia può cambiare chi le gestisce.",
-    "emptyHeading": "Ancora nessuna sede <em>da gestire.</em>",
+    "emptyHeading": "Ancora nessuna sede da gestire",
     "emptyDescription": "Le sedi compaiono qui quando sei membro della partnership attiva di un’organizzazione o quando Aura Historia ti dà accesso alle sedi di un’organizzazione.",
     "viewApplications": "Vedi richieste",
-    "loadErrorHeading": "Non è stato possibile <em>caricare le tue organizzazioni.</em>",
+    "loadErrorHeading": "Non è stato possibile caricare le tue organizzazioni",
     "loadError": "La gestione delle sedi non è temporaneamente disponibile. Riprova tra poco.",
-    "noLocationsHeading": "Ancora nessuna <em>sede registrata.</em>",
+    "noLocationsHeading": "Ancora nessuna sede registrata",
     "noLocationsDescription": "Aggiungi i luoghi in cui opera questa organizzazione. Per iniziare basta un nome; il resto può seguire.",
-    "accessEndedHeading": "Non puoi più <em>gestire queste sedi.</em>",
+    "accessEndedHeading": "Non puoi più gestire queste sedi",
     "accessEndedDescription": "Il tuo accesso è terminato oppure l’organizzazione non è più disponibile. Le sedi mostrate prima sono state rimosse da questa pagina.",
     "backToOrganizations": "Torna alle tue organizzazioni"
   },
@@ -8645,7 +8645,7 @@
     "estimateInfo": {
       "trigger": "Come stimiamo",
       "eyebrow": "Copertura",
-      "title": "Come <em>stimiamo.</em>",
+      "title": "Come facciamo le stime",
       "lead": "Ogni paese è colorato in base alla quota dei suoi commercianti idonei che seguiamo.",
       "monitored": {
         "term": "Commercianti seguiti",
@@ -8668,7 +8668,7 @@
     },
     "page": {
       "eyebrow": "Elenco dei fornitori",
-      "title": "Ogni fornitore che consultiamo, <em>paese per paese.</em>",
+      "title": "Tutti i fornitori che consultiamo, per paese",
       "lead": "Aura Historia segue l’offerta online, in costante crescita, di {{dealers}} in {{countries}}. Aggiungiamo continuamente nuovi paesi e nuovi fornitori.",
       "leadFallback": "Aura Historia segue l’offerta online dei commercianti paese per paese.",
       "dealersCount_one": "{{value}} commerciante",
@@ -8683,7 +8683,7 @@
       },
       "asOf": "Dati al {{date}}. Sono contati i commercianti seguiti da Aura Historia, anche quelli che al momento non hanno oggetti online; il numero può quindi superare quello dei commercianti con oggetti indicizzati nella pagina iniziale.",
       "map": {
-        "title": "Dove <em>cerchiamo.</em>",
+        "title": "Dove cerchiamo",
         "intro": "Qui sotto ogni paese è colorato in base a quanti dei suoi commercianti idonei stimati seguiamo. Punti un paese per maggiori informazioni.",
         "typeLabel": "Tipo di fornitore",
         "types": {
@@ -8692,11 +8692,11 @@
         },
         "typeNotCovered": {
           "DEALER": {
-            "title": "I commercianti non sono ancora coperti.",
+            "title": "I commercianti non sono ancora coperti",
             "text": "Questa mappa li mostrerà man mano che verranno aggiunti."
           },
           "AUCTION_HOUSE": {
-            "title": "Le case d’asta non sono ancora coperte.",
+            "title": "Le case d’asta non sono ancora coperte",
             "text": "Oggi Aura Historia indicizza commercianti. Le case d’asta e i loro cataloghi seguiranno; questa mappa le mostrerà man mano che verranno aggiunte."
           }
         },
@@ -8704,8 +8704,8 @@
       },
       "countries": {
         "title": {
-          "DEALER": "Commercianti per <em>paese.</em>",
-          "AUCTION_HOUSE": "Case d’asta per <em>paese.</em>"
+          "DEALER": "Commercianti per paese",
+          "AUCTION_HOUSE": "Case d’asta per paese"
         },
         "meta": {
           "DEALER": "{{countries}} · prima quelli con più commercianti · con la nostra stima dei commercianti idonei",
@@ -8722,12 +8722,12 @@
           "AUCTION_HOUSE": "Sono elencate solo le case d’asta di cui seguiamo attualmente gli annunci. Ognuna conta una volta, nel paese in cui ha sede."
         },
         "error": {
-          "title": "Non è stato possibile caricare i <em>dati.</em>",
+          "title": "Non è stato possibile caricare i dati",
           "text": "Riprovi tra un momento. Può comunque cercare un commerciante per nome qui sotto."
         }
       },
       "find": {
-        "title": "Trovare un <em>commerciante.</em>",
+        "title": "Trova un commerciante",
         "intro": "Cerchi per nome per verificare se un commerciante è elencato. Ogni commerciante elencato ha una propria pagina con i suoi oggetti.",
         "nameLabel": "Nome del commerciante",
         "namePlaceholder": "Per esempio Galerie Meyer",
@@ -8740,7 +8740,7 @@
         "nextPageError": "Non è stato possibile caricare i commercianti successivi. Riprovi.",
         "fromStart": "Mostra i primi commercianti",
         "noMatch": {
-          "title": "Nessun commerciante elencato <em>corrisponde.</em>",
+          "title": "Nessun commerciante elencato corrisponde",
           "text": "Nessun nome di commerciante contiene «{{query}}». Forse non è ancora elencato.",
           "textCountry": "Non è ancora elencato alcun commerciante di questo paese: {{country}}.",
           "textNameCountry": "Nessun nome di commerciante contiene «{{query}}» in questo paese: {{country}}. Forse non è ancora elencato.",
@@ -8748,12 +8748,12 @@
           "action": "Suggerisci questo commerciante"
         },
         "error": {
-          "title": "Non è stato possibile caricare l’<em>elenco.</em>",
+          "title": "Non è stato possibile caricare l’elenco",
           "text": "Riprovi tra un momento."
         }
       },
       "missing": {
-        "title": "Manca un <em>commerciante?</em>",
+        "title": "Manca un commerciante?",
         "text": "Potremmo non aver ancora elencato tutti i commercianti. Se ne trova uno che non copriamo ancora, ce lo suggerisca pure.",
         "suggest": "Suggerisci un commerciante",
         "apply": "Candidati come partner",
@@ -8774,7 +8774,7 @@
       "share": "Circa il {{value}}% dei commercianti che stimiamo idonei {{place}}.",
       "shareFull": "Seguiamo almeno tanti commercianti {{place}} quanti ne stimiamo idonei.",
       "subPlaces": {
-        "title": "Commercianti per <em>regione.</em>",
+        "title": "Commercianti per regione",
         "listLabel": "Regioni",
         "rowLabel": "{{place}}: {{dealers}}",
         "unknown": "Regione non ancora nota"
@@ -8786,14 +8786,14 @@
       },
       "note": "Dati al {{date}}. Sono contati i commercianti seguiti da Aura Historia, anche quelli che al momento non hanno oggetti online. Ognuno conta una volta, nel luogo più preciso indicato dalla sua posizione.",
       "estimateNote": "Il numero di commercianti idonei è una stima di Aura Historia: quanti commercianti del paese vendono online oggetti che potremmo seguire.",
-      "title": "Commercianti {{prefix}}<em>{{name}}.</em>",
+      "title": "Commercianti {{prefix}}{{name}}",
       "lead": {
         "withRegions": "Aura Historia segue l’offerta online di {{dealers}} {{place}}, distribuiti in {{regions}}.",
         "dealers": "Aura Historia segue l’offerta online di {{dealers}} {{place}}.",
         "fallback": "Tutti i commercianti {{place}} di cui Aura Historia segue l’offerta online, dalla A alla Z."
       },
       "list": {
-        "title": "Tutti i commercianti {{prefix}}<em>{{name}}.</em>",
+        "title": "Tutti i commercianti {{prefix}}{{name}}",
         "intro": "Dalla A alla Z. La pagina di ogni commerciante mostra gli oggetti trovati sul suo sito.",
         "introNested": "Dalla A alla Z. I commercianti situati in uno dei luoghi qui sopra sono elencati nella pagina di quel luogo.",
         "nameLabel": "Trovare un commerciante {{place}}"
@@ -8803,10 +8803,10 @@
         "textNamePlace": "Nessun commerciante {{place}} ha «{{query}}» nel nome. Forse non è ancora elencato."
       },
       "missing": {
-        "title": "Manca un commerciante <em>{{place}}?</em>"
+        "title": "Manca un commerciante {{place}}?"
       },
       "empty": {
-        "title": "Nessun commerciante {{place}}, <em>per ora.</em>",
+        "title": "Ancora nessun commerciante elencato {{place}}",
         "text": "Aura Historia non elenca ancora alcun commerciante {{place}}. Se ne conosce uno di cui vorrebbe trovare qui gli oggetti, ce lo segnali. I commercianti possono anche candidarsi come partner.",
         "countries_one": "Vedi il {{value}} paese che copriamo",
         "countries_other": "Vedi i {{value}} paesi che copriamo",

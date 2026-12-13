@@ -4,7 +4,6 @@ import { Trans, useTranslation } from "react-i18next";
 import type { OAuthConsentClient } from "@/data/internal/oauth/OAuthClient.ts";
 import type { PartnerApplication } from "@/data/internal/partner-application/OwnPartnershipApplication.ts";
 import { Spinner } from "@/components/ui/spinner.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { OAuthAuthorizeClientSummary } from "@/features/oauth/components/OAuthAuthorizeClientSummary.tsx";
 import {
     OAuthAuthorizePageContainer,
@@ -41,13 +40,19 @@ export type NoProviderStage =
  */
 export function selectNoProviderApplication(
     applications: readonly PartnerApplication[] | undefined,
-): { readonly stage: NoProviderStage; readonly application?: PartnerApplication } {
+): {
+    readonly stage: NoProviderStage;
+    readonly application?: PartnerApplication;
+} {
     const list = applications ?? [];
     const open = list.find(
         (application) => application.state === "SUBMITTED" || application.state === "IN_REVIEW",
     );
     if (open) {
-        return { stage: open.state === "SUBMITTED" ? "submitted" : "inReview", application: open };
+        return {
+            stage: open.state === "SUBMITTED" ? "submitted" : "inReview",
+            application: open,
+        };
     }
     const approved = list.find((application) => application.state === "APPROVED");
     if (approved) return { stage: "approved", application: approved };
@@ -121,7 +126,9 @@ export function OAuthNoProviderConsent({
                 <OAuthAuthorizeClientSummary client={client} nameId={nameId} />
 
                 <p className={CONSENT_COPY_CLASS}>
-                    {t("oauth.authorize.description", { appName: client.clientName })}
+                    {t("oauth.authorize.description", {
+                        appName: client.clientName,
+                    })}
                 </p>
 
                 {children}
@@ -144,12 +151,9 @@ export function OAuthNoProviderConsent({
                     </span>
                     <h3
                         id={headingId}
-                        className="font-serif text-question font-normal text-ink sm:text-title-sm [&_em]:italic"
+                        className="font-serif text-question font-normal text-ink sm:text-title-sm"
                     >
-                        <Trans
-                            i18nKey={`oauth.authorize.noProvider.stages.${stage}.title`}
-                            components={HEADLINE_COMPONENTS}
-                        />
+                        <Trans i18nKey={`oauth.authorize.noProvider.stages.${stage}.title`} />
                     </h3>
 
                     {stage === "none" ? (
@@ -281,7 +285,9 @@ export function OAuthNoProviderConsent({
                             <Trans
                                 i18nKey="oauth.authorize.noProvider.applicationContext"
                                 values={{ appName: client.clientName }}
-                                components={{ strong: <span className="font-medium text-ink" /> }}
+                                components={{
+                                    strong: <span className="font-medium text-ink" />,
+                                }}
                             />
                         </span>
                     </p>

@@ -147,7 +147,7 @@ describe("ContentNoticeForm", () => {
         await fillValid(user);
         await user.click(screen.getByRole("button", { name: "Meldung senden" }));
         expect(await screen.findByRole("alert")).toHaveTextContent(
-            "Heute zu viele Meldungen von dieser Adresse.",
+            "Heute zu viele Meldungen von dieser Adresse",
         );
         expect(screen.getByRole("link", { name: "E-Mail schreiben" })).toHaveAttribute(
             "href",
@@ -213,7 +213,7 @@ describe("ContentNoticeForm", () => {
         await user.click(screen.getByRole("button", { name: "Meldung senden" }));
 
         expect(await screen.findByRole("alert")).toHaveTextContent(
-            "Heute zu viele anonyme Meldungen zu diesem Inhalt.",
+            "Heute zu viele anonyme Meldungen zu diesem Inhalt",
         );
     });
 

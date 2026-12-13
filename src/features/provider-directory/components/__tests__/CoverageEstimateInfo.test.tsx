@@ -22,7 +22,7 @@ describe("CoverageEstimateInfo", () => {
         expect(trigger).toHaveAttribute("aria-expanded", "false");
         await userEvent.click(trigger);
 
-        const dialog = screen.getByRole("dialog", { name: "So schätzen wir." });
+        const dialog = screen.getByRole("dialog", { name: "So schätzen wir" });
         expect(trigger).toHaveAttribute("aria-expanded", "true");
         expect(
             within(dialog)
@@ -78,7 +78,7 @@ describe("CoverageEstimateInfo", () => {
         render(<CoverageEstimateInfo layout="inline" estimate={GERMANY} />);
 
         await userEvent.click(screen.getByRole("button", { name: "So schätzen wir" }));
-        const sheet = await screen.findByRole("dialog", { name: "So schätzen wir." });
+        const sheet = await screen.findByRole("dialog", { name: "So schätzen wir" });
         expect(within(sheet).getAllByRole("term")).toHaveLength(4);
         expect(within(sheet).getByTestId("coverage-estimate-note")).toHaveTextContent(
             "Deutschland: geschätzt im Dezember 2026.",

@@ -4,7 +4,6 @@ import {
     CONSENT_DECISION_BUTTON_CLASS,
     CONSENT_LINK_CLASS,
 } from "@/features/consent-management/lib/consentStyles.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
@@ -144,7 +143,7 @@ export function ConsentBanner() {
                             {t("consent.eyebrow")}
                         </p>
                         <h2 id={titleId} className="font-serif text-title-md font-normal text-ink">
-                            <Trans i18nKey="consent.heading" components={HEADLINE_COMPONENTS} />
+                            <Trans i18nKey="consent.heading" />
                         </h2>
                         <p className="font-sans text-body-sm text-ink-secondary">
                             <Trans

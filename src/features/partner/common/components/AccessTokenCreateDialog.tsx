@@ -17,7 +17,6 @@ import {
     DIALOG_DESCRIPTION_CLASS,
     DIALOG_TITLE_CLASS,
 } from "@/features/partner/common/lib/partnerDashboardStyles.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import type { CreatedAccessToken } from "@/data/internal/access-tokens/AccessToken.ts";
 import { cn } from "@/lib/utils.ts";
 import { AccessTokenExpirationField } from "./AccessTokenExpirationField.tsx";
@@ -46,7 +45,10 @@ export function AccessTokenCreateDialog({
         resolver: zodResolver(createAccessTokenFormSchema(t)),
         defaultValues,
     });
-    const scopesField = useController({ control: form.control, name: "scopes" }).field;
+    const scopesField = useController({
+        control: form.control,
+        name: "scopes",
+    }).field;
 
     const resetDialog = () => {
         form.reset(defaultValues);
@@ -218,10 +220,7 @@ function CreatedAccessTokenCredential({
                     {t("partnerAccessTokens.create.createdLabel")}
                 </span>
                 <DialogTitle className={DIALOG_TITLE_CLASS}>
-                    <Trans
-                        i18nKey="partnerAccessTokens.create.createdHeading"
-                        components={HEADLINE_COMPONENTS}
-                    />
+                    <Trans i18nKey="partnerAccessTokens.create.createdHeading" />
                 </DialogTitle>
                 <DialogDescription className={DIALOG_DESCRIPTION_CLASS}>
                     {t("partnerAccessTokens.create.createdDescription", {

@@ -12,8 +12,7 @@ export const PRESS_INTRO_CLASS =
 export const PRESS_PANEL_CLASS = "rounded-card bg-surface-raised shadow-ring";
 
 /** The serif heading of a card or panel. */
-export const PRESS_CARD_TITLE_CLASS =
-    "font-serif text-question font-normal sm:text-title-sm [&_em]:italic";
+export const PRESS_CARD_TITLE_CLASS = "font-serif text-question font-normal sm:text-title-sm";
 
 /** A quiet text link with an arrow or an outbound mark. */
 export const PRESS_TEXT_LINK_CLASS = cn(

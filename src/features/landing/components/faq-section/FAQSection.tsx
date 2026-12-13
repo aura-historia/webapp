@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { FAQ_DATA } from "@/features/landing/components/faq-section/FAQSection.data.ts";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { useHiddenUntilFound } from "@/hooks/common/useHiddenUntilFound.ts";
@@ -85,7 +85,7 @@ export default function FAQSection() {
             <SectionHeading
                 id="faq-heading"
                 eyebrow={t("landingPage.faq.eyebrow")}
-                title={<Trans i18nKey="landingPage.faq.title" components={HEADLINE_COMPONENTS} />}
+                title={<Trans i18nKey="landingPage.faq.title" />}
                 intro={
                     <Trans
                         i18nKey="landingPage.faq.contact"

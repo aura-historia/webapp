@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { canWithdrawApplication } from "@/data/internal/partner-application/OwnPartnershipApplication.ts";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useAccessTokens } from "@/features/partner/access-token-management/api/useAccessTokens.ts";
 import { AccessTokenExpiry } from "@/features/partner/access-token-management/components/AccessTokenRow.tsx";
 import { sortAccessTokens } from "@/features/partner/access-token-management/lib/accessTokenExpiry.ts";
@@ -77,7 +76,7 @@ export function PartnerOverviewPage() {
     return (
         <>
             <h1 className={cn(PAGE_TITLE_CLASS, "-mb-3 sm:-mb-7")}>
-                <Trans i18nKey="partnerDashboard.heading" components={HEADLINE_COMPONENTS} />
+                <Trans i18nKey="partnerDashboard.heading" />
             </h1>
             <GlanceSection data={data} />
             <StepsSection data={data} />
@@ -95,9 +94,13 @@ function GlanceSection({ data }: { readonly data: OverviewData }) {
 
     let tokensNote = t("partnerDashboard.overview.tokens.noneNote");
     if (data.soonCount > 0) {
-        tokensNote = t("partnerDashboard.overview.tokens.soonNote", { count: data.soonCount });
+        tokensNote = t("partnerDashboard.overview.tokens.soonNote", {
+            count: data.soonCount,
+        });
     } else if (data.tokens.length > 0) {
-        tokensNote = t("partnerDashboard.overview.tokens.totalNote", { count: data.tokens.length });
+        tokensNote = t("partnerDashboard.overview.tokens.totalNote", {
+            count: data.tokens.length,
+        });
     }
 
     return (
@@ -181,10 +184,7 @@ function StepsSection({ data }: { readonly data: OverviewData }) {
         <section aria-labelledby="partner-steps-title" className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
                 <h2 id="partner-steps-title" className={SECTION_HEADING_CLASS}>
-                    <Trans
-                        i18nKey="partnerDashboard.steps.heading"
-                        components={HEADLINE_COMPONENTS}
-                    />
+                    <Trans i18nKey="partnerDashboard.steps.heading" />
                 </h2>
                 <p className="text-body-sm text-ink-secondary">
                     {t("partnerDashboard.steps.lead")}
@@ -227,7 +227,9 @@ function StepsSection({ data }: { readonly data: OverviewData }) {
                     copy={t("partnerDashboard.steps.token.copy")}
                     status={
                         tokensReady && hasActiveTokens
-                            ? t("partnerDashboard.steps.token.status", { count: data.activeCount })
+                            ? t("partnerDashboard.steps.token.status", {
+                                  count: data.activeCount,
+                              })
                             : undefined
                     }
                     action={
@@ -254,7 +256,10 @@ function StepsSection({ data }: { readonly data: OverviewData }) {
                             to="/$lng/partner-program/custom-integration"
                             params={true}
                             from="/$lng"
-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
+                            className={buttonVariants({
+                                variant: "secondary",
+                                size: "sm",
+                            })}
                         >
                             <span className="text-box-cap">
                                 {t("partnerProgram.integrations.customApi.title")}

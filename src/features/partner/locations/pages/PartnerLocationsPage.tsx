@@ -2,7 +2,6 @@ import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { Info, Lock, MapPin } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth.ts";
 import { PartnerPageHeader } from "@/features/partner/common/components/PartnerPageHeader.tsx";
 import { PartnerStatePanel } from "@/features/partner/common/components/PartnerStatePanel.tsx";
@@ -22,7 +21,9 @@ import { Skeleton } from "@/components/ui/skeleton.tsx";
  */
 export function PartnerLocationsPage() {
     const { t } = useTranslation();
-    const { organization } = useSearch({ from: "/$lng/_auth/partners/locations" });
+    const { organization } = useSearch({
+        from: "/$lng/_auth/partners/locations",
+    });
     const navigate = useNavigate({ from: "/$lng/partners/locations" });
     const { user, isResolved } = useResolvedAuth();
     const managed = useManagedParties(user?.userId);
@@ -138,11 +139,8 @@ function NoLocations() {
     const { t } = useTranslation();
     return (
         <div className="flex flex-col items-center gap-3 rounded-panel px-8 py-10 text-center shadow-ring">
-            <h3 className="font-serif text-title-md font-normal [&_em]:italic">
-                <Trans
-                    i18nKey="partnerLocations.noLocationsHeading"
-                    components={HEADLINE_COMPONENTS}
-                />
+            <h3 className="font-serif text-title-md font-normal">
+                <Trans i18nKey="partnerLocations.noLocationsHeading" />
             </h3>
             <p className="max-w-[420px] text-body-sm text-ink-secondary">
                 {t("partnerLocations.noLocationsDescription")}

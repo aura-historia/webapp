@@ -12,7 +12,7 @@ import {
     AI_AGENTS_TEXT_LINK_CLASS,
 } from "@/features/ai-agents/lib/aiAgentsStyles.ts";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 /** The heading id of the connected apps list on the access tokens page. */
@@ -37,12 +37,7 @@ export function AiAgentsAccountSection() {
                 <SectionHeading
                     id="ai-agents-account-heading"
                     eyebrow={`III — ${t("aiAgentsPage.account.eyebrow")}`}
-                    title={
-                        <Trans
-                            i18nKey="aiAgentsPage.account.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="aiAgentsPage.account.title" />}
                 />
                 <p className={AI_AGENTS_INTRO_CLASS}>{t("aiAgentsPage.account.description")}</p>
             </div>

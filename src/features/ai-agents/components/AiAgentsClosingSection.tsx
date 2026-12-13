@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { cn } from "@/lib/utils.ts";
 
 /** Agent-facing documents, linked rather than repeated on the page. Paths are not translated. */
@@ -27,12 +26,9 @@ export function AiAgentsClosingSection() {
                     <div className="flex max-w-[680px] flex-col gap-3">
                         <h2
                             id="ai-agents-closing-heading"
-                            className="font-serif text-title-lg font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
+                            className="font-serif text-title-lg font-normal text-balance"
                         >
-                            <Trans
-                                i18nKey="aiAgentsPage.closing.title"
-                                components={HEADLINE_COMPONENTS}
-                            />
+                            <Trans i18nKey="aiAgentsPage.closing.title" />
                         </h2>
                         <p className="text-body text-ink-secondary">
                             {t("aiAgentsPage.closing.body")}

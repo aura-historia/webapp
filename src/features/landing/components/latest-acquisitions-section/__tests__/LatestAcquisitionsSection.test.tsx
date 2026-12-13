@@ -90,7 +90,7 @@ describe("LatestAcquisitionsSection", () => {
         mockUseRecentlyAddedProducts.mockReturnValue({ data: undefined, isPending: true });
         await renderSection();
 
-        expect(screen.getByRole("heading", { name: "Neueste Zugänge." })).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Neueste Zugänge" })).toBeInTheDocument();
         expect(screen.queryByRole("region", { name: /Objekte/ })).not.toBeInTheDocument();
     });
 

@@ -5,7 +5,6 @@ import {
     Breadcrumbs,
     breadcrumbLinkClass,
 } from "@/components/common/Breadcrumbs.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { MonoLabel } from "@/components/ui/mono-label.tsx";
 import type { PlaceLocative } from "@/data/internal/geography/PlaceLocative.ts";
 import {
@@ -85,11 +84,10 @@ export function PlaceTitle({
     readonly className?: string;
 }) {
     return (
-        <h1 className={cn("font-serif font-normal text-balance [&_em]:italic", className)}>
+        <h1 className={cn("font-serif font-normal text-balance", className)}>
             <Trans
                 i18nKey="providerDirectory.place.title"
                 values={{ prefix: locative.prefix, name: locative.name }}
-                components={HEADLINE_COMPONENTS}
             />
         </h1>
     );
@@ -138,7 +136,10 @@ export function PlaceHeader({
             }),
         });
     } else if (directory) {
-        lead = t("providerDirectory.place.lead.dealers", { place: inPlace, dealers });
+        lead = t("providerDirectory.place.lead.dealers", {
+            place: inPlace,
+            dealers,
+        });
     }
 
     return (

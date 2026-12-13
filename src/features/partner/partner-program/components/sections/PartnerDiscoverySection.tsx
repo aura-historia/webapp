@@ -3,7 +3,7 @@ import { useId, useState } from "react";
 import { useHiddenUntilFound } from "@/hooks/common/useHiddenUntilFound.ts";
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
+import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/config/partnerProgramFragments.ts";
 import { cn } from "@/lib/utils.ts";
 import { StatusDot } from "@/components/ui/status-mark.tsx";
@@ -80,7 +80,12 @@ const ASSISTANT_APPS: readonly AssistantApp[] = [
         href: "https://claude.ai/directory/aura-historia",
     },
     { id: "muse", name: "Muse", maker: "Meta · Connectors", available: true },
-    { id: "google", name: null, maker: "Google · Connected Apps", available: false },
+    {
+        id: "google",
+        name: null,
+        maker: "Google · Connected Apps",
+        available: false,
+    },
     { id: "grok", name: "Grok", maker: "xAI", available: false },
 ];
 
@@ -138,11 +143,8 @@ function ShiftFigures() {
                 <p className="font-mono text-kicker text-ink-muted uppercase">
                     {t("partnerProgram.discovery.shift.label")}
                 </p>
-                <p className="font-serif text-title-lg text-balance [&_em]:text-brass-light [&_em]:italic">
-                    <Trans
-                        i18nKey="partnerProgram.discovery.shift.title"
-                        components={HEADLINE_COMPONENTS}
-                    />
+                <p className="font-serif text-title-lg text-balance">
+                    <Trans i18nKey="partnerProgram.discovery.shift.title" />
                 </p>
             </div>
             <ol className="grid grid-cols-1 border-t border-ink sm:grid-cols-2 lg:grid-cols-5">
@@ -365,14 +367,8 @@ export default function PartnerDiscoverySection() {
             <div className="grid items-end gap-4 sm:gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-[clamp(40px,6vw,96px)]">
                 <SectionHeading
                     id="partner-discovery-heading"
-                    onInk
                     eyebrow={`II — ${t("partnerProgram.discovery.eyebrow")}`}
-                    title={
-                        <Trans
-                            i18nKey="partnerProgram.discovery.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
-                    }
+                    title={<Trans i18nKey="partnerProgram.discovery.title" />}
                 />
                 <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">
                     {t("partnerProgram.discovery.subtitle")}
@@ -392,11 +388,8 @@ export default function PartnerDiscoverySection() {
 
             <div className="flex flex-col gap-3.5 border-t border-line pt-7 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-7 sm:pt-9">
                 <div className="flex max-w-[640px] flex-col gap-2.5">
-                    <h3 className="font-serif text-title-lg font-normal [&_em]:text-brass-light [&_em]:italic">
-                        <Trans
-                            i18nKey="partnerProgram.discovery.closing.title"
-                            components={HEADLINE_COMPONENTS}
-                        />
+                    <h3 className="font-serif text-title-lg font-normal">
+                        <Trans i18nKey="partnerProgram.discovery.closing.title" />
                     </h3>
                     <p className="text-body text-ink-secondary">
                         {t("partnerProgram.discovery.closing.body")}

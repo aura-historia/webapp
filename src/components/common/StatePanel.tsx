@@ -10,7 +10,7 @@ type StatePanelProps = {
     readonly tone?: "empty" | "error";
     /** The disc's icon; a warning sign for errors. */
     readonly icon?: LucideIcon;
-    /** A serif headline; put its closing phrase in `<em>` (`HEADLINE_COMPONENTS`). */
+    /** A serif headline without a full stop. */
     readonly title: ReactNode;
     readonly description: ReactNode;
     /**
@@ -63,9 +63,7 @@ export function StatePanel({
                     <Icon className="size-[22px]" strokeWidth={error ? 1.8 : 1.7} />
                 </span>
             )}
-            <Heading className="font-serif text-title-md font-normal [&_em]:italic">
-                {title}
-            </Heading>
+            <Heading className="font-serif text-title-md font-normal">{title}</Heading>
             <p className="max-w-[400px] text-body text-ink-secondary">{description}</p>
             {children && (
                 <div className="mt-2 flex flex-wrap justify-center gap-2.5">{children}</div>

@@ -1,5 +1,4 @@
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { HeroSearch } from "@/features/landing/components/hero-section/HeroSearch.tsx";
 import { HeroStats } from "@/features/landing/components/hero-section/HeroStats.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
@@ -66,9 +65,9 @@ export default function HeroSection() {
             <div className="relative mx-auto flex max-w-content flex-col gap-5 px-(--page-gutter) pt-[calc(60px+48px)] pb-16 sm:items-center sm:gap-7 sm:text-center lg:pt-[calc(88px+clamp(56px,8vw,104px))] lg:pb-[clamp(72px,9vw,128px)]">
                 <h1
                     id="hero-title"
-                    className="max-w-[1100px] font-serif text-display-hero font-normal text-balance [&_em]:text-brass-light [&_em]:italic"
+                    className="max-w-[1100px] font-serif text-display-hero font-normal text-balance"
                 >
-                    <Trans i18nKey="landingPage.hero.title" components={HEADLINE_COMPONENTS} />
+                    <Trans i18nKey="landingPage.hero.title" />
                 </h1>
                 <p className="max-w-[680px] text-lead text-pretty text-ink-secondary">
                     {t("landingPage.hero.lead")}

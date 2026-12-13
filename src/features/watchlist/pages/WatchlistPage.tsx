@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ListLoaderRow } from "@/components/common/ListLoaderRow.tsx";
 import type { ProductListing } from "@/data/internal/product/ProductListing.ts";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { SearchResultCard } from "@/features/search/products/components/results/SearchResultCard.tsx";
 import { SearchResultCardSkeleton } from "@/features/search/products/components/results/SearchResultPlaceholders.tsx";
 import { useWatchlist } from "@/features/watchlist/api/useWatchlist.ts";
@@ -57,12 +56,7 @@ export function WatchlistPage() {
         console.error(error);
         content = (
             <ErrorState
-                title={
-                    <Trans
-                        i18nKey="watchlist.loadingError.headline"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="watchlist.loadingError.headline" />}
                 description={t("watchlist.loadingError.description")}
                 onRetry={() => refetch()}
             />
@@ -71,12 +65,7 @@ export function WatchlistPage() {
         content = (
             <StatePanel
                 icon={Bookmark}
-                title={
-                    <Trans
-                        i18nKey="watchlist.noResults.headline"
-                        components={HEADLINE_COMPONENTS}
-                    />
-                }
+                title={<Trans i18nKey="watchlist.noResults.headline" />}
                 description={t("watchlist.noResults.description")}
             >
                 <Link
@@ -117,8 +106,8 @@ export function WatchlistPage() {
     return (
         <div className={cn(PAGE_COLUMN_CLASS, "pt-8 pb-24 sm:pt-14 sm:pb-36")}>
             <header className="mb-6 flex flex-col gap-3 border-b border-line-subtle pb-6 sm:mb-9 sm:gap-4 sm:pb-9">
-                <h1 className="font-serif text-display-section [&_em]:italic">
-                    <Trans i18nKey="watchlist.heading" components={HEADLINE_COMPONENTS} />
+                <h1 className="font-serif text-display-section">
+                    <Trans i18nKey="watchlist.heading" />
                 </h1>
                 <p className="max-w-[720px] text-body text-ink-secondary">{t("watchlist.lead")}</p>
             </header>

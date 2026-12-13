@@ -1,6 +1,5 @@
 import { Trans, useTranslation } from "react-i18next";
 import { AuthFlow, type AuthStep } from "@/features/authentication/components/AuthFlow.tsx";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 
 type LoginPageProps = {
     readonly step: AuthStep;
@@ -30,8 +29,8 @@ export function LoginPage({ step, onStepChange, onComplete, locale, redirect }: 
                     <p className="font-mono text-kicker text-brass-ink uppercase">
                         {t("auth.page.eyebrow")}
                     </p>
-                    <p className="font-serif text-title-md [&_em]:text-brass-light [&_em]:italic">
-                        <Trans i18nKey="auth.page.heading" components={HEADLINE_COMPONENTS} />
+                    <p className="font-serif text-title-md">
+                        <Trans i18nKey="auth.page.heading" />
                     </p>
                 </div>
             )}
@@ -42,8 +41,8 @@ export function LoginPage({ step, onStepChange, onComplete, locale, redirect }: 
                         <p className="font-mono text-eyebrow text-brass-ink uppercase">
                             {t("auth.page.eyebrow")}
                         </p>
-                        <p className="font-serif text-display-section text-ink [&_em]:italic">
-                            <Trans i18nKey="auth.page.heading" components={HEADLINE_COMPONENTS} />
+                        <p className="font-serif text-display-section text-ink">
+                            <Trans i18nKey="auth.page.heading" />
                         </p>
                         <p className="text-body-lg text-ink-secondary">{t("auth.page.lead")}</p>
                     </div>

@@ -114,7 +114,7 @@ describe("NotificationCenterPage", () => {
     it("offers a retry when the notifications cannot be loaded", async () => {
         setMock({ error: new Error("fetch failed") });
         await renderPage();
-        expect(screen.getByRole("alert")).toHaveTextContent("Benachrichtigungen nicht erreichbar.");
+        expect(screen.getByRole("alert")).toHaveTextContent("Benachrichtigungen nicht erreichbar");
         await userEvent.click(screen.getByRole("button", { name: "Erneut versuchen" }));
         expect(refetch).toHaveBeenCalledTimes(1);
     });
@@ -122,7 +122,7 @@ describe("NotificationCenterPage", () => {
     it("points to the watchlist and search filters when there are no notifications", async () => {
         await renderPage();
         expect(
-            screen.getByRole("heading", { name: "Noch keine Benachrichtigungen." }),
+            screen.getByRole("heading", { name: "Noch keine Benachrichtigungen" }),
         ).toBeInTheDocument();
         expect(screen.getAllByRole("link", { name: "Meine Merkliste" })[0]).toHaveAttribute(
             "href",

@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { Trans, useTranslation } from "react-i18next";
-import { HEADLINE_COMPONENTS } from "@/components/common/SectionHeading.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { useDealerSuggestionHref } from "@/features/provider-directory/components/MissingDealerSection.tsx";
 import { formatNumber } from "@/lib/utils.ts";
@@ -30,15 +29,8 @@ export function PlaceNotYet({
             aria-labelledby="provider-place-empty"
             className="my-9 flex flex-col items-start gap-3 rounded-panel bg-surface-raised px-5 py-7 shadow-ring sm:my-12 sm:p-8"
         >
-            <h2
-                id="provider-place-empty"
-                className="font-serif text-title-md font-normal [&_em]:italic"
-            >
-                <Trans
-                    i18nKey="providerDirectory.place.empty.title"
-                    values={{ place: locative }}
-                    components={HEADLINE_COMPONENTS}
-                />
+            <h2 id="provider-place-empty" className="font-serif text-title-md font-normal">
+                <Trans i18nKey="providerDirectory.place.empty.title" values={{ place: locative }} />
             </h2>
             <p className="max-w-[620px] text-body text-ink-secondary">
                 {t("providerDirectory.place.empty.text", { place: locative })}

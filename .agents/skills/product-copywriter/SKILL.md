@@ -30,10 +30,22 @@ Prefer:
 
 Avoid:
 
+- the patterns that make copy read as machine-written: pairs of short dramatic sentences or fragments, one-line closers and sayings, "not X but Y" set-ups, inflated significance ("pivotal", "seamless", "a testament to"), forced lists of three, and bold or italics used for decoration;
 - cheap FOMO, emojis, slang, childish excitement;
 - guaranteed valuation/investment/authenticity/provenance claims;
 - implying legal/compliance guarantees unless already verified;
 - talking down to collectors or dealers.
+
+## Headings
+
+Follow "Headings" in `docs/design-guidelines.md` for every title, heading and headline key (`*.title`, `*.heading`, `*.headline`, `*Heading`, `*Title`):
+
+- no full stop at the end (a question keeps its question mark);
+- no `<em>` and no italic closing phrase; quotation marks set off a value the reader typed;
+- one plain statement that names the thing or state ("My watchlist", "Results could not be loaded"), not a slogan, a pair of fragments or a saying;
+- different from the eyebrow above it; the lead carries the explanation.
+
+Before: "Anyone can apply. <em>Not everyone gets in.</em>" After: "Admission by review against published standards".
 
 ## Translation Rules
 
