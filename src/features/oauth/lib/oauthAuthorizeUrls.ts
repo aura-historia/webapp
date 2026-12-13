@@ -10,14 +10,20 @@ import { getApiBaseUrl } from "@/lib/apiBaseUrl.ts";
 export const OAUTH_AUTHORIZE_APPROVE_ACTION = "/api/oauth/authorize/approve";
 const LISTING_SOURCE_ID_PARAM = "listing_source_id";
 
+const ABSOLUTE_HTTPS_PREFIX = /^https:\/\//i;
+
+/**
+ * The URL when it is an absolute HTTPS address. `https:logo.png` and `https:/logo.png` parse as
+ * HTTPS on their own, but a browser resolves them against the page they appear on, so they would
+ * not load the address that was checked; only the `https://` form is kept, as written.
+ */
 export function getSafeHttpsUrl(url: string | undefined): string | undefined {
-    if (!url) {
+    if (!url || !ABSOLUTE_HTTPS_PREFIX.test(url)) {
         return undefined;
     }
 
     try {
-        const parsedUrl = new URL(url);
-        return parsedUrl.protocol === "https:" ? url : undefined;
+        return new URL(url).protocol === "https:" ? url : undefined;
     } catch {
         return undefined;
     }
@@ -89,8 +95,8 @@ export function getOAuthDenialRedirectUrl(
 }
 
 /**
- * The URL when it is HTTPS on exactly `host`. A metadata document's logo and home page are
- * self-asserted on any host, so they are shown only on the verified host of its `client_id`.
+ * The URL when it is HTTPS on exactly `host`. A metadata document's home page is self-asserted on
+ * any host, so it is linked only on the verified host of its `client_id`.
  */
 export function getSafeHttpsUrlOnHost(url: string | undefined, host: string): string | undefined {
     const safeUrl = getSafeHttpsUrl(url);

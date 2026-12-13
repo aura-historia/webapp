@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
     getOAuthDenialRedirectUrl,
     getOAuthIssuer,
+    getSafeHttpsUrl,
     getSafeHttpsUrlOnHost,
     isValidatedOAuthRedirect,
 } from "@/features/oauth/lib/oauthAuthorizeUrls.ts";
@@ -107,6 +108,38 @@ describe("isValidatedOAuthRedirect", () => {
 describe("getOAuthIssuer", () => {
     it("is the configured API origin", () => {
         expect(getOAuthIssuer()).toBe("https://api.stage.aura-historia.com");
+    });
+});
+
+describe("getSafeHttpsUrl", () => {
+    it.each([
+        "https://cdn.example/logo.png",
+        "https://claude.ai/images/claude-logo.png?v=2",
+        "https://code.visualstudio.com/assets/favicon.png",
+        "HTTPS://CDN.example/logo.png",
+    ])("keeps the HTTPS address %s as written", (url) => {
+        expect(getSafeHttpsUrl(url)).toBe(url);
+    });
+
+    it.each([
+        ["plain HTTP", "http://cdn.example/logo.png"],
+        ["a data URL", "data:image/png;base64,AAAA"],
+        ["a script URL", "javascript:alert(1)"],
+        ["a protocol-relative address", "//cdn.example/logo.png"],
+        ["a relative path", "/images/logo.png"],
+        [
+            "a scheme without slashes, which a browser resolves against the page",
+            "https:cdn.example/logo.png",
+        ],
+        [
+            "a scheme with one slash, which a browser resolves against the page",
+            "https:/cdn.example/logo.png",
+        ],
+        ["an unparseable value", "not a url"],
+        ["an empty string", ""],
+        ["no URL", undefined],
+    ])("drops %s", (_, url) => {
+        expect(getSafeHttpsUrl(url)).toBeUndefined();
     });
 });
 
