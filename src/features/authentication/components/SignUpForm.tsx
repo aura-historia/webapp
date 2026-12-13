@@ -106,11 +106,7 @@ export function SignUpForm({ onSuccess, onSwitchToSignIn, locale, redirect }: Si
         <div className="flex flex-col gap-7">
             <RegistrationSteps current={1} />
 
-            <AuthFormHeader
-                eyebrow={t("auth.signUp.eyebrow")}
-                titleKey="auth.signUp.title"
-                lead={t("auth.signUp.subtitle")}
-            />
+            <AuthFormHeader titleKey="auth.signUp.title" lead={t("auth.signUp.subtitle")} />
 
             <FederatedAuthOptions intent="sign-up" locale={locale} redirect={redirect} />
 

@@ -6,7 +6,7 @@ import { AuthStepFocusContext } from "../authStepFocus";
 function renderHeader(stepChanged: boolean) {
     return render(
         <AuthStepFocusContext.Provider value={{ stepChanged, markStepChange: () => {} }}>
-            <AuthFormHeader eyebrow="Step" titleKey="auth.signIn.title" lead="Lead" />
+            <AuthFormHeader titleKey="auth.signIn.title" lead="Lead" />
         </AuthStepFocusContext.Provider>,
     );
 }

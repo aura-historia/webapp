@@ -291,7 +291,6 @@
       }
     },
     "services": {
-      "eyebrow": "Services",
       "title": "What Aura Historia does",
       "description": "Four services with one aim: to help you find the right object, and keep it in view until you decide.",
       "items": {
@@ -318,7 +317,6 @@
       }
     },
     "difference": {
-      "eyebrow": "The difference",
       "title": "What makes Aura Historia different",
       "description": "Five differences you can check. Where we compare ourselves with another platform by name, the comparison is published in full.",
       "comparisonLink": "Read the full comparison: Aura Historia vs Barnebys",
@@ -358,7 +356,6 @@
       }
     },
     "audience": {
-      "eyebrow": "Audience",
       "title": "Who uses Aura Historia",
       "description": "Collectors and professionals who follow art and antiques across more than one source. We start with Europe and the United States, and our coverage of further markets grows continuously.",
       "groups": {
@@ -383,7 +380,6 @@
       }
     },
     "team": {
-      "eyebrow": "People",
       "title": "The team behind Aura Historia",
       "story": {
         "origin": "Aura Historia began in Leipzig in 2026. It grew out of a collector’s experience that the objects worth finding surface far from the obvious channels: with specialist dealers, smaller shops, auction houses and marketplaces, each with its own language and cataloguing habits.",
@@ -415,7 +411,6 @@
       }
     },
     "faq": {
-      "eyebrow": "Questions",
       "title": "Frequently asked questions",
       "contact": "Something else on your mind? Write to <mail>{{email}}</mail>",
       "items": {
@@ -451,7 +446,6 @@
     }
   },
   "account": {
-    "eyebrow": "Account & settings",
     "heading": "My account",
     "signedInAs": "Signed in as <email>{{email}}</email>",
     "sectionsNav": "Account sections",
@@ -807,7 +801,6 @@
     "ranking": {
       "trigger": "How results are ordered",
       "triggerShort": "How we sort",
-      "eyebrow": "Ranking",
       "title": "How results are ordered",
       "close": "Close",
       "selected": "Selected",
@@ -1355,8 +1348,7 @@
       "step4": {
         "title": "Act in time",
         "description": "We surface price and status changes plus new matching objects — you open the listing on the seller’s site and decide there whether to buy or bid."
-      },
-      "eyebrow": "V — How it works"
+      }
     },
     "newsletter": {
       "title": "Selected finds by email",
@@ -1369,7 +1361,6 @@
       "lastNameLabel": "Last Name",
       "emailLabel": "Email Address",
       "emailRequired": "Please enter a valid email address.",
-      "eyebrow": "Newsletter",
       "successEmailSent": "If {{email}} can receive our newsletter, we will send a confirmation link to it. Your subscription starts only once you open the link and confirm.",
       "successTiming": "The email may take a few minutes to arrive. The link is valid for 24 hours."
     },
@@ -1413,7 +1404,6 @@
           "answer": "No. Historical auction prices can be useful, but they do not automatically show what is available now. Aura Historia focuses on current discovery, monitoring, and timely market signals."
         }
       },
-      "eyebrow": "VIII — Questions",
       "contact": "Something else on your mind? Write to <mail>{{email}}</mail>"
     },
     "pricing": {
@@ -1465,7 +1455,6 @@
       "currentPlan": "Current plan",
       "upgrade": "Upgrade",
       "switchPlan": "Switch plan",
-      "eyebrow": "VI — Pricing",
       "alwaysFree": "Always free",
       "billingInterval": "Billing interval",
       "regularPrice": "Regular monthly price:"
@@ -1502,7 +1491,6 @@
       "auctionBadge": "Auction"
     },
     "opportunity": {
-      "eyebrow": "II — The opportunity",
       "title": "A $59.6 billion market, still searched one website at a time",
       "body": "Art and antiques are no longer found only in local shops; much of the market is now online. Finding them is another matter. Inventory is split across dealer websites, auction catalogues and marketplaces, each with its own language and terms, and an object is often available only for a short time. Aura Historia brings that scattered supply together in one clear view.",
       "cta": "Search the market",
@@ -1535,7 +1523,6 @@
       }
     },
     "platform": {
-      "eyebrow": "III — The platform",
       "title": "Built for collectors, decorators and dealers",
       "intro": "One place for collectors, decorators and dealers — for a market too large, too local and too fragmented to follow by habit.",
       "moreTools": "More tools · {{count}}",
@@ -1649,7 +1636,6 @@
       }
     },
     "coverage": {
-      "eyebrow": "IV — Coverage",
       "title": "Where Aura Historia searches today",
       "lead": "We index the online stock of art and antiques dealers, country by country, and keep adding more countries. Auction houses and marketplaces follow soon. See which dealers from your country are listed, and tell us about any you are still missing.",
       "cta": "Browse providers",
@@ -1664,7 +1650,6 @@
       "captionLink": "Figures and the full list by country"
     },
     "dealers": {
-      "eyebrow": "VII — For dealers & auction houses",
       "title": "Show your inventory where collectors search",
       "body": "Aura Historia doesn’t replace your shop — we send qualified buyers to it. Become a partner, connect your shop, and your objects appear in front of everyone already searching for them.",
       "apply": "Apply for admission",
@@ -1724,7 +1709,6 @@
       "subtitle": "Aura Historia partners are admitted only after careful review. We read every application and admit the specialist dealers and auction houses that enrich our platform. Once admitted, you connect your shop in minutes through a ready-made integration or our REST API, while customers continue to buy on your own website.",
       "primaryCta": "Apply for admission",
       "secondaryCta": "How admission works",
-      "eyebrow": "Partner program · Admission by review",
       "preview": {
         "caption": "How your pieces appear",
         "sample": "Sample",
@@ -1781,11 +1765,9 @@
           "title": "No sales commission",
           "description": "We don't earn from your sales. You keep 100% of your revenue."
         }
-      },
-      "eyebrow": "Why join"
+      }
     },
     "discovery": {
-      "eyebrow": "Search is changing",
       "title": "Discoverable as search changes",
       "subtitle": "More people now discover products through AI answers and assistants rather than classic search. Aura Historia is building for these journeys with structured catalogue data and open access for AI tools, so the pieces you list with us can be found in more ways.",
       "shift": {
@@ -1893,7 +1875,6 @@
         "exampleLabel": "POST · Listing batch",
         "result": "every entry written"
       },
-      "eyebrow": "Connect",
       "newTab": "(opens in a new tab)",
       "trademarks": "Shopify is a trademark of Shopify Inc. WooCommerce® and its associated designs are trademarks of Automattic Inc. WordPress is a trademark of the WordPress Foundation."
     },
@@ -1914,7 +1895,6 @@
           "description": "Tell us about your business and the shop you sell through. It takes a few minutes."
         }
       },
-      "eyebrow": "Admission",
       "cta": "Apply for admission",
       "pathLabel": "The path to partnership",
       "standards": {
@@ -1980,7 +1960,6 @@
           "answer": "Usually a few days. We read each application ourselves and write to you with the decision."
         }
       },
-      "eyebrow": "Questions",
       "contact": "Something else on your mind? Write to <mail>{{email}}</mail>"
     },
     "customIntegrationPage": {
@@ -2006,7 +1985,6 @@
           "syncCompleted": "Writes completed",
           "syncFailures": "Retry failed entries only"
         },
-        "eyebrow": "How batches work",
         "flowCaption": "Two modes",
         "choose": {
           "async": "Choose this mode if your system should simply send batches: we process admitted entries for you, with nothing to poll or check afterwards.",
@@ -2098,14 +2076,12 @@
               "report": "report"
             }
           }
-        },
-        "eyebrow": "Set-up guide"
+        }
       },
       "endpoints": {
         "title": "Partner product API reference",
         "subtitle": "The embedded OpenAPI reference for the asynchronous and synchronous batch endpoints, shipping profiles and listing delivery.",
         "embedTitle": "Partner product API reference",
-        "eyebrow": "Reference",
         "frameLabel": "OpenAPI · Partner products",
         "fullDocs": "Full docs"
       },
@@ -2142,11 +2118,9 @@
       "title": "Apply to become a partner",
       "subtitle": "Tell us about your business. A member of our team reviews every application and writes to you with the decision. Free of charge, with no contract, and you can leave at any time.",
       "primary": "Apply for admission",
-      "secondary": "Email the partner team",
-      "eyebrow": "Admission by application"
+      "secondary": "Email the partner team"
     },
     "ownership": {
-      "eyebrow": "What stays yours",
       "title": "Your customers, checkout and revenue stay with you",
       "subtitle": "Aura Historia helps you with discoverability and potential buyers. It does not stand between you and your buyers.",
       "items": {
@@ -2323,8 +2297,7 @@
       "confirmPasswordPlaceholder": "Repeat your password",
       "submit": "Create account",
       "haveAccount": "Already have an account?",
-      "signInLink": "Sign in",
-      "eyebrow": "Create account"
+      "signInLink": "Sign in"
     },
     "signIn": {
       "email": "Email",
@@ -2336,8 +2309,7 @@
       "submit": "Sign in",
       "noAccount": "New to Aura Historia?",
       "signUpLink": "Create an account",
-      "forgotPassword": "Forgot password?",
-      "eyebrow": "Sign in"
+      "forgotPassword": "Forgot password?"
     },
     "languages": {
       "de": "German",
@@ -2359,7 +2331,6 @@
       "resend": "Resend code",
       "resendSending": "Sending…",
       "resendSent": "New code sent",
-      "eyebrow": "Verify email",
       "hint": "It can take a minute to arrive. Check your spam folder if it doesn't.",
       "confirmedSignInRequired": "Your email is confirmed. Please sign in to continue."
     },
@@ -2374,7 +2345,6 @@
         "requestedDescription": "If {{email}} can receive our newsletter, we will send a confirmation link to it. Your subscription starts only once you open the link and confirm.",
         "requestFailed": "Your details have been saved, but the newsletter confirmation could not be requested. Please try again or skip this step for now."
       },
-      "eyebrow": "Your profile",
       "nameGroup": "Name",
       "preferencesGroup": "Preferences"
     },
@@ -2392,11 +2362,9 @@
       "newPasswordConfirmLabel": "Confirm new password",
       "newPasswordPlaceholder": "Enter new password",
       "confirmSubmit": "Reset password",
-      "eyebrow": "Password reset",
       "success": "Your password has been reset. Sign in with your new password."
     },
     "page": {
-      "eyebrow": "The global art and antiques index",
       "heading": "One account for many providers",
       "lead": "Aura Historia searches dealers, auction houses and marketplaces at once. Your account keeps what you find."
     },
@@ -2412,7 +2380,6 @@
       "skipSetup": "Skip setup"
     },
     "searchFilter": {
-      "eyebrow": "Your search",
       "title": "Create your first search filter",
       "lead": "Tell us what you are looking for. We keep searching for you and email you when a new listing matches. You can change the filter any time under Search filters.",
       "nameHint": "Shown in your list of search filters and in the emails about it.",
@@ -2425,7 +2392,6 @@
       "submit": "Create search filter"
     },
     "address": {
-      "eyebrow": "Last step",
       "title": "Where are you based?",
       "lead": "Save an address to find objects within reach of it. Only you can see your saved addresses, and you can change them later under Account & settings.",
       "defaultLabel": "Home",
@@ -2501,7 +2467,6 @@
     "acceptAll": "Accept all",
     "saveSelection": "Save selection",
     "rejectAll": "Reject all",
-    "eyebrow": "Privacy",
     "heading": "Your privacy choices",
     "changeLater": "You can change your choice at any time in the <1>cookie settings</1>.",
     "choosePurposes": "Choose purposes",
@@ -6969,7 +6934,6 @@
       "copiedLabel": "Address copied"
     },
     "capabilities": {
-      "eyebrow": "What it can do",
       "title": "Search, watchlist and alerts from your assistant",
       "description": "Your assistant can use the same search as our website. With your permission, it can also look after your watchlist and search alerts.",
       "groups": {
@@ -7007,7 +6971,6 @@
       }
     },
     "connect": {
-      "eyebrow": "Connect",
       "title": "Connect your assistant",
       "description": "Choose your assistant. Our app is published for Claude, ChatGPT and Muse: add it from their directories in about two minutes. Our apps for Gemini and Grok are on their way.",
       "tabsLabel": "Choose your assistant",
@@ -7097,7 +7060,6 @@
       }
     },
     "account": {
-      "eyebrow": "Your account",
       "title": "What your assistant may do in your account",
       "description": "You approve once on our own page, see who is asking, and can end the connection whenever you like.",
       "signIn": {
@@ -7211,7 +7173,6 @@
     }
   },
   "contentNotice": {
-    "eyebrow": "Notice & removal",
     "title": "Request removal or report content",
     "lead": "Tell us which listing or provider your notice is about and why. Anyone can send a notice: the provider, rights holders such as photographers or authors, and anyone who comes across illegal content.",
     "backToListing": "Back to the listing",
@@ -7348,7 +7309,6 @@
       }
     },
     "aside": {
-      "eyebrow": "What happens next",
       "title": "How we handle your notice",
       "steps": {
         "confirmation": {
@@ -7367,7 +7327,6 @@
       "fallback": "Can’t use the form? Write to <email>{{email}}</email>."
     },
     "confirmation": {
-      "eyebrow": "Notice received",
       "title": "We received your notice",
       "body": "We have received your request. We’ve sent a confirmation to <email>{{email}}</email> and will let you know our decision by e-mail.",
       "allListings": "{{provider}}, all listings",
@@ -7632,7 +7591,6 @@
       }
     },
     "facts": {
-      "eyebrow": "Fact sheet",
       "title": "Aura Historia at a glance",
       "description": "The essentials for a first paragraph. Catalogue figures come from our public statistics and are recalculated several times a day; please quote them with their date.",
       "figures": {
@@ -7685,7 +7643,6 @@
       "socialLabel": "On social media"
     },
     "descriptions": {
-      "eyebrow": "Boilerplate",
       "title": "Descriptions to quote",
       "description": "A short and a long description, to use as they are or shortened, as long as the meaning stays. We keep both current here.",
       "short": {
@@ -7718,7 +7675,6 @@
       }
     },
     "logo": {
-      "eyebrow": "Logo",
       "title": "The wordmark",
       "description": "Aura Historia has one logo: the wordmark, with the loupe on the O as part of it. Use it in ink on light grounds and in parchment on dark ones; inline in running layouts, stacked in square spaces.",
       "downloadAll": "All logos (ZIP)",
@@ -7764,7 +7720,6 @@
       }
     },
     "colour": {
-      "eyebrow": "Colour",
       "title": "Parchment, ink and oxblood",
       "description": "Mostly parchment and ink. Oxblood is the brand colour and is used as a fill; brass is a quiet accent, set as text only on ink.",
       "swatches": {
@@ -7799,7 +7754,6 @@
       "copiedLabel": "{{name}} hex value copied"
     },
     "typography": {
-      "eyebrow": "Typography",
       "title": "Three typefaces",
       "description": "All three are open source under the SIL Open Font License and free to download from Google Fonts. The wordmark is drawn, not typed, so use the logo files for it.",
       "fonts": {
@@ -7819,7 +7773,6 @@
       "googleFonts": "{{name}} on Google Fonts"
     },
     "images": {
-      "eyebrow": "Images",
       "title": "Screenshots and portraits",
       "description": "Product screenshots and portraits of the team will appear here, each with a credit line.",
       "emptyTitle": "Images on request",
@@ -7828,7 +7781,6 @@
       "team": "Meet the team"
     },
     "usage": {
-      "eyebrow": "Usage",
       "title": "Using these assets",
       "description": "The kit is for coverage of Aura Historia. Anything beyond that needs our written permission first.",
       "allowed": {
@@ -8836,7 +8788,6 @@
       "languages": "Working languages: German and English"
     },
     "roles": {
-      "eyebrow": "I — Open roles",
       "title": "Open roles",
       "tagsLabel": "Role details",
       "applyBy": "Apply by {{date}}",

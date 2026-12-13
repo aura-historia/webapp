@@ -19,7 +19,6 @@ export default function HowItWorksSection() {
                 id="how-it-works-heading"
                 align="center"
                 className="sm:[&_h2]:max-w-[900px]"
-                eyebrow={t("landingPage.howItWorks.eyebrow")}
                 title={<Trans i18nKey="landingPage.howItWorks.title" />}
             />
             <ol className="grid grid-cols-1 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4">

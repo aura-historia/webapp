@@ -104,11 +104,7 @@ export function SignInForm({
 
     return (
         <div className="flex flex-col gap-7">
-            <AuthFormHeader
-                eyebrow={t("auth.signIn.eyebrow")}
-                titleKey="auth.signIn.title"
-                lead={t("auth.signIn.subtitle")}
-            />
+            <AuthFormHeader titleKey="auth.signIn.title" lead={t("auth.signIn.subtitle")} />
 
             <FederatedAuthOptions intent="sign-in" locale={locale} redirect={redirect} />
 

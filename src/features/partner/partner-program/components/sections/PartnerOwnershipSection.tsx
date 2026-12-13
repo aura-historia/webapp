@@ -27,7 +27,6 @@ export default function PartnerOwnershipSection() {
             <SectionHeading
                 id="partner-ownership-heading"
                 className="max-w-[820px]"
-                eyebrow={`V — ${t("partnerProgram.ownership.eyebrow")}`}
                 title={<Trans i18nKey="partnerProgram.ownership.title" />}
                 intro={t("partnerProgram.ownership.subtitle")}
             />

@@ -164,7 +164,6 @@ function SearchRankingSections({
 }
 
 function PanelHeading({ titleId, mobile }: { readonly titleId: string; readonly mobile: boolean }) {
-    const { t } = useTranslation();
     const className = cn(
         "font-serif leading-[1.1] font-normal tracking-[-0.01em] text-ink",
         mobile ? "text-title-md" : "text-title-sm",
@@ -172,9 +171,6 @@ function PanelHeading({ titleId, mobile }: { readonly titleId: string; readonly 
     const title = <Trans i18nKey="search.ranking.title" />;
     return (
         <div className="flex flex-col gap-2">
-            <span className={cn(MONO_LABEL_CLASS, "text-brass-ink")}>
-                {t("search.ranking.eyebrow")}
-            </span>
             {mobile ? (
                 <DrawerTitle className={className}>{title}</DrawerTitle>
             ) : (

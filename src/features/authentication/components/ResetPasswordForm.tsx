@@ -123,7 +123,6 @@ function ResetPasswordConfirmStep({
             <BackToSignInButton onClick={onSwitchToSignIn} />
 
             <AuthFormHeader
-                eyebrow={t("auth.resetPassword.eyebrow")}
                 titleKey="auth.resetPassword.confirmTitle"
                 lead={
                     <Trans
@@ -263,7 +262,6 @@ export function ResetPasswordForm({ onSwitchToSignIn, onSuccess }: ResetPassword
             <BackToSignInButton onClick={onSwitchToSignIn} />
 
             <AuthFormHeader
-                eyebrow={t("auth.resetPassword.eyebrow")}
                 titleKey="auth.resetPassword.title"
                 lead={t("auth.resetPassword.subtitle")}
             />

@@ -106,7 +106,8 @@ Catalogue × Terminal: serif headlines, mono uppercase labels, hairlines instead
   (`--text-body` from 640px) in `--ink-secondary`, ruled bottom when content follows on parchment.
 - Section headings: serif `--text-title-md` (`--text-title-sm` for smaller cards); mono labels with
   one of `--text-eyebrow`, `--text-kicker`, `--text-label`, `--text-legend`, `--text-tag` (`MonoLabel`),
-  uppercase, `--ink-muted` (eyebrows `--brass-ink`, on ink `--brass-light`).
+  uppercase, `--ink-muted` (eyebrows `--brass-ink`, on ink `--brass-light`). An eyebrow above a
+  heading only for context the heading lacks; no chapter numbers, no restatements (see "Headings").
 - Buttons: 44px pills; primary `--ink` fill with `--surface` text; secondary
   `box-shadow: inset 0 0 0 1px var(--line-strong)`; destructive `--oxblood` fill + `--on-oxblood`.
   Touch targets ≥ 44px.

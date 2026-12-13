@@ -60,7 +60,6 @@ export function PressTypographySection() {
         >
             <PressSectionOpener
                 headingId="press-typography-heading"
-                eyebrow={`V — ${t("pressPage.typography.eyebrow")}`}
                 titleKey="pressPage.typography.title"
                 intro={t("pressPage.typography.description")}
             />

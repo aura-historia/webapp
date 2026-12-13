@@ -2,8 +2,11 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils.ts";
 
 interface SectionHeadingProps {
-    /** Mono eyebrow, e.g. "II — The opportunity"; it is uppercased. */
-    readonly eyebrow: string;
+    /**
+     * Optional mono eyebrow, uppercased. Only for context the headline does not give (the page, a
+     * status, a record type); never a chapter number or a restatement of the headline.
+     */
+    readonly eyebrow?: string;
     /** The headline: one plain statement, upright, without a full stop (see "Headings" in docs/design-guidelines.md). */
     readonly title: ReactNode;
     readonly intro?: ReactNode;
@@ -15,7 +18,7 @@ interface SectionHeadingProps {
     readonly className?: string;
 }
 
-/** The editorial opener of a landing chapter: mono eyebrow, serif headline, optional intro. */
+/** The editorial opener of a chapter: serif headline with an optional eyebrow and intro. */
 export function SectionHeading({
     eyebrow,
     title,
@@ -34,14 +37,16 @@ export function SectionHeading({
                 className,
             )}
         >
-            <p
-                className={cn(
-                    "font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow",
-                    eyebrowClassName,
-                )}
-            >
-                {eyebrow}
-            </p>
+            {eyebrow && (
+                <p
+                    className={cn(
+                        "font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow",
+                        eyebrowClassName,
+                    )}
+                >
+                    {eyebrow}
+                </p>
+            )}
             <h2
                 id={id}
                 className={cn(

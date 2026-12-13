@@ -29,7 +29,6 @@ export function AboutServicesSection() {
             <div className={cn(ABOUT_SPLIT_CLASS, "items-end")}>
                 <SectionHeading
                     id="about-services-heading"
-                    eyebrow={`I — ${t("aboutPage.services.eyebrow")}`}
                     title={<Trans i18nKey="aboutPage.services.title" />}
                 />
                 <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">

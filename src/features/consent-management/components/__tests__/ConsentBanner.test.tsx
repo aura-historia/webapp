@@ -41,7 +41,6 @@ describe("ConsentBanner", () => {
     it("renders a labelled region when optional consent decisions are missing", () => {
         render(<ConsentBanner />);
         expect(screen.getByRole("region", { name: "consent.heading" })).toBeDefined();
-        expect(screen.getByText("consent.eyebrow")).toBeDefined();
         expect(screen.getByText("consent.description")).toBeDefined();
         expect(screen.getByText("consent.analyticsLabel")).toBeDefined();
         expect(screen.getByText("consent.externalMapsLabel")).toBeDefined();

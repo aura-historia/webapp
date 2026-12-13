@@ -76,7 +76,6 @@ export function PlatformSection() {
                 <SectionHeading
                     id="platform-heading"
                     className="max-w-[720px]"
-                    eyebrow={t("landingPage.platform.eyebrow")}
                     title={<Trans i18nKey="landingPage.platform.title" />}
                 />
                 <p className="max-w-[420px] text-body text-ink-secondary sm:text-body-lg">

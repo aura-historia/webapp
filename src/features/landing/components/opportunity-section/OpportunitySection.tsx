@@ -129,7 +129,6 @@ export function OpportunitySection() {
             <div className="flex flex-col gap-7">
                 <SectionHeading
                     id="opportunity-heading"
-                    eyebrow={t("landingPage.opportunity.eyebrow")}
                     title={<Trans i18nKey="landingPage.opportunity.title" />}
                     intro={t("landingPage.opportunity.body")}
                 />

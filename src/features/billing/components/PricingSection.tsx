@@ -246,7 +246,6 @@ export default function PricingSection() {
                 <SectionHeading
                     id="pricing-heading"
                     className="max-w-[720px]"
-                    eyebrow={t("landingPage.pricing.eyebrow")}
                     title={<Trans i18nKey="landingPage.pricing.title" />}
                     intro={t("landingPage.pricing.subtitle")}
                 />

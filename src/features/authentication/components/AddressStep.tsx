@@ -159,11 +159,7 @@ function AddressStepContent({
             <SkipSetupRow />
             <RegistrationSteps current={5} />
 
-            <AuthFormHeader
-                eyebrow={t("auth.address.eyebrow")}
-                titleKey="auth.address.title"
-                lead={t("auth.address.lead")}
-            />
+            <AuthFormHeader titleKey="auth.address.title" lead={t("auth.address.lead")} />
 
             <form noValidate onSubmit={submit} className="flex flex-col gap-6">
                 <AddressFields
