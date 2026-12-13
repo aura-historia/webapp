@@ -161,7 +161,9 @@ describe("OAuthAuthorizePage", () => {
             renderWithRouter(<OAuthAuthorizePage searchParams={defaultSearchParams} />),
         );
 
-        expect(screen.getByAltText("Logo von Test Partner App")).toBeInTheDocument();
+        const logo = screen.getByAltText("Logo von Test Partner App");
+        expect(logo).toHaveAttribute("src", "https://client.example/logo.png");
+        expect(logo).toHaveAttribute("referrerpolicy", "no-referrer");
         expect(
             screen.getByRole("link", {
                 name: "Mehr über diese App",
@@ -1244,24 +1246,37 @@ describe("OAuthAuthorizePage for a metadata document client", () => {
         expect(screen.queryByRole("link")).not.toBeInTheDocument();
     });
 
-    it("never loads a logo that is not an HTTPS address", async () => {
-        mockAgentClient({ logoUri: "http://claude.ai/images/claude-logo.png" });
+    it.each([
+        ["plain HTTP", "http://cdn.example/claude-logo.png"],
+        ["a data URL", "data:image/png;base64,AAAA"],
+        ["a script URL", "javascript:alert(1)"],
+        ["a protocol-relative address", "//cdn.example/claude-logo.png"],
+        ["a scheme without slashes", "https:cdn.example/claude-logo.png"],
+    ])("never loads a logo given as %s", async (_, logoUri) => {
+        mockAgentClient({ logoUri });
 
         await renderAgentConsent();
 
+        expect(screen.getByRole("heading", { name: "Claude" })).toBeInTheDocument();
+        expect(document.querySelector("img")).not.toBeInTheDocument();
+    });
+
+    it("shows the shield when the document names no logo", async () => {
+        mockAgentClient({ logoUri: undefined });
+
+        await renderAgentConsent();
+
+        expect(screen.getByRole("heading", { name: "Claude" })).toBeInTheDocument();
         expect(document.querySelector("img")).not.toBeInTheDocument();
     });
 
     it("falls back to the shield when the logo does not load", async () => {
         await renderAgentConsent();
 
-        const logo = screen.getByAltText(t("oauth.authorize.logoAlt", { appName: "Claude" }));
-        act(() => {
-            fireEvent.error(logo);
-        });
+        fireEvent.error(screen.getByAltText(t("oauth.authorize.logoAlt", { appName: "Claude" })));
 
         expect(document.querySelector("img")).not.toBeInTheDocument();
-        expect(screen.getByText("Claude")).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Claude" })).toBeInTheDocument();
     });
 
     it("warns prominently when every callback returns to the user's device", async () => {
