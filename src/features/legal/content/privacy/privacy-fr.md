@@ -36,6 +36,7 @@ Selon votre utilisation, cela peut notamment inclure :
 - des données de contenu et d’interaction au sein du service
 - des données d’adresse et de localisation, lorsque vous utilisez des fonctionnalités géographiques
 - des données provenant de sources accessibles publiquement, y compris des contenus historiques ou d’antiquités
+- des données de candidature, si vous postulez à un poste chez Aura Historia
 
 ---
 
@@ -221,7 +222,32 @@ Le retrait de votre consentement n’affecte pas la licéité du traitement effe
 
 ---
 
-## 9. Cookies, stockage local et stockage de session
+## 9. Candidatures
+
+Si vous postulez à un poste chez Aura Historia, y compris un poste de cofondateur ou de cofondatrice, ou si vous nous envoyez une candidature spontanée, nous traitons les données que vous nous transmettez, notamment :
+
+- votre nom et vos coordonnées
+- votre lettre de motivation, votre CV, vos certificats et vos références
+- des liens vers vos travaux, projets ou profils, et ce que nous pouvons y voir
+- toute autre information que vous choisissez de partager, notre correspondance avec vous et nos notes sur votre candidature
+
+Les candidatures nous parviennent par e-mail à contact@aura-historia.com, dans notre boîte de réception. Nous utilisons ces données uniquement pour examiner votre candidature et communiquer avec vous à son sujet. Seules les personnes d’Aura Historia qui participent à la décision y ont accès. Nous n’utilisons pas les candidatures à des fins de marketing et ne prenons aucune décision automatisée à leur sujet.
+
+Merci de ne pas nous envoyer de catégories particulières de données personnelles au sens de l’art. 9 RGPD, comme des informations sur votre santé, votre religion ou vos opinions politiques, sauf si elles sont nécessaires à votre candidature. Si vous nous les envoyez malgré tout, nous ne les traitons que dans la mesure où votre candidature l’exige (art. 9, par. 2, point b RGPD, ou avec votre consentement explicite au titre de l’art. 9, par. 2, point a RGPD).
+
+Vous n’êtes tenu par aucune obligation légale ou contractuelle de nous envoyer une candidature ou certaines données. Sans les données nécessaires à son examen, nous ne pouvons toutefois pas prendre votre candidature en compte. Les e-mails ne sont pas chiffrés de bout en bout ; si vous préférez nous transmettre vos documents autrement, écrivez-nous brièvement et nous conviendrons d’un autre moyen.
+
+Si vous trouvez un poste sur une plateforme d’emploi tierce, son fournisseur traite vos données selon sa propre politique de confidentialité. Nous ne recevons que ce que vous nous envoyez directement.
+
+**Base juridique :**
+
+- **Art. 6, par. 1, point b RGPD** – mesures précontractuelles prises à votre demande, par exemple pour un contrat de travail, de prestation de services ou d’associés
+- **Art. 6, par. 1, point f RGPD** – notre intérêt légitime à nous défendre contre des réclamations juridiques, pour conserver votre candidature après la fin de la procédure
+- **Art. 6, par. 1, point a RGPD** – votre consentement, si vous nous demandez de conserver votre candidature pour de futurs postes ; vous pouvez le retirer à tout moment
+
+---
+
+## 10. Cookies, stockage local et stockage de session
 
 Nous utilisons des stockages techniquement nécessaires dans votre navigateur. Nous pouvons enregistrer dans des cookies ou le stockage local la langue que vous avez choisie, vos préférences fonctionnelles et vos choix de consentement afin de les mémoriser et de les appliquer lors de vos prochaines visites. La connexion et l’inscription peuvent également nécessiter un stockage temporaire dans le navigateur. Les fonctions d’analyse facultatives et les cartes externes ne sont utilisées que lorsque la loi le permet et après votre consentement.
 
@@ -232,7 +258,7 @@ Nous utilisons des stockages techniquement nécessaires dans votre navigateur. N
 
 ---
 
-## 10. Gestion du consentement, Google Analytics et cartes externes
+## 11. Gestion du consentement, Google Analytics et cartes externes
 
 Notre site web utilise une bannière de consentement et des paramètres de consentement distincts. Les fonctions optionnelles d’analyse et les contenus externes ne sont activés que dans la mesure légalement autorisée et après votre consentement. Vous pouvez choisir séparément l’analytics / le suivi et les cartes externes.
 
@@ -260,7 +286,7 @@ Pour plus d’informations, veuillez consulter la [Politique de confidentialité
 
 ---
 
-## 11. Sources accessibles publiquement, web scraping et contenus historiques
+## 12. Sources accessibles publiquement, web scraping et contenus historiques
 
 Notre plateforme traite également des informations provenant de sources accessibles publiquement sur internet. Selon la source, cela peut notamment inclure :
 
@@ -292,7 +318,7 @@ Après examen, nous supprimons, bloquons ou limitons les contenus lorsque cela e
 
 ---
 
-## 12. Traitement assisté par l’IA et absence de décisions individuelles automatisées
+## 13. Traitement assisté par l’IA et absence de décisions individuelles automatisées
 
 Certaines fonctions utilisent des procédés automatisés ou assistés par l’IA pour organiser les contenus et trouver des résultats de recherche pertinents. Pour améliorer la mise en correspondance des recherches enregistrées, nous transmettons à Cloudflare la description que vous saisissez, les descriptions pertinentes d’annonces et, parfois, une image afin d’évaluer les correspondances possibles. Ces données peuvent contenir des données personnelles lorsqu’elles se rapportent à une personne identifiable.
 
@@ -305,7 +331,7 @@ Ce traitement facilite les recherches. Il ne sert pas à prendre des décisions 
 
 ---
 
-## 13. Destinataires, prestataires et transferts vers des pays tiers
+## 14. Destinataires, prestataires et transferts vers des pays tiers
 
 Nous faisons appel à des prestataires de services et d’infrastructure externes. Les données à caractère personnel peuvent être transférées ou divulguées aux catégories de destinataires suivantes :
 
@@ -333,7 +359,7 @@ Contactez-nous pour obtenir des informations sur les garanties applicables à un
 
 ---
 
-## 14. Durée de conservation
+## 15. Durée de conservation
 
 Nous conservons les données à caractère personnel uniquement pendant la durée nécessaire aux finalités respectives ou aussi longtemps que des obligations légales de conservation existent.
 
@@ -343,6 +369,7 @@ Les critères suivants s’appliquent généralement en particulier :
 - **Adresses et lieu de recherche :** jusqu’à ce que vous supprimiez l’adresse ou le lieu de recherche, ou votre compte. Lorsque vous supprimez une adresse, nous supprimons son libellé et ses données d’adresse ; si aucune autre de vos adresses n’utilise les mêmes données, nous supprimons également de nos registres les données transmises à Amazon Location Service et le résultat. Nous ne conservons pas les versions antérieures sous forme d’historique. Une requête déjà en cours auprès d’Amazon Location Service ne peut pas être annulée, mais son résultat n’est plus enregistré après la suppression. Les coordonnées des recherches enregistrées sont conservées jusqu’à la modification ou la suppression de la recherche ou de votre compte. Ces données sont retirées des sauvegardes à l’expiration de la période de sauvegarde correspondante.
 - **Données contractuelles, de facturation et fiscales :** pendant la durée des obligations légales de conservation en droit commercial et fiscal
 - **Données de newsletter :** tant que vous êtes inscrit ; les preuves de votre consentement et de votre désinscription peuvent être conservées plus longtemps si nécessaire pour documenter votre choix et traiter des réclamations juridiques
+- **Données de candidature :** si aucun accord n’est conclu avec vous, nous supprimons votre candidature six mois après vous avoir communiqué notre décision. Si vous avez consenti à ce que nous la conservions pour de futurs postes, nous la conservons jusqu’au retrait de votre consentement, pendant deux ans au plus. Si un accord est conclu, nous conservons ce qu’exigent la collaboration ou la relation contractuelle pendant toute leur durée, puis uniquement dans la mesure où des obligations légales de conservation l’exigent
 - **Données techniques et de sécurité :** aussi longtemps que nécessaire pour protéger et maintenir le service ou enquêter sur un incident
 - **Connexions d’assistants IA et d’autres applications :** jusqu’à ce que vous déconnectiez l’application ; à défaut, comme pour les données du compte. Les jetons d’accès et d’actualisation sont supprimés lors de la déconnexion et, à défaut, par un nettoyage périodique après leur expiration
 - **Données provenant de sources publiques :** aussi longtemps qu’elles sont nécessaires à des fins de documentation, de recherche ou de plateforme, ou jusqu’à ce qu’une demande justifiée de suppression ou de blocage doive être satisfaite
@@ -350,7 +377,7 @@ Les critères suivants s’appliquent généralement en particulier :
 
 ---
 
-## 15. Droits des personnes concernées
+## 16. Droits des personnes concernées
 
 Sous réserve des conditions légales, vous disposez notamment des droits suivants :
 
@@ -374,7 +401,7 @@ Veuillez noter qu’une suppression n’est pas possible dans la mesure ou aussi
 
 ---
 
-## 16. Droit d’introduire une réclamation auprès d’une autorité de contrôle
+## 17. Droit d’introduire une réclamation auprès d’une autorité de contrôle
 
 Vous avez le droit d’introduire une réclamation auprès d’une autorité de contrôle en matière de protection des données. L’autorité particulièrement compétente pour nous est :
 
@@ -389,10 +416,10 @@ Vous pouvez également vous adresser à toute autre autorité de contrôle comp�
 
 ---
 
-## 17. Modifications des présentes notices de confidentialité
+## 18. Modifications des présentes notices de confidentialité
 
 Nous pouvons adapter les présentes notices de confidentialité lorsque cela devient nécessaire en raison de changements juridiques, techniques, organisationnels ou de contenu. La version publiée sur notre site web fait foi.
 
 ---
 
-_État : 07.12.2026_
+_État : 12.12.2026_

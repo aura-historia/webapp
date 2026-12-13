@@ -18,6 +18,7 @@ together with the design system.
 | `scroll-fade-x` | Tailwind utility, `src/styles.css` | Edge fades on a row that scrolls sideways with its scrollbar hidden; pair with `ref={observeScrollFade}`. `[--fade-size:var(--page-gutter)]` on a snap rail. |
 | `result-card-gap-*` and `data-result-card-grid` | Tailwind utility and attribute, `src/styles.css` | A grid of `SearchResultCard`s: the attribute lets the cards share the grid's rows (subgrid), so titles, prices and footers line up per row; `result-card-gap-7` sets the row spacing in place of `gap-y-7`. A wrapper around a card (a saved-search match) is `data-result-card-wrap`. |
 | `PAGE_COLUMN_CLASS` | `src/lib/ui/layoutClasses.ts` | The page column: content width plus the page gutter. Add the page's own padding with `cn(PAGE_COLUMN_CLASS, "pt-8 pb-24")`. |
+| `CHAPTER_SPLIT_CLASS`, `CHAPTER_INTRO_CLASS` | `src/lib/ui/layoutClasses.ts` | A chapter opener split in two from 1080px (heading left, intro or action right) and its intro paragraph: press and careers pages. |
 | `HATCHED_PLACEHOLDER_CLASS` | `src/lib/ui/layoutClasses.ts` | The hatched ground behind a missing or hidden object photo. |
 | `cn` | `src/lib/utils.ts` | Class composition; knows the design-system type styles, radii and shadows, so overrides win. |
 
@@ -35,6 +36,7 @@ together with the design system.
 | `LoadMoreButton` | `src/components/common/LoadMoreButton.tsx` | The secondary pill under a list read page by page (ledgers, pickers, saved addresses): pending while the next page loads, gone once every page is in. Lists that load on scroll use `useInfiniteScroll` and `ListLoaderRow`. |
 | `ConfirmDialog` | `src/components/common/ConfirmDialog.tsx` | Every "Are you sure?": title, consequence, the named action (`tone="danger"` for destructive ones), Cancel; locks with `pending` (no Escape, no Cancel, `aria-busy`) and shows a translated `error`. |
 | `CopyTextButton` | `src/components/common/CopyTextButton.tsx` | Copy a text to the clipboard: "Copied" for two seconds, the text selected and an error toast when the clipboard is refused. |
+| `EmailCopyField` | `src/components/common/EmailCopyField.tsx` | An email address in serif on a raised field, as a mailto link, with `CopyTextButton`: the contact bands of the press and careers pages. |
 | `ToggleBellIcon` | `src/components/common/ToggleBellIcon.tsx` | The bell of every notification-alert toggle. |
 
 Do not alias `buttonVariants(...)` in a constant: call it where the class is used, or render
@@ -85,6 +87,7 @@ Errors are not live regions: after a failed submit, focus moves to the first inv
 | `PageHeader`, `BackLink`, `PAGE_TITLE_CLASS` | `src/components/common/PageHeader.tsx` | A dashboard page's title, lead, action and view switch; `BackLink` is the "← Back to …" router link. |
 | `SectionNavLayout`, `SectionNavRailLink`, `SectionNavMenu`, `SectionNavMenuLink` | `src/components/common/SectionNav.tsx` | The admin and partner shells: a rail of sections from 1024px, a section menu above the content below. |
 | `ResponsivePopover`, `POPOVER_MIN_WIDTH_QUERY` | `src/components/common/ResponsivePopover.tsx` | Every popover, picker and info panel that becomes a bottom sheet below 768px: one trigger, content told its `mode`, frame props per mode, `mode` to force one. |
+| `PROSE_MARKDOWN_COMPONENTS` | `src/components/common/ProseMarkdown.tsx` | `react-markdown` components for a long document in a 720px measure: the legal pages and the careers roles. Numbered `##` headings set their number apart in brass mono and are anchored `section-1`; others are anchored by their slug (`getHeadingAnchor`, `src/lib/markdown/headingAnchor.ts`). |
 | `OnThisPageNav` | `src/components/common/OnThisPageNav.tsx` | The "On this page" row that closes an ink hero. |
 | `Breadcrumbs`, `BreadcrumbItem`, `breadcrumbLinkClass` | `src/components/common/Breadcrumbs.tsx` | A breadcrumb trail: a `nav` named "Breadcrumb" over an ordered list, slashes drawn by CSS (not read out), 44px links, the current page a link with `aria-current="page"` in ink and medium weight. Pass router links as children; give links to ancestors `activeOptions={{ exact: true }}`, since the router otherwise marks them as the current page too. Structured data repeats its items. |
 | `PlaceLink` | `src/components/common/PlaceLink.tsx` | A router link to a provider-directory place page (`/{lng}/providers/in/{country}/{region}/…`) from its slugs; exact-match active, so links to ancestor places are never marked current. |

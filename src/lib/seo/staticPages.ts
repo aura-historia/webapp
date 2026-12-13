@@ -11,6 +11,10 @@ export const STATIC_PAGES = [
     { path: "/", indexable: true },
     { path: "/about-us", indexable: true },
     { path: "/ai-agents", indexable: true },
+    // Careers: the index and one entry per role in src/features/careers/content, indexable while
+    // the role is open (careerRoles.test.ts checks both).
+    { path: "/careers", indexable: true },
+    { path: "/careers/co-founder-growth", indexable: true },
     { path: "/compare/1stdibs", indexable: true },
     { path: "/compare/art-price-databases", indexable: true },
     { path: "/compare/artsy", indexable: true },

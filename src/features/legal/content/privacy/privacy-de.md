@@ -36,6 +36,7 @@ Je nach Nutzung können insbesondere folgende Kategorien betroffen sein:
 - Inhalts- und Interaktionsdaten innerhalb des Dienstes
 - Adress- und Standortdaten, soweit Sie geografische Funktionen nutzen
 - Daten aus öffentlich zugänglichen Quellen einschließlich historischer oder antiquarischer Inhalte
+- Bewerbungsdaten, wenn Sie sich bei Aura Historia bewerben
 
 ---
 
@@ -221,7 +222,32 @@ Der Widerruf Ihrer Einwilligung berührt die Rechtmäßigkeit der bis zum Widerr
 
 ---
 
-## 9. Cookies, Local Storage und Session Storage
+## 9. Bewerbungen
+
+Wenn Sie sich bei Aura Historia auf eine Stelle bewerben, auch als Mitgründer:in, oder uns eine Initiativbewerbung senden, verarbeiten wir die Daten, die Sie uns übermitteln, insbesondere:
+
+- Ihren Namen und Ihre Kontaktdaten
+- Anschreiben, Lebenslauf, Zeugnisse und Referenzen
+- Links zu Ihren Arbeiten, Projekten oder Profilen und das, was wir dort sehen können
+- weitere Angaben, die Sie uns freiwillig machen, unsere Korrespondenz mit Ihnen und unsere Notizen zu Ihrer Bewerbung
+
+Bewerbungen senden Sie per E-Mail an contact@aura-historia.com; sie gehen in unserem E-Mail-Postfach ein. Wir verwenden diese Daten nur, um Ihre Bewerbung zu prüfen und mit Ihnen darüber zu kommunizieren. Einsicht haben nur die Personen bei Aura Historia, die an der Entscheidung beteiligt sind. Wir nutzen Bewerbungen nicht für Werbung und treffen keine automatisierten Entscheidungen über sie.
+
+Bitte senden Sie uns keine besonderen Kategorien personenbezogener Daten im Sinne von Art. 9 DSGVO, etwa Angaben zu Gesundheit, Religion oder politischer Meinung, sofern sie für Ihre Bewerbung nicht erforderlich sind. Senden Sie sie dennoch, verarbeiten wir sie nur, soweit Ihre Bewerbung es erfordert (Art. 9 Abs. 2 lit. b DSGVO oder mit Ihrer ausdrücklichen Einwilligung nach Art. 9 Abs. 2 lit. a DSGVO).
+
+Sie sind weder gesetzlich noch vertraglich verpflichtet, uns eine Bewerbung oder bestimmte Daten zu senden. Ohne die Angaben, die wir für die Prüfung benötigen, können wir Ihre Bewerbung jedoch nicht berücksichtigen. E-Mails sind nicht Ende-zu-Ende-verschlüsselt; möchten Sie Ihre Unterlagen auf anderem Weg senden, schreiben Sie uns kurz, und wir vereinbaren einen.
+
+Finden Sie eine Stelle über eine Jobbörse eines Dritten, verarbeitet deren Anbieter Ihre Daten nach seiner eigenen Datenschutzerklärung. Wir erhalten nur, was Sie uns direkt senden.
+
+**Rechtsgrundlagen:**
+
+- **Art. 6 Abs. 1 lit. b DSGVO** – Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage, etwa für einen Arbeits-, Dienst- oder Gesellschaftervertrag
+- **Art. 6 Abs. 1 lit. f DSGVO** – unser berechtigtes Interesse an der Abwehr von Rechtsansprüchen, für die Aufbewahrung Ihrer Bewerbung nach Abschluss des Verfahrens
+- **Art. 6 Abs. 1 lit. a DSGVO** – Ihre Einwilligung, wenn Sie uns bitten, Ihre Bewerbung für künftige Stellen aufzubewahren; Sie können sie jederzeit widerrufen
+
+---
+
+## 10. Cookies, Local Storage und Session Storage
 
 Wir verwenden technisch erforderliche Speicherungen in Ihrem Browser. Sprache, funktionale Präferenzen und Ihre Einwilligungsentscheidungen können in Cookies oder lokalem Speicher abgelegt werden, damit wir Ihre Einstellungen bei späteren Besuchen berücksichtigen können. Für Anmeldung und Registrierung kann außerdem vorübergehend Speicherplatz im Browser erforderlich sein. Optionale Analysefunktionen und externe Karten setzen wir nur im rechtlich zulässigen Umfang und nach Ihrer Einwilligung ein.
 
@@ -232,7 +258,7 @@ Wir verwenden technisch erforderliche Speicherungen in Ihrem Browser. Sprache, f
 
 ---
 
-## 10. Einwilligungsmanagement, Google Analytics und externe Karten
+## 11. Einwilligungsmanagement, Google Analytics und externe Karten
 
 Unsere Website verwendet ein Consent-Banner und gesonderte Consent-Einstellungen. Optionale Analysefunktionen und externe Inhalte werden nur im rechtlich zulässigen Umfang und nach Ihrer Einwilligung aktiviert. Sie können für Analyse/Tracking und externe Karten getrennte Entscheidungen treffen.
 
@@ -260,7 +286,7 @@ Weitere Informationen finden Sie in der [Datenschutzerklärung von Google](https
 
 ---
 
-## 11. Öffentlich zugängliche Quellen, Web-Scraping und historische Inhalte
+## 12. Öffentlich zugängliche Quellen, Web-Scraping und historische Inhalte
 
 Unsere Plattform verarbeitet auch Informationen aus öffentlich zugänglichen Quellen im Internet. Hierzu können – je nach Quelle – insbesondere gehören:
 
@@ -292,7 +318,7 @@ Nach Prüfung entfernen, sperren oder beschränken wir Inhalte, soweit dies rech
 
 ---
 
-## 12. KI-gestützte Verarbeitung und keine automatisierten Einzelentscheidungen
+## 13. KI-gestützte Verarbeitung und keine automatisierten Einzelentscheidungen
 
 Einige Funktionen nutzen automatisierte oder KI-gestützte Verfahren, um Inhalte zu ordnen und passende Suchergebnisse zu finden. Für die erweiterte Zuordnung gespeicherter Suchen übermitteln wir die von Ihnen eingegebene Suchbeschreibung sowie passende Beschreibungstexte zu Angeboten und manchmal ein Bild an Cloudflare. Dort werden diese Angaben ausgewertet, um mögliche Treffer zu ermitteln. Die Angaben können personenbezogene Daten enthalten, wenn sie sich auf eine identifizierbare Person beziehen.
 
@@ -305,7 +331,7 @@ Diese Verarbeitung unterstützt die Suche und stellt keine ausschließlich autom
 
 ---
 
-## 13. Empfänger, Dienstleister und Drittlandtransfers
+## 14. Empfänger, Dienstleister und Drittlandtransfers
 
 Wir setzen externe Dienstleister und Infrastrukturanbieter ein. Personenbezogene Daten können dabei an folgende Kategorien von Empfängern übermittelt oder offengelegt werden:
 
@@ -333,7 +359,7 @@ Auf Anfrage informieren wir Sie über die Schutzmaßnahmen, die für eine konkre
 
 ---
 
-## 14. Speicherdauer
+## 15. Speicherdauer
 
 Wir speichern personenbezogene Daten nur so lange, wie dies für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.
 
@@ -343,6 +369,7 @@ Im Regelfall gelten insbesondere folgende Kriterien:
 - **Adressen und Suchstandort:** bis Sie die Adresse oder den Suchstandort entfernen oder Ihr Konto löschen. Beim Löschen einer Adresse entfernen wir ihre Bezeichnung und Adressangaben; nutzt keine andere Ihrer Adressen dieselbe Eingabe, löschen wir auch die an Amazon Location Service übermittelten Angaben und das Ergebnis aus unserem Bestand. Frühere Fassungen bewahren wir nicht als Verlauf auf. Eine bereits laufende Anfrage an Amazon Location Service lässt sich nicht zurückrufen; ihr Ergebnis wird nach der Löschung aber nicht mehr gespeichert. Koordinaten in gespeicherten Suchen bleiben bis zur Änderung oder Löschung der Suche oder Ihres Kontos gespeichert. Aus Datensicherungen werden diese Daten nach Ablauf des jeweiligen Sicherungszeitraums entfernt.
 - **Vertrags-, Abrechnungs- und Steuerdaten:** für die Dauer gesetzlicher handels- und steuerrechtlicher Aufbewahrungsfristen
 - **Newsletterdaten:** solange Sie angemeldet sind; Nachweise Ihrer Einwilligung und Abmeldung können darüber hinaus so lange aufbewahrt werden, wie dies erforderlich ist, um Ihre Wahl zu dokumentieren und Rechtsansprüche zu behandeln
+- **Bewerbungsdaten:** Kommt keine Vereinbarung mit Ihnen zustande, löschen wir Ihre Bewerbung sechs Monate, nachdem wir Ihnen unsere Entscheidung mitgeteilt haben. Haben Sie eingewilligt, dass wir sie für künftige Stellen aufbewahren, bewahren wir sie bis zu Ihrem Widerruf auf, höchstens zwei Jahre. Kommt eine Vereinbarung zustande, bewahren wir auf, was die Zusammenarbeit oder das Vertragsverhältnis erfordert, für dessen Dauer und darüber hinaus nur, soweit gesetzliche Aufbewahrungspflichten es verlangen
 - **Technische und Sicherheitsdaten:** solange sie für den sicheren und stabilen Betrieb oder die Untersuchung eines Vorfalls erforderlich sind
 - **Verbindungen von KI-Assistenten und anderen Anwendungen:** bis Sie die Anwendung trennen, im Übrigen wie bei den Kontodaten. Zugriffs- und Aktualisierungstoken werden beim Trennen gelöscht, im Übrigen nach ihrem Ablauf durch eine regelmäßige Bereinigung
 - **Daten aus öffentlichen Quellen:** solange dies für die Dokumentations-, Recherche- oder Plattformzwecke erforderlich ist oder bis einer berechtigten Löschungs- bzw. Sperrungsanforderung entsprochen werden muss
@@ -350,7 +377,7 @@ Im Regelfall gelten insbesondere folgende Kriterien:
 
 ---
 
-## 15. Rechte der betroffenen Personen
+## 16. Rechte der betroffenen Personen
 
 Sie haben nach Maßgabe der gesetzlichen Voraussetzungen insbesondere folgende Rechte:
 
@@ -374,7 +401,7 @@ Bitte beachten Sie, dass eine Löschung nicht möglich ist, soweit oder solange 
 
 ---
 
-## 16. Beschwerderecht bei der Aufsichtsbehörde
+## 17. Beschwerderecht bei der Aufsichtsbehörde
 
 Sie haben das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Zuständig für uns ist insbesondere:
 
@@ -389,10 +416,10 @@ Sie können sich außerdem an jede andere zuständige Aufsichtsbehörde wenden, 
 
 ---
 
-## 17. Änderungen dieser Datenschutzhinweise
+## 18. Änderungen dieser Datenschutzhinweise
 
 Wir können diese Datenschutzhinweise anpassen, wenn dies aufgrund rechtlicher, technischer, organisatorischer oder inhaltlicher Änderungen erforderlich wird. Maßgeblich ist die jeweils auf unserer Website veröffentlichte Fassung.
 
 ---
 
-_Stand: 07.12.2026_
+_Stand: 12.12.2026_

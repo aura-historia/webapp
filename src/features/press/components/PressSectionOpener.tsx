@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Trans } from "react-i18next";
 
 import { HEADLINE_COMPONENTS, SectionHeading } from "@/components/common/SectionHeading.tsx";
-import { PRESS_INTRO_CLASS, PRESS_SPLIT_CLASS } from "@/features/press/lib/pressStyles.ts";
+import { CHAPTER_INTRO_CLASS, CHAPTER_SPLIT_CLASS } from "@/lib/ui/layoutClasses.ts";
 
 interface PressSectionOpenerProps {
     /** The h2's id, which labels the section. */
@@ -27,7 +27,7 @@ export function PressSectionOpener({
     children,
 }: PressSectionOpenerProps) {
     return (
-        <div className={PRESS_SPLIT_CLASS}>
+        <div className={CHAPTER_SPLIT_CLASS}>
             <SectionHeading
                 id={headingId}
                 onInk={onInk}
@@ -35,7 +35,7 @@ export function PressSectionOpener({
                 title={<Trans i18nKey={titleKey} components={HEADLINE_COMPONENTS} />}
             />
             <div className="flex flex-col items-start gap-5">
-                <p className={PRESS_INTRO_CLASS}>{intro}</p>
+                <p className={CHAPTER_INTRO_CLASS}>{intro}</p>
                 {children}
             </div>
         </div>

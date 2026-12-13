@@ -162,6 +162,13 @@
       "description_one": "Antiquaires et marchands d’art {{place}} : le marchand dont Aura Historia suit le stock en ligne, avec une page de ses objets.",
       "description_other": "Antiquaires et marchands d’art {{place}} : les {{value}} marchands dont Aura Historia suit le stock en ligne, de A à Z, chacun avec une page de ses objets.",
       "descriptionFallback": "Antiquaires et marchands d’art {{place}}, de A à Z, chacun avec une page des objets qu’Aura Historia a trouvés sur son site."
+    },
+    "careers": {
+      "title": "Carrières | Aura Historia",
+      "description": "Postes ouverts chez Aura Historia, plateforme mondiale de recherche et de découverte d’art et d’antiquités basée à Leipzig : chaque poste décrit en entier, et comment postuler."
+    },
+    "careerRole": {
+      "title": "{{title}} | Carrières chez Aura Historia"
     }
   },
   "validation": {
@@ -266,7 +273,8 @@
     "socialNavigation": "Réseaux sociaux",
     "aiAgents": "Agents IA",
     "providerDirectory": "Annuaire des fournisseurs",
-    "press": "Presse et marque"
+    "press": "Presse et marque",
+    "careers": "Carrières"
   },
   "aboutPage": {
     "hero": {
@@ -8811,6 +8819,65 @@
         "countries_one": "Voir le {{value}} pays que nous couvrons",
         "countries_other": "Voir les {{value}} pays que nous couvrons",
         "countriesFallback": "Voir les pays que nous couvrons"
+      }
+    }
+  },
+  "careersPage": {
+    "hero": {
+      "eyebrow": "Carrières",
+      "title": "Construis Aura Historia avec nous",
+      "subtitle": "Nous sommes une petite équipe à Leipzig qui construit une plateforme mondiale de recherche et de découverte d’art et d’antiquités.",
+      "openRoles_one": "{{count}} poste ouvert",
+      "openRoles_other": "{{count}} postes ouverts",
+      "noOpenRoles": "Aucun poste ouvert",
+      "location": "À distance ou à Leipzig, Allemagne",
+      "languages": "Langues de travail : allemand et anglais"
+    },
+    "roles": {
+      "eyebrow": "I — Postes ouverts",
+      "title": "Postes ouverts",
+      "tagsLabel": "Informations sur le poste",
+      "applyBy": "Candidatures jusqu’au {{date}}",
+      "empty": {
+        "title": "Aucun poste ouvert pour le moment",
+        "description": "Les nouveaux postes apparaissent sur cette page dès que nous les ouvrons. Tu peux nous écrire en attendant.",
+        "action": "Nous écrire"
+      }
+    },
+    "write": {
+      "eyebrow": "Candidatures spontanées",
+      "title": "Rien qui te corresponde ? Écris-nous quand même",
+      "description": "Dis-nous ce que tu ferais chez Aura Historia et envoie-nous un lien vers quelque chose que tu as construit, écrit ou fait grandir."
+    },
+    "copyLabel": "Copier l’adresse e-mail",
+    "copiedLabel": "Adresse e-mail copiée",
+    "privacyLead": "Comment nous traitons les candidatures :",
+    "privacyLink": "Politique de confidentialité",
+    "role": {
+      "back": "Tous les postes ouverts",
+      "eyebrow": "Carrières · {{kicker}}",
+      "dates": "Publié le {{posted}} · Candidatures jusqu’au {{deadline}}",
+      "open": "Ouvert",
+      "closed": "Clos",
+      "closedNote": {
+        "title": "Ce poste est clos.",
+        "description": "Nous conservons la description ici à titre de référence."
+      },
+      "closedText": "Les candidatures pour ce poste ont pris fin le {{date}}. Merci de ton intérêt.",
+      "allRoles": "Voir les postes ouverts",
+      "apply": "Postuler par e-mail",
+      "applySubject": "Candidature : {{title}}",
+      "postedOn": "Aussi publié sur",
+      "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
+      "facts": {
+        "heading": "En bref",
+        "location": "Lieu",
+        "hours": "Temps",
+        "start": "Début",
+        "compensation": "Rémunération",
+        "languages": "Langues",
+        "applyBy": "Date limite",
+        "contact": "Contact"
       }
     }
   }
