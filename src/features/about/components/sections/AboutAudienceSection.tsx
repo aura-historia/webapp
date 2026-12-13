@@ -30,7 +30,6 @@ export function AboutAudienceSection() {
         >
             <SectionHeading
                 id="about-audience-heading"
-                eyebrow={`III — ${t("aboutPage.audience.eyebrow")}`}
                 title={<Trans i18nKey="aboutPage.audience.title" />}
                 intro={t("aboutPage.audience.description")}
             />

@@ -43,7 +43,7 @@ Follow "Headings" in `docs/design-guidelines.md` for every title, heading and he
 - no full stop at the end (a question keeps its question mark);
 - no `<em>` and no italic closing phrase; quotation marks set off a value the reader typed;
 - one plain statement that names the thing or state ("My watchlist", "Results could not be loaded"), not a slogan, a pair of fragments or a saying;
-- different from the eyebrow above it; the lead carries the explanation.
+- no eyebrow unless it adds context the heading lacks (the page in a hero, an error code, a status, a record type); never a restatement of the heading or a chapter number; the lead carries the explanation.
 
 Before: "Anyone can apply. <em>Not everyone gets in.</em>" After: "Admission by review against published standards".
 

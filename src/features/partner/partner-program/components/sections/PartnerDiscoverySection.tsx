@@ -367,7 +367,6 @@ export default function PartnerDiscoverySection() {
             <div className="grid items-end gap-4 sm:gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-[clamp(40px,6vw,96px)]">
                 <SectionHeading
                     id="partner-discovery-heading"
-                    eyebrow={`II — ${t("partnerProgram.discovery.eyebrow")}`}
                     title={<Trans i18nKey="partnerProgram.discovery.title" />}
                 />
                 <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">

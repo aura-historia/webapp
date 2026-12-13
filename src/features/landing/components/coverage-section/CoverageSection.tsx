@@ -144,7 +144,6 @@ export function CoverageSection() {
                 <div className="flex flex-col gap-6">
                     <SectionHeading
                         id="coverage-heading"
-                        eyebrow={t("landingPage.coverage.eyebrow")}
                         title={<Trans i18nKey="landingPage.coverage.title" />}
                         intro={t("landingPage.coverage.lead")}
                     />

@@ -29,7 +29,6 @@ export function AiAgentsCapabilitiesSection() {
                 <div className="flex flex-col gap-4 sm:gap-5">
                     <SectionHeading
                         id="ai-agents-capabilities-heading"
-                        eyebrow={`I — ${t("aiAgentsPage.capabilities.eyebrow")}`}
                         title={<Trans i18nKey="aiAgentsPage.capabilities.title" />}
                     />
                     <p className={AI_AGENTS_INTRO_CLASS}>

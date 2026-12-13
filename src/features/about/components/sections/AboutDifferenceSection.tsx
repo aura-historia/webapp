@@ -36,7 +36,6 @@ export function AboutDifferenceSection() {
             <div className={cn(ABOUT_SPLIT_CLASS, "items-end")}>
                 <SectionHeading
                     id="about-difference-heading"
-                    eyebrow={`II — ${t("aboutPage.difference.eyebrow")}`}
                     title={<Trans i18nKey="aboutPage.difference.title" />}
                 />
                 <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">

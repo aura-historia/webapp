@@ -11,7 +11,6 @@ describe("FAQSection", () => {
     });
 
     it("renders the chapter heading and the contact address", () => {
-        expect(screen.getByText("VIII — Fragen")).toBeInTheDocument();
         expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
             "Häufig gestellte Fragen",
         );

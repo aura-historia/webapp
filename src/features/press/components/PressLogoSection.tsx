@@ -142,7 +142,6 @@ export function PressLogoSection() {
         >
             <PressSectionOpener
                 headingId="press-logo-heading"
-                eyebrow={`III — ${t("pressPage.logo.eyebrow")}`}
                 titleKey="pressPage.logo.title"
                 intro={t("pressPage.logo.description")}
             >

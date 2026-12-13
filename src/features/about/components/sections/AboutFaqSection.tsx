@@ -23,7 +23,6 @@ export function AboutFaqSection() {
         >
             <SectionHeading
                 id="about-faq-heading"
-                eyebrow={`V — ${t("aboutPage.faq.eyebrow")}`}
                 title={<Trans i18nKey="aboutPage.faq.title" />}
                 intro={
                     <Trans

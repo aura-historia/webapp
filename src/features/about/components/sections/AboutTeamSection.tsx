@@ -22,7 +22,6 @@ export function AboutTeamSection() {
             <div className={cn(ABOUT_SPLIT_CLASS, "items-start")}>
                 <SectionHeading
                     id="about-team-heading"
-                    eyebrow={`IV — ${t("aboutPage.team.eyebrow")}`}
                     title={<Trans i18nKey="aboutPage.team.title" />}
                 />
                 <div className="flex flex-col gap-4 text-body text-pretty text-ink-secondary sm:gap-5 sm:text-body-lg min-[1080px]:pt-2">

@@ -22,7 +22,6 @@ export function PressFactsSection() {
         >
             <PressSectionOpener
                 headingId="press-facts-heading"
-                eyebrow={`I — ${t("pressPage.facts.eyebrow")}`}
                 titleKey="pressPage.facts.title"
                 intro={t("pressPage.facts.description")}
             />

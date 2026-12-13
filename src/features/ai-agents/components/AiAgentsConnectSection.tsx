@@ -24,7 +24,6 @@ export function AiAgentsConnectSection() {
             <div className={cn(AI_AGENTS_SPLIT_CLASS, "items-end")}>
                 <SectionHeading
                     id="ai-agents-connect-heading"
-                    eyebrow={`II — ${t("aiAgentsPage.connect.eyebrow")}`}
                     title={<Trans i18nKey="aiAgentsPage.connect.title" />}
                 />
                 <p className={AI_AGENTS_INTRO_CLASS}>{t("aiAgentsPage.connect.description")}</p>

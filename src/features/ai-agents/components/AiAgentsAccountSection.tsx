@@ -36,7 +36,6 @@ export function AiAgentsAccountSection() {
             <div className={cn(AI_AGENTS_SPLIT_CLASS, "items-end")}>
                 <SectionHeading
                     id="ai-agents-account-heading"
-                    eyebrow={`III — ${t("aiAgentsPage.account.eyebrow")}`}
                     title={<Trans i18nKey="aiAgentsPage.account.title" />}
                 />
                 <p className={AI_AGENTS_INTRO_CLASS}>{t("aiAgentsPage.account.description")}</p>

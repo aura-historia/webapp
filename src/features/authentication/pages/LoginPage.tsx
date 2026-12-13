@@ -26,9 +26,6 @@ export function LoginPage({ step, onStepChange, onComplete, locale, redirect }: 
                     data-theme="dark"
                     className="flex flex-col gap-2.5 bg-surface px-(--page-gutter) py-6 text-ink lg:hidden"
                 >
-                    <p className="font-mono text-kicker text-brass-ink uppercase">
-                        {t("auth.page.eyebrow")}
-                    </p>
                     <p className="font-serif text-title-md">
                         <Trans i18nKey="auth.page.heading" />
                     </p>
@@ -38,9 +35,6 @@ export function LoginPage({ step, onStepChange, onComplete, locale, redirect }: 
             <div className="mx-auto grid w-full max-w-content grid-cols-1 px-(--page-gutter) lg:grid-cols-2">
                 <aside className="hidden py-24 pr-[clamp(28px,4vw,64px)] shadow-[inset_-1px_0_0_var(--line-subtle)] lg:block">
                     <div className="sticky top-40 flex max-w-[440px] flex-col gap-6">
-                        <p className="font-mono text-eyebrow text-brass-ink uppercase">
-                            {t("auth.page.eyebrow")}
-                        </p>
                         <p className="font-serif text-display-section text-ink">
                             <Trans i18nKey="auth.page.heading" />
                         </p>

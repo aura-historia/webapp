@@ -60,9 +60,6 @@ export function ContentNoticeConfirmation({
                 >
                     <Check className="size-6" strokeWidth={2.2} />
                 </span>
-                <span className="font-mono text-eyebrow text-brass-ink uppercase">
-                    {t("contentNotice.confirmation.eyebrow")}
-                </span>
                 <h1
                     ref={headingRef}
                     tabIndex={-1}
