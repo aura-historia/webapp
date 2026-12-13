@@ -75,7 +75,6 @@ export function CareersPage({ language, roles }: CareersPageProps) {
                 <div className="flex flex-col gap-9 sm:gap-14">
                     <SectionHeading
                         id="careers-roles-heading"
-                        eyebrow={t("careersPage.roles.eyebrow")}
                         title={t("careersPage.roles.title")}
                     />
                     {roles.length > 0 ? (

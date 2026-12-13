@@ -27,7 +27,6 @@ export default function PartnerMotivationSection() {
             <div className="grid items-end gap-4 sm:gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-[clamp(40px,6vw,96px)]">
                 <SectionHeading
                     id="partner-motivation-heading"
-                    eyebrow={`I — ${t("partnerProgram.motivation.eyebrow")}`}
                     title={<Trans i18nKey="partnerProgram.motivation.title" />}
                 />
                 <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">

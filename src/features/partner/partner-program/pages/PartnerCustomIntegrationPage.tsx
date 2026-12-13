@@ -262,7 +262,6 @@ export default function PartnerCustomIntegrationPage() {
                     <div className="flex flex-col gap-7 sm:gap-9">
                         <SectionHeading
                             id="custom-integration-concept-heading"
-                            eyebrow={`I — ${t("partnerProgram.customIntegrationPage.concept.eyebrow")}`}
                             title={
                                 <Trans i18nKey="partnerProgram.customIntegrationPage.concept.title" />
                             }
@@ -284,7 +283,6 @@ export default function PartnerCustomIntegrationPage() {
                 <SectionHeading
                     id="custom-integration-guide-heading"
                     className="max-w-[820px]"
-                    eyebrow={`II — ${t("partnerProgram.customIntegrationPage.guide.eyebrow")}`}
                     title={<Trans i18nKey="partnerProgram.customIntegrationPage.guide.title" />}
                     intro={t("partnerProgram.customIntegrationPage.guide.subtitle")}
                 />
@@ -347,7 +345,6 @@ export default function PartnerCustomIntegrationPage() {
                 <SectionHeading
                     id="custom-integration-reference-heading"
                     className="max-w-[820px]"
-                    eyebrow={`III — ${t("partnerProgram.customIntegrationPage.endpoints.eyebrow")}`}
                     title={<Trans i18nKey="partnerProgram.customIntegrationPage.endpoints.title" />}
                     intro={t("partnerProgram.customIntegrationPage.endpoints.subtitle")}
                 />

@@ -92,7 +92,6 @@ export function DealersSection() {
                 <SectionHeading
                     id="dealers-heading"
                     eyebrowClassName="text-brass"
-                    eyebrow={t("landingPage.dealers.eyebrow")}
                     title={<Trans i18nKey="landingPage.dealers.title" />}
                     intro={t("landingPage.dealers.body")}
                 />

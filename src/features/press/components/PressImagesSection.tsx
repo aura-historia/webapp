@@ -27,7 +27,6 @@ export function PressImagesSection() {
         >
             <PressSectionOpener
                 headingId="press-images-heading"
-                eyebrow={`VI — ${t("pressPage.images.eyebrow")}`}
                 titleKey="pressPage.images.title"
                 intro={t("pressPage.images.description")}
             />

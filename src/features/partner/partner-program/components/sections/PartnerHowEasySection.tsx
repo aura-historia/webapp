@@ -31,7 +31,6 @@ export default function PartnerHowEasySection() {
             <SectionHeading
                 id="partner-how-easy-heading"
                 align="center"
-                eyebrow={`III — ${t("partnerProgram.howEasy.eyebrow")}`}
                 title={<Trans i18nKey="partnerProgram.howEasy.title" />}
                 intro={t("partnerProgram.howEasy.subtitle")}
             />

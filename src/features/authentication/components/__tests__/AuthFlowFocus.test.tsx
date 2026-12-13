@@ -7,7 +7,7 @@ import { AuthFormHeader } from "../AuthFormHeader";
 vi.mock("@/features/authentication/components/SignInForm.tsx", () => ({
     SignInForm: ({ onSwitchToSignUp }: { onSwitchToSignUp: () => void }) => (
         <>
-            <AuthFormHeader eyebrow="Sign in" titleKey="auth.signIn.title" lead="Lead" />
+            <AuthFormHeader titleKey="auth.signIn.title" lead="Lead" />
             <button type="button" onClick={onSwitchToSignUp}>
                 to sign-up
             </button>
@@ -16,7 +16,7 @@ vi.mock("@/features/authentication/components/SignInForm.tsx", () => ({
 }));
 
 vi.mock("@/features/authentication/components/SignUpForm.tsx", () => ({
-    SignUpForm: () => <AuthFormHeader eyebrow="Sign up" titleKey="auth.signUp.title" lead="Lead" />,
+    SignUpForm: () => <AuthFormHeader titleKey="auth.signUp.title" lead="Lead" />,
 }));
 
 import { AuthFlow, type AuthStep } from "../AuthFlow";

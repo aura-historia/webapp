@@ -106,12 +106,11 @@ afterEach(() => {
 });
 
 describe("CoverageSection", () => {
-    it("introduces chapter IV with a lead that names no figure and links to the directory", () => {
+    it("introduces the coverage chapter with a lead that names no figure and links to the directory", () => {
         respond(() => json(coverageBody()));
         render(section());
 
         const chapter = screen.getByRole("region", { name: "Wo Aura Historia heute sucht" });
-        expect(within(chapter).getByText("IV — Abdeckung")).toBeInTheDocument();
         expect(
             within(chapter).getByText(
                 /^Wir indexieren das Online-Angebot von Kunst- und Antiquitäten-Händlern/,

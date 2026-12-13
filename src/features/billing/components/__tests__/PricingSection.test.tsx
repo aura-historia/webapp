@@ -120,7 +120,6 @@ describe("PricingSection", () => {
     });
 
     it("renders the chapter heading upright, without a full stop", () => {
-        expect(screen.getByText("VI — Preise")).toBeInTheDocument();
         const heading = screen.getByRole("heading", { level: 2 });
         expect(heading).toHaveTextContent("Tarife und Preise");
         expect(heading.querySelector("em")).toBeNull();

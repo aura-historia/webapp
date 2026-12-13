@@ -114,7 +114,6 @@ export function ConfirmSignUpForm({
             <RegistrationSteps current={2} />
 
             <AuthFormHeader
-                eyebrow={t("auth.confirm.eyebrow")}
                 titleKey="auth.confirm.title"
                 lead={
                     <Trans

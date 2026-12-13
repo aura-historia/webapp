@@ -84,7 +84,6 @@ export default function FAQSection() {
         >
             <SectionHeading
                 id="faq-heading"
-                eyebrow={t("landingPage.faq.eyebrow")}
                 title={<Trans i18nKey="landingPage.faq.title" />}
                 intro={
                     <Trans

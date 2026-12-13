@@ -33,9 +33,6 @@ export function ContentNoticePage({ data }: { readonly data: ContentNoticeLoader
                 <ContentNoticeBackLink target={data.target} variant="link" />
             )}
             <header className="mb-9 flex flex-col gap-4 border-b border-line-subtle pb-7 sm:mb-14 sm:pb-9">
-                <span className="font-mono text-eyebrow text-brass-ink uppercase">
-                    {t("contentNotice.eyebrow")}
-                </span>
                 <h1 className="font-serif text-display-section text-balance">
                     <Trans i18nKey="contentNotice.title" />
                 </h1>

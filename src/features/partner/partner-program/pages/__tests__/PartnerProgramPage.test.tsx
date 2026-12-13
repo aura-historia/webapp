@@ -33,17 +33,10 @@ describe("PartnerProgramPage", () => {
         }
     });
 
-    it("numbers the chapters with the discovery chapter second", () => {
-        for (const eyebrow of [
-            "I — Warum mitmachen",
-            "II — Die Suche verändert sich",
-            "III — Aufnahme",
-            "IV — Anbinden",
-            "V — Was bei Ihnen bleibt",
-            "VI — Fragen",
-        ]) {
-            expect(screen.getByText(eyebrow)).toBeInTheDocument();
-        }
+    it("puts the discovery chapter second, without numbered eyebrows", () => {
+        const chapters = screen.getAllByRole("heading", { level: 2 });
+        expect(chapters[1]).toHaveTextContent("Auffindbar, während sich die Suche wandelt");
+        expect(screen.queryByText(/^[IVX]+ — /)).not.toBeInTheDocument();
     });
 
     it("drops the unconfirmed partner statistics", () => {

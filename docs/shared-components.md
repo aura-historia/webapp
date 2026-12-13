@@ -82,7 +82,7 @@ Errors are not live regions: after a failed submit, focus moves to the first inv
 
 | Name | Where | Use |
 | --- | --- | --- |
-| `SectionHeading` | `src/components/common/SectionHeading.tsx` | The editorial opener: mono eyebrow, upright serif headline (no italic close, no full stop; see "Headings" in `docs/design-guidelines.md`), optional intro. |
+| `SectionHeading` | `src/components/common/SectionHeading.tsx` | The editorial opener: upright serif headline with an optional mono eyebrow (context only, never a chapter number or a restatement) (no italic close, no full stop; see "Headings" in `docs/design-guidelines.md`), optional intro. |
 | `LandingSection` | `src/components/common/LandingSection.tsx` | A full-bleed chapter: ground, gutter, section padding and content column, for landing, marketing and comparison pages. |
 | `PageHeader`, `BackLink`, `PAGE_TITLE_CLASS` | `src/components/common/PageHeader.tsx` | A dashboard page's title, lead, action and view switch; `BackLink` is the "← Back to …" router link. |
 | `SectionNavLayout`, `SectionNavRailLink`, `SectionNavMenu`, `SectionNavMenuLink` | `src/components/common/SectionNav.tsx` | The admin and partner shells: a rail of sections from 1024px, a section menu above the content below. |

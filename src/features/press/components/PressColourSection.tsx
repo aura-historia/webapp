@@ -64,7 +64,6 @@ export function PressColourSection() {
         >
             <PressSectionOpener
                 headingId="press-colour-heading"
-                eyebrow={`IV — ${t("pressPage.colour.eyebrow")}`}
                 titleKey="pressPage.colour.title"
                 intro={t("pressPage.colour.description")}
             />

@@ -123,11 +123,7 @@ export function SearchFilterStep({ onDone }: SearchFilterStepProps) {
             <SkipSetupRow />
             <RegistrationSteps current={3} />
 
-            <AuthFormHeader
-                eyebrow={t("auth.searchFilter.eyebrow")}
-                titleKey="auth.searchFilter.title"
-                lead={t("auth.searchFilter.lead")}
-            />
+            <AuthFormHeader titleKey="auth.searchFilter.title" lead={t("auth.searchFilter.lead")} />
 
             <Form {...form}>
                 <form

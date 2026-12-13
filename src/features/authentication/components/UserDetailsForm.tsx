@@ -164,7 +164,6 @@ function UserDetailsFormContent({
             <RegistrationSteps current={4} />
 
             <AuthFormHeader
-                eyebrow={t("auth.userDetails.eyebrow")}
                 titleKey="auth.userDetails.title"
                 lead={t("auth.userDetails.subtitle")}
             />

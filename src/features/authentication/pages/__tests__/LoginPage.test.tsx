@@ -18,18 +18,18 @@ describe("LoginPage", () => {
     it("shows the promise beside the form and the ink band on phones for sign-in", async () => {
         await act(async () => renderLoginPage("sign-in"));
 
-        const eyebrows = screen.getAllByText("Der globale Kunst- und Antiquitätenindex");
-        expect(eyebrows).toHaveLength(2);
-        expect(eyebrows[0].closest("[data-theme]")).toHaveAttribute("data-theme", "dark");
-        expect(eyebrows[1].closest("aside")).toHaveClass("hidden", "lg:block");
+        const promises = screen.getAllByText("Ein Konto für viele Anbieter");
+        expect(promises).toHaveLength(2);
+        expect(promises[0].closest("[data-theme]")).toHaveAttribute("data-theme", "dark");
+        expect(promises[1].closest("aside")).toHaveClass("hidden", "lg:block");
         expect(screen.getByTestId("auth-flow")).toHaveTextContent("sign-in");
     });
 
     it("leaves the phone band out on the onboarding steps", async () => {
         await act(async () => renderLoginPage("confirm"));
 
-        const eyebrows = screen.getAllByText("Der globale Kunst- und Antiquitätenindex");
-        expect(eyebrows).toHaveLength(1);
-        expect(eyebrows[0].closest("aside")).toBeInTheDocument();
+        const promises = screen.getAllByText("Ein Konto für viele Anbieter");
+        expect(promises).toHaveLength(1);
+        expect(promises[0].closest("aside")).toBeInTheDocument();
     });
 });

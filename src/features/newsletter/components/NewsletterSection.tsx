@@ -103,7 +103,6 @@ export default function NewsletterSection() {
             <SectionHeading
                 id="newsletter-heading"
                 eyebrowClassName="text-brass-light"
-                eyebrow={t("landingPage.newsletter.eyebrow")}
                 title={<Trans i18nKey="landingPage.newsletter.title" />}
                 intro={
                     <span className="text-on-oxblood-muted">

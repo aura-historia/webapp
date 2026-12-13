@@ -128,7 +128,6 @@ export default function PartnerIntegrationsSection() {
             <div className="grid items-end gap-4 sm:gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-[clamp(40px,6vw,96px)]">
                 <SectionHeading
                     id="partner-integrations-heading"
-                    eyebrow={`IV — ${t("partnerProgram.integrations.eyebrow")}`}
                     title={<Trans i18nKey="partnerProgram.integrations.title" />}
                 />
                 <p className="max-w-[540px] text-body text-pretty text-ink-secondary sm:text-body-lg">

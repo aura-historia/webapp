@@ -32,7 +32,6 @@ export default function PartnerFAQSection() {
         >
             <SectionHeading
                 id="partner-faq-heading"
-                eyebrow={`VI — ${t("partnerProgram.faq.eyebrow")}`}
                 title={<Trans i18nKey="partnerProgram.faq.title" />}
                 intro={
                     <Trans

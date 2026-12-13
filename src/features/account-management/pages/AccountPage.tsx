@@ -25,9 +25,6 @@ export function AccountPage() {
     return (
         <div className="mx-auto w-full max-w-[calc(1088px+2*var(--page-gutter))] px-(--page-gutter) pt-8 pb-24 sm:pt-14 sm:pb-36">
             <header className="flex flex-col gap-3 pb-6 sm:gap-4 sm:pb-9">
-                <p className="font-mono text-kicker text-brass-ink uppercase sm:text-eyebrow">
-                    {t("account.eyebrow")}
-                </p>
                 <h1 className="font-serif text-display-section">
                     <Trans i18nKey="account.heading" />
                 </h1>

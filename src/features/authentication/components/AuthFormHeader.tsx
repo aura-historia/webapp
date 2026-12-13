@@ -3,19 +3,17 @@ import { Trans } from "react-i18next";
 import { AuthStepFocusContext } from "@/features/authentication/components/authStepFocus.ts";
 
 type AuthFormHeaderProps = {
-    /** Mono eyebrow above the headline; it is uppercased. */
-    readonly eyebrow: string;
-    /** Translation key of the serif headline; its closing phrase is wrapped in `<em>`. */
+    /** Translation key of the serif headline. */
     readonly titleKey: string;
     readonly lead: ReactNode;
 };
 
 /**
- * Eyebrow, serif headline and lead that open every step of the auth flow. A header that opens a
+ * Serif headline and lead that open every step of the auth flow. A header that opens a
  * later step takes focus on its headline, so keyboard and screen-reader users start at the top of
  * the new step.
  */
-export function AuthFormHeader({ eyebrow, titleKey, lead }: AuthFormHeaderProps) {
+export function AuthFormHeader({ titleKey, lead }: AuthFormHeaderProps) {
     // Read once, as the header mounts: a header already on screen never takes focus later.
     const stepChanged = useContext(AuthStepFocusContext)?.stepChanged ?? false;
     const openedByStepChange = useRef(stepChanged);
@@ -27,7 +25,6 @@ export function AuthFormHeader({ eyebrow, titleKey, lead }: AuthFormHeaderProps)
 
     return (
         <header className="flex flex-col gap-3">
-            <p className="font-mono text-eyebrow text-brass-ink uppercase">{eyebrow}</p>
             <h1
                 ref={headingRef}
                 tabIndex={-1}

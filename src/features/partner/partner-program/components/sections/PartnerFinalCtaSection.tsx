@@ -22,7 +22,6 @@ export default function PartnerFinalCtaSection() {
             <SectionHeading
                 id="partner-final-cta-title"
                 eyebrowClassName="text-brass-light"
-                eyebrow={t("partnerProgram.finalCta.eyebrow")}
                 title={<Trans i18nKey="partnerProgram.finalCta.title" />}
                 intro={
                     <span className="text-on-oxblood-muted">
