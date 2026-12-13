@@ -2283,7 +2283,8 @@
       "redirectFailure": "Non è stato possibile completare l’accesso. Riprova oppure accedi con il tuo indirizzo e-mail.",
       "redirectTooLong": "Questa richiesta è troppo lunga per continuare con questa opzione di accesso. Accedi invece con il tuo indirizzo e-mail.",
       "emailLocalPartNotAscii": "L’indirizzo e-mail fornito dal tuo servizio di accesso contiene caratteri come ü, é, ß o lettere non latine prima della @, quindi non possiamo inviare e-mail a questo indirizzo. Registrati con un altro indirizzo e-mail.",
-      "emailInvalid": "L’indirizzo e-mail fornito dal tuo servizio di accesso non è valido. Registrati con un altro indirizzo e-mail."
+      "emailInvalid": "L’indirizzo e-mail fornito dal tuo servizio di accesso non è valido. Registrati con un altro indirizzo e-mail.",
+      "emailDisposable": "L’indirizzo e-mail fornito dal tuo servizio di accesso è un indirizzo usa e getta e non è accettato. Registrati con un indirizzo che continuerai a usare."
     },
     "signUp": {
       "firstName": "Nome",
@@ -2374,7 +2375,8 @@
       "InvalidParameterException": "Parametro non valido fornito.",
       "EmptySignInUsername": "Inserisci la tua e-mail.",
       "EmptySignInPassword": "Inserisci la tua password.",
-      "emailLocalPartNotAscii": "Non possiamo inviare e-mail a un indirizzo con caratteri come ü, é, ß o lettere non latine prima della @. Usa un altro indirizzo e-mail."
+      "emailLocalPartNotAscii": "Non possiamo inviare e-mail a un indirizzo con caratteri come ü, é, ß o lettere non latine prima della @. Usa un altro indirizzo e-mail.",
+      "emailDisposable": "Gli indirizzi e-mail usa e getta non sono accettati. Registrati con un indirizzo che continuerai a usare."
     },
     "resetPassword": {
       "title": "Password <em>dimenticata?</em>",

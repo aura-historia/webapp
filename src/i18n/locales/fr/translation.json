@@ -2283,7 +2283,8 @@
       "redirectFailure": "La connexion n’a pas pu aboutir. Veuillez réessayer ou vous connecter avec votre adresse e-mail.",
       "redirectTooLong": "Cette demande est trop longue pour continuer avec cette option de connexion. Veuillez plutôt vous connecter avec votre adresse e-mail.",
       "emailLocalPartNotAscii": "L’adresse e-mail transmise par votre service de connexion contient des caractères comme ü, é, ß ou des lettres non latines avant le @ : nous ne pouvons donc pas y envoyer d’e-mails. Veuillez vous inscrire avec une autre adresse e-mail.",
-      "emailInvalid": "L’adresse e-mail transmise par votre service de connexion n’est pas valide. Veuillez vous inscrire avec une autre adresse e-mail."
+      "emailInvalid": "L’adresse e-mail transmise par votre service de connexion n’est pas valide. Veuillez vous inscrire avec une autre adresse e-mail.",
+      "emailDisposable": "L’adresse e-mail transmise par votre service de connexion est une adresse jetable, qui n’est pas acceptée. Veuillez vous inscrire avec une adresse que vous continuerez à utiliser."
     },
     "signUp": {
       "firstName": "Prénom",
@@ -2374,7 +2375,8 @@
       "InvalidParameterException": "Paramètre non valide fourni.",
       "EmptySignInUsername": "Veuillez entrer votre e-mail.",
       "EmptySignInPassword": "Veuillez entrer votre mot de passe.",
-      "emailLocalPartNotAscii": "Nous ne pouvons pas envoyer d’e-mails à une adresse contenant des caractères comme ü, é, ß ou des lettres non latines avant le @. Veuillez utiliser une autre adresse e-mail."
+      "emailLocalPartNotAscii": "Nous ne pouvons pas envoyer d’e-mails à une adresse contenant des caractères comme ü, é, ß ou des lettres non latines avant le @. Veuillez utiliser une autre adresse e-mail.",
+      "emailDisposable": "Les adresses e-mail jetables ne sont pas acceptées. Veuillez vous inscrire avec une adresse que vous continuerez à utiliser."
     },
     "resetPassword": {
       "title": "Mot de passe <em>oublié ?</em>",

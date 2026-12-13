@@ -98,6 +98,23 @@ describe("createFederatedAuthRedirectTracker", () => {
         });
     });
 
+    it("keeps the reason when the address is on a disposable domain", () => {
+        const tracker = createFederatedAuthRedirectTracker();
+        const subscriber = vi.fn();
+        tracker.subscribe(subscriber);
+
+        tracker.handleAuthEvent("signInWithRedirect_failure", {
+            error: new Error(
+                "PreSignUp failed with error disposable email addresses are not accepted. ",
+            ),
+        });
+
+        expect(subscriber).toHaveBeenCalledWith({
+            status: "failure",
+            refusal: "disposableEmail",
+        });
+    });
+
     it("reports no reason when the failure carries no error", () => {
         const tracker = createFederatedAuthRedirectTracker();
         const subscriber = vi.fn();

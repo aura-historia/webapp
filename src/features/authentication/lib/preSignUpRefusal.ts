@@ -7,13 +7,21 @@
  * - `domainNotPunycode`: an international domain was not converted to punycode. A native
  *   sign-up converts it in `normalizeEmail`, so only a federated sign-in whose provider
  *   reports the Unicode form still meets it.
+ * - `disposableEmail`: the domain, or a parent domain, is on the backend's list of disposable
+ *   email providers (aura-historia/backend#3360). The list is the backend's alone and refreshed
+ *   there, so the webapp never checks the domain itself.
  */
-export type PreSignUpRefusal = "localPartNotAscii" | "invalid" | "domainNotPunycode";
+export type PreSignUpRefusal =
+    | "localPartNotAscii"
+    | "invalid"
+    | "domainNotPunycode"
+    | "disposableEmail";
 
 const REFUSAL_MESSAGES: ReadonlyArray<readonly [string, PreSignUpRefusal]> = [
     ["email address must use only ascii characters before the @", "localPartNotAscii"],
     ["email address is invalid", "invalid"],
     ["email address domain must be in punycode form", "domainNotPunycode"],
+    ["disposable email addresses are not accepted", "disposableEmail"],
 ];
 
 /**
@@ -36,10 +44,13 @@ export function getPreSignUpRefusal(message: string | undefined): PreSignUpRefus
 }
 
 /** A refusal the user resolves by using another address, which the UI explains. */
-export type AddressRefusal = Extract<PreSignUpRefusal, "localPartNotAscii" | "invalid">;
+export type AddressRefusal = Extract<
+    PreSignUpRefusal,
+    "localPartNotAscii" | "invalid" | "disposableEmail"
+>;
 
 export function isAddressRefusal(value: unknown): value is AddressRefusal {
-    return value === "localPartNotAscii" || value === "invalid";
+    return value === "localPartNotAscii" || value === "invalid" || value === "disposableEmail";
 }
 
 /** Whether a native Cognito call failed because the trigger refused the address itself. */

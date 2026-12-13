@@ -70,7 +70,13 @@ admin workflows in [admin workflows](admin-workflows.md).
     (`formatEmailForDisplay`); the sign-up refusals that came with it (non-ASCII before the `@`, a
     domain not in punycode, an unlinked Google sign-in) were adopted by
     [#1485](https://github.com/aura-historia/webapp/issues/1485) (`normalizeEmail`,
-    `preSignUpRefusal`).
+    `preSignUpRefusal`). The refusal of a disposable email domain
+    ([backend#3360](https://github.com/aura-historia/backend/issues/3360)) is adopted by
+    [#1525](https://github.com/aura-historia/webapp/issues/1525): `preSignUpRefusal` reads
+    `disposable email addresses are not accepted` as an address refusal, so native sign-up shows
+    `auth.errors.emailDisposable` on the email field and a federated sign-in returns to the
+    sign-up step with `refused=disposableEmail` (`auth.federated.emailDisposable`). The form does
+    not check the domain itself: the backend's list is the authority and is refreshed monthly.
   - **Provider slug `in` reserved**
     ([backend#3337](https://github.com/aura-historia/backend/issues/3337)): descriptions only; no
     provider can take the slug of the directory's `/providers/in/` routes.
