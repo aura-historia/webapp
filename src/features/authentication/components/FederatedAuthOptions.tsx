@@ -21,6 +21,7 @@ import {
 const REFUSAL_KEYS = {
     localPartNotAscii: "auth.federated.emailLocalPartNotAscii",
     invalid: "auth.federated.emailInvalid",
+    disposableEmail: "auth.federated.emailDisposable",
 } as const satisfies Record<AddressRefusal, string>;
 
 type FederatedAuthOptionsProps = {

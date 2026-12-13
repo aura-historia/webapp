@@ -16,6 +16,10 @@ describe("getPreSignUpRefusal", () => {
             "PreSignUp failed with error email address domain must be in punycode form. ",
             "domainNotPunycode",
         ],
+        [
+            "PreSignUp failed with error Disposable email addresses are not accepted.",
+            "disposableEmail",
+        ],
     ] as const)("reads %j", (message, refusal) => {
         expect(getPreSignUpRefusal(message)).toBe(refusal);
     });
@@ -31,6 +35,7 @@ describe("isAddressRefusal", () => {
     it("accepts only the refusals the user resolves with another address", () => {
         expect(isAddressRefusal("localPartNotAscii")).toBe(true);
         expect(isAddressRefusal("invalid")).toBe(true);
+        expect(isAddressRefusal("disposableEmail")).toBe(true);
         expect(isAddressRefusal("domainNotPunycode")).toBe(false);
         expect(isAddressRefusal(undefined)).toBe(false);
         expect(isAddressRefusal("toString")).toBe(false);
@@ -48,6 +53,16 @@ describe("isAddressRefusalError", () => {
         expect(
             isAddressRefusalError(
                 lambdaError("PreSignUp failed with error email address is invalid."),
+            ),
+        ).toBe(true);
+    });
+
+    it("recognises a disposable address refused by Cognito", () => {
+        expect(
+            isAddressRefusalError(
+                lambdaError(
+                    "PreSignUp failed with error disposable email addresses are not accepted.",
+                ),
             ),
         ).toBe(true);
     });

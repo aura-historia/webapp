@@ -185,6 +185,18 @@ describe("FederatedAuthOptions", () => {
         );
     });
 
+    it("explains a disposable address from the sign-in provider", async () => {
+        await act(async () => {
+            renderWithRouter(<FederatedAuthOptions intent="sign-up" locale="de" />, {
+                initialEntries: ["/de/test?refused=disposableEmail"],
+            });
+        });
+
+        expect(await screen.findByRole("alert")).toHaveTextContent(
+            "Die von Ihrem Anmeldedienst übermittelte E-Mail-Adresse ist eine Wegwerf-Adresse und kann nicht verwendet werden.",
+        );
+    });
+
     it("ignores a refusal it does not know", async () => {
         await act(async () => {
             renderWithRouter(<FederatedAuthOptions intent="sign-up" locale="de" />, {
