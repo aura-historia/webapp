@@ -69,15 +69,22 @@ export function useWatchToggle(product: ProductListingDetail) {
 export function ProviderLink({
     product,
     className,
+    labelClassName,
 }: {
     readonly product: ProductListingDetail;
     readonly className: string;
+    /** Hides the label visually where the link is an icon button; it stays its accessible name. */
+    readonly labelClassName?: string;
 }) {
     const { t } = useTranslation();
     const href = product.viewLink?.url.href ?? product.url?.href;
     const content: ReactNode = (
         <>
-            {t("product.toMerchant")}
+            {labelClassName ? (
+                <span className={labelClassName}>{t("product.toMerchant")}</span>
+            ) : (
+                t("product.toMerchant")
+            )}
             <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.8} />
         </>
     );
@@ -101,7 +108,11 @@ export function ProviderLink({
     );
 }
 
-/** The phone and tablet bar that keeps the price and both actions in reach while scrolling. */
+/**
+ * The phone and tablet bar that keeps the price and both actions in reach while scrolling. On phones
+ * Visit provider is an icon button the size of the watchlist button, so the price keeps the row's
+ * width; from a 36rem bar (tablets) it shows its label (#1519).
+ */
 export function ProductActionBar({ product }: { readonly product: ProductListingDetail }) {
     const price = usePriceDisplay(product);
     const watch = useWatchToggle(product);
@@ -109,7 +120,7 @@ export function ProductActionBar({ product }: { readonly product: ProductListing
     return (
         <div
             data-sticky-action-bar
-            className="sticky bottom-0 z-30 flex items-center gap-3 bg-surface-bar px-5 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] shadow-[inset_0_1px_0_var(--color-line-subtle)] lg:hidden"
+            className="@container sticky bottom-0 z-30 flex items-center gap-3 bg-surface-bar px-5 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] shadow-[inset_0_1px_0_var(--color-line-subtle)] lg:hidden"
         >
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 {/* A range is too long to truncate; it steps down a size and may wrap after its dash. */}
@@ -148,7 +159,11 @@ export function ProductActionBar({ product }: { readonly product: ProductListing
             </button>
             <ProviderLink
                 product={product}
-                className={buttonVariants({ variant: "primary", size: "lg" })}
+                className={cn(
+                    buttonVariants({ variant: "primary", size: "lg" }),
+                    "w-12 shrink-0 px-0 @min-[36rem]:w-auto @min-[36rem]:px-6",
+                )}
+                labelClassName="sr-only @min-[36rem]:not-sr-only"
             />
         </div>
     );
