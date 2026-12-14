@@ -38,12 +38,14 @@ const TYPE_STYLES = [
 const RADII = ["thumb", "field", "panel", "figure", "card", "pill"];
 const SHADOWS = ["search", "menu", "selected", "ring", "field"];
 
-const twMerge = extendTailwindMerge({
+const twMerge = extendTailwindMerge<"text-box">({
     extend: {
         classGroups: {
             "font-size": [{ text: TYPE_STYLES }],
             rounded: [{ rounded: RADII }],
             shadow: [{ shadow: SHADOWS }],
+            // Its own group, or `text-box-cap` reads as a text colour and a later `text-*` drops it.
+            "text-box": ["text-box-cap"],
         },
     },
 });
