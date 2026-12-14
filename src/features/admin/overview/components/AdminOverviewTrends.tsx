@@ -188,7 +188,8 @@ export function AdminOverviewTrends({
                                                 strokeWidth={1.8}
                                             />
                                         </span>
-                                        <span className="font-serif text-title-md tabular-nums lining-nums md:text-stat">
+                                        {/* Four narrow tiles beside the nav: a signed seven-digit change fits from phones up. */}
+                                        <span className="font-serif text-question tabular-nums lining-nums xl:text-title-lg">
                                             {value}
                                         </span>
                                         <span aria-hidden="true" className="relative block">
