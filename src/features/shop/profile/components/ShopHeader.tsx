@@ -10,16 +10,12 @@ import { outboundLinkRel } from "@/lib/ui/outboundLinkRel.ts";
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import { useLocationPlaces } from "@/features/geography/api/locationPlaceQueries.ts";
+import { ProviderLogo } from "@/features/provider-directory/components/ProviderLogo.tsx";
 import { ShopLocationLine } from "@/features/shop/profile/components/ShopLocationLine.tsx";
 
 type ShopHeaderProps = {
     readonly shop: PublicListingSource;
 };
-
-/** First letter of the name, shown on the image ground when the provider has no image. */
-function initialOf(name: string): string {
-    return Array.from(name.trim())[0]?.toUpperCase() ?? "";
-}
 
 /**
  * Provider header: image tile, eyebrow, name, operator, the location line (#1382), buying note, the
@@ -40,22 +36,12 @@ export function ShopHeader({ shop }: ShopHeaderProps) {
     return (
         <header className="grid grid-cols-[88px_minmax(0,1fr)] gap-4 border-b border-line-subtle pb-6 md:grid-cols-[184px_minmax(0,1fr)_auto] md:grid-rows-[1fr_auto_auto_auto] md:gap-x-12 md:pb-9">
             <div className="col-start-1 row-start-1 flex size-22 items-center justify-center overflow-hidden rounded-panel bg-image-ground shadow-ring md:row-span-4 md:size-46 md:self-end md:rounded-figure">
-                {shop.image ? (
-                    <img
-                        src={shop.image}
-                        alt=""
-                        className="size-full object-contain"
-                        loading="eager"
-                    />
-                ) : (
-                    <span
-                        aria-hidden="true"
-                        data-testid="shop-header-initial"
-                        className="font-serif text-title-lg text-ink-muted md:text-display-figure"
-                    >
-                        {initialOf(shop.name)}
-                    </span>
-                )}
+                <ProviderLogo
+                    src={shop.image}
+                    name={shop.name}
+                    loading="eager"
+                    initialClassName="text-title-lg md:text-display-figure"
+                />
             </div>
 
             <div className="col-start-2 row-start-1 flex flex-wrap items-center gap-x-3 gap-y-2 self-center md:self-end">
