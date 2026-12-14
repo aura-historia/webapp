@@ -69,6 +69,7 @@ function HeroBackdrop() {
  * The landing hero on the ink ground: headline, lead, the global search and the stat line, with
  * the catalogue wall behind them (Redesign: "Landing · Hero — catalogue wall"). The header sits
  * over it (the page tucks the hero under the header bar), so the copy clears the header first.
+ * The hero fills at least the viewport, so the next section starts below the fold.
  *
  * The wall is client-only: the prerendered hero is the copy on today's backdrop, with room kept
  * for the phone row. Once the first example's images have loaded, the wall fades in and the search
@@ -111,7 +112,7 @@ export default function HeroSection() {
             id={LANDING_PAGE_FRAGMENTS.hero}
             aria-labelledby="hero-title"
             data-theme="dark"
-            className="relative overflow-hidden bg-surface text-ink"
+            className="relative min-h-dvh overflow-hidden bg-surface text-ink"
         >
             {wideWall ? (
                 <>

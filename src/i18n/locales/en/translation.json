@@ -1476,9 +1476,7 @@
         "liveObjects_one": "Live object",
         "liveObjects_other": "Live objects",
         "countries_one": "Country",
-        "countries_other": "Countries",
-        "newObjects_one": "Added in the past 7 days",
-        "newObjects_other": "Added in the past 7 days"
+        "countries_other": "Countries"
       },
       "wall": {
         "queries": ["virgin mary oil painting", "Louis XV commode", "Meissen figurine"],

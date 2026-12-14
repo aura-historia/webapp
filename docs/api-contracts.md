@@ -1027,8 +1027,8 @@ To sync a backend revision:
   anonymous response stays edge-cacheable. Invalid or missing counts, including a missing
   `sourcesIndexedByType`, fail the query and the line is left out. The line shows
   `sourcesIndexedByType` (dealers, auction houses, auction platforms, marketplaces),
-  `liveObjects`, `newObjectsLast7Days` and `countries`, leaving out any count at zero; `asOf`,
-  `sourcesIndexed` and `languages` are mapped but not shown.
+  `liveObjects` and `countries`, leaving out any count at zero; `asOf`, `sourcesIndexed`, `languages` and
+  `newObjectsLast7Days` are mapped but not shown.
 - The hero's catalogue wall reads `simpleSearchProductListings` and
   `getPublicListingSourceCoverage` on the Worker (`getHeroShowcase` in
   `src/features/landing/server`), anonymously (`security: []`), with an explicit `baseUrl` and an

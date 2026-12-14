@@ -1476,9 +1476,7 @@
         "liveObjects_one": "Aktives Objekt",
         "liveObjects_other": "Aktive Objekte",
         "countries_one": "Land",
-        "countries_other": "Länder",
-        "newObjects_one": "In den letzten 7 Tagen hinzugefügt",
-        "newObjects_other": "In den letzten 7 Tagen hinzugefügt"
+        "countries_other": "Länder"
       },
       "wall": {
         "queries": ["Madonna Ölgemälde", "Louis XV Kommode", "Meissen Figur"],

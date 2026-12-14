@@ -1,4 +1,4 @@
-import { act, screen } from "@testing-library/react";
+import { act } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithRouter } from "@/test/utils.tsx";
 import { HeroStats } from "../HeroStats.tsx";
@@ -44,7 +44,7 @@ describe("HeroStats", () => {
         mockUsePublicOverview.mockReset();
     });
 
-    it("lists sources by type, the reach and the weekly growth, exactly and in the page language", async () => {
+    it("lists sources by type and the reach, exactly and in the page language", async () => {
         mockUsePublicOverview.mockReturnValue({ data: overview, isPending: false });
         const container = await renderStats();
 
@@ -54,18 +54,16 @@ describe("HeroStats", () => {
             "6 Auktionsplattformen",
             "12 Marktplätze",
             "182.450 Aktive Objekte",
-            "3.120 In den letzten 7 Tagen hinzugefügt",
             "18 Länder",
         ]);
     });
 
-    it("links the weekly figure to the newest listings in search", async () => {
+    it("leaves out the objects added in the past seven days", async () => {
         mockUsePublicOverview.mockReturnValue({ data: overview, isPending: false });
-        await renderStats();
+        const container = await renderStats();
 
-        expect(
-            screen.getByRole("link", { name: "3.120 In den letzten 7 Tagen hinzugefügt" }),
-        ).toHaveAttribute("href", "/de/search?sortField=CREATION_DATE&sortOrder=DESC");
+        expect(container.textContent).not.toContain("3.120");
+        expect(container.querySelector("a")).not.toBeInTheDocument();
     });
 
     it("uses the singular label for a figure of one", async () => {
@@ -88,7 +86,6 @@ describe("HeroStats", () => {
                     marketplaces: 0,
                     auctionPlatforms: 0,
                 },
-                newObjectsLast7Days: 0,
             },
             isPending: false,
         });
@@ -102,15 +99,14 @@ describe("HeroStats", () => {
         expect(container.querySelectorAll("li[aria-hidden]")).toHaveLength(2);
     });
 
-    it("shortens live and weekly objects from a million", async () => {
+    it("shortens live objects from a million", async () => {
         mockUsePublicOverview.mockReturnValue({
-            data: { ...overview, liveObjects: 1_800_000, newObjectsLast7Days: 1_044_298 },
+            data: { ...overview, liveObjects: 1_800_000 },
             isPending: false,
         });
         const container = await renderStats();
 
         expect(statTexts(container)).toContain("1,8 Mio. Aktive Objekte");
-        expect(statTexts(container)).toContain("1 Mio. In den letzten 7 Tagen hinzugefügt");
     });
 
     it("holds the line's room while the counts load", async () => {
@@ -133,7 +129,6 @@ describe("HeroStats", () => {
                 },
                 liveObjects: 0,
                 countries: 0,
-                newObjectsLast7Days: 0,
             },
             isPending: false,
         });

@@ -1476,9 +1476,7 @@
         "liveObjects_one": "Oggetto attivo",
         "liveObjects_other": "Oggetti attivi",
         "countries_one": "Paese",
-        "countries_other": "Paesi",
-        "newObjects_one": "Aggiunto negli ultimi 7 giorni",
-        "newObjects_other": "Aggiunti negli ultimi 7 giorni"
+        "countries_other": "Paesi"
       },
       "wall": {
         "queries": ["Madonna olio su tela", "comò Luigi XV", "figura Meissen"],

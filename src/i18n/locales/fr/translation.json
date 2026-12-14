@@ -1476,9 +1476,7 @@
         "liveObjects_one": "Objet actif",
         "liveObjects_other": "Objets actifs",
         "countries_one": "Pays",
-        "countries_other": "Pays",
-        "newObjects_one": "Ajouté ces 7 derniers jours",
-        "newObjects_other": "Ajoutés ces 7 derniers jours"
+        "countries_other": "Pays"
       },
       "wall": {
         "queries": ["Vierge huile sur toile", "commode Louis XV", "figurine Meissen"],
