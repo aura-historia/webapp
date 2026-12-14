@@ -20,14 +20,21 @@ import Chart from "react-apexcharts";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const HEADING_ID = "product-price-history-title";
+const FALLBACK_TAG_SIZE = "10px";
+
 /**
  * ApexCharts draws its axis labels as SVG text and needs a concrete size, so the labels read the
- * `tag` type style from the stylesheet. The chart renders on the client only.
+ * `tag` type style (a rem token) from the stylesheet and pass it on in pixels. ApexCharts cannot
+ * place labels sized as the minified stylesheet writes the token (`.625rem`, no leading zero): every
+ * y-axis label lands at the top of the chart. The chart renders on the client only.
  */
 function tagTypeSize(): string {
-    if (typeof document === "undefined") return "0.625rem";
-    const size = getComputedStyle(document.documentElement).getPropertyValue("--text-tag").trim();
-    return size || "0.625rem";
+    if (typeof document === "undefined") return FALLBACK_TAG_SIZE;
+    const root = getComputedStyle(document.documentElement);
+    const rem = Number.parseFloat(root.getPropertyValue("--text-tag"));
+    const rootSize = Number.parseFloat(root.fontSize);
+    if (!(rem > 0) || !(rootSize > 0)) return FALLBACK_TAG_SIZE;
+    return `${rem * rootSize}px`;
 }
 
 const AXIS_FONT = {

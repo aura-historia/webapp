@@ -131,6 +131,34 @@ describe("ProductPriceChart", () => {
         ]);
     });
 
+    it("sizes axis labels in pixels from the minified tag token", () => {
+        // The production stylesheet writes the token without a leading zero, which ApexCharts
+        // cannot place (#1523).
+        const root = document.documentElement;
+        root.style.setProperty("--text-tag", ".625rem");
+        root.style.fontSize = "16px";
+        try {
+            render(
+                <ProductPriceChart
+                    history={[
+                        discovery("1", "2026-01-01T00:00:00Z", {
+                            type: "MONETARY",
+                            amount: 8999,
+                            currency: "EUR",
+                        }),
+                    ]}
+                />,
+            );
+            const yaxis = lastOptions?.yaxis;
+            const yLabels = (Array.isArray(yaxis) ? yaxis[0] : yaxis)?.labels;
+            expect(lastOptions?.xaxis?.labels?.style?.fontSize).toBe("10px");
+            expect(yLabels?.style?.fontSize).toBe("10px");
+        } finally {
+            root.style.removeProperty("--text-tag");
+            root.style.removeProperty("font-size");
+        }
+    });
+
     it("uses separate source-currency histories and lets the user select one", async () => {
         const user = userEvent.setup();
         render(
