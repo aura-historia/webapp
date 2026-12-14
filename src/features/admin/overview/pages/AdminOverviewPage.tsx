@@ -142,7 +142,9 @@ function TotalTile({
                         strokeWidth={1.8}
                     />
                 </span>
-                <span className="font-serif text-title-md tabular-nums lining-nums md:text-stat lg:text-display-section">
+                {/* Sized to fit nine digits in the narrowest tile: two columns on phones, three beside
+                    the nav at 1024px. */}
+                <span className="font-serif text-question tabular-nums lining-nums md:text-title-md xl:text-title-lg">
                     {format(total.value)}
                 </span>
                 <span className="flex min-h-5 items-center gap-2 text-meta text-ink-secondary">
