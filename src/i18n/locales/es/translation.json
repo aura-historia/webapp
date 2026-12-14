@@ -931,7 +931,7 @@
     "unknownPrice": "Precio desconocido",
     "untitled": "Lote sin título",
     "saleObservationPrice": "Precio de venta observado",
-    "toMerchant": "Ir al proveedor",
+    "toMerchant": "Al proveedor",
     "noImage": "No hay imagen disponible",
     "imageLoadError": "No se pudo cargar la imagen",
     "prohibitedImage": "Imagen oculta por restricciones de contenido",
@@ -4501,7 +4501,7 @@
         "onPlatformBidding": {
           "criterion": "Pujas en la plataforma",
           "competitor": "Los coleccionistas se registran para pujar y cada casa de subastas aprueba su participación. Se puja en Invaluable en subastas en directo y con cierre programado; las subastas en directo se desarrollan en una consola de pujas con traducción de idiomas y conversión de divisas. Cada casa de subastas fija sus métodos de pago.",
-          "auraHistoria": "No organiza subastas ni recibe pujas. “Ir al proveedor” abre el anuncio en la página del propio proveedor.",
+          "auraHistoria": "No organiza subastas ni recibe pujas. “Al proveedor” abre el anuncio en la página del propio proveedor.",
           "verdict": "Invaluable para pujar"
         },
         "auctionHouseReach": {
@@ -4573,7 +4573,7 @@
     },
     "together": {
       "title": "Encuentra los objetos aquí y puja donde se ofrecen",
-      "paragraph1": "Cada uno hace un trabajo distinto. Aura Historia muestra qué se ofrece y dónde. En la página de un anuncio, “Ir al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva.",
+      "paragraph1": "Cada uno hace un trabajo distinto. Aura Historia muestra qué se ofrece y dónde. En la página de un anuncio, “Al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva.",
       "paragraph2": "Aura Historia no organiza subastas ni recibe pujas, así que registrarse, pujar o comprar se hace con el proveedor. Para pujar en Invaluable, regístrate y puja allí, en su plataforma. Aura Historia no está vinculada a Invaluable."
     },
     "faq": {
@@ -4589,7 +4589,7 @@
         },
         "bid": {
           "question": "¿Puedo pujar a través de Aura Historia?",
-          "answer": "No. Aura Historia no organiza subastas ni recibe pujas. En la página de un anuncio, “Ir al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva, y allí se hace el registro, la puja o la compra."
+          "answer": "No. Aura Historia no organiza subastas ni recibe pujas. En la página de un anuncio, “Al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva, y allí se hace el registro, la puja o la compra."
         },
         "dealersAndFixedPrice": {
           "question": "¿Qué servicio es mejor para los comerciantes y para el arte y las antigüedades a precio fijo?",
@@ -4726,7 +4726,7 @@
         "auctions": {
           "criterion": "Subastas",
           "competitor": "Tiene una función de subastas: sus vendedores pueden publicar un artículo en subasta y los compradores pujan en 1stDibs, según sus condiciones de subasta.",
-          "auraHistoria": "No organiza subastas ni recibe pujas. Muestra anuncios de casas de subastas junto a los de comerciantes y marketplaces; “Ir al proveedor” abre el anuncio en la página del propio proveedor.",
+          "auraHistoria": "No organiza subastas ni recibe pujas. Muestra anuncios de casas de subastas junto a los de comerciantes y marketplaces; “Al proveedor” abre el anuncio en la página del propio proveedor.",
           "verdict": "Funciones distintas"
         },
         "monitoring": {
@@ -4900,7 +4900,7 @@
         "liveBidding": {
           "criterion": "Pujas en directo y con cierre programado",
           "competitor": "Quienes se registran pujan en LiveAuctioneers en subastas en directo y con cierre programado, en la web y en sus aplicaciones, que además avisan cuando los lotes guardados están a punto de subastarse. The Saleroom y Lot-tissimo también ofrecen subastas en directo y con cierre programado.",
-          "auraHistoria": "No organiza subastas ni recibe pujas. “Ir al proveedor” abre el anuncio en la página del propio proveedor.",
+          "auraHistoria": "No organiza subastas ni recibe pujas. “Al proveedor” abre el anuncio en la página del propio proveedor.",
           "verdict": "LiveAuctioneers para pujar"
         },
         "bidderAudience": {
@@ -4966,7 +4966,7 @@
     },
     "together": {
       "title": "Encuentra los objetos aquí y puja donde se ofrecen",
-      "paragraph1": "Cada uno hace un trabajo distinto. Aura Historia muestra qué se ofrece y dónde. En la página de un anuncio, “Ir al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva.",
+      "paragraph1": "Cada uno hace un trabajo distinto. Aura Historia muestra qué se ofrece y dónde. En la página de un anuncio, “Al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva.",
       "paragraph2": "Aura Historia no organiza subastas ni recibe pujas, así que registrarse, pujar o comprar se hace con el proveedor. Para pujar en LiveAuctioneers, The Saleroom o Lot-tissimo, regístrate y puja allí, en sus plataformas. Aura Historia no está vinculada a LiveAuctioneers, The Saleroom ni Lot-tissimo."
     },
     "faq": {
@@ -4986,7 +4986,7 @@
         },
         "bid": {
           "question": "¿Puedo pujar a través de Aura Historia?",
-          "answer": "No. Aura Historia no organiza subastas ni recibe pujas. En la página de un anuncio, “Ir al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva, y allí se hace el registro, la puja o la compra. Para pujar en LiveAuctioneers, The Saleroom o Lot-tissimo, usa sus plataformas."
+          "answer": "No. Aura Historia no organiza subastas ni recibe pujas. En la página de un anuncio, “Al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva, y allí se hace el registro, la puja o la compra. Para pujar en LiveAuctioneers, The Saleroom o Lot-tissimo, usa sus plataformas."
         },
         "related": {
           "question": "¿Están relacionadas LiveAuctioneers, The Saleroom y Lot-tissimo?",
@@ -5161,7 +5161,7 @@
     },
     "together": {
       "title": "Encuentra los objetos aquí y puja donde se ofrecen",
-      "paragraph1": "Cada uno hace un trabajo distinto. Aura Historia muestra qué se ofrece y dónde. En la página de un anuncio, “Ir al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva.",
+      "paragraph1": "Cada uno hace un trabajo distinto. Aura Historia muestra qué se ofrece y dónde. En la página de un anuncio, “Al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva.",
       "paragraph2": "Aura Historia no organiza subastas ni recibe pujas, así que registrarse, pujar o comprar se hace con el proveedor. Para pujar en Catawiki, regístrate y puja allí, en su marketplace. Aura Historia no está vinculada a Catawiki."
     },
     "faq": {
@@ -5177,7 +5177,7 @@
         },
         "bid": {
           "question": "¿Puedo pujar a través de Aura Historia?",
-          "answer": "No. Aura Historia no organiza subastas ni recibe pujas. En la página de un anuncio, “Ir al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva, y allí se hace el registro, la puja o la compra. Para pujar en Catawiki, usa Catawiki."
+          "answer": "No. Aura Historia no organiza subastas ni recibe pujas. En la página de un anuncio, “Al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva, y allí se hace el registro, la puja o la compra. Para pujar en Catawiki, usa Catawiki."
         },
         "dealerStock": {
           "question": "¿Cuál es mejor para el stock de comerciantes y el arte y las antigüedades a precio fijo?",
@@ -5350,7 +5350,7 @@
     },
     "together": {
       "title": "Usar eBay y Aura Historia juntos",
-      "paragraph1": "Cada uno hace un trabajo distinto. eBay es un marketplace de muchas categorías, y las compras se hacen en eBay. Aura Historia muestra qué ofrecen comerciantes, casas de subastas y marketplaces en arte, antigüedades y objetos de diseño. En la página de un anuncio, “Ir al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva.",
+      "paragraph1": "Cada uno hace un trabajo distinto. eBay es un marketplace de muchas categorías, y las compras se hacen en eBay. Aura Historia muestra qué ofrecen comerciantes, casas de subastas y marketplaces en arte, antigüedades y objetos de diseño. En la página de un anuncio, “Al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva.",
       "paragraph2": "Aura Historia no vende objetos, así que la compra se hace con el proveedor. Para comprar en eBay, usa eBay. Aura Historia no está vinculada a eBay."
     },
     "faq": {
@@ -5538,7 +5538,7 @@
     },
     "together": {
       "title": "Usar Vinted y Aura Historia juntos",
-      "paragraph1": "Cada uno hace un trabajo distinto. Vinted es un marketplace donde los miembros compran y venden artículos de segunda mano, y las compras y ventas se hacen en Vinted. Aura Historia muestra qué ofrecen comerciantes, casas de subastas y marketplaces en arte, antigüedades y objetos de diseño. En la página de un anuncio, “Ir al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva.",
+      "paragraph1": "Cada uno hace un trabajo distinto. Vinted es un marketplace donde los miembros compran y venden artículos de segunda mano, y las compras y ventas se hacen en Vinted. Aura Historia muestra qué ofrecen comerciantes, casas de subastas y marketplaces en arte, antigüedades y objetos de diseño. En la página de un anuncio, “Al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva.",
       "paragraph2": "Aura Historia no vende objetos, así que la compra se hace con el proveedor. Para comprar o vender en Vinted, usa Vinted. Aura Historia no está vinculada a Vinted."
     },
     "faq": {
@@ -5727,7 +5727,7 @@
     },
     "together": {
       "title": "Usar a la vez una base de datos de precios y Aura Historia",
-      "paragraph1": "Usa una base de datos de precios para saber cuánto alcanzó un objeto. Usa Aura Historia para ver dónde se ofrecen ahora objetos comparables y cómo cambian. En la página de un anuncio, “Ir al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva.",
+      "paragraph1": "Usa una base de datos de precios para saber cuánto alcanzó un objeto. Usa Aura Historia para ver dónde se ofrecen ahora objetos comparables y cómo cambian. En la página de un anuncio, “Al proveedor” abre el anuncio en la página del propio proveedor, en una pestaña nueva.",
       "paragraph2": "Aura Historia no ofrece valoraciones. Para una valoración, consulta a un tasador. Aura Historia no está vinculada a Artnet, WorthPoint, MutualArt ni Artprice."
     },
     "faq": {

@@ -828,7 +828,7 @@ describe.each(Object.entries(LOCALES))("Vinted comparison copy in %s", (lng, loc
         }
     });
 
-    it("names the listing page's own 'Go to provider' label where it says what happens next", () => {
+    it("names the listing page's own 'Visit provider' label where it says what happens next", () => {
         expect(page.together.paragraph1).toContain(locale.product.toMerchant);
     });
 

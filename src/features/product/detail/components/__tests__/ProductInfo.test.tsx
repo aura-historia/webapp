@@ -172,7 +172,7 @@ describe("ProductInfo", () => {
 
     it("uses the referral URL with a nofollow relationship", () => {
         renderWithQueryClient(<ProductInfo product={product} />);
-        const link = screen.getByRole("link", { name: /Zur Seite des Anbieters/ });
+        const link = screen.getByRole("link", { name: /Zum Anbieter/ });
         expect(link).toHaveAttribute("href", product.viewLink?.url.href);
         expect(link).toHaveAttribute("rel", "nofollow noopener noreferrer");
     });
@@ -183,24 +183,22 @@ describe("ProductInfo", () => {
                 product={{ ...product, viewLink: { url: affiliateUrl, affiliate: true } }}
             />,
         );
-        for (const link of screen.getAllByRole("link", { name: /Zur Seite des Anbieters/ })) {
+        for (const link of screen.getAllByRole("link", { name: /Zum Anbieter/ })) {
             expect(link).toHaveAttribute("href", affiliateUrl.href);
             expect(link).toHaveAttribute("rel", "sponsored nofollow noopener noreferrer");
         }
     });
     it("falls back to the source URL", () => {
         renderWithQueryClient(<ProductInfo product={{ ...product, viewLink: undefined }} />);
-        expect(screen.getAllByRole("link", { name: /Zur Seite des Anbieters/ })[0]).toHaveAttribute(
+        expect(screen.getAllByRole("link", { name: /Zum Anbieter/ })[0]).toHaveAttribute(
             "href",
             product.url?.href,
         );
     });
     it("disables the merchant action for a withdrawn listing", () => {
         renderWithQueryClient(<ProductInfo product={{ ...product, lifecycle: "WITHDRAWN" }} />);
-        expect(
-            screen.queryByRole("link", { name: /Zur Seite des Anbieters/ }),
-        ).not.toBeInTheDocument();
-        for (const action of screen.getAllByText("Zur Seite des Anbieters")) {
+        expect(screen.queryByRole("link", { name: /Zum Anbieter/ })).not.toBeInTheDocument();
+        for (const action of screen.getAllByText("Zum Anbieter")) {
             expect(action.closest("[aria-disabled]")).toHaveAttribute("aria-disabled", "true");
         }
         expect(
@@ -249,9 +247,7 @@ describe("ProductInfo", () => {
         renderWithQueryClient(
             <ProductInfo product={{ ...product, url: undefined, viewLink: undefined }} />,
         );
-        expect(
-            screen.queryByRole("link", { name: /Zur Seite des Anbieters/ }),
-        ).not.toBeInTheDocument();
+        expect(screen.queryByRole("link", { name: /Zum Anbieter/ })).not.toBeInTheDocument();
     });
     it("renders on-request prices", () => {
         renderWithQueryClient(

@@ -931,7 +931,7 @@
     "unknownPrice": "Prezzo sconosciuto",
     "untitled": "Lotto senza titolo",
     "saleObservationPrice": "Prezzo di vendita osservato",
-    "toMerchant": "Vai al fornitore",
+    "toMerchant": "Al fornitore",
     "noImage": "Nessuna immagine disponibile",
     "imageLoadError": "Impossibile caricare l'immagine",
     "prohibitedImage": "Immagine nascosta per restrizioni sui contenuti",
@@ -4501,7 +4501,7 @@
         "onPlatformBidding": {
           "criterion": "Offerte sulla piattaforma",
           "competitor": "I collezionisti si registrano per fare offerte e ogni casa d’asta approva la partecipazione. Si fanno offerte su Invaluable in aste dal vivo e a tempo; le aste dal vivo si svolgono in una console per le offerte con traduzione delle lingue e conversione delle valute. Ogni casa d’asta stabilisce i propri metodi di pagamento.",
-          "auraHistoria": "Non organizza aste e non accetta offerte. “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso.",
+          "auraHistoria": "Non organizza aste e non accetta offerte. “Al fornitore” apre l’annuncio sulla pagina del fornitore stesso.",
           "verdict": "Invaluable per le offerte"
         },
         "auctionHouseReach": {
@@ -4573,7 +4573,7 @@
     },
     "together": {
       "title": "Trova gli oggetti qui e fai offerte dove vengono proposti",
-      "paragraph1": "I due servizi hanno compiti diversi. Aura Historia mostra che cosa viene offerto e dove. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
+      "paragraph1": "I due servizi hanno compiti diversi. Aura Historia mostra che cosa viene offerto e dove. Nella pagina di un annuncio, “Al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
       "paragraph2": "Aura Historia non organizza aste e non accetta offerte, quindi registrarsi, fare un’offerta o acquistare avviene presso il fornitore. Per fare offerte su Invaluable, registrati e fai l’offerta lì, sulla sua piattaforma. Aura Historia non è affiliata a Invaluable."
     },
     "faq": {
@@ -4589,7 +4589,7 @@
         },
         "bid": {
           "question": "Posso fare offerte tramite Aura Historia?",
-          "answer": "No. Aura Historia non organizza aste e non accetta offerte. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda; lì si fa la registrazione, l’offerta o l’acquisto."
+          "answer": "No. Aura Historia non organizza aste e non accetta offerte. Nella pagina di un annuncio, “Al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda; lì si fa la registrazione, l’offerta o l’acquisto."
         },
         "dealersAndFixedPrice": {
           "question": "Quale servizio è migliore per i commercianti e per l’arte e l’antiquariato a prezzo fisso?",
@@ -4726,7 +4726,7 @@
         "auctions": {
           "criterion": "Aste",
           "competitor": "Ha una funzione d’asta: i suoi venditori possono mettere un articolo all’asta e gli acquirenti fanno offerte su 1stDibs, secondo le sue condizioni delle aste.",
-          "auraHistoria": "Non organizza aste e non accetta offerte. Mostra gli annunci delle case d’asta accanto a quelli di commercianti e marketplace; “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso.",
+          "auraHistoria": "Non organizza aste e non accetta offerte. Mostra gli annunci delle case d’asta accanto a quelli di commercianti e marketplace; “Al fornitore” apre l’annuncio sulla pagina del fornitore stesso.",
           "verdict": "Ruoli diversi"
         },
         "monitoring": {
@@ -4900,7 +4900,7 @@
         "liveBidding": {
           "criterion": "Offerte dal vivo e a tempo",
           "competitor": "Chi si registra fa offerte su LiveAuctioneers in aste dal vivo e a tempo, sul web e nelle sue app, che avvisano anche quando i lotti salvati stanno per andare in asta. Anche The Saleroom e Lot-tissimo offrono aste dal vivo e a tempo.",
-          "auraHistoria": "Non organizza aste e non accetta offerte. “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso.",
+          "auraHistoria": "Non organizza aste e non accetta offerte. “Al fornitore” apre l’annuncio sulla pagina del fornitore stesso.",
           "verdict": "LiveAuctioneers per le offerte"
         },
         "bidderAudience": {
@@ -4966,7 +4966,7 @@
     },
     "together": {
       "title": "Trova gli oggetti qui e fai offerte dove vengono proposti",
-      "paragraph1": "I due servizi hanno compiti diversi. Aura Historia mostra che cosa viene offerto e dove. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
+      "paragraph1": "I due servizi hanno compiti diversi. Aura Historia mostra che cosa viene offerto e dove. Nella pagina di un annuncio, “Al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
       "paragraph2": "Aura Historia non organizza aste e non accetta offerte, quindi registrarsi, fare un’offerta o acquistare avviene presso il fornitore. Per fare offerte su LiveAuctioneers, The Saleroom o Lot-tissimo, registrati e fai l’offerta lì, sulle loro piattaforme. Aura Historia non è affiliata a LiveAuctioneers, The Saleroom né a Lot-tissimo."
     },
     "faq": {
@@ -4986,7 +4986,7 @@
         },
         "bid": {
           "question": "Posso fare offerte tramite Aura Historia?",
-          "answer": "No. Aura Historia non organizza aste e non accetta offerte. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda; lì si fa la registrazione, l’offerta o l’acquisto. Per fare offerte su LiveAuctioneers, The Saleroom o Lot-tissimo, usa le loro piattaforme."
+          "answer": "No. Aura Historia non organizza aste e non accetta offerte. Nella pagina di un annuncio, “Al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda; lì si fa la registrazione, l’offerta o l’acquisto. Per fare offerte su LiveAuctioneers, The Saleroom o Lot-tissimo, usa le loro piattaforme."
         },
         "related": {
           "question": "LiveAuctioneers, The Saleroom e Lot-tissimo sono collegate?",
@@ -5161,7 +5161,7 @@
     },
     "together": {
       "title": "Trova gli oggetti qui e fai offerte dove vengono proposti",
-      "paragraph1": "I due servizi hanno compiti diversi. Aura Historia mostra che cosa viene offerto e dove. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
+      "paragraph1": "I due servizi hanno compiti diversi. Aura Historia mostra che cosa viene offerto e dove. Nella pagina di un annuncio, “Al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
       "paragraph2": "Aura Historia non organizza aste e non accetta offerte, quindi registrarsi, fare un’offerta o acquistare avviene presso il fornitore. Per fare offerte su Catawiki, registrati e fai l’offerta lì, sul suo marketplace. Aura Historia non è affiliata a Catawiki."
     },
     "faq": {
@@ -5177,7 +5177,7 @@
         },
         "bid": {
           "question": "Posso fare offerte tramite Aura Historia?",
-          "answer": "No. Aura Historia non organizza aste e non accetta offerte. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda, e lì ci si registra, si fa l’offerta o si acquista. Per fare offerte su Catawiki, usa Catawiki."
+          "answer": "No. Aura Historia non organizza aste e non accetta offerte. Nella pagina di un annuncio, “Al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda, e lì ci si registra, si fa l’offerta o si acquista. Per fare offerte su Catawiki, usa Catawiki."
         },
         "dealerStock": {
           "question": "Quale conviene di più per l’offerta dei commercianti e per arte e antiquariato a prezzo fisso?",
@@ -5350,7 +5350,7 @@
     },
     "together": {
       "title": "Usare eBay e Aura Historia insieme",
-      "paragraph1": "I due servizi hanno compiti diversi. eBay è un marketplace di molte categorie, e l’acquisto avviene su eBay. Aura Historia mostra che cosa offrono commercianti, case d’asta e marketplace in arte, antiquariato e oggetti di design. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
+      "paragraph1": "I due servizi hanno compiti diversi. eBay è un marketplace di molte categorie, e l’acquisto avviene su eBay. Aura Historia mostra che cosa offrono commercianti, case d’asta e marketplace in arte, antiquariato e oggetti di design. Nella pagina di un annuncio, “Al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
       "paragraph2": "Aura Historia non vende oggetti, quindi l’acquisto avviene presso il fornitore. Per acquistare su eBay, usa eBay. Aura Historia non è affiliata a eBay."
     },
     "faq": {
@@ -5538,7 +5538,7 @@
     },
     "together": {
       "title": "Usare Vinted e Aura Historia insieme",
-      "paragraph1": "I due servizi hanno compiti diversi. Vinted è un marketplace dove i membri acquistano e vendono articoli usati, e si compra e si vende su Vinted. Aura Historia mostra che cosa offrono commercianti, case d’asta e marketplace in arte, antiquariato e oggetti di design. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
+      "paragraph1": "I due servizi hanno compiti diversi. Vinted è un marketplace dove i membri acquistano e vendono articoli usati, e si compra e si vende su Vinted. Aura Historia mostra che cosa offrono commercianti, case d’asta e marketplace in arte, antiquariato e oggetti di design. Nella pagina di un annuncio, “Al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
       "paragraph2": "Aura Historia non vende oggetti, quindi l’acquisto avviene presso il fornitore. Per acquistare o vendere su Vinted, usa Vinted. Aura Historia non è affiliata a Vinted."
     },
     "faq": {
@@ -5727,7 +5727,7 @@
     },
     "together": {
       "title": "Usare insieme una banca dati dei prezzi e Aura Historia",
-      "paragraph1": "Usa una banca dati dei prezzi per sapere quanto ha ottenuto un oggetto. Usa Aura Historia per vedere dove sono offerti oggi oggetti comparabili e come cambiano. Nella pagina di un annuncio, “Vai al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
+      "paragraph1": "Usa una banca dati dei prezzi per sapere quanto ha ottenuto un oggetto. Usa Aura Historia per vedere dove sono offerti oggi oggetti comparabili e come cambiano. Nella pagina di un annuncio, “Al fornitore” apre l’annuncio sulla pagina del fornitore stesso, in una nuova scheda.",
       "paragraph2": "Aura Historia non fornisce valutazioni. Per una valutazione, rivolgiti a un perito. Aura Historia non è affiliata ad Artnet, WorthPoint, MutualArt né ad Artprice."
     },
     "faq": {

@@ -1082,6 +1082,9 @@ html {
         display: grid;
         grid-row: span 5;
         grid-template-rows: subgrid;
+        /* An `auto` column would grow to its widest unbreakable line (a long status beside the
+           provider link) and push the card past its grid cell (#1520). */
+        grid-template-columns: minmax(0, 1fr);
     }
 
     :where([data-result-card-grid]) > [data-result-card-wrap] {

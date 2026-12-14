@@ -496,7 +496,7 @@ describe.each(Object.entries(LOCALES))("LiveAuctioneers comparison copy in %s", 
         }
     });
 
-    it("names the listing page's own 'Go to provider' label where it says what happens next", () => {
+    it("names the listing page's own 'Visit provider' label where it says what happens next", () => {
         const label = locale.product.toMerchant;
 
         expect(page.together.paragraph1).toContain(label);

@@ -79,7 +79,7 @@ import { VINTED_COMPARISON_LAST_REVIEWED } from "@/features/comparison/config/vi
  *   list has both) and says Aura Historia hosts no listings from private individuals. Some
  *   dealers' listings sit on a marketplace storefront (an antiquarian bookseller's listing on
  *   zvab.com), so the page says providers "publish online" and never "on their own websites";
- *   "Go to provider" opens the listing on the provider's own page, as on the sibling pages.
+ *   "Visit provider" opens the listing on the provider's own page, as on the sibling pages.
  * - Focus: the `sources` chapter names the main areas the index shows (militaria from a dealer;
  *   first editions and antiquarian-fair catalogues from antiquarian booksellers): antiques and
  *   decorative arts, historic art, rare and antiquarian books with manuscripts, maps and prints,
