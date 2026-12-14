@@ -56,8 +56,8 @@ function cellEdge(index: number, columns: Columns) {
 }
 
 /**
- * The size of a figure in a ruled tile grid (statistics tiles, the overview's Totals), the total
- * included. Fitted to the narrowest tile with the type tokens: six digits in five columns beside
+ * The size of a figure in a ruled tile or figure grid (statistics tiles and figure grids, the
+ * overview's Totals), the total included. Fitted to the narrowest tile with the type tokens: six digits in five columns beside
  * the nav at 1024px, seven in four, nine in three.
  */
 export const ADMIN_TILE_FIGURE_CLASS = "text-question md:text-title-sm xl:text-title-lg";
@@ -176,7 +176,8 @@ export function AdminFigureGrid({
                     </dt>
                     <dd
                         className={cn(
-                            "font-serif text-title-md tabular-nums lining-nums md:text-stat",
+                            "font-serif tabular-nums lining-nums",
+                            ADMIN_TILE_FIGURE_CLASS,
                             figure.muted && "text-ink-muted",
                         )}
                     >
