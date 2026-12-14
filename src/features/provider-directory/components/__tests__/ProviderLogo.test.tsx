@@ -7,13 +7,13 @@ const LOGO = "https://allach-porzellan.de/logo.jpg";
 describe("ProviderLogo", () => {
     afterEach(() => vi.restoreAllMocks());
 
-    it("shows the image without sending a referrer, which hosts block for hotlinking (#1522)", () => {
+    it("shows the image with the default referrer policy, so hotlink protection is respected (#1427)", () => {
         const { container } = render(<ProviderLogo src={LOGO} name="Allach" />);
 
         const img = container.querySelector("img");
         expect(img).toHaveAttribute("src", LOGO);
         expect(img).toHaveAttribute("alt", "");
-        expect(img).toHaveAttribute("referrerpolicy", "no-referrer");
+        expect(img).not.toHaveAttribute("referrerpolicy");
         expect(screen.queryByTestId("provider-logo-initial")).not.toBeInTheDocument();
     });
 

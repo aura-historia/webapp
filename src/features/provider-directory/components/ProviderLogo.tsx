@@ -20,8 +20,10 @@ function initialOf(name: string): string {
  * A provider's image, filling the caller's tile, or its serif initial when it has none or the image
  * does not load, so a dead address never leaves the browser's broken-image icon (#1522).
  *
- * The image lives on the provider's own host. Many such hosts block hotlinking by `Referer` and
- * answer with an error page, so the request carries none.
+ * The image lives on the provider's own host and is requested with the site's default referrer
+ * policy. A host that blocks hotlinking answers with an error page, and the initial shows instead.
+ * Never set `no-referrer` here: it gets past that protection, which copyright treats as
+ * circumvention (#1427, `docs/web-platform-guidelines.md`).
  */
 export function ProviderLogo({ src, name, initialClassName, loading = "lazy" }: ProviderLogoProps) {
     const { failed, onError, imageRef } = useImageFallback(src);
@@ -45,7 +47,6 @@ export function ProviderLogo({ src, name, initialClassName, loading = "lazy" }: 
             alt=""
             loading={loading}
             decoding="async"
-            referrerPolicy="no-referrer"
             onError={onError}
             className="size-full object-contain"
         />
