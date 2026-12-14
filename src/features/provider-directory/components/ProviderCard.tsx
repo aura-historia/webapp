@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import type { PublicListingSource } from "@/data/internal/shop/PublicListingSource.ts";
+import { ProviderLogo } from "@/features/provider-directory/components/ProviderLogo.tsx";
 import { PartnerBadge } from "@/features/provider-status/components/PartnerBadge.tsx";
 import { outboundLinkRel } from "@/lib/ui/outboundLinkRel.ts";
 import { cn } from "@/lib/utils.ts";
@@ -23,8 +24,8 @@ type ProviderCardProps = {
 
 /**
  * A provider in a grid of providers (Redesign, "Provider card"): a square image tile (the serif
- * initial when the source has no image), the name, the operator, the optional location line, and
- * links to the provider page and, when the source has a website, its referral-tagged `viewLink`.
+ * initial when the source has no image or it fails to load), the name, the operator, the optional
+ * location line, and links to the provider page and, when the source has a website, its referral-tagged `viewLink`.
  * Phones show the website link as an icon.
  */
 function ProviderCardComponent({ shop, location }: ProviderCardProps) {
@@ -47,18 +48,11 @@ function ProviderCardComponent({ shop, location }: ProviderCardProps) {
                 aria-hidden="true"
                 className="flex aspect-square items-center justify-center overflow-hidden rounded-md bg-image-ground shadow-ring"
             >
-                {shop.image ? (
-                    <img
-                        src={shop.image}
-                        alt=""
-                        loading="lazy"
-                        className="size-full object-contain"
-                    />
-                ) : (
-                    <span className="font-serif text-display-rail text-ink-muted sm:text-display-section">
-                        {shop.name.charAt(0)}
-                    </span>
-                )}
+                <ProviderLogo
+                    src={shop.image}
+                    name={shop.name}
+                    initialClassName="text-display-rail sm:text-display-section"
+                />
             </Link>
 
             <div className="flex min-w-0 flex-col gap-1.5">
