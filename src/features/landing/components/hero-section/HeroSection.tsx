@@ -69,7 +69,8 @@ function HeroBackdrop() {
  * The landing hero on the ink ground: headline, lead, the global search and the stat line, with
  * the catalogue wall behind them (Redesign: "Landing · Hero — catalogue wall"). The header sits
  * over it (the page tucks the hero under the header bar), so the copy clears the header first.
- * The hero fills at least the viewport, so the next section starts below the fold.
+ * The hero fills at least the viewport, so the next section starts below the fold; from 768px the
+ * copy and search sit centred in it, a little below the middle to balance the header.
  *
  * The wall is client-only: the prerendered hero is the copy on today's backdrop, with room kept
  * for the phone row. Once the first example's images have loaded, the wall fades in and the search
@@ -112,7 +113,7 @@ export default function HeroSection() {
             id={LANDING_PAGE_FRAGMENTS.hero}
             aria-labelledby="hero-title"
             data-theme="dark"
-            className="relative min-h-dvh overflow-hidden bg-surface text-ink"
+            className="relative min-h-dvh overflow-hidden bg-surface text-ink md:flex md:flex-col md:justify-center"
         >
             {wideWall ? (
                 <>
@@ -123,7 +124,7 @@ export default function HeroSection() {
             ) : (
                 <HeroBackdrop />
             )}
-            <div className="relative mx-auto flex max-w-content flex-col gap-5 px-(--page-gutter) pt-[calc(60px+40px)] pb-10 sm:items-center sm:gap-6 sm:text-center md:pointer-events-none md:pb-[clamp(220px,24vw,320px)] md:*:pointer-events-auto lg:pt-[calc(88px+64px)]">
+            <div className="relative mx-auto flex max-w-content flex-col gap-5 px-(--page-gutter) pt-[calc(60px+40px)] pb-10 sm:items-center sm:gap-6 sm:text-center md:pointer-events-none md:w-full md:pb-24 md:*:pointer-events-auto lg:pt-[calc(88px+48px)]">
                 <h1
                     id="hero-title"
                     className="max-w-[920px] font-serif text-display-section font-normal text-balance"

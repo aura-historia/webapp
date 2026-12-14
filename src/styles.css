@@ -879,7 +879,7 @@ html {
     .catalogue-wall-veil {
         background:
             radial-gradient(
-                ellipse 44% 48% at 50% 42%,
+                ellipse 44% 48% at 50% 52%,
                 color-mix(in srgb, var(--surface) 97%, transparent) 0%,
                 color-mix(in srgb, var(--surface) 92%, transparent) 60%,
                 color-mix(in srgb, var(--surface) 30%, transparent) 100%
