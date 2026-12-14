@@ -363,7 +363,7 @@ describe.each(Object.entries(LOCALES))("Invaluable comparison copy in %s", (lng,
         expect(paths).toEqual(["scorecard.rows.onPlatformBidding.competitor"]);
     });
 
-    it("names the listing page's own 'Go to provider' label where it says what happens next", () => {
+    it("names the listing page's own 'Visit provider' label where it says what happens next", () => {
         const label = locale.product.toMerchant;
 
         expect(locale.compareInvaluablePage.together.paragraph1).toContain(label);

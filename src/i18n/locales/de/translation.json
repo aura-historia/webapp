@@ -931,7 +931,7 @@
     "unknownPrice": "Preis unbekannt",
     "untitled": "Unbenanntes Objekt",
     "saleObservationPrice": "Beobachteter Verkaufspreis",
-    "toMerchant": "Zur Seite des Anbieters",
+    "toMerchant": "Zum Anbieter",
     "noImage": "Kein Bild verfügbar",
     "unseenNotification": "Aktualisiert",
     "searchFilter": {
@@ -4847,7 +4847,7 @@
         "onPlatformBidding": {
           "criterion": "Bieten auf der Plattform",
           "competitor": "Sammler registrieren sich zum Bieten, das jeweilige Auktionshaus genehmigt die Teilnahme. Geboten wird bei Invaluable in Live-Auktionen und Auktionen mit festem Ende; Live-Auktionen laufen in einer Bietkonsole mit Sprachübersetzung und Währungsumrechnung. Die Zahlungsarten legt jedes Auktionshaus selbst fest.",
-          "auraHistoria": "Veranstaltet keine Auktionen und nimmt keine Gebote an. „Zur Seite des Anbieters“ öffnet das Angebot auf der eigenen Seite des Anbieters.",
+          "auraHistoria": "Veranstaltet keine Auktionen und nimmt keine Gebote an. „Zum Anbieter“ öffnet das Angebot auf der eigenen Seite des Anbieters.",
           "verdict": "Invaluable beim Bieten"
         },
         "auctionHouseReach": {
@@ -4919,7 +4919,7 @@
     },
     "together": {
       "title": "Objekte hier finden und dort bieten, wo sie angeboten werden",
-      "paragraph1": "Beide haben unterschiedliche Aufgaben. Aura Historia zeigt, was wo angeboten wird. Auf einer Angebotsseite öffnet „Zur Seite des Anbieters“ das Angebot auf der eigenen Seite des Anbieters, in einem neuen Tab.",
+      "paragraph1": "Beide haben unterschiedliche Aufgaben. Aura Historia zeigt, was wo angeboten wird. Auf einer Angebotsseite öffnet „Zum Anbieter“ das Angebot auf der eigenen Seite des Anbieters, in einem neuen Tab.",
       "paragraph2": "Aura Historia veranstaltet keine Auktionen und nimmt keine Gebote an; Registrieren, Bieten oder Kaufen geschieht daher beim Anbieter. Um bei Invaluable zu bieten, registrieren Sie sich dort und bieten auf dessen Plattform. Aura Historia steht in keiner Verbindung zu Invaluable."
     },
     "faq": {
@@ -4935,7 +4935,7 @@
         },
         "bid": {
           "question": "Kann ich über Aura Historia bieten?",
-          "answer": "Nein. Aura Historia veranstaltet keine Auktionen und nimmt keine Gebote an. Auf einer Angebotsseite öffnet „Zur Seite des Anbieters“ das Angebot auf der eigenen Seite des Anbieters in einem neuen Tab; dort geschieht auch das Registrieren, Bieten oder Kaufen."
+          "answer": "Nein. Aura Historia veranstaltet keine Auktionen und nimmt keine Gebote an. Auf einer Angebotsseite öffnet „Zum Anbieter“ das Angebot auf der eigenen Seite des Anbieters in einem neuen Tab; dort geschieht auch das Registrieren, Bieten oder Kaufen."
         },
         "dealersAndFixedPrice": {
           "question": "Welcher Dienst ist besser für Händler und Festpreisangebote bei Kunst und Antiquitäten?",
@@ -5072,7 +5072,7 @@
         "auctions": {
           "criterion": "Auktionen",
           "competitor": "Hat eine Auktionsfunktion: Seine Verkäufer können einen Artikel zur Auktion einstellen, und Käufer bieten bei 1stDibs, laut den Auktionsbedingungen von 1stDibs.",
-          "auraHistoria": "Veranstaltet keine Auktionen und nimmt keine Gebote an. Zeigt Angebote von Auktionshäusern neben denen von Händlern und Marktplätzen; „Zur Seite des Anbieters“ öffnet das Angebot auf der eigenen Seite des Anbieters.",
+          "auraHistoria": "Veranstaltet keine Auktionen und nimmt keine Gebote an. Zeigt Angebote von Auktionshäusern neben denen von Händlern und Marktplätzen; „Zum Anbieter“ öffnet das Angebot auf der eigenen Seite des Anbieters.",
           "verdict": "Unterschiedliche Rollen"
         },
         "monitoring": {
@@ -5246,7 +5246,7 @@
         "liveBidding": {
           "criterion": "Bieten in Live- und zeitgesteuerten Auktionen",
           "competitor": "Registrierte Bieter bieten bei LiveAuctioneers in Live-Auktionen und zeitgesteuerten Auktionen, im Web und in seinen Apps; diese benachrichtigen sie auch, wenn gespeicherte Lose bald an der Reihe sind. The Saleroom und Lot-tissimo bieten ebenfalls Live-Auktionen und zeitgesteuerte Auktionen.",
-          "auraHistoria": "Veranstaltet keine Auktionen und nimmt keine Gebote an. „Zur Seite des Anbieters“ öffnet das Angebot auf der eigenen Seite des Anbieters.",
+          "auraHistoria": "Veranstaltet keine Auktionen und nimmt keine Gebote an. „Zum Anbieter“ öffnet das Angebot auf der eigenen Seite des Anbieters.",
           "verdict": "LiveAuctioneers beim Bieten"
         },
         "bidderAudience": {
@@ -5312,7 +5312,7 @@
     },
     "together": {
       "title": "Objekte hier finden und dort bieten, wo sie angeboten werden",
-      "paragraph1": "Beide haben unterschiedliche Aufgaben. Aura Historia zeigt, was wo angeboten wird. Auf einer Angebotsseite öffnet „Zur Seite des Anbieters“ das Angebot auf der eigenen Seite des Anbieters, in einem neuen Tab.",
+      "paragraph1": "Beide haben unterschiedliche Aufgaben. Aura Historia zeigt, was wo angeboten wird. Auf einer Angebotsseite öffnet „Zum Anbieter“ das Angebot auf der eigenen Seite des Anbieters, in einem neuen Tab.",
       "paragraph2": "Aura Historia veranstaltet keine Auktionen und nimmt keine Gebote an; Registrieren, Bieten oder Kaufen geschieht daher beim Anbieter. Um bei LiveAuctioneers, The Saleroom oder Lot-tissimo zu bieten, registrieren Sie sich dort und bieten auf deren Plattformen. Aura Historia steht in keiner Verbindung zu LiveAuctioneers, The Saleroom oder Lot-tissimo."
     },
     "faq": {
@@ -5332,7 +5332,7 @@
         },
         "bid": {
           "question": "Kann ich über Aura Historia bieten?",
-          "answer": "Nein. Aura Historia veranstaltet keine Auktionen und nimmt keine Gebote an. Auf einer Angebotsseite öffnet „Zur Seite des Anbieters“ das Angebot auf der eigenen Seite des Anbieters in einem neuen Tab; dort geschieht auch das Registrieren, Bieten oder Kaufen. Um bei LiveAuctioneers, The Saleroom oder Lot-tissimo zu bieten, nutzen Sie deren Plattformen."
+          "answer": "Nein. Aura Historia veranstaltet keine Auktionen und nimmt keine Gebote an. Auf einer Angebotsseite öffnet „Zum Anbieter“ das Angebot auf der eigenen Seite des Anbieters in einem neuen Tab; dort geschieht auch das Registrieren, Bieten oder Kaufen. Um bei LiveAuctioneers, The Saleroom oder Lot-tissimo zu bieten, nutzen Sie deren Plattformen."
         },
         "related": {
           "question": "Sind LiveAuctioneers, The Saleroom und Lot-tissimo miteinander verbunden?",
@@ -5507,7 +5507,7 @@
     },
     "together": {
       "title": "Objekte hier finden und dort bieten, wo sie angeboten werden",
-      "paragraph1": "Beide haben unterschiedliche Aufgaben. Aura Historia zeigt, was wo angeboten wird. Auf einer Angebotsseite öffnet „Zur Seite des Anbieters“ das Angebot auf der eigenen Seite des Anbieters, in einem neuen Tab.",
+      "paragraph1": "Beide haben unterschiedliche Aufgaben. Aura Historia zeigt, was wo angeboten wird. Auf einer Angebotsseite öffnet „Zum Anbieter“ das Angebot auf der eigenen Seite des Anbieters, in einem neuen Tab.",
       "paragraph2": "Aura Historia veranstaltet keine Auktionen und nimmt keine Gebote an; Registrieren, Bieten oder Kaufen geschieht daher beim Anbieter. Um bei Catawiki zu bieten, registrieren Sie sich dort und bieten auf dessen Marktplatz. Aura Historia steht in keiner Verbindung zu Catawiki."
     },
     "faq": {
@@ -5523,7 +5523,7 @@
         },
         "bid": {
           "question": "Kann ich über Aura Historia bieten?",
-          "answer": "Nein. Aura Historia veranstaltet keine Auktionen und nimmt keine Gebote an. Auf einer Angebotsseite öffnet „Zur Seite des Anbieters“ das Angebot auf der eigenen Seite des Anbieters in einem neuen Tab; Registrieren, Bieten oder Kaufen geschieht dort. Um bei Catawiki zu bieten, nutzen Sie Catawiki."
+          "answer": "Nein. Aura Historia veranstaltet keine Auktionen und nimmt keine Gebote an. Auf einer Angebotsseite öffnet „Zum Anbieter“ das Angebot auf der eigenen Seite des Anbieters in einem neuen Tab; Registrieren, Bieten oder Kaufen geschieht dort. Um bei Catawiki zu bieten, nutzen Sie Catawiki."
         },
         "dealerStock": {
           "question": "Was ist besser für Händlerbestand und Festpreisangebote bei Kunst und Antiquitäten?",
@@ -5696,7 +5696,7 @@
     },
     "together": {
       "title": "eBay und Aura Historia zusammen nutzen",
-      "paragraph1": "Beide haben unterschiedliche Aufgaben. eBay ist ein Marktplatz über viele Kategorien hinweg, und gekauft wird bei eBay selbst. Aura Historia zeigt, was Händler, Auktionshäuser und Marktplätze an Kunst, Antiquitäten und Designobjekten anbieten. Auf einer Angebotsseite öffnet „Zur Seite des Anbieters“ das Angebot auf der eigenen Seite des Anbieters, in einem neuen Tab.",
+      "paragraph1": "Beide haben unterschiedliche Aufgaben. eBay ist ein Marktplatz über viele Kategorien hinweg, und gekauft wird bei eBay selbst. Aura Historia zeigt, was Händler, Auktionshäuser und Marktplätze an Kunst, Antiquitäten und Designobjekten anbieten. Auf einer Angebotsseite öffnet „Zum Anbieter“ das Angebot auf der eigenen Seite des Anbieters, in einem neuen Tab.",
       "paragraph2": "Aura Historia verkauft keine Objekte; gekauft wird daher beim Anbieter. Um bei eBay zu kaufen, nutzen Sie eBay. Aura Historia steht in keiner Verbindung zu eBay."
     },
     "faq": {
@@ -5884,7 +5884,7 @@
     },
     "together": {
       "title": "Vinted und Aura Historia zusammen nutzen",
-      "paragraph1": "Beide haben unterschiedliche Aufgaben. Vinted ist ein Marktplatz, auf dem Mitglieder Secondhand-Artikel kaufen und verkaufen, und gekauft und verkauft wird bei Vinted selbst. Aura Historia zeigt, was Händler, Auktionshäuser und Marktplätze an Kunst, Antiquitäten und Designobjekten anbieten. Auf einer Angebotsseite öffnet „Zur Seite des Anbieters“ das Angebot auf der eigenen Seite des Anbieters, in einem neuen Tab.",
+      "paragraph1": "Beide haben unterschiedliche Aufgaben. Vinted ist ein Marktplatz, auf dem Mitglieder Secondhand-Artikel kaufen und verkaufen, und gekauft und verkauft wird bei Vinted selbst. Aura Historia zeigt, was Händler, Auktionshäuser und Marktplätze an Kunst, Antiquitäten und Designobjekten anbieten. Auf einer Angebotsseite öffnet „Zum Anbieter“ das Angebot auf der eigenen Seite des Anbieters, in einem neuen Tab.",
       "paragraph2": "Aura Historia verkauft keine Objekte; gekauft wird daher beim Anbieter. Um bei Vinted zu kaufen oder zu verkaufen, nutzen Sie Vinted. Aura Historia steht in keiner Verbindung zu Vinted."
     },
     "faq": {
@@ -6073,7 +6073,7 @@
     },
     "together": {
       "title": "Eine Preisdatenbank und Aura Historia zusammen nutzen",
-      "paragraph1": "Nutzen Sie eine Preisdatenbank, um zu erfahren, was ein Objekt erzielt hat. Nutzen Sie Aura Historia, um zu sehen, wo vergleichbare Objekte jetzt angeboten werden und wie sie sich verändern. Auf einer Angebotsseite öffnet „Zur Seite des Anbieters“ das Angebot auf der eigenen Seite des Anbieters, in einem neuen Tab.",
+      "paragraph1": "Nutzen Sie eine Preisdatenbank, um zu erfahren, was ein Objekt erzielt hat. Nutzen Sie Aura Historia, um zu sehen, wo vergleichbare Objekte jetzt angeboten werden und wie sie sich verändern. Auf einer Angebotsseite öffnet „Zum Anbieter“ das Angebot auf der eigenen Seite des Anbieters, in einem neuen Tab.",
       "paragraph2": "Aura Historia gibt keine Bewertungen ab. Für ein Wertgutachten wenden Sie sich an einen Gutachter. Aura Historia steht in keiner Verbindung zu Artnet, WorthPoint, MutualArt oder Artprice."
     },
     "faq": {

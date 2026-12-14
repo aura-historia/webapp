@@ -931,7 +931,7 @@
     "unknownPrice": "Prix inconnu",
     "untitled": "Lot sans titre",
     "saleObservationPrice": "Prix de vente observé",
-    "toMerchant": "Voir chez le fournisseur",
+    "toMerchant": "Vers le fournisseur",
     "noImage": "Aucune image disponible",
     "imageLoadError": "L'image n'a pas pu être chargée",
     "prohibitedImage": "Image masquée en raison de restrictions de contenu",
@@ -4501,7 +4501,7 @@
         "onPlatformBidding": {
           "criterion": "Enchères sur la plateforme",
           "competitor": "Les collectionneurs s’inscrivent pour enchérir et chaque maison de ventes approuve leur participation. On enchérit sur Invaluable dans des ventes en direct et à durée limitée ; les ventes en direct se déroulent dans une console d’enchères avec traduction des langues et conversion des devises. Chaque maison de ventes fixe ses moyens de paiement.",
-          "auraHistoria": "N’organise pas de ventes aux enchères et ne reçoit pas d’enchères. « Voir chez le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même.",
+          "auraHistoria": "N’organise pas de ventes aux enchères et ne reçoit pas d’enchères. « Vers le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même.",
           "verdict": "Invaluable pour enchérir"
         },
         "auctionHouseReach": {
@@ -4573,7 +4573,7 @@
     },
     "together": {
       "title": "Trouvez les objets ici et enchérissez là où ils sont proposés",
-      "paragraph1": "Chacun a un rôle différent. Aura Historia montre ce qui est proposé et où. Sur la page d’une annonce, « Voir chez le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet.",
+      "paragraph1": "Chacun a un rôle différent. Aura Historia montre ce qui est proposé et où. Sur la page d’une annonce, « Vers le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet.",
       "paragraph2": "Aura Historia n’organise pas de ventes aux enchères et ne reçoit pas d’enchères : l’inscription, l’enchère ou l’achat se font donc auprès du fournisseur. Pour enchérir sur Invaluable, inscrivez-vous et enchérissez là-bas, sur sa plateforme. Aura Historia n’est pas affiliée à Invaluable."
     },
     "faq": {
@@ -4589,7 +4589,7 @@
         },
         "bid": {
           "question": "Puis-je enchérir via Aura Historia ?",
-          "answer": "Non. Aura Historia n’organise pas de ventes aux enchères et ne reçoit pas d’enchères. Sur la page d’une annonce, « Voir chez le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet ; l’inscription, l’enchère ou l’achat s’y font."
+          "answer": "Non. Aura Historia n’organise pas de ventes aux enchères et ne reçoit pas d’enchères. Sur la page d’une annonce, « Vers le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet ; l’inscription, l’enchère ou l’achat s’y font."
         },
         "dealersAndFixedPrice": {
           "question": "Quel service est le meilleur pour les marchands et pour l’art et les antiquités à prix fixe ?",
@@ -4726,7 +4726,7 @@
         "auctions": {
           "criterion": "Enchères",
           "competitor": "Propose une fonction d’enchères : ses vendeurs peuvent mettre un article aux enchères et les acheteurs enchérissent sur 1stDibs, selon ses conditions des enchères.",
-          "auraHistoria": "N’organise pas de ventes aux enchères et ne reçoit pas d’enchères. Montre les annonces des maisons de ventes à côté de celles des marchands et des places de marché ; « Voir chez le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même.",
+          "auraHistoria": "N’organise pas de ventes aux enchères et ne reçoit pas d’enchères. Montre les annonces des maisons de ventes à côté de celles des marchands et des places de marché ; « Vers le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même.",
           "verdict": "Rôles différents"
         },
         "monitoring": {
@@ -4900,7 +4900,7 @@
         "liveBidding": {
           "criterion": "Enchères en direct et à durée limitée",
           "competitor": "Les enchérisseurs inscrits enchérissent sur LiveAuctioneers dans des ventes en direct et à durée limitée, sur le web et dans ses applications, qui les avertissent aussi quand des lots enregistrés vont bientôt passer. The Saleroom et Lot-tissimo proposent aussi des ventes en direct et à durée limitée.",
-          "auraHistoria": "N’organise pas de ventes aux enchères et ne reçoit pas d’enchères. « Voir chez le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même.",
+          "auraHistoria": "N’organise pas de ventes aux enchères et ne reçoit pas d’enchères. « Vers le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même.",
           "verdict": "LiveAuctioneers pour enchérir"
         },
         "bidderAudience": {
@@ -4966,7 +4966,7 @@
     },
     "together": {
       "title": "Trouvez les objets ici et enchérissez là où ils sont proposés",
-      "paragraph1": "Chacun a un rôle différent. Aura Historia montre ce qui est proposé et où. Sur la page d’une annonce, « Voir chez le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet.",
+      "paragraph1": "Chacun a un rôle différent. Aura Historia montre ce qui est proposé et où. Sur la page d’une annonce, « Vers le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet.",
       "paragraph2": "Aura Historia n’organise pas de ventes aux enchères et ne reçoit pas d’enchères : l’inscription, l’enchère ou l’achat se font donc auprès du fournisseur. Pour enchérir sur LiveAuctioneers, The Saleroom ou Lot-tissimo, inscrivez-vous et enchérissez là-bas, sur leurs plateformes. Aura Historia n’est pas affiliée à LiveAuctioneers, The Saleroom ni Lot-tissimo."
     },
     "faq": {
@@ -4986,7 +4986,7 @@
         },
         "bid": {
           "question": "Puis-je enchérir via Aura Historia ?",
-          "answer": "Non. Aura Historia n’organise pas de ventes aux enchères et ne reçoit pas d’enchères. Sur la page d’une annonce, « Voir chez le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet ; l’inscription, l’enchère ou l’achat s’y font. Pour enchérir sur LiveAuctioneers, The Saleroom ou Lot-tissimo, utilisez leurs plateformes."
+          "answer": "Non. Aura Historia n’organise pas de ventes aux enchères et ne reçoit pas d’enchères. Sur la page d’une annonce, « Vers le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet ; l’inscription, l’enchère ou l’achat s’y font. Pour enchérir sur LiveAuctioneers, The Saleroom ou Lot-tissimo, utilisez leurs plateformes."
         },
         "related": {
           "question": "LiveAuctioneers, The Saleroom et Lot-tissimo sont-elles liées ?",
@@ -5161,7 +5161,7 @@
     },
     "together": {
       "title": "Trouvez les objets ici et enchérissez là où ils sont proposés",
-      "paragraph1": "Chacun a un rôle différent. Aura Historia montre ce qui est proposé et où. Sur la page d’une annonce, « Voir chez le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet.",
+      "paragraph1": "Chacun a un rôle différent. Aura Historia montre ce qui est proposé et où. Sur la page d’une annonce, « Vers le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet.",
       "paragraph2": "Aura Historia n’organise pas de ventes aux enchères et ne reçoit pas d’enchères : l’inscription, l’enchère ou l’achat se font donc auprès du fournisseur. Pour enchérir sur Catawiki, inscrivez-vous et enchérissez là-bas, sur sa plateforme. Aura Historia n’est pas affiliée à Catawiki."
     },
     "faq": {
@@ -5177,7 +5177,7 @@
         },
         "bid": {
           "question": "Puis-je enchérir via Aura Historia ?",
-          "answer": "Non. Aura Historia n’organise pas de ventes aux enchères et ne reçoit pas d’enchères. Sur la page d’une annonce, « Voir chez le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet, et l’inscription, l’enchère ou l’achat s’y font. Pour enchérir sur Catawiki, utilisez Catawiki."
+          "answer": "Non. Aura Historia n’organise pas de ventes aux enchères et ne reçoit pas d’enchères. Sur la page d’une annonce, « Vers le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet, et l’inscription, l’enchère ou l’achat s’y font. Pour enchérir sur Catawiki, utilisez Catawiki."
         },
         "dealerStock": {
           "question": "Quel service convient le mieux au stock des marchands et à l’art et aux antiquités à prix fixe ?",
@@ -5350,7 +5350,7 @@
     },
     "together": {
       "title": "Utiliser eBay et Aura Historia ensemble",
-      "paragraph1": "Chacun a un rôle différent. eBay est une place de marché couvrant de nombreuses catégories, et c’est sur eBay que l’on achète. Aura Historia montre ce que proposent les marchands, les maisons de ventes et les places de marché en art, antiquités et objets design. Sur la page d’une annonce, « Voir chez le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet.",
+      "paragraph1": "Chacun a un rôle différent. eBay est une place de marché couvrant de nombreuses catégories, et c’est sur eBay que l’on achète. Aura Historia montre ce que proposent les marchands, les maisons de ventes et les places de marché en art, antiquités et objets design. Sur la page d’une annonce, « Vers le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet.",
       "paragraph2": "Aura Historia ne vend pas d’objets : l’achat se fait donc auprès du fournisseur. Pour acheter sur eBay, utilisez eBay. Aura Historia n’est pas affiliée à eBay."
     },
     "faq": {
@@ -5538,7 +5538,7 @@
     },
     "together": {
       "title": "Utiliser Vinted et Aura Historia ensemble",
-      "paragraph1": "Chacun a un rôle différent. Vinted est une place de marché où les membres achètent et vendent des articles de seconde main, et c’est sur Vinted que l’on achète et vend. Aura Historia montre ce que proposent les marchands, les maisons de ventes et les places de marché en art, antiquités et objets design. Sur la page d’une annonce, « Voir chez le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet.",
+      "paragraph1": "Chacun a un rôle différent. Vinted est une place de marché où les membres achètent et vendent des articles de seconde main, et c’est sur Vinted que l’on achète et vend. Aura Historia montre ce que proposent les marchands, les maisons de ventes et les places de marché en art, antiquités et objets design. Sur la page d’une annonce, « Vers le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet.",
       "paragraph2": "Aura Historia ne vend pas d’objets : l’achat se fait donc auprès du fournisseur. Pour acheter ou vendre sur Vinted, utilisez Vinted. Aura Historia n’est pas affiliée à Vinted."
     },
     "faq": {
@@ -5727,7 +5727,7 @@
     },
     "together": {
       "title": "Utiliser une base de données de prix et Aura Historia ensemble",
-      "paragraph1": "Utilisez une base de données de prix pour savoir ce qu’un objet a atteint. Utilisez Aura Historia pour voir où des objets comparables sont proposés aujourd’hui et comment ils évoluent. Sur la page d’une annonce, « Voir chez le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet.",
+      "paragraph1": "Utilisez une base de données de prix pour savoir ce qu’un objet a atteint. Utilisez Aura Historia pour voir où des objets comparables sont proposés aujourd’hui et comment ils évoluent. Sur la page d’une annonce, « Vers le fournisseur » ouvre l’annonce sur la page du fournisseur lui-même, dans un nouvel onglet.",
       "paragraph2": "Aura Historia ne fournit aucune évaluation. Pour une évaluation, adressez-vous à un expert. Aura Historia n’est pas affiliée à Artnet, WorthPoint, MutualArt ni Artprice."
     },
     "faq": {

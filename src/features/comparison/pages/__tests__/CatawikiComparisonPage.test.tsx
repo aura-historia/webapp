@@ -649,7 +649,7 @@ describe.each(Object.entries(LOCALES))("Catawiki comparison copy in %s", (lng, l
         expect(page.advantages.cards.artAntiquesDesignFocus.description.length).toBeGreaterThan(20);
     });
 
-    it("names the listing page's own 'Go to provider' label where it says what happens next", () => {
+    it("names the listing page's own 'Visit provider' label where it says what happens next", () => {
         const label = locale.product.toMerchant;
 
         expect(page.together.paragraph1).toContain(label);

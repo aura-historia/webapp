@@ -423,7 +423,7 @@ describe.each(Object.entries(LOCALES))("1stDibs comparison copy in %s", (lng, lo
         expect(page.faq.items.vetting.answer.endsWith(settledWithSeller)).toBe(true);
     });
 
-    it("names the listing page's own 'Go to provider' label where it says what the link opens", () => {
+    it("names the listing page's own 'Visit provider' label where it says what the link opens", () => {
         expect(page.scorecard.rows.auctions.auraHistoria).toContain(locale.product.toMerchant);
     });
 

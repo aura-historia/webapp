@@ -33,7 +33,7 @@ describe("SearchResultCard layout", () => {
 
         await waitFor(() => expect(screen.getAllByText(/Antique Chair/).length).toBeGreaterThan(0));
         expect(screen.queryByText("Details")).not.toBeInTheDocument();
-        const toProvider = screen.getByText("Zur Seite des Anbieters");
+        const toProvider = screen.getByText("Zum Anbieter");
         expect(toProvider.closest("div")?.textContent).toContain("Auf Lager");
     });
 });

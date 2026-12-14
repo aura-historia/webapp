@@ -65,7 +65,7 @@ export function useWatchToggle(product: ProductListingDetail) {
     };
 }
 
-/** "Go to provider": opens the listing at its source, or shows disabled for withdrawn or redacted listings. */
+/** "Visit provider": opens the listing at its source, or shows disabled for withdrawn or redacted listings. */
 export function ProviderLink({
     product,
     className,
