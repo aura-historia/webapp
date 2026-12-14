@@ -49,6 +49,7 @@ import {
 } from "@/features/admin/common/components/AdminStatistics.tsx";
 import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_PANEL_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_TILE_FIGURE_CLASS } from "@/features/admin/common/components/AdminStatisticsFigures.tsx";
 import { cn } from "@/lib/utils.ts";
 import { useAdminListingSourceOverview } from "../api/useAdminListingSourceOverview.ts";
 import { DEFAULT_ADMIN_LISTING_SOURCE_FILTERS } from "../lib/adminListingSourceSearch.ts";
@@ -182,9 +183,7 @@ function TypeTiles({
                             <span
                                 className={cn(
                                     "font-serif leading-none tracking-[-0.02em] tabular-nums lining-nums",
-                                    index === 0
-                                        ? "text-stat md:text-title-lg"
-                                        : "text-title-md md:text-stat",
+                                    ADMIN_TILE_FIGURE_CLASS,
                                 )}
                             >
                                 {format.count(tile.value)}
@@ -469,7 +468,12 @@ function GroupStatistics({
                             <dt className="text-meta text-ink-secondary">
                                 {t("adminStatistics.listingSources.listingsCreated")}
                             </dt>
-                            <dd className="font-serif text-stat tabular-nums lining-nums">
+                            <dd
+                                className={cn(
+                                    "font-serif tabular-nums lining-nums",
+                                    ADMIN_TILE_FIGURE_CLASS,
+                                )}
+                            >
                                 {format.count(activity.listingsCreatedLast7Days)}
                             </dd>
                         </div>
@@ -477,7 +481,12 @@ function GroupStatistics({
                             <dt className="text-meta text-ink-secondary">
                                 {t("adminStatistics.listingSources.sourcesAdding")}
                             </dt>
-                            <dd className="font-serif text-stat tabular-nums lining-nums">
+                            <dd
+                                className={cn(
+                                    "font-serif tabular-nums lining-nums",
+                                    ADMIN_TILE_FIGURE_CLASS,
+                                )}
+                            >
                                 {format.count(activity.sourcesWithNewListingsLast7Days)}
                             </dd>
                         </div>

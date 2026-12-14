@@ -20,6 +20,7 @@ import {
     ADMIN_PANEL_CLASS,
     ADMIN_SECTION_TITLE_CLASS,
 } from "@/features/admin/common/lib/adminStyles.ts";
+import { ADMIN_TILE_FIGURE_CLASS } from "@/features/admin/common/components/AdminStatisticsFigures.tsx";
 import { cn } from "@/lib/utils.ts";
 import { useAdminOverview } from "../api/useAdminOverview.ts";
 import { AdminOverviewTrends } from "../components/AdminOverviewTrends.tsx";
@@ -142,7 +143,9 @@ function TotalTile({
                         strokeWidth={1.8}
                     />
                 </span>
-                <span className="font-serif text-title-md tabular-nums lining-nums md:text-stat lg:text-display-section">
+                <span
+                    className={cn("font-serif tabular-nums lining-nums", ADMIN_TILE_FIGURE_CLASS)}
+                >
                     {format(total.value)}
                 </span>
                 <span className="flex min-h-5 items-center gap-2 text-meta text-ink-secondary">
