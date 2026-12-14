@@ -18,6 +18,8 @@ export interface UseTypewriterOptions {
      * matches the server markup, and the text stays in place while the animation is paused.
      */
     readonly startTyped?: boolean;
+    /** Keep the text where it is while disabled instead of clearing it, so a pause holds it. */
+    readonly holdWhileDisabled?: boolean;
 }
 
 export interface TypewriterState {
@@ -46,6 +48,7 @@ export function useTypewriter({
     enabled = true,
     resetKey,
     startTyped = false,
+    holdWhileDisabled = false,
 }: UseTypewriterOptions): TypewriterState {
     const [currentText, setCurrentText] = useState(() => (startTyped ? (examples[0] ?? "") : ""));
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -69,7 +72,9 @@ export function useTypewriter({
     useEffect(() => {
         if (finished) return;
         if (!active) {
-            if (!startTyped) {
+            // A pause holds the text; reduced motion and an empty list still clear it.
+            const holding = holdWhileDisabled && !enabled && !reduceMotion;
+            if (!startTyped && !holding) {
                 setCurrentText("");
             }
             return;
@@ -117,6 +122,9 @@ export function useTypewriter({
         finished,
         lastIndex,
         startTyped,
+        holdWhileDisabled,
+        enabled,
+        reduceMotion,
     ]);
 
     return {

@@ -1461,7 +1461,7 @@
     },
     "hero": {
       "title": "Le marché mondial de l’art et des antiquités en une seule recherche",
-      "lead": "Aura Historia indexe les marchands, maisons de ventes et vendeurs spécialisés du monde entier et collabore avec eux, pour que vous trouviez la bonne pièce avant qu’un autre ne l’achète.",
+      "lead": "Une seule recherche parmi les marchands, maisons de ventes et places de marché, dans votre langue, chaque objet renvoyant à sa source.",
       "searchLabel": "Rechercher sur le marché mondial",
       "searchSubmit": "Rechercher sur le marché",
       "stats": {
@@ -1476,19 +1476,17 @@
         "liveObjects_one": "Objet actif",
         "liveObjects_other": "Objets actifs",
         "countries_one": "Pays",
-        "countries_other": "Pays"
+        "countries_other": "Pays",
+        "newObjects_one": "Ajouté ces 7 derniers jours",
+        "newObjects_other": "Ajoutés ces 7 derniers jours"
+      },
+      "wall": {
+        "queries": ["Vierge huile sur toile", "commode Louis XV", "figurine Meissen"],
+        "pause": "Pause",
+        "play": "Lecture",
+        "pauseLabel": "Pause des objets animés",
+        "playLabel": "Lecture des objets animés"
       }
-    },
-    "latest": {
-      "eyebrow": "Nouveau dans l’index · Mis à jour chaque jour",
-      "title": "Dernières acquisitions",
-      "viewAll": "Voir toutes les nouveautés",
-      "previous": "Objets précédents",
-      "next": "Objets suivants",
-      "region_one": "Dernières acquisitions, {{count}} objet",
-      "region_other": "Dernières acquisitions, {{count}} objets",
-      "counter": "{{range}} / {{total}}",
-      "auctionBadge": "Enchères"
     },
     "opportunity": {
       "title": "Un marché de 59,6 milliards de dollars, encore exploré un site à la fois",

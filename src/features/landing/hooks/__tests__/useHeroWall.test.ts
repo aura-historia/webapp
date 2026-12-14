@@ -1,0 +1,216 @@
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { HeroShowcaseListing } from "@/data/internal/landing/HeroShowcase.ts";
+import { useHeroWall } from "../useHeroWall.ts";
+
+const mockUseHeroShowcase = vi.hoisted(() => vi.fn());
+const mockUseVerifiedImages = vi.hoisted(() => vi.fn());
+const media = vi.hoisted(() => ({ wide: true, reduceMotion: false }));
+
+vi.mock("@/features/landing/hooks/useHeroShowcase.ts", () => ({
+    useHeroShowcase: mockUseHeroShowcase,
+}));
+vi.mock("@/features/landing/hooks/useVerifiedImages.ts", () => ({
+    useVerifiedImages: mockUseVerifiedImages,
+}));
+vi.mock("@/hooks/common/useMediaQuery.ts", () => ({
+    useMediaQuery: (query: string) =>
+        query.includes("reduced-motion") ? media.reduceMotion : media.wide,
+}));
+
+// The German example queries from the translations the tests load.
+const QUERIES = ["Madonna Ölgemälde", "Louis XV Kommode", "Meissen Figur"];
+
+function listings(prefix: string, count = 8): HeroShowcaseListing[] {
+    return Array.from({ length: count }, (_, index) => ({
+        productListingId: `${prefix}_${index}`,
+        productListingTitleSlugId: `${prefix}-${index}`,
+        title: `${prefix} ${index}`,
+        providerName: `Dealer ${index}`,
+        partner: false,
+        price: { amount: 100000, currency: "EUR" },
+        imageUrl: `https://dealer.example/${prefix}/${index}.jpg`,
+    }));
+}
+
+const SHOWCASE = {
+    steps: [
+        { query: QUERIES[0], listings: listings("madonna") },
+        { query: QUERIES[1], listings: listings("commode") },
+        { query: QUERIES[2], listings: listings("meissen") },
+    ],
+};
+
+/** Every image the hook asks about loaded and fits the wall. */
+function allImagesFit(urls: readonly string[]) {
+    return new Map(urls.map((url) => [url, "ok" as const]));
+}
+
+function renderWall() {
+    return renderHook(() => useHeroWall());
+}
+
+/** Moves the clock in small steps until the condition holds (or fails after a minute). */
+function advanceUntil(condition: () => boolean) {
+    for (let elapsed = 0; elapsed < 60_000 && !condition(); elapsed += 50) {
+        act(() => vi.advanceTimersByTime(50));
+    }
+    expect(condition()).toBe(true);
+}
+
+describe("useHeroWall", () => {
+    beforeEach(() => {
+        vi.useFakeTimers();
+        media.wide = true;
+        media.reduceMotion = false;
+        mockUseHeroShowcase.mockReturnValue({ data: SHOWCASE, isError: false, isSuccess: true });
+        mockUseVerifiedImages.mockImplementation(allImagesFit);
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.unstubAllGlobals();
+    });
+
+    it("fetches the example queries of the page language", () => {
+        renderWall();
+
+        expect(mockUseHeroShowcase).toHaveBeenCalledWith(QUERIES, true);
+    });
+
+    it("waits with an empty placeholder while the listings load", () => {
+        mockUseHeroShowcase.mockReturnValue({ data: undefined, isError: false, isSuccess: false });
+        const { result } = renderWall();
+
+        expect(result.current).toMatchObject({ status: "pending", placeholder: "" });
+    });
+
+    it("stays off with Save-Data, without fetching", () => {
+        vi.stubGlobal("navigator", { ...navigator, connection: { saveData: true } });
+        const { result } = renderWall();
+
+        expect(result.current.status).toBe("off");
+        expect(result.current.placeholder).toBeUndefined();
+        expect(mockUseHeroShowcase).toHaveBeenCalledWith(QUERIES, false);
+    });
+
+    it("stays off when the listings cannot be loaded, so the field types its own examples", () => {
+        mockUseHeroShowcase.mockReturnValue({ data: undefined, isError: true, isSuccess: false });
+        const { result } = renderWall();
+
+        expect(result.current).toMatchObject({ status: "off", placeholder: undefined });
+    });
+
+    it("stays off when too few of the first step's images fit the wall", () => {
+        mockUseVerifiedImages.mockImplementation(
+            (urls: readonly string[]) => new Map(urls.map((url) => [url, "rejected" as const])),
+        );
+        const { result } = renderWall();
+
+        expect(result.current.status).toBe("off");
+    });
+
+    it("plays every query, then the first again, where the wall rests", () => {
+        const { result } = renderWall();
+
+        expect(result.current).toMatchObject({
+            status: "shown",
+            layout: "wide",
+            answered: -1,
+            showControl: true,
+            still: false,
+        });
+        expect(result.current.listings[0].title).toBe("madonna 0");
+
+        advanceUntil(() => result.current.answered === 0);
+        expect(result.current).toMatchObject({ placeholder: QUERIES[0], answerKey: "first" });
+
+        advanceUntil(() => result.current.answered === 1);
+        expect(result.current.placeholder).toBe(QUERIES[1]);
+        expect(result.current.listings[0].title).toBe("commode 0");
+        expect(result.current.answerKey).toBe("step-1");
+
+        advanceUntil(() => result.current.answered === 2);
+        expect(result.current.listings[0].title).toBe("meissen 0");
+
+        advanceUntil(() => result.current.answered === 3);
+        // The typewriter marks itself finished a tick after the last query is complete.
+        advanceUntil(() => !result.current.showControl);
+        expect(result.current).toMatchObject({
+            placeholder: QUERIES[0],
+            answerKey: "step-3",
+            showControl: false,
+            still: true,
+        });
+        expect(result.current.listings[0].title).toBe("madonna 0");
+    });
+
+    it("plays only the first query on phones", () => {
+        media.wide = false;
+        const { result } = renderWall();
+
+        advanceUntil(() => result.current.answered === 0);
+        advanceUntil(() => !result.current.showControl);
+
+        expect(result.current).toMatchObject({
+            layout: "narrow",
+            placeholder: QUERIES[0],
+            showControl: false,
+            still: true,
+        });
+    });
+
+    it("holds the wall and the typing while paused", () => {
+        const { result } = renderWall();
+        advanceUntil(() => result.current.placeholder === "Mad");
+
+        act(() => result.current.togglePause());
+        act(() => vi.advanceTimersByTime(10_000));
+
+        expect(result.current).toMatchObject({ paused: true, still: true, placeholder: "Mad" });
+    });
+
+    it("ends the demo for good when the visitor uses the search field", () => {
+        const { result } = renderWall();
+        advanceUntil(() => result.current.answered === 0);
+
+        act(() => result.current.stop());
+        act(() => vi.advanceTimersByTime(30_000));
+
+        expect(result.current).toMatchObject({
+            answered: 0,
+            placeholder: QUERIES[0],
+            showControl: false,
+            still: true,
+        });
+    });
+
+    it("shows the first answer still under reduced motion, without a control", () => {
+        media.reduceMotion = true;
+        const { result } = renderWall();
+
+        expect(result.current).toMatchObject({
+            status: "shown",
+            answered: 0,
+            placeholder: QUERIES[0],
+            animate: false,
+            still: true,
+            showControl: false,
+        });
+    });
+
+    it("leaves the previous answer standing when a step has too few usable images", () => {
+        mockUseVerifiedImages.mockImplementation(
+            (urls: readonly string[]) =>
+                new Map(
+                    urls.map((url) => [url, url.includes("commode") ? "rejected" : "ok"] as const),
+                ),
+        );
+        const { result } = renderWall();
+
+        advanceUntil(() => result.current.answered === 1);
+
+        expect(result.current.listings[0].title).toBe("madonna 0");
+        expect(result.current.answerKey).toBe("first");
+    });
+});

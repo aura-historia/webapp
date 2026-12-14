@@ -1461,7 +1461,7 @@
     },
     "hero": {
       "title": "El mercado mundial de arte y antigüedades en una sola búsqueda",
-      "lead": "Aura Historia indexa y colabora con comerciantes, casas de subastas y vendedores especializados de todo el mundo, para que encuentres la pieza adecuada antes de que otro la compre.",
+      "lead": "Una sola búsqueda entre comerciantes, casas de subastas y marketplaces, en tu idioma, con cada objeto enlazado a su fuente.",
       "searchLabel": "Buscar en el mercado mundial",
       "searchSubmit": "Buscar en el mercado",
       "stats": {
@@ -1476,19 +1476,17 @@
         "liveObjects_one": "Objeto activo",
         "liveObjects_other": "Objetos activos",
         "countries_one": "País",
-        "countries_other": "Países"
+        "countries_other": "Países",
+        "newObjects_one": "Añadido en los últimos 7 días",
+        "newObjects_other": "Añadidos en los últimos 7 días"
+      },
+      "wall": {
+        "queries": ["Virgen óleo sobre lienzo", "cómoda Luis XV", "figura Meissen"],
+        "pause": "Pausar",
+        "play": "Reproducir",
+        "pauseLabel": "Pausar los objetos en movimiento",
+        "playLabel": "Reproducir los objetos en movimiento"
       }
-    },
-    "latest": {
-      "eyebrow": "Nuevo en el índice · Actualizado a diario",
-      "title": "Últimas adquisiciones",
-      "viewAll": "Ver todas las novedades",
-      "previous": "Objetos anteriores",
-      "next": "Objetos siguientes",
-      "region_one": "Últimas adquisiciones, {{count}} objeto",
-      "region_other": "Últimas adquisiciones, {{count}} objetos",
-      "counter": "{{range}} / {{total}}",
-      "auctionBadge": "Subasta"
     },
     "opportunity": {
       "title": "Un mercado de 59.600 millones de $ en el que aún se busca sitio web a sitio web",

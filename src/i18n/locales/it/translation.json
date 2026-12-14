@@ -1461,7 +1461,7 @@
     },
     "hero": {
       "title": "Il mercato mondiale dell’arte e dell’antiquariato in un’unica ricerca",
-      "lead": "Aura Historia indicizza e collabora con antiquari, case d’asta e venditori specializzati di tutto il mondo, perché tu trovi il pezzo giusto prima che lo compri qualcun altro.",
+      "lead": "Un’unica ricerca tra antiquari, case d’asta e marketplace, nella tua lingua, con ogni oggetto collegato alla sua fonte.",
       "searchLabel": "Cerca nel mercato mondiale",
       "searchSubmit": "Cerca nel mercato",
       "stats": {
@@ -1476,19 +1476,17 @@
         "liveObjects_one": "Oggetto attivo",
         "liveObjects_other": "Oggetti attivi",
         "countries_one": "Paese",
-        "countries_other": "Paesi"
+        "countries_other": "Paesi",
+        "newObjects_one": "Aggiunto negli ultimi 7 giorni",
+        "newObjects_other": "Aggiunti negli ultimi 7 giorni"
+      },
+      "wall": {
+        "queries": ["Madonna olio su tela", "comò Luigi XV", "figura Meissen"],
+        "pause": "Pausa",
+        "play": "Riproduci",
+        "pauseLabel": "Metti in pausa gli oggetti in movimento",
+        "playLabel": "Riproduci gli oggetti in movimento"
       }
-    },
-    "latest": {
-      "eyebrow": "Nuovo nell’indice · Aggiornato ogni giorno",
-      "title": "Ultime acquisizioni",
-      "viewAll": "Vedi tutte le novità",
-      "previous": "Oggetti precedenti",
-      "next": "Oggetti successivi",
-      "region_one": "Ultime acquisizioni, {{count}} oggetto",
-      "region_other": "Ultime acquisizioni, {{count}} oggetti",
-      "counter": "{{range}} / {{total}}",
-      "auctionBadge": "Asta"
     },
     "opportunity": {
       "title": "Un mercato da 59,6 miliardi di dollari, ancora esplorato un sito alla volta",

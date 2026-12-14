@@ -6,7 +6,6 @@ import { createElement } from "react";
 import { productListingQueryKeys } from "@/data/internal/product/ProductListingQueryKeys.ts";
 
 const listingContext = { language: "de", currency: "EUR" } as const;
-const recentlyAddedQueryKey = productListingQueryKeys.recentlyAdded(listingContext);
 
 const mockUpdateUserAccount = vi.hoisted(() => vi.fn());
 const mockGetErrorMessage = vi.hoisted(() => vi.fn());
@@ -82,7 +81,7 @@ describe("useUpdateUserAccount", () => {
     describe("Success Path", () => {
         it.each([
             ["search", productListingQueryKeys.search({ q: "chair" }, listingContext)],
-            ["recently added", recentlyAddedQueryKey],
+            ["similar", productListingQueryKeys.similar("listing", listingContext)],
         ] as const)(
             "refetches mounted %s queries with the updated visibility",
             async (_name, queryKey) => {
@@ -127,7 +126,6 @@ describe("useUpdateUserAccount", () => {
                 productListingQueryKeys.savedSearchPreview({ q: "chair" }, listingContext),
                 productListingQueryKeys.detailBySlug("chair", listingContext),
                 ["getNotifications", "user"],
-                recentlyAddedQueryKey,
             ];
             for (const key of affectedKeys)
                 queryClient.setQueryData(key, { image: "sensitive.jpg" });

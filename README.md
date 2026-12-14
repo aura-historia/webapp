@@ -18,7 +18,7 @@ Aura Historia brings together art, antiques and design objects from a global net
 
 The webapp supports:
 
-- Search and discovery for objects and shops, including recently added listings.
+- Search and discovery for objects and shops, with a landing hero that answers example queries with real listings.
 - Multilingual, localized browsing and SEO in German, English, Spanish, French, and Italian.
 - Accounts with watchlists, saved searches, notifications, and matching.
 - Partner tools for shop onboarding, product ingestion, access tokens, and OAuth integrations.

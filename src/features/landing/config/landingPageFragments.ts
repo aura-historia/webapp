@@ -1,6 +1,5 @@
 export const LANDING_PAGE_FRAGMENTS = {
     hero: "hero",
-    recentlyAdded: "recently-added",
     opportunity: "opportunity",
     coverage: "coverage",
     platform: "platform",

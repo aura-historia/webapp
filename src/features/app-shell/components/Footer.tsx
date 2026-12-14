@@ -11,6 +11,7 @@ import {
     SOCIAL_LINKS,
 } from "@/features/app-shell/components/footer/Footer.data.ts";
 import { LocaleSwitch } from "@/features/app-shell/components/navigation/LocaleSwitch.tsx";
+import { NEWEST_LISTINGS_SEARCH } from "@/features/landing/config/newestListingsSearch.ts";
 import { Wordmark } from "@/features/app-shell/components/navigation/Wordmark.tsx";
 import { cn } from "@/lib/utils.ts";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
@@ -27,6 +28,20 @@ function FooterLink({ link }: { readonly link: FooterLinkConfig }) {
                 to="/$lng"
                 hash={link.fragment}
                 resetScroll={false}
+                params={true}
+                from="/$lng"
+                className={className}
+            >
+                {t(link.translationKey)}
+            </Link>
+        );
+    }
+
+    if (link.kind === "newestListings") {
+        return (
+            <Link
+                to="/$lng/search"
+                search={NEWEST_LISTINGS_SEARCH}
                 params={true}
                 from="/$lng"
                 className={className}

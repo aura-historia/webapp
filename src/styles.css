@@ -823,6 +823,126 @@ html {
             appearance: auto;
         }
     }
+
+    /*
+     * The landing hero's catalogue wall (Redesign: "Landing · Hero — catalogue wall"). Columns of
+     * listing cards drift behind the copy (a row under the search on phones); an answer lights the
+     * matching cards and dims the rest. Drift, entrances and the brass edge run only without a
+     * reduced-motion preference; cards still end lit or dim. Hovering a card holds the wall.
+     */
+    .catalogue-wall {
+        opacity: 0;
+        transition: opacity 0.8s ease-out;
+    }
+    .catalogue-wall[data-ready] {
+        opacity: 1;
+    }
+    .catalogue-wall[data-still] .catalogue-wall-track,
+    .catalogue-wall:has(.catalogue-wall-card:hover) .catalogue-wall-track {
+        animation-play-state: paused;
+    }
+    .catalogue-wall-card {
+        position: relative;
+        display: block;
+        opacity: 0.5;
+        filter: saturate(0.75);
+        transition-property: opacity, filter;
+        transition-duration: 0.55s;
+        /* The card's place in the answer's ripple. */
+        transition-delay: var(--wall-delay, 0ms);
+    }
+    .catalogue-wall-card[data-state="lit"],
+    .catalogue-wall-card:hover {
+        opacity: 1;
+        filter: none;
+    }
+    .catalogue-wall-card[data-state="dim"]:not(:hover) {
+        opacity: 0.14;
+        filter: grayscale(0.8);
+    }
+    .catalogue-wall-card:hover {
+        transition-delay: 0s;
+    }
+    .catalogue-wall-edge {
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius-field);
+        box-shadow: inset 0 0 0 1px var(--brass);
+        opacity: 0;
+        pointer-events: none;
+    }
+    /* Ink pool behind the copy and search; fades the wall out at the top and bottom. */
+    .catalogue-wall-veil {
+        background:
+            radial-gradient(
+                ellipse 44% 48% at 50% 42%,
+                color-mix(in srgb, var(--surface) 97%, transparent) 0%,
+                color-mix(in srgb, var(--surface) 90%, transparent) 50%,
+                color-mix(in srgb, var(--surface) 25%, transparent) 100%
+            ),
+            linear-gradient(
+                180deg,
+                var(--surface) 0,
+                color-mix(in srgb, var(--surface) 10%, transparent) 20%,
+                color-mix(in srgb, var(--surface) 10%, transparent) 80%,
+                var(--surface) 100%
+            );
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .catalogue-wall-track {
+            animation: catalogue-wall-up var(--wall-duration, 120s) linear infinite;
+        }
+        .catalogue-wall-track[data-direction="down"] {
+            animation-name: catalogue-wall-down;
+        }
+        .catalogue-wall-track[data-direction="side"] {
+            animation-name: catalogue-wall-side;
+        }
+        .catalogue-wall-card {
+            transition-property: opacity, filter, translate;
+        }
+        .catalogue-wall-card:hover {
+            translate: 0 -3px;
+        }
+        .catalogue-wall-card[data-enter] {
+            animation: catalogue-wall-card-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1)
+                var(--wall-delay, 0ms) backwards;
+        }
+        .catalogue-wall-edge {
+            animation: catalogue-wall-edge 1.8s ease-out var(--wall-delay, 0ms);
+        }
+    }
+}
+
+@keyframes catalogue-wall-up {
+    to {
+        transform: translateY(-50%);
+    }
+}
+@keyframes catalogue-wall-down {
+    from {
+        transform: translateY(-50%);
+    }
+}
+@keyframes catalogue-wall-side {
+    to {
+        transform: translateX(-50%);
+    }
+}
+@keyframes catalogue-wall-card-in {
+    from {
+        opacity: 0;
+        scale: 0.94;
+    }
+}
+@keyframes catalogue-wall-edge {
+    0%,
+    25% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
 }
 
 @layer base {

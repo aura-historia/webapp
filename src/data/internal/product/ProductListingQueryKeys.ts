@@ -60,9 +60,6 @@ export const productListingQueryKeys = {
     search(criteria: object, context: ProductListingQueryContext) {
         return [...all, "search", criteria, context.language, context.currency] as const;
     },
-    recentlyAdded(context: ProductListingQueryContext) {
-        return [...all, "recentlyAdded", context.language, context.currency] as const;
-    },
     similar(productListingId: string, context: ProductListingQueryContext) {
         return [...all, "similar", productListingId, context.language, context.currency] as const;
     },

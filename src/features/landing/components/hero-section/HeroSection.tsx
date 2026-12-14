@@ -1,31 +1,46 @@
 import { Trans, useTranslation } from "react-i18next";
 import { HeroSearch } from "@/features/landing/components/hero-section/HeroSearch.tsx";
 import { HeroStats } from "@/features/landing/components/hero-section/HeroStats.tsx";
+import {
+    HeroWallColumns,
+    HeroWallControl,
+    HeroWallRow,
+    HeroWallRowSkeleton,
+    HeroWallVeil,
+} from "@/features/landing/components/hero-section/HeroWall.tsx";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
+import { useHeroWall } from "@/features/landing/hooks/useHeroWall.ts";
 
 const COLUMN_IDS = Array.from({ length: 12 }, (_, index) => `column-${index}`);
 const COLUMN_CLASS = "border-l border-[rgba(244,238,227,0.045)] last:border-r";
 
-/** The film grain and faint 12-column hairline grid behind the hero, and nowhere else. */
+/** The film grain over the hero, and nowhere else. */
+function HeroGrain() {
+    return (
+        <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 size-full opacity-[0.09]"
+            xmlns="http://www.w3.org/2000/svg"
+        >
+            <filter id="hero-grain">
+                <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.85"
+                    numOctaves={3}
+                    stitchTiles="stitch"
+                />
+                <feColorMatrix values="0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.9  0 0 0 0.9 0" />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#hero-grain)" />
+        </svg>
+    );
+}
+
+/** The grain and the faint 12-column hairline grid, behind the hero while the wall is not shown. */
 function HeroBackdrop() {
     return (
         <>
-            <svg
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 size-full opacity-[0.09]"
-                xmlns="http://www.w3.org/2000/svg"
-            >
-                <filter id="hero-grain">
-                    <feTurbulence
-                        type="fractalNoise"
-                        baseFrequency="0.85"
-                        numOctaves={3}
-                        stitchTiles="stitch"
-                    />
-                    <feColorMatrix values="0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.9  0 0 0 0.9 0" />
-                </filter>
-                <rect width="100%" height="100%" filter="url(#hero-grain)" />
-            </svg>
+            <HeroGrain />
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 grid grid-cols-4 px-(--page-gutter) md:hidden"
@@ -47,34 +62,80 @@ function HeroBackdrop() {
 }
 
 /**
- * The landing hero on the ink ground: headline, lead, the global search and the stat strip. The
- * header sits over it (the page tucks the hero under the header bar), so the copy clears the
- * header first.
+ * The landing hero on the ink ground: headline, lead, the global search and the stat line, with
+ * the catalogue wall behind them (Redesign: "Landing · Hero — catalogue wall"). The header sits
+ * over it (the page tucks the hero under the header bar), so the copy clears the header first.
+ *
+ * The wall is client-only: the prerendered hero is the copy on today's backdrop, with room kept
+ * for the phone row. Once the first example's images have loaded, the wall fades in and the search
+ * field types the example queries; each completed query lights the listings it found.
  */
 export default function HeroSection() {
     const { t } = useTranslation();
+    const wall = useHeroWall();
+    const shown = wall.status === "shown";
+    const wideWall = shown && wall.layout === "wide";
+    const narrowWall = shown && wall.layout === "narrow";
+    const wallProps = {
+        listings: wall.listings,
+        answered: wall.answered,
+        answerKey: wall.answerKey,
+        animate: wall.animate,
+        still: wall.still,
+    };
 
     return (
         <section
+            ref={wall.heroRef}
             id={LANDING_PAGE_FRAGMENTS.hero}
             aria-labelledby="hero-title"
             data-theme="dark"
             className="relative overflow-hidden bg-surface text-ink"
         >
-            <HeroBackdrop />
-            <div className="relative mx-auto flex max-w-content flex-col gap-5 px-(--page-gutter) pt-[calc(60px+48px)] pb-16 sm:items-center sm:gap-7 sm:text-center lg:pt-[calc(88px+clamp(56px,8vw,104px))] lg:pb-[clamp(72px,9vw,128px)]">
+            {wideWall ? (
+                <>
+                    <HeroWallColumns {...wallProps} />
+                    <HeroWallVeil />
+                    <HeroGrain />
+                </>
+            ) : (
+                <HeroBackdrop />
+            )}
+            <div className="relative mx-auto flex max-w-content flex-col gap-5 px-(--page-gutter) pt-[calc(60px+40px)] pb-10 sm:items-center sm:gap-6 sm:text-center md:pointer-events-none md:pb-[clamp(220px,24vw,320px)] md:*:pointer-events-auto lg:pt-[calc(88px+64px)]">
                 <h1
                     id="hero-title"
-                    className="max-w-[1100px] font-serif text-display-hero font-normal text-balance"
+                    className="max-w-[920px] font-serif text-display-section font-normal text-balance"
                 >
                     <Trans i18nKey="landingPage.hero.title" />
                 </h1>
-                <p className="max-w-[680px] text-lead text-pretty text-ink-secondary">
+                <p className="max-w-[620px] text-lead text-pretty text-ink-secondary">
                     {t("landingPage.hero.lead")}
                 </p>
-                <HeroSearch className="mt-1 max-w-[820px] sm:mt-3" />
+                <HeroSearch
+                    className="mt-1 max-w-[720px] sm:mt-3"
+                    placeholder={wall.placeholder}
+                    onInteract={wall.stop}
+                />
                 <HeroStats />
+                {wall.status === "off" ? null : (
+                    <div className="-mx-(--page-gutter) flex flex-col gap-4 text-left md:hidden">
+                        {narrowWall ? <HeroWallRow {...wallProps} /> : <HeroWallRowSkeleton />}
+                        {/* The control's row stays when the demo ends, so nothing below moves. */}
+                        <div className="flex h-11 justify-end px-(--page-gutter)">
+                            {narrowWall && wall.showControl ? (
+                                <HeroWallControl paused={wall.paused} onToggle={wall.togglePause} />
+                            ) : null}
+                        </div>
+                    </div>
+                )}
             </div>
+            {wideWall && wall.showControl ? (
+                <HeroWallControl
+                    paused={wall.paused}
+                    onToggle={wall.togglePause}
+                    className="absolute right-(--page-gutter) bottom-6 z-10 hidden md:inline-flex"
+                />
+            ) : null}
         </section>
     );
 }

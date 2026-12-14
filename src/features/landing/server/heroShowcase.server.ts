@@ -1,0 +1,130 @@
+import { getPublicListingSourceCoverage, simpleSearchProductListings } from "@/client";
+import type { Currency } from "@/data/internal/common/Currency.ts";
+import type { Language } from "@/data/internal/common/Language.ts";
+import { listingGeographyQuerySerializer } from "@/data/internal/geography/GeographicQuerySerializer.ts";
+import {
+    HERO_SHOWCASE_MIN_LISTINGS,
+    type HeroShowcase,
+    type HeroShowcaseStep,
+    selectHeroShowcaseListings,
+} from "@/data/internal/landing/HeroShowcase.ts";
+import { env } from "@/env.ts";
+import { getApiBaseUrl } from "@/lib/apiBaseUrl.ts";
+
+export type HeroShowcaseInput = {
+    readonly language: Language;
+    readonly currency: Currency;
+    readonly queries: readonly string[];
+};
+
+/** How long the edge keeps a showcase: the wall is a sample of the index, not its latest state. */
+export const HERO_SHOWCASE_EDGE_CACHE_TTL_SECONDS = 3600;
+/** One page of this size per query; the selection keeps a fraction of it (about 10–45%). */
+export const HERO_SHOWCASE_SEARCH_SIZE = 100;
+/** The search accepts at most this many countries in one geography predicate. */
+const MAX_COUNTRIES = 100;
+
+/** The Workers Cache API's default cache; absent outside workerd, such as in unit tests. */
+function getEdgeCache(): Cache | undefined {
+    return (globalThis as { caches?: { default?: Cache } }).caches?.default;
+}
+
+/** A synthetic key per language, currency and query list: nothing about the visitor. */
+export function heroShowcaseCacheKey(input: HeroShowcaseInput): Request {
+    const url = new URL(`https://hero-showcase.cache/v1/${input.language}/${input.currency}`);
+    for (const query of input.queries) url.searchParams.append("q", query);
+    return new Request(url.href);
+}
+
+/**
+ * The countries with monitored sources. Used as a geography predicate that covers the whole
+ * index, so each search summary carries its provider's country. `undefined` when the coverage
+ * cannot be read: the wall then runs without countries.
+ */
+async function coveredCountries(): Promise<string[] | undefined> {
+    try {
+        const { data } = await getPublicListingSourceCoverage({
+            baseUrl: getApiBaseUrl(env.VITE_API_URL),
+            throwOnError: true,
+        });
+        const countries = data.byCountry.map((entry) => entry.country).slice(0, MAX_COUNTRIES);
+        return countries.length > 0 ? countries : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
+async function searchStep(
+    query: string,
+    input: HeroShowcaseInput,
+    countries: string[] | undefined,
+): Promise<HeroShowcaseStep> {
+    const { data } = await simpleSearchProductListings({
+        baseUrl: getApiBaseUrl(env.VITE_API_URL),
+        // Anonymous: the showcase is the same for every visitor and is cached at the edge.
+        security: [],
+        query: {
+            productQuery: [query],
+            size: HERO_SHOWCASE_SEARCH_SIZE,
+            language: input.language,
+            currency: input.currency,
+            ...(countries ? { geography: { countries } } : {}),
+        },
+        querySerializer: listingGeographyQuerySerializer,
+        throwOnError: true,
+    });
+    return { query, listings: selectHeroShowcaseListings(data.items, input.language) };
+}
+
+async function readCached(cache: Cache, key: Request): Promise<HeroShowcase | undefined> {
+    try {
+        const cached = await cache.match(key);
+        return cached ? ((await cached.json()) as HeroShowcase) : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
+async function store(cache: Cache, key: Request, showcase: HeroShowcase): Promise<void> {
+    try {
+        await cache.put(
+            key,
+            new Response(JSON.stringify(showcase), {
+                headers: {
+                    "Content-Type": "application/json",
+                    "Cache-Control": `public, max-age=${HERO_SHOWCASE_EDGE_CACHE_TTL_SECONDS}`,
+                },
+            }),
+        );
+    } catch {
+        // The edge copy is an optimisation; the visitor still gets the showcase.
+    }
+}
+
+/**
+ * Runs each example query against the public search and keeps the listings the wall may show.
+ * A query that fails or leaves fewer than `HERO_SHOWCASE_MIN_LISTINGS` listings is left out, so
+ * the sequence skips it. Only a complete result is kept at the edge, so a passing backend error
+ * is not served for an hour.
+ */
+export async function loadHeroShowcase(input: HeroShowcaseInput): Promise<HeroShowcase> {
+    const cache = getEdgeCache();
+    const key = heroShowcaseCacheKey(input);
+    const cached = cache ? await readCached(cache, key) : undefined;
+    if (cached) return cached;
+
+    const countries = await coveredCountries();
+    const results = await Promise.allSettled(
+        input.queries.map((query) => searchStep(query, input, countries)),
+    );
+    const steps = results.flatMap((result) =>
+        result.status === "fulfilled" && result.value.listings.length >= HERO_SHOWCASE_MIN_LISTINGS
+            ? [result.value]
+            : [],
+    );
+    const showcase: HeroShowcase = { steps };
+
+    const complete = countries !== undefined && results.every((r) => r.status === "fulfilled");
+    if (cache && complete) await store(cache, key, showcase);
+    return showcase;
+}

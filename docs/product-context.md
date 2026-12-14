@@ -71,7 +71,7 @@ Avoid:
 
 For collectors:
 
-1. Show breadth and beauty through the landing page and recently added objects.
+1. Show breadth and beauty through the landing page and its catalogue wall of real listings.
 2. Invite a search without demanding signup.
 3. Offer watchlists, saved filters, and notifications as natural next steps.
 4. Use account creation to unlock persistence and personalization.

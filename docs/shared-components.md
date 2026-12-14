@@ -118,7 +118,7 @@ Still carrying pre-redesign styling, so a redesigned page cannot use them yet: `
 | `useApiError` | Maps an API error to a translated message. |
 | `useCopyToClipboard` | Copies a text: `copied` for two seconds (`resetAfterMs`, `null` to keep it until unmount); on refusal selects the text and toasts. `CopyTextButton` is built on it. |
 | `useInfiniteScroll` | The sentinel ref that loads the next page on scroll; after a failed page it waits until the sentinel leaves the view and returns. |
-| `useTypewriter` | Types and deletes example queries in turn, once, then rests on the last; `active` is false while paused, finished or under reduced motion (show the whole example then). |
+| `useTypewriter` | Types and deletes example queries in turn, once, then rests on the last; `active` is false while paused, finished or under reduced motion (show the whole example then). `holdWhileDisabled` keeps a half-typed example in place while disabled (a pause) instead of clearing it. |
 | `useFocusHandoff({ previousDisabled, nextDisabled })` | Spread `previous` and `next` onto a previous/next pair: when the focused one becomes disabled at an end, focus moves to the other. |
 | `useShippingText()` | The translator and language the shipping helpers in `src/lib/shipping` take. |
 | `useHiddenUntilFound({ collapsed, onFound })` | The ref for a collapsed panel: sets `hidden="until-found"` so find-in-page can reach it and calls `onFound` to open it. Keep `hidden={collapsed}` for the server markup. |

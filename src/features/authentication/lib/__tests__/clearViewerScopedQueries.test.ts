@@ -23,7 +23,6 @@ describe("clearViewerScopedQueries", () => {
             productListingQueryKeys.search({ term: "chair" }, listingContext),
             productListingQueryKeys.similar("listing-1", listingContext),
             productListingQueryKeys.dealer("dealer-1", "listing-1", listingContext),
-            productListingQueryKeys.recentlyAdded(listingContext),
             productListingQueryKeys.source("source-1", 20, listingContext),
             productListingQueryKeys.savedSearchMatchesPage("filter-1", listingContext),
             productListingQueryKeys.savedSearchPreview({ term: "chair" }, listingContext),
