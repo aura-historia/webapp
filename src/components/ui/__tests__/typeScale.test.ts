@@ -7,8 +7,10 @@ import { join, relative, resolve } from "node:path";
  */
 const SRC = resolve(process.cwd(), "src");
 const SKIPPED = [/^client\//, /\.gen\.ts$/, /__tests__\//, /\.test\.tsx?$/];
+/** ApexCharts only reads pixel sizes for its SVG axis labels (#1523). */
+const PIXEL_SIZE_ALLOWED = new Set(["features/product/detail/components/ProductPriceChart.tsx"]);
 
-const RULES: { name: string; pattern: RegExp }[] = [
+const RULES: { name: string; pattern: RegExp; allowed?: ReadonlySet<string> }[] = [
     {
         name: "arbitrary font size (text-[…])",
         pattern: /(?<![\w-])(?:[\w-]+:)*!?text-\[(?:\d|clamp\(|min\(|max\(|calc\(|length:)/g,
@@ -21,6 +23,7 @@ const RULES: { name: string; pattern: RegExp }[] = [
     {
         name: "inline font size",
         pattern: /fontSize:\s*["'`]?\d/g,
+        allowed: PIXEL_SIZE_ALLOWED,
     },
 ];
 
@@ -37,8 +40,9 @@ describe("type scale", () => {
         .map((path) => ({ path, name: relative(SRC, path).replaceAll("\\", "/") }))
         .filter(({ name }) => !SKIPPED.some((skip) => skip.test(name)));
 
-    it.each(RULES)("uses no $name", ({ pattern }) => {
+    it.each(RULES)("uses no $name", ({ pattern, allowed }) => {
         const offenders = files.flatMap(({ path, name }) => {
+            if (allowed?.has(name)) return [];
             const matches = readFileSync(path, "utf8").match(pattern) ?? [];
             return matches.map((match) => `${name}: ${match}`);
         });
