@@ -33,7 +33,7 @@ export function ProviderLogo({ src, name, initialClassName, loading = "lazy" }: 
             <span
                 aria-hidden="true"
                 data-testid="provider-logo-initial"
-                className={cn("font-serif text-ink-muted", initialClassName)}
+                className={cn("text-box-cap font-serif text-ink-muted", initialClassName)}
             >
                 {initialOf(name)}
             </span>
