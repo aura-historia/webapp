@@ -1,8 +1,13 @@
 const DEFAULT_API_BASE_URL = "https://api.aura-historia.com";
 const DEFAULT_MCP_BASE_URL = "https://mcp.aura-historia.com";
 
+/**
+ * The API's base URL, without a trailing slash: the generated client appends paths that start
+ * with `/`, and the API answers `//v1/…` with 404. A configured value may carry one (the
+ * Worker's runtime `VITE_API_URL` on the preview deployments does).
+ */
 export function getApiBaseUrl(configuredBaseUrl?: string): string {
-    return configuredBaseUrl ?? DEFAULT_API_BASE_URL;
+    return (configuredBaseUrl ?? DEFAULT_API_BASE_URL).replace(/\/+$/, "");
 }
 
 /**
