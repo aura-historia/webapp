@@ -7,7 +7,12 @@ const DEFAULT_MCP_BASE_URL = "https://mcp.aura-historia.com";
  * Worker's runtime `VITE_API_URL` on the preview deployments does).
  */
 export function getApiBaseUrl(configuredBaseUrl?: string): string {
-    return (configuredBaseUrl ?? DEFAULT_API_BASE_URL).replace(/\/+$/, "");
+    const baseUrl = configuredBaseUrl ?? DEFAULT_API_BASE_URL;
+    let end = baseUrl.length;
+    while (end > 0 && baseUrl[end - 1] === "/") {
+        end--;
+    }
+    return baseUrl.slice(0, end);
 }
 
 /**
