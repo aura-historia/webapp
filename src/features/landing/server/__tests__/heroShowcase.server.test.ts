@@ -121,7 +121,7 @@ describe("loadHeroShowcase", () => {
         const second = await loadHeroShowcase(input, ORIGIN);
 
         expect(cache.put).toHaveBeenCalledTimes(1);
-        expect(second).toEqual(first);
+        expect(second.steps).toEqual(first.steps);
         expect(mockSearch).not.toHaveBeenCalled();
     });
 

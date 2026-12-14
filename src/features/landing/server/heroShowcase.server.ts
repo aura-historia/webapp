@@ -38,6 +38,23 @@ export function heroShowcaseQueries(language: Language): string[] {
         : [];
 }
 
+// TEMPORARY DIAGNOSTIC (PR #1537): why the preview deployment's wall stays empty. Collects
+// public facts only (statuses, counts, error messages), logs them and returns them with the
+// showcase. Remove before merging.
+type Diagnostic = Record<string, unknown>;
+let diagnostics: Diagnostic[] = [];
+function diagnose(entry: Diagnostic): void {
+    diagnostics.push(entry);
+}
+function describeError(error: unknown): string {
+    if (error instanceof Error) return `${error.name}: ${error.message}`.slice(0, 300);
+    try {
+        return JSON.stringify(error).slice(0, 300);
+    } catch {
+        return String(error).slice(0, 300);
+    }
+}
+
 /** The Workers Cache API's default cache; absent outside workerd, such as in unit tests. */
 function getEdgeCache(): Cache | undefined {
     return (globalThis as { caches?: { default?: Cache } }).caches?.default;
@@ -83,8 +100,10 @@ async function coveredCountries(): Promise<string[] | undefined> {
             .sort((a, b) => total(b) - total(a))
             .slice(0, MAX_COUNTRIES)
             .map((entry) => entry.country);
+        diagnose({ step: "coverage", countries });
         return countries.length > 0 ? countries : undefined;
-    } catch {
+    } catch (error) {
+        diagnose({ step: "coverage", error: describeError(error) });
         return undefined;
     }
 }
@@ -94,22 +113,47 @@ async function searchStep(
     input: HeroShowcaseInput,
     countries: string[] | undefined,
 ): Promise<HeroShowcaseStep> {
-    const { data } = await simpleSearchProductListings({
-        baseUrl: getApiBaseUrl(env.VITE_API_URL),
-        // Anonymous: the showcase is the same for every visitor and is cached at the edge.
-        security: [],
-        query: {
-            productQuery: [query],
-            size: HERO_SHOWCASE_SEARCH_SIZE,
-            language: input.language,
-            currency: input.currency,
-            ...(countries ? { geography: { countries } } : {}),
-        },
-        querySerializer: listingGeographyQuerySerializer,
-        signal: AbortSignal.timeout(BACKEND_TIMEOUT_MS),
-        throwOnError: true,
+    let result: Awaited<ReturnType<typeof simpleSearchProductListings<false>>>;
+    try {
+        result = await simpleSearchProductListings({
+            baseUrl: getApiBaseUrl(env.VITE_API_URL),
+            // Anonymous: the showcase is the same for every visitor and is cached at the edge.
+            security: [],
+            query: {
+                productQuery: [query],
+                size: HERO_SHOWCASE_SEARCH_SIZE,
+                language: input.language,
+                currency: input.currency,
+                ...(countries ? { geography: { countries } } : {}),
+            },
+            querySerializer: listingGeographyQuerySerializer,
+            signal: AbortSignal.timeout(BACKEND_TIMEOUT_MS),
+        });
+    } catch (error) {
+        diagnose({ step: "search", query, error: describeError(error) });
+        throw error;
+    }
+    const status = result.response?.status;
+    if (result.error || !result.data) {
+        diagnose({ step: "search", query, status, error: describeError(result.error) });
+        throw new Error(`Search failed with ${status}`);
+    }
+    const items = result.data.items.map(({ item }) => item);
+    const listings = selectHeroShowcaseListings(result.data.items, input.language);
+    diagnose({
+        step: "search",
+        query,
+        status,
+        url: result.request?.url.replace(/countries%5D%5B\d+%5D=[A-Z]{2}&?/g, "").slice(0, 300),
+        items: items.length,
+        withHttpsImage: items.filter((i) => i.image?.url?.startsWith("https://")).length,
+        withPrice: items.filter((i) => i.displayPrice?.type === "MONETARY").length,
+        allowed: items.filter((i) => i.contentPolicy?.decision === "ALLOWED").length,
+        titleLanguages: [...new Set(items.map((i) => i.title?.localized.language))].slice(0, 5),
+        withCountry: items.filter((i) => i.geography?.country).length,
+        kept: listings.length,
     });
-    return { query, listings: selectHeroShowcaseListings(data.items, input.language) };
+    return { query, listings };
 }
 
 async function readCached(cache: Cache, key: Request): Promise<HeroShowcase | undefined> {
@@ -147,12 +191,15 @@ export async function loadHeroShowcase(
     input: HeroShowcaseInput,
     origin: string,
 ): Promise<HeroShowcase> {
+    diagnostics = [];
     const queries = heroShowcaseQueries(input.language);
-    if (queries.length === 0) return { steps: [] };
+    diagnose({ step: "start", input, queries, apiBaseUrl: getApiBaseUrl(env.VITE_API_URL) });
+    if (queries.length === 0) return finish({ steps: [] });
     const cache = getEdgeCache();
     const key = heroShowcaseCacheKey(input, queries, origin);
     const cached = cache ? await readCached(cache, key) : undefined;
-    if (cached) return cached;
+    diagnose({ step: "cache", available: cache !== undefined, hit: cached !== undefined });
+    if (cached) return finish(cached);
 
     const countries = await coveredCountries();
     const results = await Promise.allSettled(
@@ -167,5 +214,11 @@ export async function loadHeroShowcase(
 
     const complete = countries !== undefined && results.every((r) => r.status === "fulfilled");
     if (cache && complete) await store(cache, key, showcase);
-    return showcase;
+    return finish(showcase);
+}
+
+function finish(showcase: HeroShowcase): HeroShowcase {
+    const collected = diagnostics;
+    console.log("[hero-showcase:diagnostic]", JSON.stringify(collected));
+    return { ...showcase, diagnostics: collected } as HeroShowcase;
 }
