@@ -23,6 +23,17 @@ const IMAGE_BUTTON_CLASS = cn(
     "inline-flex size-9 cursor-pointer items-center justify-center rounded-pill disabled:cursor-default",
     "focus-ring",
 );
+/**
+ * "Visit provider" in the card footer. Below a 15rem footer (phones) it is an icon button, the arrow
+ * in a 32px ringed circle with a 44px tap area, its circle level with the card's edge; the label
+ * stays for screen readers. From 15rem the label shows beside the arrow (#1520).
+ */
+const MERCHANT_ACTION_CLASS = cn(
+    "relative inline-flex size-11 shrink-0 items-center justify-center -me-1.5 rounded-pill text-meta font-medium",
+    "before:absolute before:inset-1.5 before:rounded-pill before:ring-1 before:ring-line-strong before:ring-inset before:content-['']",
+    "@min-[15rem]:me-0 @min-[15rem]:size-auto @min-[15rem]:min-h-11 @min-[15rem]:justify-start @min-[15rem]:gap-1.5 @min-[15rem]:rounded-xs @min-[15rem]:before:content-none",
+);
+const MERCHANT_LABEL_CLASS = "sr-only @min-[15rem]:not-sr-only";
 const BADGE_CLASS =
     "absolute top-2.5 left-2.5 z-10 rounded-sm bg-oxblood px-[7px] py-1 font-mono text-tag text-on-oxblood uppercase";
 
@@ -235,53 +246,38 @@ function SearchResultCardComponent({
 
             {/* Availability on the card's bottom edge, level across a row; the title and image
                 open the listing, so there is no separate Details link. Below a 15rem card (phones)
-                the status takes the full width and the provider link sits under it (#1520). */}
-            <div className="@container mt-auto border-t border-line-subtle">
-                <div className="flex flex-col @min-[15rem]:min-h-11 @min-[15rem]:flex-row @min-[15rem]:items-center @min-[15rem]:gap-2.5">
-                    <span
-                        className={cn(
-                            "inline-flex min-h-8 min-w-0 items-center gap-1.5 text-meta @min-[15rem]:min-h-0 @min-[15rem]:flex-1",
-                            tone === "gone" ? "text-ink-muted" : "text-ink-secondary",
-                        )}
-                    >
-                        <StatusDot tone={STATUS_DOT[tone]} size="sm" />
-                        <span className="truncate">
-                            {t(getListingStatusLabelKey(product.availability, product.lifecycle))}
-                        </span>
-                    </span>
-                    {!isWithdrawn && merchantUrl ? (
-                        <a
-                            href={merchantUrl}
-                            target="_blank"
-                            rel={outboundLinkRel(product.viewLink?.affiliate ?? false)}
-                            className={cn(
-                                // Stacked, the link is as tall as the status row; its tap area reaches 6px above and below, to 44px.
-                                "relative inline-flex min-h-8 shrink-0 items-center gap-1.5 self-start text-meta font-medium hover:text-brass-ink before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-['']",
-                                "@min-[15rem]:min-h-11 @min-[15rem]:self-auto @min-[15rem]:before:content-none",
-                                "focus-ring",
-                            )}
-                        >
-                            {t("product.toMerchant")}
-                            <ArrowUpRight
-                                aria-hidden="true"
-                                className="size-3.5"
-                                strokeWidth={1.8}
-                            />
-                        </a>
-                    ) : (
-                        <span
-                            aria-disabled="true"
-                            className="inline-flex min-h-8 shrink-0 items-center gap-1.5 self-start text-meta font-medium text-ink-muted opacity-35 @min-[15rem]:min-h-11 @min-[15rem]:self-auto"
-                        >
-                            {t("product.toMerchant")}
-                            <ArrowUpRight
-                                aria-hidden="true"
-                                className="size-3.5"
-                                strokeWidth={1.8}
-                            />
-                        </span>
+                the provider link is an icon button, so the status keeps the row's width (#1520). */}
+            <div className="@container mt-auto flex min-h-11 items-center gap-2.5 border-t border-line-subtle">
+                <span
+                    className={cn(
+                        "inline-flex min-w-0 flex-1 items-center gap-1.5 text-meta",
+                        tone === "gone" ? "text-ink-muted" : "text-ink-secondary",
                     )}
-                </div>
+                >
+                    <StatusDot tone={STATUS_DOT[tone]} size="sm" />
+                    <span className="truncate">
+                        {t(getListingStatusLabelKey(product.availability, product.lifecycle))}
+                    </span>
+                </span>
+                {!isWithdrawn && merchantUrl ? (
+                    <a
+                        href={merchantUrl}
+                        target="_blank"
+                        rel={outboundLinkRel(product.viewLink?.affiliate ?? false)}
+                        className={cn(MERCHANT_ACTION_CLASS, "hover:text-brass-ink", "focus-ring")}
+                    >
+                        <span className={MERCHANT_LABEL_CLASS}>{t("product.toMerchant")}</span>
+                        <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+                    </a>
+                ) : (
+                    <span
+                        aria-disabled="true"
+                        className={cn(MERCHANT_ACTION_CLASS, "text-ink-muted opacity-35")}
+                    >
+                        <span className={MERCHANT_LABEL_CLASS}>{t("product.toMerchant")}</span>
+                        <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+                    </span>
+                )}
             </div>
         </article>
     );
