@@ -836,6 +836,10 @@ html {
     }
     .catalogue-wall[data-ready] {
         opacity: 1;
+        /* Fades in on arrival; browsers without @starting-style show it at once. */
+        @starting-style {
+            opacity: 0;
+        }
     }
     .catalogue-wall[data-still] .catalogue-wall-track,
     .catalogue-wall:has(.catalogue-wall-card:hover) .catalogue-wall-track {
@@ -877,8 +881,8 @@ html {
             radial-gradient(
                 ellipse 44% 48% at 50% 42%,
                 color-mix(in srgb, var(--surface) 97%, transparent) 0%,
-                color-mix(in srgb, var(--surface) 90%, transparent) 50%,
-                color-mix(in srgb, var(--surface) 25%, transparent) 100%
+                color-mix(in srgb, var(--surface) 92%, transparent) 60%,
+                color-mix(in srgb, var(--surface) 30%, transparent) 100%
             ),
             linear-gradient(
                 180deg,

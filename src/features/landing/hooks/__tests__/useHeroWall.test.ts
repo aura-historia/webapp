@@ -5,13 +5,16 @@ import { useHeroWall } from "../useHeroWall.ts";
 
 const mockUseHeroShowcase = vi.hoisted(() => vi.fn());
 const mockUseVerifiedImages = vi.hoisted(() => vi.fn());
-const media = vi.hoisted(() => ({ wide: true, reduceMotion: false }));
+const media = vi.hoisted(() => ({ wide: true, reduceMotion: false, inView: true }));
 
 vi.mock("@/features/landing/hooks/useHeroShowcase.ts", () => ({
     useHeroShowcase: mockUseHeroShowcase,
 }));
 vi.mock("@/features/landing/hooks/useVerifiedImages.ts", () => ({
     useVerifiedImages: mockUseVerifiedImages,
+}));
+vi.mock("react-intersection-observer", () => ({
+    useInView: () => ({ ref: () => {}, inView: media.inView }),
 }));
 vi.mock("@/hooks/common/useMediaQuery.ts", () => ({
     useMediaQuery: (query: string) =>
@@ -63,6 +66,7 @@ describe("useHeroWall", () => {
         vi.useFakeTimers();
         media.wide = true;
         media.reduceMotion = false;
+        media.inView = true;
         mockUseHeroShowcase.mockReturnValue({ data: SHOWCASE, isError: false, isSuccess: true });
         mockUseVerifiedImages.mockImplementation(allImagesFit);
     });
@@ -72,17 +76,43 @@ describe("useHeroWall", () => {
         vi.unstubAllGlobals();
     });
 
-    it("fetches the example queries of the page language", () => {
+    it("fetches once hydrated", () => {
         renderWall();
 
-        expect(mockUseHeroShowcase).toHaveBeenCalledWith(QUERIES, true);
+        expect(mockUseHeroShowcase).toHaveBeenCalledWith(true);
     });
 
-    it("waits with an empty placeholder while the listings load", () => {
+    it("shows the first query while the listings load", () => {
         mockUseHeroShowcase.mockReturnValue({ data: undefined, isError: false, isSuccess: false });
         const { result } = renderWall();
 
-        expect(result.current).toMatchObject({ status: "pending", placeholder: "" });
+        expect(result.current).toMatchObject({ status: "pending", placeholder: QUERIES[0] });
+    });
+
+    it("stays pending, not off, while the first step's images are still loading", () => {
+        mockUseVerifiedImages.mockImplementation(
+            (urls: readonly string[]) =>
+                new Map(urls.slice(0, 2).map((url) => [url, "ok" as const])),
+        );
+        const { result } = renderWall();
+
+        expect(result.current.status).toBe("pending");
+    });
+
+    it("checks the first step's images first, and the others once the wall is up", () => {
+        renderWall();
+        const calls = mockUseVerifiedImages.mock.calls.map(([urls]) => urls as string[]);
+
+        expect(calls[0].every((url) => url.includes("madonna"))).toBe(true);
+        expect(calls.at(-1)?.some((url) => url.includes("commode"))).toBe(true);
+    });
+
+    it("keeps a wall that is up when a later request fails", () => {
+        const { result, rerender } = renderWall();
+        mockUseHeroShowcase.mockReturnValue({ data: SHOWCASE, isError: true, isSuccess: false });
+        rerender();
+
+        expect(result.current.status).toBe("shown");
     });
 
     it("stays off with Save-Data, without fetching", () => {
@@ -91,7 +121,7 @@ describe("useHeroWall", () => {
 
         expect(result.current.status).toBe("off");
         expect(result.current.placeholder).toBeUndefined();
-        expect(mockUseHeroShowcase).toHaveBeenCalledWith(QUERIES, false);
+        expect(mockUseHeroShowcase).toHaveBeenCalledWith(false);
     });
 
     it("stays off when the listings cannot be loaded, so the field types its own examples", () => {
@@ -185,6 +215,35 @@ describe("useHeroWall", () => {
         });
     });
 
+    it("ends the demo when the visitor uses the field before the wall has appeared", () => {
+        mockUseHeroShowcase.mockReturnValue({ data: undefined, isError: false, isSuccess: false });
+        const { result, rerender } = renderWall();
+
+        act(() => result.current.stop());
+        mockUseHeroShowcase.mockReturnValue({ data: SHOWCASE, isError: false, isSuccess: true });
+        rerender();
+        act(() => vi.advanceTimersByTime(30_000));
+
+        expect(result.current).toMatchObject({
+            status: "shown",
+            answered: -1,
+            placeholder: QUERIES[0],
+            showControl: false,
+            still: true,
+        });
+    });
+
+    it("holds the typing while the hero is off screen", () => {
+        const { result, rerender } = renderWall();
+        advanceUntil(() => result.current.placeholder === "Mad");
+
+        media.inView = false;
+        rerender();
+        act(() => vi.advanceTimersByTime(10_000));
+
+        expect(result.current).toMatchObject({ placeholder: "Mad", still: true });
+    });
+
     it("shows the first answer still under reduced motion, without a control", () => {
         media.reduceMotion = true;
         const { result } = renderWall();
@@ -197,6 +256,9 @@ describe("useHeroWall", () => {
             still: true,
             showControl: false,
         });
+        // The later steps never show, so their images are never loaded.
+        const urls = mockUseVerifiedImages.mock.calls.flatMap(([checked]) => checked as string[]);
+        expect(urls.some((url) => url.includes("commode"))).toBe(false);
     });
 
     it("leaves the previous answer standing when a step has too few usable images", () => {

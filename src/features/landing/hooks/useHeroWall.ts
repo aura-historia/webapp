@@ -45,7 +45,7 @@ export type HeroWallState = {
     readonly showControl: boolean;
     readonly paused: boolean;
     readonly togglePause: () => void;
-    /** Ends the demo for good, as when the visitor starts using the search field. */
+    /** Ends the demo for good, as when the visitor presses or types in the search field. */
     readonly stop: () => void;
     readonly heroRef: (node?: Element | null) => void;
 };
@@ -64,7 +64,8 @@ function isString(value: unknown): value is string {
  * once the first step's images have loaded and checked out; the typewriter then types each query
  * and the wall answers when a query is complete. On wide screens the steps are the example queries
  * and then the first again, where the wall rests; on phones only the first. A visitor can pause it,
- * and focusing the search field ends it. Under reduced motion it shows the first answer, still.
+ * and pressing or typing in the search field ends it, even before the wall has appeared. Under
+ * reduced motion it shows the first answer, still.
  */
 export function useHeroWall(): HeroWallState {
     const { t } = useTranslation();
@@ -83,7 +84,7 @@ export function useHeroWall(): HeroWallState {
         return Array.isArray(list) ? list.filter(isString).slice(0, 3) : [];
     }, [t]);
     const wanted = hydrated && queries.length > 0 && !prefersSavingData();
-    const showcase = useHeroShowcase(queries, wanted);
+    const showcase = useHeroShowcase(wanted);
 
     const perStep = wide ? WIDE_IMAGES_PER_STEP : NARROW_IMAGES_PER_STEP;
     const sequence = useMemo((): HeroShowcaseStep[] => {
@@ -109,10 +110,12 @@ export function useHeroWall(): HeroWallState {
     const firstOk = firstUrls.filter((url) => checks.get(url) === "ok").length;
     const firstSettled = firstUrls.every((url) => checks.has(url));
     const firstReady = firstOk >= Math.min(MIN_STEP_IMAGES, firstUrls.length) && firstOk > 0;
-    if (firstReady && !checkAllSteps) setCheckAllSteps(true);
+    // The later steps' images only when they will be shown: not under reduced motion or once ended.
+    if (firstReady && !checkAllSteps && !reduceMotion && !stopped) setCheckAllSteps(true);
 
+    // A failure counts only without data: a wall that is up stays up.
     const failed =
-        showcase.isError ||
+        (showcase.isError && !showcase.data) ||
         (showcase.isSuccess && sequence.length === 0) ||
         (firstSettled && firstUrls.length > 0 && !firstReady);
     // Before hydration the wall may still come: "pending" keeps its room in the prerendered HTML.
@@ -154,7 +157,8 @@ export function useHeroWall(): HeroWallState {
 
     const rested = typewriter.finished || stopped;
     let placeholder: string | undefined;
-    if (status === "pending") placeholder = "";
+    // While the wall loads, the field shows the first query it will type.
+    if (status === "pending") placeholder = queries[0] ?? "";
     else if (shown) {
         placeholder =
             reduceMotion || stopped ? (examples[Math.max(answered, 0)] ?? "") : typewriter.text;
@@ -174,7 +178,7 @@ export function useHeroWall(): HeroWallState {
         paused,
         togglePause: () => setPaused((current) => !current),
         stop: () => {
-            if (shown) setStopped(true);
+            if (status !== "off") setStopped(true);
         },
         heroRef,
     };

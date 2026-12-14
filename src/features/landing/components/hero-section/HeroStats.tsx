@@ -19,14 +19,15 @@ const STAT_KEYS = [
 
 type StatKey = (typeof STAT_KEYS)[number];
 
-/** From a million, live objects read as "1.8M"; below that every figure is exact. */
+/** From a million, live and weekly objects read as "1.8M"; below that every figure is exact. */
 const COMPACT_FROM = 1_000_000;
 
 // One mono line under the search, wrapping as it needs: left-aligned on phones like the copy,
-// centred from 640px. The list reserves its lines (three on phones, two from 640px), so the
-// skeleton and the loaded figures have the same height.
+// centred from 640px and no wider than the catalogue wall's dim middle columns, so no lit card
+// shows through the figures. The list reserves three lines, so the skeleton and the loaded
+// figures have the same height.
 const LIST_CLASS =
-    "flex min-h-[calc(3lh+0.75rem)] w-full flex-wrap content-start gap-y-1.5 font-mono text-legend text-ink-muted uppercase sm:min-h-[calc(2lh+0.375rem)] sm:max-w-[820px] sm:justify-center sm:text-label";
+    "flex min-h-[calc(3lh+0.75rem)] w-full flex-wrap content-start gap-y-1.5 font-mono text-legend text-ink-muted uppercase sm:max-w-[600px] sm:justify-center sm:text-label";
 const SEPARATOR_CLASS = "px-2 text-line-strong sm:px-3";
 const FIGURE_CLASS = "text-ink";
 
@@ -37,7 +38,7 @@ function statValue(overview: PublicOverview, key: StatKey): number {
 }
 
 function formatStat(key: StatKey, value: number, language: string): string {
-    const compact = key === "liveObjects" && value >= COMPACT_FROM;
+    const compact = (key === "liveObjects" || key === "newObjects") && value >= COMPACT_FROM;
     return new Intl.NumberFormat(
         language,
         compact ? { notation: "compact", maximumFractionDigits: 1 } : undefined,

@@ -1,5 +1,9 @@
+import { useEffect, useRef } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { HeroSearch } from "@/features/landing/components/hero-section/HeroSearch.tsx";
+import {
+    HERO_SEARCH_ID,
+    HeroSearch,
+} from "@/features/landing/components/hero-section/HeroSearch.tsx";
 import { HeroStats } from "@/features/landing/components/hero-section/HeroStats.tsx";
 import {
     HeroWallColumns,
@@ -74,6 +78,23 @@ export default function HeroSection() {
     const { t } = useTranslation();
     const wall = useHeroWall();
     const shown = wall.status === "shown";
+    // The control leaves once the demo rests; if it had keyboard focus, the search field takes it.
+    const controlFocused = useRef(false);
+    const controlFocus = {
+        onFocus: () => {
+            controlFocused.current = true;
+        },
+        onBlur: () => {
+            controlFocused.current = false;
+        },
+    };
+    useEffect(() => {
+        if (wall.showControl || !controlFocused.current) return;
+        controlFocused.current = false;
+        document
+            .querySelector<HTMLInputElement>(`#${HERO_SEARCH_ID} input`)
+            ?.focus({ preventScroll: true });
+    }, [wall.showControl]);
     const wideWall = shown && wall.layout === "wide";
     const narrowWall = shown && wall.layout === "narrow";
     const wallProps = {
@@ -123,7 +144,11 @@ export default function HeroSection() {
                         {/* The control's row stays when the demo ends, so nothing below moves. */}
                         <div className="flex h-11 justify-end px-(--page-gutter)">
                             {narrowWall && wall.showControl ? (
-                                <HeroWallControl paused={wall.paused} onToggle={wall.togglePause} />
+                                <HeroWallControl
+                                    paused={wall.paused}
+                                    onToggle={wall.togglePause}
+                                    {...controlFocus}
+                                />
                             ) : null}
                         </div>
                     </div>
@@ -133,6 +158,7 @@ export default function HeroSection() {
                 <HeroWallControl
                     paused={wall.paused}
                     onToggle={wall.togglePause}
+                    {...controlFocus}
                     className="absolute right-(--page-gutter) bottom-6 z-10 hidden md:inline-flex"
                 />
             ) : null}

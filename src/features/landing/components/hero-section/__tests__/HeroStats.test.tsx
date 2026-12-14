@@ -102,14 +102,15 @@ describe("HeroStats", () => {
         expect(container.querySelectorAll("li[aria-hidden]")).toHaveLength(2);
     });
 
-    it("shortens live objects from a million", async () => {
+    it("shortens live and weekly objects from a million", async () => {
         mockUsePublicOverview.mockReturnValue({
-            data: { ...overview, liveObjects: 1_800_000 },
+            data: { ...overview, liveObjects: 1_800_000, newObjectsLast7Days: 1_044_298 },
             isPending: false,
         });
         const container = await renderStats();
 
         expect(statTexts(container)).toContain("1,8 Mio. Aktive Objekte");
+        expect(statTexts(container)).toContain("1 Mio. In den letzten 7 Tagen hinzugefügt");
     });
 
     it("holds the line's room while the counts load", async () => {

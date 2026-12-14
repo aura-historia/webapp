@@ -9,12 +9,12 @@ import {
     selectHeroShowcaseListings,
 } from "@/data/internal/landing/HeroShowcase.ts";
 import { env } from "@/env.ts";
+import { resources } from "@/i18n/resources.ts";
 import { getApiBaseUrl } from "@/lib/apiBaseUrl.ts";
 
 export type HeroShowcaseInput = {
     readonly language: Language;
     readonly currency: Currency;
-    readonly queries: readonly string[];
 };
 
 /** How long the edge keeps a showcase: the wall is a sample of the index, not its latest state. */
@@ -23,31 +23,66 @@ export const HERO_SHOWCASE_EDGE_CACHE_TTL_SECONDS = 3600;
 export const HERO_SHOWCASE_SEARCH_SIZE = 100;
 /** The search accepts at most this many countries in one geography predicate. */
 const MAX_COUNTRIES = 100;
+/** A backend call that takes longer than this leaves its step (or the countries) out. */
+const BACKEND_TIMEOUT_MS = 8000;
+/**
+ * Bump when the selection rules change, so the edge stops serving showcases selected the old way.
+ */
+const CACHE_VERSION = "v1";
+
+/** The hero's example queries in a language, from the same translations the page types them from. */
+export function heroShowcaseQueries(language: Language): string[] {
+    const queries: unknown = resources[language].translation.landingPage.hero.wall.queries;
+    return Array.isArray(queries)
+        ? queries.filter((query): query is string => typeof query === "string").slice(0, 3)
+        : [];
+}
 
 /** The Workers Cache API's default cache; absent outside workerd, such as in unit tests. */
 function getEdgeCache(): Cache | undefined {
     return (globalThis as { caches?: { default?: Cache } }).caches?.default;
 }
 
-/** A synthetic key per language, currency and query list: nothing about the visitor. */
-export function heroShowcaseCacheKey(input: HeroShowcaseInput): Request {
-    const url = new URL(`https://hero-showcase.cache/v1/${input.language}/${input.currency}`);
-    for (const query of input.queries) url.searchParams.append("q", query);
+/**
+ * One key per language, currency and query list, on the site's own origin like the agent
+ * discovery documents: nothing about the visitor.
+ */
+export function heroShowcaseCacheKey(
+    input: HeroShowcaseInput,
+    queries: readonly string[],
+    origin: string,
+): Request {
+    const url = new URL(
+        `/__hero-showcase/${CACHE_VERSION}/${input.language}/${input.currency}`,
+        origin,
+    );
+    for (const query of queries) url.searchParams.append("q", query);
     return new Request(url.href);
 }
 
 /**
- * The countries with monitored sources. Used as a geography predicate that covers the whole
- * index, so each search summary carries its provider's country. `undefined` when the coverage
- * cannot be read: the wall then runs without countries.
+ * The countries with monitored sources, most sources first, as a geography predicate: only
+ * geographic search summaries carry their provider's country. Listings the backend cannot place
+ * in a country are left out of the wall. `undefined` when the coverage cannot be read: the wall
+ * then runs without countries.
  */
 async function coveredCountries(): Promise<string[] | undefined> {
     try {
         const { data } = await getPublicListingSourceCoverage({
             baseUrl: getApiBaseUrl(env.VITE_API_URL),
+            signal: AbortSignal.timeout(BACKEND_TIMEOUT_MS),
             throwOnError: true,
         });
-        const countries = data.byCountry.map((entry) => entry.country).slice(0, MAX_COUNTRIES);
+        const total = ({ sources }: (typeof data.byCountry)[number]) =>
+            sources.dealers +
+            sources.auctionHouses +
+            sources.marketplaces +
+            sources.auctionPlatforms;
+        const countries = data.byCountry
+            .filter((entry) => total(entry) > 0)
+            .sort((a, b) => total(b) - total(a))
+            .slice(0, MAX_COUNTRIES)
+            .map((entry) => entry.country);
         return countries.length > 0 ? countries : undefined;
     } catch {
         return undefined;
@@ -71,6 +106,7 @@ async function searchStep(
             ...(countries ? { geography: { countries } } : {}),
         },
         querySerializer: listingGeographyQuerySerializer,
+        signal: AbortSignal.timeout(BACKEND_TIMEOUT_MS),
         throwOnError: true,
     });
     return { query, listings: selectHeroShowcaseListings(data.items, input.language) };
@@ -107,15 +143,20 @@ async function store(cache: Cache, key: Request, showcase: HeroShowcase): Promis
  * the sequence skips it. Only a complete result is kept at the edge, so a passing backend error
  * is not served for an hour.
  */
-export async function loadHeroShowcase(input: HeroShowcaseInput): Promise<HeroShowcase> {
+export async function loadHeroShowcase(
+    input: HeroShowcaseInput,
+    origin: string,
+): Promise<HeroShowcase> {
+    const queries = heroShowcaseQueries(input.language);
+    if (queries.length === 0) return { steps: [] };
     const cache = getEdgeCache();
-    const key = heroShowcaseCacheKey(input);
+    const key = heroShowcaseCacheKey(input, queries, origin);
     const cached = cache ? await readCached(cache, key) : undefined;
     if (cached) return cached;
 
     const countries = await coveredCountries();
     const results = await Promise.allSettled(
-        input.queries.map((query) => searchStep(query, input, countries)),
+        queries.map((query) => searchStep(query, input, countries)),
     );
     const steps = results.flatMap((result) =>
         result.status === "fulfilled" && result.value.listings.length >= HERO_SHOWCASE_MIN_LISTINGS

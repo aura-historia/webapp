@@ -1031,7 +1031,9 @@ To sync a backend revision:
   `sourcesIndexed` and `languages` are mapped but not shown.
 - The hero's catalogue wall reads `simpleSearchProductListings` and
   `getPublicListingSourceCoverage` on the Worker (`getHeroShowcase` in
-  `src/features/landing/server`), anonymously (`security: []`) and with an explicit `baseUrl`. The
+  `src/features/landing/server`), anonymously (`security: []`), with an explicit `baseUrl` and an
+  8 s timeout per call. It takes only the language and the currency; the queries come from the
+  server's own translations (`landingPage.hero.wall.queries`). The
   search carries a `geography.countries` predicate built from the coverage's `byCountry`, because
   only geographic search summaries carry `geography.country`. `selectHeroShowcaseListings` maps the
   summaries in `src/data/internal/landing`; the search summary has no image dimensions and no

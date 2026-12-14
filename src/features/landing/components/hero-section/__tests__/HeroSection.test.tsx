@@ -1,4 +1,5 @@
 import { act, fireEvent, screen } from "@testing-library/react";
+import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import type { HeroShowcaseListing } from "@/data/internal/landing/HeroShowcase.ts";
@@ -167,13 +168,37 @@ describe("HeroSection", () => {
         expect(row?.querySelectorAll("[data-state='dim']")).toHaveLength(0);
     });
 
-    it("ends the demo when the visitor focuses the search field", async () => {
+    it("ends the demo when the visitor presses or types in the search field", async () => {
         const stop = vi.fn();
         await renderHero(wallState({ status: "shown", stop, placeholder: "Madonna Ölgemälde" }));
         const field = screen.getByLabelText("Den weltweiten Markt durchsuchen");
 
         expect(field).toHaveAttribute("placeholder", "Madonna Ölgemälde");
         fireEvent.focus(field);
-        expect(stop).toHaveBeenCalled();
+        expect(stop).not.toHaveBeenCalled();
+        fireEvent.pointerDown(field);
+        fireEvent.change(field, { target: { value: "Kommode" } });
+        expect(stop).toHaveBeenCalledTimes(2);
+    });
+
+    it("hands keyboard focus to the search field when the control leaves", async () => {
+        let state = wallState({ status: "shown", layout: "wide", showControl: true });
+        mockUseHeroWall.mockImplementation(() => state);
+        let forceRender = () => {};
+        function Harness() {
+            const [, setTick] = useState(0);
+            forceRender = () => setTick((tick) => tick + 1);
+            return <HeroSection />;
+        }
+        await act(async () => {
+            renderWithRouter(<Harness />, { initialEntries: ["/"] });
+        });
+        act(() => screen.getByRole("button", { name: "Bewegte Objekte anhalten" }).focus());
+
+        state = { ...state, showControl: false };
+        act(() => forceRender());
+
+        expect(screen.queryByRole("button", { name: /Bewegte Objekte/ })).not.toBeInTheDocument();
+        expect(screen.getByLabelText("Den weltweiten Markt durchsuchen")).toHaveFocus();
     });
 });

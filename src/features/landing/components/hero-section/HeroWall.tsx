@@ -17,6 +17,13 @@ const CARDS_PER_COLUMN = 6;
 const COLUMN_DURATIONS = [118, 140, 104, 132, 112, 146, 124, 108, 136, 116, 128];
 /** Cards in the phone row. */
 const ROW_CARDS = 8;
+/**
+ * The phone card's text block. Its lines have fixed heights (the provider line fits the Partner
+ * badge), so the skeleton built from the same classes holds exactly the card's height.
+ */
+const COMPACT_BODY_CLASS = "flex flex-col gap-0.5 px-2.5 pt-2 pb-2.5 text-meta";
+const COMPACT_PROVIDER_LINE_CLASS = "flex h-5 items-center";
+const COMPACT_LINE_CLASS = "h-[1lh]";
 const ROW_DURATION = 80;
 
 export type WallCardState = "idle" | "lit" | "dim";
@@ -81,10 +88,16 @@ function WallCard({
                         />
                     </span>
                     {compact ? (
-                        <span className="flex flex-col gap-0.5 px-2.5 pt-2 pb-2.5 text-meta">
-                            <ProviderName listing={listing} />
-                            <span className="min-h-[1lh] truncate text-ink-muted">{country}</span>
-                            <span className="font-medium text-ink">{price}</span>
+                        <span className={COMPACT_BODY_CLASS}>
+                            <span className={COMPACT_PROVIDER_LINE_CLASS}>
+                                <ProviderName listing={listing} />
+                            </span>
+                            <span className={cn(COMPACT_LINE_CLASS, "truncate text-ink-muted")}>
+                                {country}
+                            </span>
+                            <span className={cn(COMPACT_LINE_CLASS, "font-medium text-ink")}>
+                                {price}
+                            </span>
                         </span>
                     ) : (
                         <span className="flex flex-col gap-1.5 px-3 pt-2.5 pb-3">
@@ -255,7 +268,11 @@ export function HeroWallRowSkeleton() {
                     className="w-[140px] shrink-0 overflow-hidden rounded-field bg-surface-sunken shadow-ring"
                 >
                     <div className="aspect-4/5 bg-line-subtle" />
-                    <div className="h-[4.75rem]" />
+                    <div className={COMPACT_BODY_CLASS}>
+                        <div className={COMPACT_PROVIDER_LINE_CLASS} />
+                        <div className={COMPACT_LINE_CLASS} />
+                        <div className={COMPACT_LINE_CLASS} />
+                    </div>
                 </div>
             ))}
         </div>
@@ -265,6 +282,8 @@ export function HeroWallRowSkeleton() {
 type HeroWallControlProps = {
     readonly paused: boolean;
     readonly onToggle: () => void;
+    readonly onFocus?: () => void;
+    readonly onBlur?: () => void;
     readonly className?: string;
 };
 
@@ -272,7 +291,13 @@ type HeroWallControlProps = {
  * Pause / Play for the wall while its demo runs (WCAG 2.2.2): the label says what it does next,
  * and it carries no `aria-pressed`, so a screen reader never announces a pressed "Play".
  */
-export function HeroWallControl({ paused, onToggle, className }: HeroWallControlProps) {
+export function HeroWallControl({
+    paused,
+    onToggle,
+    onFocus,
+    onBlur,
+    className,
+}: HeroWallControlProps) {
     const { t } = useTranslation();
     const Icon = paused ? Play : Pause;
 
@@ -280,11 +305,13 @@ export function HeroWallControl({ paused, onToggle, className }: HeroWallControl
         <button
             type="button"
             onClick={onToggle}
+            onFocus={onFocus}
+            onBlur={onBlur}
             aria-label={t(
                 paused ? "landingPage.hero.wall.playLabel" : "landingPage.hero.wall.pauseLabel",
             )}
             className={cn(
-                "inline-flex h-11 cursor-pointer items-center gap-2 rounded-pill bg-surface/70 px-4 font-mono text-label text-ink-secondary uppercase shadow-[inset_0_0_0_1px_var(--line)] backdrop-blur-sm transition-colors hover:text-ink",
+                "inline-flex h-11 cursor-pointer items-center gap-2 rounded-pill bg-surface/70 px-4 font-mono text-label text-ink-secondary uppercase shadow-ring backdrop-blur-sm transition-colors hover:text-ink",
                 "focus-ring",
                 className,
             )}

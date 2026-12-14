@@ -18,8 +18,8 @@ type HeroSearchProps = {
      */
     readonly placeholder?: string;
     /**
-     * Called when the visitor focuses the field or types in it, which ends the catalogue wall's
-     * demo. The field's own focus on arrival comes before the wall shows, so it ends nothing.
+     * Called when the visitor presses the field or types in it, which ends the catalogue wall's
+     * demo. Not on focus: the field focuses itself on arrival (`useHeroSearchFocus`).
      */
     readonly onInteract?: () => void;
 };
@@ -76,7 +76,7 @@ export function HeroSearch({ className, placeholder, onInteract }: HeroSearchPro
                     autoComplete="off"
                     value={value}
                     placeholder={placeholder ?? ownPlaceholder}
-                    onFocus={onInteract}
+                    onPointerDown={onInteract}
                     onChange={(event) => {
                         setValue(event.target.value);
                         setQuery(event.target.value);
