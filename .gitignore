@@ -10,6 +10,8 @@ dist-ssr
 .vinxi
 .env.local
 .wrangler
+# Build Output, generated types and local state of the Cloudflare Vite plugin and `cf`
+.cloudflare
 
 # IDE
 .vscode

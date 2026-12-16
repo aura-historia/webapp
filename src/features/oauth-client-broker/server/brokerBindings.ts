@@ -7,9 +7,9 @@ import {
 import { getBrokerAppOrigin } from "@/features/oauth-client-broker/lib/brokerUrls.ts";
 import type { WooCommerceOAuthBrokerTransaction } from "@/features/oauth-client-broker/server/WooCommerceOAuthBrokerTransaction.ts";
 
-/** The Durable Object class declared in `exports` in `wrangler.jsonc`. */
+/** The Durable Object class declared in `exports` in `cloudflare.config.ts`. */
 export const BROKER_TRANSACTIONS_EXPORT = "WooCommerceOAuthBrokerTransaction";
-/** Rate limiter binding name in `wrangler.jsonc`. */
+/** Rate limiter binding name in `cloudflare.config.ts`. */
 export const BROKER_RATE_LIMITER_BINDING = "OAUTH_BROKER_WOOCOMMERCE_RATE_LIMITER";
 
 /**

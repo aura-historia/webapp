@@ -34,7 +34,7 @@ export const STATIC_PAGES = [
 
 /**
  * The page's URL below a language prefix, without a trailing slash: `/de`, `/de/about-us`. Asset
- * serving drops trailing slashes (`html_handling` in `wrangler.jsonc`), so this is the URL that
+ * serving drops trailing slashes (`assets.htmlHandling` in `cloudflare.config.ts`), so this is the URL that
  * answers without a redirect, matching canonical and hreflang links.
  */
 export function localizedStaticPagePath(code: string, path: string): string {

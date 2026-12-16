@@ -17,9 +17,9 @@
         "openapi-ts": "openapi-ts && python scripts/generate_partner_products_openapi.py --input openapi/swagger.yaml",
         "prepare": "husky",
         "preview": "vite preview",
-        "deploy": "wrangler deploy",
-        "deploy:staging": "wrangler deploy --name aura-historia-staging",
-        "cf-typegen": "wrangler types",
+        "deploy": "cf deploy",
+        "deploy:staging": "cf deploy",
+        "cf-typegen": "cf workers types",
         "web-guidance": "DISABLE_TELEMETRY=1 modern-web-guidance"
     },
     "lint-staged": {
@@ -28,7 +28,7 @@
         ]
     },
     "dependencies": {
-        "@cloudflare/vite-plugin": "^1.72.0",
+        "@cloudflare/vite-plugin": "^2.0.3",
         "@fontsource-variable/geist": "^5.3.1",
         "@fontsource-variable/geist-mono": "^5.3.1",
         "@fontsource-variable/newsreader": "^5.3.1",
@@ -102,10 +102,10 @@
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-react": "^6.3.1",
         "@vitest/coverage-v8": "5.1.2",
+        "cf": "^1.1.0",
         "d3-geo": "3.1.2",
         "husky": "^9.1.7",
         "jsdom": "^31.3.0",
-        "jsonc-parser": "^3.3.1",
         "lint-staged": "^17.7.0",
         "modern-web-guidance": "^1.0.4",
         "topojson-client": "3.1.0",
@@ -113,7 +113,6 @@
         "vite": "^8.4.2",
         "vitest": "^5.1.2",
         "webmcp-types": "0.2.1",
-        "world-atlas": "2.0.2",
-        "wrangler": "^4.173.1"
+        "world-atlas": "2.0.2"
     }
 }

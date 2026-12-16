@@ -173,8 +173,8 @@ Every page URL has a language prefix and no trailing slash: `/de`, `/de/about-us
 `/de/products/…`. Canonical, hreflang, `og:url`, sitemap and `llms.txt` URLs use that form, so each
 one answers `200` without a redirect.
 
-- Prerendered pages are written as `/de/about-us/index.html`. `assets.html_handling` in
-  `wrangler.jsonc` is `drop-trailing-slash`, which serves them at `/de/about-us` and redirects
+- Prerendered pages are written as `/de/about-us/index.html`. `assets.htmlHandling` in
+  `cloudflare.config.ts` is `drop-trailing-slash`, which serves them at `/de/about-us` and redirects
   `/de/about-us/` there. Do not switch it back to the default (`auto-trailing-slash`), which
   redirects the other way and turns every canonical URL into a redirect.
 - `localizedStaticPagePath` in `src/lib/seo/staticPages.ts` names prerendered pages, the language
@@ -282,7 +282,7 @@ owns the bodies, media types and the environment's URLs.
   answers these paths before TanStack Start, so the root route never locale-redirects them or
   renders HTML. Other paths below `/.well-known/agent-skills/` are a JSON `404` without a backend
   call; skill names must match the Agent Skills name rules.
-- `src/worker.ts`, the Wrangler `main`, must re-export `src/server.ts`. Re-exporting
+- `src/worker.ts`, the Worker's `entrypoint` in `cloudflare.config.ts`, must re-export `src/server.ts`. Re-exporting
   `@tanstack/react-start/server-entry` there instead serves TanStack Start's default entry and
   silently skips the forwarding table and the site-wide headers (`src/__tests__/server.test.ts`).
 - Deliberately not published: `/.well-known/openid-configuration` (Aura is no OpenID provider for
@@ -300,7 +300,7 @@ owns the bodies, media types and the environment's URLs.
   skills index and each `SKILL.md` agree on digests again shortly after a backend release. Clients get
   `public, max-age=0`. The OAuth metadata is never cached here; its `no-store` passes through.
 - The API origin is `VITE_API_URL`; the MCP origin is `VITE_MCP_URL` or, by default, the API host's
-  `mcp.` sibling (`getMcpBaseUrl` in `src/lib/apiBaseUrl.ts`), so staging and Wrangler Previews built
+  `mcp.` sibling (`getMcpBaseUrl` in `src/lib/apiBaseUrl.ts`), so staging and Worker Previews built
   against the stage API use the stage MCP host.
 - Every HTML page names the API catalog in a `Link: </.well-known/api-catalog>; rel="api-catalog"`
   header (RFC 9727 §3): `src/server.ts` adds it to rendered pages and `public/_headers` to
@@ -364,7 +364,7 @@ the catalogue tools, and the webapp copies none of their definitions by hand. Th
     but the server answers tool calls with JSON only.
 - **Origins:** the MCP server checks `Origin` itself, in addition to gateway CORS. Production admits
   `https://aura-historia.com`; stage admits `https://stage.aura-historia.com` and
-  `http://localhost:3000`. On any other page origin, such as a Wrangler Preview, only the navigation
+  `http://localhost:3000`. On any other page origin, such as a Worker Preview, only the navigation
   tools are registered (`mcpPageOrigins.ts`; keep it in line with the backend's front-door origins).
   A self-hosted MCP server set through `VITE_MCP_URL` is expected to admit the page itself.
 - **Navigation tools:** the webapp's own tools are UI actions:
