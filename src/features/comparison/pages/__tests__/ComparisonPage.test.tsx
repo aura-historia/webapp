@@ -13,7 +13,7 @@ import { ComparisonPage } from "@/features/comparison/pages/ComparisonPage.tsx";
 import i18n from "@/i18n/i18nForTests";
 import { renderWithRouter } from "@/test/utils";
 
-function t(key: string, options?: Record<string, unknown>) {
+function t(key: string, options: Record<string, unknown> = {}) {
     return i18n.t(key, options);
 }
 

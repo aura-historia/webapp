@@ -98,7 +98,7 @@ export function ListLoaderRow({
                     </span>
                     {totalCount
                         ? t(allLoadedKey, { count: totalCount, ...allLoadedValues })
-                        : t(allLoadedFallbackKey, allLoadedValues)}
+                        : t(allLoadedFallbackKey, { ...allLoadedValues })}
                 </>
             )}
         </div>

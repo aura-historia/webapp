@@ -45,7 +45,7 @@ vi.mock("@tanstack/react-router", () => ({
     },
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 const notice: AdminContentNotice = {
     id: "ntc_1",

@@ -107,7 +107,7 @@ vi.mock("../../api/useAdminUserSecurity.ts", () => ({
     }),
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 const formatDate = (value: string) =>
     new Intl.DateTimeFormat("de", { dateStyle: "medium" }).format(new Date(value));
 

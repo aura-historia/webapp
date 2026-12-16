@@ -35,7 +35,7 @@ vi.mock("@/features/authentication/hooks/useResolvedAuth.ts", () => ({
     useResolvedAuth: () => ({ user: { userId: "user-1", username: "user" }, isLoading: false }),
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 const RELEASE = "iso-codes-4.20.1";
 const dto = (patch: Partial<UserAddressDto> = {}): UserAddressDto => ({
     addressId: "uaddr_1",

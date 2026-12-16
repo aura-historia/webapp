@@ -23,7 +23,7 @@ vi.mock("@tanstack/react-router", () => ({
     ),
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 describe("AdminSectionViews", () => {
     it.each([

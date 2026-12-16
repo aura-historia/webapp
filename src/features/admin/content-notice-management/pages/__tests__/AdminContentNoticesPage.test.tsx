@@ -19,7 +19,7 @@ vi.mock("../../components/AdminContentNoticeDialog.tsx", () => ({
     },
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 const listingNotice: AdminContentNoticeSummary = {
     id: "ntc_1",
