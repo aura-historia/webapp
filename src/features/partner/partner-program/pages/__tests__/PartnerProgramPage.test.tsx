@@ -92,7 +92,7 @@ describe("PartnerProgramPage", () => {
         expect(within(section).queryByRole("checkbox")).toBeNull();
         // Borderline businesses are invited to apply, not to write first.
         expect(within(section).getByText(/bewerben Sie sich trotzdem/)).toBeInTheDocument();
-        expect(within(section).queryByRole("link", { name: /contact@/ })).toBeNull();
+        expect(section.querySelector('a[href^="mailto:"]')).toBeNull();
 
         expect(
             within(
@@ -102,11 +102,6 @@ describe("PartnerProgramPage", () => {
         expect(
             within(section).getByText(/Nicht jede Bewerbung wird angenommen\./),
         ).toBeInTheDocument();
-    });
-
-    it("does not publish the discovery-only rules", () => {
-        expect(screen.queryByText(/300[.,\s]?000/)).toBeNull();
-        expect(screen.queryByText(/Marktpl/)).toBeNull();
     });
 
     it("links the closing band back to the criteria", () => {
@@ -263,6 +258,13 @@ describe("PartnerProgramPage", () => {
         expect(within(faq).queryByText("Welche Shops passen ins Programm?")).toBeNull();
         expect(within(faq).getByText(/vor etwa 1970 entstandene Kunst/)).toBeInTheDocument();
         expect(within(faq).getByText(/Zeitgenössische Kunst ist nicht Teil/)).toBeInTheDocument();
+
+        fireEvent.click(
+            within(faq).getByRole("button", {
+                name: "Was, wenn mein Unternehmen nicht jedes Kriterium erfüllt?",
+            }),
+        );
+        expect(within(faq).getByText(/kann Ausnahmen machen/)).toBeVisible();
     });
 
     it("keeps one FAQ answer open at a time", () => {

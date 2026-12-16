@@ -7,8 +7,10 @@ import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 
 /**
- * The partner admission criteria, in the order the page lists them. They follow the backend's
- * `docs/provider-eligibility.md` (Scope and Partner admission); change them together.
+ * The partner admission criteria, in the order the page lists them. They are based on the Scope
+ * and Partner admission sections of the backend's `docs/provider-eligibility.md`; the page drops
+ * its "careful descriptions" standard and lets a business that misses a criterion apply all the
+ * same. Keep the two in step when either changes.
  */
 const STANDARDS = ["business", "catalogue", "oldStock", "contemporary", "conduct"] as const;
 

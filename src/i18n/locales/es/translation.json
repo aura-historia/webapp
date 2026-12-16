@@ -1911,7 +1911,7 @@
             "description": "Tu web muestra piezas individuales, cada una con su propia página o ficha con un precio, «precio a consultar», una estimación o su disponibilidad."
           },
           "oldStock": {
-            "title": "Mayormente anterior a 1970",
+            "title": "Sobre todo, de antes de 1970 aproximadamente",
             "description": "El arte, las antigüedades, los objetos de diseño o los coleccionables son el centro de lo que vendes, y más de la mitad de tu stock se hizo antes de 1970 aproximadamente."
           },
           "contemporary": {
