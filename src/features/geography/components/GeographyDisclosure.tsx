@@ -10,10 +10,7 @@ import { cn } from "@/lib/utils.ts";
  * - `publicPartyLocation`: Party location forms (active locations are public).
  */
 export type GeographyDisclosureKind =
-    | "privateAddress"
-    | "savedOrigin"
-    | "browserLocation"
-    | "publicPartyLocation";
+    "privateAddress" | "savedOrigin" | "browserLocation" | "publicPartyLocation";
 
 interface GeographyDisclosureProps {
     readonly kind: GeographyDisclosureKind;

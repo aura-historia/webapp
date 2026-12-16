@@ -181,12 +181,7 @@ export function clearAdminUserFilters(filters: AdminUserFilters): AdminUserFilte
 
 /** How a direction reads for a field: alphabetical, by date, or plain ascending/descending. */
 export type AdminUserSortDirectionKey =
-    | "alphaAsc"
-    | "alphaDesc"
-    | "oldest"
-    | "newest"
-    | "asc"
-    | "desc";
+    "alphaAsc" | "alphaDesc" | "oldest" | "newest" | "asc" | "desc";
 
 export type AdminUserSortOption = {
     /** `field:order`, the value of the combined sort select. */

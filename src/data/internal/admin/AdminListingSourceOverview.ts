@@ -25,11 +25,7 @@ import {
 export type AdminListingCountDistribution = AdminCountDistribution;
 
 export type AdminListingsPerSourceKey =
-    | "total"
-    | "active"
-    | "activeSoldOrUnavailable"
-    | "activeOther"
-    | "withdrawn";
+    "total" | "active" | "activeSoldOrUnavailable" | "activeOther" | "withdrawn";
 
 /** Table order: `active` splits into its two parts, then `withdrawn`. */
 export const ADMIN_LISTINGS_PER_SOURCE_KEYS: readonly AdminListingsPerSourceKey[] = [
@@ -41,9 +37,7 @@ export const ADMIN_LISTINGS_PER_SOURCE_KEYS: readonly AdminListingsPerSourceKey[
 ];
 
 export type AdminListingSourcePresenceKey =
-    | "withActiveListings"
-    | "onlyWithdrawnListings"
-    | "withoutListings";
+    "withActiveListings" | "onlyWithdrawnListings" | "withoutListings";
 
 export const ADMIN_LISTING_SOURCE_PRESENCE_KEYS: readonly AdminListingSourcePresenceKey[] = [
     "withActiveListings",

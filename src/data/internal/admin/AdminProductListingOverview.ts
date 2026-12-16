@@ -40,11 +40,7 @@ export const ADMIN_LISTING_CONTENT_DISTRIBUTION_KEYS: readonly AdminListingConte
     ["titleLength", "descriptionLength", "imageCount"];
 
 export type AdminListingCoverageKey =
-    | "title"
-    | "description"
-    | "images"
-    | "availability"
-    | "embedding";
+    "title" | "description" | "images" | "availability" | "embedding";
 
 export const ADMIN_LISTING_COVERAGE_KEYS: readonly AdminListingCoverageKey[] = [
     "title",

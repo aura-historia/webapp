@@ -17,12 +17,7 @@ import { useResolvedAuth } from "@/features/authentication/hooks/useResolvedAuth
  * search location is never shown.
  */
 export type ShippingViewer =
-    | "checking"
-    | "signedOut"
-    | "noLocation"
-    | "assessed"
-    | "noTerms"
-    | "unavailable";
+    "checking" | "signedOut" | "noLocation" | "assessed" | "noTerms" | "unavailable";
 
 export function useShippingViewer({
     hasAssessment,

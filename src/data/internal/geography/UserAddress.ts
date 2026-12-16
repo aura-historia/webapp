@@ -35,8 +35,7 @@ export const USER_ADDRESS_RESOLUTION_STATUSES = [
     "UNAVAILABLE",
 ] as const satisfies readonly UserAddressResolutionDto["status"][];
 export type UserAddressResolutionStatus =
-    | (typeof USER_ADDRESS_RESOLUTION_STATUSES)[number]
-    | "UNKNOWN";
+    (typeof USER_ADDRESS_RESOLUTION_STATUSES)[number] | "UNKNOWN";
 
 /** Provider-derived browsing enrichment. Never address, residence or delivery verification. */
 export type UserAddressResolution = {

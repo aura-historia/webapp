@@ -25,13 +25,7 @@ export const BROKER_MAX_REDIRECT_URI_LENGTH = 2048;
 export const BROKER_MAX_RESOURCE_LENGTH = 512;
 
 export type BrokerTransactionPhase =
-    | "created"
-    | "approved"
-    | "exchanging"
-    | "ready"
-    | "denied"
-    | "failed"
-    | "consumed";
+    "created" | "approved" | "exchanging" | "ready" | "denied" | "failed" | "consumed";
 
 /** Non-credential outcomes the merchant can learn through a completion code. */
 export type BrokerFailureError =

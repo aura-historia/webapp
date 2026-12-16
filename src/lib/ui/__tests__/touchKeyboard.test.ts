@@ -19,6 +19,9 @@ describe("touchKeyboard", () => {
     });
 
     it("reports no fine pointer without matchMedia", () => {
+        // jsdom 31.3+ ships its own matchMedia (a mouse), so remove it explicitly.
+        vi.stubGlobal("matchMedia", undefined);
+
         expect(hasFinePointer()).toBe(false);
     });
 

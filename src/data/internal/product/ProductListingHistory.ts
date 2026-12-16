@@ -58,10 +58,7 @@ export type HistoryRangePrice = RangeListingPrice & {
 /** A main price of a kind this app does not know; shown as an unknown price, never as absent. */
 export type HistoryUnknownPrice = { readonly type: "UNKNOWN" };
 export type HistoryListingPrice =
-    | HistoryMonetaryPrice
-    | HistoryRangePrice
-    | OnRequestListingPrice
-    | HistoryUnknownPrice;
+    HistoryMonetaryPrice | HistoryRangePrice | OnRequestListingPrice | HistoryUnknownPrice;
 export type HistoryPriceEstimate = ListingPriceEstimate & {
     readonly display?: HistoricalDisplayPrice;
 };
