@@ -66,17 +66,21 @@ describe("WooCommerce OAuth broker deployment config", () => {
     });
 });
 
-describe("Worker names by mode", () => {
+describe("Worker names and subdomain exposure by mode", () => {
     // `.github/workflows/ci.yml` builds and deploys production with `--mode release`; staging, a
     // Worker Preview and a local deploy name no mode. Vite's own defaults must never select
     // production, so a bare `cf deploy` cannot replace the production release.
     it.each([
-        [undefined, "aura-historia-staging"],
-        ["development", "aura-historia-staging"],
-        ["production", "aura-historia-staging"],
-        ["staging", "aura-historia-staging"],
-        ["release", "aura-historia"],
-    ])("names the Worker for mode %s %s", (mode, name) => {
-        expect(workerFor({ mode }).name).toBe(name);
+        [undefined, "aura-historia-staging", true],
+        ["development", "aura-historia-staging", true],
+        ["production", "aura-historia-staging", true],
+        ["staging", "aura-historia-staging", true],
+        ["release", "aura-historia", false],
+    ])("configures mode %s for %s (workersDev/previewUrls=%s)", (mode, name, workersDev) => {
+        const worker = workerFor({ mode });
+
+        expect(worker.name).toBe(name);
+        expect(worker.workersDev).toBe(workersDev);
+        expect(worker.previewUrls).toBe(workersDev);
     });
 });

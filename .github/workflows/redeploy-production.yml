@@ -50,6 +50,16 @@ jobs:
 
                   git rev-parse --verify --quiet "refs/tags/$RELEASE_TAG^{commit}" >/dev/null
 
+            - name: Set up Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+
+            - name: Set up pnpm
+              run: |
+                  npm install --global pnpm@12.23.0
+                  pnpm --version
+
             # Wrangler, not `cf`, because `cf` has no option to deploy an uploaded version by its tag. This
             # step builds nothing and reads no project configuration; `--name` is all it needs.
             - name: Redeploy tagged Worker version

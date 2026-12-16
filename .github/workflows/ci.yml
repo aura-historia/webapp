@@ -261,12 +261,13 @@ jobs:
               run: pnpm install --frozen-lockfile
 
             # `--mode release` selects the production Worker (`aura-historia`) in
-            # `cloudflare.config.ts`; the deploy reuses the mode the build recorded.
+            # `cloudflare.config.ts`; passing it to `cf deploy --prebuilt` verifies the
+            # Build Output was created in `release` mode.
             - name: Build application
               run: pnpm exec cf build --mode release
 
             - name: Upload and deploy tagged Worker version
-              run: pnpm exec cf deploy --prebuilt --tag "$RELEASE_TAG" --message "Release $RELEASE_TAG"
+              run: pnpm exec cf deploy --prebuilt --mode release --tag "$RELEASE_TAG" --message "Release $RELEASE_TAG"
               env:
                   CF_SEND_TELEMETRY: "false"
                   RELEASE_TAG: ${{ github.ref_name }}
