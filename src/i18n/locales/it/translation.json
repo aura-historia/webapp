@@ -2875,24 +2875,24 @@
       "withdrawnTag": "Ritirata",
       "listings": "Annunci",
       "withdrawnStatus": "Ritirata: nascosta al pubblico, importazione interrotta",
-      "reinstatedStatus": "Reintegrata: i suoi annunci tornano in background.",
+      "reinstatedStatus": "Reintegrata: di nuovo elencata, importazione ripresa",
       "withdrawAction": "Ritira",
       "reinstateAction": "Reintegra",
       "withdrawTitle": "Ritirare {{name}}?",
       "reinstateTitle": "Reintegrare {{name}}?",
-      "withdrawConsequence": "Nasconde il fornitore e tutti i suoi annunci e interrompe l’importazione. Gli annunci vengono ritirati in background.",
+      "withdrawConsequence": "Nasconde la fonte e tutti i suoi annunci e interrompe l’importazione. Gli annunci vengono ritirati in background.",
       "withdrawNote": "Reintegrarlo in seguito ripristina gli annunci ritirati da questo ritiro.",
-      "reinstateConsequence": "Mostra di nuovo il fornitore e riprende l’importazione. Gli annunci ritirati dal suo ritiro vengono ripristinati in background; gli annunci bloccati restano bloccati.",
+      "reinstateConsequence": "Mostra di nuovo la fonte e riprende l’importazione. Gli annunci ritirati dal suo ritiro vengono ripristinati in background; gli annunci bloccati restano bloccati.",
       "reinstateNote": "Una segnalazione approvata resta approvata.",
-      "withdrawConfirm": "Ritira fornitore",
-      "reinstateConfirm": "Reintegra fornitore",
-      "withdrawDoneToast": "Fornitore ritirato.",
-      "withdrawUnchangedToast": "Già ritirato; non è cambiato nulla.",
-      "reinstateDoneToast": "Fornitore reintegrato.",
-      "reinstateUnchangedToast": "Già attivo; non è cambiato nulla.",
+      "withdrawConfirm": "Ritira fonte",
+      "reinstateConfirm": "Reintegra fonte",
+      "withdrawDoneToast": "Fonte ritirata.",
+      "withdrawUnchangedToast": "Già ritirata; non è cambiato nulla.",
+      "reinstateDoneToast": "Fonte reintegrata.",
+      "reinstateUnchangedToast": "Già attiva; non è cambiato nulla.",
       "errors": {
-        "changed": "Questo fornitore è cambiato nel frattempo. È stato ricaricato; controllalo e riprova.",
-        "indefinite": "Non è stato possibile verificare se è stato salvato. Il fornitore è stato ricaricato; controllalo prima di riprovare."
+        "changed": "Questa fonte è cambiata nel frattempo. È stata ricaricata; controllala e riprova.",
+        "indefinite": "Non è stato possibile verificare se è stato salvato. La fonte è stata ricaricata; controllala prima di riprovare."
       }
     }
   },
@@ -6714,7 +6714,7 @@
       "indefinite": "Non è stato possibile confermare l’esito. È stata caricata l’ultima versione; esaminala prima di riprovare.",
       "requestFailed": "La richiesta relativa all’annuncio di prodotto non è stata completata. Riprova.",
       "takenDown": "Questo annuncio è bloccato. Revoca il blocco prima di ripristinarlo o modificarlo.",
-      "sourceWithdrawn": "Il suo fornitore è ritirato. Reintegra prima il fornitore."
+      "sourceWithdrawn": "La sua fonte è ritirata. Reintegra prima la fonte."
     },
     "validation": {
       "filterTooLong": "Inserisci al massimo 512 byte UTF-8.",
@@ -7189,7 +7189,7 @@
       },
       "pending": "{{action}}: pianificato",
       "running": "{{action}}: {{processed}} di {{total}} annunci",
-      "completed": "{{action}}: completato {{time}}, {{changed}} modificati",
+      "completed": "{{action}}: completato il {{time}} · {{changed}} modificati",
       "failedAttempts_one": "{{count}} blocco non riuscito di seguito; viene ripetuto.",
       "failedAttempts_other": "{{count}} blocchi non riusciti di seguito; vengono ripetuti."
     },
@@ -7583,7 +7583,7 @@
       "reject": "Respingi",
       "approveTitle": "Approvare questa segnalazione?",
       "approveEffectSource": "Ritira {{provider}} e tutti i suoi annunci e interrompe l’importazione. Potrai reintegrare il fornitore in seguito; la decisione resta.",
-      "approveEffectListing": "Blocca questo annuncio in modo permanente: nessuna importazione o aggiornamento di un partner lo ripristina finché un amministratore non revoca il blocco.",
+      "approveEffectListing": "Blocca questo annuncio e lo mantiene bloccato: nessuna importazione o aggiornamento di un partner lo ripristina finché un amministratore non revoca il blocco.",
       "approveConfirmSource": "Approva e ritira",
       "approveConfirmListing": "Approva e blocca",
       "emailed": "Chi ha segnalato riceve la decisione via e-mail.",
@@ -7625,7 +7625,7 @@
       "outcome": "Esito",
       "decidedAt": "Decisa",
       "decidedBy": "Decisa da (ID utente)",
-      "reason": "Motivazione inviata",
+      "reason": "Motivo del rifiuto",
       "noReason": "Nessuna registrata",
       "email": "E-mail della decisione",
       "emailNone": "Nessun indirizzo e-mail, quindi chi ha segnalato non è stato informato.",
@@ -7635,8 +7635,8 @@
       "inForceListing": "In vigore: annuncio bloccato",
       "notInForce": "Non in vigore",
       "effects": {
-        "removed": "Questa decisione lo ha rimosso.",
-        "alreadyRemoved": "Era già stato rimosso per un altro motivo, che resta.",
+        "removed": "Questa decisione ha rimosso il contenuto.",
+        "alreadyRemoved": "Il contenuto era già stato rimosso per un altro motivo, che resta.",
         "targetNotFound": "Il contenuto non esisteva più."
       }
     }

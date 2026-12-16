@@ -34,9 +34,14 @@ import {
     mapToAdminListingSourceSearchQuery,
 } from "@/data/internal/listing-source/AdminListingSource.ts";
 import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdminOverview.ts";
-import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
+import {
+    ADMIN_CONTENT_NOTICES_QUERY_KEY,
+    ADMIN_LISTING_SOURCES_QUERY_KEY,
+    ADMIN_PRODUCT_LISTINGS_QUERY_KEY,
+} from "@/features/admin/common/lib/adminQueryKeys.ts";
+import { ApiRequestError, isIndefiniteStatus } from "@/lib/api/apiRequestError.ts";
 
-export const ADMIN_LISTING_SOURCES_QUERY_KEY = ["admin", "listing-sources"] as const;
+export { ADMIN_LISTING_SOURCES_QUERY_KEY };
 export const adminListingSourceListQueryKey = (filters: AdminListingSourceFilters) =>
     [...ADMIN_LISTING_SOURCES_QUERY_KEY, "list", filters] as const;
 export const adminListingSourceDetailQueryKey = (id?: string) =>
@@ -78,7 +83,7 @@ export function createAdminListingSourceErrorFactory(t: TFunction): ListingSourc
             key = "adminListingSources.errors.invalid";
         } else if (
             (operation === "withdraw" || operation === "reinstate") &&
-            (status === undefined || safeStatus >= 500)
+            isIndefiniteStatus(status)
         ) {
             key = "adminListingSources.lifecycle.errors.indefinite";
         } else {
@@ -256,8 +261,8 @@ export function useAdminListingSourceLifecycle(listingSourceId: string) {
         invalidateListingSourceRelatedData(queryClient);
         // Listings follow the source in the background; content notices show the removal.
         for (const queryKey of [
-            ["admin", "product-listings"],
-            ["admin", "content-notices"],
+            ADMIN_PRODUCT_LISTINGS_QUERY_KEY,
+            ADMIN_CONTENT_NOTICES_QUERY_KEY,
         ] as const) {
             void queryClient.invalidateQueries({ queryKey });
         }

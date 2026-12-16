@@ -345,7 +345,8 @@ export function mapToAdminContentNoticeDecided(
 /** Whether a code point is a control character the API refuses; line breaks and tabs stay. */
 function isRefusedControlCharacter(codePoint: number): boolean {
     const allowed = codePoint === 0x09 || codePoint === 0x0a || codePoint === 0x0d;
-    return !allowed && (codePoint < 0x20 || codePoint === 0x7f);
+    // C0, DEL and C1: every Unicode control character.
+    return !allowed && (codePoint < 0x20 || (codePoint >= 0x7f && codePoint <= 0x9f));
 }
 
 /** The reason as the API stores it: trimmed, without refused control characters. */

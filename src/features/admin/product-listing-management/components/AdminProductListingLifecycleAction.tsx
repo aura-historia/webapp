@@ -122,6 +122,9 @@ export function AdminProductListingLifecycleAction({
                 pending={pending}
                 onConfirm={() => void confirm()}
                 returnFocusRef={returnFocus}
+                fallbackFocus={() =>
+                    Object.values(triggers.current).find((element) => element?.isConnected)
+                }
             >
                 {action && (
                     <>

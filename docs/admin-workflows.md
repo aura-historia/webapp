@@ -333,7 +333,7 @@ sources & product listings — removals".
   completed with the changed count and time; failed batches in a row are named). After a
   reinstatement only the restore job remains. Withdraw (oxblood outline) or Reinstate (outline)
   sits beside Edit, each behind a confirmation with the captured version.
-- A `409` reloads the source and asks to check it before trying again; no response or a `5xx`
+- A `409` reloads the source and asks to check it before trying again; no response, `408`, `429` or a `5xx`
   says the outcome is unknown and reloads too. Nothing is retried automatically. Every outcome
   refreshes the source lists, the overview, the product listing and content notice queries.
 
@@ -376,13 +376,17 @@ Boards "Admin · Directory — Content notices", "Admin · Content notice — re
     notifier's language ("Write the reason in {language}; it is e-mailed to the notifier word for
     word", without the e-mail part when there is no address), a count of characters as the API
     counts them (code points after trimming, refused control characters removed, at most 5,000)
-    and the same e-mail note. The textarea carries the notifier's language as `lang`.
+    and the same e-mail note. The textarea carries the notifier's language as `lang`. A click
+    outside does not close the form while it holds text; Escape and Cancel do.
   - A `409` (already decided, or changed since it was read), a `404` or an unknown outcome (no
     response, `408`, `429`, `5xx`) closes the confirmation, reloads the notice and shows a brass
     note under the header that asks to look again; it stays until the admin decides again or
     closes the dialog. Other failures stay in the open confirmation. Nothing is retried
-    automatically. Success toasts, reloads the notice and refreshes the lists, the overview and the
-    source and listing queries the approval changed.
+    automatically. Success toasts, reloads the notice and refreshes the lists, the overview, the
+    admin source and listing queries and the public source queries the approval changed. The bar
+    is gone once the notice reads as decided, so focus moves to the Decision heading. A notice
+    found missing on that reload shows the not-found state, even though the query still holds the
+    old record.
 - A decided notice shows a Decision section above the facts: outcome, decided at, decided by (the
   admin's user ID; the API has no name), the rejection reason (with the notifier's `lang`), the
   decision e-mail's delivery (as the receipt; "none" without an address) and, for an approval, the

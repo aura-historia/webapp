@@ -3909,24 +3909,24 @@
       "withdrawnTag": "Zurückgezogen",
       "listings": "Angebote",
       "withdrawnStatus": "Zurückgezogen: öffentlich ausgeblendet, Import gestoppt",
-      "reinstatedStatus": "Wieder aufgenommen: die Angebote kehren im Hintergrund zurück.",
+      "reinstatedStatus": "Wieder aufgenommen: wieder gelistet, Import läuft wieder",
       "withdrawAction": "Zurückziehen",
       "reinstateAction": "Wieder aufnehmen",
       "withdrawTitle": "{{name}} zurückziehen?",
       "reinstateTitle": "{{name}} wieder aufnehmen?",
-      "withdrawConsequence": "Blendet den Anbieter mit allen Angeboten aus und stoppt den Import. Die Angebote werden im Hintergrund zurückgezogen.",
+      "withdrawConsequence": "Blendet die Quelle mit allen Angeboten aus und stoppt den Import. Die Angebote werden im Hintergrund zurückgezogen.",
       "withdrawNote": "Eine spätere Wiederaufnahme stellt die Angebote wieder her, die dieser Rückzug zurückgezogen hat.",
-      "reinstateConsequence": "Listet den Anbieter wieder und nimmt den Import wieder auf. Die beim Rückzug zurückgezogenen Angebote werden im Hintergrund wiederhergestellt; gesperrte Angebote bleiben gesperrt.",
+      "reinstateConsequence": "Listet die Quelle wieder und nimmt den Import wieder auf. Die beim Rückzug zurückgezogenen Angebote werden im Hintergrund wiederhergestellt; gesperrte Angebote bleiben gesperrt.",
       "reinstateNote": "Eine angenommene Meldung bleibt angenommen.",
-      "withdrawConfirm": "Anbieter zurückziehen",
-      "reinstateConfirm": "Anbieter wieder aufnehmen",
-      "withdrawDoneToast": "Anbieter zurückgezogen.",
+      "withdrawConfirm": "Quelle zurückziehen",
+      "reinstateConfirm": "Quelle wieder aufnehmen",
+      "withdrawDoneToast": "Quelle zurückgezogen.",
       "withdrawUnchangedToast": "Bereits zurückgezogen; nichts geändert.",
-      "reinstateDoneToast": "Anbieter wieder aufgenommen.",
+      "reinstateDoneToast": "Quelle wieder aufgenommen.",
       "reinstateUnchangedToast": "Bereits aktiv; nichts geändert.",
       "errors": {
-        "changed": "Dieser Anbieter hat sich inzwischen geändert. Er wurde neu geladen; prüfen Sie ihn und versuchen Sie es erneut.",
-        "indefinite": "Wir konnten nicht feststellen, ob dies gespeichert wurde. Der Anbieter wurde neu geladen; prüfen Sie ihn, bevor Sie es erneut versuchen."
+        "changed": "Diese Quelle hat sich inzwischen geändert. Sie wurde neu geladen; prüfen Sie sie und versuchen Sie es erneut.",
+        "indefinite": "Wir konnten nicht feststellen, ob dies gespeichert wurde. Die Quelle wurde neu geladen; prüfen Sie sie, bevor Sie es erneut versuchen."
       }
     }
   },
@@ -6714,7 +6714,7 @@
       "indefinite": "Das Ergebnis konnte nicht bestätigt werden. Die neueste Version wurde geladen; prüfen Sie sie, bevor Sie es erneut versuchen.",
       "requestFailed": "Die Anfrage zum Produktangebot konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut.",
       "takenDown": "Dieses Angebot ist gesperrt. Heben Sie die Sperre auf, bevor Sie es wiederherstellen oder bearbeiten.",
-      "sourceWithdrawn": "Der Anbieter ist zurückgezogen. Nehmen Sie zuerst den Anbieter wieder auf."
+      "sourceWithdrawn": "Die Listing-Quelle ist zurückgezogen. Nehmen Sie zuerst die Quelle wieder auf."
     },
     "validation": {
       "filterTooLong": "Geben Sie höchstens 512 UTF-8-Bytes ein.",
@@ -7189,7 +7189,7 @@
       },
       "pending": "{{action}}: geplant",
       "running": "{{action}}: {{processed}} von {{total}} Angeboten",
-      "completed": "{{action}}: abgeschlossen {{time}}, {{changed}} geändert",
+      "completed": "{{action}}: abgeschlossen am {{time}} · {{changed}} geändert",
       "failedAttempts_one": "{{count}} Durchlauf in Folge fehlgeschlagen; er wird wiederholt.",
       "failedAttempts_other": "{{count}} Durchläufe in Folge fehlgeschlagen; sie werden wiederholt."
     },
@@ -7583,7 +7583,7 @@
       "reject": "Ablehnen",
       "approveTitle": "Diese Meldung annehmen?",
       "approveEffectSource": "Zieht {{provider}} mit allen Angeboten zurück und stoppt den Import. Sie können den Anbieter später wieder aufnehmen; die Entscheidung bleibt.",
-      "approveEffectListing": "Sperrt dieses Angebot dauerhaft: Kein Import und keine Partneraktualisierung bringt es zurück, bis ein Admin die Sperre aufhebt.",
+      "approveEffectListing": "Sperrt dieses Angebot und hält es gesperrt: Kein Import und keine Partneraktualisierung bringt es zurück, bis ein Admin die Sperre aufhebt.",
       "approveConfirmSource": "Annehmen und zurückziehen",
       "approveConfirmListing": "Annehmen und sperren",
       "emailed": "Die meldende Person erhält die Entscheidung per E-Mail.",
@@ -7625,7 +7625,7 @@
       "outcome": "Ergebnis",
       "decidedAt": "Entschieden",
       "decidedBy": "Entschieden von (Nutzer-ID)",
-      "reason": "Gesendete Begründung",
+      "reason": "Ablehnungsgrund",
       "noReason": "Keine erfasst",
       "email": "Entscheidungs-E-Mail",
       "emailNone": "Keine E-Mail-Adresse, daher wurde die meldende Person nicht informiert.",
@@ -7635,8 +7635,8 @@
       "inForceListing": "Wirksam: Angebot gesperrt",
       "notInForce": "Nicht wirksam",
       "effects": {
-        "removed": "Diese Entscheidung hat ihn entfernt.",
-        "alreadyRemoved": "Er war bereits aus einem anderen Grund entfernt, der bestehen bleibt.",
+        "removed": "Diese Entscheidung hat den Inhalt entfernt.",
+        "alreadyRemoved": "Der Inhalt war bereits aus einem anderen Grund entfernt, der bestehen bleibt.",
         "targetNotFound": "Den Inhalt gab es nicht mehr."
       }
     }

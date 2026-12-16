@@ -3909,24 +3909,24 @@
       "withdrawnTag": "Withdrawn",
       "listings": "Listings",
       "withdrawnStatus": "Withdrawn: hidden publicly, ingestion stopped",
-      "reinstatedStatus": "Reinstated: its listings return in the background.",
+      "reinstatedStatus": "Reinstated: listed again, ingestion resumed",
       "withdrawAction": "Withdraw",
       "reinstateAction": "Reinstate",
       "withdrawTitle": "Withdraw {{name}}?",
       "reinstateTitle": "Reinstate {{name}}?",
-      "withdrawConsequence": "Hides the provider and all of its listings and stops ingestion. Listings are withdrawn in the background.",
+      "withdrawConsequence": "Hides the source and all of its listings and stops ingestion. Listings are withdrawn in the background.",
       "withdrawNote": "Reinstating it later restores the listings this withdrawal withdrew.",
-      "reinstateConsequence": "Lists the provider again and resumes ingestion. The listings its withdrawal withdrew are restored in the background; taken-down listings stay down.",
+      "reinstateConsequence": "Lists the source again and resumes ingestion. The listings its withdrawal withdrew are restored in the background; taken-down listings stay down.",
       "reinstateNote": "An approved content notice stays approved.",
-      "withdrawConfirm": "Withdraw provider",
-      "reinstateConfirm": "Reinstate provider",
-      "withdrawDoneToast": "Provider withdrawn.",
+      "withdrawConfirm": "Withdraw source",
+      "reinstateConfirm": "Reinstate source",
+      "withdrawDoneToast": "Source withdrawn.",
       "withdrawUnchangedToast": "Already withdrawn; nothing changed.",
-      "reinstateDoneToast": "Provider reinstated.",
+      "reinstateDoneToast": "Source reinstated.",
       "reinstateUnchangedToast": "Already active; nothing changed.",
       "errors": {
-        "changed": "This provider changed in the meantime. It has been reloaded; check it and try again.",
-        "indefinite": "We could not tell whether this was saved. The provider has been reloaded; check it before trying again."
+        "changed": "This source changed in the meantime. It has been reloaded; check it and try again.",
+        "indefinite": "We could not tell whether this was saved. The source has been reloaded; check it before trying again."
       }
     }
   },
@@ -6714,7 +6714,7 @@
       "indefinite": "The outcome could not be confirmed. The latest version has been loaded; review it before trying again.",
       "requestFailed": "The product listing request could not be completed. Please try again.",
       "takenDown": "This listing is taken down. Lift the takedown before restoring or editing it.",
-      "sourceWithdrawn": "Its provider is withdrawn. Reinstate the provider first."
+      "sourceWithdrawn": "Its listing source is withdrawn. Reinstate the source first."
     },
     "validation": {
       "filterTooLong": "Enter no more than 512 UTF-8 bytes.",
@@ -7189,7 +7189,7 @@
       },
       "pending": "{{action}}: scheduled",
       "running": "{{action}}: {{processed}} of {{total}} listings",
-      "completed": "{{action}}: done {{time}}, {{changed}} changed",
+      "completed": "{{action}}: done on {{time}} · {{changed}} changed",
       "failedAttempts_one": "{{count}} batch failed in a row; it is retried.",
       "failedAttempts_other": "{{count}} batches failed in a row; they are retried."
     },
@@ -7583,7 +7583,7 @@
       "reject": "Reject",
       "approveTitle": "Approve this notice?",
       "approveEffectSource": "Withdraws {{provider}} and all of its listings and stops ingestion. You can reinstate the provider later; the decision stays.",
-      "approveEffectListing": "Takes this listing down permanently: no import or partner update brings it back until an admin lifts the takedown.",
+      "approveEffectListing": "Takes this listing down and keeps it down: no import or partner update brings it back until an admin lifts the takedown.",
       "approveConfirmSource": "Approve and withdraw",
       "approveConfirmListing": "Approve and take down",
       "emailed": "The notifier is e-mailed the decision.",
@@ -7625,7 +7625,7 @@
       "outcome": "Outcome",
       "decidedAt": "Decided",
       "decidedBy": "Decided by (user ID)",
-      "reason": "Reason sent",
+      "reason": "Rejection reason",
       "noReason": "None recorded",
       "email": "Decision e-mail",
       "emailNone": "No e-mail address, so the notifier was not told.",
@@ -7635,8 +7635,8 @@
       "inForceListing": "In force: listing taken down",
       "notInForce": "Not in force",
       "effects": {
-        "removed": "This decision removed it.",
-        "alreadyRemoved": "It was already removed for another reason, which stays.",
+        "removed": "This decision removed the content.",
+        "alreadyRemoved": "The content was already removed for another reason, which stays.",
         "targetNotFound": "The content no longer existed."
       }
     }

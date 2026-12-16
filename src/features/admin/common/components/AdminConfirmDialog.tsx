@@ -35,6 +35,7 @@ export function AdminConfirmDialog({
     tone = "danger",
     error,
     returnFocusRef,
+    fallbackFocus,
 }: {
     readonly open: boolean;
     readonly onOpenChange: (open: boolean) => void;
@@ -50,6 +51,11 @@ export function AdminConfirmDialog({
     /** A failure that leaves the dialog open, so the admin can try again or cancel. */
     readonly error?: string;
     readonly returnFocusRef?: RefObject<HTMLElement | null>;
+    /**
+     * Where focus goes when the trigger is gone by the time the dialog closes, because the
+     * command changed what the page offers (a decided notice, a listing taken down).
+     */
+    readonly fallbackFocus?: () => HTMLElement | null | undefined;
 }) {
     const { t } = useTranslation();
     return (
@@ -63,9 +69,11 @@ export function AdminConfirmDialog({
             <AlertDialogContent
                 className={cn(ADMIN_DIALOG_CONTENT_CLASS, "gap-5 p-6 sm:max-w-[480px] sm:p-7")}
                 onCloseAutoFocus={(event) => {
-                    if (!returnFocusRef?.current) return;
+                    const trigger = returnFocusRef?.current;
+                    const target = trigger?.isConnected ? trigger : fallbackFocus?.();
+                    if (!target?.isConnected) return;
                     event.preventDefault();
-                    returnFocusRef.current.focus();
+                    target.focus();
                 }}
             >
                 <AlertDialogHeader className="gap-3 text-left">

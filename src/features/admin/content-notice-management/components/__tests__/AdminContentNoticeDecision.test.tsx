@@ -244,17 +244,119 @@ describe("deciding a content notice", () => {
 
     it("keeps the confirmation open with the error when the decision is refused", async () => {
         const user = userEvent.setup();
-        mocks.mutateAsync.mockRejectedValue(new Error("forbidden"));
-        mocks.decision.error = new Error(t("adminContentNotices.decision.errors.forbidden"));
-        const dialog = renderDialog();
+        const { AdminContentNoticeDecisionError } = await import(
+            "../../api/useAdminContentNotices.ts"
+        );
+        const message = t("adminContentNotices.decision.errors.forbidden");
+        mocks.mutateAsync.mockRejectedValue(
+            new AdminContentNoticeDecisionError(message, 403, "forbidden"),
+        );
+        mocks.detail.mockReturnValue({
+            data: open,
+            isPending: false,
+            error: null,
+            refetch: vi.fn(),
+        });
+        const view = render(
+            <AdminContentNoticeDialog noticeId="ntc_1" language="en" onClose={vi.fn()} />,
+        );
+        const dialog = screen.getByRole("dialog");
 
         await user.click(
             within(dialog).getByRole("button", { name: t("adminContentNotices.decision.approve") }),
         );
+        await user.click(
+            within(screen.getByRole("alertdialog")).getByRole("button", {
+                name: t("adminContentNotices.decision.approveConfirmSource"),
+            }),
+        );
+
+        await waitFor(() => expect(mocks.mutateAsync).toHaveBeenCalled());
+        // The real hook re-renders with its error; the mocked one needs a render to show it.
+        mocks.decision.error = new Error(message);
+        view.rerender(
+            <AdminContentNoticeDialog noticeId="ntc_1" language="en" onClose={vi.fn()} />,
+        );
         const confirm = screen.getByRole("alertdialog");
+        expect(within(confirm).getByText(message)).toBeVisible();
         expect(
-            within(confirm).getByText(t("adminContentNotices.decision.errors.forbidden")),
-        ).toBeVisible();
+            within(dialog).queryByText(t("adminContentNotices.decision.reloaded.changedTitle")),
+        ).toBeNull();
+    });
+
+    it("shows a notice found missing on reload as gone, not as the old record", async () => {
+        const { AdminContentNoticeRequestError } = await import(
+            "../../api/useAdminContentNotices.ts"
+        );
+        const missing = Object.assign(new AdminContentNoticeRequestError("missing", 404), {
+            status: 404,
+        });
+        mocks.detail.mockReturnValue({
+            data: open,
+            isPending: false,
+            error: missing,
+            refetch: vi.fn(),
+        });
+        render(<AdminContentNoticeDialog noticeId="ntc_1" language="en" onClose={vi.fn()} />);
+        const dialog = screen.getByRole("dialog");
+        expect(within(dialog).getByText(t("adminContentNotices.errors.missing"))).toBeVisible();
+        expect(
+            within(dialog).queryByRole("button", {
+                name: t("adminContentNotices.decision.approve"),
+            }),
+        ).toBeNull();
+    });
+
+    it("moves focus to the Decision section once the notice is decided", async () => {
+        const user = userEvent.setup();
+        const decided: AdminContentNotice = {
+            ...open,
+            state: "APPROVED",
+            version: 4,
+            decision: {
+                outcome: "APPROVED",
+                decidedAt: new Date("2026-12-16T09:15:30Z"),
+                decidedBy: "usr_admin",
+                removalEffect: "REMOVED",
+            },
+            removal: { inForce: true },
+        };
+        mocks.detail.mockReturnValue({
+            data: open,
+            isPending: false,
+            error: null,
+            refetch: vi.fn(),
+        });
+        const view = render(
+            <AdminContentNoticeDialog noticeId="ntc_1" language="en" onClose={vi.fn()} />,
+        );
+        mocks.mutateAsync.mockImplementation(async () => {
+            // The record reloads as decided before the mutation settles.
+            mocks.detail.mockReturnValue({
+                data: decided,
+                isPending: false,
+                error: null,
+                refetch: vi.fn(),
+            });
+            view.rerender(
+                <AdminContentNoticeDialog noticeId="ntc_1" language="en" onClose={vi.fn()} />,
+            );
+            return { state: "APPROVED" };
+        });
+
+        await user.click(
+            screen.getByRole("button", { name: t("adminContentNotices.decision.approve") }),
+        );
+        await user.click(
+            within(screen.getByRole("alertdialog")).getByRole("button", {
+                name: t("adminContentNotices.decision.approveConfirmSource"),
+            }),
+        );
+
+        const heading = await screen.findByRole("heading", {
+            name: t("adminContentNotices.decided.title"),
+        });
+        await waitFor(() => expect(heading).toHaveFocus());
     });
 });
 

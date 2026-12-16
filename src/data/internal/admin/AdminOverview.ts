@@ -41,7 +41,7 @@ export type AdminOverview = {
         readonly total: number;
         readonly byState: AdminOverviewBreakdown<AdminApplicationStateKey>;
     };
-    /** Content notices; every notice is submitted until the backend adds decision states. */
+    /** Content notices; only the open (`submitted`) count is kept, the decided counts are not shown. */
     readonly contentNotices: {
         readonly total: number;
         readonly byState: AdminOverviewBreakdown<AdminContentNoticeStateKey>;

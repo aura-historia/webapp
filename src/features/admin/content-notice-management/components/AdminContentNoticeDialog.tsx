@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { EyeOff, Mail, Package, Store, SquareArrowOutUpRight } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, type RefObject, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
     type AdminContentNotice,
@@ -129,6 +129,7 @@ function DialogContent({
     onRetry,
     onClose,
     onReconciled,
+    decisionHeading,
 }: {
     readonly notice?: AdminContentNotice;
     readonly error: Error | null;
@@ -137,11 +138,10 @@ function DialogContent({
     readonly onRetry: () => void;
     readonly onClose: () => void;
     readonly onReconciled: (reason: AdminContentNoticeDecisionErrorReason | undefined) => void;
+    readonly decisionHeading: RefObject<HTMLHeadingElement | null>;
 }) {
     const { t } = useTranslation();
-    if (notice) {
-        return <NoticeBody notice={notice} language={language} onReconciled={onReconciled} />;
-    }
+    // A notice found missing on a reload is gone, even while the query still holds the old record.
     if (error instanceof AdminContentNoticeRequestError && error.status === 404) {
         return (
             <AdminStatePanel
@@ -154,6 +154,16 @@ function DialogContent({
                     {t("adminContentNotices.detail.back")}
                 </Button>
             </AdminStatePanel>
+        );
+    }
+    if (notice) {
+        return (
+            <NoticeBody
+                notice={notice}
+                language={language}
+                onReconciled={onReconciled}
+                decisionHeading={decisionHeading}
+            />
         );
     }
     if (error) {
@@ -206,6 +216,8 @@ export function AdminContentNoticeDialog({
     const header = dialogHeader(notice, summary, noticeId);
     // Why the record was reloaded under the admin's hands; kept until they decide again or close.
     const [reloaded, setReloaded] = useState<AdminContentNoticeDecisionErrorReason>();
+    // Focus lands on the Decision heading when a decision replaces the decision bar.
+    const decisionHeading = useRef<HTMLHeadingElement>(null);
 
     return (
         <AdminRecordDialog
@@ -237,6 +249,7 @@ export function AdminContentNoticeDialog({
                 onRetry={() => void refetch()}
                 onClose={onClose}
                 onReconciled={setReloaded}
+                decisionHeading={decisionHeading}
             />
         </AdminRecordDialog>
     );
@@ -273,18 +286,30 @@ function Section({
     id,
     title,
     action,
+    headingRef,
     children,
 }: {
     readonly id: string;
     readonly title: string;
     readonly action?: ReactNode;
+    /** Makes the heading a focus target (`tabIndex={-1}`). */
+    readonly headingRef?: RefObject<HTMLHeadingElement | null>;
     readonly children: ReactNode;
 }) {
     const titleId = `admin-content-notice-${id}`;
     return (
         <section aria-labelledby={titleId} className="flex flex-col gap-3">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h3 id={titleId} className={cn(ADMIN_SECTION_TITLE_CLASS, "text-question")}>
+                <h3
+                    id={titleId}
+                    ref={headingRef}
+                    tabIndex={headingRef ? -1 : undefined}
+                    className={cn(
+                        ADMIN_SECTION_TITLE_CLASS,
+                        "text-question",
+                        headingRef && "focus-ring",
+                    )}
+                >
                     {title}
                 </h3>
                 {action}
@@ -762,10 +787,12 @@ function NoticeBody({
     notice,
     language,
     onReconciled,
+    decisionHeading,
 }: {
     readonly notice: AdminContentNotice;
     readonly language: string;
     readonly onReconciled: (reason: AdminContentNoticeDecisionErrorReason | undefined) => void;
+    readonly decisionHeading: RefObject<HTMLHeadingElement | null>;
 }) {
     return (
         <>
@@ -774,10 +801,11 @@ function NoticeBody({
                     key={notice.id}
                     notice={notice}
                     onReconciled={onReconciled}
+                    decidedFocus={() => decisionHeading.current}
                 />
             )}
             <NoticeFacts notice={notice} />
-            {notice.decision && <DecisionSection notice={notice} />}
+            {notice.decision && <DecisionSection notice={notice} headingRef={decisionHeading} />}
             <NoticeSection notice={notice} />
             <ReportedContentSection notice={notice} language={language} />
             <NotifierSection notice={notice} />
@@ -852,7 +880,13 @@ function decisionEmailValue(notice: AdminContentNotice, t: Translate, language: 
 }
 
 /** A decided notice's outcome, who decided and when, the reason, the e-mail and the removal. */
-function DecisionSection({ notice }: { readonly notice: AdminContentNotice }) {
+function DecisionSection({
+    notice,
+    headingRef,
+}: {
+    readonly notice: AdminContentNotice;
+    readonly headingRef: RefObject<HTMLHeadingElement | null>;
+}) {
     const { t, i18n } = useTranslation();
     const decision = notice.decision;
     if (!decision) return null;
@@ -911,7 +945,11 @@ function DecisionSection({ notice }: { readonly notice: AdminContentNotice }) {
             : []),
     ];
     return (
-        <Section id="decision" title={t("adminContentNotices.decided.title")}>
+        <Section
+            id="decision"
+            title={t("adminContentNotices.decided.title")}
+            headingRef={headingRef}
+        >
             <KeyValueRows rows={rows} />
         </Section>
     );

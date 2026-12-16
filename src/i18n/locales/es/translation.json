@@ -2875,24 +2875,24 @@
       "withdrawnTag": "Retirada",
       "listings": "Anuncios",
       "withdrawnStatus": "Retirada: oculta al público, importación detenida",
-      "reinstatedStatus": "Reincorporada: sus anuncios vuelven en segundo plano.",
+      "reinstatedStatus": "Reincorporada: listada de nuevo, importación reanudada",
       "withdrawAction": "Retirar",
       "reinstateAction": "Reincorporar",
       "withdrawTitle": "¿Retirar {{name}}?",
       "reinstateTitle": "¿Reincorporar {{name}}?",
-      "withdrawConsequence": "Oculta al proveedor y todos sus anuncios y detiene la importación. Los anuncios se retiran en segundo plano.",
+      "withdrawConsequence": "Oculta la fuente y todos sus anuncios y detiene la importación. Los anuncios se retiran en segundo plano.",
       "withdrawNote": "Reincorporarlo más adelante restablece los anuncios que esta retirada retiró.",
-      "reinstateConsequence": "Vuelve a mostrar al proveedor y reanuda la importación. Los anuncios que retiró su retirada se restablecen en segundo plano; los anuncios bloqueados siguen bloqueados.",
+      "reinstateConsequence": "Vuelve a mostrar la fuente y reanuda la importación. Los anuncios que retiró su retirada se restablecen en segundo plano; los anuncios bloqueados siguen bloqueados.",
       "reinstateNote": "Un aviso de contenido aprobado sigue aprobado.",
-      "withdrawConfirm": "Retirar proveedor",
-      "reinstateConfirm": "Reincorporar proveedor",
-      "withdrawDoneToast": "Proveedor retirado.",
-      "withdrawUnchangedToast": "Ya estaba retirado; no ha cambiado nada.",
-      "reinstateDoneToast": "Proveedor reincorporado.",
-      "reinstateUnchangedToast": "Ya estaba activo; no ha cambiado nada.",
+      "withdrawConfirm": "Retirar fuente",
+      "reinstateConfirm": "Reincorporar fuente",
+      "withdrawDoneToast": "Fuente retirada.",
+      "withdrawUnchangedToast": "Ya estaba retirada; no ha cambiado nada.",
+      "reinstateDoneToast": "Fuente reincorporada.",
+      "reinstateUnchangedToast": "Ya estaba activa; no ha cambiado nada.",
       "errors": {
-        "changed": "Este proveedor ha cambiado entretanto. Se ha vuelto a cargar; revíselo e inténtelo de nuevo.",
-        "indefinite": "No hemos podido comprobar si se guardó. El proveedor se ha vuelto a cargar; revíselo antes de intentarlo de nuevo."
+        "changed": "Esta fuente ha cambiado entretanto. Se ha vuelto a cargar; revísela e inténtelo de nuevo.",
+        "indefinite": "No hemos podido comprobar si se guardó. La fuente se ha vuelto a cargar; revísela antes de intentarlo de nuevo."
       }
     }
   },
@@ -6714,7 +6714,7 @@
       "indefinite": "No se pudo confirmar el resultado. Se ha cargado la versión más reciente; revísela antes de volver a intentarlo.",
       "requestFailed": "No se pudo completar la solicitud del anuncio de producto. Inténtelo de nuevo.",
       "takenDown": "Este anuncio está bloqueado. Levante el bloqueo antes de restablecerlo o editarlo.",
-      "sourceWithdrawn": "Su proveedor está retirado. Reincorpore primero al proveedor."
+      "sourceWithdrawn": "Su fuente está retirada. Reincorpore primero la fuente."
     },
     "validation": {
       "filterTooLong": "Introduzca como máximo 512 bytes UTF-8.",
@@ -7189,7 +7189,7 @@
       },
       "pending": "{{action}}: programada",
       "running": "{{action}}: {{processed}} de {{total}} anuncios",
-      "completed": "{{action}}: terminada {{time}}, {{changed}} modificados",
+      "completed": "{{action}}: terminada el {{time}} · {{changed}} modificados",
       "failedAttempts_one": "{{count}} lote ha fallado seguido; se reintenta.",
       "failedAttempts_other": "{{count}} lotes han fallado seguidos; se reintentan."
     },
@@ -7583,7 +7583,7 @@
       "reject": "Rechazar",
       "approveTitle": "¿Aprobar este aviso?",
       "approveEffectSource": "Retira {{provider}} y todos sus anuncios y detiene la importación. Puede reincorporar al proveedor más adelante; la decisión se mantiene.",
-      "approveEffectListing": "Bloquea este anuncio de forma permanente: ninguna importación ni actualización de un socio lo recupera hasta que un administrador levante el bloqueo.",
+      "approveEffectListing": "Bloquea este anuncio y lo mantiene bloqueado: ninguna importación ni actualización de un socio lo recupera hasta que un administrador levante el bloqueo.",
       "approveConfirmSource": "Aprobar y retirar",
       "approveConfirmListing": "Aprobar y bloquear",
       "emailed": "Quien envió el aviso recibe la decisión por correo electrónico.",
@@ -7625,7 +7625,7 @@
       "outcome": "Resultado",
       "decidedAt": "Decidido",
       "decidedBy": "Decidido por (ID de usuario)",
-      "reason": "Motivo enviado",
+      "reason": "Motivo del rechazo",
       "noReason": "Ninguno registrado",
       "email": "Correo de la decisión",
       "emailNone": "Sin dirección de correo electrónico, no se informó a quien envió el aviso.",
@@ -7635,8 +7635,8 @@
       "inForceListing": "Vigente: anuncio bloqueado",
       "notInForce": "No vigente",
       "effects": {
-        "removed": "Esta decisión lo retiró.",
-        "alreadyRemoved": "Ya estaba retirado por otro motivo, que se mantiene.",
+        "removed": "Esta decisión retiró el contenido.",
+        "alreadyRemoved": "El contenido ya estaba retirado por otro motivo, que se mantiene.",
         "targetNotFound": "El contenido ya no existía."
       }
     }

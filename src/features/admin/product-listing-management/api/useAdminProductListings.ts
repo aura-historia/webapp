@@ -26,6 +26,10 @@ import {
     mapAdminProductListingPage,
     mapToBackendAdminProductListingPatch,
 } from "@/data/internal/product/AdminProductListing.ts";
+import {
+    ADMIN_CONTENT_NOTICES_QUERY_KEY,
+    ADMIN_PRODUCT_LISTINGS_QUERY_KEY,
+} from "@/features/admin/common/lib/adminQueryKeys.ts";
 import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdminOverview.ts";
 import {
     type AdminProductListingFilters,
@@ -38,7 +42,7 @@ import {
     isIndefiniteStatus,
 } from "@/lib/api/apiRequestError.ts";
 
-export const ADMIN_PRODUCT_LISTINGS_QUERY_KEY = ["admin", "product-listings"] as const;
+export { ADMIN_PRODUCT_LISTINGS_QUERY_KEY };
 export const adminProductListingDetailQueryKey = (productListingId: string) =>
     [...ADMIN_PRODUCT_LISTINGS_QUERY_KEY, "detail", productListingId] as const;
 export const ADMIN_PRODUCT_LISTING_LIST_QUERY_KEY = [
@@ -233,7 +237,7 @@ async function refreshListing(queryClient: QueryClient, productListingId: string
     void queryClient.invalidateQueries({ queryKey: ADMIN_PRODUCT_LISTING_LIST_QUERY_KEY });
     void queryClient.invalidateQueries({ queryKey: ADMIN_OVERVIEW_QUERY_KEY });
     // A content notice's record shows whether its takedown is still in force.
-    void queryClient.invalidateQueries({ queryKey: ["admin", "content-notices"] });
+    void queryClient.invalidateQueries({ queryKey: ADMIN_CONTENT_NOTICES_QUERY_KEY });
     await queryClient.invalidateQueries({
         queryKey: adminProductListingDetailQueryKey(productListingId),
         exact: true,

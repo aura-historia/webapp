@@ -2875,24 +2875,24 @@
       "withdrawnTag": "Retirée",
       "listings": "Annonces",
       "withdrawnStatus": "Retirée : masquée publiquement, import arrêté",
-      "reinstatedStatus": "Réintégrée : ses annonces reviennent en arrière-plan.",
+      "reinstatedStatus": "Réintégrée : de nouveau listée, import repris",
       "withdrawAction": "Retirer",
       "reinstateAction": "Réintégrer",
       "withdrawTitle": "Retirer {{name}} ?",
       "reinstateTitle": "Réintégrer {{name}} ?",
-      "withdrawConsequence": "Masque le fournisseur et toutes ses annonces et arrête l’import. Les annonces sont retirées en arrière-plan.",
+      "withdrawConsequence": "Masque la source et toutes ses annonces et arrête l’import. Les annonces sont retirées en arrière-plan.",
       "withdrawNote": "Une réintégration ultérieure rétablit les annonces que ce retrait a retirées.",
-      "reinstateConsequence": "Réaffiche le fournisseur et reprend l’import. Les annonces retirées par son retrait sont rétablies en arrière-plan ; les annonces bloquées le restent.",
+      "reinstateConsequence": "Réaffiche la source et reprend l’import. Les annonces retirées par son retrait sont rétablies en arrière-plan ; les annonces bloquées le restent.",
       "reinstateNote": "Un signalement approuvé reste approuvé.",
-      "withdrawConfirm": "Retirer le fournisseur",
-      "reinstateConfirm": "Réintégrer le fournisseur",
-      "withdrawDoneToast": "Fournisseur retiré.",
-      "withdrawUnchangedToast": "Déjà retiré ; rien n’a changé.",
-      "reinstateDoneToast": "Fournisseur réintégré.",
-      "reinstateUnchangedToast": "Déjà actif ; rien n’a changé.",
+      "withdrawConfirm": "Retirer la source",
+      "reinstateConfirm": "Réintégrer la source",
+      "withdrawDoneToast": "Source retirée.",
+      "withdrawUnchangedToast": "Déjà retirée ; rien n’a changé.",
+      "reinstateDoneToast": "Source réintégrée.",
+      "reinstateUnchangedToast": "Déjà active ; rien n’a changé.",
       "errors": {
-        "changed": "Ce fournisseur a changé entre-temps. Il a été rechargé ; vérifiez-le et réessayez.",
-        "indefinite": "Impossible de savoir si cela a été enregistré. Le fournisseur a été rechargé ; vérifiez-le avant de réessayer."
+        "changed": "Cette source a changé entre-temps. Elle a été rechargée ; vérifiez-la et réessayez.",
+        "indefinite": "Impossible de savoir si cela a été enregistré. La source a été rechargée ; vérifiez-la avant de réessayer."
       }
     }
   },
@@ -6714,7 +6714,7 @@
       "indefinite": "Le résultat n’a pas pu être confirmé. La dernière version a été chargée ; examinez-la avant de réessayer.",
       "requestFailed": "La requête concernant l’annonce de produit n’a pas abouti. Veuillez réessayer.",
       "takenDown": "Cette annonce est bloquée. Levez le blocage avant de la rétablir ou de la modifier.",
-      "sourceWithdrawn": "Son fournisseur est retiré. Réintégrez d’abord le fournisseur."
+      "sourceWithdrawn": "Sa source est retirée. Réintégrez d’abord la source."
     },
     "validation": {
       "filterTooLong": "Saisissez au maximum 512 octets UTF-8.",
@@ -7189,7 +7189,7 @@
       },
       "pending": "{{action}} : planifié",
       "running": "{{action}} : {{processed}} annonces sur {{total}}",
-      "completed": "{{action}} : terminé {{time}}, {{changed}} modifiées",
+      "completed": "{{action}} : terminé le {{time}} · {{changed}} modifiées",
       "failedAttempts_one": "{{count}} lot a échoué d’affilée ; il est relancé.",
       "failedAttempts_other": "{{count}} lots ont échoué d’affilée ; ils sont relancés."
     },
@@ -7583,7 +7583,7 @@
       "reject": "Rejeter",
       "approveTitle": "Approuver ce signalement ?",
       "approveEffectSource": "Retire {{provider}} et toutes ses annonces et arrête l’import. Vous pourrez réintégrer le fournisseur plus tard ; la décision reste.",
-      "approveEffectListing": "Bloque cette annonce définitivement : aucun import ni mise à jour d’un partenaire ne la rétablit tant qu’un administrateur ne lève pas le blocage.",
+      "approveEffectListing": "Bloque cette annonce et la garde bloquée : aucun import ni mise à jour d’un partenaire ne la rétablit tant qu’un administrateur ne lève pas le blocage.",
       "approveConfirmSource": "Approuver et retirer",
       "approveConfirmListing": "Approuver et bloquer",
       "emailed": "La personne qui a signalé reçoit la décision par e-mail.",
@@ -7625,7 +7625,7 @@
       "outcome": "Résultat",
       "decidedAt": "Décidé",
       "decidedBy": "Décidé par (ID utilisateur)",
-      "reason": "Motif envoyé",
+      "reason": "Motif du rejet",
       "noReason": "Aucun enregistré",
       "email": "E-mail de décision",
       "emailNone": "Pas d’adresse e-mail, donc la personne qui a signalé n’a pas été informée.",
@@ -7635,8 +7635,8 @@
       "inForceListing": "En vigueur : annonce bloquée",
       "notInForce": "Pas en vigueur",
       "effects": {
-        "removed": "Cette décision l’a retiré.",
-        "alreadyRemoved": "Il était déjà retiré pour une autre raison, qui reste.",
+        "removed": "Cette décision a retiré le contenu.",
+        "alreadyRemoved": "Le contenu était déjà retiré pour une autre raison, qui reste.",
         "targetNotFound": "Le contenu n’existait plus."
       }
     }

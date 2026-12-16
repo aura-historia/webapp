@@ -62,9 +62,12 @@ function EmailNote({ children }: { readonly children: ReactNode }) {
 export function AdminContentNoticeDecisionBar({
     notice,
     onReconciled,
+    decidedFocus,
 }: {
     readonly notice: AdminContentNotice;
     readonly onReconciled: (reason: AdminContentNoticeDecisionErrorReason | undefined) => void;
+    /** Where focus goes once the notice is decided and this bar is gone: the Decision section. */
+    readonly decidedFocus: () => HTMLElement | null | undefined;
 }) {
     const { t } = useTranslation();
     const decide = useDecideAdminContentNotice(notice.id);
@@ -146,6 +149,7 @@ export function AdminContentNoticeDecisionBar({
                 error={decide.error?.message}
                 onConfirm={() => void run({ outcome: "APPROVED", expectedVersion })}
                 returnFocusRef={approveButton}
+                fallbackFocus={decidedFocus}
             >
                 <p className="text-ink">{approvalEffect(notice, t)}</p>
                 <EmailNote>
@@ -169,6 +173,7 @@ export function AdminContentNoticeDecisionBar({
                     run({ outcome: "REJECTED", rejectionReason, expectedVersion })
                 }
                 returnFocusRef={rejectButton}
+                fallbackFocus={decidedFocus}
             />
         </div>
     );
@@ -207,6 +212,7 @@ function RejectDialog({
     onOpenChange,
     onSubmit,
     returnFocusRef,
+    fallbackFocus,
 }: {
     readonly notice: AdminContentNotice;
     readonly open: boolean;
@@ -216,6 +222,7 @@ function RejectDialog({
     readonly onOpenChange: (open: boolean) => void;
     readonly onSubmit: (reason: string) => Promise<void>;
     readonly returnFocusRef: RefObject<HTMLButtonElement | null>;
+    readonly fallbackFocus: () => HTMLElement | null | undefined;
 }) {
     const { t, i18n } = useTranslation();
     const languageName = useLanguageNames();
@@ -234,12 +241,18 @@ function RejectDialog({
             <DialogContent
                 className={cn(ADMIN_DIALOG_CONTENT_CLASS, "gap-5 p-6 sm:max-w-[520px] sm:p-7")}
                 closeLabel={t("adminCommon.cancel")}
+                // A stray click outside must not throw away a typed reason; Escape and Cancel still close.
+                onInteractOutside={(event) => {
+                    if (reason?.trim()) event.preventDefault();
+                }}
                 onCloseAutoFocus={(event) => {
                     // A closed form forgets the reason, however it closed: it is personal data.
                     form.reset({ reason: "" });
-                    if (!returnFocusRef.current) return;
+                    const trigger = returnFocusRef.current;
+                    const target = trigger?.isConnected ? trigger : fallbackFocus();
+                    if (!target?.isConnected) return;
                     event.preventDefault();
-                    returnFocusRef.current.focus();
+                    target.focus();
                 }}
             >
                 <form

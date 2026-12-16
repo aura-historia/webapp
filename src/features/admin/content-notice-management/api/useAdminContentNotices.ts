@@ -23,13 +23,17 @@ import {
     mapToAdminContentNoticeSearchQuery,
 } from "@/data/internal/content-notice/AdminContentNotice.ts";
 import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
-import { ADMIN_LISTING_SOURCES_QUERY_KEY } from "@/features/admin/listing-source-management/api/useAdminListingSources.ts";
+import {
+    ADMIN_CONTENT_NOTICES_QUERY_KEY,
+    ADMIN_LISTING_SOURCES_QUERY_KEY,
+    ADMIN_PRODUCT_LISTINGS_QUERY_KEY,
+} from "@/features/admin/common/lib/adminQueryKeys.ts";
+import { isPublicListingSourceQuery } from "@/features/admin/listing-source-management/api/useAdminListingSources.ts";
 import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdminOverview.ts";
-import { ADMIN_PRODUCT_LISTINGS_QUERY_KEY } from "@/features/admin/product-listing-management/api/useAdminProductListings.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
 import { apiErrorCode, ApiRequestError, isIndefiniteStatus } from "@/lib/api/apiRequestError.ts";
 
-export const ADMIN_CONTENT_NOTICES_QUERY_KEY = ["admin", "content-notices"] as const;
+export { ADMIN_CONTENT_NOTICES_QUERY_KEY };
 export const adminContentNoticeListQueryKey = (filters: AdminContentNoticeFilters) =>
     [...ADMIN_CONTENT_NOTICES_QUERY_KEY, "list", filters] as const;
 export const adminContentNoticeDetailQueryKey = (id?: string) =>
@@ -179,6 +183,10 @@ async function refreshDecidedNotice(queryClient: QueryClient, id: string) {
     ] as const) {
         void queryClient.invalidateQueries({ queryKey });
     }
+    // An approval can withdraw a source, which public provider pages and search cache.
+    void queryClient.invalidateQueries({
+        predicate: ({ queryKey }) => isPublicListingSourceQuery(queryKey),
+    });
     await queryClient.invalidateQueries({
         queryKey: adminContentNoticeDetailQueryKey(id),
         exact: true,
