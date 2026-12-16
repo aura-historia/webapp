@@ -12,10 +12,7 @@
  *   there, so the webapp never checks the domain itself.
  */
 export type PreSignUpRefusal =
-    | "localPartNotAscii"
-    | "invalid"
-    | "domainNotPunycode"
-    | "disposableEmail";
+    "localPartNotAscii" | "invalid" | "domainNotPunycode" | "disposableEmail";
 
 const REFUSAL_MESSAGES: ReadonlyArray<readonly [string, PreSignUpRefusal]> = [
     ["email address must use only ascii characters before the @", "localPartNotAscii"],

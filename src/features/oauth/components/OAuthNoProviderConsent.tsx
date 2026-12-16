@@ -26,12 +26,7 @@ import { InlineAlert } from "@/components/ui/inline-alert.tsx";
 
 /** Where the panel stands, from the account's applications (board "Shop connection without a provider"). */
 export type NoProviderStage =
-    | "none"
-    | "submitted"
-    | "inReview"
-    | "approved"
-    | "rejected"
-    | "withdrawn";
+    "none" | "submitted" | "inReview" | "approved" | "rejected" | "withdrawn";
 
 /**
  * The application the panel follows: an open one is the next step, then an approved one waiting

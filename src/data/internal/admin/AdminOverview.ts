@@ -9,11 +9,7 @@ export type AdminOverviewBreakdown<Key extends string> = Readonly<Record<Key, nu
 export type AdminUserTierKey = "free" | "pro" | "ultimate";
 export type AdminUserRoleKey = "user" | "admin";
 export type AdminApplicationStateKey =
-    | "submitted"
-    | "inReview"
-    | "approved"
-    | "rejected"
-    | "withdrawn";
+    "submitted" | "inReview" | "approved" | "rejected" | "withdrawn";
 export type AdminContentNoticeStateKey = "submitted";
 export type AdminIngestionMethodKey = "webCrawl" | "shopify" | "woocommerce" | "partnerApi";
 export type AdminListingLifecycleKey = "active" | "withdrawn";

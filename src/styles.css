@@ -942,13 +942,13 @@ html {
     /* Firefox has no track margin; a thin scrollbar on a clear track is the closest match. */
     @supports not selector(::-webkit-scrollbar) {
         :is(
-                [data-slot="dialog-content"],
-                [data-slot="alert-dialog-content"],
-                [data-slot="popover-content"],
-                [data-slot="drawer-content"],
-                [data-slot="select-content"],
-                [data-slot="dropdown-menu-content"]
-            ),
+            [data-slot="dialog-content"],
+            [data-slot="alert-dialog-content"],
+            [data-slot="popover-content"],
+            [data-slot="drawer-content"],
+            [data-slot="select-content"],
+            [data-slot="dropdown-menu-content"]
+        ),
         :is(
                 [data-slot="dialog-content"],
                 [data-slot="alert-dialog-content"],

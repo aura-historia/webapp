@@ -34,9 +34,7 @@ export const ADMIN_ACTIVATION_STATE_KEYS: readonly AdminActivationStateKey[] = [
 ];
 
 export type AdminMatchingEvidencePolicyKey =
-    | "textOnly"
-    | "textAndOneImage"
-    | "enhancedTextAndFourImages";
+    "textOnly" | "textAndOneImage" | "enhancedTextAndFourImages";
 
 export const ADMIN_MATCHING_EVIDENCE_POLICY_KEYS: readonly AdminMatchingEvidencePolicyKey[] = [
     "textOnly",

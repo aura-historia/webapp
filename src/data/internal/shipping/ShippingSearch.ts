@@ -174,8 +174,7 @@ export function mapToShippingSearch(
  * preference's country. Only the country is saved; the reference never is.
  */
 export type ShippingDestinationAcceptance =
-    | { readonly kind: "ADDRESS"; readonly addressId: string }
-    | { readonly kind: "PREFERENCE" };
+    { readonly kind: "ADDRESS"; readonly addressId: string } | { readonly kind: "PREFERENCE" };
 
 export function mapToBackendAcceptShippingDestination(
     acceptance: ShippingDestinationAcceptance,
