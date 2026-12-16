@@ -1,5 +1,5 @@
 import { Pause, Play } from "lucide-react";
-import type { CSSProperties } from "react";
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { HeroShowcaseListing } from "@/data/internal/landing/HeroShowcase.ts";
 import { formatCountryName } from "@/data/internal/geography/GeographicCodes.ts";
@@ -7,6 +7,7 @@ import { formatPrice } from "@/data/internal/price/Price.ts";
 import { ListingImage } from "@/features/product/catalog/components/ListingImage.tsx";
 import { ProductListingLink } from "@/features/product/catalog/components/ProductListingLink.tsx";
 import { PartnerBadge } from "@/features/provider-status/components/PartnerBadge.tsx";
+import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 import { cn } from "@/lib/utils.ts";
 
 /** Columns of the wide wall, centred on the copy; the middle three sit behind it and stay dim. */
@@ -24,7 +25,15 @@ const ROW_CARDS = 8;
 const COMPACT_BODY_CLASS = "flex flex-col gap-0.5 px-2.5 pt-2 pb-2.5 text-meta";
 const COMPACT_PROVIDER_LINE_CLASS = "flex h-5 items-center";
 const COMPACT_LINE_CLASS = "h-[1lh]";
-const ROW_DURATION = 80;
+/** While the demo runs, the phone row glides on by one card this often. */
+export const ROW_GLIDE_MS = 3000;
+/** How long the outgoing cards take to leave before the next answer's cards deal in. */
+export const ROW_LEAVE_MS = 280;
+/** The gap between the new cards dealing in, in ms. */
+const ROW_DEAL_STAGGER_MS = 70;
+/** The phone row: a sideways scroller that snaps to each card, its scrollbar hidden, its ends faded. */
+const ROW_SCROLLER_CLASS =
+    "flex snap-x snap-mandatory scroll-fade-x gap-3 overflow-x-auto overscroll-x-contain px-(--page-gutter) py-1 [--fade-size:var(--page-gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 export type WallCardState = "idle" | "lit" | "dim";
 
@@ -65,12 +74,13 @@ function WallCard({
             tabIndex={-1}
             className={cn(
                 "pointer-events-auto block shrink-0",
-                compact ? "w-[140px]" : "w-[178px]",
+                compact ? "w-[140px] snap-start" : "w-[178px]",
             )}
         >
             <span
                 data-state={state}
-                data-enter={enter || undefined}
+                data-enter={(enter && !compact) || undefined}
+                data-deal={(enter && compact) || undefined}
                 className="catalogue-wall-card block"
                 style={{ "--wall-delay": `${delay}ms` } as CSSProperties}
             >
@@ -219,36 +229,98 @@ export function HeroWallVeil() {
     );
 }
 
-/** The phone row: one row of cards drifting sideways under the stat line. */
-export function HeroWallRow({ listings, answered, answerKey, animate, still }: WallProps) {
-    const cards = Array.from(
-        { length: ROW_CARDS },
-        (_, index) => listings[index % listings.length],
-    );
-    const enter = animate && answerKey !== "first";
+type RowProps = WallProps & {
+    /** The visitor touched, swiped or wheeled the row: the demo ends and the row is theirs. */
+    readonly onInteract: () => void;
+};
+
+function listingIds(listings: readonly HeroShowcaseListing[]): string {
+    return listings.map((listing) => listing.productListingId).join(" ");
+}
+
+/**
+ * The phone row: one row of cards under the stat line that scrolls sideways and snaps to each
+ * card. While the demo runs (not `still`) it glides on by one card every few seconds, onto the
+ * next snap point, so the glide never fights the snapping. A later answer swaps the row: the
+ * outgoing cards leave, the row returns to its start while they are gone and the new cards deal in
+ * from the right. The first touch, swipe or wheel on the row ends the demo through `onInteract`.
+ */
+export function HeroWallRow({
+    listings,
+    answered,
+    answerKey,
+    animate,
+    still,
+    onInteract,
+}: RowProps) {
+    const cards = listings.slice(0, ROW_CARDS);
+    const ids = listingIds(cards);
+    // The cards on show: the incoming answer's, or the outgoing ones while they leave.
+    const [shown, setShown] = useState({ key: answerKey, ids, cards });
+    // The answer whose outgoing cards have left; its own cards then deal in.
+    const [cleared, setCleared] = useState<string | undefined>(undefined);
+    const swapping =
+        animate && answerKey !== shown.key && answerKey !== "first" && cleared !== answerKey;
+    if (!swapping && (shown.key !== answerKey || shown.ids !== ids)) {
+        setShown({ key: answerKey, ids, cards });
+    }
+
+    const scroller = useRef<HTMLDivElement | null>(null);
+    const fadeCleanup = useRef<(() => void) | undefined>(undefined);
+    const setScroller = useCallback((node: HTMLDivElement | null) => {
+        fadeCleanup.current?.();
+        scroller.current = node;
+        fadeCleanup.current = observeScrollFade(node);
+    }, []);
+
+    useEffect(() => {
+        if (!swapping) return;
+        const timeout = setTimeout(() => {
+            // Back to the start while the outgoing cards are gone; the scroller does not scroll smoothly.
+            if (scroller.current) scroller.current.scrollLeft = 0;
+            setCleared(answerKey);
+        }, ROW_LEAVE_MS);
+        return () => clearTimeout(timeout);
+    }, [swapping, answerKey]);
+
+    const gliding = !still && !swapping;
+    useEffect(() => {
+        if (!gliding) return;
+        const interval = setInterval(() => {
+            const row = scroller.current;
+            const [first, second] = row?.children ?? [];
+            if (!row || !(first instanceof HTMLElement) || !(second instanceof HTMLElement)) return;
+            if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 1) return;
+            row.scrollBy?.({ left: second.offsetLeft - first.offsetLeft, behavior: "smooth" });
+        }, ROW_GLIDE_MS);
+        return () => clearInterval(interval);
+    }, [gliding]);
+
+    const enter = animate && shown.key !== "first";
 
     return (
         <div
             aria-hidden="true"
             data-ready=""
-            data-still={still || undefined}
-            className="catalogue-wall relative overflow-hidden py-1 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]"
+            data-leaving={swapping || undefined}
+            className="catalogue-wall catalogue-wall-row"
         >
             <div
-                data-direction="side"
-                className="catalogue-wall-track flex w-max gap-3"
-                style={{ "--wall-duration": `${ROW_DURATION}s` } as CSSProperties}
+                ref={setScroller}
+                className={ROW_SCROLLER_CLASS}
+                onPointerDown={onInteract}
+                onTouchStart={onInteract}
+                onWheel={onInteract}
             >
-                {[...cards, ...cards].map((listing, index) => (
+                {shown.cards.map((listing, index) => (
                     <WallCard
-                        // biome-ignore lint/suspicious/noArrayIndexKey: slots repeat listings
-                        key={`${answerKey}-${index}`}
+                        key={`${shown.key}-${listing.productListingId}`}
                         listing={listing}
                         state={cardState(answered, true)}
-                        delay={animate ? (index % ROW_CARDS) * 80 : 0}
+                        delay={animate ? index * ROW_DEAL_STAGGER_MS : 0}
                         enter={enter}
                         flash={animate}
-                        answerKey={answerKey}
+                        answerKey={shown.key}
                         compact
                     />
                 ))}
@@ -260,7 +332,7 @@ export function HeroWallRow({ listings, answered, answerKey, animate, still }: W
 /** Holds the phone row's height while the wall loads, so nothing below moves when it arrives. */
 export function HeroWallRowSkeleton() {
     return (
-        <div aria-hidden="true" className="flex gap-3 overflow-hidden py-1">
+        <div aria-hidden="true" className="flex gap-3 overflow-hidden px-(--page-gutter) py-1">
             {Array.from({ length: 3 }, (_, index) => (
                 <div
                     // biome-ignore lint/suspicious/noArrayIndexKey: placeholder slots

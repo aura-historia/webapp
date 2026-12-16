@@ -62,10 +62,10 @@ function isString(value: unknown): value is string {
  * The landing hero's catalogue wall: which example queries it plays, what it shows and when.
  * Nothing of it renders on the server or before hydration, nor with Save-Data. The wall appears
  * once the first step's images have loaded and checked out; the typewriter then types each query
- * and the wall answers when a query is complete. On wide screens the steps are the example queries
- * and then the first again, where the wall rests; on phones only the first. A visitor can pause it,
- * and pressing or typing in the search field ends it, even before the wall has appeared. Under
- * reduced motion it shows the first answer, still.
+ * and the wall answers when a query is complete. The steps are the example queries and then the
+ * first again, where the wall rests, on wide screens and phones alike. A visitor can pause it, and
+ * pressing or typing in the search field (or, on phones, touching the row) ends it, even before
+ * the wall has appeared. Under reduced motion it shows the first answer, still.
  */
 export function useHeroWall(): HeroWallState {
     const { t } = useTranslation();
@@ -93,9 +93,8 @@ export function useHeroWall(): HeroWallState {
             return step ? [{ query, listings: step.listings.slice(0, perStep) }] : [];
         });
         if (available.length === 0) return [];
-        if (!wide) return [available[0]];
         return available.length > 1 ? [...available, available[0]] : available;
-    }, [queries, showcase.data, perStep, wide]);
+    }, [queries, showcase.data, perStep]);
 
     // The first step's images first; the others once the wall is up.
     const firstUrls = useMemo(

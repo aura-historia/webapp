@@ -175,29 +175,34 @@ describe("useHeroWall", () => {
         expect(result.current.listings[0].title).toBe("commode 0");
     });
 
-    it("plays only the first query on phones", () => {
+    it("plays every query on phones too, and rests on the first", () => {
         media.wide = false;
         const { result } = renderWall();
 
-        advanceUntil(() => result.current.answered === 0);
-        advanceUntil(() => !result.current.showControl);
+        advanceUntil(() => result.current.answered === 1);
+        expect(result.current).toMatchObject({ layout: "narrow", answerKey: "step-1" });
+        expect(result.current.listings[0].title).toBe("meissen 0");
 
+        advanceUntil(() => result.current.answered === 3);
+        advanceUntil(() => !result.current.showControl);
         expect(result.current).toMatchObject({
             layout: "narrow",
             placeholder: QUERIES[0],
+            answerKey: "step-3",
             showControl: false,
             still: true,
         });
+        expect(result.current.listings[0].title).toBe("commode 0");
     });
 
     it("holds the wall and the typing while paused", () => {
         const { result } = renderWall();
-        advanceUntil(() => result.current.placeholder === "Mad");
+        advanceUntil(() => result.current.placeholder === "Lou");
 
         act(() => result.current.togglePause());
         act(() => vi.advanceTimersByTime(10_000));
 
-        expect(result.current).toMatchObject({ paused: true, still: true, placeholder: "Mad" });
+        expect(result.current).toMatchObject({ paused: true, still: true, placeholder: "Lou" });
     });
 
     it("ends the demo for good when the visitor uses the search field", () => {
@@ -235,13 +240,13 @@ describe("useHeroWall", () => {
 
     it("holds the typing while the hero is off screen", () => {
         const { result, rerender } = renderWall();
-        advanceUntil(() => result.current.placeholder === "Mad");
+        advanceUntil(() => result.current.placeholder === "Lou");
 
         media.inView = false;
         rerender();
         act(() => vi.advanceTimersByTime(10_000));
 
-        expect(result.current).toMatchObject({ placeholder: "Mad", still: true });
+        expect(result.current).toMatchObject({ placeholder: "Lou", still: true });
     });
 
     it("shows the first answer still under reduced motion, without a control", () => {

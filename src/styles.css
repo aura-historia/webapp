@@ -826,9 +826,11 @@ html {
 
     /*
      * The landing hero's catalogue wall (Redesign: "Landing · Hero — catalogue wall"). Columns of
-     * listing cards drift behind the copy (a row under the search on phones); an answer lights the
-     * matching cards and dims the rest. Drift, entrances and the brass edge run only without a
-     * reduced-motion preference; cards still end lit or dim. Hovering a card holds the wall.
+     * listing cards drift behind the copy; on phones a row under the search scrolls sideways and
+     * glides on by script. An answer lights the matching cards and dims the rest; on phones a later
+     * answer lets the old cards leave and deals the new ones in. Drift, entrances, the swap and the
+     * brass edge run only without a reduced-motion preference; cards still end lit or dim.
+     * Hovering a card holds the wall.
      */
     .catalogue-wall {
         opacity: 0;
@@ -899,9 +901,6 @@ html {
         .catalogue-wall-track[data-direction="down"] {
             animation-name: catalogue-wall-down;
         }
-        .catalogue-wall-track[data-direction="side"] {
-            animation-name: catalogue-wall-side;
-        }
         .catalogue-wall-card {
             transition-property: opacity, filter, translate;
         }
@@ -911,6 +910,14 @@ html {
         .catalogue-wall-card[data-enter] {
             animation: catalogue-wall-card-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1)
                 var(--wall-delay, 0ms) backwards;
+        }
+        /* Phone row: the next answer's cards deal in from the right, after the old ones leave. */
+        .catalogue-wall-card[data-deal] {
+            animation: catalogue-wall-card-deal 0.5s cubic-bezier(0.2, 0.7, 0.2, 1)
+                var(--wall-delay, 0ms) backwards;
+        }
+        .catalogue-wall-row[data-leaving] .catalogue-wall-card {
+            animation: catalogue-wall-card-out 0.28s ease-in forwards;
         }
         .catalogue-wall-edge {
             animation: catalogue-wall-edge 1.8s ease-out var(--wall-delay, 0ms);
@@ -928,9 +935,16 @@ html {
         transform: translateY(-50%);
     }
 }
-@keyframes catalogue-wall-side {
+@keyframes catalogue-wall-card-deal {
+    from {
+        opacity: 0;
+        translate: 28px 0;
+    }
+}
+@keyframes catalogue-wall-card-out {
     to {
-        transform: translateX(-50%);
+        opacity: 0;
+        translate: -14px 0;
     }
 }
 @keyframes catalogue-wall-card-in {

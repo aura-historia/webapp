@@ -142,7 +142,11 @@ export default function HeroSection() {
                 <HeroStats />
                 {wall.status === "off" ? null : (
                     <div className="-mx-(--page-gutter) flex flex-col gap-4 text-left md:hidden">
-                        {narrowWall ? <HeroWallRow {...wallProps} /> : <HeroWallRowSkeleton />}
+                        {narrowWall ? (
+                            <HeroWallRow {...wallProps} onInteract={wall.stop} />
+                        ) : (
+                            <HeroWallRowSkeleton />
+                        )}
                         {/* The control's row stays when the demo ends, so nothing below moves. */}
                         <div className="flex h-11 justify-end px-(--page-gutter)">
                             {narrowWall && wall.showControl ? (
