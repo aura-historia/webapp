@@ -74,7 +74,7 @@
         "react-dom": "^19.3.1",
         "react-ga4": "^3.0.1",
         "react-hook-form": "^7.93.0",
-        "react-i18next": "^17.1.13",
+        "react-i18next": "^18.0.3",
         "react-intersection-observer": "^11.0.1",
         "react-markdown": "^10.1.0",
         "react-share": "^6.1.0",
