@@ -1,5 +1,5 @@
 /**
- * The parts of the Workers runtime module this app uses. The full `wrangler types` output clashes
+ * The parts of the Workers runtime module this app uses. The full `cf workers types` output clashes
  * with the DOM library, so only the Durable Object and rate-limit surface is declared here.
  * Tests alias the module to `src/test/cloudflareWorkersStub.ts`.
  */
@@ -50,7 +50,7 @@ declare module "cloudflare:workers" {
         get(id: DurableObjectId): DurableObjectStub<T>;
     }
 
-    /** Workers rate limiting binding (`ratelimits` in `wrangler.jsonc`). */
+    /** Workers rate limiting binding (`bindings.rateLimit()` in `cloudflare.config.ts`). */
     export interface RateLimit {
         limit(options: { key: string }): Promise<{ success: boolean }>;
     }

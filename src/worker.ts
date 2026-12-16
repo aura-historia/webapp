@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker entry (`main` in `wrangler.jsonc`): the app's server entry (`src/server.ts`,
+ * Cloudflare Worker entry (`entrypoint` in `cloudflare.config.ts`): the app's server entry (`src/server.ts`,
  * TanStack Start's handler behind the agent discovery forwarding and site-wide headers) plus the
  * Durable Object classes the Worker binds. A bound class must be exported from this module.
  */

@@ -50,9 +50,12 @@ jobs:
 
                   git rev-parse --verify --quiet "refs/tags/$RELEASE_TAG^{commit}" >/dev/null
 
+            # Wrangler, not `cf`, because `cf` has no option to deploy an uploaded version by its tag. This
+            # step builds nothing and reads no project configuration; `--name` is all it needs.
             - name: Redeploy tagged Worker version
               uses: cloudflare/wrangler-action@v4
               with:
+                  wranglerVersion: "4.173.1"
                   apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
                   command: versions deploy --yes --name aura-historia --version-tag ${{ inputs.release_tag }} --message "Redeploy release ${{ inputs.release_tag }}"

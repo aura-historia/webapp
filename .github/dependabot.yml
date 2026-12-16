@@ -27,11 +27,11 @@ updates:
       - dependency-name: "@hey-api/openapi-ts"
     # Group related updates together to reduce PR count
     groups:
-      # Wrangler and the Vite plugin must stay compatible
+      # The `cf` CLI supports only the latest release of the Vite plugin, so they move together
       cloudflare-tooling:
         patterns:
           - "@cloudflare/vite-plugin"
-          - "wrangler"
+          - "cf"
       # Group all production dependencies (minor and patch only)
       production-minor-patch:
         dependency-type: "production"
