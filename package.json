@@ -28,7 +28,7 @@
         ]
     },
     "dependencies": {
-        "@cloudflare/vite-plugin": "^1.72.0",
+        "@cloudflare/vite-plugin": "^2.0.3",
         "@fontsource-variable/geist": "^5.3.1",
         "@fontsource-variable/geist-mono": "^5.3.1",
         "@fontsource-variable/newsreader": "^5.3.1",
@@ -114,6 +114,6 @@
         "vitest": "^5.1.2",
         "webmcp-types": "0.2.1",
         "world-atlas": "2.0.2",
-        "wrangler": "^4.171.0"
+        "wrangler": "^4.173.1"
     }
 }
