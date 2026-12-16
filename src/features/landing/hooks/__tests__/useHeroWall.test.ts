@@ -22,7 +22,7 @@ vi.mock("@/hooks/common/useMediaQuery.ts", () => ({
 }));
 
 // The German example queries from the translations the tests load.
-const QUERIES = ["Madonna Ölgemälde", "Louis XV Kommode", "Meissen Figur"];
+const QUERIES = ["Louis XV Kommode", "Meissen Figur", "Madonna Ölgemälde"];
 
 function listings(prefix: string, count = 8): HeroShowcaseListing[] {
     return Array.from({ length: count }, (_, index) => ({
@@ -38,9 +38,9 @@ function listings(prefix: string, count = 8): HeroShowcaseListing[] {
 
 const SHOWCASE = {
     steps: [
-        { query: QUERIES[0], listings: listings("madonna") },
-        { query: QUERIES[1], listings: listings("commode") },
-        { query: QUERIES[2], listings: listings("meissen") },
+        { query: QUERIES[0], listings: listings("commode") },
+        { query: QUERIES[1], listings: listings("meissen") },
+        { query: QUERIES[2], listings: listings("madonna") },
     ],
 };
 
@@ -103,8 +103,8 @@ describe("useHeroWall", () => {
         renderWall();
         const calls = mockUseVerifiedImages.mock.calls.map(([urls]) => urls as string[]);
 
-        expect(calls[0].every((url) => url.includes("madonna"))).toBe(true);
-        expect(calls.at(-1)?.some((url) => url.includes("commode"))).toBe(true);
+        expect(calls[0].every((url) => url.includes("commode"))).toBe(true);
+        expect(calls.at(-1)?.some((url) => url.includes("meissen"))).toBe(true);
     });
 
     it("keeps a wall that is up when a later request fails", () => {
@@ -150,18 +150,18 @@ describe("useHeroWall", () => {
             showControl: true,
             still: false,
         });
-        expect(result.current.listings[0].title).toBe("madonna 0");
+        expect(result.current.listings[0].title).toBe("commode 0");
 
         advanceUntil(() => result.current.answered === 0);
         expect(result.current).toMatchObject({ placeholder: QUERIES[0], answerKey: "first" });
 
         advanceUntil(() => result.current.answered === 1);
         expect(result.current.placeholder).toBe(QUERIES[1]);
-        expect(result.current.listings[0].title).toBe("commode 0");
+        expect(result.current.listings[0].title).toBe("meissen 0");
         expect(result.current.answerKey).toBe("step-1");
 
         advanceUntil(() => result.current.answered === 2);
-        expect(result.current.listings[0].title).toBe("meissen 0");
+        expect(result.current.listings[0].title).toBe("madonna 0");
 
         advanceUntil(() => result.current.answered === 3);
         // The typewriter marks itself finished a tick after the last query is complete.
@@ -172,7 +172,7 @@ describe("useHeroWall", () => {
             showControl: false,
             still: true,
         });
-        expect(result.current.listings[0].title).toBe("madonna 0");
+        expect(result.current.listings[0].title).toBe("commode 0");
     });
 
     it("plays only the first query on phones", () => {
@@ -258,21 +258,21 @@ describe("useHeroWall", () => {
         });
         // The later steps never show, so their images are never loaded.
         const urls = mockUseVerifiedImages.mock.calls.flatMap(([checked]) => checked as string[]);
-        expect(urls.some((url) => url.includes("commode"))).toBe(false);
+        expect(urls.some((url) => url.includes("meissen"))).toBe(false);
     });
 
     it("leaves the previous answer standing when a step has too few usable images", () => {
         mockUseVerifiedImages.mockImplementation(
             (urls: readonly string[]) =>
                 new Map(
-                    urls.map((url) => [url, url.includes("commode") ? "rejected" : "ok"] as const),
+                    urls.map((url) => [url, url.includes("meissen") ? "rejected" : "ok"] as const),
                 ),
         );
         const { result } = renderWall();
 
         advanceUntil(() => result.current.answered === 1);
 
-        expect(result.current.listings[0].title).toBe("madonna 0");
+        expect(result.current.listings[0].title).toBe("commode 0");
         expect(result.current.answerKey).toBe("first");
     });
 });

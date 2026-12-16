@@ -1479,7 +1479,7 @@
         "countries_other": "Länder"
       },
       "wall": {
-        "queries": ["Madonna Ölgemälde", "Louis XV Kommode", "Meissen Figur"],
+        "queries": ["Louis XV Kommode", "Meissen Figur", "Madonna Ölgemälde"],
         "pause": "Anhalten",
         "play": "Abspielen",
         "pauseLabel": "Bewegte Objekte anhalten",

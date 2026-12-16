@@ -1479,7 +1479,7 @@
         "countries_other": "Paesi"
       },
       "wall": {
-        "queries": ["Madonna olio su tela", "comò Luigi XV", "figura Meissen"],
+        "queries": ["comò Luigi XV", "figura Meissen", "Madonna olio su tela"],
         "pause": "Pausa",
         "play": "Riproduci",
         "pauseLabel": "Metti in pausa gli oggetti in movimento",

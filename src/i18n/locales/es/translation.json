@@ -1479,7 +1479,7 @@
         "countries_other": "Países"
       },
       "wall": {
-        "queries": ["Virgen óleo sobre lienzo", "cómoda Luis XV", "figura Meissen"],
+        "queries": ["cómoda Luis XV", "figura Meissen", "Virgen óleo sobre lienzo"],
         "pause": "Pausar",
         "play": "Reproducir",
         "pauseLabel": "Pausar los objetos en movimiento",

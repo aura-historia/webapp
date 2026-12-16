@@ -16,7 +16,7 @@ vi.mock("@/client", () => ({
 
 const input = { language: "en", currency: "EUR" } as const;
 const ORIGIN = "https://aura-historia.com";
-const QUERIES = ["virgin mary oil painting", "Louis XV commode", "Meissen figurine"];
+const QUERIES = ["Louis XV commode", "Meissen figurine", "virgin mary oil painting"];
 
 function sources(dealers: number) {
     return { dealers, auctionHouses: 0, marketplaces: 0, auctionPlatforms: 0 };
@@ -141,15 +141,15 @@ describe("loadHeroShowcase", () => {
     it("runs only the example queries of the language, from the server's own translations", () => {
         expect(heroShowcaseQueries("en")).toEqual(QUERIES);
         expect(heroShowcaseQueries("de")).toEqual([
-            "Madonna Ölgemälde",
             "Louis XV Kommode",
             "Meissen Figur",
+            "Madonna Ölgemälde",
         ]);
     });
 
     it("keys the edge copy on the site's origin by language, currency and queries only", () => {
         expect(heroShowcaseCacheKey(input, QUERIES.slice(0, 2), ORIGIN).url).toBe(
-            "https://aura-historia.com/__hero-showcase/v1/en/EUR?q=virgin+mary+oil+painting&q=Louis+XV+commode",
+            "https://aura-historia.com/__hero-showcase/v1/en/EUR?q=Louis+XV+commode&q=Meissen+figurine",
         );
     });
 });

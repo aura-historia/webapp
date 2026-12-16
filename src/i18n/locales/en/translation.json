@@ -1479,7 +1479,7 @@
         "countries_other": "Countries"
       },
       "wall": {
-        "queries": ["virgin mary oil painting", "Louis XV commode", "Meissen figurine"],
+        "queries": ["Louis XV commode", "Meissen figurine", "virgin mary oil painting"],
         "pause": "Pause",
         "play": "Play",
         "pauseLabel": "Pause the moving objects",
