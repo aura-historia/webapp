@@ -8,6 +8,7 @@ import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 const FAQ_KEYS = [
     "admission",
+    "exceptions",
     "review",
     "free",
     "cancel",

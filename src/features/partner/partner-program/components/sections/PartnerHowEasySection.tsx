@@ -6,7 +6,11 @@ import { PARTNER_PROGRAM_FRAGMENTS } from "@/features/partner/partner-program/co
 import { cn } from "@/lib/utils.ts";
 import { buttonVariants } from "@/components/ui/button.tsx";
 
-const STANDARDS = ["specialism", "descriptions", "business", "conduct"] as const;
+/**
+ * The partner admission criteria, in the order the page lists them. They follow the backend's
+ * `docs/provider-eligibility.md` (Scope and Partner admission); change them together.
+ */
+const STANDARDS = ["business", "catalogue", "oldStock", "contemporary", "conduct"] as const;
 
 const STEPS = [
     { numeral: "I", key: "submit" },
@@ -15,8 +19,8 @@ const STEPS = [
 ] as const;
 
 /**
- * III — Admission: the published standards under ink rules, then the path (apply, review, connect)
- * as Roman-numeral steps on the raised band. The review is the threshold; connecting stays easy.
+ * III — Admission: the five published criteria as a ruled list beside their intro, then the path
+ * (apply, review, connect) as Roman-numeral steps on the raised band.
  */
 export default function PartnerHowEasySection() {
     const { t } = useTranslation();
@@ -32,46 +36,51 @@ export default function PartnerHowEasySection() {
                 id="partner-how-easy-heading"
                 align="center"
                 title={<Trans i18nKey="partnerProgram.howEasy.title" />}
-                intro={t("partnerProgram.howEasy.subtitle")}
             />
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline sm:gap-x-6 sm:gap-y-5">
-                <p
-                    id="partner-standards-label"
-                    className="font-mono text-kicker text-ink-muted uppercase sm:col-start-1 sm:row-start-1"
-                >
-                    {t("partnerProgram.howEasy.standards.label")}
-                </p>
-                <ol
-                    aria-labelledby="partner-standards-label"
-                    className="grid grid-cols-1 sm:col-span-2 sm:row-start-2 sm:grid-cols-2 sm:gap-x-7 lg:grid-cols-4"
-                >
+            <div
+                id={PARTNER_PROGRAM_FRAGMENTS.standards}
+                className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-[clamp(40px,6vw,96px)]"
+            >
+                <div className="flex flex-col gap-4 sm:gap-5">
+                    <p className="font-mono text-kicker text-ink-muted uppercase">
+                        {t("partnerProgram.howEasy.standards.kicker")}
+                    </p>
+                    <h3
+                        id="partner-standards-heading"
+                        className="font-serif text-title-md font-normal text-balance lg:text-title-lg"
+                    >
+                        {t("partnerProgram.howEasy.standards.title")}
+                    </h3>
+                    <p className="max-w-[440px] text-body text-ink-secondary">
+                        {t("partnerProgram.howEasy.standards.intro")}
+                    </p>
+                </div>
+                <ol aria-labelledby="partner-standards-heading" className="border-t border-ink">
                     {STANDARDS.map((standard, index) => (
                         <li
                             key={standard}
-                            className="grid grid-cols-[36px_minmax(0,1fr)] gap-x-3 gap-y-1.5 border-t border-ink pt-5 pb-[22px] sm:flex sm:flex-col sm:gap-2.5 sm:pt-6 sm:pb-2"
+                            className="grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 border-b border-line py-5 sm:grid-cols-[36px_minmax(0,1fr)] sm:py-6"
                         >
                             <span
                                 aria-hidden="true"
-                                className="row-span-2 pt-1.5 font-mono text-eyebrow text-brass-ink sm:pt-0"
+                                className="pt-1.5 font-mono text-eyebrow text-brass-ink"
                             >
                                 {String(index + 1).padStart(2, "0")}
                             </span>
-                            <h3 className="font-serif text-question font-normal sm:text-title-sm">
-                                {t(`partnerProgram.howEasy.standards.items.${standard}.title`)}
-                            </h3>
-                            <p className="text-body text-ink-secondary">
-                                {t(
-                                    `partnerProgram.howEasy.standards.items.${standard}.description`,
-                                )}
-                            </p>
+                            <div className="flex min-w-0 flex-col gap-1.5">
+                                <h4 className="font-serif text-question font-normal sm:text-title-sm">
+                                    {t(`partnerProgram.howEasy.standards.items.${standard}.title`)}
+                                </h4>
+                                <p className="text-body text-ink-secondary">
+                                    {t(
+                                        `partnerProgram.howEasy.standards.items.${standard}.description`,
+                                    )}
+                                </p>
+                            </div>
                         </li>
                     ))}
                 </ol>
-                {/* Last in reading order; beside the label from 640px. */}
-                <p className="text-body-sm text-ink-muted sm:col-start-2 sm:row-start-1 sm:justify-self-end sm:text-right">
-                    {t("partnerProgram.howEasy.standards.note")}
-                </p>
             </div>
 
             <div className="flex flex-col gap-3 sm:gap-5">

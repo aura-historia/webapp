@@ -60,41 +60,59 @@ describe("PartnerProgramPage", () => {
         expect(within(terms).queryByText("Einrichtungs- oder Listinggebühren")).toBeNull();
     });
 
-    it("publishes the admission standards before the path to partnership", () => {
+    it("lists the five admission criteria before the path to partnership", () => {
         const section = screen
             .getByRole("heading", {
                 level: 2,
                 name: "Aufnahme nach Prüfung anhand veröffentlichter Standards",
             })
             .closest("section") as HTMLElement;
-        const headings = within(section)
-            .getAllByRole("heading", { level: 3 })
-            .map((heading) => heading.textContent);
-        expect(headings).toEqual([
-            "Ein spezialisiertes Angebot",
-            "Sorgfältige Beschreibungen",
+        expect(
+            within(section)
+                .getAllByRole("heading", { level: 3 })
+                .map((heading) => heading.textContent),
+        ).toEqual(["Fünf Kriterien für die Aufnahme", "Bewerben", "Prüfung", "Anbinden"]);
+
+        const criteria = within(section).getByRole("list", {
+            name: "Fünf Kriterien für die Aufnahme",
+        });
+        expect(
+            within(criteria)
+                .getAllByRole("heading", { level: 4 })
+                .map((heading) => heading.textContent),
+        ).toEqual([
             "Ein eigenes Geschäft",
-            "Fairer Umgang",
-            "Bewerben",
-            "Prüfung",
-            "Anbinden",
+            "Einzelne Objekte online im Angebot",
+            "Überwiegend vor etwa 1970 entstanden",
+            "Keine zeitgenössische Kunst",
+            "Fairer und seriöser Handel",
         ]);
-        expect(
-            within(section).getByText(/Nicht jede Bewerbung wird angenommen\./),
-        ).toBeInTheDocument();
-        expect(
-            within(section).queryByText(/Kein Code, keine Vorkenntnisse, kein Risiko/),
-        ).toBeNull();
-        expect(
-            within(within(section).getByRole("list", { name: "Worauf wir achten" })).getAllByRole(
-                "listitem",
-            ),
-        ).toHaveLength(4);
+        expect(criteria.closest("#standards")).not.toBeNull();
+        // Nothing to tick: the criteria are a plain list.
+        expect(within(section).queryByRole("checkbox")).toBeNull();
+        // Borderline businesses are invited to apply, not to write first.
+        expect(within(section).getByText(/bewerben Sie sich trotzdem/)).toBeInTheDocument();
+        expect(within(section).queryByRole("link", { name: /contact@/ })).toBeNull();
+
         expect(
             within(
                 within(section).getByRole("list", { name: "Der Weg zur Partnerschaft" }),
             ).getAllByRole("listitem"),
         ).toHaveLength(3);
+        expect(
+            within(section).getByText(/Nicht jede Bewerbung wird angenommen\./),
+        ).toBeInTheDocument();
+    });
+
+    it("does not publish the discovery-only rules", () => {
+        expect(screen.queryByText(/300[.,\s]?000/)).toBeNull();
+        expect(screen.queryByText(/Marktpl/)).toBeNull();
+    });
+
+    it("links the closing band back to the criteria", () => {
+        expect(
+            screen.getByRole("link", { name: "Vorher die fünf Kriterien prüfen" }),
+        ).toHaveAttribute("href", "#standards");
     });
 
     it("asks for admission everywhere and never to simply become a partner", () => {
@@ -229,17 +247,22 @@ describe("PartnerProgramPage", () => {
         expect(screen.getByText("Jederzeit beendbar")).toBeInTheDocument();
     });
 
-    it("opens the FAQ with who is admitted and how long the review takes", () => {
+    it("opens the FAQ with who is admitted, exceptions and how long the review takes", () => {
         const faq = screen
             .getByRole("heading", { level: 2, name: "Fragen von Partnern" })
             .closest("section") as HTMLElement;
         const buttons = within(faq).getAllByRole("button");
-        expect(buttons.slice(0, 3)).toEqual([
+        expect(buttons.slice(0, 4)).toEqual([
             within(faq).getByRole("button", { name: "Wer wird aufgenommen?" }),
+            within(faq).getByRole("button", {
+                name: "Was, wenn mein Unternehmen nicht jedes Kriterium erfüllt?",
+            }),
             within(faq).getByRole("button", { name: "Wie lange dauert die Prüfung?" }),
             within(faq).getByRole("button", { name: "Was kostet das Partner-Programm?" }),
         ]);
         expect(within(faq).queryByText("Welche Shops passen ins Programm?")).toBeNull();
+        expect(within(faq).getByText(/vor etwa 1970 entstandene Kunst/)).toBeInTheDocument();
+        expect(within(faq).getByText(/Zeitgenössische Kunst ist nicht Teil/)).toBeInTheDocument();
     });
 
     it("keeps one FAQ answer open at a time", () => {
