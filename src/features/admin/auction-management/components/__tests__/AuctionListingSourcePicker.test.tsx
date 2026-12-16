@@ -9,7 +9,7 @@ vi.mock("../../api/useAdminAuctions.ts", () => ({
     useAdminAuctionListingSources: mocks.useAdminAuctionListingSources,
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 const source: AdminListingSourceSummary = {
     listingSourceType: "DEALER",

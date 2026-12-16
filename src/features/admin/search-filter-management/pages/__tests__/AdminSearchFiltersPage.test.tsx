@@ -25,7 +25,7 @@ vi.mock("@/features/admin/common/components/AdminSectionViews.tsx", () => ({
     ),
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 const secretaries: UserSearchFilter = {
     userId: "usr_owner_1",

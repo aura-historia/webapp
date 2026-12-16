@@ -49,7 +49,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
     },
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 const detailDto: AdminProductListingDetails = {
     productListingId: "pl_01",

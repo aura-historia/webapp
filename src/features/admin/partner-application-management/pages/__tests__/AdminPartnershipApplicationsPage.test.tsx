@@ -17,7 +17,7 @@ vi.mock("../../components/AdminApplicationDetailDialog.tsx", () => ({
     },
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 const proposed: AdminPartnershipApplicationSummary = {
     id: "pa_1",

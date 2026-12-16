@@ -1122,7 +1122,7 @@ describe("OAuthAuthorizePage for a metadata document client", () => {
         grantedScopes: [] as string[],
     };
 
-    const t = (key: string, options?: Record<string, string>) => testI18n.t(key, options);
+    const t = (key: string, options: Record<string, string> = {}) => testI18n.t(key, options);
 
     function mockAgentClient(change: Partial<typeof agentClient> = {}) {
         mockUseOAuthClient.mockReturnValue({

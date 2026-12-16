@@ -78,7 +78,7 @@ vi.mock("@/features/admin/user-management/components/AdminUserPicker.tsx", () =>
     ),
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 const party = {
     partyId: "pty_1",
     partySlugId: "atelier-bleu",

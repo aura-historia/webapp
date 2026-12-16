@@ -14,7 +14,7 @@ vi.mock("../../components/AdminPartnershipDetailDialog.tsx", () => ({
     },
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 const summary: AdminPartnershipSummary = {
     partnershipId: "psh_01",
