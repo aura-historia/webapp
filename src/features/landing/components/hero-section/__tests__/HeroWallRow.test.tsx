@@ -5,7 +5,7 @@ import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import type { HeroShowcaseListing } from "@/data/internal/landing/HeroShowcase.ts";
 import {
     HeroWallRow,
-    ROW_GLIDE_MS,
+    ROW_DRIFT_PX_PER_S,
     ROW_LEAVE_MS,
 } from "@/features/landing/components/hero-section/HeroWall.tsx";
 import { renderWithRouter } from "@/test/utils.tsx";
@@ -52,16 +52,27 @@ async function renderRow(overrides: Partial<RowProps> = {}) {
     return { props, row, scroller };
 }
 
-/** Gives the scroller the geometry jsdom lacks: 140px cards 12px apart, in a 390px row. */
+/** The timers the row uses, animation frames included. */
+const TIMERS = [
+    "setTimeout",
+    "clearTimeout",
+    "requestAnimationFrame",
+    "cancelAnimationFrame",
+    "performance",
+] as const;
+
+/** Gives the scroller the geometry jsdom lacks: eight 140px cards in a 390px row, 866px to scroll. */
 function layOut(scroller: HTMLElement) {
+    let left = 0;
     Object.defineProperty(scroller, "clientWidth", { configurable: true, value: 390 });
     Object.defineProperty(scroller, "scrollWidth", { configurable: true, value: 1256 });
-    [...scroller.children].forEach((card, index) => {
-        Object.defineProperty(card, "offsetLeft", { configurable: true, value: 20 + index * 152 });
+    Object.defineProperty(scroller, "scrollLeft", {
+        configurable: true,
+        get: () => left,
+        set: (value: number) => {
+            left = Math.max(0, Math.min(866, value));
+        },
     });
-    const scrollBy = vi.fn();
-    scroller.scrollBy = scrollBy;
-    return scrollBy;
 }
 
 function cardTexts(scroller: HTMLElement) {
@@ -73,15 +84,16 @@ describe("HeroWallRow", () => {
         vi.useRealTimers();
     });
 
-    it("scrolls sideways and snaps to each of at most eight cards", async () => {
+    it("scrolls sideways freely, without snap points, through at most eight cards", async () => {
         const { row, scroller } = await renderRow({ listings: listings("commode", 10) });
 
         expect(row).toHaveAttribute("aria-hidden", "true");
-        expect(scroller).toHaveClass("overflow-x-auto", "snap-x", "snap-mandatory");
+        expect(scroller).toHaveClass("overflow-x-auto");
+        expect(scroller.className).not.toMatch(/snap/);
         const cards = scroller.querySelectorAll("a");
         expect(cards).toHaveLength(8);
         for (const card of cards) {
-            expect(card).toHaveClass("snap-start");
+            expect(card.className).not.toMatch(/snap/);
             expect(card).toHaveAttribute("tabindex", "-1");
         }
     });
@@ -97,23 +109,41 @@ describe("HeroWallRow", () => {
         expect(onInteract).toHaveBeenCalledTimes(3);
     });
 
-    it("glides on by one card while the demo runs, and not while it holds still", async () => {
+    it("drifts on smoothly while the demo runs, and not while it holds still", async () => {
         const { scroller } = await renderRow({ still: true });
-        const scrollBy = layOut(scroller);
-        vi.useFakeTimers();
+        layOut(scroller);
+        vi.useFakeTimers({ toFake: [...TIMERS] });
 
-        act(() => vi.advanceTimersByTime(ROW_GLIDE_MS * 2));
-        expect(scrollBy).not.toHaveBeenCalled();
+        act(() => vi.advanceTimersByTime(2000));
+        expect(scroller.scrollLeft).toBe(0);
 
         act(() => setProps({ still: false }));
-        act(() => vi.advanceTimersByTime(ROW_GLIDE_MS));
-        expect(scrollBy).toHaveBeenCalledWith({ left: 152, behavior: "smooth" });
+        act(() => vi.advanceTimersByTime(2000));
+        // Two seconds at the drift's speed, give or take the first frame.
+        expect(scroller.scrollLeft).toBeGreaterThanOrEqual(ROW_DRIFT_PX_PER_S * 1.9 - 1);
+        expect(scroller.scrollLeft).toBeLessThanOrEqual(ROW_DRIFT_PX_PER_S * 2);
 
-        // At the end of the row it waits for the next answer.
-        scroller.scrollLeft = 1256 - 390;
-        scrollBy.mockClear();
-        act(() => vi.advanceTimersByTime(ROW_GLIDE_MS));
-        expect(scrollBy).not.toHaveBeenCalled();
+        act(() => setProps({ still: true }));
+        const held = scroller.scrollLeft;
+        act(() => vi.advanceTimersByTime(2000));
+        expect(scroller.scrollLeft).toBe(held);
+    });
+
+    it("drifts on from wherever the row was moved, and stops at its end", async () => {
+        const { scroller } = await renderRow({ still: false });
+        layOut(scroller);
+        vi.useFakeTimers({ toFake: [...TIMERS] });
+        act(() => setProps({ still: true }));
+        act(() => setProps({ still: false }));
+
+        scroller.scrollLeft = 300;
+        act(() => vi.advanceTimersByTime(1000));
+        expect(scroller.scrollLeft).toBeGreaterThan(300);
+        expect(scroller.scrollLeft).toBeLessThanOrEqual(300 + ROW_DRIFT_PX_PER_S);
+
+        scroller.scrollLeft = 860;
+        act(() => vi.advanceTimersByTime(5000));
+        expect(scroller.scrollLeft).toBe(866);
     });
 
     it("lights the first answer's cards in place, without a swap", async () => {
@@ -128,7 +158,8 @@ describe("HeroWallRow", () => {
 
     it("lets the old cards leave, returns to the start and deals the next answer in", async () => {
         const { row, scroller } = await renderRow();
-        vi.useFakeTimers();
+        layOut(scroller);
+        vi.useFakeTimers({ toFake: [...TIMERS] });
         scroller.scrollLeft = 304;
 
         act(() => setProps({ answered: 1, answerKey: "step-1", listings: listings("meissen") }));

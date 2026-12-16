@@ -25,15 +25,15 @@ const ROW_CARDS = 8;
 const COMPACT_BODY_CLASS = "flex flex-col gap-0.5 px-2.5 pt-2 pb-2.5 text-meta";
 const COMPACT_PROVIDER_LINE_CLASS = "flex h-5 items-center";
 const COMPACT_LINE_CLASS = "h-[1lh]";
-/** While the demo runs, the phone row glides on by one card this often. */
-export const ROW_GLIDE_MS = 3000;
+/** While the demo runs, the phone row drifts on this fast, in px per second. */
+export const ROW_DRIFT_PX_PER_S = 20;
 /** How long the outgoing cards take to leave before the next answer's cards deal in. */
 export const ROW_LEAVE_MS = 280;
 /** The gap between the new cards dealing in, in ms. */
 const ROW_DEAL_STAGGER_MS = 70;
-/** The phone row: a sideways scroller that snaps to each card, its scrollbar hidden, its ends faded. */
+/** The phone row: a free sideways scroller, no snap points, its scrollbar hidden, its ends faded. */
 const ROW_SCROLLER_CLASS =
-    "flex snap-x snap-mandatory scroll-fade-x gap-3 overflow-x-auto overscroll-x-contain px-(--page-gutter) py-1 [--fade-size:var(--page-gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+    "flex scroll-fade-x gap-3 overflow-x-auto overscroll-x-contain px-(--page-gutter) py-1 [--fade-size:var(--page-gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 export type WallCardState = "idle" | "lit" | "dim";
 
@@ -74,7 +74,7 @@ function WallCard({
             tabIndex={-1}
             className={cn(
                 "pointer-events-auto block shrink-0",
-                compact ? "w-[140px] snap-start" : "w-[178px]",
+                compact ? "w-[140px]" : "w-[178px]",
             )}
         >
             <span
@@ -239,11 +239,12 @@ function listingIds(listings: readonly HeroShowcaseListing[]): string {
 }
 
 /**
- * The phone row: one row of cards under the stat line that scrolls sideways and snaps to each
- * card. While the demo runs (not `still`) it glides on by one card every few seconds, onto the
- * next snap point, so the glide never fights the snapping. A later answer swaps the row: the
- * outgoing cards leave, the row returns to its start while they are gone and the new cards deal in
- * from the right. The first touch, swipe or wheel on the row ends the demo through `onInteract`.
+ * The phone row: one row of cards under the stat line that scrolls sideways freely, with no snap
+ * points. While the demo runs (not `still`) it drifts on smoothly by moving its real scroll
+ * position, so a touch takes over without a jump; it stops at the end of the row. A later answer
+ * swaps the row: the outgoing cards leave, the row returns to its start while they are gone and
+ * the new cards deal in from the right. The first touch, swipe or wheel on the row ends the demo
+ * through `onInteract`.
  */
 export function HeroWallRow({
     listings,
@@ -283,18 +284,33 @@ export function HeroWallRow({
         return () => clearTimeout(timeout);
     }, [swapping, answerKey]);
 
-    const gliding = !still && !swapping;
+    const drifting = !still && !swapping;
     useEffect(() => {
-        if (!gliding) return;
-        const interval = setInterval(() => {
-            const row = scroller.current;
-            const [first, second] = row?.children ?? [];
-            if (!row || !(first instanceof HTMLElement) || !(second instanceof HTMLElement)) return;
-            if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 1) return;
-            row.scrollBy?.({ left: second.offsetLeft - first.offsetLeft, behavior: "smooth" });
-        }, ROW_GLIDE_MS);
-        return () => clearInterval(interval);
-    }, [gliding]);
+        const row = scroller.current;
+        if (!drifting || !row) return;
+        // The drift moves the row's own scroll position, so a finger takes over from wherever it is.
+        // Browsers keep scrollLeft in whole pixels, so the fraction moves the cards (`--row-drift`,
+        // see styles.css) and the drift advances every frame; it is dropped when the drift stops.
+        let position = row.scrollLeft;
+        let last: number | undefined;
+        let frame = requestAnimationFrame(function step(now) {
+            // Picks up where something else (the swap's return to the start) left the row.
+            if (Math.abs(row.scrollLeft - Math.floor(position)) > 2) position = row.scrollLeft;
+            const end = row.scrollWidth - row.clientWidth;
+            if (last !== undefined && position < end) {
+                position = Math.min(end, position + ((now - last) / 1000) * ROW_DRIFT_PX_PER_S);
+                const whole = Math.floor(position);
+                row.scrollLeft = whole;
+                row.style.setProperty("--row-drift", (position - whole).toFixed(3));
+            }
+            last = now;
+            frame = requestAnimationFrame(step);
+        });
+        return () => {
+            cancelAnimationFrame(frame);
+            row.style.removeProperty("--row-drift");
+        };
+    }, [drifting]);
 
     const enter = animate && shown.key !== "first";
 
