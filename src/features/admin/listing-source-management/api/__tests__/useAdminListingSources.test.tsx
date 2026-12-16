@@ -62,6 +62,8 @@ const source: AdminListingSourceDetail = {
     operator: { partyId: "party_01", partySlugId: "antique-house", name: "Antique House Ltd" },
     ingestionMethods: ["WEB_CRAWL", "SHOPIFY"],
     presentation: { url: "https://antique.example" },
+    lifecycle: "ACTIVE",
+    version: 1,
     created: new Date("2026-09-01T10:00:00.000Z"),
     updated: new Date("2026-09-02T11:00:00.000Z"),
 };

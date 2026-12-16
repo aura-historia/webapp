@@ -59,7 +59,10 @@ describe("AdminOverviewPage", () => {
         api.useAdminOverview.mockReturnValue({
             data: mapToAdminOverview({
                 ...adminOverviewFixture,
-                contentNotices: { total, byState: { submitted } },
+                contentNotices: {
+                    total,
+                    byState: { submitted, approved: 0, rejected: total - submitted },
+                },
             }),
             error: null,
             isPending: false,

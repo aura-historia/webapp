@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { EyeOff, Mail, Package, Store, SquareArrowOutUpRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
     type AdminContentNotice,
@@ -11,6 +11,7 @@ import {
     type ContentNoticeTargetType,
 } from "@/data/internal/content-notice/AdminContentNotice.ts";
 import { AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
+import { AdminListingJobProgress } from "@/features/admin/common/components/AdminListingJobProgress.tsx";
 import { AdminRecordDialog } from "@/features/admin/common/components/AdminRecordDialog.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { StatusDot, type StatusTone, StatusMark } from "@/components/ui/status-mark.tsx";
@@ -26,9 +27,11 @@ import { useLanguageNames } from "@/features/admin/product-listing-management/co
 import { useRetainedDialogValue } from "@/hooks/common/useRetainedDialogValue.ts";
 import { cn } from "@/lib/utils.ts";
 import {
+    type AdminContentNoticeDecisionErrorReason,
     AdminContentNoticeRequestError,
     useAdminContentNotice,
 } from "../api/useAdminContentNotices.ts";
+import { AdminContentNoticeDecisionBar } from "./AdminContentNoticeDecision.tsx";
 import {
     CONTENT_NOTICE_REASON_KEY,
     CONTENT_NOTICE_RECEIPT,
@@ -49,11 +52,6 @@ export function safeExternalUrl(value: string): string | undefined {
     }
 }
 
-/**
- * The read-only record of one notice (board "Admin · Content notice — record dialog"): what was
- * reported, the target then and now, and the notifier with the receipt. The API has no decisions
- * yet, so there are no actions besides writing to the notifier.
- */
 type DialogHeader = {
     readonly target: AdminContentNoticeTarget;
     readonly title?: string;
@@ -130,6 +128,7 @@ function DialogContent({
     language,
     onRetry,
     onClose,
+    onReconciled,
 }: {
     readonly notice?: AdminContentNotice;
     readonly error: Error | null;
@@ -137,9 +136,12 @@ function DialogContent({
     readonly language: string;
     readonly onRetry: () => void;
     readonly onClose: () => void;
+    readonly onReconciled: (reason: AdminContentNoticeDecisionErrorReason | undefined) => void;
 }) {
     const { t } = useTranslation();
-    if (notice) return <NoticeBody notice={notice} language={language} />;
+    if (notice) {
+        return <NoticeBody notice={notice} language={language} onReconciled={onReconciled} />;
+    }
     if (error instanceof AdminContentNoticeRequestError && error.status === 404) {
         return (
             <AdminStatePanel
@@ -181,9 +183,9 @@ function DialogContent({
 }
 
 /**
- * The read-only record of one notice (board "Admin · Content notice — record dialog"): what was
- * reported, the target then and now, and the notifier with the receipt. The API has no decisions
- * yet, so there are no actions besides writing to the notifier.
+ * The record of one notice (boards "Admin · Content notice — record dialog" and "Admin · Content
+ * notices — decide"): the decision bar of an open notice or the decision of a decided one, what
+ * was reported, the target then and now, and the notifier with the receipt.
  */
 export function AdminContentNoticeDialog({
     noticeId: requestedId,
@@ -202,6 +204,8 @@ export function AdminContentNoticeDialog({
     const [summary, releaseSummary] = useRetainedDialogValue(requestedSummary, open);
     const { data: notice, isPending, error, refetch } = useAdminContentNotice(noticeId, open);
     const header = dialogHeader(notice, summary, noticeId);
+    // Why the record was reloaded under the admin's hands; kept until they decide again or close.
+    const [reloaded, setReloaded] = useState<AdminContentNoticeDecisionErrorReason>();
 
     return (
         <AdminRecordDialog
@@ -212,6 +216,7 @@ export function AdminContentNoticeDialog({
             onCloseAutoFocus={() => {
                 releaseId();
                 releaseSummary();
+                setReloaded(undefined);
             }}
             eyebrow={header && t(EYEBROW_KEY[header.target.type])}
             title={
@@ -223,6 +228,7 @@ export function AdminContentNoticeDialog({
             }
             subtitle={header && <HeaderSubtitle header={header} />}
         >
+            {reloaded && <ReloadedNote reason={reloaded} />}
             <DialogContent
                 notice={notice}
                 error={error}
@@ -230,6 +236,7 @@ export function AdminContentNoticeDialog({
                 language={language}
                 onRetry={() => void refetch()}
                 onClose={onClose}
+                onReconciled={setReloaded}
             />
         </AdminRecordDialog>
     );
@@ -463,6 +470,7 @@ function currentRows(notice: AdminContentNotice, t: Translate, language: string)
         {
             key: "source",
             label: sourceLabel,
+            ...(source.lifecycle === "WITHDRAWN" && { mark: "muted" as const }),
             value: (
                 <Link
                     to="/$lng/providers/$shopSlugId"
@@ -474,6 +482,16 @@ function currentRows(notice: AdminContentNotice, t: Translate, language: string)
                 </Link>
             ),
         },
+        ...(source.lifecycle === "WITHDRAWN"
+            ? [
+                  {
+                      key: "sourceLifecycle",
+                      label: t("adminContentNotices.content.sourceLifecycle"),
+                      value: t("adminContentNotices.content.withdrawn"),
+                      mark: "muted" as const,
+                  },
+              ]
+            : []),
         {
             key: "ingestion",
             label: t("adminContentNotices.content.ingestion"),
@@ -743,17 +761,185 @@ function NotifierSection({ notice }: { readonly notice: AdminContentNotice }) {
 function NoticeBody({
     notice,
     language,
+    onReconciled,
 }: {
     readonly notice: AdminContentNotice;
     readonly language: string;
+    readonly onReconciled: (reason: AdminContentNoticeDecisionErrorReason | undefined) => void;
 }) {
     return (
         <>
+            {notice.state === "SUBMITTED" && (
+                <AdminContentNoticeDecisionBar
+                    key={notice.id}
+                    notice={notice}
+                    onReconciled={onReconciled}
+                />
+            )}
             <NoticeFacts notice={notice} />
+            {notice.decision && <DecisionSection notice={notice} />}
             <NoticeSection notice={notice} />
             <ReportedContentSection notice={notice} language={language} />
             <NotifierSection notice={notice} />
         </>
+    );
+}
+
+/** The note under the header after a decision met a changed notice or an unknown outcome. */
+function ReloadedNote({ reason }: { readonly reason: AdminContentNoticeDecisionErrorReason }) {
+    const { t } = useTranslation();
+    return (
+        <div
+            role="alert"
+            className="flex flex-col gap-1 rounded-md px-4 py-3.5 shadow-[inset_0_0_0_1.5px_var(--brass)]"
+        >
+            <strong className="text-body-sm font-semibold">
+                {t(`adminContentNotices.decision.reloaded.${reason}Title`)}
+            </strong>
+            <span className="text-body-sm text-ink-secondary">
+                {t(`adminContentNotices.decision.reloaded.${reason}Body`)}
+            </span>
+        </div>
+    );
+}
+
+const REMOVAL_EFFECT_KEY = {
+    REMOVED: "adminContentNotices.decided.effects.removed",
+    ALREADY_REMOVED: "adminContentNotices.decided.effects.alreadyRemoved",
+    TARGET_NOT_FOUND: "adminContentNotices.decided.effects.targetNotFound",
+} as const;
+
+/** Where the approval's removal stands: in force or not, how it went and the listing job. */
+function removalValue(notice: AdminContentNotice, t: Translate): ReactNode {
+    const { decision, removal } = notice;
+    const target =
+        notice.target.type === "PRODUCT_LISTING"
+            ? "adminContentNotices.decided.inForceListing"
+            : "adminContentNotices.decided.inForceSource";
+    const status = removal?.inForce
+        ? { tone: "ink" as const, label: t(target) }
+        : { tone: "hollow" as const, label: t("adminContentNotices.decided.notInForce") };
+    return (
+        <span className="flex flex-col gap-1.5">
+            <StatusMark tone={status.tone} label={status.label} />
+            {decision?.removalEffect && (
+                <span className="text-meta text-ink-secondary">
+                    {t(REMOVAL_EFFECT_KEY[decision.removalEffect])}
+                </span>
+            )}
+            {removal?.listingJob && <AdminListingJobProgress job={removal.listingJob} />}
+        </span>
+    );
+}
+
+/** The decision e-mail, read like the receipt; none without an e-mail address. */
+function decisionEmailValue(notice: AdminContentNotice, t: Translate, language: string): ReactNode {
+    if (!notice.decisionEmail) {
+        return (
+            <span className="flex flex-col gap-1">
+                <StatusMark tone="dashed" label={t("adminContentNotices.receipt.none")} />
+                <span className="text-meta text-ink-secondary">
+                    {t(
+                        notice.submitter.email
+                            ? "adminContentNotices.decided.emailNotQueued"
+                            : "adminContentNotices.decided.emailNone",
+                    )}
+                </span>
+            </span>
+        );
+    }
+    return emailValue(notice.decisionEmail, t, language);
+}
+
+/** A decided notice's outcome, who decided and when, the reason, the e-mail and the removal. */
+function DecisionSection({ notice }: { readonly notice: AdminContentNotice }) {
+    const { t, i18n } = useTranslation();
+    const decision = notice.decision;
+    if (!decision) return null;
+    const state = CONTENT_NOTICE_STATE[decision.outcome];
+    const rows = [
+        {
+            key: "outcome",
+            label: t("adminContentNotices.decided.outcome"),
+            value: <StatusMark tone={state.tone} label={t(state.key)} />,
+        },
+        {
+            key: "decidedAt",
+            label: t("adminContentNotices.decided.decidedAt"),
+            value: (
+                <time dateTime={decision.decidedAt.toISOString()}>
+                    {formatAdminDateTime(decision.decidedAt, i18n.language)}
+                </time>
+            ),
+        },
+        {
+            key: "decidedBy",
+            label: t("adminContentNotices.decided.decidedBy"),
+            value: <code className="font-mono text-meta break-all">{decision.decidedBy}</code>,
+        },
+        ...(decision.outcome === "REJECTED"
+            ? [
+                  {
+                      key: "reason",
+                      label: t("adminContentNotices.decided.reason"),
+                      value: decision.rejectionReason ? (
+                          <span
+                              lang={notice.submitter.language}
+                              className="leading-relaxed whitespace-pre-line"
+                          >
+                              {decision.rejectionReason}
+                          </span>
+                      ) : (
+                          <MutedText>{t("adminContentNotices.decided.noReason")}</MutedText>
+                      ),
+                  },
+              ]
+            : []),
+        {
+            key: "email",
+            label: t("adminContentNotices.decided.email"),
+            value: decisionEmailValue(notice, t, i18n.language),
+        },
+        ...(decision.outcome === "APPROVED"
+            ? [
+                  {
+                      key: "removal",
+                      label: t("adminContentNotices.decided.removal"),
+                      value: removalValue(notice, t),
+                  },
+              ]
+            : []),
+    ];
+    return (
+        <Section id="decision" title={t("adminContentNotices.decided.title")}>
+            <KeyValueRows rows={rows} />
+        </Section>
+    );
+}
+
+/** An e-mail to the notifier (the receipt or the decision e-mail) and how its delivery stands. */
+function emailValue(
+    email: NonNullable<AdminContentNotice["receipt"]>,
+    t: Translate,
+    language: string,
+): ReactNode {
+    const presentation = CONTENT_NOTICE_RECEIPT[email.status];
+    const note = t(presentation.noteKey, {
+        count: email.attempts,
+        time: email.deliveredAt ? formatAdminDateTime(email.deliveredAt, language) : "—",
+    });
+    return (
+        <span className="flex flex-col gap-1">
+            <StatusMark tone={presentation.tone} label={t(presentation.key)} />
+            <span
+                className={cn(
+                    "text-meta",
+                    email.status === "FAILED" ? "text-oxblood" : "text-ink-secondary",
+                )}
+            >
+                {note}
+            </span>
+        </span>
     );
 }
 
@@ -769,22 +955,5 @@ function receiptValue(notice: AdminContentNotice, t: Translate, language: string
             </span>
         );
     }
-    const presentation = CONTENT_NOTICE_RECEIPT[receipt.status];
-    const note = t(presentation.noteKey, {
-        count: receipt.attempts,
-        time: receipt.deliveredAt ? formatAdminDateTime(receipt.deliveredAt, language) : "—",
-    });
-    return (
-        <span className="flex flex-col gap-1">
-            <StatusMark tone={presentation.tone} label={t(presentation.key)} />
-            <span
-                className={cn(
-                    "text-meta",
-                    receipt.status === "FAILED" ? "text-oxblood" : "text-ink-secondary",
-                )}
-            >
-                {note}
-            </span>
-        </span>
-    );
+    return emailValue(receipt, t, language);
 }

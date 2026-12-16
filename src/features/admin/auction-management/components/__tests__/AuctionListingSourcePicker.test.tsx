@@ -19,6 +19,7 @@ const source: AdminListingSourceSummary = {
     operator: { partyId: "pty_01", partySlugId: "dorotheum", name: "Dorotheum" },
     ingestionMethods: ["WEB_CRAWL"],
     presentation: {},
+    lifecycle: "ACTIVE",
     created: new Date("2026-09-01T00:00:00Z"),
     updated: new Date("2026-09-02T00:00:00Z"),
 };

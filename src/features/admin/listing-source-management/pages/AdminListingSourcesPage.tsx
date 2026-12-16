@@ -232,6 +232,14 @@ function ListingSourceRow({
         <AdminLedgerRow selected={selected} onClick={onOpen}>
             <AdminPrimaryCell
                 title={source.name}
+                badge={
+                    source.lifecycle === "WITHDRAWN" && (
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm px-2 py-0.5 font-mono text-tag text-ink-secondary uppercase shadow-[inset_0_0_0_1px_var(--line-strong)]">
+                            <StatusDot tone="muted" className="size-[7px]" />
+                            {t("adminListingSources.lifecycle.withdrawnTag")}
+                        </span>
+                    )
+                }
                 sub={t("adminListingSources.list.operatedBy", { name: source.operator.name })}
             />
             <AdminCell head={t("adminListingSources.list.heads.type")}>

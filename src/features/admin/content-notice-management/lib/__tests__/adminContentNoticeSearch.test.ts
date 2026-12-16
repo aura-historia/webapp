@@ -5,6 +5,15 @@ import {
 } from "../adminContentNoticeSearch.ts";
 
 describe("validateAdminContentNoticeSearch", () => {
+    it("keeps a known state filter and drops the default open state", () => {
+        expect(validateAdminContentNoticeSearch({ state: "APPROVED" })).toEqual({
+            state: "APPROVED",
+        });
+        expect(validateAdminContentNoticeSearch({ state: "ALL" })).toEqual({ state: "ALL" });
+        expect(validateAdminContentNoticeSearch({ state: "SUBMITTED" })).toEqual({});
+        expect(validateAdminContentNoticeSearch({ state: "DECIDED" })).toEqual({});
+    });
+
     it("keeps known values and the open notice", () => {
         expect(
             validateAdminContentNoticeSearch({

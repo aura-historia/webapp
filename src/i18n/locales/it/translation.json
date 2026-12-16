@@ -2633,6 +2633,7 @@
       "listingSourceId": "ID della fonte",
       "type": "Tipo",
       "ingestion": "Importazione",
+      "lifecycle": "Stato",
       "slug": "Slug",
       "operatorId": "ID dell’operatore",
       "country": "Paese",
@@ -2865,6 +2866,34 @@
       "operatorId": "ID dell’operatore",
       "created": "Creata",
       "updated": "Aggiornata"
+    },
+    "lifecycle": {
+      "states": {
+        "ACTIVE": "Attiva",
+        "WITHDRAWN": "Ritirata"
+      },
+      "withdrawnTag": "Ritirata",
+      "listings": "Annunci",
+      "withdrawnStatus": "Ritirata: nascosta al pubblico, importazione interrotta",
+      "reinstatedStatus": "Reintegrata: i suoi annunci tornano in background.",
+      "withdrawAction": "Ritira",
+      "reinstateAction": "Reintegra",
+      "withdrawTitle": "Ritirare {{name}}?",
+      "reinstateTitle": "Reintegrare {{name}}?",
+      "withdrawConsequence": "Nasconde il fornitore e tutti i suoi annunci e interrompe l’importazione. Gli annunci vengono ritirati in background.",
+      "withdrawNote": "Reintegrarlo in seguito ripristina gli annunci ritirati da questo ritiro.",
+      "reinstateConsequence": "Mostra di nuovo il fornitore e riprende l’importazione. Gli annunci ritirati dal suo ritiro vengono ripristinati in background; gli annunci bloccati restano bloccati.",
+      "reinstateNote": "Una segnalazione approvata resta approvata.",
+      "withdrawConfirm": "Ritira fornitore",
+      "reinstateConfirm": "Reintegra fornitore",
+      "withdrawDoneToast": "Fornitore ritirato.",
+      "withdrawUnchangedToast": "Già ritirato; non è cambiato nulla.",
+      "reinstateDoneToast": "Fornitore reintegrato.",
+      "reinstateUnchangedToast": "Già attivo; non è cambiato nulla.",
+      "errors": {
+        "changed": "Questo fornitore è cambiato nel frattempo. È stato ricaricato; controllalo e riprova.",
+        "indefinite": "Non è stato possibile verificare se è stato salvato. Il fornitore è stato ricaricato; controllalo prima di riprovare."
+      }
     }
   },
   "listingSourceTypes": {
@@ -5818,7 +5847,8 @@
         "partnershipsRead": "Leggere le partnership se l’account dispone di accesso amministratore.",
         "partnershipsWrite": "Modificare o sciogliere partnership e concedere o revocare i relativi membri e fonti di annunci se l’account dispone di accesso amministratore.",
         "adminOverviewRead": "Leggere la panoramica operativa dell’amministrazione se l’account dispone di accesso amministratore.",
-        "contentNoticesRead": "Leggere le segnalazioni sui contenuti, compresi nome, e-mail e messaggio di chi le ha inviate, se l’account ha accesso da amministratore."
+        "contentNoticesRead": "Leggere le segnalazioni sui contenuti, compresi nome, e-mail e messaggio di chi le ha inviate, se l’account ha accesso da amministratore.",
+        "contentNoticesWrite": "Approvare o respingere le segnalazioni se l’account ha accesso da amministratore. Un’approvazione ritira il fornitore o blocca l’annuncio, e chi ha inviato la segnalazione riceve la decisione via e-mail."
       },
       "validation": {
         "nameRequired": "Inserisci un nome per il token.",
@@ -5892,7 +5922,8 @@
       "partnershipsRead": "Leggere le partnership",
       "partnershipsWrite": "Gestire le partnership",
       "adminOverviewRead": "Leggere la panoramica amministrazione",
-      "contentNoticesRead": "Leggere le segnalazioni"
+      "contentNoticesRead": "Leggere le segnalazioni",
+      "contentNoticesWrite": "Decidere le segnalazioni"
     },
     "scopeGroups": {
       "account": "Account e token di accesso",
@@ -6624,12 +6655,23 @@
       "withdrawConsequence": "L’annuncio e la sua cronologia vengono conservati, ma l’annuncio esce dalla ricerca pubblica e dalle pagine degli annunci e la disponibilità viene rimossa. Puoi ripristinarlo in seguito.",
       "restoreConsequence": "L’annuncio torna attivo senza disponibilità specificata e rientra nella ricerca pubblica.",
       "convergence": "La ricerca pubblica e le cache si aggiornano in modo asincrono, e un’importazione successiva dalla fonte può annullare questa modifica.",
-      "version": "Si applica alla versione {{version}}",
       "withdrawConfirm": "Ritira",
       "restoreConfirm": "Ripristina",
       "restoreUnchangedToast": "Già attivo; nessuna modifica.",
-      "restoredToast": "Annuncio ripristinato.",
-      "withdrawnToast": "Annuncio ritirato."
+      "withdrawDoneToast": "Annuncio ritirato.",
+      "restoreDoneToast": "Annuncio ripristinato.",
+      "takeDownAction": "Blocca",
+      "liftTakedownAction": "Revoca blocco",
+      "takeDownTitle": "Bloccare questo annuncio?",
+      "liftTakedownTitle": "Revocare il blocco?",
+      "takeDownConsequence": "Ritira l’annuncio e lo mantiene bloccato: nessuna importazione, aggiornamento di un partner o ripristino lo riporta finché un amministratore non revoca il blocco.",
+      "liftTakedownConsequence": "Ripristina l’annuncio come attivo con disponibilità sconosciuta; la prossima importazione ne aggiorna i dati.",
+      "takeDownConfirm": "Blocca",
+      "liftTakedownConfirm": "Revoca blocco",
+      "takeDownDoneToast": "Annuncio bloccato.",
+      "takeDownUnchangedToast": "Già bloccato; non è cambiato nulla.",
+      "liftTakedownDoneToast": "Blocco revocato.",
+      "liftTakedownUnchangedToast": "Non era bloccato; non è cambiato nulla."
     },
     "auctionSearch": {
       "label": "Cerca le aste di questa fonte",
@@ -6670,7 +6712,9 @@
       "withdrawn": "Questo annuncio è stato ritirato prima che le tue modifiche venissero applicate. Ripristinalo prima di modificarlo; le tue modifiche vengono mantenute.",
       "unavailable": "Gli annunci di prodotti non sono temporaneamente disponibili. Riprova tra poco.",
       "indefinite": "Non è stato possibile confermare l’esito. È stata caricata l’ultima versione; esaminala prima di riprovare.",
-      "requestFailed": "La richiesta relativa all’annuncio di prodotto non è stata completata. Riprova."
+      "requestFailed": "La richiesta relativa all’annuncio di prodotto non è stata completata. Riprova.",
+      "takenDown": "Questo annuncio è bloccato. Revoca il blocco prima di ripristinarlo o modificarlo.",
+      "sourceWithdrawn": "Il suo fornitore è ritirato. Reintegra prima il fornitore."
     },
     "validation": {
       "filterTooLong": "Inserisci al massimo 512 byte UTF-8.",
@@ -6702,6 +6746,12 @@
       "biddingOpens": "Apertura delle offerte",
       "scheduledCloses": "Chiusura prevista",
       "reportedClosedAt": "Chiusura comunicata"
+    },
+    "takedown": {
+      "badge": "Bloccato",
+      "status": "Bloccato: nascosto e mantenuto bloccato",
+      "note": "Nessuna importazione, aggiornamento di un partner o ripristino lo riporta finché il blocco non viene revocato.",
+      "convergence": "La ricerca pubblica e le cache si aggiornano in pochi minuti. Una segnalazione approvata resta approvata."
     }
   },
   "geography": {
@@ -7128,6 +7178,30 @@
       "remove": "Rimuovi filtro {{filter}}",
       "clearAll": "Rimuovi tutti",
       "clearSearch": "Reimposta filtri"
+    },
+    "confirm": {
+      "version": "Si applica alla versione {{version}}"
+    },
+    "listingJob": {
+      "actions": {
+        "WITHDRAW_LISTINGS": "Ritiro degli annunci",
+        "RESTORE_LISTINGS": "Ripristino degli annunci"
+      },
+      "pending": "{{action}}: pianificato",
+      "running": "{{action}}: {{processed}} di {{total}} annunci",
+      "completed": "{{action}}: completato {{time}}, {{changed}} modificati",
+      "failedAttempts_one": "{{count}} blocco non riuscito di seguito; viene ripetuto.",
+      "failedAttempts_other": "{{count}} blocchi non riusciti di seguito; vengono ripetuti."
+    },
+    "removal": {
+      "reason": "Motivo",
+      "reasons": {
+        "ADMIN": "Da un amministratore",
+        "CONTENT_NOTICE": "Segnalazione"
+      },
+      "openNotice": "Apri la segnalazione",
+      "at": "Quando",
+      "by": "Amministratore (ID utente)"
     }
   },
   "providerStatus": {
@@ -7363,7 +7437,7 @@
     "loading": "Caricamento delle segnalazioni…",
     "loadingDetail": "Caricamento della segnalazione…",
     "loadFailed": "Impossibile caricare le segnalazioni.",
-    "emptyTitle": "Ancora nessuna segnalazione di contenuti",
+    "emptyOpen": "Nessuna segnalazione aperta",
     "noMatches": "Nessuna segnalazione corrisponde.",
     "errors": {
       "missing": "Questa segnalazione non esiste.",
@@ -7371,6 +7445,8 @@
     },
     "filters": {
       "title": "Filtra le segnalazioni",
+      "state": "Stato",
+      "stateAll": "Tutti gli stati",
       "target": "Oggetto",
       "targetAny": "Annunci e fonti",
       "reason": "Motivo",
@@ -7385,6 +7461,7 @@
     },
     "columns": {
       "content": "Contenuto segnalato",
+      "state": "Stato",
       "reason": "Motivo",
       "notifier": "Segnalante",
       "received": "Ricevuta"
@@ -7417,7 +7494,9 @@
       "source": "Fonti"
     },
     "states": {
-      "submitted": "Ricevuta",
+      "submitted": "Aperta",
+      "approved": "Approvata",
+      "rejected": "Respinta",
       "unknown": "Non indicato"
     },
     "detail": {
@@ -7453,6 +7532,7 @@
       "listing": "Annuncio",
       "listingUrl": "URL dell’annuncio",
       "source": "Fonte",
+      "sourceLifecycle": "Stato del fornitore",
       "sourceUrl": "URL della fonte",
       "partner": "Partner",
       "ingestion": "Importazione",
@@ -7496,6 +7576,69 @@
       "failedNote_other": "{{count}} tentativi. Non verrà ritentata; rispondi dalla casella di contatto.",
       "none": "Nessuna",
       "noneNote": "Nessun indirizzo e-mail, quindi nessuna conferma inviata."
+    },
+    "decision": {
+      "prompt": "Leggi la segnalazione e il contenuto, poi decidi. La decisione è definitiva.",
+      "approve": "Approva",
+      "reject": "Respingi",
+      "approveTitle": "Approvare questa segnalazione?",
+      "approveEffectSource": "Ritira {{provider}} e tutti i suoi annunci e interrompe l’importazione. Potrai reintegrare il fornitore in seguito; la decisione resta.",
+      "approveEffectListing": "Blocca questo annuncio in modo permanente: nessuna importazione o aggiornamento di un partner lo ripristina finché un amministratore non revoca il blocco.",
+      "approveConfirmSource": "Approva e ritira",
+      "approveConfirmListing": "Approva e blocca",
+      "emailed": "Chi ha segnalato riceve la decisione via e-mail.",
+      "emailedWithReason": "Chi ha segnalato riceve la decisione con la tua motivazione via e-mail.",
+      "notEmailed": "Chi ha segnalato non ha indicato un indirizzo e-mail e non viene informato.",
+      "rejectTitle": "Respingere questa segnalazione?",
+      "rejectEffect": "Il contenuto resta online. La decisione è definitiva.",
+      "reasonLabel": "Motivazione per chi ha segnalato",
+      "reasonHintEmailed": "Scrivi la motivazione in {{language}}; viene inviata via e-mail parola per parola.",
+      "reasonHint": "Scrivi la motivazione in {{language}}, la lingua di chi ha segnalato.",
+      "reasonCount": "{{value}} / {{max}} caratteri",
+      "reasonRequired": "Scrivi una motivazione.",
+      "reasonTooLong": "Accorcia la motivazione a {{max}} caratteri.",
+      "rejectConfirm": "Respingi segnalazione",
+      "approvedToast": "Segnalazione approvata.",
+      "rejectedToast": "Segnalazione respinta.",
+      "errors": {
+        "alreadyDecided": "Questa segnalazione è già stata decisa.",
+        "changed": "Questa segnalazione è cambiata mentre decidevi.",
+        "missing": "Questa segnalazione non esiste più.",
+        "forbidden": "Non hai l’autorizzazione per decidere le segnalazioni.",
+        "invalid": "La decisione non è stata accettata. Controlla la motivazione e riprova.",
+        "indefinite": "Non è stato possibile verificare se la decisione è stata salvata.",
+        "requestFailed": "Non è stato possibile salvare la decisione. Riprova."
+      },
+      "reloaded": {
+        "alreadyDecidedTitle": "Questa segnalazione è già stata decisa.",
+        "alreadyDecidedBody": "È stata ricaricata con la decisione.",
+        "changedTitle": "Questa segnalazione è cambiata mentre decidevi.",
+        "changedBody": "È stata ricaricata. Riesaminala, poi decidi. Non è stato deciso nulla.",
+        "missingTitle": "Questa segnalazione non esiste più.",
+        "missingBody": "Non è stato deciso nulla.",
+        "indefiniteTitle": "Non è stato possibile verificare se la decisione è stata salvata.",
+        "indefiniteBody": "La segnalazione è stata ricaricata. Controllala prima di decidere di nuovo."
+      }
+    },
+    "decided": {
+      "title": "Decisione",
+      "outcome": "Esito",
+      "decidedAt": "Decisa",
+      "decidedBy": "Decisa da (ID utente)",
+      "reason": "Motivazione inviata",
+      "noReason": "Nessuna registrata",
+      "email": "E-mail della decisione",
+      "emailNone": "Nessun indirizzo e-mail, quindi chi ha segnalato non è stato informato.",
+      "emailNotQueued": "Non è stata inviata alcuna e-mail della decisione.",
+      "removal": "Rimozione",
+      "inForceSource": "In vigore: fornitore ritirato",
+      "inForceListing": "In vigore: annuncio bloccato",
+      "notInForce": "Non in vigore",
+      "effects": {
+        "removed": "Questa decisione lo ha rimosso.",
+        "alreadyRemoved": "Era già stato rimosso per un altro motivo, che resta.",
+        "targetNotFound": "Il contenuto non esisteva più."
+      }
     }
   },
   "adminSearchFilters": {

@@ -28,6 +28,7 @@ export const ACCESS_TOKEN_SCOPES = [
     "partnerships:write",
     "admin-overview:read",
     "content-notices:read",
+    "content-notices:write",
 ] as const;
 
 export type AccessTokenScope = (typeof ACCESS_TOKEN_SCOPES)[number];
@@ -73,6 +74,7 @@ export const ACCESS_TOKEN_SCOPE_GROUPS = [
             "partnerships:write",
             "admin-overview:read",
             "content-notices:read",
+            "content-notices:write",
         ],
     },
 ] as const satisfies readonly AccessTokenScopeGroup[];
@@ -122,6 +124,7 @@ export const ACCESS_TOKEN_SCOPE_METADATA = {
     "partnerships:write": scopeMetadata("partnershipsWrite"),
     "admin-overview:read": scopeMetadata("adminOverviewRead"),
     "content-notices:read": scopeMetadata("contentNoticesRead"),
+    "content-notices:write": scopeMetadata("contentNoticesWrite"),
     "product-listings:read": scopeMetadata("productListingsRead"),
 } as const satisfies Record<AccessTokenScope, { label: string; description: string }>;
 

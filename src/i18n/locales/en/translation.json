@@ -3130,7 +3130,8 @@
         "partnershipsRead": "Read partnerships if the account has administrator access.",
         "partnershipsWrite": "Change or dissolve partnerships and grant or revoke their members and listing sources if the account has administrator access.",
         "adminOverviewRead": "Read the operational admin overview if the account has administrator access.",
-        "contentNoticesRead": "Read content notices, including the name, email and message of the person who sent them, if the account has administrator access."
+        "contentNoticesRead": "Read content notices, including the name, email and message of the person who sent them, if the account has administrator access.",
+        "contentNoticesWrite": "Approve or reject content notices if the account has administrator access. An approval withdraws the provider or takes the listing down, and the person who sent the notice is e-mailed the decision."
       },
       "validation": {
         "nameRequired": "Please enter a token name.",
@@ -3204,7 +3205,8 @@
       "partnershipsRead": "Read partnerships",
       "partnershipsWrite": "Manage partnerships",
       "adminOverviewRead": "Read admin overview",
-      "contentNoticesRead": "Read content notices"
+      "contentNoticesRead": "Read content notices",
+      "contentNoticesWrite": "Decide content notices"
     },
     "scopeGroups": {
       "account": "Account and access tokens",
@@ -3665,6 +3667,7 @@
       "listingSourceId": "Listing source ID",
       "type": "Type",
       "ingestion": "Ingestion",
+      "lifecycle": "Lifecycle",
       "slug": "Slug",
       "operatorId": "Operator ID",
       "country": "Country",
@@ -3897,6 +3900,34 @@
       "operatorId": "Operator ID",
       "created": "Created",
       "updated": "Updated"
+    },
+    "lifecycle": {
+      "states": {
+        "ACTIVE": "Active",
+        "WITHDRAWN": "Withdrawn"
+      },
+      "withdrawnTag": "Withdrawn",
+      "listings": "Listings",
+      "withdrawnStatus": "Withdrawn: hidden publicly, ingestion stopped",
+      "reinstatedStatus": "Reinstated: its listings return in the background.",
+      "withdrawAction": "Withdraw",
+      "reinstateAction": "Reinstate",
+      "withdrawTitle": "Withdraw {{name}}?",
+      "reinstateTitle": "Reinstate {{name}}?",
+      "withdrawConsequence": "Hides the provider and all of its listings and stops ingestion. Listings are withdrawn in the background.",
+      "withdrawNote": "Reinstating it later restores the listings this withdrawal withdrew.",
+      "reinstateConsequence": "Lists the provider again and resumes ingestion. The listings its withdrawal withdrew are restored in the background; taken-down listings stay down.",
+      "reinstateNote": "An approved content notice stays approved.",
+      "withdrawConfirm": "Withdraw provider",
+      "reinstateConfirm": "Reinstate provider",
+      "withdrawDoneToast": "Provider withdrawn.",
+      "withdrawUnchangedToast": "Already withdrawn; nothing changed.",
+      "reinstateDoneToast": "Provider reinstated.",
+      "reinstateUnchangedToast": "Already active; nothing changed.",
+      "errors": {
+        "changed": "This provider changed in the meantime. It has been reloaded; check it and try again.",
+        "indefinite": "We could not tell whether this was saved. The provider has been reloaded; check it before trying again."
+      }
     }
   },
   "listingSourceTypes": {
@@ -6624,12 +6655,23 @@
       "withdrawConsequence": "The listing and its history are retained, but it leaves public search and listing pages and its availability is cleared. You can restore it later.",
       "restoreConsequence": "The listing becomes active again with unspecified availability and returns to public search.",
       "convergence": "Public search and caches update asynchronously, and a later import from the listing source can reverse this change.",
-      "version": "Applies to version {{version}}",
       "withdrawConfirm": "Withdraw",
       "restoreConfirm": "Restore",
       "restoreUnchangedToast": "Already active; nothing changed.",
-      "restoredToast": "Listing restored.",
-      "withdrawnToast": "Listing withdrawn."
+      "withdrawDoneToast": "Listing withdrawn.",
+      "restoreDoneToast": "Listing restored.",
+      "takeDownAction": "Take down",
+      "liftTakedownAction": "Lift takedown",
+      "takeDownTitle": "Take this listing down?",
+      "liftTakedownTitle": "Lift the takedown?",
+      "takeDownConsequence": "Withdraws the listing and keeps it down: no import, partner update or restore brings it back until an admin lifts the takedown.",
+      "liftTakedownConsequence": "Restores the listing as active with unknown availability; the next import refreshes its facts.",
+      "takeDownConfirm": "Take down",
+      "liftTakedownConfirm": "Lift takedown",
+      "takeDownDoneToast": "Listing taken down.",
+      "takeDownUnchangedToast": "Already taken down; nothing changed.",
+      "liftTakedownDoneToast": "Takedown lifted.",
+      "liftTakedownUnchangedToast": "Not taken down; nothing changed."
     },
     "auctionSearch": {
       "label": "Search this source’s auctions",
@@ -6670,7 +6712,9 @@
       "withdrawn": "This listing was withdrawn before your changes were applied. Restore it before editing; your changes are kept.",
       "unavailable": "Product listings are temporarily unavailable. Please try again shortly.",
       "indefinite": "The outcome could not be confirmed. The latest version has been loaded; review it before trying again.",
-      "requestFailed": "The product listing request could not be completed. Please try again."
+      "requestFailed": "The product listing request could not be completed. Please try again.",
+      "takenDown": "This listing is taken down. Lift the takedown before restoring or editing it.",
+      "sourceWithdrawn": "Its provider is withdrawn. Reinstate the provider first."
     },
     "validation": {
       "filterTooLong": "Enter no more than 512 UTF-8 bytes.",
@@ -6702,6 +6746,12 @@
       "biddingOpens": "Bidding opens",
       "scheduledCloses": "Scheduled close",
       "reportedClosedAt": "Reported close"
+    },
+    "takedown": {
+      "badge": "Taken down",
+      "status": "Taken down: hidden and kept down",
+      "note": "No import, partner update or restore brings it back until the takedown is lifted.",
+      "convergence": "Public search and caches update within minutes. An approved content notice stays approved."
     }
   },
   "geography": {
@@ -7128,6 +7178,30 @@
       "remove": "Remove filter {{filter}}",
       "clearAll": "Clear all",
       "clearSearch": "Reset filters"
+    },
+    "confirm": {
+      "version": "Applies to version {{version}}"
+    },
+    "listingJob": {
+      "actions": {
+        "WITHDRAW_LISTINGS": "Listing withdrawal",
+        "RESTORE_LISTINGS": "Listing restore"
+      },
+      "pending": "{{action}}: scheduled",
+      "running": "{{action}}: {{processed}} of {{total}} listings",
+      "completed": "{{action}}: done {{time}}, {{changed}} changed",
+      "failedAttempts_one": "{{count}} batch failed in a row; it is retried.",
+      "failedAttempts_other": "{{count}} batches failed in a row; they are retried."
+    },
+    "removal": {
+      "reason": "Reason",
+      "reasons": {
+        "ADMIN": "By an admin",
+        "CONTENT_NOTICE": "Content notice"
+      },
+      "openNotice": "Open the notice",
+      "at": "When",
+      "by": "Admin (user ID)"
     }
   },
   "providerStatus": {
@@ -7363,7 +7437,7 @@
     "loading": "Loading notices…",
     "loadingDetail": "Loading the notice…",
     "loadFailed": "Notices could not be loaded.",
-    "emptyTitle": "No content notices yet",
+    "emptyOpen": "No open notices",
     "noMatches": "No notices match.",
     "errors": {
       "missing": "This notice does not exist.",
@@ -7371,6 +7445,8 @@
     },
     "filters": {
       "title": "Filter content notices",
+      "state": "State",
+      "stateAll": "All states",
       "target": "Target",
       "targetAny": "Listings and sources",
       "reason": "Reason",
@@ -7385,6 +7461,7 @@
     },
     "columns": {
       "content": "Reported content",
+      "state": "State",
       "reason": "Reason",
       "notifier": "Notifier",
       "received": "Received"
@@ -7417,7 +7494,9 @@
       "source": "Sources"
     },
     "states": {
-      "submitted": "Submitted",
+      "submitted": "Open",
+      "approved": "Approved",
+      "rejected": "Rejected",
       "unknown": "Not reported"
     },
     "detail": {
@@ -7453,6 +7532,7 @@
       "listing": "Listing",
       "listingUrl": "Listing URL",
       "source": "Source",
+      "sourceLifecycle": "Provider status",
       "sourceUrl": "Source URL",
       "partner": "Partner",
       "ingestion": "Ingestion",
@@ -7496,6 +7576,69 @@
       "failedNote_other": "{{count}} attempts. It is not retried; answer from the contact mailbox.",
       "none": "None",
       "noneNote": "No e-mail address, so no receipt was sent."
+    },
+    "decision": {
+      "prompt": "Read the notice and the content, then decide. A decision is final.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approveTitle": "Approve this notice?",
+      "approveEffectSource": "Withdraws {{provider}} and all of its listings and stops ingestion. You can reinstate the provider later; the decision stays.",
+      "approveEffectListing": "Takes this listing down permanently: no import or partner update brings it back until an admin lifts the takedown.",
+      "approveConfirmSource": "Approve and withdraw",
+      "approveConfirmListing": "Approve and take down",
+      "emailed": "The notifier is e-mailed the decision.",
+      "emailedWithReason": "The notifier is e-mailed the decision with your reason.",
+      "notEmailed": "The notifier gave no e-mail address and is not told.",
+      "rejectTitle": "Reject this notice?",
+      "rejectEffect": "The content stays online. The decision is final.",
+      "reasonLabel": "Reason for the notifier",
+      "reasonHintEmailed": "Write the reason in {{language}}; it is e-mailed to the notifier word for word.",
+      "reasonHint": "Write the reason in {{language}}, the notifier’s language.",
+      "reasonCount": "{{value}} / {{max}} characters",
+      "reasonRequired": "Write a reason.",
+      "reasonTooLong": "Shorten the reason to {{max}} characters.",
+      "rejectConfirm": "Reject notice",
+      "approvedToast": "Notice approved.",
+      "rejectedToast": "Notice rejected.",
+      "errors": {
+        "alreadyDecided": "This notice has already been decided.",
+        "changed": "This notice changed while you were deciding.",
+        "missing": "This notice no longer exists.",
+        "forbidden": "You do not have permission to decide content notices.",
+        "invalid": "The decision was not accepted. Check the reason and try again.",
+        "indefinite": "We could not tell whether the decision was saved.",
+        "requestFailed": "The decision could not be saved. Please try again."
+      },
+      "reloaded": {
+        "alreadyDecidedTitle": "This notice has already been decided.",
+        "alreadyDecidedBody": "It has been reloaded with the decision.",
+        "changedTitle": "This notice changed while you were deciding.",
+        "changedBody": "It has been reloaded. Look at it again, then decide. Nothing was decided.",
+        "missingTitle": "This notice no longer exists.",
+        "missingBody": "Nothing was decided.",
+        "indefiniteTitle": "We could not tell whether the decision was saved.",
+        "indefiniteBody": "The notice has been reloaded. Check it before you decide again."
+      }
+    },
+    "decided": {
+      "title": "Decision",
+      "outcome": "Outcome",
+      "decidedAt": "Decided",
+      "decidedBy": "Decided by (user ID)",
+      "reason": "Reason sent",
+      "noReason": "None recorded",
+      "email": "Decision e-mail",
+      "emailNone": "No e-mail address, so the notifier was not told.",
+      "emailNotQueued": "No decision e-mail was sent.",
+      "removal": "Removal",
+      "inForceSource": "In force: provider withdrawn",
+      "inForceListing": "In force: listing taken down",
+      "notInForce": "Not in force",
+      "effects": {
+        "removed": "This decision removed it.",
+        "alreadyRemoved": "It was already removed for another reason, which stays.",
+        "targetNotFound": "The content no longer existed."
+      }
     }
   },
   "adminSearchFilters": {

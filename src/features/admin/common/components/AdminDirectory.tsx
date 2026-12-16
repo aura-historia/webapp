@@ -790,10 +790,13 @@ export function AdminPrimaryCell({
     titleMono = false,
     subMono = false,
     titleMuted = false,
+    badge,
 }: {
     readonly title: string;
     readonly sub?: string;
     readonly mark?: StatusTone;
+    /** A tag after the title, such as a withdrawn source's. */
+    readonly badge?: ReactNode;
     readonly titleMono?: boolean;
     readonly subMono?: boolean;
     /** A missing value, shown in italics ("No title recorded"). */
@@ -803,14 +806,17 @@ export function AdminPrimaryCell({
         <span className="flex min-w-0 basis-full items-center gap-2 lg:basis-auto">
             {mark && <StatusDot tone={mark} />}
             <span className="flex min-w-0 flex-col gap-0.5">
-                <span
-                    className={cn(
-                        "truncate font-medium",
-                        titleMono ? "font-mono text-body-sm" : "text-body",
-                        titleMuted && "font-normal text-ink-muted italic",
-                    )}
-                >
-                    {title}
+                <span className="flex min-w-0 items-center gap-2">
+                    <span
+                        className={cn(
+                            "truncate font-medium",
+                            titleMono ? "font-mono text-body-sm" : "text-body",
+                            titleMuted && "font-normal text-ink-muted italic",
+                        )}
+                    >
+                        {title}
+                    </span>
+                    {badge}
                 </span>
                 {sub && (
                     <span
