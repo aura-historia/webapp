@@ -3,6 +3,7 @@ export const PARTNER_PROGRAM_FRAGMENTS = {
     motivation: "motivation",
     discovery: "discovery",
     howEasy: "how-easy",
+    standards: "standards",
     integrations: "integrations",
     ownership: "what-stays-yours",
     faq: "faq",

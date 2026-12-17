@@ -1706,7 +1706,7 @@
   "partnerProgram": {
     "hero": {
       "title": "El programa de socios para comerciantes y casas de subastas",
-      "subtitle": "Los partners de Aura Historia solo son admitidos tras una evaluación cuidadosa. Leemos cada solicitud y admitimos a los comerciantes y casas de subastas especializados que enriquecen nuestra plataforma. Una vez admitido, conectas tu tienda en minutos con una integración lista para usar o con nuestra API REST, mientras tus clientes siguen comprando en tu propia web.",
+      "subtitle": "Los partners de Aura Historia solo son admitidos tras una evaluación cuidadosa. Leemos cada solicitud y admitimos a comerciantes, casas de subastas y plataformas especializados que cumplen nuestros criterios publicados. Una vez admitido, conectas tu tienda en minutos con una integración lista para usar o con nuestra API REST, mientras tus clientes siguen comprando en tu propia web.",
       "primaryCta": "Solicitar la admisión",
       "secondaryCta": "Cómo funciona la admisión",
       "preview": {
@@ -1880,7 +1880,6 @@
     },
     "howEasy": {
       "title": "Admisión tras una revisión según criterios publicados",
-      "subtitle": "Solo admitimos comerciantes y casas de subastas tras una evaluación cuidadosa, según los criterios siguientes. Una vez admitido, conectas tu tienda sin código con la integración de Shopify o WooCommerce, o mediante nuestra API REST.",
       "steps": {
         "connect": {
           "title": "Conecta",
@@ -1888,7 +1887,7 @@
         },
         "review": {
           "title": "Evaluación",
-          "description": "Un miembro de nuestro equipo evalúa tu solicitud según estos criterios y te comunica la decisión, normalmente en pocos días. No todas las solicitudes se aceptan."
+          "description": "Un miembro de nuestro equipo evalúa tu solicitud según los cinco criterios y te comunica la decisión, normalmente en pocos días. No todas las solicitudes se aceptan."
         },
         "submit": {
           "title": "Solicita",
@@ -1898,26 +1897,31 @@
       "cta": "Solicitar la admisión",
       "pathLabel": "El camino para ser partner",
       "standards": {
-        "label": "Qué buscamos",
-        "note": "Un miembro de nuestro equipo lee cada solicitud.",
         "items": {
-          "specialism": {
-            "title": "Una oferta especializada",
-            "description": "El arte, las antigüedades, los objetos de diseño o los coleccionables de interés histórico son el centro de lo que vendes."
-          },
-          "descriptions": {
-            "title": "Descripciones cuidadas",
-            "description": "La atribución, la datación y el estado se describen con cuidado, para que los coleccionistas puedan valorar una pieza."
-          },
           "business": {
             "title": "Un negocio propio",
             "description": "Una empresa identificable con web propia, donde los compradores completan la compra o pujan."
           },
           "conduct": {
-            "title": "Trato justo",
-            "description": "Condiciones de venta claras y buena reputación entre los compradores a los que ya atiendes."
+            "title": "Un comercio honesto y de buena reputación",
+            "description": "Tratas con honestidad, con condiciones de venta claras, y gozas de buena reputación entre tus compradores y en el sector."
+          },
+          "catalogue": {
+            "title": "Piezas individuales a la venta en línea",
+            "description": "Tu web muestra piezas individuales, cada una con su propia página o ficha con un precio, «precio a consultar», una estimación o su disponibilidad."
+          },
+          "oldStock": {
+            "title": "Sobre todo, de antes de 1970 aproximadamente",
+            "description": "El arte, las antigüedades, los objetos de diseño o los coleccionables son el centro de lo que vendes, y más de la mitad de tu stock se hizo antes de 1970 aproximadamente."
+          },
+          "contemporary": {
+            "title": "Sin arte contemporáneo",
+            "description": "Tu stock no consiste principalmente en obras de artistas vivos o activos recientemente, nuevas estampas y ediciones, reproducciones o arte decorativo de pared."
           }
-        }
+        },
+        "kicker": "Antes de solicitar",
+        "title": "Cinco criterios de admisión",
+        "intro": "Evaluamos cada solicitud según estos cinco criterios. Si tu negocio no los cumple todos, solicita igualmente: un miembro de nuestro equipo lee cada solicitud y puede hacer excepciones."
       }
     },
     "faq": {
@@ -1953,11 +1957,15 @@
         },
         "admission": {
           "question": "¿Quién es admitido?",
-          "answer": "Comerciantes, casas de subastas y plataformas que venden arte, antigüedades, objetos de diseño o coleccionables de interés histórico, describen sus piezas con cuidado y venden a través de su propia web."
+          "answer": "Comerciantes, casas de subastas y plataformas que venden sobre todo arte, antigüedades, objetos de diseño o coleccionables hechos antes de 1970 aproximadamente, comercian con honestidad, gozan de buena reputación y venden a través de su propia web. El arte contemporáneo no forma parte del programa. El tamaño y el formato de subasta no excluyen a ningún negocio."
         },
         "review": {
           "question": "¿Cuánto tarda la evaluación?",
-          "answer": "Normalmente unos días. Leemos nosotros mismos cada solicitud y te comunicamos la decisión."
+          "answer": "Normalmente unos días. Leemos nosotros mismos cada solicitud, la evaluamos según los cinco criterios y te comunicamos la decisión."
+        },
+        "exceptions": {
+          "question": "¿Y si mi negocio no cumple todos los criterios?",
+          "answer": "Solicita igualmente. Un miembro de nuestro equipo lee cada solicitud y puede hacer excepciones."
         }
       },
       "contact": "¿Tienes otra pregunta? Escribe a <mail>{{email}}</mail>"
@@ -1966,7 +1974,8 @@
       "title": "Solicita ser socio",
       "subtitle": "Cuéntanos sobre tu negocio. Un miembro de nuestro equipo evalúa cada solicitud y te comunica la decisión. Gratis, sin contrato y puedes salir cuando quieras.",
       "primary": "Solicitar la admisión",
-      "secondary": "Escribir al equipo de Partners"
+      "secondary": "Escribir al equipo de Partners",
+      "criteriaLink": "Consulta antes los cinco criterios"
     },
     "customIntegrationPage": {
       "hero": {
