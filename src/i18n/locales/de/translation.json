@@ -1706,7 +1706,7 @@
   "partnerProgram": {
     "hero": {
       "title": "Das Partnerprogramm für Händler und Auktionshäuser",
-      "subtitle": "Partner von Aura Historia werden erst nach sorgfältiger Prüfung aufgenommen. Wir lesen jede Bewerbung und nehmen all die spezialisierten Händler und Auktionshäuser auf, die unsere Plattform bereichern. Nach der Aufnahme binden Sie Ihren Shop in wenigen Minuten durch fertige Integrationen oder unsere REST API an, während Kunden weiterhin auf Ihrer eigenen Webseite kaufen.",
+      "subtitle": "Partner von Aura Historia werden erst nach sorgfältiger Prüfung aufgenommen. Wir lesen jede Bewerbung und nehmen spezialisierte Händler, Auktionshäuser und Plattformen auf, die unsere veröffentlichten Kriterien erfüllen. Nach der Aufnahme binden Sie Ihren Shop in wenigen Minuten durch fertige Integrationen oder unsere REST API an, während Kunden weiterhin auf Ihrer eigenen Webseite kaufen.",
       "primaryCta": "Aufnahme beantragen",
       "secondaryCta": "So funktioniert die Aufnahme",
       "preview": {
@@ -1880,7 +1880,6 @@
     },
     "howEasy": {
       "title": "Aufnahme nach Prüfung anhand veröffentlichter Standards",
-      "subtitle": "Wir nehmen Händler und Auktionshäuser erst nach sorgfältiger Prüfung nach den unten genannten Maßstäben auf. Nach der Aufnahme binden Sie Ihren Shop entweder per Shopify- oder WooCommerce-Integration ohne Code oder via REST API an.",
       "steps": {
         "connect": {
           "title": "Anbinden",
@@ -1888,7 +1887,7 @@
         },
         "review": {
           "title": "Prüfung",
-          "description": "Ein Mitglied unseres Teams prüft Ihre Bewerbung anhand dieser Maßstäbe und teilt Ihnen unsere Entscheidung mit, meist innerhalb weniger Tage. Nicht jede Bewerbung wird angenommen."
+          "description": "Ein Mitglied unseres Teams prüft Ihre Bewerbung anhand der fünf Kriterien und teilt Ihnen unsere Entscheidung mit, meist innerhalb weniger Tage. Nicht jede Bewerbung wird angenommen."
         },
         "submit": {
           "title": "Bewerben",
@@ -1898,26 +1897,31 @@
       "cta": "Aufnahme beantragen",
       "pathLabel": "Der Weg zur Partnerschaft",
       "standards": {
-        "label": "Worauf wir achten",
-        "note": "Jede Bewerbung wird von einem Mitglied unseres Teams gelesen.",
         "items": {
-          "specialism": {
-            "title": "Ein spezialisiertes Angebot",
-            "description": "Kunst, Antiquitäten, Designobjekte oder Sammlerstücke von historischem Interesse stehen im Mittelpunkt Ihres Angebots."
-          },
-          "descriptions": {
-            "title": "Sorgfältige Beschreibungen",
-            "description": "Zuschreibung, Datierung und Zustand sind sorgfältig beschrieben, damit Sammler ein Stück beurteilen können."
-          },
           "business": {
             "title": "Ein eigenes Geschäft",
             "description": "Ein erkennbares Unternehmen mit eigener Webseite, auf der Käufer kaufen oder bieten."
           },
           "conduct": {
-            "title": "Fairer Umgang",
-            "description": "Klare Verkaufsbedingungen und ein guter Ruf bei den Käufern, die Sie bereits bedienen."
+            "title": "Fairer und seriöser Handel",
+            "description": "Sie handeln redlich, mit klaren Verkaufsbedingungen, und genießen einen guten Ruf bei Ihren Käufern und im Handel."
+          },
+          "catalogue": {
+            "title": "Einzelne Objekte online im Angebot",
+            "description": "Ihre Webseite listet einzelne Objekte, jedes mit eigener Seite oder eigenem Eintrag mit Preis, „Preis auf Anfrage“, Schätzpreis oder Verfügbarkeit."
+          },
+          "oldStock": {
+            "title": "Überwiegend vor etwa 1970 entstanden",
+            "description": "Kunst, Antiquitäten, Designobjekte oder Sammlerstücke stehen im Mittelpunkt Ihres Angebots, und mehr als die Hälfte Ihres Bestands ist vor etwa 1970 entstanden."
+          },
+          "contemporary": {
+            "title": "Keine zeitgenössische Kunst",
+            "description": "Ihr Bestand besteht nicht überwiegend aus Werken lebender oder bis vor Kurzem tätiger Künstler, neuen Drucken und Editionen, Reproduktionen oder Wanddekoration."
           }
-        }
+        },
+        "kicker": "Vor Ihrer Bewerbung",
+        "title": "Fünf Kriterien für die Aufnahme",
+        "intro": "Wir prüfen jede Bewerbung anhand dieser fünf Kriterien. Erfüllt Ihr Unternehmen nicht alle, bewerben Sie sich trotzdem: Ein Mitglied unseres Teams liest jede Bewerbung und kann Ausnahmen machen."
       }
     },
     "faq": {
@@ -1953,11 +1957,15 @@
         },
         "admission": {
           "question": "Wer wird aufgenommen?",
-          "answer": "Händler, Auktionshäuser und Plattformen, die Kunst, Antiquitäten, Designobjekte oder Sammlerstücke von historischem Interesse anbieten, ihre Objekte sorgfältig beschreiben und über ihre eigene Webseite verkaufen."
+          "answer": "Händler, Auktionshäuser und Plattformen, die überwiegend vor etwa 1970 entstandene Kunst, Antiquitäten, Designobjekte oder Sammlerstücke anbieten, fair handeln, einen guten Ruf genießen und über ihre eigene Webseite verkaufen. Zeitgenössische Kunst ist nicht Teil des Programms. Größe und Auktionsformat schließen kein Unternehmen aus."
         },
         "review": {
           "question": "Wie lange dauert die Prüfung?",
-          "answer": "Meist wenige Tage. Wir lesen jede Bewerbung selbst und teilen Ihnen unsere Entscheidung mit."
+          "answer": "Meist wenige Tage. Wir lesen jede Bewerbung selbst, prüfen sie anhand der fünf Kriterien und teilen Ihnen unsere Entscheidung mit."
+        },
+        "exceptions": {
+          "question": "Was, wenn mein Unternehmen nicht jedes Kriterium erfüllt?",
+          "answer": "Bewerben Sie sich trotzdem. Ein Mitglied unseres Teams liest jede Bewerbung und kann Ausnahmen machen."
         }
       },
       "contact": "Noch etwas auf dem Herzen? Schreiben Sie an <mail>{{email}}</mail>"
@@ -2118,7 +2126,8 @@
       "title": "Bewerben Sie sich als Partner",
       "subtitle": "Erzählen Sie uns von Ihrem Unternehmen. Ein Mitglied unseres Teams prüft jede Bewerbung und teilt Ihnen unsere Entscheidung mit. Kostenlos, ohne Vertrag und jederzeit beendbar.",
       "primary": "Aufnahme beantragen",
-      "secondary": "E-Mail an Partner-Team"
+      "secondary": "E-Mail an Partner-Team",
+      "criteriaLink": "Vorher die fünf Kriterien prüfen"
     },
     "ownership": {
       "title": "Ihre Kunden, Ihr Checkout und Ihre Umsätze bleiben bei Ihnen",

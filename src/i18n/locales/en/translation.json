@@ -1706,7 +1706,7 @@
   "partnerProgram": {
     "hero": {
       "title": "The partner program for dealers and auction houses",
-      "subtitle": "Aura Historia partners are admitted only after careful review. We read every application and admit the specialist dealers and auction houses that enrich our platform. Once admitted, you connect your shop in minutes through a ready-made integration or our REST API, while customers continue to buy on your own website.",
+      "subtitle": "Aura Historia partners are admitted only after careful review. We read every application and admit specialist dealers, auction houses and platforms that meet our published criteria. Once admitted, you connect your shop in minutes through a ready-made integration or our REST API, while customers continue to buy on your own website.",
       "primaryCta": "Apply for admission",
       "secondaryCta": "How admission works",
       "preview": {
@@ -1880,7 +1880,6 @@
     },
     "howEasy": {
       "title": "Admission by review against published standards",
-      "subtitle": "We admit dealers and auction houses only after careful review against the standards below. Once admitted, connect your shop without code through the Shopify or WooCommerce integration, or through our REST API.",
       "steps": {
         "connect": {
           "title": "Connect",
@@ -1888,7 +1887,7 @@
         },
         "review": {
           "title": "Review",
-          "description": "A member of our team reviews your application against these standards and writes to you with the decision, usually within a few days. Not every application is accepted."
+          "description": "A member of our team checks your application against the five criteria and writes to you with the decision, usually within a few days. Not every application is accepted."
         },
         "submit": {
           "title": "Apply",
@@ -1898,26 +1897,31 @@
       "cta": "Apply for admission",
       "pathLabel": "The path to partnership",
       "standards": {
-        "label": "What we look for",
-        "note": "Every application is read by a member of our team.",
         "items": {
-          "specialism": {
-            "title": "A specialist offer",
-            "description": "Art, antiques, design objects or collectibles of historical interest are at the heart of what you sell."
-          },
-          "descriptions": {
-            "title": "Careful descriptions",
-            "description": "Attribution, dating and condition are described with care, so collectors can judge a piece."
-          },
           "business": {
             "title": "A business of your own",
             "description": "An identifiable business with its own website, where buyers complete their purchase or place their bid."
           },
           "conduct": {
-            "title": "Fair dealing",
-            "description": "Clear terms of sale and good standing with the buyers you already serve."
+            "title": "Fair and reputable trading",
+            "description": "You deal honestly, with clear terms of sale, and have a good reputation with your buyers and within the trade."
+          },
+          "catalogue": {
+            "title": "Individual pieces for sale online",
+            "description": "Your website lists individual pieces, each with its own page or entry showing a price, “price on request”, an estimate or its availability."
+          },
+          "oldStock": {
+            "title": "Mostly made before about 1970",
+            "description": "Art, antiques, design objects or collectibles are at the heart of what you sell, and more than half of your stock was made before about 1970."
+          },
+          "contemporary": {
+            "title": "No contemporary art",
+            "description": "Your stock is not mainly the work of living or recently active artists, new prints and editions, reproductions or decorative wall art."
           }
-        }
+        },
+        "kicker": "Before you apply",
+        "title": "Five criteria for admission",
+        "intro": "We review every application against these five criteria. If your business does not meet all of them, apply all the same: a member of our team reads each application and can make exceptions."
       }
     },
     "faq": {
@@ -1953,11 +1957,15 @@
         },
         "admission": {
           "question": "Who is admitted?",
-          "answer": "Dealers, auction houses and platforms that sell art, antiques, design objects or collectibles of historical interest, describe their pieces with care and sell through their own website."
+          "answer": "Dealers, auction houses and platforms whose stock is mostly art, antiques, design objects or collectibles made before about 1970, that trade fairly, have a good reputation and sell through their own website. Contemporary art is not part of the program. Size and auction format do not exclude a business."
         },
         "review": {
           "question": "How long does the review take?",
-          "answer": "Usually a few days. We read each application ourselves and write to you with the decision."
+          "answer": "Usually a few days. We read each application ourselves, check it against the five criteria and write to you with the decision."
+        },
+        "exceptions": {
+          "question": "What if my business does not meet every criterion?",
+          "answer": "Apply all the same. A member of our team reads every application and can make exceptions."
         }
       },
       "contact": "Something else on your mind? Write to <mail>{{email}}</mail>"
@@ -2118,7 +2126,8 @@
       "title": "Apply to become a partner",
       "subtitle": "Tell us about your business. A member of our team reviews every application and writes to you with the decision. Free of charge, with no contract, and you can leave at any time.",
       "primary": "Apply for admission",
-      "secondary": "Email the partner team"
+      "secondary": "Email the partner team",
+      "criteriaLink": "Check the five criteria first"
     },
     "ownership": {
       "title": "Your customers, checkout and revenue stay with you",

@@ -1706,7 +1706,7 @@
   "partnerProgram": {
     "hero": {
       "title": "Le programme partenaires pour les marchands et les maisons de ventes",
-      "subtitle": "Les partenaires d’Aura Historia ne sont admis qu’après un examen attentif. Nous lisons chaque candidature et admettons les marchands et maisons de ventes spécialisés qui enrichissent notre plateforme. Une fois admis, vous connectez votre boutique en quelques minutes grâce à une intégration prête à l’emploi ou à notre API REST, et vos clients continuent d’acheter sur votre propre site.",
+      "subtitle": "Les partenaires d’Aura Historia ne sont admis qu’après un examen attentif. Nous lisons chaque candidature et admettons les marchands, maisons de ventes et plateformes spécialisés qui répondent à nos critères publiés. Une fois admis, vous connectez votre boutique en quelques minutes grâce à une intégration prête à l’emploi ou à notre API REST, et vos clients continuent d’acheter sur votre propre site.",
       "primaryCta": "Demander l’admission",
       "secondaryCta": "Comment se passe l’admission",
       "preview": {
@@ -1880,7 +1880,6 @@
     },
     "howEasy": {
       "title": "Une admission sur examen, selon des critères publiés",
-      "subtitle": "Nous n’admettons les marchands et maisons de ventes qu’après un examen attentif, selon les critères ci-dessous. Une fois admis, vous connectez votre boutique sans code avec l’intégration Shopify ou WooCommerce, ou via notre API REST.",
       "steps": {
         "connect": {
           "title": "Connectez",
@@ -1888,7 +1887,7 @@
         },
         "review": {
           "title": "Examen",
-          "description": "Un membre de notre équipe examine votre candidature au regard de ces critères et vous fait part de sa décision, généralement en quelques jours. Toutes les candidatures ne sont pas acceptées."
+          "description": "Un membre de notre équipe examine votre candidature au regard des cinq critères et vous fait part de sa décision, généralement en quelques jours. Toutes les candidatures ne sont pas acceptées."
         },
         "submit": {
           "title": "Candidatez",
@@ -1898,26 +1897,31 @@
       "cta": "Demander l’admission",
       "pathLabel": "Le chemin vers le partenariat",
       "standards": {
-        "label": "Ce que nous recherchons",
-        "note": "Chaque candidature est lue par un membre de notre équipe.",
         "items": {
-          "specialism": {
-            "title": "Une offre spécialisée",
-            "description": "L’art, les antiquités, les objets de design ou les objets de collection d’intérêt historique sont au cœur de ce que vous vendez."
-          },
-          "descriptions": {
-            "title": "Des descriptions soignées",
-            "description": "Attribution, datation et état sont décrits avec soin, pour que les collectionneurs puissent juger une pièce."
-          },
           "business": {
             "title": "Votre propre entreprise",
             "description": "Une entreprise identifiable avec son propre site, où les acheteurs achètent ou enchérissent."
           },
           "conduct": {
-            "title": "Des pratiques loyales",
-            "description": "Des conditions de vente claires et une bonne réputation auprès des acheteurs que vous servez déjà."
+            "title": "Un commerce loyal et réputé",
+            "description": "Vous travaillez avec honnêteté, avec des conditions de vente claires, et jouissez d’une bonne réputation auprès de vos acheteurs et dans la profession."
+          },
+          "catalogue": {
+            "title": "Des pièces à l’unité en vente en ligne",
+            "description": "Votre site présente des pièces à l’unité, chacune avec sa propre page ou fiche indiquant un prix, « prix sur demande », une estimation ou sa disponibilité."
+          },
+          "oldStock": {
+            "title": "Principalement antérieur à 1970 environ",
+            "description": "L’art, les antiquités, les objets de design ou les objets de collection sont au cœur de ce que vous vendez, et plus de la moitié de votre stock date d’avant 1970 environ."
+          },
+          "contemporary": {
+            "title": "Pas d’art contemporain",
+            "description": "Votre stock ne se compose pas principalement d’œuvres d’artistes vivants ou récemment actifs, de nouvelles estampes et éditions, de reproductions ou d’art décoratif mural."
           }
-        }
+        },
+        "kicker": "Avant de candidater",
+        "title": "Cinq critères d’admission",
+        "intro": "Nous examinons chaque candidature au regard de ces cinq critères. Si votre entreprise ne les remplit pas tous, candidatez quand même : un membre de notre équipe lit chaque candidature et peut faire des exceptions."
       }
     },
     "faq": {
@@ -1953,11 +1957,15 @@
         },
         "admission": {
           "question": "Qui est admis ?",
-          "answer": "Les marchands, maisons de ventes et plateformes qui vendent de l’art, des antiquités, des objets de design ou des objets de collection d’intérêt historique, décrivent leurs pièces avec soin et vendent via leur propre site."
+          "answer": "Les marchands, maisons de ventes et plateformes qui vendent surtout de l’art, des antiquités, des objets de design ou des objets de collection datant d’avant 1970 environ, travaillent de façon loyale, jouissent d’une bonne réputation et vendent via leur propre site. L’art contemporain ne fait pas partie du programme. La taille et le format de vente aux enchères n’excluent aucune entreprise."
         },
         "review": {
           "question": "Combien de temps dure l’examen ?",
-          "answer": "Généralement quelques jours. Nous lisons nous-mêmes chaque candidature et vous faisons part de notre décision."
+          "answer": "Généralement quelques jours. Nous lisons nous-mêmes chaque candidature, l’examinons au regard des cinq critères et vous faisons part de notre décision."
+        },
+        "exceptions": {
+          "question": "Et si mon entreprise ne remplit pas tous les critères ?",
+          "answer": "Candidatez quand même. Un membre de notre équipe lit chaque candidature et peut faire des exceptions."
         }
       },
       "contact": "Une autre question ? Écrivez à <mail>{{email}}</mail>"
@@ -1966,7 +1974,8 @@
       "title": "Candidatez pour devenir partenaire",
       "subtitle": "Présentez-nous votre entreprise. Un membre de notre équipe examine chaque candidature et vous fait part de sa décision. Gratuit, sans contrat, et vous pouvez partir à tout moment.",
       "primary": "Demander l’admission",
-      "secondary": "Écrire à l'équipe partenaires"
+      "secondary": "Écrire à l'équipe partenaires",
+      "criteriaLink": "Consulter d’abord les cinq critères"
     },
     "customIntegrationPage": {
       "hero": {

@@ -1706,7 +1706,7 @@
   "partnerProgram": {
     "hero": {
       "title": "Il programma partner per commercianti e case d’asta",
-      "subtitle": "I partner di Aura Historia vengono ammessi solo dopo un’attenta valutazione. Leggiamo ogni candidatura e ammettiamo i mercanti e le case d’asta specializzati che arricchiscono la nostra piattaforma. Una volta ammesso, colleghi il tuo shop in pochi minuti con un’integrazione pronta o con la nostra API REST, mentre i clienti continuano ad acquistare sul tuo sito.",
+      "subtitle": "I partner di Aura Historia vengono ammessi solo dopo un’attenta valutazione. Leggiamo ogni candidatura e ammettiamo mercanti, case d’asta e piattaforme specializzati che soddisfano i nostri criteri pubblicati. Una volta ammesso, colleghi il tuo shop in pochi minuti con un’integrazione pronta o con la nostra API REST, mentre i clienti continuano ad acquistare sul tuo sito.",
       "primaryCta": "Richiedi l’ammissione",
       "secondaryCta": "Come funziona l’ammissione",
       "preview": {
@@ -1880,7 +1880,6 @@
     },
     "howEasy": {
       "title": "Ammissione previa verifica secondo criteri pubblicati",
-      "subtitle": "Ammettiamo mercanti e case d’asta solo dopo un’attenta valutazione, secondo i criteri qui sotto. Una volta ammesso, colleghi il tuo shop senza codice con l’integrazione Shopify o WooCommerce, oppure tramite la nostra API REST.",
       "steps": {
         "connect": {
           "title": "Collega",
@@ -1888,7 +1887,7 @@
         },
         "review": {
           "title": "Valutazione",
-          "description": "Un membro del nostro team valuta la tua candidatura secondo questi criteri e ti comunica la decisione, di solito entro pochi giorni. Non tutte le candidature vengono accettate."
+          "description": "Un membro del nostro team valuta la tua candidatura secondo i cinque criteri e ti comunica la decisione, di solito entro pochi giorni. Non tutte le candidature vengono accettate."
         },
         "submit": {
           "title": "Candidati",
@@ -1898,26 +1897,31 @@
       "cta": "Richiedi l’ammissione",
       "pathLabel": "Il percorso verso la partnership",
       "standards": {
-        "label": "Cosa cerchiamo",
-        "note": "Ogni candidatura viene letta da un membro del nostro team.",
         "items": {
-          "specialism": {
-            "title": "Un’offerta specializzata",
-            "description": "Arte, antiquariato, oggetti di design o da collezione di interesse storico sono al centro di ciò che vendi."
-          },
-          "descriptions": {
-            "title": "Descrizioni accurate",
-            "description": "Attribuzione, datazione e condizioni sono descritte con cura, così i collezionisti possono valutare un pezzo."
-          },
           "business": {
             "title": "Un’attività tua",
             "description": "Un’attività riconoscibile con un proprio sito, dove gli acquirenti completano l’acquisto o fanno un’offerta."
           },
           "conduct": {
-            "title": "Correttezza",
-            "description": "Condizioni di vendita chiare e una buona reputazione presso gli acquirenti che già servi."
+            "title": "Un commercio corretto e affidabile",
+            "description": "Operi con onestà, con condizioni di vendita chiare, e godi di una buona reputazione presso i tuoi acquirenti e nel settore."
+          },
+          "catalogue": {
+            "title": "Singoli pezzi in vendita online",
+            "description": "Il tuo sito presenta singoli pezzi, ciascuno con una propria pagina o scheda che indica un prezzo, «prezzo su richiesta», una stima o la disponibilità."
+          },
+          "oldStock": {
+            "title": "Per lo più anteriore al 1970 circa",
+            "description": "Arte, antiquariato, oggetti di design o da collezione sono al centro di ciò che vendi, e più della metà del tuo stock è stata realizzata prima del 1970 circa."
+          },
+          "contemporary": {
+            "title": "Niente arte contemporanea",
+            "description": "Il tuo stock non è composto principalmente da opere di artisti viventi o attivi di recente, nuove stampe ed edizioni, riproduzioni o arte decorativa da parete."
           }
-        }
+        },
+        "kicker": "Prima di candidarti",
+        "title": "Cinque criteri di ammissione",
+        "intro": "Valutiamo ogni candidatura secondo questi cinque criteri. Se la tua attività non li soddisfa tutti, candidati comunque: un membro del nostro team legge ogni candidatura e può fare eccezioni."
       }
     },
     "faq": {
@@ -1953,11 +1957,15 @@
         },
         "admission": {
           "question": "Chi viene ammesso?",
-          "answer": "Mercanti, case d’asta e piattaforme che vendono arte, antiquariato, oggetti di design o da collezione di interesse storico, descrivono i loro pezzi con cura e vendono tramite il proprio sito."
+          "answer": "Mercanti, case d’asta e piattaforme che vendono per lo più arte, antiquariato, oggetti di design o da collezione realizzati prima del 1970 circa, operano in modo corretto, godono di una buona reputazione e vendono tramite il proprio sito. L’arte contemporanea non fa parte del programma. Dimensioni e formato d’asta non escludono nessuna attività."
         },
         "review": {
           "question": "Quanto dura la valutazione?",
-          "answer": "Di solito pochi giorni. Leggiamo personalmente ogni candidatura e ti comunichiamo la decisione."
+          "answer": "Di solito pochi giorni. Leggiamo personalmente ogni candidatura, la valutiamo secondo i cinque criteri e ti comunichiamo la decisione."
+        },
+        "exceptions": {
+          "question": "E se la mia attività non soddisfa tutti i criteri?",
+          "answer": "Candidati comunque. Un membro del nostro team legge ogni candidatura e può fare eccezioni."
         }
       },
       "contact": "Hai un’altra domanda? Scrivi a <mail>{{email}}</mail>"
@@ -1966,7 +1974,8 @@
       "title": "Candidati per diventare partner",
       "subtitle": "Raccontaci della tua attività. Un membro del nostro team valuta ogni candidatura e ti comunica la decisione. Gratuito, senza contratto, e puoi uscire in qualsiasi momento.",
       "primary": "Richiedi l’ammissione",
-      "secondary": "Scrivi al team partner"
+      "secondary": "Scrivi al team partner",
+      "criteriaLink": "Prima consulta i cinque criteri"
     },
     "customIntegrationPage": {
       "hero": {
