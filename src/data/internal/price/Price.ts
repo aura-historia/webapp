@@ -57,11 +57,23 @@ export function currencyFormatOptions(currency: string): Intl.NumberFormatOption
     };
 }
 
+/** Price formatters by locale and currency: building one is far dearer than formatting with it. */
+const priceFormatters = new Map<string, Intl.NumberFormat>();
+
+function priceFormatter(locale: string, currency: string): Intl.NumberFormat {
+    const key = `${locale}|${currency}`;
+    let formatter = priceFormatters.get(key);
+    if (!formatter) {
+        formatter = new Intl.NumberFormat(locale, currencyFormatOptions(currency));
+        priceFormatters.set(key, formatter);
+    }
+    return formatter;
+}
+
 export function formatPrice(data: Price, locale?: string): string {
-    const formatted = new Intl.NumberFormat(
-        locale ?? navigator.language,
-        currencyFormatOptions(data.currency),
-    ).format(toMajorCurrencyAmount(data.amount, data.currency));
+    const formatted = priceFormatter(locale ?? navigator.language, data.currency).format(
+        toMajorCurrencyAmount(data.amount, data.currency),
+    );
 
     return replaceCurrencyCodeWithSymbol(formatted, data.currency);
 }

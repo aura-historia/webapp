@@ -73,10 +73,20 @@ export function listSubdivisionCodes(country: CountryCode): readonly Subdivision
  */
 export function formatCountryName(code: CountryCode, language: string): string {
     try {
-        return (
-            new Intl.DisplayNames([language], { type: "region", fallback: "code" }).of(code) ?? code
-        );
+        return regionNames(language).of(code) ?? code;
     } catch {
         return code;
     }
+}
+
+/** Region-name formatters by language: building one is far dearer than asking it for a name. */
+const regionNameFormatters = new Map<string, Intl.DisplayNames>();
+
+function regionNames(language: string): Intl.DisplayNames {
+    let formatter = regionNameFormatters.get(language);
+    if (!formatter) {
+        formatter = new Intl.DisplayNames([language], { type: "region", fallback: "code" });
+        regionNameFormatters.set(language, formatter);
+    }
+    return formatter;
 }

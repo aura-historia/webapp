@@ -843,9 +843,14 @@ html {
             opacity: 0;
         }
     }
-    .catalogue-wall[data-still] .catalogue-wall-track,
-    .catalogue-wall:has(.catalogue-wall-card:hover) .catalogue-wall-track {
+    .catalogue-wall[data-still] .catalogue-wall-track {
         animation-play-state: paused;
+    }
+    /* Only a real pointer holds the wall: a tap leaves a lasting hover on touch screens. */
+    @media (hover: hover) {
+        .catalogue-wall:has(.catalogue-wall-card:hover) .catalogue-wall-track {
+            animation-play-state: paused;
+        }
     }
     .catalogue-wall-card {
         position: relative;
@@ -915,10 +920,6 @@ html {
         .catalogue-wall-card[data-deal] {
             animation: catalogue-wall-card-deal 0.5s cubic-bezier(0.2, 0.7, 0.2, 1)
                 var(--wall-delay, 0ms) backwards;
-        }
-        /* The phone row's drift below a whole pixel (scrollLeft holds whole pixels only). */
-        .catalogue-wall-row > div > * {
-            transform: translateX(calc(var(--row-drift, 0) * -1px));
         }
         .catalogue-wall-row[data-leaving] .catalogue-wall-card {
             animation: catalogue-wall-card-out 0.28s ease-in forwards;

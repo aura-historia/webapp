@@ -1,5 +1,5 @@
 import { Pause, Play } from "lucide-react";
-import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
+import { type CSSProperties, memo, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { HeroShowcaseListing } from "@/data/internal/landing/HeroShowcase.ts";
 import { formatCountryName } from "@/data/internal/geography/GeographicCodes.ts";
@@ -7,12 +7,20 @@ import { formatPrice } from "@/data/internal/price/Price.ts";
 import { ListingImage } from "@/features/product/catalog/components/ListingImage.tsx";
 import { ProductListingLink } from "@/features/product/catalog/components/ProductListingLink.tsx";
 import { PartnerBadge } from "@/features/provider-status/components/PartnerBadge.tsx";
+import { useMediaQuery } from "@/hooks/common/useMediaQuery.ts";
 import { observeScrollFade } from "@/lib/ui/scrollFade.ts";
 import { cn } from "@/lib/utils.ts";
 
-/** Columns of the wide wall, centred on the copy; the middle three sit behind it and stay dim. */
+/**
+ * Columns of the widest wall, centred on the copy; the middle three sit behind it and stay dim.
+ * Narrower screens drop the outer columns, as many as would sit off screen (see `useWallColumns`).
+ */
 const WALL_COLUMNS = 11;
 const DIM_COLUMNS = new Set([4, 5, 6]);
+/** Screen widths from which 7, 9 and 11 columns are needed: n columns of 178px, 18px apart. */
+const SEVEN_COLUMNS_QUERY = "(min-width: 962px)";
+const NINE_COLUMNS_QUERY = "(min-width: 1354px)";
+const ELEVEN_COLUMNS_QUERY = "(min-width: 1746px)";
 const CARDS_PER_COLUMN = 6;
 /** Seconds per loop, alternating directions, so neighbouring columns never move in step. */
 const COLUMN_DURATIONS = [118, 140, 104, 132, 112, 146, 124, 108, 136, 116, 128];
@@ -33,7 +41,11 @@ export const ROW_LEAVE_MS = 280;
 const ROW_DEAL_STAGGER_MS = 70;
 /** The phone row: a free sideways scroller, no snap points, its scrollbar hidden, its ends faded. */
 const ROW_SCROLLER_CLASS =
-    "flex scroll-fade-x gap-3 overflow-x-auto overscroll-x-contain px-(--page-gutter) py-1 [--fade-size:var(--page-gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+    "scroll-fade-x overflow-x-auto overscroll-x-contain [--fade-size:var(--page-gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+/** The cards' strip inside the scroller; the drift moves it by the fraction of a pixel. */
+const ROW_STRIP_CLASS = "flex w-max gap-3 px-(--page-gutter) py-1";
+/** The longest frame the drift takes into account, so a stall or a hidden tab never jumps it. */
+const ROW_DRIFT_MAX_FRAME_MS = 100;
 
 export type WallCardState = "idle" | "lit" | "dim";
 
@@ -55,7 +67,7 @@ type WallCardProps = {
  * assistive technology and the card is out of the tab order, so keyboard and screen-reader users
  * are not walked through dozens of moving links; the search field is their way to the same objects.
  */
-function WallCard({
+const WallCard = memo(function WallCard({
     listing,
     state,
     delay,
@@ -132,7 +144,7 @@ function WallCard({
             </span>
         </ProductListingLink>
     );
-}
+});
 
 /** The provider's name, and the Partner badge after it for partners. */
 function ProviderName({ listing }: { readonly listing: HeroShowcaseListing }) {
@@ -163,9 +175,18 @@ function cardState(answered: number, lit: boolean): WallCardState {
  * holds its cards twice, so the loop has no seam. An answer ripples out from the search field:
  * the outer columns light up, the three behind the copy dim.
  */
-export function HeroWallColumns({ listings, answered, answerKey, animate, still }: WallProps) {
+export const HeroWallColumns = memo(function HeroWallColumns({
+    listings,
+    answered,
+    answerKey,
+    animate,
+    still,
+}: WallProps) {
     const centre = (WALL_COLUMNS - 1) / 2;
     const enter = animate && answerKey !== "first";
+    const columns = useWallColumns();
+    // The columns on screen, as positions in the widest wall, so each keeps its look and pace.
+    const first = (WALL_COLUMNS - columns) / 2;
 
     return (
         <div
@@ -174,7 +195,8 @@ export function HeroWallColumns({ listings, answered, answerKey, animate, still 
             data-still={still || undefined}
             className="catalogue-wall pointer-events-none absolute inset-x-0 -top-10 -bottom-10 flex justify-center gap-[18px] overflow-hidden"
         >
-            {Array.from({ length: WALL_COLUMNS }, (_, column) => {
+            {Array.from({ length: columns }, (_, offset) => {
+                const column = first + offset;
                 const cards = Array.from(
                     { length: CARDS_PER_COLUMN },
                     (_, row) => listings[(row * WALL_COLUMNS + column * 2) % listings.length],
@@ -182,7 +204,6 @@ export function HeroWallColumns({ listings, answered, answerKey, animate, still 
                 const lit = !DIM_COLUMNS.has(column);
                 return (
                     <div
-                        // biome-ignore lint/suspicious/noArrayIndexKey: columns are fixed positions
                         key={column}
                         data-direction={column % 2 ? "down" : undefined}
                         className="catalogue-wall-track flex h-max shrink-0 flex-col gap-[18px]"
@@ -217,6 +238,17 @@ export function HeroWallColumns({ listings, answered, answerKey, animate, still 
             })}
         </div>
     );
+});
+
+/** How many columns the wall needs to reach both edges of the screen: 5, 7, 9 or 11. */
+function useWallColumns(): number {
+    const seven = useMediaQuery(SEVEN_COLUMNS_QUERY);
+    const nine = useMediaQuery(NINE_COLUMNS_QUERY);
+    const eleven = useMediaQuery(ELEVEN_COLUMNS_QUERY);
+    if (eleven) return 11;
+    if (nine) return 9;
+    if (seven) return 7;
+    return 5;
 }
 
 /** The ink pool behind the copy and search, over the wide wall. */
@@ -246,7 +278,7 @@ function listingIds(listings: readonly HeroShowcaseListing[]): string {
  * the new cards deal in from the right. The first touch, swipe or wheel on the row ends the demo
  * through `onInteract`.
  */
-export function HeroWallRow({
+export const HeroWallRow = memo(function HeroWallRow({
     listings,
     answered,
     answerKey,
@@ -267,6 +299,7 @@ export function HeroWallRow({
     }
 
     const scroller = useRef<HTMLDivElement | null>(null);
+    const strip = useRef<HTMLDivElement | null>(null);
     const fadeCleanup = useRef<(() => void) | undefined>(undefined);
     const setScroller = useCallback((node: HTMLDivElement | null) => {
         fadeCleanup.current?.();
@@ -287,28 +320,43 @@ export function HeroWallRow({
     const drifting = !still && !swapping;
     useEffect(() => {
         const row = scroller.current;
-        if (!drifting || !row) return;
+        const cards = strip.current;
+        if (!drifting || !row || !cards) return;
         // The drift moves the row's own scroll position, so a finger takes over from wherever it is.
-        // Browsers keep scrollLeft in whole pixels, so the fraction moves the cards (`--row-drift`,
-        // see styles.css) and the drift advances every frame; it is dropped when the drift stops.
+        // Browsers keep scrollLeft in whole pixels, so the strip of cards takes the fraction and the
+        // drift advances every frame. It stops at the end of the row.
+        let end = row.scrollWidth - row.clientWidth;
+        const resizes =
+            typeof ResizeObserver === "undefined"
+                ? undefined
+                : new ResizeObserver(() => {
+                      end = row.scrollWidth - row.clientWidth;
+                  });
+        resizes?.observe(row);
         let position = row.scrollLeft;
+        let whole = Math.floor(position);
         let last: number | undefined;
-        let frame = requestAnimationFrame(function step(now) {
+        let frame: number | undefined;
+        const step = (now: number) => {
+            frame = undefined;
             // Picks up where something else (the swap's return to the start) left the row.
-            if (Math.abs(row.scrollLeft - Math.floor(position)) > 2) position = row.scrollLeft;
-            const end = row.scrollWidth - row.clientWidth;
-            if (last !== undefined && position < end) {
-                position = Math.min(end, position + ((now - last) / 1000) * ROW_DRIFT_PX_PER_S);
-                const whole = Math.floor(position);
-                row.scrollLeft = whole;
-                row.style.setProperty("--row-drift", (position - whole).toFixed(3));
-            }
+            if (Math.abs(row.scrollLeft - whole) > 2) position = row.scrollLeft;
+            const elapsed = last === undefined ? 0 : Math.min(now - last, ROW_DRIFT_MAX_FRAME_MS);
             last = now;
-            frame = requestAnimationFrame(step);
-        });
+            position = Math.min(end, position + (elapsed / 1000) * ROW_DRIFT_PX_PER_S);
+            if (Math.floor(position) !== whole || row.scrollLeft !== whole) {
+                whole = Math.floor(position);
+                row.scrollLeft = whole;
+            }
+            const fraction = position - whole;
+            cards.style.transform = fraction > 0 ? `translate3d(${-fraction}px, 0, 0)` : "";
+            if (position < end) frame = requestAnimationFrame(step);
+        };
+        frame = requestAnimationFrame(step);
         return () => {
-            cancelAnimationFrame(frame);
-            row.style.removeProperty("--row-drift");
+            if (frame !== undefined) cancelAnimationFrame(frame);
+            resizes?.disconnect();
+            cards.style.transform = "";
         };
     }, [drifting]);
 
@@ -328,22 +376,24 @@ export function HeroWallRow({
                 onTouchStart={onInteract}
                 onWheel={onInteract}
             >
-                {shown.cards.map((listing, index) => (
-                    <WallCard
-                        key={`${shown.key}-${listing.productListingId}`}
-                        listing={listing}
-                        state={cardState(answered, true)}
-                        delay={animate ? index * ROW_DEAL_STAGGER_MS : 0}
-                        enter={enter}
-                        flash={animate}
-                        answerKey={shown.key}
-                        compact
-                    />
-                ))}
+                <div ref={strip} className={ROW_STRIP_CLASS}>
+                    {shown.cards.map((listing, index) => (
+                        <WallCard
+                            key={`${shown.key}-${listing.productListingId}`}
+                            listing={listing}
+                            state={cardState(answered, true)}
+                            delay={animate ? index * ROW_DEAL_STAGGER_MS : 0}
+                            enter={enter}
+                            flash={animate}
+                            answerKey={shown.key}
+                            compact
+                        />
+                    ))}
+                </div>
             </div>
         </div>
     );
-}
+});
 
 /** Holds the phone row's height while the wall loads, so nothing below moves when it arrives. */
 export function HeroWallRowSkeleton() {

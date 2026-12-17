@@ -28,7 +28,7 @@ const BACKEND_TIMEOUT_MS = 8000;
 /**
  * Bump when the selection rules change, so the edge stops serving showcases selected the old way.
  */
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v2";
 
 /** The hero's example queries in a language, from the same translations the page types them from. */
 export function heroShowcaseQueries(language: Language): string[] {

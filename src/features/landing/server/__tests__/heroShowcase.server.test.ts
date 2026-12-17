@@ -149,7 +149,7 @@ describe("loadHeroShowcase", () => {
 
     it("keys the edge copy on the site's origin by language, currency and queries only", () => {
         expect(heroShowcaseCacheKey(input, QUERIES.slice(0, 2), ORIGIN).url).toBe(
-            "https://aura-historia.com/__hero-showcase/v1/en/EUR?q=Louis+XV+commode&q=Meissen+figurine",
+            "https://aura-historia.com/__hero-showcase/v2/en/EUR?q=Louis+XV+commode&q=Meissen+figurine",
         );
     });
 });

@@ -1,5 +1,5 @@
 import { useHydrated } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useInView } from "react-intersection-observer";
 import type {
@@ -18,6 +18,14 @@ export const WIDE_IMAGES_PER_STEP = 20;
 export const NARROW_IMAGES_PER_STEP = 12;
 /** A step needs this many usable images to answer; fewer leave the previous answer standing. */
 export const MIN_STEP_IMAGES = 6;
+/** Images checked at once: few on phones, whose connection the page shares. */
+export const WIDE_IMAGE_CHECKS_AT_ONCE = 6;
+export const NARROW_IMAGE_CHECKS_AT_ONCE = 4;
+/**
+ * Once the first step has enough images, the wall waits at most this long for the rest of them,
+ * so it arrives with its full set and its cards never change places after it has appeared.
+ */
+export const FIRST_STEP_GRACE_MS = 1200;
 /** The wall shows itself before the first query is typed. */
 export const ARRIVAL_DELAY_MS = 1600;
 export const TYPING_SPEED_MS = 95;
@@ -50,6 +58,8 @@ export type HeroWallState = {
     readonly heroRef: (node?: Element | null) => void;
 };
 
+const NO_LISTINGS: readonly HeroShowcaseListing[] = [];
+
 function prefersSavingData(): boolean {
     return (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
 }
@@ -77,7 +87,13 @@ export function useHeroWall(): HeroWallState {
     const [stopped, setStopped] = useState(false);
     const [arrived, setArrived] = useState(false);
     const [answeredStep, setAnsweredStep] = useState(-1);
-    const [checkAllSteps, setCheckAllSteps] = useState(false);
+    const [checkLaterSteps, setCheckLaterSteps] = useState(false);
+    const [graceOver, setGraceOver] = useState(false);
+    // The listings on show, fixed per step once shown, so later image checks never move a card.
+    const [frozen, setFrozen] = useState<{
+        readonly step: number;
+        readonly listings: readonly HeroShowcaseListing[];
+    }>();
 
     const queries = useMemo(() => {
         const list = t("landingPage.hero.wall.queries", { returnObjects: true });
@@ -96,31 +112,50 @@ export function useHeroWall(): HeroWallState {
         return available.length > 1 ? [...available, available[0]] : available;
     }, [queries, showcase.data, perStep]);
 
-    // The first step's images first; the others once the wall is up.
+    // The first step's images first; each later step's while the one before it is on show.
     const firstUrls = useMemo(
         () => sequence[0]?.listings.map((listing) => listing.imageUrl) ?? [],
         [sequence],
     );
-    const allUrls = useMemo(
-        () => [...new Set(sequence.flatMap((step) => step.listings.map((l) => l.imageUrl)))],
-        [sequence],
+    const checkThrough = checkLaterSteps ? Math.max(answeredStep, 0) + 1 : 0;
+    const urls = useMemo(
+        () => [
+            ...new Set(
+                sequence
+                    .slice(0, checkThrough + 1)
+                    .flatMap((step) => step.listings.map((l) => l.imageUrl)),
+            ),
+        ],
+        [sequence, checkThrough],
     );
-    const checks = useVerifiedImages(checkAllSteps ? allUrls : firstUrls);
+    const checks = useVerifiedImages(
+        urls,
+        wide ? WIDE_IMAGE_CHECKS_AT_ONCE : NARROW_IMAGE_CHECKS_AT_ONCE,
+    );
     const firstOk = firstUrls.filter((url) => checks.get(url) === "ok").length;
-    const firstSettled = firstUrls.every((url) => checks.has(url));
-    const firstReady = firstOk >= Math.min(MIN_STEP_IMAGES, firstUrls.length) && firstOk > 0;
+    const firstOpen = firstUrls.filter((url) => !checks.has(url)).length;
+    const firstSettled = firstOpen === 0;
+    const firstNeeded = Math.min(MIN_STEP_IMAGES, firstUrls.length);
+    const firstReady = firstOk >= firstNeeded && firstOk > 0;
     // The later steps' images only when they will be shown: not under reduced motion or once ended.
-    if (firstReady && !checkAllSteps && !reduceMotion && !stopped) setCheckAllSteps(true);
+    if (firstReady && !checkLaterSteps && !reduceMotion && !stopped) setCheckLaterSteps(true);
 
-    // A failure counts only without data: a wall that is up stays up.
+    useEffect(() => {
+        if (!firstReady || firstSettled) return;
+        const timeout = setTimeout(() => setGraceOver(true), FIRST_STEP_GRACE_MS);
+        return () => clearTimeout(timeout);
+    }, [firstReady, firstSettled]);
+
+    // A failure counts only without data: a wall that is up stays up. The first step fails as soon
+    // as the images still open could no longer make up its minimum.
     const failed =
         (showcase.isError && !showcase.data) ||
         (showcase.isSuccess && sequence.length === 0) ||
-        (firstSettled && firstUrls.length > 0 && !firstReady);
+        (firstUrls.length > 0 && firstOk + firstOpen < firstNeeded);
     // Before hydration the wall may still come: "pending" keeps its room in the prerendered HTML.
     let status: HeroWallStatus = "pending";
     if (hydrated && (!wanted || failed)) status = "off";
-    else if (wanted && firstReady) status = "shown";
+    else if (wanted && firstReady && (firstSettled || graceOver)) status = "shown";
     const shown = status === "shown";
 
     useEffect(() => {
@@ -152,7 +187,10 @@ export function useHeroWall(): HeroWallState {
     // The latest step with enough images: a thin step leaves the previous answer standing.
     let shownStep = Math.max(answered, 0);
     while (shownStep > 0 && usable(shownStep).length < MIN_STEP_IMAGES) shownStep -= 1;
-    const listings = usable(shownStep);
+    if (shown && frozen?.step !== shownStep) {
+        setFrozen({ step: shownStep, listings: usable(shownStep) });
+    }
+    const listings = shown && frozen?.step === shownStep ? frozen.listings : NO_LISTINGS;
 
     const rested = typewriter.finished || stopped;
     let placeholder: string | undefined;
@@ -162,6 +200,10 @@ export function useHeroWall(): HeroWallState {
         placeholder =
             reduceMotion || stopped ? (examples[Math.max(answered, 0)] ?? "") : typewriter.text;
     }
+
+    const togglePause = useCallback(() => setPaused((current) => !current), []);
+    // Ending a demo that never shows changes nothing, so this needs no status check.
+    const stop = useCallback(() => setStopped(true), []);
 
     return {
         status,
@@ -175,10 +217,8 @@ export function useHeroWall(): HeroWallState {
         still: reduceMotion || paused || rested || !inView,
         showControl: shown && !reduceMotion && !rested,
         paused,
-        togglePause: () => setPaused((current) => !current),
-        stop: () => {
-            if (status !== "off") setStopped(true);
-        },
+        togglePause,
+        stop,
         heroRef,
     };
 }

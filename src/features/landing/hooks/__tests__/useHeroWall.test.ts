@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { HeroShowcaseListing } from "@/data/internal/landing/HeroShowcase.ts";
-import { useHeroWall } from "../useHeroWall.ts";
+import { FIRST_STEP_GRACE_MS, useHeroWall } from "../useHeroWall.ts";
 
 const mockUseHeroShowcase = vi.hoisted(() => vi.fn());
 const mockUseVerifiedImages = vi.hoisted(() => vi.fn());
@@ -105,6 +105,60 @@ describe("useHeroWall", () => {
 
         expect(calls[0].every((url) => url.includes("commode"))).toBe(true);
         expect(calls.at(-1)?.some((url) => url.includes("meissen"))).toBe(true);
+    });
+
+    it("checks a later step's images only while the step before it is on show", () => {
+        const { result } = renderWall();
+        const lastUrls = () => mockUseVerifiedImages.mock.calls.at(-1)?.[0] as string[];
+
+        expect(lastUrls().some((url) => url.includes("madonna"))).toBe(false);
+        advanceUntil(() => result.current.answered === 1);
+        expect(lastUrls().some((url) => url.includes("madonna"))).toBe(true);
+    });
+
+    it("gives up on the first step once its open images can no longer make up its minimum", () => {
+        // Eight images: three fit, three are refused, two are still loading; six are needed.
+        mockUseVerifiedImages.mockImplementation(
+            (urls: readonly string[]) =>
+                new Map(
+                    urls
+                        .slice(0, 6)
+                        .map((url, index) => [
+                            url,
+                            index < 3 ? ("ok" as const) : ("rejected" as const),
+                        ]),
+                ),
+        );
+        const { result } = renderWall();
+
+        expect(result.current.status).toBe("off");
+    });
+
+    it("waits briefly for the rest of the first step's images, then keeps its cards in place", () => {
+        let settled = 6;
+        mockUseVerifiedImages.mockImplementation(
+            (urls: readonly string[]) =>
+                new Map(urls.slice(0, settled).map((url) => [url, "ok" as const])),
+        );
+        const { result, rerender } = renderWall();
+
+        expect(result.current.status).toBe("pending");
+        act(() => vi.advanceTimersByTime(FIRST_STEP_GRACE_MS));
+        expect(result.current.status).toBe("shown");
+        const shownListings = result.current.listings;
+        expect(shownListings).toHaveLength(6);
+
+        // The last two images check out after the wall has appeared: no card changes place.
+        settled = 8;
+        rerender();
+        expect(result.current.listings).toBe(shownListings);
+    });
+
+    it("shows the wall at once when all of the first step's images have answered", () => {
+        const { result } = renderWall();
+
+        expect(result.current.status).toBe("shown");
+        expect(result.current.listings).toHaveLength(8);
     });
 
     it("keeps a wall that is up when a later request fails", () => {

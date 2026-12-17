@@ -4,11 +4,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { CountryCode } from "@/data/internal/geography/GeographicCodes.ts";
 import type { HeroShowcaseListing } from "@/data/internal/landing/HeroShowcase.ts";
 import {
+    HeroWallColumns,
     HeroWallRow,
     ROW_DRIFT_PX_PER_S,
     ROW_LEAVE_MS,
 } from "@/features/landing/components/hero-section/HeroWall.tsx";
-import { renderWithRouter } from "@/test/utils.tsx";
+import { renderWithRouter, stubMatchMedia } from "@/test/utils.tsx";
 
 type RowProps = Parameters<typeof HeroWallRow>[0];
 
@@ -144,6 +145,25 @@ describe("HeroWallRow", () => {
         scroller.scrollLeft = 860;
         act(() => vi.advanceTimersByTime(5000));
         expect(scroller.scrollLeft).toBe(866);
+        // At the end the drift stops asking for frames, and the cards lose their sub-pixel offset.
+        expect(vi.getTimerCount()).toBe(0);
+        expect((scroller.firstElementChild as HTMLElement).style.transform).toBe("");
+    });
+
+    it("moves the strip of cards by the fraction of a pixel the scroll position cannot hold", async () => {
+        const { scroller } = await renderRow({ still: true });
+        layOut(scroller);
+        vi.useFakeTimers({ toFake: [...TIMERS] });
+        act(() => setProps({ still: false }));
+
+        // 21 frames of 16ms: 0.336s at 20px a second, 6.72px, so 6 whole pixels and a fraction.
+        act(() => vi.advanceTimersByTime(21 * 16));
+        const strip = scroller.firstElementChild as HTMLElement;
+        expect(scroller.scrollLeft).toBe(6);
+        expect(strip.style.transform).toMatch(/^translate3d\(-0\.\d+px, 0(px)?, 0(px)?\)$/);
+
+        act(() => setProps({ still: true }));
+        expect(strip.style.transform).toBe("");
     });
 
     it("lights the first answer's cards in place, without a swap", async () => {
@@ -185,5 +205,50 @@ describe("HeroWallRow", () => {
         expect(row).not.toHaveAttribute("data-leaving");
         expect(cardTexts(scroller)[0]).toContain("meissen dealer 0");
         expect(scroller.querySelector("[data-deal]")).toBeNull();
+    });
+});
+
+describe("HeroWallColumns", () => {
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    async function columnsAt(width: number) {
+        stubMatchMedia((query) => {
+            const min = /min-width: (\d+)px/.exec(query);
+            return min ? width >= Number(min[1]) : false;
+        });
+        let container: HTMLElement | undefined;
+        await act(async () => {
+            container = renderWithRouter(
+                <HeroWallColumns
+                    listings={listings("commode")}
+                    answered={0}
+                    answerKey="first"
+                    animate={false}
+                    still
+                />,
+                { initialEntries: ["/"] },
+            ).container;
+        });
+        return (container as HTMLElement).querySelectorAll(".catalogue-wall-track");
+    }
+
+    it.each([
+        [768, 5],
+        [1024, 7],
+        [1440, 9],
+        [1920, 11],
+    ])("draws only the columns a %ipx screen shows: %i", async (width, count) => {
+        expect(await columnsAt(width)).toHaveLength(count);
+    });
+
+    it("keeps the three columns behind the copy dim at every width", async () => {
+        const columns = await columnsAt(768);
+        const dim = [...columns].map(
+            (column) => column.querySelector("[data-state]")?.getAttribute("data-state") === "dim",
+        );
+
+        expect(dim).toEqual([false, true, true, true, false]);
     });
 });

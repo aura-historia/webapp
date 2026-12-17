@@ -37,8 +37,11 @@ export const HERO_SHOWCASE_MAX_LISTINGS = 30;
 export const HERO_SHOWCASE_MAX_PER_PROVIDER = 3;
 /** A query with fewer usable listings than this is left out of the sequence. */
 export const HERO_SHOWCASE_MIN_LISTINGS = 8;
-/** Width requested from a provider CDN that resizes on request (Shopify). */
-export const PROVIDER_THUMBNAIL_WIDTH = 600;
+/**
+ * Width requested from a provider CDN that resizes on request (Shopify). Wide enough that a 16:9
+ * photo, cropped into the portrait card, keeps the `MIN_WALL_IMAGE_SIDE` its height needs.
+ */
+export const PROVIDER_THUMBNAIL_WIDTH = 900;
 
 /**
  * Asks a provider CDN that resizes on request for a smaller rendition. Only Shopify's CDN is

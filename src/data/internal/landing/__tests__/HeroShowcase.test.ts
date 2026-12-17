@@ -121,9 +121,9 @@ describe("providerThumbnailUrl", () => {
             providerThumbnailUrl(
                 new URL("https://shop.example/cdn/shop/files/commode.jpg?v=1&width=2000"),
             ),
-        ).toBe("https://shop.example/cdn/shop/files/commode.jpg?v=1&width=600");
+        ).toBe("https://shop.example/cdn/shop/files/commode.jpg?v=1&width=900");
         expect(providerThumbnailUrl(new URL("https://cdn.shopify.com/s/files/1/commode.jpg"))).toBe(
-            "https://cdn.shopify.com/s/files/1/commode.jpg?width=600",
+            "https://cdn.shopify.com/s/files/1/commode.jpg?width=900",
         );
     });
 

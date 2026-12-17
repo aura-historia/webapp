@@ -1,5 +1,5 @@
 import { ClientOnly } from "@tanstack/react-router";
-import { Fragment } from "react";
+import { Fragment, memo } from "react";
 import { useTranslation } from "react-i18next";
 import type { PublicOverview } from "@/data/internal/overview/PublicOverview.ts";
 import { usePublicOverview } from "@/features/landing/hooks/usePublicOverview.ts";
@@ -102,7 +102,7 @@ function HeroStatsContent() {
  * objects and countries, from the public overview. Figures at zero are left out. Loaded after mount only, so
  * prerendered HTML never carries stale counts.
  */
-export function HeroStats({ className }: { readonly className?: string }) {
+export const HeroStats = memo(function HeroStats({ className }: { readonly className?: string }) {
     return (
         <div className={cn("w-full sm:flex sm:justify-center", className)}>
             <ClientOnly fallback={<HeroStatsSkeleton />}>
@@ -110,4 +110,4 @@ export function HeroStats({ className }: { readonly className?: string }) {
             </ClientOnly>
         </div>
     );
-}
+});
