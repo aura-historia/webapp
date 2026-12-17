@@ -197,6 +197,21 @@ describe("HeroWallRow", () => {
         expect(dealt[1].style.getPropertyValue("--wall-delay")).toBe("70ms");
     });
 
+    it("shows new prices for the same listings, as after a currency switch", async () => {
+        const { scroller } = await renderRow();
+        const inDollars = listings("commode").map(
+            (listing): HeroShowcaseListing => ({
+                ...listing,
+                price: { amount: 120000, currency: "USD" },
+            }),
+        );
+
+        act(() => setProps({ listings: inDollars }));
+
+        expect(cardTexts(scroller)[0]).toMatch(/\$/);
+        expect(scroller.querySelector("[data-deal]")).toBeNull();
+    });
+
     it("swaps at once, without leaving or dealing, when answers do not animate", async () => {
         const { row, scroller } = await renderRow({ animate: false });
 

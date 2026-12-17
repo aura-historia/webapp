@@ -2,6 +2,8 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { HeroShowcaseListing } from "@/data/internal/landing/HeroShowcase.ts";
 import { FIRST_STEP_GRACE_MS, useHeroWall } from "../useHeroWall.ts";
+import i18n from "@/i18n/i18nForTests";
+import translationEN from "@/i18n/locales/en/translation.json";
 
 const mockUseHeroShowcase = vi.hoisted(() => vi.fn());
 const mockUseVerifiedImages = vi.hoisted(() => vi.fn());
@@ -23,6 +25,7 @@ vi.mock("@/hooks/common/useMediaQuery.ts", () => ({
 
 // The German example queries from the translations the tests load.
 const QUERIES = ["Louis XV Kommode", "Meissen Figur", "Madonna Ölgemälde"];
+const EN_QUERIES = ["Louis XV commode", "Meissen figurine", "virgin mary oil painting"];
 
 function listings(prefix: string, count = 8): HeroShowcaseListing[] {
     return Array.from({ length: count }, (_, index) => ({
@@ -71,9 +74,10 @@ describe("useHeroWall", () => {
         mockUseVerifiedImages.mockImplementation(allImagesFit);
     });
 
-    afterEach(() => {
+    afterEach(async () => {
         vi.useRealTimers();
         vi.unstubAllGlobals();
+        await i18n.changeLanguage("de");
     });
 
     it("fetches once hydrated", () => {
@@ -283,13 +287,105 @@ describe("useHeroWall", () => {
         rerender();
         act(() => vi.advanceTimersByTime(30_000));
 
+        // It rests on the first answer: lit outside the copy, dim behind it, not half lit.
         expect(result.current).toMatchObject({
             status: "shown",
-            answered: -1,
+            answered: 0,
+            answerKey: "first",
             placeholder: QUERIES[0],
             showControl: false,
             still: true,
         });
+    });
+
+    it("waits through a language switch, then starts the demo over in the new language", async () => {
+        const { result, rerender } = renderWall();
+        advanceUntil(() => result.current.answered === 1);
+
+        // The new language's listings are loading; the old ones are kept as placeholder data.
+        mockUseHeroShowcase.mockReturnValue({
+            data: SHOWCASE,
+            isError: false,
+            isSuccess: true,
+            isPlaceholderData: true,
+        });
+        // The test setup loads German only.
+        i18n.addResourceBundle("en", "translation", translationEN);
+        await act(async () => {
+            await i18n.changeLanguage("en");
+        });
+        rerender();
+        expect(result.current.status).toBe("pending");
+        expect(result.current.placeholder).toBe(EN_QUERIES[0]);
+
+        mockUseHeroShowcase.mockReturnValue({
+            data: {
+                steps: SHOWCASE.steps.map((step, index) => ({ ...step, query: EN_QUERIES[index] })),
+            },
+            isError: false,
+            isSuccess: true,
+        });
+        rerender();
+        expect(result.current).toMatchObject({ status: "shown", answered: -1 });
+
+        advanceUntil(() => result.current.answered === 0);
+        expect(result.current.placeholder).toBe(EN_QUERIES[0]);
+    });
+
+    it("shows the new prices once a currency switch has loaded them", () => {
+        const { result, rerender } = renderWall();
+        advanceUntil(() => result.current.answered === 0);
+        expect(result.current.listings[0].price.currency).toBe("EUR");
+
+        mockUseHeroShowcase.mockReturnValue({
+            data: {
+                steps: SHOWCASE.steps.map((step) => ({
+                    ...step,
+                    listings: step.listings.map((listing) => ({
+                        ...listing,
+                        price: { amount: 120000, currency: "USD" },
+                    })),
+                })),
+            },
+            isError: false,
+            isSuccess: true,
+        });
+        rerender();
+
+        expect(result.current.listings[0].price.currency).toBe("USD");
+        expect(result.current.listings.map((listing) => listing.productListingId)).toEqual(
+            SHOWCASE.steps[0].listings.map((listing) => listing.productListingId),
+        );
+    });
+
+    it("keeps a shown wall when the screen narrows, with the images already checked", () => {
+        // Wide: the first step's twelve images are checked; only the last six fit.
+        mockUseHeroShowcase.mockReturnValue({
+            data: {
+                steps: SHOWCASE.steps.map((step, index) => ({
+                    ...step,
+                    listings: listings(["commode", "meissen", "madonna"][index], 16),
+                })),
+            },
+            isError: false,
+            isSuccess: true,
+        });
+        mockUseVerifiedImages.mockImplementation(
+            (urls: readonly string[]) =>
+                new Map(
+                    urls.map((url, index) => [
+                        url,
+                        index >= 6 && index < 12 ? ("ok" as const) : ("rejected" as const),
+                    ]),
+                ),
+        );
+        const { result, rerender } = renderWall();
+        expect(result.current.status).toBe("shown");
+
+        media.wide = false;
+        rerender();
+
+        expect(result.current).toMatchObject({ status: "shown", layout: "narrow" });
     });
 
     it("holds the typing while the hero is off screen", () => {

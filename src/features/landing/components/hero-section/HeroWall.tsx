@@ -266,8 +266,13 @@ type RowProps = WallProps & {
     readonly onInteract: () => void;
 };
 
+/** What a card shows that can change: the listing, and its price (a currency switch). */
 function listingIds(listings: readonly HeroShowcaseListing[]): string {
-    return listings.map((listing) => listing.productListingId).join(" ");
+    return listings
+        .map(
+            ({ productListingId, price }) => `${productListingId}:${price.amount}${price.currency}`,
+        )
+        .join(" ");
 }
 
 /**
@@ -288,7 +293,7 @@ export const HeroWallRow = memo(function HeroWallRow({
 }: RowProps) {
     const cards = listings.slice(0, ROW_CARDS);
     const ids = listingIds(cards);
-    // The cards on show: the incoming answer's, or the outgoing ones while they leave.
+    // The last cards shown, kept so they can leave when the next answer arrives.
     const [shown, setShown] = useState({ key: answerKey, ids, cards });
     // The answer whose outgoing cards have left; its own cards then deal in.
     const [cleared, setCleared] = useState<string | undefined>(undefined);
@@ -360,7 +365,9 @@ export const HeroWallRow = memo(function HeroWallRow({
         };
     }, [drifting]);
 
-    const enter = animate && shown.key !== "first";
+    // The incoming cards as they are now (prices included); the snapshot only while it leaves.
+    const visible = swapping ? shown : { key: answerKey, cards };
+    const enter = animate && visible.key !== "first";
 
     return (
         <div
@@ -377,15 +384,15 @@ export const HeroWallRow = memo(function HeroWallRow({
                 onWheel={onInteract}
             >
                 <div ref={strip} className={ROW_STRIP_CLASS}>
-                    {shown.cards.map((listing, index) => (
+                    {visible.cards.map((listing, index) => (
                         <WallCard
-                            key={`${shown.key}-${listing.productListingId}`}
+                            key={`${visible.key}-${listing.productListingId}`}
                             listing={listing}
                             state={cardState(answered, true)}
                             delay={animate ? index * ROW_DEAL_STAGGER_MS : 0}
                             enter={enter}
                             flash={animate}
-                            answerKey={shown.key}
+                            answerKey={visible.key}
                             compact
                         />
                     ))}

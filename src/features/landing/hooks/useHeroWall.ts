@@ -90,8 +90,10 @@ export function useHeroWall(): HeroWallState {
     const [checkLaterSteps, setCheckLaterSteps] = useState(false);
     const [graceOver, setGraceOver] = useState(false);
     // The listings on show, fixed per step once shown, so later image checks never move a card.
+    // Keyed by the step's data, so new prices (a currency switch) or a new language replace them.
     const [frozen, setFrozen] = useState<{
         readonly step: number;
+        readonly source: HeroShowcaseStep;
         readonly listings: readonly HeroShowcaseListing[];
     }>();
 
@@ -99,23 +101,36 @@ export function useHeroWall(): HeroWallState {
         const list = t("landingPage.hero.wall.queries", { returnObjects: true });
         return Array.isArray(list) ? list.filter(isString).slice(0, 3) : [];
     }, [t]);
+    // A new language brings new queries: the demo starts over in it (a pause or an end stays).
+    const queriesKey = queries.join("\n");
+    const [playedQueries, setPlayedQueries] = useState(queriesKey);
+    if (playedQueries !== queriesKey) {
+        setPlayedQueries(queriesKey);
+        setArrived(false);
+        setAnsweredStep(-1);
+        setCheckLaterSteps(false);
+        setGraceOver(false);
+        setFrozen(undefined);
+    }
     const wanted = hydrated && queries.length > 0 && !prefersSavingData();
     const showcase = useHeroShowcase(wanted);
 
+    // Each step's candidates: as many as the wide wall checks, whatever the layout, so a wall that
+    // narrows keeps every image already checked. The layout decides how many are checked.
     const perStep = wide ? WIDE_IMAGES_PER_STEP : NARROW_IMAGES_PER_STEP;
     const sequence = useMemo((): HeroShowcaseStep[] => {
         const available = queries.flatMap((query) => {
             const step = showcase.data?.steps.find((candidate) => candidate.query === query);
-            return step ? [{ query, listings: step.listings.slice(0, perStep) }] : [];
+            return step ? [{ query, listings: step.listings.slice(0, WIDE_IMAGES_PER_STEP) }] : [];
         });
         if (available.length === 0) return [];
         return available.length > 1 ? [...available, available[0]] : available;
-    }, [queries, showcase.data, perStep]);
+    }, [queries, showcase.data]);
 
     // The first step's images first; each later step's while the one before it is on show.
     const firstUrls = useMemo(
-        () => sequence[0]?.listings.map((listing) => listing.imageUrl) ?? [],
-        [sequence],
+        () => sequence[0]?.listings.slice(0, perStep).map((listing) => listing.imageUrl) ?? [],
+        [sequence, perStep],
     );
     const checkThrough = checkLaterSteps ? Math.max(answeredStep, 0) + 1 : 0;
     const urls = useMemo(
@@ -123,16 +138,19 @@ export function useHeroWall(): HeroWallState {
             ...new Set(
                 sequence
                     .slice(0, checkThrough + 1)
-                    .flatMap((step) => step.listings.map((l) => l.imageUrl)),
+                    .flatMap((step) => step.listings.slice(0, perStep).map((l) => l.imageUrl)),
             ),
         ],
-        [sequence, checkThrough],
+        [sequence, checkThrough, perStep],
     );
     const checks = useVerifiedImages(
         urls,
         wide ? WIDE_IMAGE_CHECKS_AT_ONCE : NARROW_IMAGE_CHECKS_AT_ONCE,
     );
-    const firstOk = firstUrls.filter((url) => checks.get(url) === "ok").length;
+    // Every fitting image counts, also one checked while the wall was wide.
+    const firstOk = (sequence[0]?.listings ?? []).filter(
+        (listing) => checks.get(listing.imageUrl) === "ok",
+    ).length;
     const firstOpen = firstUrls.filter((url) => !checks.has(url)).length;
     const firstSettled = firstOpen === 0;
     const firstNeeded = Math.min(MIN_STEP_IMAGES, firstUrls.length);
@@ -150,7 +168,8 @@ export function useHeroWall(): HeroWallState {
     // as the images still open could no longer make up its minimum.
     const failed =
         (showcase.isError && !showcase.data) ||
-        (showcase.isSuccess && sequence.length === 0) ||
+        // Data kept from the previous language (a placeholder) has none of the new queries: wait.
+        (showcase.isSuccess && !showcase.isPlaceholderData && sequence.length === 0) ||
         (firstUrls.length > 0 && firstOk + firstOpen < firstNeeded);
     // Before hydration the wall may still come: "pending" keeps its room in the prerendered HTML.
     let status: HeroWallStatus = "pending";
@@ -172,6 +191,7 @@ export function useHeroWall(): HeroWallState {
         delayBetweenExamples: ANSWER_HOLD_MS,
         enabled: shown && arrived && !paused && !stopped && inView,
         holdWhileDisabled: true,
+        resetKey: queriesKey,
     });
 
     // A step is answered once its query is fully typed; the answer stands while the next is typed.
@@ -181,16 +201,19 @@ export function useHeroWall(): HeroWallState {
             : -1;
     if (completedStep > answeredStep) setAnsweredStep(completedStep);
 
-    const answered = shown && reduceMotion ? 0 : answeredStep;
+    // Under reduced motion, or once the demo ended before its first answer, the wall rests on it.
+    const answered = shown && (reduceMotion || (stopped && answeredStep < 0)) ? 0 : answeredStep;
     const usable = (step: number) =>
         (sequence[step]?.listings ?? []).filter((l) => checks.get(l.imageUrl) === "ok");
     // The latest step with enough images: a thin step leaves the previous answer standing.
     let shownStep = Math.max(answered, 0);
     while (shownStep > 0 && usable(shownStep).length < MIN_STEP_IMAGES) shownStep -= 1;
-    if (shown && frozen?.step !== shownStep) {
-        setFrozen({ step: shownStep, listings: usable(shownStep) });
+    const source = sequence[shownStep];
+    const current = frozen?.step === shownStep && frozen.source === source;
+    if (shown && source && !current) {
+        setFrozen({ step: shownStep, source, listings: usable(shownStep) });
     }
-    const listings = shown && frozen?.step === shownStep ? frozen.listings : NO_LISTINGS;
+    const listings = shown && current ? frozen.listings : NO_LISTINGS;
 
     const rested = typewriter.finished || stopped;
     let placeholder: string | undefined;

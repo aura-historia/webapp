@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+    HERO_SHOWCASE_DEGRADED_TTL_SECONDS,
+    HERO_SHOWCASE_EDGE_CACHE_TTL_SECONDS,
     HERO_SHOWCASE_SEARCH_SIZE,
+    heroShowcaseCoverageKey,
     heroShowcaseCacheKey,
     heroShowcaseQueries,
     loadHeroShowcase,
@@ -51,6 +54,13 @@ function fakeCache() {
 describe("loadHeroShowcase", () => {
     let cache: ReturnType<typeof fakeCache>;
 
+    /** How long the edge keeps the showcase stored for this input, in seconds. */
+    function storedFor(currency: "EUR" | "USD" = "EUR"): number | undefined {
+        const url = heroShowcaseCacheKey({ ...input, currency }, QUERIES, ORIGIN).url;
+        const control = cache.store.get(url)?.headers.get("Cache-Control");
+        return control ? Number(/max-age=(\d+)/.exec(control)?.[1]) : undefined;
+    }
+
     beforeEach(() => {
         mockSearch.mockReset();
         mockCoverage.mockReset();
@@ -99,19 +109,30 @@ describe("loadHeroShowcase", () => {
         );
     });
 
-    it("leaves out a query that fails or finds too few usable listings", async () => {
+    it("leaves out a query that fails, and keeps the rest at the edge for a minute only", async () => {
         mockSearch.mockImplementation(async ({ query }) => {
             if (query.productQuery[0] === "Louis XV commode") throw new Error("unavailable");
-            return { data: { items: items(5, query.productQuery[0].split(" ")[0]) } };
+            return { data: { items: items(10, query.productQuery[0].split(" ")[0]) } };
         });
 
         const showcase = await loadHeroShowcase(input, ORIGIN);
 
-        expect(showcase.steps).toEqual([]);
-        expect(cache.put).not.toHaveBeenCalled();
+        expect(showcase.steps.map((step) => step.query)).toEqual(QUERIES.slice(1));
+        expect(storedFor()).toBe(HERO_SHOWCASE_DEGRADED_TTL_SECONDS);
     });
 
-    it("keeps a complete showcase at the edge and serves it from there", async () => {
+    it("keeps an empty showcase for a minute only, though every search answered", async () => {
+        mockSearch.mockImplementation(async ({ query }) => ({
+            data: { items: items(5, query.productQuery[0].split(" ")[0]) },
+        }));
+
+        const showcase = await loadHeroShowcase(input, ORIGIN);
+
+        expect(showcase.steps).toEqual([]);
+        expect(storedFor()).toBe(HERO_SHOWCASE_DEGRADED_TTL_SECONDS);
+    });
+
+    it("keeps a complete showcase at the edge for an hour and serves it from there", async () => {
         mockSearch.mockImplementation(async ({ query }) => ({
             data: { items: items(10, query.productQuery[0].split(" ")[0]) },
         }));
@@ -120,12 +141,28 @@ describe("loadHeroShowcase", () => {
         mockSearch.mockClear();
         const second = await loadHeroShowcase(input, ORIGIN);
 
-        expect(cache.put).toHaveBeenCalledTimes(1);
+        expect(storedFor()).toBe(HERO_SHOWCASE_EDGE_CACHE_TTL_SECONDS);
         expect(second.steps).toEqual(first.steps);
         expect(mockSearch).not.toHaveBeenCalled();
     });
 
-    it("runs without countries, and does not cache, when the coverage cannot be read", async () => {
+    it("reads the coverage anonymously, once for every language and currency", async () => {
+        mockSearch.mockImplementation(async ({ query }) => ({
+            data: { items: items(10, query.productQuery[0].split(" ")[0]) },
+        }));
+
+        await loadHeroShowcase(input, ORIGIN);
+        await loadHeroShowcase({ ...input, currency: "USD" }, ORIGIN);
+
+        expect(mockCoverage).toHaveBeenCalledTimes(1);
+        expect(mockCoverage).toHaveBeenCalledWith(expect.objectContaining({ security: [] }));
+        expect(cache.store.has(heroShowcaseCoverageKey(ORIGIN).url)).toBe(true);
+        expect(mockSearch.mock.calls.at(-1)?.[0].query.geography).toEqual({
+            countries: ["FR", "DE"],
+        });
+    });
+
+    it("runs without countries, kept for a minute, when the coverage cannot be read", async () => {
         mockCoverage.mockRejectedValue(new Error("unavailable"));
         mockSearch.mockImplementation(async ({ query }) => ({
             data: { items: items(10, query.productQuery[0].split(" ")[0]) },
@@ -135,7 +172,8 @@ describe("loadHeroShowcase", () => {
 
         expect(showcase.steps).toHaveLength(3);
         expect(mockSearch.mock.calls[0][0].query).not.toHaveProperty("geography");
-        expect(cache.put).not.toHaveBeenCalled();
+        expect(storedFor()).toBe(HERO_SHOWCASE_DEGRADED_TTL_SECONDS);
+        expect(cache.store.has(heroShowcaseCoverageKey(ORIGIN).url)).toBe(false);
     });
 
     it("runs only the example queries of the language, from the server's own translations", () => {

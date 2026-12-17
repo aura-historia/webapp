@@ -68,6 +68,21 @@ describe("useTypewriter", () => {
         expect(result.current.text).toBe("ab");
     });
 
+    it("clears a held text once the list of examples is empty", () => {
+        const { result, rerender } = renderHook(
+            ({ enabled, examples }) =>
+                useTypewriter({ examples, typingSpeed: 10, enabled, holdWhileDisabled: true }),
+            { initialProps: { enabled: true, examples: EXAMPLES } },
+        );
+
+        act(() => vi.advanceTimersByTime(10));
+        expect(result.current.text).toBe("a");
+
+        rerender({ enabled: false, examples: [] });
+        act(() => vi.advanceTimersByTime(10));
+        expect(result.current.text).toBe("");
+    });
+
     it("clears the text while disabled unless asked to hold it", () => {
         const { result, rerender } = renderHook(
             ({ enabled }) => useTypewriter({ examples: EXAMPLES, typingSpeed: 10, enabled }),

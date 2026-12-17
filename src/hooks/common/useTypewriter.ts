@@ -73,7 +73,7 @@ export function useTypewriter({
         if (finished) return;
         if (!active) {
             // A pause holds the text; reduced motion and an empty list still clear it.
-            const holding = holdWhileDisabled && !enabled && !reduceMotion;
+            const holding = holdWhileDisabled && !enabled && !reduceMotion && examples.length > 0;
             if (!startTyped && !holding) {
                 setCurrentText("");
             }

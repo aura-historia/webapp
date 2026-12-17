@@ -5,7 +5,7 @@ Public landing pages may be prerendered, with these exceptions.
 ## Hero Catalogue Wall
 
 - Keep the catalogue wall client-only. Its listings change hourly, so no listing, image or price goes into prerendered or build-time HTML. The prerendered hero is the copy and the search on the grain and hairline grid.
-- Load the showcase (`getHeroShowcase`) after hydration, never in a route loader. The server function fetches listing data only and keeps it at the edge for an hour per language, currency and query list; images load from the provider in the browser.
+- Load the showcase (`getHeroShowcase`) after hydration, never in a route loader. The server function fetches listing data only and keeps it at the edge per language, currency and query list (an hour when complete, a minute when a step or the countries are missing); images load from the provider in the browser.
 - Reserve the wall's room in the prerendered HTML: from 768px the hero keeps the same bottom padding with or without the wall, which is positioned behind the copy; on phones a skeleton holds the row's and the control's height until the row arrives. Only Save-Data or a failed load collapses the phone row, as a failed read collapses the stat line.
 - Keep only titles in the page language (`selectHeroShowcaseListings`), so a listing whose translation is still pending never shows an original-language title.
 
