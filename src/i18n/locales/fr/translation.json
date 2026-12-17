@@ -3070,10 +3070,7 @@
         "rejected": "Refusée",
         "withdrawn": "Retirée"
       },
-      "label": "Demandes",
-      "awaitingReview_one": "<strong>{{value}}</strong> en attente d’examen",
-      "awaitingReview_other": "<strong>{{value}}</strong> en attente d’examen",
-      "review": "Examiner"
+      "label": "Demandes"
     },
     "listingSources": {
       "title": "Sources d’annonces"
@@ -3132,10 +3129,7 @@
       "byState": "Par statut",
       "states": {
         "submitted": "Reçu"
-      },
-      "submitted_one": "<strong>{{value}}</strong> reçu",
-      "submitted_other": "<strong>{{value}}</strong> reçus",
-      "review": "Examiner"
+      }
     },
     "savedSearches": {
       "title": "Recherches enregistrées"
@@ -3160,6 +3154,19 @@
         "activeProductListings": "Annonces de produits actives",
         "productListingsCreated": "Annonces de produits créées"
       }
+    },
+    "attention": {
+      "title": "À traiter",
+      "awaitingReview_one": "en attente d’examen",
+      "awaitingReview_other": "en attente d’examen",
+      "submitted_one": "{{value}} soumise",
+      "submitted_other": "{{value}} soumises",
+      "inReview": "{{value}} en cours d’examen",
+      "total": "{{value}} au total",
+      "reviewApplications": "Examiner les demandes",
+      "openApplications": "Ouvrir les demandes",
+      "reviewNotices": "Examiner les signalements",
+      "openNotices": "Ouvrir les signalements"
     }
   },
   "adminNavigation": {

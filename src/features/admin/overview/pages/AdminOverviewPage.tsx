@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import {
     ADMIN_APPLICATION_STATE_KEYS,
     ADMIN_CONTENT_NOTICE_STATE_KEYS,
@@ -11,6 +11,8 @@ import {
     type AdminApplicationStateKey,
     type AdminOverview,
     type AdminOverviewBreakdown,
+    applicationsAwaitingReview,
+    noticesAwaitingReview,
 } from "@/data/internal/admin/AdminOverview.ts";
 import type { AdminSectionRoute } from "@/features/admin/common/components/AdminNav.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
@@ -23,9 +25,13 @@ import {
 import { ADMIN_TILE_FIGURE_CLASS } from "@/features/admin/common/components/AdminStatisticsFigures.tsx";
 import { cn } from "@/lib/utils.ts";
 import { useAdminOverview } from "../api/useAdminOverview.ts";
+import {
+    AdminOverviewAttention,
+    AdminOverviewAttentionSkeleton,
+} from "../components/AdminOverviewAttention.tsx";
 import { AdminOverviewTrends } from "../components/AdminOverviewTrends.tsx";
 import { AdminServiceStatusPanel } from "../components/AdminServiceStatusPanel.tsx";
-import { Button, buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { PAGE_TITLE_CLASS } from "@/components/common/PageHeader.tsx";
@@ -271,11 +277,10 @@ function OverviewContent({
     const formatter = new Intl.NumberFormat(language);
     const format: Format = (value) => formatter.format(value);
     const { users, partnershipApplications, parties, partnerships, listingSources } = overview;
-    const { contentNotices } = overview;
     const { productListings } = overview;
     const applicationStates = partnershipApplications.byState;
-    // Submitted and in-review are distinct states, so their sum is exact.
-    const awaitingReview = applicationStates.submitted + applicationStates.inReview;
+    const awaitingApplications = applicationsAwaitingReview(overview);
+    const awaitingNotices = noticesAwaitingReview(overview);
     const counted = (key: string, value: number) => t(key, { count: value, value: format(value) });
 
     const totals: Total[] = [
@@ -308,8 +313,8 @@ function OverviewContent({
             id: "applications",
             label: t("adminOverview.applications.label"),
             value: partnershipApplications.total,
-            detail: counted("adminOverview.totals.awaitingReview", awaitingReview),
-            flag: awaitingReview > 0,
+            detail: counted("adminOverview.totals.awaitingReview", awaitingApplications),
+            flag: awaitingApplications > 0,
             to: "/$lng/admin/partnership-applications",
         },
         {
@@ -344,12 +349,9 @@ function OverviewContent({
         {
             id: "content-notices",
             label: t("adminOverview.contentNotices.title"),
-            value: contentNotices.total,
-            detail: counted(
-                "adminOverview.totals.noticesSubmitted",
-                contentNotices.byState.submitted,
-            ),
-            flag: contentNotices.byState.submitted > 0,
+            value: overview.contentNotices.total,
+            detail: counted("adminOverview.totals.noticesSubmitted", awaitingNotices),
+            flag: awaitingNotices > 0,
             to: "/$lng/admin/content-notices",
         },
     ];
@@ -401,48 +403,15 @@ function OverviewContent({
                         </Panel>
 
                         <Panel id="content-notices" title={t("adminOverview.contentNotices.title")}>
-                            {contentNotices.byState.submitted > 0 && (
-                                <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
-                                    <p className="flex items-center gap-2.5 text-body-sm">
-                                        <StatusDot tone="hollow" />
-                                        <span>
-                                            <Trans
-                                                i18nKey="adminOverview.contentNotices.submitted"
-                                                count={contentNotices.byState.submitted}
-                                                values={{
-                                                    value: format(contentNotices.byState.submitted),
-                                                }}
-                                                components={{
-                                                    strong: (
-                                                        <strong className="font-semibold tabular-nums" />
-                                                    ),
-                                                }}
-                                            />
-                                        </span>
-                                    </p>
-                                    <Link
-                                        to="/$lng/admin/content-notices"
-                                        params={{ lng: language }}
-                                        className={cn(
-                                            buttonVariants({ variant: "primary", size: "sm" }),
-                                            "h-9 px-3.5",
-                                        )}
-                                    >
-                                        <span className="text-box-cap">
-                                            {t("adminOverview.contentNotices.review")}
-                                        </span>
-                                    </Link>
-                                </div>
-                            )}
                             <CountGroup
                                 title={t("adminOverview.contentNotices.byState")}
                                 rows={rowsFor(
-                                    contentNotices.byState,
+                                    overview.contentNotices.byState,
                                     ADMIN_CONTENT_NOTICE_STATE_KEYS,
                                     (key) => t(`adminOverview.contentNotices.states.${key}`),
                                     () => "hollow",
                                 )}
-                                base={contentNotices.total}
+                                base={overview.contentNotices.total}
                                 format={format}
                             />
                         </Panel>
@@ -451,37 +420,6 @@ function OverviewContent({
                     {/* Applications take the second column. */}
                     <div className="flex min-w-0 flex-col gap-5">
                         <Panel id="applications" title={t("adminOverview.applications.label")}>
-                            {awaitingReview > 0 && (
-                                <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-surface-sunken px-4 py-3.5">
-                                    <p className="flex items-center gap-2.5 text-body-sm">
-                                        <StatusDot tone="brass" />
-                                        <span>
-                                            <Trans
-                                                i18nKey="adminOverview.applications.awaitingReview"
-                                                count={awaitingReview}
-                                                values={{ value: format(awaitingReview) }}
-                                                components={{
-                                                    strong: (
-                                                        <strong className="font-semibold tabular-nums" />
-                                                    ),
-                                                }}
-                                            />
-                                        </span>
-                                    </p>
-                                    <Link
-                                        to="/$lng/admin/partnership-applications"
-                                        params={{ lng: language }}
-                                        className={cn(
-                                            buttonVariants({ variant: "primary", size: "sm" }),
-                                            "h-9 px-3.5",
-                                        )}
-                                    >
-                                        <span className="text-box-cap">
-                                            {t("adminOverview.applications.review")}
-                                        </span>
-                                    </Link>
-                                </div>
-                            )}
                             <CountGroup
                                 title={t("adminOverview.applications.byState")}
                                 rows={rowsFor(
@@ -572,6 +510,7 @@ export function AdminOverviewPage({ language }: { readonly language: string }) {
     const { t } = useTranslation();
     const overviewQuery = useAdminOverview();
     const stale = Boolean(overviewQuery.data && overviewQuery.error);
+    const loading = !overviewQuery.data && !overviewQuery.error;
 
     let content: ReactNode;
     if (overviewQuery.data) {
@@ -603,6 +542,11 @@ export function AdminOverviewPage({ language }: { readonly language: string }) {
                     </p>
                 )}
             </div>
+            {/* The queues that wait for a decision come first; nothing is shown when the counts are unknown. */}
+            {overviewQuery.data && (
+                <AdminOverviewAttention overview={overviewQuery.data} language={language} />
+            )}
+            {loading && <AdminOverviewAttentionSkeleton />}
             {/* Independent of the counters, so it stays visible when the overview cannot load. */}
             <AdminServiceStatusPanel language={language} />
             {content}
