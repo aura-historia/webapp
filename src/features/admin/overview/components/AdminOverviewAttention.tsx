@@ -78,7 +78,7 @@ function QueueCard({ queue, language }: { readonly queue: Queue; readonly langua
                 </span>
             </p>
             <p className="text-body-sm text-ink-secondary">{queue.detail}</p>
-            <div className="mt-auto flex flex-col items-stretch pt-1 sm:items-start">
+            <div className="mt-auto flex flex-col items-start pt-1">
                 {waiting ? (
                     <Button asChild className="group w-full sm:w-auto">
                         <Link to={queue.to} params={{ lng: language }}>

@@ -401,10 +401,10 @@ Boards "Admin · Directory — Content notices", "Admin · Content notice — re
   notices that are awaiting review (the submitted ones) on a brass-ringed card with a Review link,
   or on a quiet card with an Open link while none are submitted; then as the last Totals tile (every
   notice, with the open count as its detail and a brass ring while any are open; it links here); and
-  in a panel under Applications, as the Submitted row without a link. "Needs attention" is left out
-  while neither a notice nor an application awaits review, and an application awaits review while it
-  is submitted or in review. The `approved` and `rejected` counts and unknown future state keys are
-  not shown.
+  in the Content notices panel of the Breakdown, as the Submitted row without a link. "Needs
+  attention" is left out while neither a notice nor an application awaits review, and an application
+  awaits review while it is submitted or in review. The `approved` and `rejected` counts and unknown
+  future state keys are not shown.
 
 ## Other workflows
 

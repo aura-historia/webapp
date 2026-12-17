@@ -111,7 +111,7 @@ describe("awaiting review", () => {
         expect(applicationsAwaitingReview(overviewWith({}, 0))).toBe(0);
     });
 
-    it("counts the submitted content notices, and none that were approved or rejected", () => {
+    it("counts the submitted content notices, the only state the overview keeps", () => {
         expect(noticesAwaitingReview(overviewWith({}, 7))).toBe(7);
         expect(noticesAwaitingReview(overviewWith({}, 0))).toBe(0);
     });
