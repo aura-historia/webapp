@@ -18,6 +18,10 @@ import {
     useDeleteAdminListingSource,
 } from "../api/useAdminListingSources.ts";
 import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
+import {
+    AdminListingSourceLifecycleAction,
+    AdminListingSourceLifecycleSection,
+} from "./AdminListingSourceLifecycle.tsx";
 import { AdminSourceLocationDefaultSection } from "./AdminSourceLocationDefaultSection.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -28,8 +32,9 @@ const LINK_CLASS = cn(
 );
 
 /**
- * A listing source's record dialog (board "Admin · Listing source"): type, name and operator, the
- * facts, delete and edit, then its default location.
+ * A listing source's record dialog (boards "Admin · Listing source" and "Admin · Listing sources &
+ * product listings — removals"): type, name and operator, the facts, its withdrawal, delete,
+ * withdraw or reinstate and edit, then its default location.
  */
 export function AdminListingSourceDetailDialog({
     listingSourceId: requestedListingSourceId,
@@ -111,6 +116,7 @@ export function AdminListingSourceDetailDialog({
                 <AdminFacts
                     facts={listingSourceFacts(source, referralConfiguration, t, i18n.language)}
                 />
+                <AdminListingSourceLifecycleSection source={source} />
                 {confirmDelete ? (
                     <AdminInlineConfirm
                         message={t("adminListingSources.detail.confirmDelete")}
@@ -143,12 +149,15 @@ export function AdminListingSourceDetailDialog({
                         >
                             {t("adminListingSources.actions.delete")}
                         </Button>
-                        <Button
-                            onClick={() => onEdit(source, referralConfiguration)}
-                            variant="primary"
-                        >
-                            {t("adminListingSources.actions.edit")}
-                        </Button>
+                        <div className="flex flex-wrap gap-2.5">
+                            <AdminListingSourceLifecycleAction source={source} />
+                            <Button
+                                onClick={() => onEdit(source, referralConfiguration)}
+                                variant="primary"
+                            >
+                                {t("adminListingSources.actions.edit")}
+                            </Button>
+                        </div>
                     </div>
                 )}
                 <AdminSourceLocationDefaultSection source={source} />

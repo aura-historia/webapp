@@ -33,6 +33,7 @@ const BACKEND_SCOPES = [
     "partnerships:write",
     "admin-overview:read",
     "content-notices:read",
+    "content-notices:write",
     "users:read",
     "users:write",
     "access-tokens:read",

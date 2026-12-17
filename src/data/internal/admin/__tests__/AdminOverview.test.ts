@@ -37,7 +37,9 @@ describe("mapToAdminOverview", () => {
                 total: 9,
                 byState: {
                     submitted: 7,
-                    decided: 2,
+                    approved: 1,
+                    rejected: 1,
+                    appealed: 2,
                 } as AdminOverviewData["contentNotices"]["byState"],
             },
         });

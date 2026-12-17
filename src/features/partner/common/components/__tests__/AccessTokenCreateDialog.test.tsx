@@ -368,7 +368,8 @@ describe("AccessTokenCreateDialog", () => {
         expect(screen.getByLabelText("Auktionen lesen")).toBeChecked();
         expect(screen.getByLabelText("Admin-Übersicht lesen")).toBeChecked();
         expect(screen.getByLabelText("Meldungen lesen")).toBeChecked();
-        expect(screen.getByText("8 von 24 ausgewählt")).toBeInTheDocument();
+        expect(screen.getByLabelText("Meldungen entscheiden")).toBeChecked();
+        expect(screen.getByText("9 von 25 ausgewählt")).toBeInTheDocument();
     });
 
     it("keeps the prefilled scope when more are selected", async () => {

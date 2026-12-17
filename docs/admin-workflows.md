@@ -186,10 +186,23 @@ Routes: `/$lng/admin/product-listings` (directory) and `/$lng/admin/product-list
 - Canonical image URLs are privileged and carry no assessment in this contract. They are listed as
   URLs; each preview loads only on an explicit request for the URL entered at that moment, with
   `no-referrer`. Editing that URL hides the preview, and nothing renders automatically.
+- Takedown (#1518, board "Admin · Listing sources & product listings — removals"):
+  `takeDownAdminProductListing` and `liftAdminProductListingTakedown` (`POST` with
+  `expectedVersion`), each behind a confirmation with the captured version. A taken-down listing
+  (`takedown` on the admin read) shows a "Taken down" tag in the eyebrow and an oxblood-ringed
+  panel with the reason (an admin, or a content notice with a link to it), the time, the deciding
+  admin's user ID and a note that nothing brings it back until the takedown is lifted; its header
+  offers only Lift takedown, because a restore would be refused (`409
+  PRODUCT_LISTING_TAKEN_DOWN`). Other listings offer Take down beside Withdraw or Restore.
+  `PRODUCT_LISTING_TAKEN_DOWN` and `LISTING_SOURCE_WITHDRAWN` (lift or restore while the source is
+  withdrawn) have their own messages and refetch like a version conflict. Lifting restores the
+  listing as active with unknown availability. A takedown or lift also refreshes the content
+  notice queries, whose records show whether a removal is in force. The directory's summaries
+  carry no takedown, so only the record shows it.
 - A success confirms the authoritative commit only. Public search, listing pages, notifications
   and caches converge asynchronously, and later accepted ingestion can overwrite edits or restore a
-  withdrawal. The UI says so and never presents these actions as permanent overrides or
-  takedowns. Creation, bulk actions and permanent purge are not part of this workflow.
+  withdrawal, but never a takedown. The UI says so. Creation, bulk actions and permanent purge are
+  not part of this workflow.
 - Errors use fixed copy chosen by status and stable error code; problem details are never shown.
   `401`/`403`, `404` and invalid IDs hide previously loaded content.
 
@@ -302,34 +315,92 @@ Route: `/$lng/admin/listing-sources` (the source detail dialog, below the source
   source-default read. The copy states that search results and listing geography converge
   asynchronously and that retirement or relocation never moves the default automatically.
 
+## Listing-source withdrawal
+
+Route: `/$lng/admin/listing-sources` (the source's record dialog), #1518, board "Admin · Listing
+sources & product listings — removals".
+
+- `adminWithdrawListingSource` hides a source and all of its listings and stops every ingestion
+  path; `adminReinstateListingSource` lists it again and restores, in the background, the
+  listings its withdrawal withdrew (taken-down listings stay down). Both send the detail's
+  `version` as `expectedVersion` and answer `CHANGED` or `UNCHANGED`, which the toast tells apart.
+- The directory has a Lifecycle quick pill (`lifecycle=ACTIVE|WITHDRAWN` in the URL, a removable
+  chip; none means every source), and a withdrawn source's row carries a "Withdrawn" tag after
+  its name. Active rows carry no mark.
+- The record dialog shows, while the source is withdrawn, a panel with the reason (an admin, or a
+  content notice with a link to its record), the time, the deciding admin's user ID and the
+  listing job (`WITHDRAW_LISTINGS` or `RESTORE_LISTINGS`: scheduled, `processed` of `total`, or
+  completed with the changed count and time; failed batches in a row are named). After a
+  reinstatement only the restore job remains. Withdraw (oxblood outline) or Reinstate (outline)
+  sits beside Edit, each behind a confirmation with the captured version.
+- A `409` reloads the source and asks to check it before trying again; no response, `408`, `429` or a `5xx`
+  says the outcome is unknown and reloads too. Nothing is retried automatically. Every outcome
+  refreshes the source lists, the overview, the product listing and content notice queries.
+
 ## Content notice review
 
-Route: `/$lng/admin/content-notices` (#1357), in the nav's Moderation group. Read-only: the API has
-no decision states or actions yet, so every notice is `SUBMITTED` and nothing can be decided here.
+Route: `/$lng/admin/content-notices` (#1357, decisions #1518), in the nav's Moderation group.
+Boards "Admin · Directory — Content notices", "Admin · Content notice — record dialog" and "Admin
+· Content notices — decide".
 
 - `src/data/internal/content-notice/AdminContentNotice.ts` maps `adminSearchContentNotices` and
-  `adminGetContentNotice` (scope `content-notices:read`). A state the client does not know maps to
-  `UNKNOWN` (dashed "Not reported" mark); blank names and e-mails count as missing.
-- Each API filter takes one value, so the page has two quick single-choice pills (reason, notifier
-  role) and a panel with target type, listing source ID (`sourceId` in the URL; it also matches the
-  source's listings), product listing ID and a received range (inclusive UTC days). Sort is newest
-  first (the API default) or oldest first (`order=asc`, sent as `sort=created&order=asc`). The API
-  returns no total, so the result line counts the loaded notices only. A `400` shows "This filter was
-  not accepted" with Reset filters.
+  `adminGetContentNotice` (scope `content-notices:read`) and builds `adminDecideContentNotice`
+  (scope `content-notices:write`). States are `SUBMITTED` (shown as "Open"), `APPROVED` and
+  `REJECTED`; a state the client does not know maps to `UNKNOWN` (dashed "Not reported" mark).
+  Blank names and e-mails count as missing.
+- The list opens on open notices: the State quick pill offers Open (no URL parameter, the
+  default), Approved, Rejected and All states (`state=APPROVED|REJECTED|ALL`; `ALL` sends no
+  filter, `state=SUBMITTED` is dropped from the URL). Any other state shows a removable chip that
+  returns to Open. Every row has a State column (on phones beside the reason tag). Each API filter
+  takes one value, so the page also has two quick single-choice pills (reason, notifier role) and
+  a panel with target type, listing source ID (`sourceId` in the URL; it also matches the source's
+  listings), product listing ID and a received range (inclusive UTC days). Sort is newest first
+  (the API default) or oldest first (`order=asc`, sent as `sort=created&order=asc`). The API
+  returns no total, so the result line counts the loaded notices only. A `400` shows "This filter
+  was not accepted" with Reset filters.
 - The open record dialog is the `notice` search param. It shows the target as it was at submission
   (`targetSnapshot`) beside the target now (`currentTarget`: active, withdrawn or gone listing; gone
-  source; ingestion methods; a changed partner status with a brass mark), the notice (role, reason,
-  explanation with its line breaks, further URLs, good faith) and the notifier (name, e-mail,
-  correspondence language, receipt status). Notifier URLs are never fetched and become links only
-  for `http(s)`, with `noopener noreferrer nofollow`. An anonymous notice shows one line saying it
-  cannot be answered. "Write to the notifier" is a `mailto:` with the notice ID as subject.
+  or withdrawn source; ingestion methods; a changed partner status with a brass mark), the notice
+  (role, reason, explanation with its line breaks, further URLs, good faith) and the notifier
+  (name, e-mail, correspondence language, receipt status). Notifier URLs are never fetched and
+  become links only for `http(s)`, with `noopener noreferrer nofollow`. An anonymous notice shows
+  one line saying it cannot be answered. "Write to the notifier" is a `mailto:` with the notice ID
+  as subject.
+- An open notice gets a decision bar above its facts: Reject (outline) and Approve (oxblood). Both
+  capture the notice's `version` when they open and send it as `expectedVersion`.
+  - Approve opens a confirmation that states the effect: a source target "Withdraws {provider} and
+    all of its listings and stops ingestion" (the current name, else the name at submission), a
+    listing target "Takes this listing down permanently". It says whether the notifier is e-mailed
+    (only with an e-mail address).
+  - Reject opens a form with a required reason (react-hook-form and Zod): the hint names the
+    notifier's language ("Write the reason in {language}; it is e-mailed to the notifier word for
+    word", without the e-mail part when there is no address), a count of characters as the API
+    counts them (code points after trimming, refused control characters removed, at most 5,000)
+    and the same e-mail note. The textarea carries the notifier's language as `lang`. A click
+    outside does not close the form while it holds text; Escape and Cancel do.
+  - A `409` (already decided, or changed since it was read), a `404` or an unknown outcome (no
+    response, `408`, `429`, `5xx`) closes the confirmation, reloads the notice and shows a brass
+    note under the header that asks to look again; it stays until the admin decides again or
+    closes the dialog. Other failures stay in the open confirmation. Nothing is retried
+    automatically. Success toasts, reloads the notice and refreshes the lists, the overview, the
+    admin source and listing queries and the public source queries the approval changed. The bar
+    is gone once the notice reads as decided, so focus moves to the Decision heading. A notice
+    found missing on that reload shows the not-found state, even though the query still holds the
+    old record.
+- A decided notice shows a Decision section above the facts: outcome, decided at, decided by (the
+  admin's user ID; the API has no name), the rejection reason (with the notifier's `lang`), the
+  decision e-mail's delivery (as the receipt; "none" without an address) and, for an approval, the
+  removal: in force or not, what the approval found (`REMOVED`, `ALREADY_REMOVED`,
+  `TARGET_NOT_FOUND`) and, for a withdrawn source, the listing job.
 - Notices hold personal data: the queries keep it for a minute after the page stops using it
-  (`gcTime`), the dialog releases its retained values on close, and nothing is logged or put into a
-  URL except the e-mail inside that `mailto:`.
+  (`gcTime`), the dialog releases its retained values on close, the reject form forgets its
+  reason whenever it closes, the decision mutation keeps no variables (`gcTime: 0`) and its
+  errors carry fixed copy only, and nothing is logged or put into a URL except the e-mail inside
+  that `mailto:`.
 - The overview shows the `contentNotices` counts twice: as the last Totals tile (every notice, with
-  the submitted count as its detail and a brass ring while any are submitted; it links here) and in
-  a panel under Applications, with a Review link while notices are submitted. Unknown future state
-  keys are ignored.
+  the open count as its detail and a brass ring while any are open; it links here) and in a panel
+  under Applications, with a Review link while notices are open. The `approved` and `rejected`
+  counts and unknown future state keys are not shown.
 
 ## Other workflows
 

@@ -10,13 +10,13 @@ admin workflows in [admin workflows](admin-workflows.md).
   (`public/partner-products.openapi.json`) from the same pinned contract, `openapi/swagger.yaml`.
   Generation never fetches a moving contract. Never hand-edit either output.
 - The pinned capture is the complete backend `docs/swagger.yaml` at `develop`
-  `d2eb07850dc8aadae1ec6ab8d9160f27ba1de5a2` (2026-12-12; its last contract change is
-  [backend#3355](https://github.com/aura-historia/backend/pull/3355)). Git blob
-  `42fdc4de3bdd315094e0a8e14554811339045488`; file SHA-256
-  `b2253d9303ae3620b5c227b2ca2b4229c16d51ffff1730c272ceeefb7efad11a`; canonical parsed-JSON
+  `f284deea45ad98c370da925c326ef97eeffb8dbd` (2026-12-16; its last contract change is
+  [backend#3412](https://github.com/aura-historia/backend/pull/3412)). Git blob
+  `7ed5a00c993d8f27a283dd5718f9d9c7edd2ebf7`; file SHA-256
+  `a19eb7da9d3182478c00375a93254053f002741724e15bac6c8acddd98602826`; canonical parsed-JSON
   SHA-256 (recorded as `x-source-contract-sha256` in the partner reference):
-  `df4cad485632e7c67c6f3fde39c9ceed4485cbe02ec6ac7621c737270f864f60`. It replaces the
-  `f97ace92` capture (2026-12-09).
+  `b92bfc24a6f9d1a93264002bc3170d138a8320cac030a3fb8e7be4d09aaf0eed`. It replaces the
+  `d2eb0785` capture (2026-12-12).
 - Every REST operation lives under `/v1/...` on `https://api.aura-historia.com` (production) and
   `https://api.stage.aura-historia.com`; `/api/v1/...` is gone without aliases
   ([backend#2216](https://github.com/aura-historia/backend/issues/2216)). The generated client and
@@ -41,6 +41,40 @@ admin workflows in [admin workflows](admin-workflows.md).
   Treat the sentence as stale until the backend corrects it. A duplicate Shopify domain answers
   with the same `409 CONFLICT` as a concurrent edit, so the form cannot tell them apart and
   reports both as "changed elsewhere".
+- Changes against the previous pin (`d2eb0785`, 2026-12-12), with their decisions
+  ([#1518](https://github.com/aura-historia/webapp/issues/1518)):
+  - **Content notice decisions** ([backend#3366](https://github.com/aura-historia/backend/issues/3366)):
+    new `adminDecideContentNotice` (`POST /v1/admin/content-notices/{id}/decision`, scope
+    `content-notices:write`, which joins the access-token scopes in the administrator group) with
+    `outcome`, `rejectionReason` (required for `REJECTED`, refused for `APPROVED`, 1–5,000
+    characters after trimming) and `expectedVersion`. `ContentNoticeStateData` gains `APPROVED`
+    and `REJECTED`; the search takes a `state` filter; the detail carries `decision`,
+    `decisionEmail` and `removal` (`inForce`, `listingJob`), and its current source a `lifecycle`.
+    The overview's notice counts gain `approved` and `rejected`. Adopted: see "Content notice
+    review" in [admin workflows](admin-workflows.md#content-notice-review). The overview still shows
+    the open count only.
+  - **Listing-source withdrawal and reinstatement**
+    ([backend#3364](https://github.com/aura-historia/backend/issues/3364)): new
+    `adminWithdrawListingSource` and `adminReinstateListingSource` with `expectedVersion`; sources
+    carry a required `lifecycle` (`ACTIVE`, `WITHDRAWN`), and the admin detail a `version`,
+    `withdrawal` and `listingJob`; the admin search takes a `lifecycle` filter. Creating or
+    approving a source whose site a withdrawn source lists answers `409 LISTING_SOURCE_WITHDRAWN`,
+    which the forms report as their usual conflict. Adopted: see "Listing-source withdrawal" in
+    [admin workflows](admin-workflows.md#listing-source-withdrawal).
+  - **Product listing takedown** ([backend#3365](https://github.com/aura-historia/backend/issues/3365),
+    [backend#3399](https://github.com/aura-historia/backend/issues/3399)): new
+    `takeDownAdminProductListing` and `liftAdminProductListingTakedown`; `getAdminProductListing`
+    returns `AdminProductListingInspection` with an optional `takedown`. Restoring a taken-down
+    listing answers `409 PRODUCT_LISTING_TAKEN_DOWN`, and lifting or restoring a listing of a
+    withdrawn source `409 LISTING_SOURCE_WITHDRAWN`. Public reads answer `404` while a takedown
+    stands, which the listing page already shows as not found. Adopted: see "Product listing
+    administration" in [admin workflows](admin-workflows.md#product-listing-administration).
+  - **Map points for dealer provider profiles**
+    ([backend#3352](https://github.com/aura-historia/backend/issues/3352)): a dealer's location
+    default may return a point for a site with any role but `CORRESPONDENCE`. Adopted as is: the
+    provider map already names a site without business premises ("headingSite").
+  - Descriptions only: geography attribution may be met by a link in the terms (backend#3344),
+    history titles are shown in normalized form (backend#3407).
 - Changes against the previous pin (`f97ace92`, 2026-12-09), with their decisions
   ([#1383](https://github.com/aura-historia/webapp/issues/1383)):
   - **Listing geography on listing details**

@@ -1,18 +1,39 @@
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
-import { adminGetContentNotice, adminSearchContentNotices } from "@/client";
 import {
+    type QueryClient,
+    useInfiniteQuery,
+    useMutation,
+    useQuery,
+    useQueryClient,
+} from "@tanstack/react-query";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
+import {
+    adminDecideContentNotice,
+    adminGetContentNotice,
+    adminSearchContentNotices,
+} from "@/client";
+import {
+    type AdminContentNoticeDecisionInput,
     type AdminContentNoticeFilters,
     type AdminContentNoticePage,
+    buildDecideContentNoticeData,
     mapToAdminContentNotice,
+    mapToAdminContentNoticeDecided,
     mapToAdminContentNoticePage,
     mapToAdminContentNoticeSearchQuery,
 } from "@/data/internal/content-notice/AdminContentNotice.ts";
 import { mapToInternalApiError } from "@/data/internal/hooks/ApiError.ts";
+import {
+    ADMIN_CONTENT_NOTICES_QUERY_KEY,
+    ADMIN_LISTING_SOURCES_QUERY_KEY,
+    ADMIN_PRODUCT_LISTINGS_QUERY_KEY,
+} from "@/features/admin/common/lib/adminQueryKeys.ts";
+import { isPublicListingSourceQuery } from "@/features/admin/listing-source-management/api/useAdminListingSources.ts";
+import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdminOverview.ts";
 import { useApiError } from "@/hooks/common/useApiError.ts";
-import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
+import { apiErrorCode, ApiRequestError, isIndefiniteStatus } from "@/lib/api/apiRequestError.ts";
 
-export const ADMIN_CONTENT_NOTICES_QUERY_KEY = ["admin", "content-notices"] as const;
+export { ADMIN_CONTENT_NOTICES_QUERY_KEY };
 export const adminContentNoticeListQueryKey = (filters: AdminContentNoticeFilters) =>
     [...ADMIN_CONTENT_NOTICES_QUERY_KEY, "list", filters] as const;
 export const adminContentNoticeDetailQueryKey = (id?: string) =>
@@ -87,6 +108,119 @@ export function useAdminContentNotice(id?: string, enabled = true) {
             if (response.error || !response.data)
                 throw requestError(response.error, response.response?.status);
             return mapToAdminContentNotice(response.data);
+        },
+    });
+}
+
+export type AdminContentNoticeDecisionErrorReason =
+    | "alreadyDecided"
+    | "changed"
+    | "missing"
+    | "forbidden"
+    | "invalid"
+    | "indefinite"
+    | "requestFailed";
+
+/** Outcomes after which the open record is outdated: it is reloaded and must be read again. */
+const DECISION_RECONCILIATION_REASONS = new Set<AdminContentNoticeDecisionErrorReason>([
+    "alreadyDecided",
+    "changed",
+    "missing",
+    "indefinite",
+]);
+
+/** A failed decision. Its message is fixed copy: problem bodies can echo the rejection reason. */
+export class AdminContentNoticeDecisionError extends ApiRequestError {
+    constructor(
+        message: string,
+        status: number | undefined,
+        readonly reason: AdminContentNoticeDecisionErrorReason,
+    ) {
+        super(message, status);
+    }
+
+    get requiresReconciliation() {
+        return DECISION_RECONCILIATION_REASONS.has(this.reason);
+    }
+}
+
+export function adminContentNoticeDecisionErrorReason(
+    status: number | undefined,
+    code?: string,
+): AdminContentNoticeDecisionErrorReason {
+    if (status === 409) {
+        return code === "CONTENT_NOTICE_ALREADY_DECIDED" ? "alreadyDecided" : "changed";
+    }
+    if (status === 404) return "missing";
+    if (status === 401 || status === 403) return "forbidden";
+    if (status === 400) return "invalid";
+    // 503 may follow a failed commit whose outcome is unknown, like any other server error.
+    if (isIndefiniteStatus(status)) return "indefinite";
+    return "requestFailed";
+}
+
+export function createAdminContentNoticeDecisionError(t: TFunction) {
+    return (status: number | undefined, error?: unknown) => {
+        const reason = adminContentNoticeDecisionErrorReason(status, apiErrorCode(error));
+        return new AdminContentNoticeDecisionError(
+            t(`adminContentNotices.decision.errors.${reason}`),
+            status,
+            reason,
+        );
+    };
+}
+
+/**
+ * Reloads the notice (awaited, so the dialog shows the current record before another attempt)
+ * and refreshes the lists and the records an approval may have withdrawn or taken down.
+ */
+async function refreshDecidedNotice(queryClient: QueryClient, id: string) {
+    for (const queryKey of [
+        [...ADMIN_CONTENT_NOTICES_QUERY_KEY, "list"],
+        ADMIN_OVERVIEW_QUERY_KEY,
+        ADMIN_LISTING_SOURCES_QUERY_KEY,
+        ADMIN_PRODUCT_LISTINGS_QUERY_KEY,
+    ] as const) {
+        void queryClient.invalidateQueries({ queryKey });
+    }
+    // An approval can withdraw a source, which public provider pages and search cache.
+    void queryClient.invalidateQueries({
+        predicate: ({ queryKey }) => isPublicListingSourceQuery(queryKey),
+    });
+    await queryClient.invalidateQueries({
+        queryKey: adminContentNoticeDetailQueryKey(id),
+        exact: true,
+    });
+}
+
+/**
+ * Approves or rejects a notice with the version the admin read. Never retried: after a conflict
+ * or an unknown outcome the notice is reloaded and the admin decides again.
+ */
+export function useDecideAdminContentNotice(id: string) {
+    const queryClient = useQueryClient();
+    const { t } = useTranslation();
+    const requestError = createAdminContentNoticeDecisionError(t);
+    return useMutation({
+        // The variables can hold the rejection reason, which is personal data.
+        gcTime: 0,
+        retry: false,
+        mutationFn: async (input: AdminContentNoticeDecisionInput) => {
+            const response = await adminDecideContentNotice({
+                path: { contentNoticeId: id },
+                body: buildDecideContentNoticeData(input),
+                cache: "no-store",
+            });
+            if (response.error || !response.data) {
+                throw requestError(response.response?.status, response.error);
+            }
+            return mapToAdminContentNoticeDecided(response.data);
+        },
+        onSuccess: () => refreshDecidedNotice(queryClient, id),
+        onError: async (error) => {
+            if (error instanceof AdminContentNoticeDecisionError && error.requiresReconciliation) {
+                await refreshDecidedNotice(queryClient, id);
+            }
         },
     });
 }

@@ -13,8 +13,10 @@ import {
     adminCreateListingSource,
     adminDeleteListingSource,
     adminGetListingSource,
+    adminReinstateListingSource,
     adminSearchListingSources,
     adminUpdateListingSource,
+    adminWithdrawListingSource,
 } from "@/client";
 import {
     ADMIN_LISTING_SOURCE_PAGE_SIZE,
@@ -26,20 +28,26 @@ import {
     buildCreateAdminListingSourceData,
     buildUpdateAdminListingSourceData,
     mapToAdminListingSourceDetail,
+    mapToAdminListingSourceLifecycleChange,
     mapToAdminListingSourcePage,
     mapToListingSourceReference,
     mapToAdminListingSourceSearchQuery,
 } from "@/data/internal/listing-source/AdminListingSource.ts";
 import { ADMIN_OVERVIEW_QUERY_KEY } from "@/features/admin/overview/api/useAdminOverview.ts";
-import { ApiRequestError } from "@/lib/api/apiRequestError.ts";
+import {
+    ADMIN_CONTENT_NOTICES_QUERY_KEY,
+    ADMIN_LISTING_SOURCES_QUERY_KEY,
+    ADMIN_PRODUCT_LISTINGS_QUERY_KEY,
+} from "@/features/admin/common/lib/adminQueryKeys.ts";
+import { ApiRequestError, isIndefiniteStatus } from "@/lib/api/apiRequestError.ts";
 
-export const ADMIN_LISTING_SOURCES_QUERY_KEY = ["admin", "listing-sources"] as const;
+export { ADMIN_LISTING_SOURCES_QUERY_KEY };
 export const adminListingSourceListQueryKey = (filters: AdminListingSourceFilters) =>
     [...ADMIN_LISTING_SOURCES_QUERY_KEY, "list", filters] as const;
 export const adminListingSourceDetailQueryKey = (id?: string) =>
     [...ADMIN_LISTING_SOURCES_QUERY_KEY, "detail", id] as const;
 
-type ListingSourceOperation = "read" | "create" | "update" | "delete";
+type ListingSourceOperation = "read" | "create" | "update" | "delete" | "withdraw" | "reinstate";
 
 export class AdminListingSourceRequestError extends ApiRequestError {
     constructor(
@@ -67,10 +75,17 @@ export function createAdminListingSourceErrorFactory(t: TFunction): ListingSourc
             key = "adminListingSources.errors.deleteConflict";
         } else if (safeStatus === 409 && operation === "create") {
             key = "adminListingSources.errors.createConflict";
+        } else if (safeStatus === 409 && (operation === "withdraw" || operation === "reinstate")) {
+            key = "adminListingSources.lifecycle.errors.changed";
         } else if (safeStatus === 409) {
             key = "adminListingSources.errors.changedElsewhere";
         } else if (safeStatus === 400) {
             key = "adminListingSources.errors.invalid";
+        } else if (
+            (operation === "withdraw" || operation === "reinstate") &&
+            isIndefiniteStatus(status)
+        ) {
+            key = "adminListingSources.lifecycle.errors.indefinite";
         } else {
             key = "adminListingSources.errors.requestFailed";
         }
@@ -230,6 +245,56 @@ export function useUpdateAdminListingSource() {
                 invalidateListingSourceRelatedData(queryClient, source.listingSourceId);
             }
         },
+    });
+}
+
+export type AdminListingSourceLifecycleCommand = "withdraw" | "reinstate";
+
+/**
+ * Withdraws or reinstates a source with the version the admin confirmed. Never retried: after a
+ * conflict or an unknown outcome the source is reloaded and the admin confirms again.
+ */
+export function useAdminListingSourceLifecycle(listingSourceId: string) {
+    const queryClient = useQueryClient();
+    const requestError = useAdminListingSourceError();
+    const refresh = async () => {
+        invalidateListingSourceRelatedData(queryClient);
+        // Listings follow the source in the background; content notices show the removal.
+        for (const queryKey of [
+            ADMIN_PRODUCT_LISTINGS_QUERY_KEY,
+            ADMIN_CONTENT_NOTICES_QUERY_KEY,
+        ] as const) {
+            void queryClient.invalidateQueries({ queryKey });
+        }
+        await queryClient.invalidateQueries({
+            queryKey: adminListingSourceDetailQueryKey(listingSourceId),
+            exact: true,
+        });
+    };
+    return useMutation({
+        gcTime: 0,
+        retry: false,
+        mutationFn: async ({
+            action,
+            expectedVersion,
+        }: {
+            readonly action: AdminListingSourceLifecycleCommand;
+            readonly expectedVersion: number;
+        }) => {
+            const command =
+                action === "withdraw" ? adminWithdrawListingSource : adminReinstateListingSource;
+            const response = await command({
+                path: { listingSourceId },
+                body: { expectedVersion },
+                cache: "no-store",
+            });
+            if (response.error || !response.data) {
+                throw requestError(response.response?.status, action);
+            }
+            return mapToAdminListingSourceLifecycleChange(response.data);
+        },
+        onSuccess: refresh,
+        onError: refresh,
     });
 }
 

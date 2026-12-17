@@ -4,7 +4,11 @@ import type {
     CreateListingSourceDataWritable,
     ListingIngestionMethodData,
     ListingSourceData,
+    ListingSourceLifecycleChangeData,
+    ListingSourceLifecycleData,
+    ListingSourceListingJobData,
     ListingSourceOperatorInputData,
+    ListingSourceWithdrawalData,
     ListingSourceReferenceData,
     ListingSourceSearchCollectionData,
     ListingSourceSearchSummaryData,
@@ -56,7 +60,45 @@ export function isOptionalPlatformTechnology(value: string): boolean {
     );
 }
 
+export const ADMIN_LISTING_SOURCE_LIFECYCLES = [
+    "ACTIVE",
+    "WITHDRAWN",
+] as const satisfies readonly ListingSourceLifecycleData[];
+
 export type AdminListingSourceSortField = (typeof ADMIN_LISTING_SOURCE_SORT_FIELDS)[number];
+/** Whether the source is listed; a withdrawn source is hidden publicly and refused by ingestion. */
+export type AdminListingSourceLifecycle = ListingSourceLifecycleData;
+
+/** The decision that withdrew a source. IDs are plain identifiers that may name deleted records. */
+export type AdminListingSourceWithdrawal = {
+    readonly reason: ListingSourceWithdrawalData["reason"];
+    /** Present exactly for `CONTENT_NOTICE`. */
+    readonly contentNoticeId?: string;
+    readonly withdrawnAt: Date;
+    /** The deciding administrator's user ID. */
+    readonly withdrawnBy: string;
+};
+
+/** Progress of the background job that withdraws or restores a source's listings. */
+export type AdminListingSourceListingJob = {
+    readonly action: ListingSourceListingJobData["action"];
+    readonly state: ListingSourceListingJobData["state"];
+    readonly processed: number;
+    readonly changed: number;
+    /** Omitted while `PENDING`. */
+    readonly total?: number;
+    readonly failedAttempts: number;
+    readonly scheduledAt: Date;
+    readonly completedAt?: Date;
+};
+
+export type AdminListingSourceLifecycleChange = {
+    readonly listingSourceId: string;
+    readonly lifecycle: AdminListingSourceLifecycle;
+    /** The version the next lifecycle command expects. */
+    readonly expectedVersion: number;
+    readonly outcome: ListingSourceLifecycleChangeData["outcome"];
+};
 export type AdminListingSourceSortOrder = "asc" | "desc";
 
 export type AdminListingSourceSummary = {
@@ -78,12 +120,20 @@ export type AdminListingSourceSummary = {
         readonly image?: string;
     };
     readonly referralConfiguration?: ReferralConfigurationData | null;
+    readonly lifecycle: AdminListingSourceLifecycle;
     readonly created: Date;
     readonly updated: Date;
 };
 
 /** Detail deliberately contains only fields returned by the admin detail endpoint. */
-export type AdminListingSourceDetail = Omit<AdminListingSourceSummary, "referralConfiguration">;
+export type AdminListingSourceDetail = Omit<AdminListingSourceSummary, "referralConfiguration"> & {
+    /** Present exactly while the source is withdrawn. */
+    readonly withdrawal?: AdminListingSourceWithdrawal;
+    /** The job of the latest withdrawal or reinstatement; omitted before the first withdrawal. */
+    readonly listingJob?: AdminListingSourceListingJob;
+    /** The `expectedVersion` of the withdraw and reinstate commands. */
+    readonly version: number;
+};
 
 export type AdminListingSourcePage = {
     readonly items: readonly AdminListingSourceSummary[];
@@ -103,6 +153,7 @@ export type AdminListingSourceFilters = {
     readonly platformTechnology?: string;
     /** Where the source is located: its default location's country (backend decides). */
     readonly country?: CountryCode;
+    readonly lifecycle?: AdminListingSourceLifecycle;
     readonly sort?: AdminListingSourceSortField;
     readonly order?: AdminListingSourceSortOrder;
 };
@@ -136,6 +187,7 @@ export function mapToAdminListingSourceSearchQuery(
     const platformTechnology = normalizePlatformTechnology(filters.platformTechnology ?? "");
     if (platformTechnology) query.platformTechnology = platformTechnology;
     if (filters.country) query.country = filters.country;
+    if (filters.lifecycle) query.lifecycle = filters.lifecycle;
     if (filters.sort && filters.order) {
         query.sort = filters.sort;
         query.order = filters.order;
@@ -176,8 +228,46 @@ export function mapToAdminListingSourceSummary(
         ...(Object.hasOwn(data, "referralConfiguration")
             ? { referralConfiguration: data.referralConfiguration }
             : {}),
+        lifecycle: data.lifecycle,
         created: new Date(data.created),
         updated: new Date(data.updated),
+    };
+}
+
+export function mapToAdminListingSourceListingJob(
+    data: ListingSourceListingJobData,
+): AdminListingSourceListingJob {
+    return {
+        action: data.action,
+        state: data.state,
+        processed: data.processed,
+        changed: data.changed,
+        ...(typeof data.total === "number" ? { total: data.total } : {}),
+        failedAttempts: data.failedAttempts,
+        scheduledAt: new Date(data.scheduledAt),
+        ...(data.completedAt ? { completedAt: new Date(data.completedAt) } : {}),
+    };
+}
+
+function mapWithdrawal(data: ListingSourceWithdrawalData): AdminListingSourceWithdrawal {
+    return {
+        reason: data.reason,
+        ...(data.reason === "CONTENT_NOTICE" && data.contentNoticeId
+            ? { contentNoticeId: data.contentNoticeId }
+            : {}),
+        withdrawnAt: new Date(data.withdrawnAt),
+        withdrawnBy: data.withdrawnBy,
+    };
+}
+
+export function mapToAdminListingSourceLifecycleChange(
+    data: ListingSourceLifecycleChangeData,
+): AdminListingSourceLifecycleChange {
+    return {
+        listingSourceId: data.listingSourceId,
+        lifecycle: data.lifecycle,
+        expectedVersion: data.expectedVersion,
+        outcome: data.outcome,
     };
 }
 
@@ -204,6 +294,12 @@ export function mapToAdminListingSourceDetail(data: ListingSourceData): AdminLis
             ...(data.url ? { url: data.url } : {}),
             ...(data.image ? { image: data.image } : {}),
         },
+        lifecycle: data.lifecycle,
+        ...(data.withdrawal ? { withdrawal: mapWithdrawal(data.withdrawal) } : {}),
+        ...(data.listingJob
+            ? { listingJob: mapToAdminListingSourceListingJob(data.listingJob) }
+            : {}),
+        version: data.version,
         created: new Date(data.created),
         updated: new Date(data.updated),
     };

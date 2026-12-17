@@ -1,10 +1,11 @@
 import type {
     AdminProductListingAuction as AdminProductListingAuctionData,
-    AdminProductListingDetails,
+    AdminProductListingInspection,
     AdminProductListingMutation as AdminProductListingMutationData,
     AdminProductListingPage as AdminProductListingPageData,
     AdminProductListingSummary as AdminProductListingSummaryData,
     LocalizedTextData,
+    ProductListingTakedownData,
     UpdateAdminProductListing,
 } from "@/client";
 import {
@@ -68,12 +69,24 @@ export type AdminProductListingSaleObservation = {
 };
 
 /** The details carry no description: it is write-only (see `AdminProductListingPatch`). */
+/** The decision that took a listing down. IDs are plain identifiers that may name deleted records. */
+export type AdminProductListingTakedown = {
+    readonly reason: ProductListingTakedownData["reason"];
+    /** Present exactly for `CONTENT_NOTICE`. */
+    readonly contentNoticeId?: string;
+    readonly takenDownAt: Date;
+    /** The deciding administrator's user ID. */
+    readonly takenDownBy: string;
+};
+
 export type AdminProductListingDetail = AdminProductListingSummary & {
     readonly url: string;
     /** Privileged canonical image URLs in source order; never preview them automatically. */
     readonly images: readonly string[];
     readonly auction: AdminProductListingAuction | null;
     readonly saleObservation: AdminProductListingSaleObservation | null;
+    /** Present exactly while the listing is taken down; it is then `WITHDRAWN`. */
+    readonly takedown?: AdminProductListingTakedown;
 };
 
 export type AdminProductListingPage = {
@@ -174,7 +187,7 @@ function mapAuction(
 }
 
 export function mapAdminProductListingDetail(
-    data: AdminProductListingDetails,
+    data: AdminProductListingInspection,
 ): AdminProductListingDetail {
     return {
         ...mapAdminProductListingSummary(data),
@@ -188,6 +201,18 @@ export function mapAdminProductListingDetail(
                       observedAt: new Date(data.saleObservation.observedAt),
                       fxRateId: data.saleObservation.fxRateId,
                   },
+        ...(data.takedown ? { takedown: mapTakedown(data.takedown) } : {}),
+    };
+}
+
+function mapTakedown(data: ProductListingTakedownData): AdminProductListingTakedown {
+    return {
+        reason: data.reason,
+        ...(data.reason === "CONTENT_NOTICE" && data.contentNoticeId
+            ? { contentNoticeId: data.contentNoticeId }
+            : {}),
+        takenDownAt: new Date(data.takenDownAt),
+        takenDownBy: data.takenDownBy,
     };
 }
 

@@ -2642,6 +2642,7 @@
       "listingSourceId": "ID de la fuente",
       "type": "Tipo",
       "ingestion": "Importación",
+      "lifecycle": "Estado",
       "slug": "Slug",
       "operatorId": "ID del operador",
       "country": "País",
@@ -2874,6 +2875,34 @@
       "operatorId": "ID del operador",
       "created": "Creada",
       "updated": "Actualizada"
+    },
+    "lifecycle": {
+      "states": {
+        "ACTIVE": "Activa",
+        "WITHDRAWN": "Retirada"
+      },
+      "withdrawnTag": "Retirada",
+      "listings": "Anuncios",
+      "withdrawnStatus": "Retirada: oculta al público, importación detenida",
+      "reinstatedStatus": "Reincorporada: listada de nuevo, importación reanudada",
+      "withdrawAction": "Retirar",
+      "reinstateAction": "Reincorporar",
+      "withdrawTitle": "¿Retirar {{name}}?",
+      "reinstateTitle": "¿Reincorporar {{name}}?",
+      "withdrawConsequence": "Oculta la fuente y todos sus anuncios y detiene la importación. Los anuncios se retiran en segundo plano.",
+      "withdrawNote": "Reincorporarlo más adelante restablece los anuncios que esta retirada retiró.",
+      "reinstateConsequence": "Vuelve a mostrar la fuente y reanuda la importación. Los anuncios que retiró su retirada se restablecen en segundo plano; los anuncios bloqueados siguen bloqueados.",
+      "reinstateNote": "Un aviso de contenido aprobado sigue aprobado.",
+      "withdrawConfirm": "Retirar fuente",
+      "reinstateConfirm": "Reincorporar fuente",
+      "withdrawDoneToast": "Fuente retirada.",
+      "withdrawUnchangedToast": "Ya estaba retirada; no ha cambiado nada.",
+      "reinstateDoneToast": "Fuente reincorporada.",
+      "reinstateUnchangedToast": "Ya estaba activa; no ha cambiado nada.",
+      "errors": {
+        "changed": "Esta fuente ha cambiado entretanto. Se ha vuelto a cargar; revísela e inténtelo de nuevo.",
+        "indefinite": "No hemos podido comprobar si se guardó. La fuente se ha vuelto a cargar; revísela antes de intentarlo de nuevo."
+      }
     }
   },
   "listingSourceTypes": {
@@ -5827,7 +5856,8 @@
         "partnershipsRead": "Leer asociaciones si la cuenta tiene acceso de administrador.",
         "partnershipsWrite": "Modificar o disolver asociaciones y conceder o revocar sus miembros y fuentes de anuncios si la cuenta tiene acceso de administrador.",
         "adminOverviewRead": "Leer el resumen operativo de administración si la cuenta tiene acceso de administrador.",
-        "contentNoticesRead": "Leer avisos sobre contenidos, incluidos el nombre, el correo electrónico y el mensaje de quien los envió, si la cuenta tiene acceso de administrador."
+        "contentNoticesRead": "Leer avisos sobre contenidos, incluidos el nombre, el correo electrónico y el mensaje de quien los envió, si la cuenta tiene acceso de administrador.",
+        "contentNoticesWrite": "Aprobar o rechazar avisos de contenido si la cuenta tiene acceso de administrador. Una aprobación retira al proveedor o bloquea el anuncio, y quien envió el aviso recibe la decisión por correo electrónico."
       },
       "validation": {
         "nameRequired": "Por favor, introduce un nombre para el token.",
@@ -5901,7 +5931,8 @@
       "partnershipsRead": "Leer asociaciones",
       "partnershipsWrite": "Gestionar asociaciones",
       "adminOverviewRead": "Leer el resumen de administración",
-      "contentNoticesRead": "Leer avisos de contenido"
+      "contentNoticesRead": "Leer avisos de contenido",
+      "contentNoticesWrite": "Decidir avisos de contenido"
     },
     "scopeGroups": {
       "account": "Cuenta y tokens de acceso",
@@ -6633,12 +6664,23 @@
       "withdrawConsequence": "El anuncio y su historial se conservan, pero desaparece de la búsqueda pública y de las páginas de anuncios, y su disponibilidad se quita. Puede restablecerlo más adelante.",
       "restoreConsequence": "El anuncio vuelve a estar activo con la disponibilidad sin especificar y regresa a la búsqueda pública.",
       "convergence": "La búsqueda pública y las cachés se actualizan de forma asíncrona, y una importación posterior desde la fuente puede revertir este cambio.",
-      "version": "Se aplica a la versión {{version}}",
       "withdrawConfirm": "Retirar",
       "restoreConfirm": "Restablecer",
       "restoreUnchangedToast": "Ya estaba activo; no se cambió nada.",
-      "restoredToast": "Anuncio restablecido.",
-      "withdrawnToast": "Anuncio retirado."
+      "withdrawDoneToast": "Anuncio retirado.",
+      "restoreDoneToast": "Anuncio restablecido.",
+      "takeDownAction": "Bloquear",
+      "liftTakedownAction": "Levantar bloqueo",
+      "takeDownTitle": "¿Bloquear este anuncio?",
+      "liftTakedownTitle": "¿Levantar el bloqueo?",
+      "takeDownConsequence": "Retira el anuncio y lo mantiene bloqueado: ninguna importación, actualización de un socio ni restablecimiento lo recupera hasta que un administrador levante el bloqueo.",
+      "liftTakedownConsequence": "Restablece el anuncio como activo con disponibilidad desconocida; la próxima importación actualiza sus datos.",
+      "takeDownConfirm": "Bloquear",
+      "liftTakedownConfirm": "Levantar bloqueo",
+      "takeDownDoneToast": "Anuncio bloqueado.",
+      "takeDownUnchangedToast": "Ya estaba bloqueado; no ha cambiado nada.",
+      "liftTakedownDoneToast": "Bloqueo levantado.",
+      "liftTakedownUnchangedToast": "No estaba bloqueado; no ha cambiado nada."
     },
     "auctionSearch": {
       "label": "Buscar subastas de esta fuente",
@@ -6679,7 +6721,9 @@
       "withdrawn": "Este anuncio se retiró antes de que se aplicaran sus cambios. Restablézcalo antes de editarlo; sus cambios se conservan.",
       "unavailable": "Los anuncios de productos no están disponibles temporalmente. Inténtelo de nuevo en unos momentos.",
       "indefinite": "No se pudo confirmar el resultado. Se ha cargado la versión más reciente; revísela antes de volver a intentarlo.",
-      "requestFailed": "No se pudo completar la solicitud del anuncio de producto. Inténtelo de nuevo."
+      "requestFailed": "No se pudo completar la solicitud del anuncio de producto. Inténtelo de nuevo.",
+      "takenDown": "Este anuncio está bloqueado. Levante el bloqueo antes de restablecerlo o editarlo.",
+      "sourceWithdrawn": "Su fuente está retirada. Reincorpore primero la fuente."
     },
     "validation": {
       "filterTooLong": "Introduzca como máximo 512 bytes UTF-8.",
@@ -6711,6 +6755,12 @@
       "biddingOpens": "Apertura de pujas",
       "scheduledCloses": "Cierre previsto",
       "reportedClosedAt": "Cierre comunicado"
+    },
+    "takedown": {
+      "badge": "Bloqueado",
+      "status": "Bloqueado: oculto y mantenido bloqueado",
+      "note": "Ninguna importación, actualización de un socio ni restablecimiento lo recupera hasta que se levante el bloqueo.",
+      "convergence": "La búsqueda pública y las cachés se actualizan en pocos minutos. Un aviso de contenido aprobado sigue aprobado."
     }
   },
   "geography": {
@@ -7137,6 +7187,30 @@
       "remove": "Quitar filtro {{filter}}",
       "clearAll": "Quitar todos",
       "clearSearch": "Restablecer filtros"
+    },
+    "confirm": {
+      "version": "Se aplica a la versión {{version}}"
+    },
+    "listingJob": {
+      "actions": {
+        "WITHDRAW_LISTINGS": "Retirada de anuncios",
+        "RESTORE_LISTINGS": "Restablecimiento de anuncios"
+      },
+      "pending": "{{action}}: programada",
+      "running": "{{action}}: {{processed}} de {{total}} anuncios",
+      "completed": "{{action}}: terminada el {{time}} · {{changed}} modificados",
+      "failedAttempts_one": "{{count}} lote ha fallado seguido; se reintenta.",
+      "failedAttempts_other": "{{count}} lotes han fallado seguidos; se reintentan."
+    },
+    "removal": {
+      "reason": "Motivo",
+      "reasons": {
+        "ADMIN": "Por un administrador",
+        "CONTENT_NOTICE": "Aviso de contenido"
+      },
+      "openNotice": "Abrir el aviso",
+      "at": "Cuándo",
+      "by": "Administrador (ID de usuario)"
     }
   },
   "providerStatus": {
@@ -7372,7 +7446,7 @@
     "loading": "Cargando avisos…",
     "loadingDetail": "Cargando el aviso…",
     "loadFailed": "No se pudieron cargar los avisos.",
-    "emptyTitle": "Aún no hay avisos de contenido",
+    "emptyOpen": "No hay avisos abiertos",
     "noMatches": "Ningún aviso coincide.",
     "errors": {
       "missing": "Este aviso no existe.",
@@ -7380,6 +7454,8 @@
     },
     "filters": {
       "title": "Filtrar avisos de contenido",
+      "state": "Estado",
+      "stateAll": "Todos los estados",
       "target": "Objeto",
       "targetAny": "Anuncios y fuentes",
       "reason": "Motivo",
@@ -7394,6 +7470,7 @@
     },
     "columns": {
       "content": "Contenido notificado",
+      "state": "Estado",
       "reason": "Motivo",
       "notifier": "Notificante",
       "received": "Recibido"
@@ -7426,7 +7503,9 @@
       "source": "Fuentes"
     },
     "states": {
-      "submitted": "Recibido",
+      "submitted": "Abierto",
+      "approved": "Aprobado",
+      "rejected": "Rechazado",
       "unknown": "Sin indicar"
     },
     "detail": {
@@ -7462,6 +7541,7 @@
       "listing": "Anuncio",
       "listingUrl": "URL del anuncio",
       "source": "Fuente",
+      "sourceLifecycle": "Estado del proveedor",
       "sourceUrl": "URL de la fuente",
       "partner": "Socio",
       "ingestion": "Importación",
@@ -7505,6 +7585,69 @@
       "failedNote_other": "{{count}} intentos. No se reintenta; responda desde el buzón de contacto.",
       "none": "Ninguno",
       "noneNote": "Sin dirección de correo electrónico, no se envió acuse de recibo."
+    },
+    "decision": {
+      "prompt": "Lea el aviso y el contenido y luego decida. La decisión es definitiva.",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "approveTitle": "¿Aprobar este aviso?",
+      "approveEffectSource": "Retira {{provider}} y todos sus anuncios y detiene la importación. Puede reincorporar al proveedor más adelante; la decisión se mantiene.",
+      "approveEffectListing": "Bloquea este anuncio y lo mantiene bloqueado: ninguna importación ni actualización de un socio lo recupera hasta que un administrador levante el bloqueo.",
+      "approveConfirmSource": "Aprobar y retirar",
+      "approveConfirmListing": "Aprobar y bloquear",
+      "emailed": "Quien envió el aviso recibe la decisión por correo electrónico.",
+      "emailedWithReason": "Quien envió el aviso recibe la decisión con su motivo por correo electrónico.",
+      "notEmailed": "Quien envió el aviso no indicó correo electrónico y no recibe la decisión.",
+      "rejectTitle": "¿Rechazar este aviso?",
+      "rejectEffect": "El contenido sigue publicado. La decisión es definitiva.",
+      "reasonLabel": "Motivo para quien envió el aviso",
+      "reasonHintEmailed": "Escriba el motivo en {{language}}; se envía por correo electrónico tal cual.",
+      "reasonHint": "Escriba el motivo en {{language}}, el idioma de quien envió el aviso.",
+      "reasonCount": "{{value}} / {{max}} caracteres",
+      "reasonRequired": "Escriba un motivo.",
+      "reasonTooLong": "Acorte el motivo a {{max}} caracteres.",
+      "rejectConfirm": "Rechazar aviso",
+      "approvedToast": "Aviso aprobado.",
+      "rejectedToast": "Aviso rechazado.",
+      "errors": {
+        "alreadyDecided": "Este aviso ya se ha decidido.",
+        "changed": "Este aviso cambió mientras decidía.",
+        "missing": "Este aviso ya no existe.",
+        "forbidden": "No tiene permiso para decidir avisos de contenido.",
+        "invalid": "La decisión no se aceptó. Revise el motivo e inténtelo de nuevo.",
+        "indefinite": "No hemos podido comprobar si la decisión se guardó.",
+        "requestFailed": "No se pudo guardar la decisión. Inténtelo de nuevo."
+      },
+      "reloaded": {
+        "alreadyDecidedTitle": "Este aviso ya se ha decidido.",
+        "alreadyDecidedBody": "Se ha vuelto a cargar con la decisión.",
+        "changedTitle": "Este aviso cambió mientras decidía.",
+        "changedBody": "Se ha vuelto a cargar. Revíselo de nuevo y luego decida. No se ha decidido nada.",
+        "missingTitle": "Este aviso ya no existe.",
+        "missingBody": "No se ha decidido nada.",
+        "indefiniteTitle": "No hemos podido comprobar si la decisión se guardó.",
+        "indefiniteBody": "El aviso se ha vuelto a cargar. Revíselo antes de volver a decidir."
+      }
+    },
+    "decided": {
+      "title": "Decisión",
+      "outcome": "Resultado",
+      "decidedAt": "Decidido",
+      "decidedBy": "Decidido por (ID de usuario)",
+      "reason": "Motivo del rechazo",
+      "noReason": "Ninguno registrado",
+      "email": "Correo de la decisión",
+      "emailNone": "Sin dirección de correo electrónico, no se informó a quien envió el aviso.",
+      "emailNotQueued": "No se envió ningún correo de la decisión.",
+      "removal": "Retirada",
+      "inForceSource": "Vigente: proveedor retirado",
+      "inForceListing": "Vigente: anuncio bloqueado",
+      "notInForce": "No vigente",
+      "effects": {
+        "removed": "Esta decisión retiró el contenido.",
+        "alreadyRemoved": "El contenido ya estaba retirado por otro motivo, que se mantiene.",
+        "targetNotFound": "El contenido ya no existía."
+      }
     }
   },
   "adminSearchFilters": {

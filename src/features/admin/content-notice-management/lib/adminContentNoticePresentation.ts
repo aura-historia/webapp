@@ -33,6 +33,8 @@ export const CONTENT_NOTICE_STATE: Record<
     { readonly key: string; readonly tone: StatusTone }
 > = {
     SUBMITTED: { key: "adminContentNotices.states.submitted", tone: "hollow" },
+    APPROVED: { key: "adminContentNotices.states.approved", tone: "ink" },
+    REJECTED: { key: "adminContentNotices.states.rejected", tone: "muted" },
     UNKNOWN: { key: "adminContentNotices.states.unknown", tone: "dashed" },
 };
 

@@ -3139,7 +3139,8 @@
         "partnershipsRead": "Partnerschaften lesen, wenn das Konto Administratorzugriff hat.",
         "partnershipsWrite": "Partnerschaften ändern oder auflösen sowie Mitglieder und Listing-Quellen freigeben oder entziehen, wenn das Konto Administratorzugriff hat.",
         "adminOverviewRead": "Die operative Admin-Übersicht lesen, wenn das Konto Administratorzugriff hat.",
-        "contentNoticesRead": "Meldungen zu Inhalten lesen, einschließlich Name, E-Mail-Adresse und Nachricht der meldenden Person, wenn das Konto Administratorzugriff hat."
+        "contentNoticesRead": "Meldungen zu Inhalten lesen, einschließlich Name, E-Mail-Adresse und Nachricht der meldenden Person, wenn das Konto Administratorzugriff hat.",
+        "contentNoticesWrite": "Meldungen annehmen oder ablehnen, wenn das Konto Administratorzugriff hat. Eine Annahme zieht den Anbieter zurück oder sperrt das Angebot, und die meldende Person erhält die Entscheidung per E-Mail."
       },
       "validation": {
         "nameRequired": "Bitte geben Sie einen Token-Namen ein.",
@@ -3213,7 +3214,8 @@
       "partnershipsRead": "Partnerschaften lesen",
       "partnershipsWrite": "Partnerschaften verwalten",
       "adminOverviewRead": "Admin-Übersicht lesen",
-      "contentNoticesRead": "Meldungen lesen"
+      "contentNoticesRead": "Meldungen lesen",
+      "contentNoticesWrite": "Meldungen entscheiden"
     },
     "scopeGroups": {
       "account": "Konto und Access-Token",
@@ -3674,6 +3676,7 @@
       "listingSourceId": "Listing-Quellen-ID",
       "type": "Typ",
       "ingestion": "Import",
+      "lifecycle": "Status",
       "slug": "Slug",
       "operatorId": "Betreiber-ID",
       "country": "Land",
@@ -3906,6 +3909,34 @@
       "operatorId": "Betreiber-ID",
       "created": "Erstellt",
       "updated": "Aktualisiert"
+    },
+    "lifecycle": {
+      "states": {
+        "ACTIVE": "Aktiv",
+        "WITHDRAWN": "Zurückgezogen"
+      },
+      "withdrawnTag": "Zurückgezogen",
+      "listings": "Angebote",
+      "withdrawnStatus": "Zurückgezogen: öffentlich ausgeblendet, Import gestoppt",
+      "reinstatedStatus": "Wieder aufgenommen: wieder gelistet, Import läuft wieder",
+      "withdrawAction": "Zurückziehen",
+      "reinstateAction": "Wieder aufnehmen",
+      "withdrawTitle": "{{name}} zurückziehen?",
+      "reinstateTitle": "{{name}} wieder aufnehmen?",
+      "withdrawConsequence": "Blendet die Quelle mit allen Angeboten aus und stoppt den Import. Die Angebote werden im Hintergrund zurückgezogen.",
+      "withdrawNote": "Eine spätere Wiederaufnahme stellt die Angebote wieder her, die dieser Rückzug zurückgezogen hat.",
+      "reinstateConsequence": "Listet die Quelle wieder und nimmt den Import wieder auf. Die beim Rückzug zurückgezogenen Angebote werden im Hintergrund wiederhergestellt; gesperrte Angebote bleiben gesperrt.",
+      "reinstateNote": "Eine angenommene Meldung bleibt angenommen.",
+      "withdrawConfirm": "Quelle zurückziehen",
+      "reinstateConfirm": "Quelle wieder aufnehmen",
+      "withdrawDoneToast": "Quelle zurückgezogen.",
+      "withdrawUnchangedToast": "Bereits zurückgezogen; nichts geändert.",
+      "reinstateDoneToast": "Quelle wieder aufgenommen.",
+      "reinstateUnchangedToast": "Bereits aktiv; nichts geändert.",
+      "errors": {
+        "changed": "Diese Quelle hat sich inzwischen geändert. Sie wurde neu geladen; prüfen Sie sie und versuchen Sie es erneut.",
+        "indefinite": "Wir konnten nicht feststellen, ob dies gespeichert wurde. Die Quelle wurde neu geladen; prüfen Sie sie, bevor Sie es erneut versuchen."
+      }
     }
   },
   "listingSourceTypes": {
@@ -6633,12 +6664,23 @@
       "withdrawConsequence": "Das Angebot und seine Historie bleiben erhalten, es verschwindet jedoch aus der öffentlichen Suche und von den Angebotsseiten, und seine Verfügbarkeit wird entfernt. Sie können es später wiederherstellen.",
       "restoreConsequence": "Das Angebot wird ohne Angabe zur Verfügbarkeit wieder aktiv und kehrt in die öffentliche Suche zurück.",
       "convergence": "Öffentliche Suche und Caches werden asynchron aktualisiert, und ein späterer Import aus der Listing-Source kann diese Änderung rückgängig machen.",
-      "version": "Gilt für Version {{version}}",
       "withdrawConfirm": "Zurückziehen",
       "restoreConfirm": "Wiederherstellen",
       "restoreUnchangedToast": "Bereits aktiv; nichts geändert.",
-      "restoredToast": "Angebot wiederhergestellt.",
-      "withdrawnToast": "Angebot zurückgezogen."
+      "withdrawDoneToast": "Angebot zurückgezogen.",
+      "restoreDoneToast": "Angebot wiederhergestellt.",
+      "takeDownAction": "Sperren",
+      "liftTakedownAction": "Sperre aufheben",
+      "takeDownTitle": "Dieses Angebot sperren?",
+      "liftTakedownTitle": "Sperre aufheben?",
+      "takeDownConsequence": "Zieht das Angebot zurück und hält es gesperrt: Kein Import, keine Partneraktualisierung und keine Wiederherstellung bringt es zurück, bis ein Admin die Sperre aufhebt.",
+      "liftTakedownConsequence": "Stellt das Angebot als aktiv mit unbekannter Verfügbarkeit wieder her; der nächste Import aktualisiert seine Angaben.",
+      "takeDownConfirm": "Sperren",
+      "liftTakedownConfirm": "Sperre aufheben",
+      "takeDownDoneToast": "Angebot gesperrt.",
+      "takeDownUnchangedToast": "Bereits gesperrt; nichts geändert.",
+      "liftTakedownDoneToast": "Sperre aufgehoben.",
+      "liftTakedownUnchangedToast": "Nicht gesperrt; nichts geändert."
     },
     "auctionSearch": {
       "label": "Auktionen dieser Source durchsuchen",
@@ -6679,7 +6721,9 @@
       "withdrawn": "Dieses Angebot wurde zurückgezogen, bevor Ihre Änderungen angewendet wurden. Stellen Sie es vor dem Bearbeiten wieder her; Ihre Änderungen bleiben erhalten.",
       "unavailable": "Produktangebote sind vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze erneut.",
       "indefinite": "Das Ergebnis konnte nicht bestätigt werden. Die neueste Version wurde geladen; prüfen Sie sie, bevor Sie es erneut versuchen.",
-      "requestFailed": "Die Anfrage zum Produktangebot konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut."
+      "requestFailed": "Die Anfrage zum Produktangebot konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut.",
+      "takenDown": "Dieses Angebot ist gesperrt. Heben Sie die Sperre auf, bevor Sie es wiederherstellen oder bearbeiten.",
+      "sourceWithdrawn": "Die Listing-Quelle ist zurückgezogen. Nehmen Sie zuerst die Quelle wieder auf."
     },
     "validation": {
       "filterTooLong": "Geben Sie höchstens 512 UTF-8-Bytes ein.",
@@ -6711,6 +6755,12 @@
       "biddingOpens": "Gebotsbeginn",
       "scheduledCloses": "Geplantes Ende",
       "reportedClosedAt": "Gemeldetes Ende"
+    },
+    "takedown": {
+      "badge": "Gesperrt",
+      "status": "Gesperrt: ausgeblendet und dauerhaft gesperrt",
+      "note": "Kein Import, keine Partneraktualisierung und keine Wiederherstellung bringt es zurück, bis die Sperre aufgehoben ist.",
+      "convergence": "Öffentliche Suche und Caches werden innerhalb weniger Minuten aktualisiert. Eine angenommene Meldung bleibt angenommen."
     }
   },
   "geography": {
@@ -7137,6 +7187,30 @@
       "remove": "Filter {{filter}} entfernen",
       "clearAll": "Alle entfernen",
       "clearSearch": "Filter zurücksetzen"
+    },
+    "confirm": {
+      "version": "Gilt für Version {{version}}"
+    },
+    "listingJob": {
+      "actions": {
+        "WITHDRAW_LISTINGS": "Rückzug der Angebote",
+        "RESTORE_LISTINGS": "Wiederherstellung der Angebote"
+      },
+      "pending": "{{action}}: geplant",
+      "running": "{{action}}: {{processed}} von {{total}} Angeboten",
+      "completed": "{{action}}: abgeschlossen am {{time}} · {{changed}} geändert",
+      "failedAttempts_one": "{{count}} Durchlauf in Folge fehlgeschlagen; er wird wiederholt.",
+      "failedAttempts_other": "{{count}} Durchläufe in Folge fehlgeschlagen; sie werden wiederholt."
+    },
+    "removal": {
+      "reason": "Grund",
+      "reasons": {
+        "ADMIN": "Durch einen Admin",
+        "CONTENT_NOTICE": "Meldung"
+      },
+      "openNotice": "Meldung öffnen",
+      "at": "Wann",
+      "by": "Admin (Nutzer-ID)"
     }
   },
   "providerStatus": {
@@ -7372,7 +7446,7 @@
     "loading": "Meldungen werden geladen…",
     "loadingDetail": "Meldung wird geladen…",
     "loadFailed": "Meldungen konnten nicht geladen werden.",
-    "emptyTitle": "Noch keine Meldungen",
+    "emptyOpen": "Keine offenen Meldungen",
     "noMatches": "Keine Meldungen gefunden.",
     "errors": {
       "missing": "Diese Meldung gibt es nicht.",
@@ -7380,6 +7454,8 @@
     },
     "filters": {
       "title": "Meldungen filtern",
+      "state": "Status",
+      "stateAll": "Alle Status",
       "target": "Ziel",
       "targetAny": "Angebote und Quellen",
       "reason": "Grund",
@@ -7394,6 +7470,7 @@
     },
     "columns": {
       "content": "Gemeldeter Inhalt",
+      "state": "Status",
       "reason": "Grund",
       "notifier": "Meldende Person",
       "received": "Eingegangen"
@@ -7426,7 +7503,9 @@
       "source": "Quellen"
     },
     "states": {
-      "submitted": "Eingegangen",
+      "submitted": "Offen",
+      "approved": "Angenommen",
+      "rejected": "Abgelehnt",
       "unknown": "Nicht gemeldet"
     },
     "detail": {
@@ -7462,6 +7541,7 @@
       "listing": "Angebot",
       "listingUrl": "Angebots-URL",
       "source": "Quelle",
+      "sourceLifecycle": "Anbieterstatus",
       "sourceUrl": "Quellen-URL",
       "partner": "Partner",
       "ingestion": "Einspielung",
@@ -7505,6 +7585,69 @@
       "failedNote_other": "{{count}} Versuche. Es gibt keinen weiteren Versuch; bitte aus dem Kontaktpostfach antworten.",
       "none": "Keine",
       "noneNote": "Keine E-Mail-Adresse, daher wurde keine Bestätigung verschickt."
+    },
+    "decision": {
+      "prompt": "Lesen Sie die Meldung und den Inhalt, dann entscheiden Sie. Eine Entscheidung ist endgültig.",
+      "approve": "Annehmen",
+      "reject": "Ablehnen",
+      "approveTitle": "Diese Meldung annehmen?",
+      "approveEffectSource": "Zieht {{provider}} mit allen Angeboten zurück und stoppt den Import. Sie können den Anbieter später wieder aufnehmen; die Entscheidung bleibt.",
+      "approveEffectListing": "Sperrt dieses Angebot und hält es gesperrt: Kein Import und keine Partneraktualisierung bringt es zurück, bis ein Admin die Sperre aufhebt.",
+      "approveConfirmSource": "Annehmen und zurückziehen",
+      "approveConfirmListing": "Annehmen und sperren",
+      "emailed": "Die meldende Person erhält die Entscheidung per E-Mail.",
+      "emailedWithReason": "Die meldende Person erhält die Entscheidung mit Ihrer Begründung per E-Mail.",
+      "notEmailed": "Die meldende Person hat keine E-Mail-Adresse angegeben und erfährt nichts davon.",
+      "rejectTitle": "Diese Meldung ablehnen?",
+      "rejectEffect": "Der Inhalt bleibt online. Die Entscheidung ist endgültig.",
+      "reasonLabel": "Begründung für die meldende Person",
+      "reasonHintEmailed": "Schreiben Sie die Begründung auf {{language}}; sie wird der meldenden Person wörtlich per E-Mail geschickt.",
+      "reasonHint": "Schreiben Sie die Begründung auf {{language}}, der Sprache der meldenden Person.",
+      "reasonCount": "{{value}} / {{max}} Zeichen",
+      "reasonRequired": "Schreiben Sie eine Begründung.",
+      "reasonTooLong": "Kürzen Sie die Begründung auf {{max}} Zeichen.",
+      "rejectConfirm": "Meldung ablehnen",
+      "approvedToast": "Meldung angenommen.",
+      "rejectedToast": "Meldung abgelehnt.",
+      "errors": {
+        "alreadyDecided": "Über diese Meldung wurde bereits entschieden.",
+        "changed": "Diese Meldung hat sich geändert, während Sie entschieden haben.",
+        "missing": "Diese Meldung gibt es nicht mehr.",
+        "forbidden": "Sie dürfen keine Meldungen entscheiden.",
+        "invalid": "Die Entscheidung wurde nicht angenommen. Prüfen Sie die Begründung und versuchen Sie es erneut.",
+        "indefinite": "Wir konnten nicht feststellen, ob die Entscheidung gespeichert wurde.",
+        "requestFailed": "Die Entscheidung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+      },
+      "reloaded": {
+        "alreadyDecidedTitle": "Über diese Meldung wurde bereits entschieden.",
+        "alreadyDecidedBody": "Sie wurde mit der Entscheidung neu geladen.",
+        "changedTitle": "Diese Meldung hat sich geändert, während Sie entschieden haben.",
+        "changedBody": "Sie wurde neu geladen. Sehen Sie sie sich noch einmal an und entscheiden Sie dann. Es wurde nichts entschieden.",
+        "missingTitle": "Diese Meldung gibt es nicht mehr.",
+        "missingBody": "Es wurde nichts entschieden.",
+        "indefiniteTitle": "Wir konnten nicht feststellen, ob die Entscheidung gespeichert wurde.",
+        "indefiniteBody": "Die Meldung wurde neu geladen. Prüfen Sie sie, bevor Sie erneut entscheiden."
+      }
+    },
+    "decided": {
+      "title": "Entscheidung",
+      "outcome": "Ergebnis",
+      "decidedAt": "Entschieden",
+      "decidedBy": "Entschieden von (Nutzer-ID)",
+      "reason": "Ablehnungsgrund",
+      "noReason": "Keine erfasst",
+      "email": "Entscheidungs-E-Mail",
+      "emailNone": "Keine E-Mail-Adresse, daher wurde die meldende Person nicht informiert.",
+      "emailNotQueued": "Es wurde keine Entscheidungs-E-Mail verschickt.",
+      "removal": "Entfernung",
+      "inForceSource": "Wirksam: Anbieter zurückgezogen",
+      "inForceListing": "Wirksam: Angebot gesperrt",
+      "notInForce": "Nicht wirksam",
+      "effects": {
+        "removed": "Diese Entscheidung hat den Inhalt entfernt.",
+        "alreadyRemoved": "Der Inhalt war bereits aus einem anderen Grund entfernt, der bestehen bleibt.",
+        "targetNotFound": "Den Inhalt gab es nicht mehr."
+      }
     }
   },
   "adminSearchFilters": {
