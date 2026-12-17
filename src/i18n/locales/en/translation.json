@@ -4104,10 +4104,7 @@
         "rejected": "Rejected",
         "withdrawn": "Withdrawn"
       },
-      "label": "Applications",
-      "awaitingReview_one": "<strong>{{value}}</strong> awaiting review",
-      "awaitingReview_other": "<strong>{{value}}</strong> awaiting review",
-      "review": "Review"
+      "label": "Applications"
     },
     "listingSources": {
       "title": "Listing sources"
@@ -4166,10 +4163,7 @@
       "byState": "By state",
       "states": {
         "submitted": "Submitted"
-      },
-      "submitted_one": "<strong>{{value}}</strong> submitted",
-      "submitted_other": "<strong>{{value}}</strong> submitted",
-      "review": "Review"
+      }
     },
     "savedSearches": {
       "title": "Saved searches"
@@ -4194,6 +4188,19 @@
         "activeProductListings": "Active product listings",
         "productListingsCreated": "Product listings created"
       }
+    },
+    "attention": {
+      "title": "Needs attention",
+      "awaitingReview_one": "awaiting review",
+      "awaitingReview_other": "awaiting review",
+      "submitted_one": "{{value}} submitted",
+      "submitted_other": "{{value}} submitted",
+      "inReview": "{{value}} in review",
+      "total": "{{value}} in total",
+      "reviewApplications": "Review applications",
+      "openApplications": "Open applications",
+      "reviewNotices": "Review notices",
+      "openNotices": "Open notices"
     }
   },
   "adminNavigation": {

@@ -4104,10 +4104,7 @@
         "rejected": "Abgelehnt",
         "withdrawn": "Zurückgezogen"
       },
-      "label": "Anträge",
-      "awaitingReview_one": "<strong>{{value}}</strong> zur Prüfung offen",
-      "awaitingReview_other": "<strong>{{value}}</strong> zur Prüfung offen",
-      "review": "Prüfen"
+      "label": "Anträge"
     },
     "listingSources": {
       "title": "Listing-Quellen"
@@ -4166,10 +4163,7 @@
       "byState": "Nach Status",
       "states": {
         "submitted": "Eingegangen"
-      },
-      "submitted_one": "<strong>{{value}}</strong> eingegangen",
-      "submitted_other": "<strong>{{value}}</strong> eingegangen",
-      "review": "Prüfen"
+      }
     },
     "savedSearches": {
       "title": "Suchaufträge"
@@ -4194,6 +4188,19 @@
         "activeProductListings": "Aktive Produktangebote",
         "productListingsCreated": "Erstellte Produktangebote"
       }
+    },
+    "attention": {
+      "title": "Handlungsbedarf",
+      "awaitingReview_one": "zur Prüfung offen",
+      "awaitingReview_other": "zur Prüfung offen",
+      "submitted_one": "{{value}} eingereicht",
+      "submitted_other": "{{value}} eingereicht",
+      "inReview": "{{value}} in Prüfung",
+      "total": "{{value}} insgesamt",
+      "reviewApplications": "Anträge prüfen",
+      "openApplications": "Anträge öffnen",
+      "reviewNotices": "Meldungen prüfen",
+      "openNotices": "Meldungen öffnen"
     }
   },
   "adminNavigation": {

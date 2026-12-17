@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { AdminOverviewData } from "@/client";
-import { InvalidAdminOverviewError, mapToAdminOverview } from "../AdminOverview.ts";
+import {
+    InvalidAdminOverviewError,
+    applicationsAwaitingReview,
+    mapToAdminOverview,
+    noticesAwaitingReview,
+} from "../AdminOverview.ts";
 import { adminOverviewFixture } from "./adminOverviewFixture.ts";
 
 describe("mapToAdminOverview", () => {
@@ -72,5 +77,42 @@ describe("mapToAdminOverview", () => {
                 },
             }),
         ).toThrow(InvalidAdminOverviewError);
+    });
+});
+
+describe("awaiting review", () => {
+    function overviewWith(
+        applications: Partial<AdminOverviewData["partnershipApplications"]["byState"]>,
+        submittedNotices: number,
+    ) {
+        return mapToAdminOverview({
+            ...adminOverviewFixture,
+            partnershipApplications: {
+                total: 40,
+                byState: {
+                    submitted: 0,
+                    inReview: 0,
+                    approved: 20,
+                    rejected: 10,
+                    withdrawn: 5,
+                    ...applications,
+                },
+            },
+            contentNotices: {
+                total: 12,
+                byState: { submitted: submittedNotices, approved: 3, rejected: 2 },
+            },
+        });
+    }
+
+    it("counts applications that are submitted or in review, and no decided or withdrawn one", () => {
+        expect(applicationsAwaitingReview(overviewWith({ submitted: 4, inReview: 3 }, 0))).toBe(7);
+        expect(applicationsAwaitingReview(overviewWith({ submitted: 0, inReview: 3 }, 0))).toBe(3);
+        expect(applicationsAwaitingReview(overviewWith({}, 0))).toBe(0);
+    });
+
+    it("counts the submitted content notices, and none that were approved or rejected", () => {
+        expect(noticesAwaitingReview(overviewWith({}, 7))).toBe(7);
+        expect(noticesAwaitingReview(overviewWith({}, 0))).toBe(0);
     });
 });

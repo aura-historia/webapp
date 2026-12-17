@@ -3070,10 +3070,7 @@
         "rejected": "Rifiutata",
         "withdrawn": "Ritirata"
       },
-      "label": "Richieste",
-      "awaitingReview_one": "<strong>{{value}}</strong> in attesa di revisione",
-      "awaitingReview_other": "<strong>{{value}}</strong> in attesa di revisione",
-      "review": "Esamina"
+      "label": "Richieste"
     },
     "listingSources": {
       "title": "Fonti di annunci"
@@ -3132,10 +3129,7 @@
       "byState": "Per stato",
       "states": {
         "submitted": "Ricevuta"
-      },
-      "submitted_one": "<strong>{{value}}</strong> ricevuta",
-      "submitted_other": "<strong>{{value}}</strong> ricevute",
-      "review": "Esamina"
+      }
     },
     "savedSearches": {
       "title": "Ricerche salvate"
@@ -3160,6 +3154,19 @@
         "activeProductListings": "Annunci di prodotti attivi",
         "productListingsCreated": "Annunci di prodotti creati"
       }
+    },
+    "attention": {
+      "title": "Richiede attenzione",
+      "awaitingReview_one": "in attesa di revisione",
+      "awaitingReview_other": "in attesa di revisione",
+      "submitted_one": "{{value}} inviata",
+      "submitted_other": "{{value}} inviate",
+      "inReview": "{{value}} in revisione",
+      "total": "{{value}} in totale",
+      "reviewApplications": "Esamina le richieste",
+      "openApplications": "Apri le richieste",
+      "reviewNotices": "Esamina le segnalazioni",
+      "openNotices": "Apri le segnalazioni"
     }
   },
   "adminNavigation": {

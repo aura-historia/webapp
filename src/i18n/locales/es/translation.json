@@ -3070,10 +3070,7 @@
         "rejected": "Rechazada",
         "withdrawn": "Retirada"
       },
-      "label": "Solicitudes",
-      "awaitingReview_one": "<strong>{{value}}</strong> pendiente de revisión",
-      "awaitingReview_other": "<strong>{{value}}</strong> pendientes de revisión",
-      "review": "Revisar"
+      "label": "Solicitudes"
     },
     "listingSources": {
       "title": "Fuentes de anuncios"
@@ -3132,10 +3129,7 @@
       "byState": "Por estado",
       "states": {
         "submitted": "Recibido"
-      },
-      "submitted_one": "<strong>{{value}}</strong> recibido",
-      "submitted_other": "<strong>{{value}}</strong> recibidos",
-      "review": "Revisar"
+      }
     },
     "savedSearches": {
       "title": "Búsquedas guardadas"
@@ -3160,6 +3154,19 @@
         "activeProductListings": "Anuncios de productos activos",
         "productListingsCreated": "Anuncios de productos creados"
       }
+    },
+    "attention": {
+      "title": "Requiere atención",
+      "awaitingReview_one": "pendiente de revisión",
+      "awaitingReview_other": "pendientes de revisión",
+      "submitted_one": "{{value}} enviada",
+      "submitted_other": "{{value}} enviadas",
+      "inReview": "{{value}} en revisión",
+      "total": "{{value}} en total",
+      "reviewApplications": "Revisar solicitudes",
+      "openApplications": "Abrir solicitudes",
+      "reviewNotices": "Revisar avisos",
+      "openNotices": "Abrir avisos"
     }
   },
   "adminNavigation": {

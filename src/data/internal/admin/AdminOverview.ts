@@ -77,6 +77,20 @@ export type AdminDailyTrends = {
     readonly productListingsCreated: number;
 };
 
+/**
+ * Applications that still need a decision: submitted and in review. They are distinct states, so
+ * their sum is exact; approved, rejected and withdrawn applications are closed.
+ */
+export function applicationsAwaitingReview(overview: AdminOverview): number {
+    const { submitted, inReview } = overview.partnershipApplications.byState;
+    return submitted + inReview;
+}
+
+/** Content notices that still need a decision: the submitted ones, the only state the overview reads. */
+export function noticesAwaitingReview(overview: AdminOverview): number {
+    return overview.contentNotices.byState.submitted;
+}
+
 /** The response does not match the counter semantics this client understands. */
 export class InvalidAdminOverviewError extends Error {}
 
