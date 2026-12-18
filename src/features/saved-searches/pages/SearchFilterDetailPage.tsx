@@ -137,8 +137,7 @@ export function SearchFilterDetailPage({ filterId }: Props) {
                             </Button>
                             {isLocked ? (
                                 <Link
-                                    to="/$lng"
-                                    hash="pricing"
+                                    to="/$lng/pricing"
                                     params={true}
                                     from="/$lng"
                                     className={cn(

@@ -112,13 +112,10 @@ describe("Footer", () => {
             "href",
             "/de/search?sortField=CREATION_DATE&sortOrder=DESC",
         );
-        expect(discover.getByRole("link", { name: "Plattform" })).toHaveAttribute(
-            "href",
-            "/de#platform",
-        );
+        expect(discover.queryByRole("link", { name: "Plattform" })).not.toBeInTheDocument();
         expect(discover.getByRole("link", { name: "Preise" })).toHaveAttribute(
             "href",
-            "/de#pricing",
+            "/de/pricing",
         );
         expect(discover.getByRole("link", { name: "FAQ" })).toHaveAttribute("href", "/de#faq");
     });
@@ -275,11 +272,11 @@ describe("Footer", () => {
         const user = userEvent.setup();
         await renderFooter("/test");
 
-        await user.click(group("Entdecken").getByRole("link", { name: "Preise" }));
+        await user.click(group("Entdecken").getByRole("link", { name: "FAQ" }));
 
         await waitFor(() => {
             expect(screen.getByTestId("location-probe")).toHaveTextContent('"pathname":"/de"');
-            expect(screen.getByTestId("location-probe")).toHaveTextContent("pricing");
+            expect(screen.getByTestId("location-probe")).toHaveTextContent("faq");
         });
     });
 

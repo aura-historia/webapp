@@ -1,8 +1,8 @@
-import PricingSection from "@/features/billing/components/PricingSection.tsx";
+import { PricingPage } from "@/features/billing/pages/PricingPage.tsx";
 import {
     type PaidPricingTier,
     PRICING_TIERS,
-} from "@/features/billing/components/PricingSection.data.ts";
+} from "@/features/billing/components/PricingPlans.data.ts";
 import { CURRENCIES, type Currency } from "@/data/internal/common/Currency.ts";
 import { renderWithRouter } from "@/test/utils.tsx";
 import { act, screen } from "@testing-library/react";
@@ -112,15 +112,19 @@ beforeEach(() => {
     mockUseUserAccount.mockReturnValue({ data: undefined, isPending: true });
 });
 
-describe("PricingSection", () => {
+describe("PricingPage", () => {
     beforeEach(async () => {
         await act(async () => {
-            renderWithRouter(<PricingSection />);
+            renderWithRouter(<PricingPage />);
         });
     });
 
-    it("renders the chapter heading upright, without a full stop", () => {
-        const heading = screen.getByRole("heading", { level: 2 });
+    it("shows no account link to a signed-out visitor", () => {
+        expect(screen.queryByRole("link", { name: "Zum Abonnement" })).not.toBeInTheDocument();
+    });
+
+    it("renders the page title upright, without a full stop", () => {
+        const heading = screen.getByRole("heading", { level: 1 });
         expect(heading).toHaveTextContent("Tarife und Preise");
         expect(heading.querySelector("em")).toBeNull();
     });
@@ -411,14 +415,14 @@ describe("PricingSection", () => {
     });
 });
 
-describe("PricingSection calls to action for a signed-in visitor", () => {
+describe("PricingPage calls to action for a signed-in visitor", () => {
     const signedIn = { userId: "user-1", username: "collector" };
 
     async function renderFor(account: { subscriptionType: string } | undefined, isPending = false) {
         mockUseResolvedAuth.mockReturnValue(createAuthMockValue(signedIn));
         mockUseUserAccount.mockReturnValue({ data: account, isPending });
         await act(async () => {
-            renderWithRouter(<PricingSection />);
+            renderWithRouter(<PricingPage />);
         });
     }
 
@@ -428,6 +432,14 @@ describe("PricingSection calls to action for a signed-in visitor", () => {
         if (!(cta instanceof HTMLElement)) throw new Error(`Missing CTA for ${tierId}`);
         return cta;
     }
+
+    it("links a signed-in visitor to the account's Subscription section", async () => {
+        await renderFor({ subscriptionType: "pro" });
+        expect(screen.getByRole("link", { name: "Zum Abonnement" })).toHaveAttribute(
+            "href",
+            "/de/me/account#subscription",
+        );
+    });
 
     it("labels the free plan current and offers upgrades to both paid plans", async () => {
         await renderFor({ subscriptionType: "free" });
@@ -487,33 +499,26 @@ describe("Pricing and search-instruction copy", () => {
         "promises no notification timing or priority, and names an agent only on the Ultimate plan row, in %s",
         async (lng) => {
             const { default: translation } = await import(`@/i18n/locales/${lng}/translation.json`);
-            const copy = JSON.stringify([
-                translation.landingPage.pricing,
-                translation.landingPage.platform.agent.kicker,
-                translation.landingPage.platform.agent.title,
-                translation.landingPage.platform.agent.body,
-                translation.landingPage.platform.agent.demoLabel,
-                translation.landingPage.platform.alerts.title,
-            ]);
+            const copy = JSON.stringify(translation.pricing);
             expect(copy).not.toMatch(
                 /real-time|Echtzeit|tiempo real|temps réel|tempo reale|priorit|few hours|weniger Stunden|pocas horas|quelques heures|poche ore/i,
             );
             const agentRow = JSON.stringify(
-                translation.landingPage.pricing.ultimate.features.searchInstructions,
+                translation.pricing.ultimate.features.searchInstructions,
             ).slice(1, -1);
             expect(agentRow).toMatch(/agent/i);
-            // The platform section may name the agent; among the plans, only Ultimate does.
-            const plans = JSON.stringify(translation.landingPage.pricing);
+            // Among the plans, only Ultimate names the agent.
+            const plans = JSON.stringify(translation.pricing);
             expect(plans.replace(agentRow, "")).not.toMatch(/agent/i);
         },
     );
 });
 
-describe("PricingSection currency preference", () => {
+describe("PricingPage currency preference", () => {
     const renderWithCurrency = async (currency: string) => {
         localStorage.setItem("user-preferences", JSON.stringify({ currency }));
         await act(async () => {
-            renderWithRouter(<PricingSection />);
+            renderWithRouter(<PricingPage />);
         });
     };
 
@@ -591,14 +596,14 @@ describe("PricingSection currency preference", () => {
     });
 });
 
-describe("PricingSection with logged-in user", () => {
+describe("PricingPage with logged-in user", () => {
     beforeEach(async () => {
         mockUseResolvedAuth.mockReturnValue(
             createAuthMockValue({ userId: "test-id", username: "test-user" }),
         );
 
         await act(async () => {
-            renderWithRouter(<PricingSection />);
+            renderWithRouter(<PricingPage />);
         });
     });
 
@@ -610,14 +615,14 @@ describe("PricingSection with logged-in user", () => {
     });
 });
 
-describe("PricingSection with client-only persisted session", () => {
+describe("PricingPage with client-only persisted session", () => {
     beforeEach(async () => {
         mockUseResolvedAuth.mockReturnValue(
             createAuthMockValue({ userId: "test-id", username: "test-user" }),
         );
 
         await act(async () => {
-            renderWithRouter(<PricingSection />);
+            renderWithRouter(<PricingPage />);
         });
     });
 
@@ -630,7 +635,7 @@ describe("PricingSection with client-only persisted session", () => {
     });
 });
 
-describe("PricingSection while auth is restoring", () => {
+describe("PricingPage while auth is restoring", () => {
     beforeEach(async () => {
         mockUseResolvedAuth.mockReturnValue({
             ...createAuthMockValue(),
@@ -639,7 +644,7 @@ describe("PricingSection while auth is restoring", () => {
         });
 
         await act(async () => {
-            renderWithRouter(<PricingSection />);
+            renderWithRouter(<PricingPage />);
         });
     });
 
@@ -652,7 +657,7 @@ describe("PricingSection while auth is restoring", () => {
     });
 });
 
-describe("PricingSection billing button behavior", () => {
+describe("PricingPage billing button behavior", () => {
     beforeEach(() => {
         vi.clearAllMocks();
 
@@ -671,7 +676,7 @@ describe("PricingSection billing button behavior", () => {
         mockUseResolvedAuth.mockReturnValue(createAuthMockValue());
 
         await act(async () => {
-            renderWithRouter(<PricingSection />);
+            renderWithRouter(<PricingPage />);
         });
 
         const user = userEvent.setup();
@@ -697,7 +702,7 @@ describe("PricingSection billing button behavior", () => {
         });
 
         await act(async () => {
-            renderWithRouter(<PricingSection />);
+            renderWithRouter(<PricingPage />);
         });
 
         const user = userEvent.setup();
@@ -721,7 +726,7 @@ describe("PricingSection billing button behavior", () => {
         });
 
         await act(async () => {
-            renderWithRouter(<PricingSection />);
+            renderWithRouter(<PricingPage />);
         });
 
         const user = userEvent.setup();
@@ -745,7 +750,7 @@ describe("PricingSection billing button behavior", () => {
         });
 
         await act(async () => {
-            renderWithRouter(<PricingSection />);
+            renderWithRouter(<PricingPage />);
         });
 
         const user = userEvent.setup();
@@ -771,7 +776,7 @@ describe("PricingSection billing button behavior", () => {
         });
 
         await act(async () => {
-            renderWithRouter(<PricingSection />);
+            renderWithRouter(<PricingPage />);
         });
 
         const user = userEvent.setup();
@@ -796,7 +801,7 @@ describe("PricingSection billing button behavior", () => {
         });
 
         await act(async () => {
-            renderWithRouter(<PricingSection />);
+            renderWithRouter(<PricingPage />);
         });
 
         const user = userEvent.setup();

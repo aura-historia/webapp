@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Check, Sparkles } from "lucide-react";
-import { useState } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { type ReactNode, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { BillingCycle } from "@/data/internal/billing/BillingCycle.ts";
 import type { SubscriptionType } from "@/data/internal/account/SubscriptionType.ts";
 import type { BillingPlan } from "@/data/internal/billing/BillingPlan.ts";
@@ -12,24 +12,36 @@ import {
     type BillingInterval,
     PRICING_TIERS,
     type PricingTier,
-} from "@/features/billing/components/PricingSection.data.ts";
+} from "@/features/billing/components/PricingPlans.data.ts";
 import { useStripeBilling } from "@/features/billing/hooks/useStripeBilling.ts";
 import { type PricingCta, pricingCtaFor } from "@/features/billing/lib/pricingCta.ts";
-import { LandingSection } from "@/components/common/LandingSection.tsx";
-import { SectionHeading } from "@/components/common/SectionHeading.tsx";
-import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { cn } from "@/lib/utils.ts";
 import { Spinner } from "@/components/ui/spinner.tsx";
 
+/**
+ * Where the plans are shown:
+ * - `page`: the public pricing page; Pro on the ink ground with "Most popular".
+ * - `account`: the account's Subscription section; parchment cards, the current plan outlined
+ *   in ink, upgrades filled, three across only where the column is wide enough.
+ */
+export type PricingPlansVariant = "page" | "account";
+
 const CTA_BASE = cn(
-    "mt-auto flex h-13 w-full cursor-pointer items-center justify-center rounded-pill text-body transition-opacity disabled:cursor-default disabled:opacity-35 sm:h-12",
+    "mt-auto flex w-full cursor-pointer items-center justify-center gap-2 rounded-pill text-body transition-opacity disabled:cursor-default disabled:opacity-35",
     "focus-ring",
 );
-const CTA_PRIMARY = "bg-surface font-medium text-ink hover:opacity-90";
+const CTA_HEIGHT: Record<PricingPlansVariant, string> = {
+    page: "h-13 sm:h-12",
+    account: "h-11",
+};
+/** The upgrade on the ink card, on its parchment pill. */
+const CTA_PRIMARY_ON_INK = "bg-surface font-medium text-ink hover:opacity-90";
+/** An upgrade on parchment: the ink pill. */
+const CTA_PRIMARY = "bg-ink font-medium text-surface hover:bg-oxblood hover:text-on-oxblood";
 const CTA_SECONDARY = "text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:text-brass-ink";
 /** The visitor's own plan: a status in the CTA's place, not an action. */
-const CTA_CURRENT = "cursor-default gap-2 text-ink-secondary shadow-[inset_0_0_0_1px_var(--line)]";
+const CTA_CURRENT = "cursor-default text-ink-secondary shadow-[inset_0_0_0_1px_var(--line)]";
 /** From this many characters (e.g. "1 399 TWD") the prices step down a size to fit the cards. */
 const LONG_PRICE_LENGTH = 9;
 
@@ -49,15 +61,16 @@ function billingPlanFor(tier: SubscriptionType, currentPlan?: SubscriptionType):
 }
 
 const CTA_LABEL_KEYS: Record<PricingCta, string> = {
-    "get-started": "landingPage.pricing.getStartedFree",
-    subscribe: "landingPage.pricing.subscribe",
-    current: "landingPage.pricing.currentPlan",
-    upgrade: "landingPage.pricing.upgrade",
-    switch: "landingPage.pricing.switchPlan",
+    "get-started": "pricing.getStartedFree",
+    subscribe: "pricing.subscribe",
+    current: "pricing.currentPlan",
+    upgrade: "pricing.upgrade",
+    switch: "pricing.switchPlan",
 };
 
 interface PricingCtaControlProps {
     readonly cta: PricingCta;
+    readonly variant: PricingPlansVariant;
     /** The highlighted card on the ink ground. */
     readonly isInk: boolean;
     /** Auth has resolved to a signed-out visitor, who can sign up for Free. */
@@ -71,6 +84,7 @@ interface PricingCtaControlProps {
 
 function PricingCtaControl({
     cta,
+    variant,
     isInk,
     canSignUp,
     isBusy,
@@ -79,10 +93,11 @@ function PricingCtaControl({
 }: PricingCtaControlProps) {
     const { t } = useTranslation();
     const label = t(CTA_LABEL_KEYS[cta]);
+    const base = cn(CTA_BASE, CTA_HEIGHT[variant]);
 
     if (cta === "current") {
         return (
-            <p className={cn(CTA_BASE, CTA_CURRENT)}>
+            <p className={cn(base, CTA_CURRENT)}>
                 <Check aria-hidden="true" className="size-4 shrink-0" strokeWidth={2} />
                 {label}
             </p>
@@ -93,7 +108,7 @@ function PricingCtaControl({
         // Auth still restoring, or signed in with the plan unknown: nothing to start yet.
         if (!canSignUp) {
             return (
-                <button type="button" disabled className={cn(CTA_BASE, CTA_SECONDARY)}>
+                <button type="button" disabled className={cn(base, CTA_SECONDARY)}>
                     {label}
                 </button>
             );
@@ -105,23 +120,27 @@ function PricingCtaControl({
                 search={{ mode: "sign-up" }}
                 params={true}
                 from="/$lng"
-                className={cn(CTA_BASE, CTA_SECONDARY)}
+                className={cn(base, CTA_SECONDARY)}
             >
                 {label}
             </Link>
         );
     }
 
-    // Upgrades are the recommended path on the highlighted card; a switch down stays secondary.
-    const isPrimary = isInk && cta !== "switch";
+    // Upgrades are the recommended path: filled on the ink card and in the account. A switch
+    // down, and a subscription to a card off the ink ground, stay secondary.
+    const isPrimary = isInk ? cta !== "switch" : variant === "account" && cta === "upgrade";
 
     return (
         <button
             type="button"
-            data-theme={isPrimary ? "light" : undefined}
+            data-theme={isPrimary && isInk ? "light" : undefined}
             disabled={isBusy || isPlanPending}
             onClick={onSelect}
-            className={cn(CTA_BASE, isPrimary ? CTA_PRIMARY : CTA_SECONDARY)}
+            className={cn(
+                base,
+                isPrimary ? (isInk ? CTA_PRIMARY_ON_INK : CTA_PRIMARY) : CTA_SECONDARY,
+            )}
         >
             {isBusy ? <Spinner /> : label}
         </button>
@@ -130,19 +149,21 @@ function PricingCtaControl({
 
 interface IntervalToggleProps {
     readonly value: BillingInterval;
+    readonly variant: PricingPlansVariant;
     readonly onChange: (value: BillingInterval) => void;
 }
 
-function IntervalToggle({ value, onChange }: IntervalToggleProps) {
+function IntervalToggle({ value, variant, onChange }: IntervalToggleProps) {
     const { t } = useTranslation();
     const optionClass = cn(
-        "inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-pill px-[18px] text-body-sm transition-colors sm:flex-none",
+        "inline-flex flex-1 cursor-pointer items-center justify-center rounded-pill text-body-sm transition-colors sm:flex-none",
+        variant === "page" ? "h-10 gap-2.5 px-[18px]" : "h-9 gap-2 px-4",
         "focus-ring",
     );
 
     return (
         <fieldset className="m-0 flex w-full items-center gap-1 rounded-pill border-0 bg-surface-sunken p-1 sm:inline-flex sm:w-auto">
-            <legend className="sr-only">{t("landingPage.pricing.billingInterval")}</legend>
+            <legend className="sr-only">{t("pricing.billingInterval")}</legend>
             <button
                 type="button"
                 aria-pressed={value === "monthly"}
@@ -154,7 +175,7 @@ function IntervalToggle({ value, onChange }: IntervalToggleProps) {
                         : "text-ink-secondary hover:text-ink",
                 )}
             >
-                {t("landingPage.pricing.monthly")}
+                {t("pricing.monthly")}
             </button>
             <button
                 type="button"
@@ -162,23 +183,31 @@ function IntervalToggle({ value, onChange }: IntervalToggleProps) {
                 onClick={() => onChange("yearly")}
                 className={cn(
                     optionClass,
-                    "pr-2",
+                    variant === "page" ? "pr-2" : "pr-1.5",
                     value === "yearly"
                         ? "bg-ink font-medium text-surface"
                         : "text-ink-secondary hover:text-ink",
                 )}
             >
-                {t("landingPage.pricing.yearly")}
+                {t("pricing.yearly")}
                 <span className="rounded-pill bg-oxblood px-2 py-[3px] font-mono text-tag font-normal text-on-oxblood uppercase">
-                    {t("landingPage.pricing.yearlySavings")}
+                    {t("pricing.yearlySavings")}
                 </span>
             </button>
         </fieldset>
     );
 }
 
-/** VI — Pricing: the three plans, billed monthly or yearly, in the visitor's currency. */
-export default function PricingSection() {
+interface PricingPlansProps {
+    readonly variant: PricingPlansVariant;
+    /** Beside the billing interval switch: the page's title and lead, or the account's heading. */
+    readonly heading: ReactNode;
+    /** The heading level of each plan's name: below the page's h1, or the account section's h3. */
+    readonly planHeadingLevel: "h2" | "h4";
+}
+
+/** The three plans, billed monthly or yearly, in the visitor's currency (board "Pricing · Plans"). */
+export function PricingPlans({ variant, heading, planHeadingLevel }: PricingPlansProps) {
     const { t, i18n } = useTranslation();
     const { preferences } = useUserPreferences();
     // Stored preferences are not validated on load; fall back to EUR for unsupported codes.
@@ -193,6 +222,8 @@ export default function PricingSection() {
     const { handleSubscribe, isLoading } = useStripeBilling();
     const isYearly = billingInterval === "yearly";
     const billingCycle: BillingCycle = isYearly ? "YEARLY" : "MONTHLY";
+    const isAccount = variant === "account";
+    const PlanHeading = planHeadingLevel;
 
     // Charge precision follows the currency's minor unit (none for JPY and KRW), so a yearly
     // per-month equivalent never shows fractions the currency cannot be charged in.
@@ -226,64 +257,87 @@ export default function PricingSection() {
     const prices = PRICING_TIERS.map(priceFor);
     // One size for the whole row, so a short free price never outsizes the paid ones.
     const hasLongPrice = prices.some((price) => price.current.length >= LONG_PRICE_LENGTH);
+    const priceSizeClass = isAccount
+        ? hasLongPrice
+            ? "text-title-md"
+            : "text-title-lg"
+        : hasLongPrice
+          ? "text-title-lg"
+          : "text-display-section";
 
     const noteFor = (tier: PricingTier) => {
-        if (tier.id === "free") return t("landingPage.pricing.alwaysFree");
-        return isYearly
-            ? t("landingPage.pricing.billingNoteYearly")
-            : t("landingPage.pricing.billingNoteMonthly");
+        if (tier.id === "free") return t("pricing.alwaysFree");
+        return isYearly ? t("pricing.billingNoteYearly") : t("pricing.billingNoteMonthly");
     };
 
     return (
-        <LandingSection
-            ground="surface"
-            id={LANDING_PAGE_FRAGMENTS.pricing}
-            labelledBy="pricing-heading"
-            className="border-b border-line-subtle"
-            containerClassName="flex flex-col gap-8 sm:gap-14"
-        >
-            <div className="flex flex-wrap items-end justify-between gap-8">
-                <SectionHeading
-                    id="pricing-heading"
-                    className="max-w-[720px]"
-                    title={<Trans i18nKey="landingPage.pricing.title" />}
-                    intro={t("landingPage.pricing.subtitle")}
+        <div className={cn("flex flex-col", isAccount ? "@container gap-5" : "gap-8 sm:gap-14")}>
+            <div
+                className={cn(
+                    "flex flex-wrap justify-between",
+                    isAccount ? "items-center gap-x-6 gap-y-3" : "items-end gap-8",
+                )}
+            >
+                {heading}
+                <IntervalToggle
+                    value={billingInterval}
+                    variant={variant}
+                    onChange={setBillingInterval}
                 />
-                <IntervalToggle value={billingInterval} onChange={setBillingInterval} />
             </div>
 
-            <div className="flex flex-col gap-5 sm:gap-6">
-                <div className="grid grid-cols-1 items-stretch gap-3 sm:gap-4 lg:grid-cols-3">
+            <div className={cn("flex flex-col", isAccount ? "gap-5" : "gap-5 sm:gap-6")}>
+                <div
+                    className={cn(
+                        "grid grid-cols-1 items-stretch",
+                        isAccount ? "gap-3 @[44rem]:grid-cols-3" : "gap-3 sm:gap-4 lg:grid-cols-3",
+                    )}
+                >
                     {PRICING_TIERS.map((tier, index) => {
                         const price = prices[index];
-                        const isInk = tier.isHighlighted === true;
+                        const isInk = !isAccount && tier.isHighlighted === true;
+                        const cta = pricingCtaFor(tier.id, currentPlan);
+                        const headingId = isAccount
+                            ? `account-plan-${tier.id}`
+                            : `pricing-${tier.id}`;
 
                         return (
                             <article
                                 key={tier.id}
-                                aria-labelledby={`pricing-${tier.id}`}
+                                aria-labelledby={headingId}
+                                aria-current={cta === "current" ? "true" : undefined}
                                 data-theme={isInk ? "dark" : undefined}
                                 className={cn(
-                                    "flex flex-col gap-7 rounded-card p-[22px] text-ink sm:p-[clamp(24px,3vw,36px)]",
+                                    "flex flex-col text-ink",
+                                    isAccount
+                                        ? "gap-5 rounded-panel p-5"
+                                        : "gap-7 rounded-card p-[22px] sm:p-[clamp(24px,3vw,36px)]",
                                     isInk
                                         ? "bg-surface shadow-[0_0_0_1px_rgba(184,147,90,0.45)]"
-                                        : "bg-surface-raised shadow-ring",
+                                        : isAccount && cta === "current"
+                                          ? "bg-surface shadow-[0_0_0_1.5px_var(--ink)]"
+                                          : isAccount
+                                            ? "bg-surface shadow-ring"
+                                            : "bg-surface-raised shadow-ring",
                                 )}
                             >
                                 <div className="flex flex-col gap-2.5">
                                     <div className="flex items-center justify-between gap-3">
-                                        <h3
-                                            id={`pricing-${tier.id}`}
+                                        <PlanHeading
+                                            id={headingId}
                                             className={cn(
-                                                "font-mono text-legend font-normal uppercase sm:text-kicker",
+                                                "font-mono font-normal uppercase",
+                                                isAccount
+                                                    ? "text-kicker"
+                                                    : "text-legend sm:text-kicker",
                                                 isInk ? "text-brass" : "text-brass-ink",
                                             )}
                                         >
                                             {t(tier.nameKey)}
-                                        </h3>
+                                        </PlanHeading>
                                         {isInk && (
                                             <span className="rounded-sm bg-oxblood px-2 py-[3px] font-mono text-tag text-on-oxblood uppercase">
-                                                {t("landingPage.pricing.mostPopular")}
+                                                {t("pricing.mostPopular")}
                                             </span>
                                         )}
                                     </div>
@@ -292,14 +346,17 @@ export default function PricingSection() {
                                     </p>
                                 </div>
 
-                                <div className="flex flex-col gap-2 border-t border-line pt-[22px]">
+                                <div
+                                    className={cn(
+                                        "flex flex-col gap-2 border-t border-line",
+                                        isAccount ? "pt-4" : "pt-[22px]",
+                                    )}
+                                >
                                     <div className="flex flex-wrap items-baseline gap-3">
                                         <span
                                             className={cn(
                                                 "font-serif leading-none",
-                                                hasLongPrice
-                                                    ? "text-title-lg"
-                                                    : "text-display-section",
+                                                priceSizeClass,
                                             )}
                                         >
                                             {price.current}
@@ -307,13 +364,18 @@ export default function PricingSection() {
                                         {price.regular && (
                                             <s className="font-serif text-question text-ink-muted">
                                                 <span className="sr-only">
-                                                    {t("landingPage.pricing.regularPrice")}{" "}
+                                                    {t("pricing.regularPrice")}{" "}
                                                 </span>
                                                 {price.regular}
                                             </s>
                                         )}
                                     </div>
-                                    <span className="font-mono text-legend text-ink-muted uppercase sm:text-label">
+                                    <span
+                                        className={cn(
+                                            "font-mono text-ink-muted uppercase",
+                                            isAccount ? "text-label" : "text-legend sm:text-label",
+                                        )}
+                                    >
                                         {noteFor(tier)}
                                     </span>
                                 </div>
@@ -349,7 +411,8 @@ export default function PricingSection() {
                                 </ul>
 
                                 <PricingCtaControl
-                                    cta={pricingCtaFor(tier.id, currentPlan)}
+                                    cta={cta}
+                                    variant={variant}
                                     isInk={isInk}
                                     canSignUp={isAuthResolved && !isAuthenticated}
                                     isBusy={isLoading}
@@ -365,10 +428,15 @@ export default function PricingSection() {
                         );
                     })}
                 </div>
-                <p className="text-center text-body-sm text-pretty text-ink-muted">
-                    {t("landingPage.pricing.alertTiming")}
+                <p
+                    className={cn(
+                        "text-body-sm text-pretty text-ink-muted",
+                        !isAccount && "text-center",
+                    )}
+                >
+                    {t("pricing.alertTiming")}
                 </p>
             </div>
-        </LandingSection>
+        </div>
     );
 }

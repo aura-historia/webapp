@@ -1,12 +1,16 @@
 export const LANDING_PAGE_FRAGMENTS = {
     hero: "hero",
-    opportunity: "opportunity",
     coverage: "coverage",
-    platform: "platform",
-    agent: "agent",
     howItWorks: "how-it-works",
-    pricing: "pricing",
-    dealers: "dealers",
     newsletter: "newsletter",
     faq: "faq",
+} as const;
+
+/**
+ * Fragments of landing sections that moved to their own page, and where they went. Old links
+ * still point at them: the backend sends plan-locked listings with `https://aura-historia.com/#pricing`.
+ */
+export const MOVED_LANDING_FRAGMENTS = {
+    pricing: "/$lng/pricing",
+    dealers: "/$lng/partner-program",
 } as const;

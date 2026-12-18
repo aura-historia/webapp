@@ -92,7 +92,7 @@ export function AccountPage() {
             <AccountSection
                 id="subscription"
                 title={t("account.subscription.title")}
-                description={t("account.subscription.description")}
+                description={t("account.subscription.descriptionWithPlans")}
             >
                 <SubscriptionPlanSection />
             </AccountSection>

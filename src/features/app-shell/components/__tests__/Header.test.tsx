@@ -73,20 +73,13 @@ describe("Header", () => {
                 "href",
                 "/de#hero",
             );
-            expect(nav.getByRole("link", { name: "Plattform" })).toHaveAttribute(
-                "href",
-                "/de#platform",
-            );
-            expect(nav.queryByRole("link", { name: "Suchanweisungen" })).not.toBeInTheDocument();
-            expect(nav.getByRole("link", { name: "Für Händler" })).toHaveAttribute(
-                "href",
-                "/de#dealers",
-            );
-            expect(nav.getByRole("link", { name: "Preise" })).toHaveAttribute(
-                "href",
-                "/de#pricing",
-            );
+            expect(
+                nav.getByRole("link", { name: "Für Händler und Auktionshäuser" }),
+            ).toHaveAttribute("href", "/de/partner-program");
             expect(nav.getByRole("link", { name: "FAQ" })).toHaveAttribute("href", "/de#faq");
+            // Platform has no section any more; pricing is in the footer only.
+            expect(nav.queryByRole("link", { name: "Plattform" })).not.toBeInTheDocument();
+            expect(nav.queryByRole("link", { name: "Preise" })).not.toBeInTheDocument();
         });
 
         it("shows sign in and the create account call to action when signed out", async () => {
@@ -328,10 +321,10 @@ describe("Header", () => {
 
             const dialog = await screen.findByRole("dialog", { name: "Menü" });
             expect(dialog).toHaveAttribute("data-theme", "dark");
-            expect(within(dialog).getByRole("link", { name: "Für Händler" })).toHaveAttribute(
-                "href",
-                "/de#dealers",
-            );
+            expect(
+                within(dialog).getByRole("link", { name: "Für Händler und Auktionshäuser" }),
+            ).toHaveAttribute("href", "/de/partner-program");
+            expect(within(dialog).queryByRole("link", { name: "Preise" })).not.toBeInTheDocument();
             expect(within(dialog).getByRole("link", { name: "Anmelden" })).toBeInTheDocument();
             expect(within(dialog).getByRole("search")).toBeInTheDocument();
             expect(

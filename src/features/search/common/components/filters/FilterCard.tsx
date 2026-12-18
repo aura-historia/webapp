@@ -138,8 +138,7 @@ function LockedFilterInfo() {
 
     const upgradeLink = (
         <Link
-            to="/$lng"
-            hash="pricing"
+            to="/$lng/pricing"
             onClick={() => setOpen(false)}
             params={true}
             from="/$lng"

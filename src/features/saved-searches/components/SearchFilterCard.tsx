@@ -237,8 +237,7 @@ export function SearchFilterRestingRow({
             <div className="flex items-center justify-between gap-1 lg:justify-end">
                 {locked ? (
                     <Link
-                        to="/$lng"
-                        hash="pricing"
+                        to="/$lng/pricing"
                         params={true}
                         from="/$lng"
                         className={cn(

@@ -45,7 +45,8 @@ Key facts for agents:
 
 ## Website
 
-- [Home](https://aura-historia.com/en): Overview of the platform, plans and frequently asked questions.
+- [Home](https://aura-historia.com/en): Overview of the platform: the search, where Aura Historia searches today, how it works, and frequently asked questions.
+- [Plans and pricing](https://aura-historia.com/en/pricing): The Free, Pro and Ultimate plans with their monthly and yearly prices, watchlist and search-alert limits, and how matches are found.
 - [Search listings](https://aura-historia.com/en/search): Full-text search across all indexed listings.
 - [Provider directory](https://aura-historia.com/en/providers): Every dealer Aura Historia monitors, country by country, with a coverage map, the number of dealers per country against an estimate of eligible dealers, and a search by name. Filter with `?q={name}` and `?country={ISO 3166-1 alpha-2 code}`.
 - [About us](https://aura-historia.com/en/about-us): What Aura Historia does, how it differs from auction aggregators, price databases and marketplaces, who uses it, the team behind it, and frequently asked questions.

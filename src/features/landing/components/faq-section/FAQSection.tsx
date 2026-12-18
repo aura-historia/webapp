@@ -77,7 +77,7 @@ export default function FAQSection() {
 
     return (
         <LandingSection
-            ground="raised"
+            ground="surface"
             id={LANDING_PAGE_FRAGMENTS.faq}
             labelledBy="faq-heading"
             containerClassName="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-[clamp(40px,6vw,96px)]"

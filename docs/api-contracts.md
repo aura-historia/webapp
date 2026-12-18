@@ -591,7 +591,9 @@ admin workflows in [admin workflows](admin-workflows.md).
   - Description-only: the `PublicListingSourceData` summary and the `category` description.
   - Backend commits since without a client change: hidden listings now carry the `url` and `viewUrl`
     `https://aura-historia.com/#pricing` ([backend#2824](https://github.com/aura-historia/backend/issues/2824));
-    listing links already open `viewUrl ?? url` and nothing special-cases the old path.
+    listing links already open `viewUrl ?? url`. Pricing has since moved to `/pricing`; the landing
+    page sends `/#pricing` on to it (`useMovedFragmentRedirect`) until the backend links the new
+    page.
   - Not breaking: an older backend sends no `viewUrl` and only `NAZI_GERMANY`.
 - Changes adopted with the `40f76513aa` capture (against `6781ead662`, 2026-11-06), with their
   decisions:

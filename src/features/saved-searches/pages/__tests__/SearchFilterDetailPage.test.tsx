@@ -222,7 +222,7 @@ describe("SearchFilterDetailPage", () => {
             );
             expect(screen.getByRole("link", { name: "Upgraden zum Fortsetzen" })).toHaveAttribute(
                 "href",
-                "/$lng#pricing",
+                "/$lng/pricing",
             );
             expect(screen.queryByRole("button", { name: "Fortsetzen" })).not.toBeInTheDocument();
             expect(screen.queryByRole("button", { name: "Pausieren" })).not.toBeInTheDocument();

@@ -358,8 +358,7 @@ function LockedStepNotice() {
                 </span>
             </div>
             <Link
-                to="/$lng"
-                hash="pricing"
+                to="/$lng/pricing"
                 params={true}
                 from="/$lng"
                 className={cn(
@@ -867,8 +866,7 @@ export function CreateSearchFilterWizard({
                                                 <>
                                                     {t("searchFilter.saveDialog.ultimateOnly")} ·{" "}
                                                     <Link
-                                                        to="/$lng"
-                                                        hash="pricing"
+                                                        to="/$lng/pricing"
                                                         params={true}
                                                         from="/$lng"
                                                         className={cn(

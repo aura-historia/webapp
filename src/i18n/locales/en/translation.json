@@ -169,6 +169,10 @@
     },
     "careerRole": {
       "title": "{{title}} | Careers at Aura Historia"
+    },
+    "pricing": {
+      "title": "Plans and pricing | Aura Historia",
+      "description": "Compare the Free, Pro and Ultimate plans of Aura Historia: watchlist size, search alerts and how matches are found, billed monthly or yearly."
     }
   },
   "validation": {
@@ -210,10 +214,8 @@
     "wordmark": "Aura Historia",
     "sections": {
       "discover": "Discover",
-      "platform": "Platform",
-      "dealers": "For Dealers",
-      "pricing": "Pricing",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "dealersAndAuctionHouses": "For dealers and auction houses"
     },
     "signIn": "Sign in",
     "createAccount": "Create account",
@@ -255,7 +257,6 @@
     },
     "landingPageLinks": {
       "recentlyAdded": "Recently Added",
-      "discover": "Platform",
       "howItWorks": "How It Works",
       "pricing": "Pricing",
       "newsletter": "Newsletter",
@@ -508,7 +509,9 @@
       "title": "Subscription",
       "currentPlanLabel": "Current plan",
       "manageButton": "Manage subscription",
-      "description": "Change your plan, payment method or billing details with our payment provider."
+      "descriptionWithPlans": "Your plan, and what each plan includes.",
+      "paidNote": "Payment method, invoices and billing details are with our payment provider.",
+      "plansHeading": "Plans"
     },
     "addresses": {
       "title": "Saved addresses",
@@ -1406,59 +1409,6 @@
       },
       "contact": "Something else on your mind? Write to <mail>{{email}}</mail>"
     },
-    "pricing": {
-      "title": "Plans and pricing",
-      "subtitle": "Start freely. Upgrade when watchlists, alerts, and discovery workflows become part of how you follow the market.",
-      "mostPopular": "Most Popular",
-      "free": {
-        "name": "Free",
-        "description": "For first research sessions, spontaneous finds, and a small private shortlist.",
-        "features": {
-          "search": "Unlimited search across indexed providers",
-          "watchlistItems": "50 objects on the private watchlist",
-          "searchAlerts": "3 active search alerts",
-          "alertCriteria": "Search alerts by search term, availability, and price range",
-          "matching": "Matches checked against the listing title and description"
-        }
-      },
-      "pro": {
-        "name": "Pro",
-        "description": "For collectors who follow serious candidates across providers and over time.",
-        "features": {
-          "search": "Unlimited search across indexed providers",
-          "watchlistItems": "200 objects on the private watchlist",
-          "searchAlerts": "7 active search alerts",
-          "alertCriteria": "Search alerts also by provider, auction, date, location, and shipping",
-          "matching": "Matches also checked against the listing photos"
-        }
-      },
-      "ultimate": {
-        "name": "Ultimate",
-        "description": "For demanding collectors who follow many searches and describe precisely what they are looking for.",
-        "features": {
-          "search": "Unlimited search across indexed providers",
-          "watchlistItems": "Unlimited private watchlist",
-          "searchAlerts": "20 active search alerts",
-          "alertCriteria": "Search alerts also by provider, auction, date, location, and shipping",
-          "matching": "Matches also checked against the listing photos",
-          "searchInstructions": "Detailed search instructions for AI-Agent matching"
-        }
-      },
-      "alertTiming": "Search alerts are checked once a day. Watched objects update as changes happen.",
-      "monthly": "Monthly",
-      "yearly": "Yearly",
-      "yearlySavings": "Save 2 months",
-      "billingNoteMonthly": "per month, incl. VAT",
-      "billingNoteYearly": "per month, billed yearly, incl. VAT",
-      "getStartedFree": "Get Started Free",
-      "subscribe": "Subscribe",
-      "currentPlan": "Current plan",
-      "upgrade": "Upgrade",
-      "switchPlan": "Switch plan",
-      "alwaysFree": "Always free",
-      "billingInterval": "Billing interval",
-      "regularPrice": "Regular monthly price:"
-    },
     "hero": {
       "title": "The world's art and antiques market in one search",
       "lead": "One search across dealers, auction houses and marketplaces, in your language, with every object linked to its source.",
@@ -1486,151 +1436,6 @@
         "playLabel": "Play the moving objects"
       }
     },
-    "opportunity": {
-      "title": "A $59.6 billion market, still searched one website at a time",
-      "body": "Art and antiques are no longer found only in local shops; much of the market is now online. Finding them is another matter. Inventory is split across dealer websites, auction catalogues and marketplaces, each with its own language and terms, and an object is often available only for a short time. Aura Historia brings that scattered supply together in one clear view.",
-      "cta": "Search the market",
-      "market": {
-        "label": "Global art & antiques sales · 2025",
-        "value": "$59.6B",
-        "transactions": "across <strong>41.5M</strong> transactions",
-        "segments": {
-          "dealer": {
-            "value": "$34.8B",
-            "label": "Dealer sales"
-          },
-          "publicAuction": {
-            "value": "$20.7B",
-            "label": "Public auction"
-          },
-          "privateAuction": {
-            "value": "$4.2B",
-            "label": "Auction-house private sales"
-          }
-        },
-        "caption": "Auction-only platforms see roughly a third of the market. <strong>Aura Historia also indexes dealers, specialist shops and marketplaces.</strong>",
-        "source": "Source: Art Basel & UBS Art Market Report 2026"
-      },
-      "sellers": {
-        "value": "94,618",
-        "label": "Independent sellers · US + Europe",
-        "caption": "13,362 US antique stores and 81,256 European second-hand and antique retailers — each with its own site, language and vocabulary.",
-        "source": "Source: IBISWorld US 2024 · IBISWorld Europe 2025"
-      }
-    },
-    "platform": {
-      "title": "Built for collectors, decorators and dealers",
-      "intro": "One place for collectors, decorators and dealers — for a market too large, too local and too fragmented to follow by habit.",
-      "moreTools": "More tools · {{count}}",
-      "moreToolsLabel": "More platform tools",
-      "agent": {
-        "kicker": "Detailed search instructions",
-        "title": "Describe what you’re looking for and we watch the market for you",
-        "body": "Add instructions for our AI agent to a search alert, in your own words: era, form, scale, condition, intended use. Every listing is matched using its text and photos, and we notify you of matches.",
-        "demoLabel": "Example detailed search instructions for a search alert and its two latest matches",
-        "review": "Review",
-        "examples": {
-          "gustavian": {
-            "brief": "“A pair of Gustavian side chairs, painted grey, original surface preferred — under €4,000, for a north-facing dining room.”",
-            "chips": {
-              "region": "Sweden · c. 1780–1810",
-              "form": "Seating · pair",
-              "budget": "≤ €4,000",
-              "languages": "SV · DA · DE · EN"
-            },
-            "watching": "Watching · <strong>2 new matches</strong> since Monday"
-          },
-          "meissen": {
-            "brief": "“A Meissen coffee service for six in the onion pattern, complete with cups and saucers — under €3,000, for everyday use.”",
-            "chips": {
-              "region": "Saxony · 19th c.",
-              "form": "Porcelain · service for six",
-              "budget": "≤ €3,000",
-              "languages": "DE · EN · FR · NL"
-            },
-            "watching": "Watching · <strong>4 new matches</strong> this week"
-          },
-          "artDeco": {
-            "brief": "“An Art Deco bronze table lamp, French or Belgian, with a glass shade — up to €2,500, for a reading corner.”",
-            "chips": {
-              "region": "France · Belgium · 1920–1935",
-              "form": "Lighting · table lamp",
-              "budget": "≤ €2,500",
-              "languages": "FR · NL · DE · EN"
-            },
-            "watching": "Watching · <strong>1 new match</strong> today"
-          }
-        },
-        "pause": "Pause",
-        "play": "Play",
-        "pauseLabel": "Pause demo",
-        "playLabel": "Play demo"
-      },
-      "languages": {
-        "kicker": "Any language",
-        "title": "Find listings in other languages from your own",
-        "body": "We read international titles and local dealer vocabulary, so you never have to learn every country's terminology.",
-        "demoLabel": "One query matched to Meissen porcelain listings in three languages",
-        "query": "Meissen porcelain service"
-      },
-      "alerts": {
-        "kicker": "Search alerts",
-        "title": "Alerts when a match appears",
-        "body": "Describe what you want once. We watch newly indexed and updated inventory and bring the right objects back into view.",
-        "demoLabel": "An active search alert for Old Master paintings between €5,000 and €15,000",
-        "name": "Old Master painting",
-        "tags": {
-          "price": "€5,000–15,000",
-          "available": "Available",
-          "dealers": "Dealers"
-        },
-        "matches": "3 new matches this week"
-      },
-      "watchlist": {
-        "kicker": "Private watchlist",
-        "title": "A watchlist for the objects you follow",
-        "body": "Save individual objects to your watchlist and come back when a second look is worthwhile. We notify you when price or availability changes.",
-        "demoLabel": "Three saved objects with recent changes: price lowered, relisted, and sold",
-        "items": {
-          "vanity": "French vanity, c. 1800",
-          "sideboard": "Walnut sideboard",
-          "dressingTable": "Louis XV dressing table"
-        },
-        "status": {
-          "priceDrop": "−12%",
-          "relisted": "Relisted",
-          "sold": "Sold"
-        }
-      },
-      "timeline": {
-        "kicker": "Item timeline",
-        "title": "The price and status history of an object",
-        "body": "Indexed, auctioned, sold, removed, relisted, repriced — every market event stays visible after the first discovery. This is especially useful when judging a price.",
-        "demoLabel": "A listing timeline: indexed, offered at auction and unsold, relisted by a dealer",
-        "events": {
-          "indexed": {
-            "label": "Indexed",
-            "date": "Mar"
-          },
-          "auction": {
-            "label": "Offered at auction · unsold",
-            "date": "May"
-          },
-          "relisted": {
-            "label": "Relisted by dealer",
-            "date": "Sep"
-          }
-        }
-      },
-      "marketWatch": {
-        "kicker": "Market watch",
-        "title": "How prices and offers move across the market",
-        "body": "New objects, price movements and availability changes are tracked continuously — so relevant listings are easier for you to spot.",
-        "demoLabel": "Price history chart showing median asking prices drifting down over twelve months",
-        "measure": "Median asking price",
-        "period": "12 mo"
-      }
-    },
     "coverage": {
       "title": "Where Aura Historia searches today",
       "lead": "We index the online stock of art and antiques dealers, country by country, and keep adding more countries. Auction houses and marketplaces follow soon. See which dealers from your country are listed, and tell us about any you are still missing.",
@@ -1644,32 +1449,61 @@
       },
       "caption": "Countries are coloured by how many of their estimated eligible dealers we monitor, including those with no objects online right now.",
       "captionLink": "Figures and the full list by country"
-    },
-    "dealers": {
-      "title": "Show your inventory where collectors search",
-      "body": "Aura Historia doesn’t replace your shop — we send qualified buyers to it. Become a partner, connect your shop, and your objects appear in front of everyone already searching for them.",
-      "apply": "Apply for admission",
-      "overview": "Partner overview",
-      "newTab": "(opens in a new tab)",
-      "links": {
-        "shopify": {
-          "title": "Partner Connect for Shopify",
-          "description": "Sync listings straight from your Shopify store."
-        },
-        "wordpress": {
-          "title": "Partner Connect for WooCommerce®",
-          "description": "Sync listings from your WooCommerce store on WordPress."
-        },
-        "custom": {
-          "title": "Custom integration via REST API",
-          "description": "For auction houses and larger catalogues."
-        },
-        "dashboard": {
-          "title": "Partner dashboard",
-          "description": "See how collectors find and follow your objects."
-        }
-      }
     }
+  },
+  "pricing": {
+    "title": "Plans and pricing",
+    "subtitle": "Start freely. Upgrade when watchlists, alerts, and discovery workflows become part of how you follow the market.",
+    "mostPopular": "Most Popular",
+    "free": {
+      "name": "Free",
+      "description": "For first research sessions, spontaneous finds, and a small private shortlist.",
+      "features": {
+        "search": "Unlimited search across indexed providers",
+        "watchlistItems": "50 objects on the private watchlist",
+        "searchAlerts": "3 active search alerts",
+        "alertCriteria": "Search alerts by search term, availability, and price range",
+        "matching": "Matches checked against the listing title and description"
+      }
+    },
+    "pro": {
+      "name": "Pro",
+      "description": "For collectors who follow serious candidates across providers and over time.",
+      "features": {
+        "search": "Unlimited search across indexed providers",
+        "watchlistItems": "200 objects on the private watchlist",
+        "searchAlerts": "7 active search alerts",
+        "alertCriteria": "Search alerts also by provider, auction, date, location, and shipping",
+        "matching": "Matches also checked against the listing photos"
+      }
+    },
+    "ultimate": {
+      "name": "Ultimate",
+      "description": "For demanding collectors who follow many searches and describe precisely what they are looking for.",
+      "features": {
+        "search": "Unlimited search across indexed providers",
+        "watchlistItems": "Unlimited private watchlist",
+        "searchAlerts": "20 active search alerts",
+        "alertCriteria": "Search alerts also by provider, auction, date, location, and shipping",
+        "matching": "Matches also checked against the listing photos",
+        "searchInstructions": "Detailed search instructions for AI-Agent matching"
+      }
+    },
+    "alertTiming": "Search alerts are checked once a day. Watched objects update as changes happen.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "yearlySavings": "Save 2 months",
+    "billingNoteMonthly": "per month, incl. VAT",
+    "billingNoteYearly": "per month, billed yearly, incl. VAT",
+    "getStartedFree": "Get Started Free",
+    "subscribe": "Subscribe",
+    "currentPlan": "Current plan",
+    "upgrade": "Upgrade",
+    "switchPlan": "Switch plan",
+    "alwaysFree": "Always free",
+    "billingInterval": "Billing interval",
+    "regularPrice": "Regular monthly price:",
+    "accountLink": "Your plan is also in your account. <account>Go to Subscription</account>"
   },
   "newsletter": {
     "purpose": "I would like to receive email from Aura Historia with newsletters, personalized product recommendations, and information about Aura Historia features and plans. I can unsubscribe at any time.",

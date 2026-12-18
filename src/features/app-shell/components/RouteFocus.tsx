@@ -13,7 +13,7 @@ import { useEffect, useRef } from "react";
  * - the first page load and changes of only the query or the fragment (filters, tabs, `#…` jumps
  *   on the same page), which keep the reader where they are;
  * - a page that moved focus itself on mount (the hero search, a code field);
- * - a navigation to a fragment (`/#pricing`): focus moves to that section instead, as the
+ * - a navigation to a fragment (`/#faq`): focus moves to that section instead, as the
  *   browser does for a fragment link.
  */
 export function RouteFocus() {

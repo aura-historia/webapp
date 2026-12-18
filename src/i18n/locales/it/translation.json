@@ -169,6 +169,10 @@
     },
     "careerRole": {
       "title": "{{title}} | Lavora con noi in Aura Historia"
+    },
+    "pricing": {
+      "title": "Piani e prezzi | Aura Historia",
+      "description": "Confronta i piani Free, Pro e Ultimate di Aura Historia: dimensione della lista privata, avvisi di ricerca e come vengono trovate le corrispondenze, con pagamento mensile o annuale."
     }
   },
   "validation": {
@@ -210,10 +214,8 @@
     "wordmark": "Aura Historia",
     "sections": {
       "discover": "Scoprire",
-      "platform": "Piattaforma",
-      "dealers": "Per i mercanti",
-      "pricing": "Prezzi",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "dealersAndAuctionHouses": "Per mercanti e case d’asta"
     },
     "signIn": "Accedi",
     "createAccount": "Crea account",
@@ -255,7 +257,6 @@
     },
     "landingPageLinks": {
       "recentlyAdded": "Ultimi arrivi",
-      "discover": "Piattaforma",
       "howItWorks": "Come funziona",
       "pricing": "Prezzi",
       "newsletter": "Newsletter",
@@ -508,7 +509,9 @@
       "title": "Abbonamento",
       "currentPlanLabel": "Piano attuale",
       "manageButton": "Gestisci abbonamento",
-      "description": "Cambia piano, metodo di pagamento o dati di fatturazione presso il nostro fornitore di pagamenti."
+      "descriptionWithPlans": "Il tuo piano e cosa include ciascun piano.",
+      "paidNote": "Metodo di pagamento, fatture e dati di fatturazione sono presso il nostro fornitore di pagamenti.",
+      "plansHeading": "Piani"
     },
     "addresses": {
       "title": "Indirizzi salvati",
@@ -1406,59 +1409,6 @@
       },
       "contact": "Hai un’altra domanda? Scrivi a <mail>{{email}}</mail>"
     },
-    "pricing": {
-      "title": "Piani e prezzi",
-      "subtitle": "Inizia gratis. Passa a un piano superiore quando liste private, avvisi e osservazione del mercato diventano parte della tua ricerca abituale.",
-      "mostPopular": "Più popolare",
-      "free": {
-        "name": "Gratuito",
-        "description": "Per prime ricerche, ritrovamenti spontanei e una piccola selezione privata.",
-        "features": {
-          "search": "Ricerca illimitata tra tutti i fornitori indicizzati",
-          "watchlistItems": "50 oggetti nella lista privata",
-          "searchAlerts": "3 avvisi di ricerca attivi",
-          "alertCriteria": "Avvisi per termine di ricerca, disponibilità e fascia di prezzo",
-          "matching": "Risultati verificati su titolo e descrizione dell’annuncio"
-        }
-      },
-      "pro": {
-        "name": "Pro",
-        "description": "Per collezionisti che seguono pezzi importanti tra fornitori diversi e nel tempo.",
-        "features": {
-          "search": "Ricerca illimitata tra tutti i fornitori indicizzati",
-          "watchlistItems": "200 oggetti nella lista privata",
-          "searchAlerts": "7 avvisi di ricerca attivi",
-          "alertCriteria": "Avvisi anche per fornitore, asta, data, posizione e spedizione",
-          "matching": "Risultati verificati anche sulle foto dell’annuncio"
-        }
-      },
-      "ultimate": {
-        "name": "Ultimate",
-        "description": "Per collezionisti esigenti che seguono molte ricerche e descrivono con precisione ciò che cercano.",
-        "features": {
-          "search": "Ricerca illimitata tra tutti i fornitori indicizzati",
-          "watchlistItems": "Lista privata illimitata",
-          "searchAlerts": "20 avvisi di ricerca attivi",
-          "alertCriteria": "Avvisi anche per fornitore, asta, data, posizione e spedizione",
-          "matching": "Risultati verificati anche sulle foto dell’annuncio",
-          "searchInstructions": "Istruzioni di ricerca dettagliate per il confronto tramite agente IA"
-        }
-      },
-      "alertTiming": "Gli avvisi di ricerca vengono controllati una volta al giorno. Gli oggetti seguiti si aggiornano appena cambiano.",
-      "monthly": "Mensile",
-      "yearly": "Annuale",
-      "yearlySavings": "Risparmia 2 mesi",
-      "billingNoteMonthly": "al mese, IVA inclusa",
-      "billingNoteYearly": "al mese, fatturato annualmente, IVA inclusa",
-      "getStartedFree": "Inizia gratis",
-      "subscribe": "Abbonati",
-      "currentPlan": "Piano attuale",
-      "upgrade": "Passa a un piano superiore",
-      "switchPlan": "Cambia piano",
-      "alwaysFree": "Sempre gratuito",
-      "billingInterval": "Periodo di fatturazione",
-      "regularPrice": "Prezzo mensile normale:"
-    },
     "hero": {
       "title": "Il mercato mondiale dell’arte e dell’antiquariato in un’unica ricerca",
       "lead": "Un’unica ricerca tra antiquari, case d’asta e marketplace, nella tua lingua, con ogni oggetto collegato alla sua fonte.",
@@ -1486,151 +1436,6 @@
         "playLabel": "Riproduci gli oggetti in movimento"
       }
     },
-    "opportunity": {
-      "title": "Un mercato da 59,6 miliardi di dollari, ancora esplorato un sito alla volta",
-      "body": "L’arte e l’antiquariato non si trovano più solo nei negozi locali: buona parte del mercato è ormai online. Trovarli è un’altra questione. L’offerta è sparsa tra siti di antiquari, cataloghi d’asta e marketplace, ognuno con la sua lingua e i suoi termini, e un oggetto resta spesso disponibile per poco tempo. Aura Historia riunisce questa offerta dispersa in una visione chiara.",
-      "cta": "Cerca nel mercato",
-      "market": {
-        "label": "Vendite mondiali di arte e antiquariato · 2025",
-        "value": "59,6 Mld $",
-        "transactions": "su <strong>41,5 mln</strong> di transazioni",
-        "segments": {
-          "dealer": {
-            "value": "34,8 Mld $",
-            "label": "Vendite degli antiquari"
-          },
-          "publicAuction": {
-            "value": "20,7 Mld $",
-            "label": "Aste pubbliche"
-          },
-          "privateAuction": {
-            "value": "4,2 Mld $",
-            "label": "Vendite private delle case d’asta"
-          }
-        },
-        "caption": "Le piattaforme solo d’asta vedono circa un terzo del mercato. <strong>Aura Historia indicizza anche antiquari, negozi specializzati e marketplace.</strong>",
-        "source": "Fonte: Art Basel & UBS Art Market Report 2026"
-      },
-      "sellers": {
-        "value": "94.618",
-        "label": "Venditori indipendenti · USA + Europa",
-        "caption": "13.362 negozi di antiquariato negli USA e 81.256 rivenditori di usato e antiquariato in Europa, ognuno con il proprio sito, la propria lingua e il proprio lessico.",
-        "source": "Fonte: IBISWorld US 2024 · IBISWorld Europe 2025"
-      }
-    },
-    "platform": {
-      "title": "Pensata per collezionisti, arredatori e commercianti",
-      "intro": "Un luogo per collezionisti, arredatori e mercanti, per un mercato troppo vasto, troppo locale e troppo frammentato da seguire per abitudine.",
-      "moreTools": "Altri strumenti · {{count}}",
-      "moreToolsLabel": "Altri strumenti della piattaforma",
-      "agent": {
-        "kicker": "Istruzioni di ricerca dettagliate",
-        "title": "Descrivi ciò che cerchi e noi osserviamo il mercato per te",
-        "body": "Aggiungi a un avviso di ricerca istruzioni per il nostro agente IA, con parole tue: epoca, forma, dimensioni, condizioni, uso previsto. Tutti gli annunci vengono valutati in base al testo e alle foto, e ti avvisiamo dei risultati.",
-        "demoLabel": "Esempio di istruzioni di ricerca dettagliate per un avviso e i suoi due risultati più recenti",
-        "review": "Vedi",
-        "examples": {
-          "gustavian": {
-            "brief": "«Una coppia di sedie gustaviane, laccate grigio, preferibilmente con superficie originale, sotto i 4.000 €, per una sala da pranzo esposta a nord.»",
-            "chips": {
-              "region": "Svezia · ca. 1780–1810",
-              "form": "Sedute · coppia",
-              "budget": "≤ 4.000 €",
-              "languages": "SV · DA · DE · EN"
-            },
-            "watching": "In osservazione · <strong>2 nuovi risultati</strong> da lunedì"
-          },
-          "meissen": {
-            "brief": "«Un servizio da caffè Meissen per sei, con motivo a cipolla, completo di tazze e piattini, sotto i 3.000 €, per l’uso quotidiano.»",
-            "chips": {
-              "region": "Sassonia · XIX sec.",
-              "form": "Porcellana · servizio per sei",
-              "budget": "≤ 3.000 €",
-              "languages": "DE · EN · FR · NL"
-            },
-            "watching": "In osservazione · <strong>4 nuovi risultati</strong> questa settimana"
-          },
-          "artDeco": {
-            "brief": "«Una lampada da tavolo Art Déco in bronzo, francese o belga, con paralume in vetro, fino a 2.500 €, per un angolo lettura.»",
-            "chips": {
-              "region": "Francia · Belgio · 1920–1935",
-              "form": "Illuminazione · lampada da tavolo",
-              "budget": "≤ 2.500 €",
-              "languages": "FR · NL · DE · EN"
-            },
-            "watching": "In osservazione · <strong>1 nuovo risultato</strong> oggi"
-          }
-        },
-        "pause": "Pausa",
-        "play": "Riproduci",
-        "pauseLabel": "Metti in pausa la demo",
-        "playLabel": "Riproduci la demo"
-      },
-      "languages": {
-        "kicker": "Ogni lingua",
-        "title": "Trova annunci in altre lingue cercando nella tua",
-        "body": "Leggiamo titoli internazionali e il lessico degli antiquari locali, così non devi imparare la terminologia di ogni paese.",
-        "demoLabel": "Una ricerca che trova porcellana di Meissen in tre lingue",
-        "query": "Servizio in porcellana di Meissen"
-      },
-      "alerts": {
-        "kicker": "Avvisi di ricerca",
-        "title": "Avvisi quando compare una corrispondenza",
-        "body": "Descrivi una volta ciò che cerchi. Osserviamo l’offerta appena indicizzata e aggiornata e riportiamo alla tua attenzione gli oggetti giusti.",
-        "demoLabel": "Un avviso di ricerca attivo per dipinti di antichi maestri tra 5.000 € e 15.000 €",
-        "name": "Dipinto di antico maestro",
-        "tags": {
-          "price": "5.000–15.000 €",
-          "available": "Disponibile",
-          "dealers": "Antiquari"
-        },
-        "matches": "3 nuovi risultati questa settimana"
-      },
-      "watchlist": {
-        "kicker": "Lista privata",
-        "title": "Una lista dei preferiti per gli oggetti che segui",
-        "body": "Salva singoli oggetti nella tua lista dei preferiti e torna quando meritano un secondo sguardo. Ti avvisiamo delle variazioni di prezzo e disponibilità.",
-        "demoLabel": "Tre oggetti salvati con modifiche recenti: prezzo ridotto, rimesso in vendita e venduto",
-        "items": {
-          "vanity": "Toeletta francese, ca. 1800",
-          "sideboard": "Credenza in noce",
-          "dressingTable": "Toeletta Luigi XV"
-        },
-        "status": {
-          "priceDrop": "−12%",
-          "relisted": "Di nuovo in vendita",
-          "sold": "Venduto"
-        }
-      },
-      "timeline": {
-        "kicker": "Cronologia dell’oggetto",
-        "title": "La cronologia di prezzo e stato di un oggetto",
-        "body": "Indicizzato, battuto all’asta, venduto, ritirato, rimesso in vendita, riprezzato: ogni evento di mercato resta visibile dopo la prima scoperta. Ti aiuta soprattutto a valutare un prezzo.",
-        "demoLabel": "Cronologia di un annuncio: indicizzato, offerto all’asta e invenduto, rimesso in vendita da un antiquario",
-        "events": {
-          "indexed": {
-            "label": "Indicizzato",
-            "date": "Mar"
-          },
-          "auction": {
-            "label": "Offerto all’asta · invenduto",
-            "date": "Mag"
-          },
-          "relisted": {
-            "label": "Rimesso in vendita dall’antiquario",
-            "date": "Set"
-          }
-        }
-      },
-      "marketWatch": {
-        "kicker": "Osservatorio di mercato",
-        "title": "Come si muovono prezzi e offerte sul mercato",
-        "body": "Nuovi oggetti, variazioni di prezzo e di disponibilità vengono seguiti di continuo, così ti è più facile individuare gli annunci rilevanti.",
-        "demoLabel": "Grafico dei prezzi: il prezzo richiesto mediano cala leggermente in dodici mesi",
-        "measure": "Prezzo richiesto mediano",
-        "period": "12 mesi"
-      }
-    },
     "coverage": {
       "title": "Dove cerca Aura Historia oggi",
       "lead": "Indicizziamo l’offerta online dei commercianti d’arte e antiquariato paese per paese e aggiungiamo continuamente nuovi paesi. Case d’asta e marketplace arriveranno presto. Verifica quali commercianti del tuo paese sono presenti e segnalaci quelli che ancora ti mancano.",
@@ -1644,32 +1449,61 @@
       },
       "caption": "Ogni paese è colorato in base a quanti dei suoi commercianti idonei stimati seguiamo, compresi quelli che al momento non hanno oggetti online.",
       "captionLink": "Dati ed elenco completo per paese"
-    },
-    "dealers": {
-      "title": "Mostra il tuo inventario dove cercano i collezionisti",
-      "body": "Aura Historia non sostituisce il tuo negozio: ti inviamo acquirenti qualificati. Diventa partner, collega il tuo negozio e i tuoi oggetti appariranno a chi li sta già cercando.",
-      "apply": "Richiedi l’ammissione",
-      "overview": "Panoramica partner",
-      "newTab": "(si apre in una nuova scheda)",
-      "links": {
-        "shopify": {
-          "title": "Partner Connect per Shopify",
-          "description": "Sincronizza gli annunci direttamente dal tuo negozio Shopify."
-        },
-        "wordpress": {
-          "title": "Partner Connect per WooCommerce®",
-          "description": "Sincronizza gli annunci dal tuo negozio WooCommerce su WordPress."
-        },
-        "custom": {
-          "title": "Integrazione personalizzata via API REST",
-          "description": "Per case d’asta e cataloghi più ampi."
-        },
-        "dashboard": {
-          "title": "Dashboard partner",
-          "description": "Scopri come i collezionisti trovano e seguono i tuoi oggetti."
-        }
-      }
     }
+  },
+  "pricing": {
+    "title": "Piani e prezzi",
+    "subtitle": "Inizia gratis. Passa a un piano superiore quando liste private, avvisi e osservazione del mercato diventano parte della tua ricerca abituale.",
+    "mostPopular": "Più popolare",
+    "free": {
+      "name": "Gratuito",
+      "description": "Per prime ricerche, ritrovamenti spontanei e una piccola selezione privata.",
+      "features": {
+        "search": "Ricerca illimitata tra tutti i fornitori indicizzati",
+        "watchlistItems": "50 oggetti nella lista privata",
+        "searchAlerts": "3 avvisi di ricerca attivi",
+        "alertCriteria": "Avvisi per termine di ricerca, disponibilità e fascia di prezzo",
+        "matching": "Risultati verificati su titolo e descrizione dell’annuncio"
+      }
+    },
+    "pro": {
+      "name": "Pro",
+      "description": "Per collezionisti che seguono pezzi importanti tra fornitori diversi e nel tempo.",
+      "features": {
+        "search": "Ricerca illimitata tra tutti i fornitori indicizzati",
+        "watchlistItems": "200 oggetti nella lista privata",
+        "searchAlerts": "7 avvisi di ricerca attivi",
+        "alertCriteria": "Avvisi anche per fornitore, asta, data, posizione e spedizione",
+        "matching": "Risultati verificati anche sulle foto dell’annuncio"
+      }
+    },
+    "ultimate": {
+      "name": "Ultimate",
+      "description": "Per collezionisti esigenti che seguono molte ricerche e descrivono con precisione ciò che cercano.",
+      "features": {
+        "search": "Ricerca illimitata tra tutti i fornitori indicizzati",
+        "watchlistItems": "Lista privata illimitata",
+        "searchAlerts": "20 avvisi di ricerca attivi",
+        "alertCriteria": "Avvisi anche per fornitore, asta, data, posizione e spedizione",
+        "matching": "Risultati verificati anche sulle foto dell’annuncio",
+        "searchInstructions": "Istruzioni di ricerca dettagliate per il confronto tramite agente IA"
+      }
+    },
+    "alertTiming": "Gli avvisi di ricerca vengono controllati una volta al giorno. Gli oggetti seguiti si aggiornano appena cambiano.",
+    "monthly": "Mensile",
+    "yearly": "Annuale",
+    "yearlySavings": "Risparmia 2 mesi",
+    "billingNoteMonthly": "al mese, IVA inclusa",
+    "billingNoteYearly": "al mese, fatturato annualmente, IVA inclusa",
+    "getStartedFree": "Inizia gratis",
+    "subscribe": "Abbonati",
+    "currentPlan": "Piano attuale",
+    "upgrade": "Passa a un piano superiore",
+    "switchPlan": "Cambia piano",
+    "alwaysFree": "Sempre gratuito",
+    "billingInterval": "Periodo di fatturazione",
+    "regularPrice": "Prezzo mensile normale:",
+    "accountLink": "Il tuo piano è anche nel tuo account. <account>Vai ad Abbonamento</account>"
   },
   "newsletter": {
     "purpose": "Desidero ricevere email da Aura Historia con newsletter, consigli personalizzati sui prodotti e informazioni sulle funzionalità e sui piani di Aura Historia. Posso annullare l'iscrizione in qualsiasi momento.",
