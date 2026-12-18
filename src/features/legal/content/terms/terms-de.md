@@ -38,18 +38,18 @@ Wir dürfen ein Nutzerkonto sperren oder einzelne Funktionen vorübergehend eins
 
 ## 3. Leistungsbeschreibung
 
-Aura Historia betreibt eine digitale Recherche-, Discovery- und Analyseplattform für historische und antiquarische Inhalte.
+Aura Historia betreibt einen digitalen Such- und Entdeckungsdienst für Kunst, Antiquitäten und Designobjekte. Der Dienst macht Angebote von Händlern, Auktionshäusern und anderen Anbietern auffindbar und verweist für Kauf, Gebot und Rückfragen auf die Website des jeweiligen Anbieters.
 
 Unsere Leistungen können insbesondere umfassen:
 
-- Such-, Filter- und Analysefunktionen,
+- Such- und Filterfunktionen,
 - Merkliste / Watchlist, Benachrichtigungen und gespeicherte Suchfilter,
 - geografische Such- und Standortfunktionen, etwa Entfernungen und Umkreissuche,
 - kostenlose oder kostenpflichtige digitale Zugänge,
-- KI-gestützt oder redaktionell aufbereitete Informationen,
+- automatisiert oder KI-gestützt aufbereitete Informationen,
 - Partner-, Shop- oder API-Funktionen, soweit angeboten.
 
-Der konkrete Funktionsumfang richtet sich nach der jeweils aktuellen Leistungsbeschreibung, dem gewählten Tarif, dem technischen Stand der Plattform sowie etwaigen gesetzlichen oder regulatorischen Anforderungen.
+Der konkrete Funktionsumfang richtet sich nach der Leistungsbeschreibung und dem Tarif, die Ihnen bei Vertragsschluss angezeigt werden. Spätere Änderungen richten sich nach Abschnitt 14.
 
 Wir schulden keinen bestimmten wirtschaftlichen Erfolg, keine bestimmte Marktverfügbarkeit einzelner Inhalte oder Objekte und keine jederzeit vollständige, richtige oder aktuelle Abbildung externer Datenquellen.
 
@@ -98,15 +98,15 @@ Die Kündigung kann – je nach angebotener Funktion – über das von uns berei
 
 Nach wirksamer Kündigung bleibt der Zugang zu bereits bezahlten Leistungen grundsätzlich bis zum Ende des laufenden Abrechnungszeitraums bestehen, sofern kein Recht zur außerordentlichen Sperrung oder Kündigung aus wichtigem Grund besteht.
 
-Schlägt eine Zahlung fehl, dürfen wir nach angemessener Prüfung und gegebenenfalls Erinnerung den Zugriff auf kostenpflichtige Funktionen einschränken, bis offene Beträge ausgeglichen sind.
+Schlägt eine Zahlung fehl, dürfen wir den Zugriff auf kostenpflichtige Funktionen einschränken, nachdem wir Sie auf den Zahlungsausfall hingewiesen haben und eine angemessene Frist zum Ausgleich des offenen Betrags abgelaufen ist. Die Einschränkung endet, sobald der offene Betrag ausgeglichen ist.
 
-Soweit nicht zwingendes Recht etwas anderes verlangt oder wir ausdrücklich etwas anderes zusagen, werden bereits fällige oder bereits gezahlte Entgelte bei einer Kündigung nicht anteilig erstattet.
+Kündigen Sie ordentlich, erstatten wir bereits gezahlte Entgelte für den laufenden Abrechnungszeitraum nicht anteilig; der Zugang bleibt bis zu dessen Ende bestehen. Das gilt nicht, soweit Ihnen eine Erstattung gesetzlich zusteht, insbesondere nach einem Widerruf (Abschnitt 7), nach einer Vertragsbeendigung wegen einer Änderung nach Abschnitt 14, nach einer berechtigten außerordentlichen Kündigung durch Sie oder wenn wir das Vertragsverhältnis beenden, ohne dass Sie dies zu vertreten haben.
 
 ---
 
 ## 7. Widerrufsrecht für Verbraucher
 
-Verbrauchern steht bei entgeltlichen Fernabsatzverträgen grundsätzlich ein gesetzliches Widerrufsrecht zu.
+Verbrauchern steht bei Fernabsatzverträgen ein gesetzliches Widerrufsrecht nach Maßgabe der folgenden Belehrung zu.
 
 ### 7.1 Widerrufsbelehrung
 
@@ -124,7 +124,7 @@ Hardenbergstraße 80
 Deutschland  
 E-Mail: [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-mittels einer eindeutigen Erklärung (z. B. per E-Mail oder Brief) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren.
+mittels einer eindeutigen Erklärung (z. B. per E-Mail oder Brief) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.
 
 Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.
 
@@ -140,10 +140,10 @@ Ihr Widerrufsrecht kann bei Dienstleistungen vorzeitig erlöschen, wenn wir die 
 
 ### 7.3 Muster-Widerrufsformular
 
-Wenn Sie den Vertrag widerrufen wollen, können Sie folgendes Formular verwenden und an uns zurücksenden:
+Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.
 
 > An Julian Bruder Einzelunternehmen / Aura Historia, Hardenbergstraße 80, 04275 Leipzig, Deutschland, E-Mail: contact@aura-historia.com  
-> Hiermit widerrufe ich / widerrufen wir (*) den von mir / uns (*) abgeschlossenen Vertrag über den Kauf der folgenden digitalen Leistungen (*) / die Erbringung der folgenden Dienstleistung (*)  
+> Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)  
 > Bestellt am (*) / erhalten am (*)  
 > Name des / der Verbraucher(s)  
 > Anschrift des / der Verbraucher(s)  
@@ -166,6 +166,8 @@ Soweit gesetzlich erforderlich, stellen wir Updates bereit, die für die Vertrag
 Aura Historia vermittelt in der Regel **keinen Kaufvertrag über auf der Plattform angezeigte Antiquitäten, Sammlerstücke oder sonstige Waren**.
 
 Angebote, Beschreibungen, Bilder, Preise und Verfügbarkeiten können ganz oder teilweise aus externen Quellen stammen. Ein etwaiger Vertrag über den Kauf solcher Gegenstände kommt ausschließlich mit dem jeweils ausgewiesenen Drittanbieter zustande.
+
+Links zu Anbietern können Partnerlinks (Affiliate-Links) sein. Führt ein solcher Link zu einem Kauf beim Anbieter, können wir vom Anbieter oder von einem Partnernetzwerk eine Provision erhalten. Provisionen, Partnerstatus und Zahlungen beeinflussen die Reihenfolge der Suchergebnisse nicht.
 
 ---
 
@@ -213,13 +215,15 @@ Ein Anspruch auf den Erhalt bestimmter Marketingkommunikation besteht nicht.
 
 ---
 
-## 12. Externe Inhalte, KI und sensible historische Darstellungen
+## 12. Externe Inhalte, KI, sensible Inhalte und Moderation
 
-Die Plattform verarbeitet auch Inhalte aus öffentlich zugänglichen Drittquellen und kann hierfür automatisierte sowie KI-gestützte Verfahren einsetzen.
+Die Plattform verarbeitet Inhalte aus öffentlich zugänglichen Drittquellen sowie von Anbietern übermittelte Inhalte und setzt hierfür automatisierte sowie KI-gestützte Verfahren ein, etwa zur Einordnung, Übersetzung und Sortierung.
 
-Trotz sorgfältiger Entwicklung und Prüfung übernehmen wir keine Gewähr dafür, dass externe Inhalte oder KI-gestützte Einordnungen jederzeit vollständig, richtig, rechtmäßig oder aktuell sind.
+Wir prüfen Angebote nicht auf Richtigkeit, Echtheit, Provenienz oder Rechtmäßigkeit. Externe Inhalte sowie KI-gestützte Einordnungen und Übersetzungen können unvollständig, unrichtig oder nicht aktuell sein. Maßgeblich sind die Angaben des Anbieters auf dessen Website.
 
-Soweit Inhalte aus sensiblen historischen Kontexten angezeigt oder ausgewertet werden, geschieht dies ausschließlich zu dokumentarischen, wissenschaftlichen, archivischen, bildenden oder sonstigen legitimen Zwecken. Technische Schutzmaßnahmen, Warnhinweise oder zustimmungsbasierte Zugriffsbeschränkungen bleiben vorbehalten.
+**Sensible Inhalte:** Angebote des Kunst- und Antiquitätenhandels können Objekte aus sensiblen historischen Zusammenhängen, einschließlich der Zeit des Nationalsozialismus, sowie Nacktdarstellungen und erotische Darstellungen umfassen. Solche Objekte erscheinen, weil sie im Handel angeboten werden; eine Billigung der dargestellten Inhalte ist damit nicht verbunden. Bilder, die als sensibel eingeordnet oder noch nicht eingeordnet sind, blenden wir standardmäßig aus. Angezeigt werden sie nur angemeldeten Nutzern, die dies in ihren Kontoeinstellungen ausdrücklich aktiviert haben. Diese Einstellung ist Personen ab 18 Jahren vorbehalten. Der Dienst richtet sich an Erwachsene und nicht an Kinder. Weitere technische Schutzmaßnahmen und Warnhinweise bleiben vorbehalten.
+
+**Moderation und Meldungen:** Wir können Angebote, Bilder oder Anbieter ganz oder teilweise ausblenden, entfernen oder von der Anzeige ausschließen, wenn sie gegen geltendes Recht oder diese AGB verstoßen, Rechte Dritter verletzen oder der Anbieter die Entfernung verlangt. Die Einordnung von Bildern erfolgt automatisiert. Jede Person kann Inhalte über die Funktion „Angebot melden“ oder „Anbieter melden“ oder per E-Mail an [contact@aura-historia.com](mailto:contact@aura-historia.com) melden. Jede Meldung prüft ein Mitglied unseres Teams; wir treffen darüber keine automatisierten Entscheidungen. Wer eine E-Mail-Adresse angibt, erhält eine Eingangsbestätigung sowie unsere Entscheidung und ihre Gründe. Sind Sie mit einer Entscheidung nicht einverstanden, können Sie uns unter derselben Adresse schreiben; der Rechtsweg bleibt Ihnen offen.
 
 ---
 
@@ -233,11 +237,19 @@ Soweit gesetzlich nicht zwingend zulässig, dürfen Inhalte der Plattform ohne v
 
 ## 14. Verfügbarkeit, Wartung, Änderungen und Updates
 
-Wir bemühen uns um eine hohe Verfügbarkeit der Plattform, schulden jedoch keine ununterbrochene oder fehlerfreie Bereitstellung.
+Wir bemühen uns um eine hohe Verfügbarkeit der Plattform. Eine ununterbrochene Verfügbarkeit ist nicht geschuldet: Wartungsfenster, sicherheitsbedingte Unterbrechungen, technische Weiterentwicklungen, Änderungen externer Datenquellen oder gesetzliche Anforderungen können zeitweise Einschränkungen oder Ausfälle erforderlich machen. Ihre gesetzlichen Rechte bei Mängeln (Abschnitt 8) bleiben bestehen.
 
-Wartungsfenster, sicherheitsbedingte Unterbrechungen, technische Weiterentwicklungen, Änderungen externer Datenquellen oder gesetzliche Anforderungen können Anpassungen, Einschränkungen oder zeitweise Ausfälle erforderlich machen.
+Wir dürfen den Dienst über das zur Aufrechterhaltung der Vertragsmäßigkeit erforderliche Maß hinaus ändern, wenn hierfür ein triftiger Grund vorliegt. Triftige Gründe sind:
 
-Wir dürfen Funktionen, Inhalte und technische Prozesse ändern, wenn dadurch der Vertragszweck nicht unzumutbar beeinträchtigt wird und zwingende gesetzliche Rechte – insbesondere bei Verbrauchern – unberührt bleiben.
+- die Anpassung an geänderte Rechtsvorschriften, Rechtsprechung oder behördliche Anordnungen,
+- die Anpassung an eine neue technische Umgebung oder an gestiegene Nutzerzahlen,
+- der Schutz der Sicherheit des Dienstes und seiner Nutzer,
+- die Änderung oder der Wegfall externer Datenquellen oder von Leistungen Dritter, auf denen eine Funktion beruht,
+- die Verbesserung oder Erweiterung von Funktionen.
+
+Durch eine solche Änderung entstehen Ihnen keine zusätzlichen Kosten. Wir informieren Sie klar und verständlich über die Änderung.
+
+Beeinträchtigt eine Änderung Ihre Zugriffsmöglichkeit auf eine kostenpflichtige Leistung oder deren Nutzbarkeit mehr als nur unerheblich, informieren wir Sie mit angemessener Frist vorab per E-Mail über die Merkmale und den Zeitpunkt der Änderung sowie über Ihre Rechte. Sie können den Vertrag dann innerhalb von 30 Tagen unentgeltlich beenden. Die Frist beginnt mit dem Zugang unserer Information; erfolgt die Änderung später, beginnt sie mit der Änderung. Bereits gezahlte Entgelte für die Zeit nach der Vertragsbeendigung erstatten wir anteilig.
 
 ---
 
@@ -250,13 +262,15 @@ Wir haften unbeschränkt:
 - nach dem Produkthaftungsgesetz,
 - soweit eine ausdrücklich übernommene Garantie betroffen ist.
 
+Das gilt jeweils auch für Pflichtverletzungen unserer gesetzlichen Vertreter und Erfüllungsgehilfen.
+
 Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten haften wir nur auf den vertragstypischen, vorhersehbaren Schaden. Wesentliche Vertragspflichten sind solche, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung Sie regelmäßig vertrauen dürfen.
 
 Im Übrigen ist die Haftung bei leichter Fahrlässigkeit ausgeschlossen.
 
-Eine Haftung für die inhaltliche Richtigkeit, Vollständigkeit, Aktualität oder Rechtmäßigkeit von Daten aus öffentlichen oder externen Quellen sowie für KI-gestützte Auswertungen besteht – vorbehaltlich zwingender gesetzlicher Haftung – nicht.
+Daten aus öffentlichen oder externen Quellen sowie KI-gestützte Auswertungen geben wir so wieder, wie in den Abschnitten 3 und 12 beschrieben. Ihre inhaltliche Richtigkeit, Vollständigkeit und Aktualität gehören nicht zur geschuldeten Leistung. Die vorstehenden Haftungsregeln gelten auch hierfür.
 
-Zwingende gesetzliche Rechte, insbesondere nach Verbraucherschutzrecht, bleiben unberührt.
+Die Haftung nach zwingenden gesetzlichen Vorschriften, insbesondere nach den §§ 327 ff. BGB und der Datenschutz-Grundverordnung, bleibt bestehen.
 
 ---
 
@@ -264,7 +278,7 @@ Zwingende gesetzliche Rechte, insbesondere nach Verbraucherschutzrecht, bleiben 
 
 Sie können Ihr Nutzerkonto jederzeit selbst löschen oder die Beendigung per E-Mail an [contact@aura-historia.com](mailto:contact@aura-historia.com) verlangen.
 
-Wir können das Nutzungsverhältnis aus wichtigem Grund fristlos kündigen oder Accounts sperren, insbesondere bei schwerwiegenden oder wiederholten Verstößen gegen diese AGB, Sicherheitsinteressen, Rechtsverletzungen oder Missbrauch.
+Wir können das Nutzungsverhältnis aus wichtigem Grund fristlos kündigen oder Accounts sperren, insbesondere bei schwerwiegenden oder wiederholten Verstößen gegen diese AGB, Rechtsverletzungen oder Missbrauch. Besteht der wichtige Grund in der Verletzung einer Vertragspflicht, kündigen wir erst nach erfolgloser Abmahnung oder nach Ablauf einer Frist zur Abhilfe, es sei denn, dies ist wegen der Schwere des Verstoßes oder zum Schutz der Sicherheit des Dienstes entbehrlich.
 
 Bereits entstandene Zahlungsansprüche, gesetzliche Aufbewahrungspflichten sowie Ansprüche aus Pflichtverletzungen bleiben von einer Beendigung unberührt.
 
@@ -272,9 +286,13 @@ Bereits entstandene Zahlungsansprüche, gesetzliche Aufbewahrungspflichten sowie
 
 ## 17. Änderungen dieser AGB
 
-Wir können diese AGB mit Wirkung für die Zukunft ändern, wenn hierfür ein triftiger Grund besteht, insbesondere bei Änderungen der Rechtslage, der angebotenen Leistungen, des Abrechnungsmodells oder der technischen Sicherheitsanforderungen.
+Wir können diese AGB mit Wirkung für die Zukunft ändern, soweit dies erforderlich ist, um sie an geänderte Rechtsvorschriften oder Rechtsprechung, an neue oder geänderte Funktionen oder an geänderte technische oder sicherheitsbezogene Anforderungen anzupassen oder um Lücken und Unklarheiten zu beseitigen.
 
-Über wesentliche Änderungen informieren wir Sie in geeigneter Form. Soweit Ihre ausdrückliche Zustimmung gesetzlich erforderlich ist, holen wir diese gesondert ein.
+Änderungen, die das Verhältnis von Leistung und Gegenleistung zu Ihrem Nachteil verschieben, insbesondere Preiserhöhungen für ein laufendes Abonnement, nehmen wir auf diesem Weg nicht vor. Sie bedürfen Ihrer ausdrücklichen Zustimmung. Für Änderungen des Dienstes selbst gilt Abschnitt 14.
+
+Wir teilen Ihnen Änderungen mindestens 30 Tage vor ihrem Inkrafttreten in Textform mit, zum Beispiel per E-Mail. Die Änderungen werden wirksam, wenn Sie ihnen zustimmen. Ihre Zustimmung gilt als erteilt, wenn Sie nicht innerhalb von 30 Tagen nach Zugang der Mitteilung in Textform widersprechen. Auf diese Wirkung und auf Ihr Widerspruchsrecht weisen wir Sie in der Mitteilung besonders hin. Widersprechen Sie, gelten die bisherigen AGB fort; Sie und wir können das Vertragsverhältnis dann zum Ende des laufenden Abrechnungszeitraums beenden.
+
+Partner und andere gewerbliche Nutzer, die Angebote über Aura Historia bereitstellen, können das Vertragsverhältnis vor Ablauf der Mitteilungsfrist beenden.
 
 ---
 
@@ -286,10 +304,10 @@ Information nach § 36 VSBG: Wir sind derzeit weder verpflichtet noch bereit, an
 
 ## 19. Anwendbares Recht und Gerichtsstand
 
-Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts, soweit dem keine zwingenden Verbraucherschutzvorschriften Ihres gewöhnlichen Aufenthaltsstaates entgegenstehen.
+Es gilt das Recht der Bundesrepublik Deutschland. Sind Sie Verbraucher mit gewöhnlichem Aufenthalt in einem anderen Staat, bleibt Ihnen der Schutz der zwingenden Bestimmungen des Rechts dieses Staates erhalten.
 
-Sind Sie Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen oder haben Sie keinen allgemeinen Gerichtsstand in Deutschland, ist – soweit gesetzlich zulässig – Leipzig, Deutschland, ausschließlicher Gerichtsstand.
+Sind Sie Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen, ist Leipzig, Deutschland, ausschließlicher Gerichtsstand für alle Streitigkeiten aus diesem Vertragsverhältnis. Für Verbraucher gelten die gesetzlichen Gerichtsstände.
 
 ---
 
-_Stand: 12.10.2026_
+_Stand: 18.12.2026_

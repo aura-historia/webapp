@@ -35,7 +35,7 @@
     },
     "search": {
       "title": "Search Art and Antiques | Aura Historia",
-      "description": "Search and discover unique art and antiques from trusted dealers on Aura Historia."
+      "description": "Search and discover unique art and antiques from dealers on Aura Historia."
     },
     "login": {
       "title": "Login | Aura Historia",
@@ -497,7 +497,7 @@
       "deleteButton": "Delete Account",
       "warningText": "Are you sure you want to delete your account?",
       "warningTitle": "Do you want to permanently delete your account?",
-      "warningSubtitle": "This action cannot be undone. Your account cannot be restored and all saved data will be permanently deleted.",
+      "warningSubtitle": "This action cannot be undone. Your account cannot be restored; your saved searches, your watchlist and your settings will be permanently lost. Data we are legally required to keep, such as invoice data, remains stored for the prescribed period.",
       "cancelButton": "Cancel",
       "confirmButton": "Yes, delete account",
       "successMessage": "Account was deleted successfully!",
@@ -1389,7 +1389,7 @@
         },
         "dealers": {
           "question": "Which sources are included?",
-          "answer": "We include trusted dealers, specialist shops, auction houses, and marketplaces — including smaller sources that are often less visible on auction-focused platforms. Coverage is expanded continuously."
+          "answer": "We include dealers, specialist shops, auction houses, and marketplaces — including smaller sources that are often less visible on auction-focused platforms. Coverage is expanded continuously."
         },
         "dealerRequest": {
           "question": "Can I suggest a dealer or source?",
@@ -1735,7 +1735,7 @@
     },
     "motivation": {
       "title": "What partners gain",
-      "subtitle": "Partners are highlighted as especially trustworthy, which helps potential new customers trust you.",
+      "subtitle": "Partners are identified as partners of Aura Historia on their listings and on their provider page. This shows prospective customers that your business meets our published admission criteria.",
       "items": {
         "audience": {
           "title": "A global collector community",
@@ -2120,7 +2120,7 @@
     },
     "finalCta": {
       "title": "Apply to become a partner",
-      "subtitle": "Tell us about your business. A member of our team reviews every application and writes to you with the decision. Free of charge, with no contract, and you can leave at any time.",
+      "subtitle": "Tell us about your business. A member of our team reviews every application and writes to you with the decision. Free of charge, and you can leave at any time.",
       "primary": "Apply for admission",
       "secondary": "Email the partner team",
       "criteriaLink": "Check the five criteria first"
@@ -7407,7 +7407,7 @@
         },
         "decision": {
           "title": "Decision",
-          "text": "We tell you our decision and the reasons for it by e-mail."
+          "text": "We tell you our decision and the reasons for it by e-mail. If you disagree, you can write to us; recourse to the courts remains open to you."
         }
       },
       "fallback": "Can’t use the form? Write to <email>{{email}}</email>."

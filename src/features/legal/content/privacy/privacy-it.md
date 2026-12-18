@@ -38,6 +38,8 @@ A seconda dell’utilizzo, ciò può includere in particolare:
 - dati provenienti da fonti pubblicamente accessibili, inclusi contenuti storici o antiquariali
 - dati delle candidature, se vi candidate a una posizione in Aura Historia
 
+**Obbligo di fornire i dati:** Non siete obbligati né per legge né per contratto a fornirci dati personali. Per un account utente abbiamo tuttavia bisogno del vostro indirizzo email e, per i servizi a pagamento, dei dati necessari per la fatturazione e il pagamento; senza di essi non possiamo concludere o eseguire il relativo contratto. Tutti gli altri dati sono facoltativi. Per le candidature si applica la sezione 9.
+
 ---
 
 ## 3. Accesso al sito web e fornitura tecnica
@@ -56,6 +58,8 @@ Il trattamento serve alle seguenti finalità:
 - erogazione dei contenuti
 - sicurezza informatica, prevenzione degli abusi e rilevamento di attacchi
 - analisi degli errori, stabilità e prestazioni
+
+**Fuso orario:** Il nostro servizio di distribuzione Cloudflare ricava dal vostro indirizzo IP un fuso orario approssimativo. Lo utilizziamo soltanto per mostrarvi date e orari in modo adeguato e non lo memorizziamo.
 
 **Immagini dei fornitori:** Di norma non distribuiamo le immagini degli annunci tramite i nostri server. Quando un’immagine viene visualizzata, il vostro browser la richiede direttamente al server del commerciante, della casa d’asta o dell’altro fornitore interessato. Per ragioni tecniche, tale fornitore riceve il vostro indirizzo IP, informazioni sul browser o sullo user agent e l’indirizzo del nostro sito web, ma non la pagina consultata né la vostra ricerca. I fornitori possono avere sede anche al di fuori dell’Unione europea o dello Spazio economico europeo. Non abbiamo alcuna influenza sul trattamento effettuato dal fornitore, che è disciplinato dalle sue informative sulla privacy.
 
@@ -76,7 +80,7 @@ Se create o utilizzate un account utente, trattiamo in particolare:
 - impostazioni dell’account
 - ruoli, autorizzazioni e stato dell’abbonamento
 
-Potete accedere anche con Google o Facebook (Meta). In tal caso riceviamo dal provider che scegliete le informazioni dell’account necessarie per autenticarvi e creare o associare il vostro account Aura Historia. A seconda del provider e delle impostazioni del vostro account presso di esso, queste informazioni possono includere il vostro indirizzo email, il nome e un identificativo dell’account presso il provider. Utilizziamo tali informazioni per l’accesso e la gestione dell’account. Anche Google e Meta trattano le informazioni secondo le proprie informative sulla privacy. Queste opzioni di accesso sono distinte da Google Analytics, Google Maps e dai link Facebook per condividere contenuti.
+Potete accedere anche con Google o Facebook (Meta). In tal caso riceviamo dal provider che scegliete le informazioni dell’account necessarie per autenticarvi e creare o associare il vostro account Aura Historia. A seconda del provider e delle impostazioni del vostro account presso di esso, queste informazioni possono includere il vostro indirizzo email, il nome e un identificativo dell’account presso il provider. Utilizziamo tali informazioni per l’accesso e la gestione dell’account. Anche Google e Meta trattano le informazioni secondo le proprie informative sulla privacy. Queste opzioni di accesso sono distinte da Google Analytics, Google Maps e dai link per condividere contenuti.
 
 Per ulteriori informazioni, consultate l’[Informativa sulla privacy di Google](https://policies.google.com/privacy) e l’[Informativa sulla privacy di Meta](https://www.facebook.com/privacy/policy/).
 
@@ -116,6 +120,8 @@ Quando vengono utilizzate funzionalità partner, shop o di amministrazione, poss
 **Assistenti IA e altre applicazioni collegate:** Se collegate un assistente IA o un’altra applicazione al vostro account, questa vi chiede l’approvazione nella nostra pagina di autorizzazione. La pagina mostra il nome dell’applicazione, il sito web che la identifica e l’indirizzo a cui reindirizza; potete rifiutare la richiesta. Dopo la vostra approvazione, l’applicazione può accedere ai dati e alle funzioni ivi indicati, ad esempio al vostro profilo e ai vostri indirizzi, alle ricerche salvate, alla watchlist e alle notifiche. Per ogni collegamento memorizziamo l’indirizzo del documento client pubblico dell’applicazione, il nome che l’applicazione stessa indica, le autorizzazioni da voi concesse e quando il collegamento è stato creato e usato l’ultima volta. I token di accesso e di aggiornamento sono memorizzati esclusivamente in forma di hash. Per verificare un’applicazione recuperiamo il suo documento client pubblico dal sito web dell’applicazione stessa; con questa richiesta non trasmettiamo dati che vi riguardano e conserviamo il documento al massimo per un’ora. La pagina di autorizzazione può caricare il logo dell’applicazione dall’indirizzo indicato nel suo documento client pubblico, che può essere il sito web dell’applicazione o il server di un fornitore, ad esempio una rete di distribuzione dei contenuti, trasmettendo così il vostro indirizzo IP al server che fornisce il logo. Trattiamo le richieste dell’applicazione come le altre richieste al nostro servizio. I nostri log registrano l’host dell’applicazione e gli eventi di sicurezza, come il riutilizzo di un token di aggiornamento, ma mai i valori dei token né il contenuto dei risultati. Il fornitore dell’applicazione tratta i risultati che riceve secondo la propria informativa sulla privacy. Potete scollegare un’applicazione in qualsiasi momento nel vostro account, alla voce «Token di accesso», «App collegate»; in questo modo ogni suo accesso termina immediatamente. Lo scollegamento non cancella i dati che l’applicazione ha già ricevuto; per tali dati rivolgetevi al suo fornitore. Quanto indicato sul documento client, sul logo e sui dati del collegamento riguarda gli assistenti IA che si identificano con un documento client pubblico. Le altre applicazioni, come le integrazioni di negozi da noi registrate, mostrano anch’esse le autorizzazioni richieste nella pagina di autorizzazione e possono essere scollegate nello stesso punto.
 
 **Collegamento Shopify:** Quando installate il canale di vendita Aura Historia in Shopify e collegate il vostro account Aura Historia, trattiamo il dominio del negozio, i dati dei prodotti, la lingua e la valuta del negozio, nonché profili di spedizione, aree di destinazione, metodi pubblicizzati, condizioni, prezzi e assegnazioni di prodotti e varianti per pubblicare le vostre inserzioni e le informazioni di spedizione supportate su Aura Historia. Le sessioni e le credenziali di accesso Shopify, insieme all’avanzamento limitato delle importazioni, sono archiviate presso Cloudflare. Questa integrazione non richiede dati dei clienti; gli indirizzi precisi di evasione degli ordini non vengono importati. Potete scollegare l’integrazione nel canale Shopify o disinstallare l’app. Questo interrompe nuove importazioni di spedizione e avvia la rimozione delle dichiarazioni di spedizione importate di proprietà dell’integrazione e la revoca dell’accesso ad Aura Historia; le modifiche manuali del partner vengono conservate. Le credenziali e i dati limitati delle attività necessari per una pulizia in sospeso possono essere conservati separatamente per un massimo di sette giorni. Lo scollegamento non conferma automaticamente la cancellazione delle inserzioni già inviate né di tutte le dichiarazioni importate; contattate l’assistenza se la pulizia non è confermata.
+
+**Collegamento WooCommerce:** Quando collegate il vostro negozio WooCommerce al vostro account Aura Historia, vi chiediamo l’approvazione in una pagina di autorizzazione. Per questa operazione memorizziamo presso Cloudflare l’identificativo del vostro account, il negozio interessato, l’indirizzo di reindirizzamento del vostro negozio, le autorizzazioni richieste e, per breve tempo, l’autorizzazione di accesso emessa per il vostro negozio. Un’operazione scade al più tardi dopo 15 minuti; per la revoca di un’autorizzazione di accesso non ritirata, i dati possono essere conservati per un’ulteriore ora al massimo. Nel frattempo impostiamo un cookie tecnicamente necessario, che scade al più tardi dopo 15 minuti. Per limitare gli abusi, contiamo le richieste per indirizzo IP.
 
 **Finalità del trattamento:**
 
@@ -249,7 +255,16 @@ Se trovate una posizione su una bacheca di lavoro di terzi, il suo gestore tratt
 
 ## 10. Cookie, archiviazione locale e archiviazione di sessione
 
-Utilizziamo memorizzazioni tecnicamente necessarie nel vostro browser. Possiamo salvare in cookie o nell’archiviazione locale la lingua selezionata, le preferenze funzionali e le vostre scelte di consenso per ricordarle e applicarle nelle visite successive. L’accesso e la registrazione possono inoltre richiedere una memorizzazione temporanea nel browser. Le funzionalità opzionali di analisi e le mappe esterne vengono utilizzate solo ove consentito dalla legge e dopo il vostro consenso.
+Utilizziamo memorizzazioni tecnicamente necessarie nel vostro browser. Le funzionalità opzionali di analisi e le mappe esterne vengono utilizzate solo ove consentito dalla legge e dopo il vostro consenso.
+
+Nel dettaglio:
+
+- **Impostazioni e scelte di consenso:** un cookie e una voce nell’archiviazione locale, per poter tenere conto delle vostre impostazioni nelle visite successive; durata di conservazione del cookie: un anno.
+- **Lingua:** un cookie con la lingua da voi scelta; durata di conservazione: un anno.
+- **Accesso:** cookie del nostro servizio di autenticazione (Amazon Cognito), che vi mantengono connessi; durata di conservazione: fino a un anno.
+- **Registrazione:** il vostro indirizzo email nell’archiviazione di sessione del browser, fino al completamento della registrazione o alla chiusura della scheda.
+- **Collegamento WooCommerce:** un cookie per la durata dell’operazione di collegamento; al massimo 15 minuti.
+- **Analisi (solo previo consenso):** cookie di Google Analytics (`_ga`, `_ga_<identificativo>`), con cui Google riconosce le visite ricorrenti; durata di conservazione, secondo le impostazioni predefinite di Google, fino a due anni.
 
 **Basi giuridiche:**
 
@@ -357,6 +372,10 @@ Quando avvengono trasferimenti verso paesi terzi, ci basiamo – a seconda del p
 
 Contattateci per informazioni sulle garanzie applicabili a uno specifico trasferimento. Google Analytics e Google Maps sono servizi distinti dal login con Google; il login con Facebook è distinto dalla condivisione di contenuti tramite Facebook.
 
+**Link di condivisione:** Potete condividere gli annunci tramite WhatsApp, Facebook, Telegram e Reddit. Si tratta di semplici link. Solo quando fate clic su uno di questi link vengono trasmessi dati al rispettivo servizio, che li tratta secondo la propria informativa sulla privacy.
+
+**Link ai fornitori:** I link a commercianti, case d’asta e altri fornitori possono essere link di affiliazione (link affiliate) e contenere un identificativo di campagna della rete di affiliazione Partnerize. Se fate clic su un link di questo tipo, il fornitore e la rete di affiliazione possono riconoscere che provenite da Aura Historia; in tale occasione non trasmettiamo il vostro nome, il vostro indirizzo email né la vostra ricerca. Se la visita porta a un acquisto, possiamo ricevere una commissione.
+
 ---
 
 ## 15. Durata della conservazione
@@ -386,7 +405,7 @@ Fatti salvi i requisiti di legge, avete in particolare i seguenti diritti:
 - **Art. 17 GDPR** – diritto alla cancellazione
 - **Art. 18 GDPR** – diritto alla limitazione del trattamento
 - **Art. 20 GDPR** – diritto alla portabilità dei dati
-- **Art. 21 GDPR** – diritto di opposizione ai trattamenti basati sull’art. 6 par. 1 lett. f GDPR
+- **Art. 21 GDPR** – diritto di opposizione (vedi l’avvertenza separata più sotto)
 - **Art. 7 par. 3 GDPR** – diritto di revocare i consensi per il futuro
 
 Le richieste possono essere indirizzate a:
@@ -395,9 +414,17 @@ Le richieste possono essere indirizzate a:
 
 Gli utenti registrati possono inoltre cancellare il proprio account tramite l’area account:
 
-[https://aura-historia.com/account](https://aura-historia.com/account)
+[https://aura-historia.com/it/me/account](/it/me/account)
 
 Si prega di notare che la cancellazione non è possibile nella misura o per il tempo in cui continuiamo ad aver bisogno dei dati per adempiere obblighi legali, per far valere, esercitare o difendere diritti in sede giudiziaria o per ragioni di sicurezza informatica.
+
+### Diritto di opposizione ai sensi dell’art. 21 GDPR
+
+**Avete il diritto di opporvi in qualsiasi momento, per motivi connessi alla vostra situazione particolare, al trattamento dei dati personali che vi riguardano che basiamo sull’art. 6 par. 1 lett. f GDPR. In tal caso non trattiamo più tali dati, salvo che possiamo dimostrare l’esistenza di motivi legittimi cogenti per procedere al trattamento che prevalgono sui vostri interessi, diritti e libertà, oppure che il trattamento serva all’accertamento, all’esercizio o alla difesa di un diritto in sede giudiziaria.**
+
+**Se trattiamo i vostri dati per finalità di marketing diretto, potete opporvi in qualsiasi momento e senza indicarne i motivi; in tal caso non utilizziamo più i dati per tale finalità.**
+
+Potete indirizzare la vostra opposizione, senza particolari formalità, a [contact@aura-historia.com](mailto:contact@aura-historia.com).
 
 ---
 
@@ -422,4 +449,4 @@ Possiamo adeguare le presenti note sulla privacy quando ciò si renda necessario
 
 ---
 
-_Stato: 13.12.2026_
+_Stato: 18.12.2026_

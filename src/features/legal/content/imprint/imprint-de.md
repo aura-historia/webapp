@@ -2,7 +2,7 @@ Angaben gemäß § 5 DDG und § 18 Abs. 2 MStV
 
 ## Diensteanbieter
 
-**Inhaber:** Julian Bruder Einzelunternehmen
+**Inhaber:** Julian Bruder (Einzelunternehmer)
 
 **Betriebsbezeichnung:** Aura Historia
 
@@ -20,7 +20,7 @@ Angaben gemäß § 5 DDG und § 18 Abs. 2 MStV
 
 Soweit auf dieser Website oder innerhalb des Dienstes journalistisch-redaktionell gestaltete Inhalte veröffentlicht werden, ist verantwortlich:
 
-Julian Bruder Einzelunternehmen  
+Julian Bruder  
 Hardenbergstraße 80  
 04275 Leipzig  
 Deutschland
@@ -29,14 +29,14 @@ Deutschland
 
 ## Art des Angebots
 
-Aura Historia betreibt eine Software-as-a-Service-(SaaS)-Plattform für digitale Recherche-, Discovery- und Analysefunktionen im Bereich historischer und antiquarischer Inhalte.
+Aura Historia betreibt einen digitalen Such- und Entdeckungsdienst für Kunst, Antiquitäten und Designobjekte. Der Dienst macht Angebote von Händlern, Auktionshäusern und anderen Anbietern auffindbar und verweist für Kauf, Gebot und Rückfragen auf die Website des jeweiligen Anbieters.
 
 Zum Leistungsumfang können insbesondere gehören:
 
-- Such-, Filter- und Analysefunktionen
-- Merkliste, Benachrichtigungen und personalisierte Einstellungen
+- Such- und Filterfunktionen
+- Merkliste, gespeicherte Suchen, Benachrichtigungen und personalisierte Einstellungen
 - kostenlose und kostenpflichtige digitale Zugänge
-- KI-gestützte oder redaktionell aufbereitete Informationen
+- automatisiert oder KI-gestützt aufbereitete Informationen
 - Funktionen für Partner-Shops oder technische Schnittstellen, soweit angeboten
 
 Die Zahlungsabwicklung für kostenpflichtige digitale Leistungen oder Abonnements erfolgt über [Stripe](https://stripe.com/) (Stripe Payments Europe, Limited, Dublin, Irland). Aura Historia bleibt Vertragspartner des Nutzers für die angebotenen digitalen Leistungen. Stripe kann je nach Zahlungs- und Datenschutzrecht teilweise als eigener Verantwortlicher und teilweise als Dienstleister eingebunden sein.
@@ -49,37 +49,31 @@ Soweit auf der Plattform Antiquitäten, Sammlerstücke oder sonstige Waren Dritt
 
 Die Plattform verarbeitet und indexiert auch Inhalte aus öffentlich zugänglichen Quellen im Internet. Dabei sollen keine Zugangsbeschränkungen umgangen und keine offensichtlich geschützten Bereiche technisch überwunden werden.
 
-Der Dienst dient ausschließlich legitimen Zwecken, insbesondere:
+Aura Historia ist ein kommerzieller Such- und Entdeckungsdienst. Historische Objekte erscheinen bei uns, weil Händler und Auktionshäuser sie anbieten. Dazu können Objekte aus sensiblen historischen Zeiträumen gehören, einschließlich der Zeit des Nationalsozialismus, ebenso Nacktdarstellungen und erotische Darstellungen. Eine politische, ideologische oder propagandistische Billigung solcher Inhalte ist ausdrücklich nicht bezweckt.
 
-- Dokumentation
-- Forschung und wissenschaftlicher Auseinandersetzung
-- Archivierung
-- Bildung und Aufklärung
-- technischer Analyse und Kontextualisierung
-
-Dies kann auch Inhalte aus sensiblen historischen Zeiträumen umfassen, einschließlich Darstellungen aus der Zeit des Nationalsozialismus. Eine politische, ideologische oder propagandistische Billigung solcher Inhalte ist ausdrücklich nicht bezweckt.
-
-Soweit Inhalte unter rechtliche Beschränkungen fallen können, insbesondere im Zusammenhang mit § 86a StGB, können technische Schutzmaßnahmen, Warnhinweise, Unkenntlichmachungen oder an eine ausdrückliche Nutzerentscheidung geknüpfte Anzeigebeschränkungen eingesetzt werden.
+Bilder, die Kennzeichen im Sinne des § 86a StGB, Nacktdarstellungen oder erotische Inhalte zeigen können oder noch nicht eingeordnet sind, blenden wir standardmäßig aus. Angezeigt werden sie nur angemeldeten Nutzern, die dies in ihren Kontoeinstellungen ausdrücklich aktiviert haben. Weitere technische Schutzmaßnahmen, Warnhinweise oder Unkenntlichmachungen bleiben vorbehalten.
 
 ---
 
-## Hinweise zu Inhalten und Haftung
+## Hinweise zu Inhalten
 
-Wir sind für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich. Für automatisiert erfasste, aus öffentlichen Quellen stammende, von Dritten bereitgestellte oder KI-gestützt ausgewertete Informationen übernehmen wir jedoch keine Gewähr für Richtigkeit, Vollständigkeit, Rechtmäßigkeit oder Aktualität.
+Wir sind für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich.
 
-Trotz sorgfältiger Prüfung kann nicht ausgeschlossen werden, dass externe Datenquellen fehlerhafte, veraltete oder rechtswidrige Inhalte enthalten oder dass automatisierte Verfahren und KI-Systeme unzutreffende Einordnungen vornehmen.
+Angebote, Beschreibungen, Bilder und Preise stammen von den jeweiligen Anbietern oder aus öffentlich zugänglichen Quellen und werden automatisiert erfasst. Aura Historia prüft Angebote nicht auf Richtigkeit, Echtheit oder Provenienz. Externe Quellen können fehlerhafte, veraltete oder rechtswidrige Inhalte enthalten, und automatisierte Verfahren und KI-Systeme können unzutreffende Einordnungen vornehmen. Maßgeblich sind die Angaben des Anbieters auf dessen Website.
 
 Bei Kenntnis von konkreten Rechtsverletzungen werden wir betroffene Inhalte oder Verlinkungen im rechtlich gebotenen Umfang prüfen und erforderlichenfalls entfernen, sperren oder die weitere Verarbeitung einstellen.
 
 ---
 
-## Meldung von Rechtsverletzungen / Notice-and-Takedown
+## Meldung von Rechtsverletzungen und Kontaktstellen
 
-Wenn Sie der Auffassung sind, dass Inhalte auf unserer Website oder innerhalb des Dienstes Rechte verletzen oder unzulässig verarbeitet werden, kontaktieren Sie uns bitte unter:
+Wenn Sie der Auffassung sind, dass Inhalte auf unserer Website oder innerhalb des Dienstes rechtswidrig sind, Rechte verletzen oder unzulässig verarbeitet werden, können Sie dies über unser Meldeformular mitteilen: Öffnen Sie das betroffene Angebot oder den betroffenen Anbieter und wählen Sie „Angebot melden“ oder „Anbieter melden“. Alternativ erreichen Sie uns unter:
 
 **E-Mail:** [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-Bitte beschreiben Sie den betroffenen Inhalt möglichst konkret und fügen Sie, soweit vorhanden, Nachweise Ihrer Betroffenheit oder Berechtigung bei. Wir prüfen entsprechende Hinweise mit angemessener Priorität.
+Bitte beschreiben Sie den betroffenen Inhalt möglichst konkret und fügen Sie, soweit vorhanden, Nachweise Ihrer Betroffenheit oder Berechtigung bei. Wenn Sie eine E-Mail-Adresse angeben, erhalten Sie eine Eingangsbestätigung mit einem Aktenzeichen. Jede Meldung prüft ein Mitglied unseres Teams; wir treffen darüber keine automatisierten Entscheidungen. Unsere Entscheidung und ihre Gründe teilen wir Ihnen per E-Mail mit.
+
+**Kontaktstellen nach der Verordnung (EU) 2022/2065 (Gesetz über digitale Dienste):** Zentrale Kontaktstelle für die Behörden der Mitgliedstaaten, die Europäische Kommission und das Europäische Gremium für digitale Dienste (Art. 11) sowie für Nutzer des Dienstes (Art. 12) ist [contact@aura-historia.com](mailto:contact@aura-historia.com). Mitteilungen können auf Deutsch oder Englisch erfolgen.
 
 ---
 
@@ -97,10 +91,4 @@ Inhalte aus öffentlichen oder externen Quellen verbleiben bei den jeweiligen Re
 
 ---
 
-## Anwendbares Recht
-
-Für diese Anbieterkennzeichnung sowie für aus oder im Zusammenhang mit der Nutzung dieser Website entstehende Rechtsfragen gilt das Recht der Bundesrepublik Deutschland, soweit dem keine zwingenden gesetzlichen Vorschriften, insbesondere zwingende Verbraucherschutzvorschriften, entgegenstehen.
-
----
-
-_Stand: 02.11.2026_
+_Stand: 18.12.2026_

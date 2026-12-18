@@ -38,18 +38,18 @@ We may suspend a user account or temporarily restrict individual features where 
 
 ## 3. Description of Services
 
-Aura Historia operates a digital research, discovery, and analysis platform for historical and antiquarian content.
+Aura Historia operates a digital search and discovery service for art, antiques, and design objects. The service makes listings from dealers, auction houses, and other providers discoverable and refers you to the respective provider's website for purchases, bids, and enquiries.
 
 Our services may include in particular:
 
-- search, filtering, and analysis functions,
+- search and filtering functions,
 - watchlists, notifications, and saved search filters,
 - geographic search and location features, such as distances and radius search,
 - free or paid digital access,
-- AI-assisted or editorially prepared information,
+- information prepared by automated or AI-assisted means,
 - partner, shop, or API features where offered.
 
-The specific scope of features depends on the current service description, the selected plan, the technical state of the platform, and any applicable legal or regulatory requirements.
+The specific scope of features is determined by the service description and the plan shown to you when the contract is concluded. Later changes are governed by Section 14.
 
 We do not owe any specific economic success, any specific market availability of individual content or items, or the complete, correct, or up-to-date reflection of external data sources at all times.
 
@@ -98,15 +98,15 @@ Cancellation may be declared via the account or billing management made availabl
 
 After effective cancellation, access to already paid services generally remains available until the end of the current billing period unless there is a right to extraordinary suspension or termination for good cause.
 
-If a payment fails, we may, after appropriate review and, where applicable, reminder, restrict access to paid features until outstanding amounts have been settled.
+If a payment fails, we may restrict access to paid features after we have notified you of the failed payment and a reasonable period for settling the outstanding amount has expired. The restriction ends as soon as the outstanding amount has been settled.
 
-Unless mandatory law requires otherwise or we expressly promise otherwise, fees that are already due or already paid will not be refunded on a pro rata basis after cancellation.
+If you cancel by ordinary notice, we do not refund on a pro rata basis fees already paid for the current billing period; access remains available until the end of that period. This does not apply to the extent you are entitled to a refund by law, in particular after a withdrawal (Section 7), after termination of the contract because of a change under Section 14, after a justified extraordinary termination by you, or if we end the contractual relationship for reasons for which you are not responsible.
 
 ---
 
 ## 7. Right of Withdrawal for Consumers
 
-Consumers generally have a statutory right of withdrawal for distance contracts concluded for consideration.
+Consumers have a statutory right of withdrawal for distance contracts in accordance with the following instructions.
 
 ### 7.1 Withdrawal Instructions
 
@@ -124,7 +124,7 @@ Hardenbergstraße 80
 Germany  
 Email: [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-by means of a clear statement (for example by email or letter) of your decision to withdraw from this contract.
+by means of a clear statement (for example by email or letter) of your decision to withdraw from this contract. You may use the attached model withdrawal form, but it is not obligatory.
 
 To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.
 
@@ -140,10 +140,10 @@ Your right of withdrawal may expire early in the case of services if we have ful
 
 ### 7.3 Model Withdrawal Form
 
-If you wish to withdraw from the contract, you may use and return the following form:
+If you wish to withdraw from the contract, please complete and return this form.
 
 > To Julian Bruder Einzelunternehmen / Aura Historia, Hardenbergstraße 80, 04275 Leipzig, Germany, email: contact@aura-historia.com  
-> I / We (*) hereby withdraw from the contract concluded by me / us (*) for the purchase of the following digital services (*) / the provision of the following service (*)  
+> I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract of sale of the following goods (*)/for the provision of the following service (*)  
 > Ordered on (*) / received on (*)  
 > Name of consumer(s)  
 > Address of consumer(s)  
@@ -166,6 +166,8 @@ Where legally required, we provide updates necessary for the conformity, securit
 Aura Historia generally **does not broker or conclude any sales contract for antiques, collectibles, or other goods displayed on the platform**.
 
 Offers, descriptions, images, prices, and availability may originate in whole or in part from external sources. Any contract for the purchase of such items is concluded exclusively with the respective third-party provider identified for the item.
+
+Links to providers may be partner links (affiliate links). If such a link leads to a purchase from the provider, we may receive a commission from the provider or from a partner network. Commissions, partner status, and payments do not influence the order of search results.
 
 ---
 
@@ -213,13 +215,15 @@ There is no entitlement to receive any particular marketing communication.
 
 ---
 
-## 12. External Content, AI, and Sensitive Historical Depictions
+## 12. External Content, AI, Sensitive Content, and Moderation
 
-The platform also processes content from publicly accessible third-party sources and may use automated and AI-assisted procedures for that purpose.
+The platform processes content from publicly accessible third-party sources and content submitted by providers, and uses automated and AI-assisted procedures for this purpose, for example for classification, translation, and sorting.
 
-Despite careful development and review, we do not warrant that external content or AI-assisted classifications will always be complete, accurate, lawful, or up to date.
+We do not check listings for accuracy, authenticity, provenance, or lawfulness. External content and AI-assisted classifications and translations may be incomplete, inaccurate, or out of date. The information given by the provider on its website is authoritative.
 
-Where content from sensitive historical contexts is displayed or evaluated, this is done exclusively for documentary, scientific, archival, educational, or other legitimate purposes. Technical safeguards, warnings, or consent-based access restrictions remain reserved.
+**Sensitive content:** Listings from the art and antiques trade may include objects from sensitive historical contexts, including the era of National Socialism, as well as depictions of nudity and erotic depictions. Such objects appear because they are offered in the trade; this does not imply any endorsement of the content depicted. By default, we hide images that are classified as sensitive or have not yet been classified. They are displayed only to signed-in users who have expressly enabled this in their account settings. This setting is reserved for persons aged 18 or over. The service is intended for adults and not for children. We reserve the right to use further technical safeguards and warnings.
+
+**Moderation and reports:** We may hide, remove, or exclude from display listings, images, or providers, in whole or in part, if they violate applicable law or these Terms, infringe third-party rights, or the provider requests removal. Images are classified by automated means. Anyone may report content through the "Report this listing" or "Report this provider" function or by email to [contact@aura-historia.com](mailto:contact@aura-historia.com). Every report is reviewed by a member of our team; we do not make automated decisions on reports. Anyone who provides an email address receives an acknowledgement of receipt as well as our decision and the reasons for it. If you disagree with a decision, you may write to us at the same address; recourse to the courts remains open to you.
 
 ---
 
@@ -233,11 +237,19 @@ Unless mandatory law permits otherwise, content from the platform may not be rep
 
 ## 14. Availability, Maintenance, Changes, and Updates
 
-We aim for high availability of the platform but do not owe uninterrupted or error-free provision.
+We aim for high availability of the platform. Uninterrupted availability is not owed: maintenance windows, security-related interruptions, technical improvements, changes in external data sources, or legal requirements may make temporary restrictions or outages necessary. Your statutory rights in the event of defects (Section 8) remain in place.
 
-Maintenance windows, security-related interruptions, technical improvements, changes in external data sources, or legal requirements may make adjustments, restrictions, or temporary outages necessary.
+We may change the service beyond what is necessary to maintain its conformity with the contract if there is a valid reason for doing so. Valid reasons are:
 
-We may change features, content, and technical processes provided that this does not unreasonably undermine the contractual purpose and that mandatory statutory rights – in particular consumer rights – remain unaffected.
+- adaptation to changed legal provisions, case law, or orders of public authorities,
+- adaptation to a new technical environment or to an increased number of users,
+- protection of the security of the service and its users,
+- the change or discontinuation of external data sources or third-party services on which a feature is based,
+- the improvement or extension of features.
+
+Such a change does not result in any additional costs for you. We inform you of the change in a clear and comprehensible manner.
+
+If a change impairs your ability to access a paid service or its usability more than merely insignificantly, we inform you by email, a reasonable period in advance, of the features and time of the change and of your rights. You may then terminate the contract free of charge within 30 days. The period begins when you receive our information; if the change takes place later, it begins with the change. We refund on a pro rata basis fees already paid for the time after termination of the contract.
 
 ---
 
@@ -250,13 +262,15 @@ We are liable without limitation:
 - under the German Product Liability Act,
 - to the extent an expressly assumed guarantee is affected.
 
+This also applies in each case to breaches of duty by our legal representatives and vicarious agents.
+
 In the event of a slightly negligent breach of essential contractual obligations, our liability is limited to the foreseeable damage typical for the contract. Essential contractual obligations are those whose fulfilment is necessary for the proper performance of the contract and on whose observance you may regularly rely.
 
 Otherwise, liability for slight negligence is excluded.
 
-Subject to mandatory statutory liability, we assume no liability for the substantive accuracy, completeness, timeliness, or legality of data from public or external sources or for AI-assisted evaluations.
+We reproduce data from public or external sources and AI-assisted evaluations as described in Sections 3 and 12. Their substantive accuracy, completeness, and timeliness are not part of the service owed. The above liability rules also apply to them.
 
-Mandatory statutory rights, in particular under consumer protection law, remain unaffected.
+Liability under mandatory statutory provisions, in particular under Sections 327 et seq. German Civil Code (BGB) and the General Data Protection Regulation, remains in place.
 
 ---
 
@@ -264,7 +278,7 @@ Mandatory statutory rights, in particular under consumer protection law, remain 
 
 You may delete your user account at any time yourself or request termination by email at [contact@aura-historia.com](mailto:contact@aura-historia.com).
 
-We may terminate the user relationship for good cause with immediate effect or suspend accounts, especially in the event of serious or repeated breaches of these Terms, security interests, legal violations, or misuse.
+We may terminate the user relationship for good cause with immediate effect or suspend accounts, especially in the event of serious or repeated breaches of these Terms, legal violations, or misuse. If the good cause consists in the breach of a contractual obligation, we terminate only after an unsuccessful warning or after a period set for remedy has expired, unless this is dispensable because of the seriousness of the breach or to protect the security of the service.
 
 Payment claims already arisen, statutory retention obligations, and claims arising from breaches of duty remain unaffected by termination.
 
@@ -272,9 +286,13 @@ Payment claims already arisen, statutory retention obligations, and claims arisi
 
 ## 17. Changes to These Terms
 
-We may amend these Terms with future effect where there is a valid reason, in particular changes in the law, the services offered, the billing model, or technical security requirements.
+We may amend these Terms with future effect to the extent this is necessary to adapt them to changed legal provisions or case law, to new or changed features, or to changed technical or security-related requirements, or to remove gaps and ambiguities.
 
-We will inform you of material changes in an appropriate manner. Where your express consent is legally required, we will obtain it separately.
+We do not make changes in this way that shift the relationship between performance and consideration to your disadvantage, in particular price increases for a current subscription. Such changes require your express consent. Section 14 applies to changes to the service itself.
+
+We notify you of changes in text form, for example by email, at least 30 days before they take effect. The changes become effective if you consent to them. Your consent is deemed to have been given if you do not object in text form within 30 days of receiving the notification. In the notification, we specifically draw your attention to this effect and to your right to object. If you object, the previous Terms continue to apply; you and we may then terminate the contractual relationship at the end of the current billing period.
+
+Partners and other business users who provide listings through Aura Historia may terminate the contractual relationship before the notice period expires.
 
 ---
 
@@ -286,10 +304,10 @@ Information pursuant to Section 36 VSBG: We are currently neither obliged nor wi
 
 ## 19. Governing Law and Jurisdiction
 
-The laws of the Federal Republic of Germany apply, excluding the UN Convention on Contracts for the International Sale of Goods, unless mandatory consumer-protection provisions of your country of habitual residence provide otherwise.
+The laws of the Federal Republic of Germany apply. If you are a consumer with your habitual residence in another country, you retain the protection of the mandatory provisions of the law of that country.
 
-If you are a merchant, a legal entity under public law, a special fund under public law, or you do not have a general place of jurisdiction in Germany, Leipzig, Germany shall – to the extent legally permissible – be the exclusive place of jurisdiction.
+If you are a merchant, a legal entity under public law, or a special fund under public law, Leipzig, Germany, is the exclusive place of jurisdiction for all disputes arising from this contractual relationship. The statutory places of jurisdiction apply to consumers.
 
 ---
 
-_Status: 12 October 2026_
+_Status: 18 December 2026_

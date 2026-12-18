@@ -38,18 +38,18 @@ Nous pouvons suspendre un compte utilisateur ou restreindre temporairement certa
 
 ## 3. Description des services
 
-Aura Historia exploite une plateforme numérique de recherche, de découverte et d’analyse de contenus historiques et d’antiquités.
+Aura Historia exploite un service numérique de recherche et de découverte consacré à l’art, aux antiquités et aux objets de design. Le service permet de trouver les annonces de marchands, de maisons de ventes et d’autres fournisseurs et renvoie, pour l’achat, l’enchère et les questions, au site web du fournisseur concerné.
 
 Nos services peuvent notamment inclure :
 
-- des fonctions de recherche, de filtrage et d’analyse,
+- des fonctions de recherche et de filtrage,
 - des watchlists, notifications et filtres de recherche enregistrés,
 - des fonctionnalités géographiques de recherche et de localisation, telles que les distances et la recherche par rayon,
 - un accès numérique gratuit ou payant,
-- des informations préparées de manière éditoriale ou assistée par l’IA,
+- des informations préparées de manière automatisée ou assistée par l’IA,
 - des fonctionnalités partenaires, boutique ou API lorsqu’elles sont proposées.
 
-L’étendue concrète des fonctionnalités dépend de la description actuelle du service, du plan choisi, de l’état technique de la plateforme et des exigences légales ou réglementaires applicables.
+L’étendue concrète des fonctionnalités dépend de la description du service et du plan qui vous sont affichés lors de la conclusion du contrat. Les modifications ultérieures sont régies par la section 14.
 
 Nous ne garantissons aucun succès économique déterminé, aucune disponibilité précise de contenus ou d’objets particuliers, ni une représentation toujours complète, correcte ou à jour des sources de données externes.
 
@@ -98,15 +98,15 @@ La résiliation peut être déclarée via la gestion du compte ou de la facturat
 
 Après résiliation effective, l’accès aux services déjà payés reste en principe disponible jusqu’à la fin de la période de facturation en cours, sauf si un droit de suspension ou de résiliation extraordinaire pour motif valable existe.
 
-En cas d’échec d’un paiement, nous pouvons, après examen approprié et, le cas échéant, relance, restreindre l’accès aux fonctionnalités payantes jusqu’au règlement des montants dus.
+En cas d’échec d’un paiement, nous pouvons restreindre l’accès aux fonctionnalités payantes après vous avoir informé du défaut de paiement et après l’expiration d’un délai raisonnable pour régler le montant dû. La restriction prend fin dès que le montant dû est réglé.
 
-Sauf si le droit impératif en dispose autrement ou si nous promettons expressément le contraire, les montants déjà exigibles ou déjà payés ne sont pas remboursés au prorata après résiliation.
+Si vous résiliez de manière ordinaire, nous ne remboursons pas au prorata les montants déjà payés pour la période de facturation en cours ; l’accès reste disponible jusqu’à la fin de celle-ci. Cela ne s’applique pas dans la mesure où un remboursement vous est dû en vertu de la loi, notamment après une rétractation (section 7), après la fin du contrat en raison d’une modification visée à la section 14, après une résiliation extraordinaire justifiée de votre part ou lorsque nous mettons fin à la relation contractuelle sans que cela vous soit imputable.
 
 ---
 
 ## 7. Droit de rétractation des consommateurs
 
-Les consommateurs disposent en principe d’un droit légal de rétractation pour les contrats à distance conclus à titre onéreux.
+Les consommateurs disposent, pour les contrats à distance, d’un droit légal de rétractation conformément à l’information ci-après.
 
 ### 7.1 Information sur le droit de rétractation
 
@@ -124,7 +124,7 @@ Hardenbergstraße 80
 Allemagne  
 E-mail : [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-votre décision de rétractation du présent contrat au moyen d’une déclaration dénuée d’ambiguïté (par exemple par e-mail ou courrier).
+votre décision de rétractation du présent contrat au moyen d’une déclaration dénuée d’ambiguïté (par exemple par e-mail ou courrier). Vous pouvez utiliser le modèle de formulaire de rétractation ci-joint mais ce n’est pas obligatoire.
 
 Pour que le délai de rétractation soit respecté, il suffit que vous transmettiez votre communication relative à l’exercice du droit de rétractation avant l’expiration du délai.
 
@@ -140,10 +140,10 @@ Le droit de rétractation peut s’éteindre de manière anticipée pour les ser
 
 ### 7.3 Modèle de formulaire de rétractation
 
-Si vous souhaitez vous rétracter du contrat, vous pouvez utiliser et nous retourner le formulaire suivant :
+Veuillez compléter et renvoyer le présent formulaire uniquement si vous souhaitez vous rétracter du contrat.
 
 > À Julian Bruder Einzelunternehmen / Aura Historia, Hardenbergstraße 80, 04275 Leipzig, Allemagne, e-mail : contact@aura-historia.com  
-> Je / Nous (*) vous notifie / notifions par la présente ma / notre (*) rétractation du contrat portant sur l’achat du service numérique suivant (*) / la fourniture du service suivant (*)  
+> Je/nous (*) vous notifie/notifions (*) par la présente ma/notre (*) rétractation du contrat portant sur la vente du bien (*)/pour la prestation de services (*) ci-dessous  
 > Commandé le (*) / reçu le (*)  
 > Nom du (des) consommateur(s)  
 > Adresse du (des) consommateur(s)  
@@ -166,6 +166,8 @@ Lorsque la loi l’exige, nous fournissons les mises à jour nécessaires à la 
 Aura Historia, en règle générale, **ne sert pas d’intermédiaire et ne conclut aucun contrat de vente concernant les antiquités, objets de collection ou autres biens affichés sur la plateforme**.
 
 Les offres, descriptions, images, prix et disponibilités peuvent provenir en tout ou en partie de sources externes. Tout contrat d’achat relatif à de tels articles est conclu exclusivement avec le tiers identifié pour l’article concerné.
+
+Les liens vers les fournisseurs peuvent être des liens partenaires (liens d’affiliation). Si un tel lien aboutit à un achat auprès du fournisseur, nous pouvons recevoir une commission du fournisseur ou d’un réseau d’affiliation. Les commissions, le statut de partenaire et les paiements n’influencent pas l’ordre des résultats de recherche.
 
 ---
 
@@ -213,13 +215,15 @@ Vous ne disposez d’aucun droit à recevoir une communication marketing déterm
 
 ---
 
-## 12. Contenus externes, IA et représentations historiques sensibles
+## 12. Contenus externes, IA, contenus sensibles et modération
 
-La plateforme traite également des contenus provenant de sources publiques de tiers et peut utiliser à cette fin des procédés automatisés et assistés par l’IA.
+La plateforme traite des contenus provenant de sources publiques de tiers ainsi que des contenus transmis par les fournisseurs et utilise à cette fin des procédés automatisés et assistés par l’IA, par exemple pour la classification, la traduction et le tri.
 
-Malgré un développement et un contrôle attentifs, nous ne garantissons pas que les contenus externes ou les classifications assistées par l’IA soient toujours complets, exacts, licites ou à jour.
+Nous ne vérifions ni l’exactitude, ni l’authenticité, ni la provenance, ni la licéité des annonces. Les contenus externes ainsi que les classifications et traductions assistées par l’IA peuvent être incomplets, inexacts ou ne pas être à jour. Les indications du fournisseur sur son site web font foi.
 
-Lorsque des contenus issus de contextes historiques sensibles sont affichés ou évalués, cela se fait exclusivement à des fins documentaires, scientifiques, archivistiques, éducatives ou à d’autres fins légitimes. Nous nous réservons des mesures de protection techniques, des avertissements ou des restrictions d’accès fondées sur le consentement.
+**Contenus sensibles :** Les annonces du commerce de l’art et des antiquités peuvent comprendre des objets issus de contextes historiques sensibles, y compris l’époque du national-socialisme, ainsi que des représentations de nus et des représentations érotiques. Ces objets apparaissent parce qu’ils sont proposés dans le commerce ; cela n’implique aucune approbation des contenus représentés. Nous masquons par défaut les images classées comme sensibles ou qui n’ont pas encore été classées. Elles ne sont affichées qu’aux utilisateurs connectés qui l’ont expressément activé dans les paramètres de leur compte. Ce paramètre est réservé aux personnes âgées de 18 ans ou plus. Le service s’adresse aux adultes et non aux enfants. Nous nous réservons d’autres mesures techniques de protection et avertissements.
+
+**Modération et signalements :** Nous pouvons masquer, retirer ou exclure de l’affichage, en tout ou en partie, des annonces, des images ou des fournisseurs lorsqu’ils enfreignent le droit applicable ou les présentes Conditions, portent atteinte aux droits de tiers ou lorsque le fournisseur en demande le retrait. La classification des images est automatisée. Toute personne peut signaler des contenus au moyen de la fonction « Signaler cette annonce » ou « Signaler ce fournisseur » ou par e-mail à [contact@aura-historia.com](mailto:contact@aura-historia.com). Chaque signalement est examiné par un membre de notre équipe ; nous ne prenons aucune décision automatisée à ce sujet. Toute personne qui indique une adresse e-mail reçoit un accusé de réception ainsi que notre décision et ses motifs. Si vous n’êtes pas d’accord avec une décision, vous pouvez nous écrire à la même adresse ; la voie judiciaire vous reste ouverte.
 
 ---
 
@@ -233,11 +237,19 @@ Sauf disposition impérative contraire de la loi, les contenus de la plateforme 
 
 ## 14. Disponibilité, maintenance, modifications et mises à jour
 
-Nous visons une haute disponibilité de la plateforme, sans toutefois garantir une fourniture ininterrompue ou exempte d’erreurs.
+Nous visons une haute disponibilité de la plateforme. Une disponibilité ininterrompue n’est pas due : des fenêtres de maintenance, des interruptions liées à la sécurité, des améliorations techniques, des modifications de sources de données externes ou des exigences légales peuvent rendre nécessaires des restrictions ou interruptions temporaires. Vos droits légaux en cas de défaut (section 8) subsistent.
 
-Des fenêtres de maintenance, des interruptions liées à la sécurité, des améliorations techniques, des modifications de sources de données externes ou des exigences légales peuvent rendre nécessaires des adaptations, restrictions ou interruptions temporaires.
+Nous pouvons modifier le service au-delà de ce qui est nécessaire pour maintenir sa conformité au contrat lorsqu’il existe une raison valable de le faire. Constituent des raisons valables :
 
-Nous pouvons modifier les fonctionnalités, contenus et processus techniques à condition que cela ne compromette pas de manière déraisonnable l’objectif contractuel et que les droits légaux impératifs – en particulier les droits des consommateurs – demeurent inchangés.
+- l’adaptation à une modification de la législation, de la jurisprudence ou à des injonctions des autorités,
+- l’adaptation à un nouvel environnement technique ou à une augmentation du nombre d’utilisateurs,
+- la protection de la sécurité du service et de ses utilisateurs,
+- la modification ou la disparition de sources de données externes ou de prestations de tiers sur lesquelles repose une fonctionnalité,
+- l’amélioration ou l’extension de fonctionnalités.
+
+Une telle modification n’entraîne aucun coût supplémentaire pour vous. Nous vous informons de la modification de manière claire et compréhensible.
+
+Si une modification a, sur votre accès à un service payant ou sur son utilisation, une incidence négative qui n’est pas seulement mineure, nous vous informons à l’avance par e-mail, dans un délai raisonnable, des caractéristiques et de la date de la modification ainsi que de vos droits. Vous pouvez alors mettre fin au contrat sans frais dans un délai de 30 jours. Le délai court à compter de la réception de notre information ; si la modification intervient plus tard, il court à compter de la modification. Nous remboursons au prorata les montants déjà payés pour la période postérieure à la fin du contrat.
 
 ---
 
@@ -250,13 +262,15 @@ Notre responsabilité est illimitée :
 - au titre de la loi allemande sur la responsabilité du fait des produits,
 - dans la mesure où une garantie expressément assumée est concernée.
 
+Cela vaut également, dans chaque cas, pour les manquements de nos représentants légaux et de nos auxiliaires d’exécution.
+
 En cas de violation par négligence légère d’obligations contractuelles essentielles, notre responsabilité est limitée au dommage prévisible typique du contrat. Les obligations contractuelles essentielles sont celles dont l’exécution permet la bonne réalisation du contrat et sur le respect desquelles vous pouvez régulièrement compter.
 
 Pour le reste, la responsabilité pour négligence légère est exclue.
 
-Sous réserve de la responsabilité légale impérative, nous n’assumons aucune responsabilité quant à l’exactitude matérielle, l’exhaustivité, l’actualité ou la licéité des données provenant de sources publiques ou externes ni quant aux évaluations assistées par l’IA.
+Nous restituons les données provenant de sources publiques ou externes ainsi que les évaluations assistées par l’IA de la manière décrite aux sections 3 et 12. Leur exactitude matérielle, leur exhaustivité et leur actualité ne font pas partie de la prestation due. Les règles de responsabilité qui précèdent s’y appliquent également.
 
-Les droits impératifs prévus par la loi, notamment en matière de protection des consommateurs, restent inchangés.
+La responsabilité découlant de dispositions légales impératives, notamment des §§ 327 et suivants du Code civil allemand (BGB) et du Règlement général sur la protection des données, subsiste.
 
 ---
 
@@ -264,7 +278,7 @@ Les droits impératifs prévus par la loi, notamment en matière de protection d
 
 Vous pouvez supprimer votre compte utilisateur à tout moment vous-même ou demander la résiliation par e-mail à [contact@aura-historia.com](mailto:contact@aura-historia.com).
 
-Nous pouvons mettre fin à la relation d’utilisation avec effet immédiat pour motif valable ou suspendre des comptes, notamment en cas de violations graves ou répétées des présentes Conditions, d’intérêts de sécurité, de violations de la loi ou d’abus.
+Nous pouvons mettre fin à la relation d’utilisation avec effet immédiat pour motif valable ou suspendre des comptes, notamment en cas de violations graves ou répétées des présentes Conditions, de violations de la loi ou d’abus. Lorsque le motif valable consiste en la violation d’une obligation contractuelle, nous ne résilions qu’après une mise en demeure restée sans effet ou après l’expiration d’un délai accordé pour y remédier, à moins que cela ne soit superflu en raison de la gravité de la violation ou pour protéger la sécurité du service.
 
 Les créances de paiement déjà nées, les obligations légales de conservation et les prétentions résultant de manquements à des obligations subsistent après la cessation.
 
@@ -272,9 +286,13 @@ Les créances de paiement déjà nées, les obligations légales de conservation
 
 ## 17. Modifications des présentes Conditions
 
-Nous pouvons modifier les présentes Conditions pour l’avenir lorsqu’il existe un motif valable, notamment en cas de changement de la législation, des services proposés, du modèle de facturation ou des exigences techniques de sécurité.
+Nous pouvons modifier les présentes Conditions pour l’avenir dans la mesure où cela est nécessaire pour les adapter à une modification de la législation ou de la jurisprudence, à des fonctionnalités nouvelles ou modifiées ou à une modification des exigences techniques ou de sécurité, ou pour combler des lacunes et lever des ambiguïtés.
 
-Nous vous informerons des modifications substantielles de manière appropriée. Lorsque votre consentement exprès est juridiquement requis, nous l’obtiendrons séparément.
+Nous ne procédons pas par cette voie à des modifications qui déplacent à votre détriment le rapport entre prestation et contrepartie, en particulier à des augmentations de prix pour un abonnement en cours. Elles nécessitent votre consentement exprès. Les modifications du service lui-même sont régies par la section 14.
+
+Nous vous communiquons les modifications au moins 30 jours avant leur entrée en vigueur sous forme de texte, par exemple par e-mail. Les modifications prennent effet si vous y consentez. Votre consentement est réputé donné si vous ne vous y opposez pas sous forme de texte dans un délai de 30 jours à compter de la réception de la communication. Nous attirons spécialement votre attention, dans la communication, sur cet effet et sur votre droit d’opposition. Si vous vous y opposez, les Conditions antérieures continuent de s’appliquer ; vous et nous pouvons alors mettre fin à la relation contractuelle à la fin de la période de facturation en cours.
+
+Les partenaires et autres utilisateurs professionnels qui proposent des annonces via Aura Historia peuvent mettre fin à la relation contractuelle avant l’expiration du délai de préavis.
 
 ---
 
@@ -286,10 +304,10 @@ Information conformément au § 36 VSBG : Nous ne sommes actuellement ni tenus n
 
 ## 19. Droit applicable et juridiction compétente
 
-Le droit de la République fédérale d’Allemagne s’applique, à l’exclusion de la Convention des Nations unies sur les contrats de vente internationale de marchandises, sauf disposition impérative contraire du droit de la consommation de votre pays de résidence habituelle.
+Le droit de la République fédérale d’Allemagne s’applique. Si vous êtes un consommateur ayant sa résidence habituelle dans un autre État, vous conservez la protection que vous assurent les dispositions impératives du droit de cet État.
 
-Si vous êtes commerçant, personne morale de droit public, patrimoine spécial de droit public ou si vous n’avez pas de juridiction générale en Allemagne, Leipzig, Allemagne, est – dans la mesure permise par la loi – la juridiction exclusive.
+Si vous êtes commerçant, personne morale de droit public ou patrimoine spécial de droit public, Leipzig, Allemagne, est la juridiction exclusive pour tous les litiges découlant de la présente relation contractuelle. Pour les consommateurs, les règles légales de compétence s’appliquent.
 
 ---
 
-_Version du 12.10.2026_
+_Version du 18.12.2026_

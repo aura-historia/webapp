@@ -38,18 +38,18 @@ Possiamo sospendere un account utente o limitare temporaneamente singole funzion
 
 ## 3. Descrizione dei servizi
 
-Aura Historia gestisce una piattaforma digitale di ricerca, scoperta e analisi di contenuti storici e antiquariali.
+Aura Historia gestisce un servizio digitale di ricerca e scoperta per arte, antiquariato e oggetti di design. Il servizio rende reperibili gli annunci di commercianti, case d’asta e altri fornitori e, per acquisti, offerte in asta e richieste di informazioni, rinvia al sito web del rispettivo fornitore.
 
 I nostri servizi possono includere in particolare:
 
-- funzioni di ricerca, filtro e analisi,
+- funzioni di ricerca e filtro,
 - watchlist, notifiche e filtri di ricerca salvati,
 - funzionalità geografiche di ricerca e posizione, come distanze e ricerca per raggio,
 - accesso digitale gratuito o a pagamento,
-- informazioni elaborate a livello editoriale o con il supporto dell’IA,
+- informazioni elaborate in modo automatizzato o con il supporto dell’IA,
 - funzionalità partner, shop o API, ove offerte.
 
-La portata concreta delle funzionalità dipende dalla descrizione attuale del servizio, dal piano selezionato, dallo stato tecnico della piattaforma e dagli eventuali requisiti legali o regolatori applicabili.
+La portata concreta delle funzionalità dipende dalla descrizione del servizio e dal piano che vi vengono mostrati al momento della conclusione del contratto. Le modifiche successive sono disciplinate dalla sezione 14.
 
 Non garantiamo alcun successo economico specifico, alcuna disponibilità determinata di singoli contenuti o oggetti né una rappresentazione sempre completa, corretta o aggiornata di fonti di dati esterne.
 
@@ -98,15 +98,15 @@ La disdetta può essere effettuata tramite la gestione dell’account o della fa
 
 Dopo l’efficacia della disdetta, l’accesso ai servizi già pagati rimane normalmente disponibile fino alla fine del periodo di fatturazione in corso, salvo che sussista un diritto di sospensione o risoluzione straordinaria per giusta causa.
 
-Se un pagamento non va a buon fine, possiamo, previa opportuna verifica e, se del caso, sollecito, limitare l’accesso alle funzionalità a pagamento fino al saldo degli importi dovuti.
+Se un pagamento non va a buon fine, possiamo limitare l’accesso alle funzionalità a pagamento dopo avervi informato del mancato pagamento e una volta decorso un termine adeguato per il saldo dell’importo dovuto. La limitazione cessa non appena l’importo dovuto è saldato.
 
-Salvo che norme imperative dispongano diversamente o che noi promettiamo espressamente altro, gli importi già esigibili o già pagati non vengono rimborsati pro rata in caso di cancellazione.
+In caso di disdetta ordinaria da parte vostra, non rimborsiamo pro rata i corrispettivi già pagati per il periodo di fatturazione in corso; l’accesso rimane disponibile fino alla fine di tale periodo. Ciò non vale nella misura in cui abbiate diritto per legge a un rimborso, in particolare dopo un recesso (sezione 7), dopo la cessazione del contratto a seguito di una modifica ai sensi della sezione 14, dopo una vostra legittima risoluzione straordinaria oppure se poniamo fine al rapporto contrattuale senza che ciò sia a voi imputabile.
 
 ---
 
 ## 7. Diritto di recesso per i consumatori
 
-I consumatori dispongono in linea di principio di un diritto legale di recesso nei contratti a distanza conclusi a titolo oneroso.
+Nei contratti a distanza i consumatori dispongono di un diritto legale di recesso secondo quanto indicato nella seguente informativa.
 
 ### 7.1 Informativa sul diritto di recesso
 
@@ -124,7 +124,7 @@ Hardenbergstraße 80
 Germania  
 Email: [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-mediante una dichiarazione esplicita (ad esempio via email o lettera) della vostra decisione di recedere dal presente contratto.
+mediante una dichiarazione esplicita (ad esempio via email o lettera) della vostra decisione di recedere dal presente contratto. A tal fine potete utilizzare il modulo tipo di recesso allegato, ma non è obbligatorio.
 
 Per rispettare il termine di recesso, è sufficiente che inviate la comunicazione relativa all’esercizio del diritto prima della scadenza del periodo di recesso.
 
@@ -140,10 +140,10 @@ Il diritto di recesso può estinguersi anticipatamente nel caso di servizi se ab
 
 ### 7.3 Modulo tipo di recesso
 
-Se desiderate recedere dal contratto, potete utilizzare e restituirci il seguente modulo:
+Compilare e restituire il presente modulo solo se si desidera recedere dal contratto.
 
 > A Julian Bruder Einzelunternehmen / Aura Historia, Hardenbergstraße 80, 04275 Lipsia, Germania, email: contact@aura-historia.com  
-> Con la presente io / noi (*) notifichiamo il recesso dal mio / nostro (*) contratto relativo all’acquisto del seguente servizio digitale (*) / alla prestazione del seguente servizio (*)  
+> Con la presente io/noi (*) notifichiamo il recesso dal mio/nostro (*) contratto di vendita dei seguenti beni/servizi (*)  
 > Ordinato il (*) / ricevuto il (*)  
 > Nome del/dei consumatore/i  
 > Indirizzo del/dei consumatore/i  
@@ -166,6 +166,8 @@ Laddove richiesto dalla legge, forniamo gli aggiornamenti necessari alla conform
 Aura Historia in generale **non intermedia né conclude alcun contratto di vendita relativo ad antichità, oggetti da collezione o altri beni mostrati sulla piattaforma**.
 
 Le offerte, descrizioni, immagini, prezzi e disponibilità possono provenire in tutto o in parte da fonti esterne. Eventuali contratti di acquisto relativi a tali articoli vengono conclusi esclusivamente con il relativo terzo identificato per l’articolo.
+
+I link ai fornitori possono essere link di affiliazione (link affiliate). Se un link di questo tipo porta a un acquisto presso il fornitore, possiamo ricevere una commissione dal fornitore o da una rete di affiliazione. Commissioni, status di partner e pagamenti non influenzano l’ordine dei risultati di ricerca.
 
 ---
 
@@ -213,13 +215,15 @@ Non esiste alcun diritto a ricevere una specifica comunicazione di marketing.
 
 ---
 
-## 12. Contenuti esterni, IA e rappresentazioni storiche sensibili
+## 12. Contenuti esterni, IA, contenuti sensibili e moderazione
 
-La piattaforma tratta anche contenuti provenienti da fonti pubbliche di terzi e può utilizzare procedure automatizzate e assistite dall’IA a tal fine.
+La piattaforma tratta contenuti provenienti da fonti di terzi pubblicamente accessibili nonché contenuti trasmessi dai fornitori e utilizza a tal fine procedure automatizzate e assistite dall’IA, ad esempio per la classificazione, la traduzione e l’ordinamento.
 
-Nonostante uno sviluppo e un controllo accurati, non garantiamo che i contenuti esterni o le classificazioni assistite dall’IA siano sempre completi, corretti, leciti o aggiornati.
+Non verifichiamo l’esattezza, l’autenticità, la provenienza o la liceità degli annunci. I contenuti esterni nonché le classificazioni e le traduzioni assistite dall’IA possono essere incompleti, inesatti o non aggiornati. Fanno fede le indicazioni del fornitore sul suo sito web.
 
-Quando vengono mostrati o valutati contenuti provenienti da contesti storici sensibili, ciò avviene esclusivamente per finalità documentarie, scientifiche, archivistiche, educative o altre finalità legittime. Ci riserviamo misure tecniche di protezione, avvertenze o limitazioni di accesso basate sul consenso.
+**Contenuti sensibili:** Gli annunci del commercio d’arte e d’antiquariato possono comprendere oggetti provenienti da contesti storici sensibili, compresa l’epoca del nazionalsocialismo, nonché rappresentazioni di nudo e rappresentazioni erotiche. Tali oggetti compaiono perché sono offerti in commercio; ciò non comporta alcuna approvazione dei contenuti rappresentati. Le immagini classificate come sensibili o non ancora classificate sono da noi nascoste per impostazione predefinita. Vengono mostrate solo agli utenti che hanno effettuato l’accesso e che lo hanno espressamente attivato nelle impostazioni del proprio account. Questa impostazione è riservata alle persone di età pari o superiore a 18 anni. Il servizio si rivolge ad adulti e non a bambini. Ci riserviamo ulteriori misure tecniche di protezione e avvertenze.
+
+**Moderazione e segnalazioni:** Possiamo nascondere, rimuovere o escludere dalla visualizzazione, in tutto o in parte, annunci, immagini o fornitori se violano la legge applicabile o i presenti Termini, ledono diritti di terzi o se il fornitore ne richiede la rimozione. La classificazione delle immagini avviene in modo automatizzato. Chiunque può segnalare contenuti tramite la funzione «Segnala questo annuncio» o «Segnala questo fornitore» oppure via e-mail a [contact@aura-historia.com](mailto:contact@aura-historia.com). Ogni segnalazione è esaminata da un membro del nostro team; non adottiamo al riguardo decisioni automatizzate. Chi indica un indirizzo e-mail riceve una conferma di ricezione nonché la nostra decisione e i relativi motivi. Se non siete d’accordo con una decisione, potete scriverci allo stesso indirizzo; resta ferma la possibilità di adire le vie legali.
 
 ---
 
@@ -233,11 +237,19 @@ Salvo quanto diversamente previsto da norme imperative, i contenuti della piatta
 
 ## 14. Disponibilità, manutenzione, modifiche e aggiornamenti
 
-Puntiamo a un’elevata disponibilità della piattaforma, ma non garantiamo una fornitura ininterrotta o priva di errori.
+Puntiamo a un’elevata disponibilità della piattaforma. Una disponibilità ininterrotta non è dovuta: finestre di manutenzione, interruzioni per motivi di sicurezza, sviluppi tecnici, modifiche di fonti di dati esterne o requisiti di legge possono rendere necessarie limitazioni o interruzioni temporanee. Restano fermi i vostri diritti legali in caso di difetti (sezione 8).
 
-Finestre di manutenzione, interruzioni per motivi di sicurezza, miglioramenti tecnici, modifiche di fonti di dati esterne o requisiti di legge possono rendere necessarie modifiche, limitazioni o interruzioni temporanee.
+Possiamo modificare il servizio oltre quanto necessario per mantenerne la conformità al contratto se sussiste un motivo valido. Sono motivi validi:
 
-Possiamo modificare funzionalità, contenuti e processi tecnici purché ciò non comprometta irragionevolmente lo scopo contrattuale e restino salvi i diritti inderogabili previsti dalla legge – in particolare quelli dei consumatori.
+- l’adeguamento a modifiche di disposizioni di legge, della giurisprudenza o a provvedimenti delle autorità,
+- l’adeguamento a un nuovo ambiente tecnico o a un aumento del numero di utenti,
+- la tutela della sicurezza del servizio e dei suoi utenti,
+- la modifica o il venir meno di fonti di dati esterne o di prestazioni di terzi su cui si basa una funzionalità,
+- il miglioramento o l’ampliamento delle funzionalità.
+
+Una tale modifica non comporta per voi costi aggiuntivi. Vi informiamo della modifica in modo chiaro e comprensibile.
+
+Se una modifica incide in misura non soltanto trascurabile sulla vostra possibilità di accedere a un servizio a pagamento o sulla sua utilizzabilità, vi informiamo in anticipo via e-mail, con un preavviso adeguato, delle caratteristiche e del momento della modifica nonché dei vostri diritti. In tal caso potete porre fine al contratto gratuitamente entro 30 giorni. Il termine decorre dal ricevimento della nostra informazione; se la modifica avviene successivamente, decorre dalla modifica. Rimborsiamo pro rata i corrispettivi già pagati per il periodo successivo alla cessazione del contratto.
 
 ---
 
@@ -250,13 +262,15 @@ Siamo responsabili senza limitazioni:
 - ai sensi della legge tedesca sulla responsabilità da prodotto,
 - nella misura in cui sia interessata una garanzia espressamente assunta.
 
+Ciò vale in ciascun caso anche per le violazioni di obblighi da parte dei nostri rappresentanti legali e dei nostri ausiliari nell’adempimento.
+
 In caso di violazione per colpa lieve di obblighi contrattuali essenziali, la nostra responsabilità è limitata al danno prevedibile tipico del contratto. Gli obblighi contrattuali essenziali sono quelli il cui adempimento è necessario per la corretta esecuzione del contratto e sul cui rispetto potete regolarmente fare affidamento.
 
 Per il resto, la responsabilità per colpa lieve è esclusa.
 
-Fatta salva la responsabilità legale inderogabile, non assumiamo alcuna responsabilità per l’esattezza materiale, completezza, attualità o liceità di dati provenienti da fonti pubbliche o esterne né per valutazioni assistite dall’IA.
+Riportiamo i dati provenienti da fonti pubbliche o esterne nonché le valutazioni assistite dall’IA così come descritto nelle sezioni 3 e 12. La loro esattezza materiale, completezza e attualità non fanno parte della prestazione dovuta. Le regole sulla responsabilità di cui sopra si applicano anche a questo riguardo.
 
-Restano impregiudicati i diritti inderogabili previsti dalla legge, in particolare quelli a tutela dei consumatori.
+Resta ferma la responsabilità prevista da disposizioni di legge inderogabili, in particolare dai §§ 327 e seguenti del Codice Civile tedesco (BGB) e dal Regolamento Generale sulla Protezione dei Dati (GDPR).
 
 ---
 
@@ -264,7 +278,7 @@ Restano impregiudicati i diritti inderogabili previsti dalla legge, in particola
 
 Potete eliminare il vostro account utente in qualsiasi momento autonomamente oppure richiedere la cessazione via e-mail a [contact@aura-historia.com](mailto:contact@aura-historia.com).
 
-Possiamo porre fine al rapporto di utilizzo con effetto immediato per giusta causa o sospendere account, in particolare in caso di violazioni gravi o ripetute dei presenti Termini, interessi di sicurezza, violazioni della legge o abusi.
+Possiamo porre fine al rapporto di utilizzo con effetto immediato per giusta causa o sospendere account, in particolare in caso di violazioni gravi o ripetute dei presenti Termini, violazioni della legge o abusi. Se la giusta causa consiste nella violazione di un obbligo contrattuale, poniamo fine al rapporto solo dopo una diffida rimasta senza esito o dopo la scadenza di un termine per porvi rimedio, salvo che ciò non sia necessario in ragione della gravità della violazione o per tutelare la sicurezza del servizio.
 
 I crediti di pagamento già sorti, gli obblighi legali di conservazione e le pretese derivanti da violazioni di obblighi rimangono impregiudicati anche dopo la cessazione.
 
@@ -272,9 +286,13 @@ I crediti di pagamento già sorti, gli obblighi legali di conservazione e le pre
 
 ## 17. Modifiche ai presenti Termini
 
-Possiamo modificare i presenti Termini con effetto per il futuro qualora sussista una valida ragione, in particolare in caso di cambiamenti normativi, dei servizi offerti, del modello di fatturazione o dei requisiti tecnici di sicurezza.
+Possiamo modificare i presenti Termini con effetto per il futuro nella misura in cui ciò sia necessario per adeguarli a modifiche di disposizioni di legge o della giurisprudenza, a funzionalità nuove o modificate oppure a requisiti tecnici o di sicurezza modificati, o per eliminare lacune e ambiguità.
 
-Vi informeremo in modo appropriato delle modifiche sostanziali. Qualora il vostro consenso espresso sia richiesto dalla legge, lo raccoglieremo separatamente.
+Le modifiche che spostano a vostro svantaggio il rapporto tra prestazione e corrispettivo, in particolare gli aumenti di prezzo per un abbonamento in corso, non vengono da noi effettuate in questo modo. Esse richiedono il vostro consenso espresso. Per le modifiche del servizio stesso si applica la sezione 14.
+
+Vi comunichiamo le modifiche in forma testuale, ad esempio via e-mail, almeno 30 giorni prima della loro entrata in vigore. Le modifiche diventano efficaci se le accettate. Il vostro consenso si considera prestato se non vi opponete in forma testuale entro 30 giorni dal ricevimento della comunicazione. Nella comunicazione vi segnaliamo in modo specifico tale effetto e il vostro diritto di opposizione. Se vi opponete, continuano ad applicarsi i Termini precedenti; in tal caso voi e noi possiamo porre fine al rapporto contrattuale alla fine del periodo di fatturazione in corso.
+
+I partner e gli altri utenti commerciali che mettono a disposizione annunci tramite Aura Historia possono porre fine al rapporto contrattuale prima della scadenza del termine di preavviso.
 
 ---
 
@@ -286,10 +304,10 @@ Informazione ai sensi del § 36 VSBG: attualmente non siamo né obbligati né di
 
 ## 19. Legge applicabile e foro competente
 
-Si applica il diritto della Repubblica Federale di Germania, con esclusione della Convenzione delle Nazioni Unite sui contratti di compravendita internazionale di merci, salvo che disposizioni imperative a tutela dei consumatori del vostro paese di residenza abituale dispongano diversamente.
+Si applica il diritto della Repubblica Federale di Germania. Se siete consumatori con residenza abituale in un altro Stato, resta ferma la tutela che vi è assicurata dalle disposizioni imperative del diritto di tale Stato.
 
-Se siete commercianti, persone giuridiche di diritto pubblico, patrimoni separati di diritto pubblico oppure non avete un foro generale in Germania, Lipsia, Germania, sarà – nella misura consentita dalla legge – il foro esclusivo.
+Se siete commercianti, persone giuridiche di diritto pubblico o patrimoni separati di diritto pubblico, Lipsia, Germania, è il foro esclusivo per tutte le controversie derivanti dal presente rapporto contrattuale. Per i consumatori si applicano i fori previsti dalla legge.
 
 ---
 
-_Stato: 12.10.2026_
+_Stato: 18.12.2026_

@@ -2,7 +2,7 @@ Information pursuant to § 5 DDG and § 18 para. 2 MStV
 
 ## Service Provider
 
-**Owner:** Julian Bruder Einzelunternehmen
+**Owner:** Julian Bruder (sole proprietor)
 
 **Trade Name:** Aura Historia
 
@@ -20,7 +20,7 @@ Information pursuant to § 5 DDG and § 18 para. 2 MStV
 
 To the extent journalistic-editorial content is published on this website or within the service, the responsible party is:
 
-Julian Bruder Einzelunternehmen  
+Julian Bruder  
 Hardenbergstraße 80  
 04275 Leipzig  
 Germany
@@ -29,14 +29,14 @@ Germany
 
 ## Type of Offering
 
-Aura Historia operates a software-as-a-service (SaaS) platform for digital research, discovery, and analysis relating to historical and antiquarian content.
+Aura Historia operates a digital search and discovery service for art, antiques, and design objects. The service makes listings from dealers, auction houses, and other providers discoverable and refers you to the respective provider's website for purchases, bids, and enquiries.
 
 The scope of the service may include in particular:
 
-- search, filtering, and analysis functions
-- watchlists, notifications, and personalized settings
+- search and filtering functions
+- watchlists, saved searches, notifications, and personalized settings
 - free and paid digital access
-- AI-assisted or editorially prepared information
+- information prepared by automated or AI-assisted means
 - partner-shop or technical interface features where offered
 
 Payment processing for paid digital services or subscriptions is handled via [Stripe](https://stripe.com/) (Stripe Payments Europe, Limited, Dublin, Ireland). Aura Historia remains the contractual partner of the user for the offered digital services. Depending on payment-law and data-protection-law requirements, Stripe may be involved partly as an independent controller and partly as a service provider.
@@ -49,37 +49,31 @@ Where antiques, collectibles, or other goods from third parties are displayed on
 
 The platform also processes and indexes content from publicly accessible sources on the internet. In doing so, no access restrictions are intended to be circumvented and no obviously protected areas should be technically bypassed.
 
-The service is operated exclusively for legitimate purposes, in particular:
+Aura Historia is a commercial search and discovery service. Historical objects appear on our service because dealers and auction houses offer them. These may include objects from sensitive historical periods, including the era of National Socialism, as well as depictions of nudity and erotic depictions. No political, ideological, or propagandistic endorsement of such content is intended.
 
-- documentation
-- research and scholarly engagement
-- archiving
-- education and public information
-- technical analysis and contextualization
-
-This may also include content from sensitive historical periods, including depictions from the era of National Socialism. No political, ideological, or propagandistic endorsement of such content is intended.
-
-Where content may be subject to legal restrictions, in particular in connection with § 86a StGB, technical safeguards, warnings, blurring, or display restrictions tied to an explicit user decision may be used.
+By default, we hide images that may show symbols within the meaning of § 86a StGB, nudity, or erotic content, or that have not yet been classified. They are displayed only to signed-in users who have expressly enabled this in their account settings. We reserve the right to use further technical safeguards, warnings, or blurring.
 
 ---
 
-## Content Notice and Liability
+## Content Notice
 
-We are responsible for our own content under the general laws. However, we do not assume any guarantee for the accuracy, completeness, legality, or timeliness of information that has been collected automatically, originates from public sources, is provided by third parties, or has been analyzed with AI support.
+We are responsible for our own content under the general laws.
 
-Despite careful review, it cannot be ruled out that external data sources contain erroneous, outdated, or unlawful content, or that automated procedures and AI systems make incorrect classifications.
+Listings, descriptions, images, and prices originate from the respective providers or from publicly accessible sources and are collected automatically. Aura Historia does not check listings for accuracy, authenticity, or provenance. External sources may contain erroneous, outdated, or unlawful content, and automated procedures and AI systems may make incorrect classifications. The information given by the provider on its website is authoritative.
 
 Upon obtaining knowledge of specific legal infringements, we will review the affected content or links to the extent legally required and, where necessary, remove, block, or stop further processing.
 
 ---
 
-## Notice-and-Takedown / Reports of Legal Violations
+## Reports of Legal Violations and Points of Contact
 
-If you believe that content on our website or within the service infringes rights or is processed unlawfully, please contact us at:
+If you believe that content on our website or within the service is unlawful, infringes rights, or is processed unlawfully, you can tell us through our report form: open the affected listing or provider and select "Report this listing" or "Report this provider". Alternatively, you can reach us at:
 
 **Email:** [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-Please describe the affected content as specifically as possible and, where available, attach proof of your affected status or entitlement. We review such notices with appropriate priority.
+Please describe the affected content as specifically as possible and, where available, attach proof of your affected status or entitlement. If you provide an email address, you will receive an acknowledgement of receipt with a reference number. Every report is reviewed by a member of our team; we do not make automated decisions on reports. We tell you our decision and the reasons for it by email.
+
+**Points of contact under Regulation (EU) 2022/2065 (Digital Services Act):** The single point of contact for the authorities of the Member States, the European Commission, and the European Board for Digital Services (Art. 11) and for users of the service (Art. 12) is [contact@aura-historia.com](mailto:contact@aura-historia.com). Communications may be made in German or English.
 
 ---
 
@@ -97,10 +91,4 @@ Content originating from public or external sources remains with the respective 
 
 ---
 
-## Applicable Law
-
-German law applies to this provider identification and to legal questions arising out of or in connection with the use of this website, unless mandatory statutory provisions, in particular mandatory consumer-protection rules, provide otherwise.
-
----
-
-_Status: 2 November 2026_
+_Status: 18 December 2026_
