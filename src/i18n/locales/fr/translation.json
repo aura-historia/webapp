@@ -172,7 +172,7 @@
     },
     "pricing": {
       "title": "Formules et tarifs | Aura Historia",
-      "description": "Comparez les formules Free, Pro et Ultimate d’Aura Historia : taille de la liste privée, alertes de recherche et façon dont les correspondances sont trouvées, avec paiement mensuel ou annuel."
+      "description": "Comparez les formules Gratuit, Pro et Ultimate d’Aura Historia : taille de la liste privée, alertes de recherche et façon dont les correspondances sont trouvées, avec paiement mensuel ou annuel."
     }
   },
   "validation": {
@@ -487,11 +487,12 @@
     },
     "subscription": {
       "title": "Abonnement",
-      "currentPlanLabel": "Plan actuel",
-      "manageButton": "Gerer l'abonnement",
       "descriptionWithPlans": "Votre formule, et ce que comprend chaque formule.",
       "paidNote": "Le moyen de paiement, les factures et les coordonnées de facturation sont gérés par notre prestataire de paiement.",
-      "plansHeading": "Formules"
+      "plansHeading": "Formules",
+      "currentPlanCaption": "Formule actuelle",
+      "manageCta": "Gérer l’abonnement",
+      "planUnavailable": "Votre formule n’a pas pu être chargée."
     },
     "personalData": {
       "title": "Données personnelles",
@@ -1497,9 +1498,9 @@
     "billingNoteYearly": "par mois, facturé annuellement, TVA incluse",
     "getStartedFree": "Commencer gratuitement",
     "subscribe": "S'abonner",
-    "currentPlan": "Plan actuel",
+    "currentPlan": "Formule actuelle",
     "upgrade": "Passer au niveau supérieur",
-    "switchPlan": "Changer de plan",
+    "switchPlan": "Changer de formule",
     "alwaysFree": "Toujours gratuit",
     "billingInterval": "Période de facturation",
     "regularPrice": "Prix mensuel habituel :",

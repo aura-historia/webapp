@@ -17,6 +17,8 @@ import { useStripeBilling } from "@/features/billing/hooks/useStripeBilling.ts";
 import { type PricingCta, pricingCtaFor } from "@/features/billing/lib/pricingCta.ts";
 import { useUserPreferences } from "@/features/preferences/hooks/useUserPreferences.tsx";
 import { cn } from "@/lib/utils.ts";
+import { Button } from "@/components/ui/button.tsx";
+import { monoLabelVariants } from "@/components/ui/mono-label.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 
 /**
@@ -37,8 +39,6 @@ const CTA_HEIGHT: Record<PricingPlansVariant, string> = {
 };
 /** The upgrade on the ink card, on its parchment pill. */
 const CTA_PRIMARY_ON_INK = "bg-surface font-medium text-ink hover:opacity-90";
-/** An upgrade on parchment: the ink pill. */
-const CTA_PRIMARY = "bg-ink font-medium text-surface hover:bg-oxblood hover:text-on-oxblood";
 const CTA_SECONDARY = "text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:text-brass-ink";
 /** The visitor's own plan: a status in the CTA's place, not an action. */
 const CTA_CURRENT = "cursor-default text-ink-secondary shadow-[inset_0_0_0_1px_var(--line)]";
@@ -75,8 +75,10 @@ interface PricingCtaControlProps {
     readonly isInk: boolean;
     /** Auth has resolved to a signed-out visitor, who can sign up for Free. */
     readonly canSignUp: boolean;
-    /** A billing session is being created. */
+    /** A billing session is being created, from any button. */
     readonly isBusy: boolean;
+    /** This button started the billing session that is being created. */
+    readonly isPending: boolean;
     /** Signed in, but the current plan is still loading. */
     readonly isPlanPending: boolean;
     readonly onSelect: () => void;
@@ -88,6 +90,7 @@ function PricingCtaControl({
     isInk,
     canSignUp,
     isBusy,
+    isPending,
     isPlanPending,
     onSelect,
 }: PricingCtaControlProps) {
@@ -127,22 +130,38 @@ function PricingCtaControl({
         );
     }
 
-    // Upgrades are the recommended path: filled on the ink card and in the account. A switch
-    // down, and a subscription to a card off the ink ground, stay secondary.
-    const isPrimary = isInk ? cta !== "switch" : variant === "account" && cta === "upgrade";
+    if (variant === "account") {
+        // In the account the plans use the design system's Button: upgrades filled, switches down
+        // in outline, like the account's other actions.
+        return (
+            <Button
+                variant={cta === "upgrade" ? "primary" : "secondary"}
+                size="md"
+                className="mt-auto w-full"
+                disabled={isBusy || isPlanPending}
+                pending={isPending}
+                onClick={onSelect}
+            >
+                {label}
+            </Button>
+        );
+    }
+
+    // On the page the upgrade is filled on the ink card only. A switch down, and a subscription
+    // to a card off the ink ground, stay secondary.
+    const isPrimary = isInk && cta !== "switch";
 
     return (
         <button
             type="button"
-            data-theme={isPrimary && isInk ? "light" : undefined}
+            data-theme={isPrimary ? "light" : undefined}
             disabled={isBusy || isPlanPending}
+            aria-busy={isPending || undefined}
             onClick={onSelect}
-            className={cn(
-                base,
-                isPrimary ? (isInk ? CTA_PRIMARY_ON_INK : CTA_PRIMARY) : CTA_SECONDARY,
-            )}
+            className={cn(base, isPrimary ? CTA_PRIMARY_ON_INK : CTA_SECONDARY)}
         >
-            {isBusy ? <Spinner /> : label}
+            {isPending && <Spinner />}
+            {label}
         </button>
     );
 }
@@ -190,7 +209,13 @@ function IntervalToggle({ value, variant, onChange }: IntervalToggleProps) {
                 )}
             >
                 {t("pricing.yearly")}
-                <span className="rounded-pill bg-oxblood px-2 py-[3px] font-mono text-tag font-normal text-on-oxblood uppercase">
+                <span
+                    className={monoLabelVariants({
+                        size: "tag",
+                        className:
+                            "rounded-pill bg-oxblood px-2 py-[3px] font-normal text-on-oxblood",
+                    })}
+                >
                     {t("pricing.yearlySavings")}
                 </span>
             </button>
@@ -198,8 +223,16 @@ function IntervalToggle({ value, variant, onChange }: IntervalToggleProps) {
     );
 }
 
+/** A billing session shared with other controls in the same view (the account's Manage button). */
+export type PricingPlansBilling = ReturnType<typeof useStripeBilling>;
+
 interface PricingPlansProps {
     readonly variant: PricingPlansVariant;
+    /**
+     * The billing session to use, when other controls beside the plans open one too, so none of
+     * them starts a second session while one is being created. Defaults to the plans' own.
+     */
+    readonly billing?: PricingPlansBilling;
     /** Beside the billing interval switch: the page's title and lead, or the account's heading. */
     readonly heading: ReactNode;
     /** The heading level of each plan's name: below the page's h1, or the account section's h3. */
@@ -207,7 +240,7 @@ interface PricingPlansProps {
 }
 
 /** The three plans, billed monthly or yearly, in the visitor's currency (board "Pricing · Plans"). */
-export function PricingPlans({ variant, heading, planHeadingLevel }: PricingPlansProps) {
+export function PricingPlans({ variant, billing, heading, planHeadingLevel }: PricingPlansProps) {
     const { t, i18n } = useTranslation();
     const { preferences } = useUserPreferences();
     // Stored preferences are not validated on load; fall back to EUR for unsupported codes.
@@ -219,7 +252,8 @@ export function PricingPlans({ variant, heading, planHeadingLevel }: PricingPlan
     const currentPlan =
         isAuthResolved && isAuthenticated ? userAccount?.subscriptionType : undefined;
     const isPlanPending = isAuthResolved && isAuthenticated && isAccountPending;
-    const { handleSubscribe, isLoading } = useStripeBilling();
+    const ownBilling = useStripeBilling();
+    const { handleSubscribe, isLoading, pendingSource } = billing ?? ownBilling;
     const isYearly = billingInterval === "yearly";
     const billingCycle: BillingCycle = isYearly ? "YEARLY" : "MONTHLY";
     const isAccount = variant === "account";
@@ -325,18 +359,26 @@ export function PricingPlans({ variant, heading, planHeadingLevel }: PricingPlan
                                     <div className="flex items-center justify-between gap-3">
                                         <PlanHeading
                                             id={headingId}
-                                            className={cn(
-                                                "font-mono font-normal uppercase",
-                                                isAccount
-                                                    ? "text-kicker"
-                                                    : "text-legend sm:text-kicker",
-                                                isInk ? "text-brass" : "text-brass-ink",
-                                            )}
+                                            className={monoLabelVariants({
+                                                // Phones step the page's kicker down to a legend.
+                                                size: isAccount ? "kicker" : "legend",
+                                                className: cn(
+                                                    "font-normal",
+                                                    !isAccount && "sm:text-kicker",
+                                                    isInk ? "text-brass" : "text-brass-ink",
+                                                ),
+                                            })}
                                         >
                                             {t(tier.nameKey)}
                                         </PlanHeading>
                                         {isInk && (
-                                            <span className="rounded-sm bg-oxblood px-2 py-[3px] font-mono text-tag text-on-oxblood uppercase">
+                                            <span
+                                                className={monoLabelVariants({
+                                                    size: "tag",
+                                                    className:
+                                                        "rounded-sm bg-oxblood px-2 py-[3px] text-on-oxblood",
+                                                })}
+                                            >
                                                 {t("pricing.mostPopular")}
                                             </span>
                                         )}
@@ -353,12 +395,7 @@ export function PricingPlans({ variant, heading, planHeadingLevel }: PricingPlan
                                     )}
                                 >
                                     <div className="flex flex-wrap items-baseline gap-3">
-                                        <span
-                                            className={cn(
-                                                "font-serif leading-none",
-                                                priceSizeClass,
-                                            )}
-                                        >
+                                        <span className={cn("font-serif", priceSizeClass)}>
                                             {price.current}
                                         </span>
                                         {price.regular && (
@@ -371,10 +408,13 @@ export function PricingPlans({ variant, heading, planHeadingLevel }: PricingPlan
                                         )}
                                     </div>
                                     <span
-                                        className={cn(
-                                            "font-mono text-ink-muted uppercase",
-                                            isAccount ? "text-label" : "text-legend sm:text-label",
-                                        )}
+                                        className={monoLabelVariants({
+                                            size: isAccount ? "label" : "legend",
+                                            className: cn(
+                                                "text-ink-muted",
+                                                !isAccount && "sm:text-label",
+                                            ),
+                                        })}
                                     >
                                         {noteFor(tier)}
                                     </span>
@@ -416,11 +456,13 @@ export function PricingPlans({ variant, heading, planHeadingLevel }: PricingPlan
                                     isInk={isInk}
                                     canSignUp={isAuthResolved && !isAuthenticated}
                                     isBusy={isLoading}
+                                    isPending={isLoading && pendingSource === `plan:${tier.id}`}
                                     isPlanPending={isPlanPending}
                                     onSelect={() =>
                                         handleSubscribe(
                                             billingPlanFor(tier.id, currentPlan),
                                             billingCycle,
+                                            `plan:${tier.id}`,
                                         )
                                     }
                                 />

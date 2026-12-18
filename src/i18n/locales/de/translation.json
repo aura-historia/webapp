@@ -172,7 +172,7 @@
     },
     "pricing": {
       "title": "Tarife und Preise | Aura Historia",
-      "description": "Vergleichen Sie die Tarife Free, Pro und Ultimate von Aura Historia: Größe der Merkliste, Suchaufträge und wie Treffer gefunden werden, monatlich oder jährlich abgerechnet."
+      "description": "Vergleichen Sie die Tarife Kostenlos, Pro und Ultimate von Aura Historia: Größe der Merkliste, Suchaufträge und wie Treffer gefunden werden, monatlich oder jährlich abgerechnet."
     }
   },
   "validation": {
@@ -507,11 +507,12 @@
     },
     "subscription": {
       "title": "Abonnement",
-      "currentPlanLabel": "Aktuelles Abo",
-      "manageButton": "Abo verwalten",
       "descriptionWithPlans": "Ihr Tarif und was jeder Tarif umfasst.",
       "paidNote": "Zahlungsmethode, Rechnungen und Rechnungsdaten liegen bei unserem Zahlungsanbieter.",
-      "plansHeading": "Tarife"
+      "plansHeading": "Tarife",
+      "currentPlanCaption": "Aktuelles Abo",
+      "manageCta": "Abo verwalten",
+      "planUnavailable": "Ihr Tarif konnte nicht geladen werden."
     },
     "addresses": {
       "title": "Gespeicherte Adressen",

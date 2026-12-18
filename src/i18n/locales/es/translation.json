@@ -172,7 +172,7 @@
     },
     "pricing": {
       "title": "Planes y precios | Aura Historia",
-      "description": "Compara los planes Free, Pro y Ultimate de Aura Historia: tamaño de la lista privada, alertas de búsqueda y cómo se encuentran las coincidencias, con pago mensual o anual."
+      "description": "Compara los planes Gratis, Pro y Ultimate de Aura Historia: tamaño de la lista privada, alertas de búsqueda y cómo se encuentran las coincidencias, con pago mensual o anual."
     }
   },
   "validation": {
@@ -507,11 +507,12 @@
     },
     "subscription": {
       "title": "Suscripción",
-      "currentPlanLabel": "Plan actual",
-      "manageButton": "Gestionar suscripción",
       "descriptionWithPlans": "Su plan y lo que incluye cada plan.",
-      "paidNote": "El método de pago, las facturas y los datos de facturación están en nuestro proveedor de pagos.",
-      "plansHeading": "Planes"
+      "paidNote": "El método de pago, las facturas y los datos de facturación se gestionan con nuestro proveedor de pagos.",
+      "plansHeading": "Planes",
+      "currentPlanCaption": "Plan actual",
+      "manageCta": "Gestionar suscripción",
+      "planUnavailable": "No se ha podido cargar su plan."
     },
     "addresses": {
       "title": "Direcciones guardadas",

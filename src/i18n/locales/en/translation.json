@@ -507,11 +507,12 @@
     },
     "subscription": {
       "title": "Subscription",
-      "currentPlanLabel": "Current plan",
-      "manageButton": "Manage subscription",
       "descriptionWithPlans": "Your plan, and what each plan includes.",
       "paidNote": "Payment method, invoices and billing details are with our payment provider.",
-      "plansHeading": "Plans"
+      "plansHeading": "Plans",
+      "currentPlanCaption": "Current plan",
+      "manageCta": "Manage subscription",
+      "planUnavailable": "Your plan could not be loaded."
     },
     "addresses": {
       "title": "Saved addresses",
@@ -1453,7 +1454,7 @@
   },
   "pricing": {
     "title": "Plans and pricing",
-    "subtitle": "Start freely. Upgrade when watchlists, alerts, and discovery workflows become part of how you follow the market.",
+    "subtitle": "Start for free. Upgrade when watchlists, alerts, and discovery workflows become part of how you follow the market.",
     "mostPopular": "Most Popular",
     "free": {
       "name": "Free",
