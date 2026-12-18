@@ -1461,7 +1461,7 @@
     },
     "hero": {
       "title": "Der weltweite Kunst- und Antiquitätenmarkt in einer Suche",
-      "lead": "Aura Historia erfasst und kooperiert mit Händlern, Auktionshäusern und spezialisierten Anbietern weltweit, damit Sie das richtige Stück finden, bevor es ein anderer kauft.",
+      "lead": "Eine Suche über Händler, Auktionshäuser und Marktplätze hinweg, in Ihrer Sprache, und jedes Objekt mit Link zu seiner Quelle.",
       "searchLabel": "Den weltweiten Markt durchsuchen",
       "searchSubmit": "Markt durchsuchen",
       "stats": {
@@ -1477,18 +1477,14 @@
         "liveObjects_other": "Aktive Objekte",
         "countries_one": "Land",
         "countries_other": "Länder"
+      },
+      "wall": {
+        "queries": ["Louis XV Kommode", "Meissen Figur", "Madonna Ölgemälde"],
+        "pause": "Anhalten",
+        "play": "Abspielen",
+        "pauseLabel": "Bewegte Objekte anhalten",
+        "playLabel": "Bewegte Objekte abspielen"
       }
-    },
-    "latest": {
-      "eyebrow": "Neu im Index · Täglich aktualisiert",
-      "title": "Neueste Zugänge",
-      "viewAll": "Alle neuen Objekte ansehen",
-      "previous": "Vorherige Objekte",
-      "next": "Nächste Objekte",
-      "region_one": "Neueste Zugänge, {{count}} Objekt",
-      "region_other": "Neueste Zugänge, {{count}} Objekte",
-      "counter": "{{range}} / {{total}}",
-      "auctionBadge": "Auktion"
     },
     "opportunity": {
       "title": "Ein Markt von 59,6 Mrd. $, der noch immer Website für Website durchsucht wird",

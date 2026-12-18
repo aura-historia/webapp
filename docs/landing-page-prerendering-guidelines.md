@@ -2,17 +2,17 @@
 
 Public landing pages may be prerendered, with these exceptions.
 
-## Recently Added Products
+## Hero Catalogue Wall
 
-- Keep recently added products client-only. Do not embed this frequently changing inventory in prerendered or build-time HTML.
-- Prerender a matching skeleton or stable placeholder to reserve layout and avoid layout shift.
-- Load current products after mount. Do not turn this exception into a route loader merely to improve first paint.
-- Show only listings created at least 24 hours ago (`created[max]`, rounded down to the hour). Translation and embedding run in batches that can take that long, so newer listings may still show original-language text. Keep `useRecentlyAddedProducts` on this cutoff (`LISTING_ENRICHMENT_LAG_MS`, shared with the listing page's translation note) until the backend offers an enrichment-aware listing feed.
+- Keep the catalogue wall client-only. Its listings change hourly, so no listing, image or price goes into prerendered or build-time HTML. The prerendered hero is the copy and the search on the grain and hairline grid.
+- Load the showcase (`getHeroShowcase`) after hydration, never in a route loader. The server function fetches listing data only and keeps it at the edge per language, currency and query list (an hour when complete, a minute when a step or the countries are missing); images load from the provider in the browser.
+- Reserve the wall's room in the prerendered HTML: from 768px the hero keeps the same bottom padding with or without the wall, which is positioned behind the copy; on phones a skeleton holds the row's and the control's height until the row arrives. Only Save-Data or a failed load collapses the phone row, as a failed read collapses the stat line.
+- Keep only titles in the page language (`selectHeroShowcaseListings`), so a listing whose translation is still pending never shows an original-language title.
 
 ## Catalogue Statistics
 
-- Keep the hero stat strip client-only. The public overview counts are recalculated every few hours, so they never go into prerendered or build-time HTML.
-- Prerender the strip's skeleton to reserve its height, and load the counts after mount.
+- Keep the hero stat line client-only. The public overview counts are recalculated every few hours, so they never go into prerendered or build-time HTML.
+- Prerender the line's skeleton to reserve its height, and load the counts after mount.
 
 ## Coverage Chapter
 

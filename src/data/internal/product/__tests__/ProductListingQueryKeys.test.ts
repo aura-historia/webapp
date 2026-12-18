@@ -22,7 +22,6 @@ describe("ProductListing identity and query keys", () => {
         const keys = [
             productListingQueryKeys.detailBySlug("vase", context),
             productListingQueryKeys.search({ q: "vase" }, context),
-            productListingQueryKeys.recentlyAdded(context),
             productListingQueryKeys.similar("plist_01", context),
             productListingQueryKeys.dealer("ls_01", "plist_01", context),
             productListingQueryKeys.source("ls_01", 20, context),

@@ -1,4 +1,4 @@
-import { act, screen } from "@testing-library/react";
+import { act } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithRouter } from "@/test/utils.tsx";
 import { HeroStats } from "../HeroStats.tsx";
@@ -32,8 +32,11 @@ async function renderStats() {
     return container as HTMLElement;
 }
 
-function figureFor(label: string) {
-    return screen.getByText(label).closest("dt")?.nextElementSibling;
+/** The figures in reading order, without the separators, soft hyphens or no-break spaces. */
+function statTexts(container: HTMLElement): string[] {
+    return Array.from(container.querySelectorAll("li:not([aria-hidden])"), (item) =>
+        (item.textContent ?? "").replaceAll("\u00ad", "").replaceAll("\u00a0", " "),
+    );
 }
 
 describe("HeroStats", () => {
@@ -41,61 +44,39 @@ describe("HeroStats", () => {
         mockUsePublicOverview.mockReset();
     });
 
-    it("lists sources by type, live objects and countries, exactly and in the page language", async () => {
+    it("lists sources by type and the reach, exactly and in the page language", async () => {
         mockUsePublicOverview.mockReturnValue({ data: overview, isPending: false });
         const container = await renderStats();
 
-        expect(figureFor("Händler")).toHaveTextContent("1.180");
-        expect(figureFor("Auktions\u00adhäuser")).toHaveTextContent("42");
-        expect(figureFor("Auktions\u00adplattformen")).toHaveTextContent("6");
-        expect(figureFor("Marktplätze")).toHaveTextContent("12");
-        expect(figureFor("Aktive Objekte")).toHaveTextContent("182.450");
-        expect(figureFor("Länder")).toHaveTextContent("18");
-        expect(Array.from(container.querySelectorAll("dt"), (term) => term.textContent)).toEqual([
-            "Händler",
-            "Auktions\u00adhäuser",
-            "Auktions\u00adplattformen",
-            "Marktplätze",
-            "Aktive Objekte",
-            "Länder",
+        expect(statTexts(container)).toEqual([
+            "1.180 Händler",
+            "42 Auktionshäuser",
+            "6 Auktionsplattformen",
+            "12 Marktplätze",
+            "182.450 Aktive Objekte",
+            "18 Länder",
         ]);
     });
 
-    it("no longer shows the total of sources or the languages", async () => {
+    it("leaves out the objects added in the past seven days", async () => {
         mockUsePublicOverview.mockReturnValue({ data: overview, isPending: false });
-        await renderStats();
+        const container = await renderStats();
 
-        expect(screen.queryByText("1.240")).toBeNull();
-        expect(screen.queryByText(/Sprache/)).toBeNull();
-        expect(screen.queryByText(/Quelle/)).toBeNull();
+        expect(container.textContent).not.toContain("3.120");
+        expect(container.querySelector("a")).not.toBeInTheDocument();
     });
 
     it("uses the singular label for a figure of one", async () => {
         mockUsePublicOverview.mockReturnValue({
-            data: {
-                ...overview,
-                sourcesIndexedByType: {
-                    dealers: 1,
-                    auctionHouses: 1,
-                    marketplaces: 1,
-                    auctionPlatforms: 1,
-                },
-                liveObjects: 1,
-                countries: 1,
-            },
+            data: { ...overview, countries: 1 },
             isPending: false,
         });
-        await renderStats();
+        const container = await renderStats();
 
-        expect(figureFor("Händler")).toHaveTextContent("1");
-        expect(figureFor("Auktionshaus")).toHaveTextContent("1");
-        expect(figureFor("Auktions\u00adplattform")).toHaveTextContent("1");
-        expect(figureFor("Marktplatz")).toHaveTextContent("1");
-        expect(figureFor("Aktives Objekt")).toHaveTextContent("1");
-        expect(figureFor("Land")).toHaveTextContent("1");
+        expect(statTexts(container)).toContain("1 Land");
     });
 
-    it("leaves out figures at zero and lays the rest out in one row", async () => {
+    it("leaves out figures at zero and keeps the rest in order", async () => {
         mockUsePublicOverview.mockReturnValue({
             data: {
                 ...overview,
@@ -110,30 +91,33 @@ describe("HeroStats", () => {
         });
         const container = await renderStats();
 
-        expect(Array.from(container.querySelectorAll("dt"), (term) => term.textContent)).toEqual([
-            "Händler",
-            "Aktive Objekte",
-            "Länder",
+        expect(statTexts(container)).toEqual([
+            "1.180 Händler",
+            "182.450 Aktive Objekte",
+            "18 Länder",
         ]);
-        expect(screen.queryByText("0")).toBeNull();
-        const list = container.querySelector("dl");
-        expect(list).toHaveClass("grid-cols-3", "lg:grid-cols-3");
-        const cells = Array.from(list?.children ?? []);
-        expect(cells[0]).not.toHaveClass("border-l");
-        expect(cells[1]).toHaveClass("border-l");
-        expect(cells[2]).toHaveClass("border-l");
+        expect(container.querySelectorAll("li[aria-hidden]")).toHaveLength(2);
     });
 
-    it("starts a second row without a left rule below 1024px", async () => {
-        mockUsePublicOverview.mockReturnValue({ data: overview, isPending: false });
+    it("shortens live objects from a million", async () => {
+        mockUsePublicOverview.mockReturnValue({
+            data: { ...overview, liveObjects: 1_800_000 },
+            isPending: false,
+        });
         const container = await renderStats();
 
-        const cells = Array.from(container.querySelector("dl")?.children ?? []);
-        expect(cells[3]).not.toHaveClass("border-l");
-        expect(cells[3]).toHaveClass("lg:border-l");
+        expect(statTexts(container)).toContain("1,8 Mio. Aktive Objekte");
     });
 
-    it("leaves the strip out when every figure is zero", async () => {
+    it("holds the line's room while the counts load", async () => {
+        mockUsePublicOverview.mockReturnValue({ data: undefined, isPending: true });
+        const container = await renderStats();
+
+        expect(container.querySelector("[aria-hidden='true']")).toBeInTheDocument();
+        expect(container.querySelector("ul")).not.toBeInTheDocument();
+    });
+
+    it("leaves the line out when every figure is zero", async () => {
         mockUsePublicOverview.mockReturnValue({
             data: {
                 ...overview,
@@ -150,31 +134,14 @@ describe("HeroStats", () => {
         });
         const container = await renderStats();
 
-        expect(container).toBeEmptyDOMElement();
+        expect(container.querySelector("ul")).not.toBeInTheDocument();
     });
 
-    it("shortens live objects from a million", async () => {
-        mockUsePublicOverview.mockReturnValue({
-            data: { ...overview, liveObjects: 1_840_000 },
-            isPending: false,
-        });
-        await renderStats();
-
-        expect(figureFor("Aktive Objekte")).toHaveTextContent("1,8 Mio.");
-    });
-
-    it("reserves the strip without figures while loading", async () => {
-        mockUsePublicOverview.mockReturnValue({ data: undefined, isPending: true });
-        const container = await renderStats();
-
-        expect(container.querySelector("dl")).toBeNull();
-        expect(container.querySelector("[aria-hidden='true']")).not.toBeNull();
-    });
-
-    it("leaves the strip out when the figures cannot be read", async () => {
+    it("leaves the line out when the figures cannot be read", async () => {
         mockUsePublicOverview.mockReturnValue({ data: undefined, isPending: false });
         const container = await renderStats();
 
-        expect(container).toBeEmptyDOMElement();
+        expect(container.querySelector("ul")).not.toBeInTheDocument();
+        expect(container.querySelector("[aria-hidden='true']")).not.toBeInTheDocument();
     });
 });

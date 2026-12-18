@@ -1055,14 +1055,23 @@ To sync a backend revision:
   [service status](service-status.md)). `getMyAccessToken` is unused; the UI reads
   the own-token collection. Billing uses `postBillingManage`; `postBillingCheckout` and
   `postBillingPortal` remain SDK-only.
-- `getPublicOverview` drives the hero stat strip (`HeroStats`, through `usePublicOverview` and
+- `getPublicOverview` drives the hero stat line (`HeroStats`, through `usePublicOverview` and
   `mapToPublicOverview` in `src/data/internal/overview`). It loads after mount and is never
   prerendered. The operation declares no security, so the client sends no bearer and the
   anonymous response stays edge-cacheable. Invalid or missing counts, including a missing
-  `sourcesIndexedByType`, fail the query and the strip is left out. The strip shows
+  `sourcesIndexedByType`, fail the query and the line is left out. The line shows
   `sourcesIndexedByType` (dealers, auction houses, auction platforms, marketplaces),
   `liveObjects` and `countries`, leaving out any count at zero; `asOf`, `sourcesIndexed`, `languages` and
   `newObjectsLast7Days` are mapped but not shown.
+- The hero's catalogue wall reads `simpleSearchProductListings` and
+  `getPublicListingSourceCoverage` on the Worker (`getHeroShowcase` in
+  `src/features/landing/server`), anonymously (`security: []`), with an explicit `baseUrl` and an
+  8 s timeout per call. It takes only the language and the currency; the queries come from the
+  server's own translations (`landingPage.hero.wall.queries`). The
+  search carries a `geography.countries` predicate built from the coverage's `byCountry`, because
+  only geographic search summaries carry `geography.country`. `selectHeroShowcaseListings` maps the
+  summaries in `src/data/internal/landing`; the search summary has no image dimensions and no
+  original title language, so image size is checked in the browser and the wall shows no language.
 - Shipping ([#1118](https://github.com/aura-historia/webapp/issues/1118)) is mapped into shared
   models in `src/data/internal/shipping` (see **Shipping** under **Mapping boundaries**). The
   listing page, its delivery details dialog and the listing cards show it (#1119). Every shipping

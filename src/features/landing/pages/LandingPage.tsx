@@ -4,20 +4,18 @@ import { DealersSection } from "@/features/landing/components/dealers-section/De
 import FAQSection from "@/features/landing/components/faq-section/FAQSection.tsx";
 import HeroSection from "@/features/landing/components/hero-section/HeroSection.tsx";
 import HowItWorksSection from "@/features/landing/components/how-it-works-section/HowItWorksSection.tsx";
-import { LatestAcquisitionsSection } from "@/features/landing/components/latest-acquisitions-section/LatestAcquisitionsSection.tsx";
 import { OpportunitySection } from "@/features/landing/components/opportunity-section/OpportunitySection.tsx";
 import { PlatformSection } from "@/features/landing/components/platform-section/PlatformSection.tsx";
 import NewsletterSection from "@/features/newsletter/components/NewsletterSection.tsx";
 
 /**
- * The landing page, chapter by chapter as in the design: hero, latest acquisitions,
+ * The landing page, chapter by chapter as in the design: the hero with its catalogue wall,
  * I–VIII, and the closing newsletter band.
  */
 export default function LandingPage() {
     return (
         <div className="flex flex-col">
             <HeroSection />
-            <LatestAcquisitionsSection />
             <OpportunitySection />
             <PlatformSection />
             <CoverageSection />

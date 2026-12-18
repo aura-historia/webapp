@@ -24,6 +24,8 @@ export type FooterRoute =
 
 export type FooterLink =
     | { readonly kind: "landing"; readonly translationKey: string; readonly fragment: string }
+    /** The newest listings in search (`NEWEST_LISTINGS_SEARCH`). */
+    | { readonly kind: "newestListings"; readonly translationKey: string }
     | {
           readonly kind: "route";
           readonly translationKey: string;
@@ -43,6 +45,7 @@ export interface FooterGroup {
 export function footerLinkKey(link: FooterLink): string {
     if (link.kind === "landing") return `landing:${link.fragment}`;
     if (link.kind === "external") return `external:${link.href}`;
+    if (link.kind === "newestListings") return "newestListings";
     return `route:${link.to}`;
 }
 
@@ -57,9 +60,8 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
         titleKey: "footer.sections.discover",
         links: [
             {
-                kind: "landing",
+                kind: "newestListings",
                 translationKey: "footer.landingPageLinks.recentlyAdded",
-                fragment: LANDING_PAGE_FRAGMENTS.recentlyAdded,
             },
             {
                 kind: "landing",

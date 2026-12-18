@@ -71,7 +71,7 @@ describe("Header", () => {
             );
             expect(nav.getByRole("link", { name: "Entdecken" })).toHaveAttribute(
                 "href",
-                "/de#recently-added",
+                "/de#hero",
             );
             expect(nav.getByRole("link", { name: "Plattform" })).toHaveAttribute(
                 "href",

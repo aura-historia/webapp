@@ -10,12 +10,26 @@ import { Spinner } from "@/components/ui/spinner.tsx";
 
 export const HERO_SEARCH_ID = "hero-search";
 
+type HeroSearchProps = {
+    readonly className?: string;
+    /**
+     * A placeholder the hero sets (the catalogue wall's example queries). Without one, the field
+     * types its own example queries.
+     */
+    readonly placeholder?: string;
+    /**
+     * Called when the visitor presses the field or types in it, which ends the catalogue wall's
+     * demo. Not on focus: the field focuses itself on arrival (`useHeroSearchFocus`).
+     */
+    readonly onInteract?: () => void;
+};
+
 /**
  * The hero search form on the ink ground: a parchment panel with the brass ring and deep glow,
  * a real example query as placeholder and the oxblood submit. The input takes focus on arrival
  * (see `useHeroSearchFocus`), so the brass ring highlights where to start.
  */
-export function HeroSearch({ className }: { readonly className?: string }) {
+export function HeroSearch({ className, placeholder, onInteract }: HeroSearchProps) {
     const { t } = useTranslation();
     const inputId = useId();
     const { setQuery } = useSearchQueryContext();
@@ -28,7 +42,10 @@ export function HeroSearch({ className }: { readonly className?: string }) {
         const list = t("search.bar.placeholderExamplesProducts", { returnObjects: true });
         return Array.isArray(list) ? list : [];
     }, [t]);
-    const placeholder = useAnimatedPlaceholder({ examples, enabled: !value });
+    const ownPlaceholder = useAnimatedPlaceholder({
+        examples,
+        enabled: !value && placeholder === undefined,
+    });
 
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -58,10 +75,12 @@ export function HeroSearch({ className }: { readonly className?: string }) {
                     enterKeyHint="search"
                     autoComplete="off"
                     value={value}
-                    placeholder={placeholder}
+                    placeholder={placeholder ?? ownPlaceholder}
+                    onPointerDown={onInteract}
                     onChange={(event) => {
                         setValue(event.target.value);
                         setQuery(event.target.value);
+                        onInteract?.();
                     }}
                     className="h-13 min-w-0 flex-1 basis-60 border-0 bg-transparent px-3 text-body-lg text-ink outline-none placeholder:text-ink-placeholder sm:h-14 [&::-webkit-search-cancel-button]:hidden"
                 />

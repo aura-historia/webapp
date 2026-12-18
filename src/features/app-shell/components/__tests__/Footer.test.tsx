@@ -110,7 +110,7 @@ describe("Footer", () => {
 
         expect(discover.getByRole("link", { name: "Neueste Zugänge" })).toHaveAttribute(
             "href",
-            "/de#recently-added",
+            "/de/search?sortField=CREATION_DATE&sortOrder=DESC",
         );
         expect(discover.getByRole("link", { name: "Plattform" })).toHaveAttribute(
             "href",

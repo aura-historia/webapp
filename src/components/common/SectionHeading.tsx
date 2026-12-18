@@ -11,8 +11,6 @@ interface SectionHeadingProps {
     readonly title: ReactNode;
     readonly intro?: ReactNode;
     readonly id?: string;
-    /** `section` for chapter headlines, `rail` for the smaller headline above a carousel. */
-    readonly size?: "section" | "rail";
     readonly align?: "start" | "center";
     readonly eyebrowClassName?: string;
     readonly className?: string;
@@ -24,7 +22,6 @@ export function SectionHeading({
     title,
     intro,
     id,
-    size = "section",
     align = "start",
     eyebrowClassName,
     className,
@@ -47,13 +44,7 @@ export function SectionHeading({
                     {eyebrow}
                 </p>
             )}
-            <h2
-                id={id}
-                className={cn(
-                    "font-serif font-normal text-balance",
-                    size === "section" ? "text-display-section" : "text-stat sm:text-display-rail",
-                )}
-            >
+            <h2 id={id} className="font-serif text-display-section font-normal text-balance">
                 {title}
             </h2>
             {intro && (

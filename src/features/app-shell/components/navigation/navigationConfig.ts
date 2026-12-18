@@ -22,7 +22,7 @@ export const SITE_SECTION_LINKS: readonly SiteSectionLink[] = [
         id: "discover",
         translationKey: "header.sections.discover",
         kind: "landing",
-        fragment: LANDING_PAGE_FRAGMENTS.recentlyAdded,
+        fragment: LANDING_PAGE_FRAGMENTS.hero,
     },
     {
         id: "platform",

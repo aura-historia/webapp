@@ -8,6 +8,15 @@ describe("getApiBaseUrl", () => {
         );
         expect(getApiBaseUrl()).toBe("https://api.aura-historia.com");
     });
+
+    it("drops a trailing slash, so paths never start with //", () => {
+        expect(getApiBaseUrl("https://api.aura-historia.com/")).toBe(
+            "https://api.aura-historia.com",
+        );
+        expect(getApiBaseUrl("https://api.example.test/base//")).toBe(
+            "https://api.example.test/base",
+        );
+    });
 });
 
 describe("getMcpBaseUrl", () => {

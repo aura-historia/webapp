@@ -1461,7 +1461,7 @@
     },
     "hero": {
       "title": "The world's art and antiques market in one search",
-      "lead": "Aura Historia indexes and partners with dealers, auction houses and specialist sellers worldwide so you find the right piece before someone else buys it.",
+      "lead": "One search across dealers, auction houses and marketplaces, in your language, with every object linked to its source.",
       "searchLabel": "Search the global market",
       "searchSubmit": "Search the market",
       "stats": {
@@ -1477,18 +1477,14 @@
         "liveObjects_other": "Live objects",
         "countries_one": "Country",
         "countries_other": "Countries"
+      },
+      "wall": {
+        "queries": ["Louis XV commode", "Meissen figurine", "virgin mary oil painting"],
+        "pause": "Pause",
+        "play": "Play",
+        "pauseLabel": "Pause the moving objects",
+        "playLabel": "Play the moving objects"
       }
-    },
-    "latest": {
-      "eyebrow": "New to the index · Updated daily",
-      "title": "Latest acquisitions",
-      "viewAll": "View all recently added",
-      "previous": "Previous objects",
-      "next": "Next objects",
-      "region_one": "Latest acquisitions, {{count}} object",
-      "region_other": "Latest acquisitions, {{count}} objects",
-      "counter": "{{range}} / {{total}}",
-      "auctionBadge": "Auction"
     },
     "opportunity": {
       "title": "A $59.6 billion market, still searched one website at a time",

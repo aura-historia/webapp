@@ -44,6 +44,57 @@ describe("useTypewriter", () => {
         expect(result.current).toMatchObject({ text: "ab", index: 0 });
     });
 
+    it("holds a half-typed example while disabled, and goes on from there", () => {
+        const { result, rerender } = renderHook(
+            ({ enabled }) =>
+                useTypewriter({
+                    examples: EXAMPLES,
+                    typingSpeed: 10,
+                    enabled,
+                    holdWhileDisabled: true,
+                }),
+            { initialProps: { enabled: true } },
+        );
+
+        act(() => vi.advanceTimersByTime(10));
+        expect(result.current.text).toBe("a");
+
+        rerender({ enabled: false });
+        act(() => vi.advanceTimersByTime(10_000));
+        expect(result.current).toMatchObject({ text: "a", active: false });
+
+        rerender({ enabled: true });
+        act(() => vi.advanceTimersByTime(10));
+        expect(result.current.text).toBe("ab");
+    });
+
+    it("clears a held text once the list of examples is empty", () => {
+        const { result, rerender } = renderHook(
+            ({ enabled, examples }) =>
+                useTypewriter({ examples, typingSpeed: 10, enabled, holdWhileDisabled: true }),
+            { initialProps: { enabled: true, examples: EXAMPLES } },
+        );
+
+        act(() => vi.advanceTimersByTime(10));
+        expect(result.current.text).toBe("a");
+
+        rerender({ enabled: false, examples: [] });
+        act(() => vi.advanceTimersByTime(10));
+        expect(result.current.text).toBe("");
+    });
+
+    it("clears the text while disabled unless asked to hold it", () => {
+        const { result, rerender } = renderHook(
+            ({ enabled }) => useTypewriter({ examples: EXAMPLES, typingSpeed: 10, enabled }),
+            { initialProps: { enabled: true } },
+        );
+
+        act(() => vi.advanceTimersByTime(10));
+        rerender({ enabled: false });
+
+        expect(result.current.text).toBe("");
+    });
+
     it("deletes the shown example, then types the next and reports its index", () => {
         const { result } = renderHook(() =>
             useTypewriter({
