@@ -13,9 +13,12 @@ import { useTypewriter } from "@/hooks/common/useTypewriter.ts";
 
 /** From this width the wall fills the hero behind the copy; below it, a row runs under the search. */
 export const WIDE_WALL_QUERY = "(min-width: 768px)";
-/** Images checked per step: enough for the lit columns on wide screens, one row on phones. */
-export const WIDE_IMAGES_PER_STEP = 20;
-export const NARROW_IMAGES_PER_STEP = 12;
+/**
+ * Images per step that must fit, and are loaded: the wide wall repeats them across its columns,
+ * the phone row shows each once. A refused image brings in the next candidate.
+ */
+export const WIDE_IMAGES_PER_STEP = 10;
+export const NARROW_IMAGES_PER_STEP = 8;
 /** A step needs this many usable images to answer; fewer leave the previous answer standing. */
 export const MIN_STEP_IMAGES = 6;
 /** Images checked at once: few on phones, whose connection the page shares. */
@@ -115,45 +118,39 @@ export function useHeroWall(): HeroWallState {
     const wanted = hydrated && queries.length > 0 && !prefersSavingData();
     const showcase = useHeroShowcase(wanted);
 
-    // Each step's candidates: as many as the wide wall checks, whatever the layout, so a wall that
-    // narrows keeps every image already checked. The layout decides how many are checked.
+    // Each step's candidates, all of them: the layout decides how many must fit, and a wall that
+    // narrows keeps every image already checked.
     const perStep = wide ? WIDE_IMAGES_PER_STEP : NARROW_IMAGES_PER_STEP;
     const sequence = useMemo((): HeroShowcaseStep[] => {
         const available = queries.flatMap((query) => {
             const step = showcase.data?.steps.find((candidate) => candidate.query === query);
-            return step ? [{ query, listings: step.listings.slice(0, WIDE_IMAGES_PER_STEP) }] : [];
+            return step ? [step] : [];
         });
         if (available.length === 0) return [];
         return available.length > 1 ? [...available, available[0]] : available;
     }, [queries, showcase.data]);
 
     // The first step's images first; each later step's while the one before it is on show.
-    const firstUrls = useMemo(
-        () => sequence[0]?.listings.slice(0, perStep).map((listing) => listing.imageUrl) ?? [],
-        [sequence, perStep],
-    );
     const checkThrough = checkLaterSteps ? Math.max(answeredStep, 0) + 1 : 0;
-    const urls = useMemo(
-        () => [
-            ...new Set(
-                sequence
-                    .slice(0, checkThrough + 1)
-                    .flatMap((step) => step.listings.slice(0, perStep).map((l) => l.imageUrl)),
-            ),
-        ],
+    const groups = useMemo(
+        () =>
+            sequence.slice(0, checkThrough + 1).map((step) => ({
+                urls: step.listings.map((listing) => listing.imageUrl),
+                wanted: perStep,
+            })),
         [sequence, checkThrough, perStep],
     );
     const checks = useVerifiedImages(
-        urls,
+        groups,
         wide ? WIDE_IMAGE_CHECKS_AT_ONCE : NARROW_IMAGE_CHECKS_AT_ONCE,
     );
     // Every fitting image counts, also one checked while the wall was wide.
-    const firstOk = (sequence[0]?.listings ?? []).filter(
-        (listing) => checks.get(listing.imageUrl) === "ok",
-    ).length;
-    const firstOpen = firstUrls.filter((url) => !checks.has(url)).length;
-    const firstSettled = firstOpen === 0;
-    const firstNeeded = Math.min(MIN_STEP_IMAGES, firstUrls.length);
+    const firstCandidates = sequence[0]?.listings ?? [];
+    const firstOk = firstCandidates.filter((l) => checks.get(l.imageUrl) === "ok").length;
+    // Candidates not answered yet: the most the first step could still gain.
+    const firstOpen = firstCandidates.filter((l) => !checks.has(l.imageUrl)).length;
+    const firstSettled = firstOk >= perStep || firstOpen === 0;
+    const firstNeeded = Math.min(MIN_STEP_IMAGES, firstCandidates.length);
     const firstReady = firstOk >= firstNeeded && firstOk > 0;
     // The later steps' images only when they will be shown: not under reduced motion or once ended.
     if (firstReady && !checkLaterSteps && !reduceMotion && !stopped) setCheckLaterSteps(true);
@@ -170,7 +167,7 @@ export function useHeroWall(): HeroWallState {
         (showcase.isError && !showcase.data) ||
         // Data kept from the previous language (a placeholder) has none of the new queries: wait.
         (showcase.isSuccess && !showcase.isPlaceholderData && sequence.length === 0) ||
-        (firstUrls.length > 0 && firstOk + firstOpen < firstNeeded);
+        (firstCandidates.length > 0 && firstOk + firstOpen < firstNeeded);
     // Before hydration the wall may still come: "pending" keeps its room in the prerendered HTML.
     let status: HeroWallStatus = "pending";
     if (hydrated && (!wanted || failed)) status = "off";

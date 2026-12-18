@@ -1,19 +1,37 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { HeroShowcaseListing } from "@/data/internal/landing/HeroShowcase.ts";
-import { FIRST_STEP_GRACE_MS, useHeroWall } from "../useHeroWall.ts";
+import {
+    FIRST_STEP_GRACE_MS,
+    NARROW_IMAGES_PER_STEP,
+    useHeroWall,
+    WIDE_IMAGES_PER_STEP,
+} from "../useHeroWall.ts";
 import i18n from "@/i18n/i18nForTests";
 import translationEN from "@/i18n/locales/en/translation.json";
 
 const mockUseHeroShowcase = vi.hoisted(() => vi.fn());
 const mockUseVerifiedImages = vi.hoisted(() => vi.fn());
+const checkedGroups = vi.hoisted(() => ({
+    last: [] as { urls: readonly string[]; wanted: number }[],
+}));
 const media = vi.hoisted(() => ({ wide: true, reduceMotion: false, inView: true }));
 
 vi.mock("@/features/landing/hooks/useHeroShowcase.ts", () => ({
     useHeroShowcase: mockUseHeroShowcase,
 }));
+// The tests answer by URL: every candidate of the groups the hook asks to check, in order.
 vi.mock("@/features/landing/hooks/useVerifiedImages.ts", () => ({
-    useVerifiedImages: mockUseVerifiedImages,
+    useVerifiedImages: (
+        groups: { urls: readonly string[]; wanted: number }[],
+        concurrency: number,
+    ) => {
+        checkedGroups.last = groups;
+        return mockUseVerifiedImages(
+            [...new Set(groups.flatMap((group) => group.urls))],
+            concurrency,
+        );
+    },
 }));
 vi.mock("react-intersection-observer", () => ({
     useInView: () => ({ ref: () => {}, inView: media.inView }),
@@ -118,6 +136,18 @@ describe("useHeroWall", () => {
         expect(lastUrls().some((url) => url.includes("madonna"))).toBe(false);
         advanceUntil(() => result.current.answered === 1);
         expect(lastUrls().some((url) => url.includes("madonna"))).toBe(true);
+    });
+
+    it.each([
+        [true, WIDE_IMAGES_PER_STEP],
+        [false, NARROW_IMAGES_PER_STEP],
+    ])("wants as many fitting images per step as the wall shows (wide: %s)", (wide, wanted) => {
+        media.wide = wide;
+        renderWall();
+
+        expect(checkedGroups.last[0].wanted).toBe(wanted);
+        expect(WIDE_IMAGES_PER_STEP).toBe(10);
+        expect(NARROW_IMAGES_PER_STEP).toBe(8);
     });
 
     it("gives up on the first step once its open images can no longer make up its minimum", () => {

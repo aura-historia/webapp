@@ -6,6 +6,7 @@ import type { HeroShowcaseListing } from "@/data/internal/landing/HeroShowcase.t
 import {
     HeroWallColumns,
     HeroWallRow,
+    wallSlot,
     ROW_DRIFT_PX_PER_S,
     ROW_LEAVE_MS,
 } from "@/features/landing/components/hero-section/HeroWall.tsx";
@@ -266,4 +267,18 @@ describe("HeroWallColumns", () => {
 
         expect(dim).toEqual([false, true, true, true, false]);
     });
+});
+
+describe("wallSlot", () => {
+    it.each([6, 8, 10, 11, 12, 15, 20])(
+        "never repeats a listing down a column, nor starts two columns alike, with %i listings",
+        (count) => {
+            const columns = Array.from({ length: 11 }, (_, column) =>
+                Array.from({ length: 6 }, (_, row) => wallSlot(row, column, count)),
+            );
+            for (const column of columns) expect(new Set(column).size).toBe(6);
+            const starts = columns.map((column) => column[0]);
+            expect(new Set(starts).size).toBe(Math.min(count, 11));
+        },
+    );
 });

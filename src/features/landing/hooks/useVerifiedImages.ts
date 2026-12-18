@@ -22,6 +22,12 @@ export const IMAGE_CHECK_BATCH_MS = 100;
 
 type ActiveCheck = { readonly abort: () => void };
 
+/** Candidates in order, of which only `wanted` need to fit: the rest are checked only as stand-ins. */
+export type ImageGroup = {
+    readonly urls: readonly string[];
+    readonly wanted: number;
+};
+
 /**
  * Loads each URL once, as the browser would for the card itself (the provider's server, the
  * page's referrer policy), and reports whether it is fit for the wall: loaded, at least
@@ -29,18 +35,21 @@ type ActiveCheck = { readonly abort: () => void };
  * fails to load and is rejected; nothing works around it. The card then shows the same URL from
  * the browser cache.
  *
- * URLs are checked in the order given, at most `concurrency` at a time and at low fetch priority,
- * so the page's own requests go first. An image that takes longer than `IMAGE_CHECK_TIMEOUT_MS`
- * is rejected; loads still running when the component unmounts are cancelled.
+ * Each group's candidates are checked in order, and only until `wanted` of them fit: a refused
+ * image brings in the next candidate, so no more images are loaded than the wall shows. Groups
+ * are served in the order given, at most `concurrency` images at a time and at low fetch
+ * priority, so the page's own requests go first. An image that takes longer than
+ * `IMAGE_CHECK_TIMEOUT_MS` is rejected; loads still running when the component unmounts are
+ * cancelled. Every URL is checked once per mount, also when it sits in several groups.
  */
 export function useVerifiedImages(
-    urls: readonly string[],
+    groups: readonly ImageGroup[],
     concurrency = 4,
 ): ReadonlyMap<string, ImageCheck> {
     const [checks, setChecks] = useState<ReadonlyMap<string, ImageCheck>>(() => new Map());
-    // Every URL is checked once per mount, however often the list is passed again.
-    const queued = useRef(new Set<string>());
-    const waiting = useRef<string[]>([]);
+    const wantedGroups = useRef<readonly ImageGroup[]>([]);
+    // Every answer so far, reported or not, so the next pick never waits for a batch.
+    const known = useRef(new Map<string, ImageCheck>());
     const active = useRef(new Map<string, ActiveCheck>());
     const results = useRef(new Map<string, ImageCheck>());
     const batch = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -63,6 +72,7 @@ export function useVerifiedImages(
             });
         };
         const record = (url: string, check: ImageCheck) => {
+            known.current.set(url, check);
             results.current.set(url, check);
             batch.current ??= setTimeout(flush, IMAGE_CHECK_BATCH_MS);
         };
@@ -94,19 +104,32 @@ export function useVerifiedImages(
             });
             image.src = url;
         };
+        /** The next candidate of the first group that still needs one, if any. */
+        const next = (): string | undefined => {
+            for (const group of wantedGroups.current) {
+                let open = 0;
+                for (const url of group.urls) {
+                    if (known.current.get(url) === "ok" || active.current.has(url)) open += 1;
+                }
+                if (open >= group.wanted) continue;
+                const url = group.urls.find(
+                    (candidate) => !known.current.has(candidate) && !active.current.has(candidate),
+                );
+                if (url !== undefined) return url;
+            }
+            return undefined;
+        };
         const pump = () => {
             while (alive.current && active.current.size < limit.current) {
-                const url = waiting.current.shift();
+                const url = next();
                 if (url === undefined) return;
                 start(url);
             }
         };
         const stop = () => {
-            // Unfinished checks go back to the front of the queue, should the component mount again.
-            const unfinished = [...active.current.keys()];
+            // Unfinished checks are picked again, should the component mount again.
             for (const check of active.current.values()) check.abort();
             active.current.clear();
-            waiting.current.unshift(...unfinished);
             flush();
         };
         return { pump, stop };
@@ -122,13 +145,9 @@ export function useVerifiedImages(
     }, [runner]);
 
     useEffect(() => {
-        for (const url of urls) {
-            if (queued.current.has(url)) continue;
-            queued.current.add(url);
-            waiting.current.push(url);
-        }
+        wantedGroups.current = groups;
         runner.pump();
-    }, [urls, runner]);
+    }, [groups, runner]);
 
     return checks;
 }

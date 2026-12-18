@@ -4,6 +4,7 @@ import {
     fitsWallCard,
     IMAGE_CHECK_BATCH_MS,
     IMAGE_CHECK_TIMEOUT_MS,
+    type ImageGroup,
     useVerifiedImages,
 } from "../useVerifiedImages.ts";
 
@@ -31,6 +32,11 @@ class FakeImage {
     fail() {
         this.onerror?.();
     }
+}
+
+/** One group whose every candidate is wanted. */
+function all(urls: readonly string[]): ImageGroup[] {
+    return [{ urls, wanted: urls.length }];
 }
 
 function image(url: string): FakeImage {
@@ -76,7 +82,7 @@ describe("useVerifiedImages", () => {
             "https://a.example/2.jpg",
             "https://a.example/3.jpg",
         ];
-        const { result } = renderHook(() => useVerifiedImages(urls));
+        const { result } = renderHook(() => useVerifiedImages(all(urls)));
 
         expect(result.current.size).toBe(0);
         act(() => image(urls[0]).load(800, 1000));
@@ -93,7 +99,7 @@ describe("useVerifiedImages", () => {
 
     it("loads every URL only once, however often the list is passed again", () => {
         const first = ["https://a.example/1.jpg"];
-        const { rerender } = renderHook(({ urls }) => useVerifiedImages(urls), {
+        const { rerender } = renderHook(({ urls }) => useVerifiedImages(all(urls)), {
             initialProps: { urls: first },
         });
 
@@ -108,7 +114,7 @@ describe("useVerifiedImages", () => {
 
     it("checks at most the given number of images at a time, at low priority, in order", () => {
         const list = urls(6);
-        renderHook(() => useVerifiedImages(list, 2));
+        renderHook(() => useVerifiedImages(all(list), 2));
 
         expect(FakeImage.created.map((created) => created.src)).toEqual(list.slice(0, 2));
         expect(FakeImage.created.every((created) => created.fetchPriority === "low")).toBe(true);
@@ -123,7 +129,7 @@ describe("useVerifiedImages", () => {
 
     it("rejects an image that has not loaded in time, and moves on", () => {
         const list = urls(2);
-        const { result } = renderHook(() => useVerifiedImages(list, 1));
+        const { result } = renderHook(() => useVerifiedImages(all(list), 1));
 
         act(() => vi.advanceTimersByTime(IMAGE_CHECK_TIMEOUT_MS));
         report();
@@ -138,7 +144,7 @@ describe("useVerifiedImages", () => {
 
     it("cancels the loads still running when it unmounts", () => {
         const list = urls(2);
-        const { unmount } = renderHook(() => useVerifiedImages(list, 2));
+        const { unmount } = renderHook(() => useVerifiedImages(all(list), 2));
         const running = [...FakeImage.created];
 
         unmount();
@@ -148,5 +154,38 @@ describe("useVerifiedImages", () => {
             expect(created.onload).toBeNull();
             expect(created.onerror).toBeNull();
         }
+    });
+
+    it("loads only as many candidates as must fit, and the next one for each refused", () => {
+        const list = urls(6);
+        renderHook(() => useVerifiedImages([{ urls: list, wanted: 2 }], 4));
+
+        expect(FakeImage.created.map((created) => created.src)).toEqual(list.slice(0, 2));
+        act(() => image(list[0]).load(800, 1000));
+        expect(FakeImage.created).toHaveLength(2);
+
+        act(() => image(list[1]).fail());
+        expect(FakeImage.created.map((created) => created.src)).toEqual(list.slice(0, 3));
+        act(() => image(list[2]).load(800, 1000));
+        expect(FakeImage.created).toHaveLength(3);
+    });
+
+    it("serves the groups in order, and checks a URL shared by two groups once", () => {
+        const first = urls(2);
+        const second = ["https://b.example/0.jpg", first[0]];
+        renderHook(() =>
+            useVerifiedImages(
+                [
+                    { urls: first, wanted: 2 },
+                    { urls: second, wanted: 2 },
+                ],
+                4,
+            ),
+        );
+
+        expect(FakeImage.created.map((created) => created.src)).toEqual([
+            ...first,
+            "https://b.example/0.jpg",
+        ]);
     });
 });

@@ -199,7 +199,7 @@ export const HeroWallColumns = memo(function HeroWallColumns({
                 const column = first + offset;
                 const cards = Array.from(
                     { length: CARDS_PER_COLUMN },
-                    (_, row) => listings[(row * WALL_COLUMNS + column * 2) % listings.length],
+                    (_, row) => listings[wallSlot(row, column, listings.length)],
                 );
                 const lit = !DIM_COLUMNS.has(column);
                 return (
@@ -239,6 +239,20 @@ export const HeroWallColumns = memo(function HeroWallColumns({
         </div>
     );
 });
+
+function greatestCommonDivisor(a: number, b: number): number {
+    return b === 0 ? a : greatestCommonDivisor(b, a % b);
+}
+
+/**
+ * Which listing fills a slot of the wide wall. Down a column the listings follow one another, so
+ * no column repeats one (a step has at least six); each column starts further on by a stride
+ * that shares no factor with their number, so no two columns start alike.
+ */
+export function wallSlot(row: number, column: number, count: number): number {
+    const stride = [3, 7, 9, 11, 13].find((step) => greatestCommonDivisor(step, count) === 1) ?? 1;
+    return (row + column * stride) % count;
+}
 
 /** How many columns the wall needs to reach both edges of the screen: 5, 7, 9 or 11. */
 function useWallColumns(): number {
