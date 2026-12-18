@@ -46,12 +46,7 @@ type ApplicationControl = Control<
     PartnerApplicationCreateFormData
 >;
 type TextFieldName =
-    | "sourceName"
-    | "sourceUrl"
-    | "sourceImage"
-    | "partyName"
-    | "partyPhone"
-    | "partyEmail";
+    "sourceName" | "sourceUrl" | "sourceImage" | "partyName" | "partyPhone" | "partyEmail";
 
 const KINDS = [
     {

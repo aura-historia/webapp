@@ -1,29 +1,20 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button.tsx";
+import type {
+    AdminProductListingDetail,
+    AdminProductListingMutationResult,
+} from "@/data/internal/product/AdminProductListing.ts";
+import { AdminConfirmDialog } from "@/features/admin/common/components/AdminConfirmDialog.tsx";
 import {
-    AlertDialog,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
-} from "@/components/ui/alert-dialog.tsx";
-import {
-    ADMIN_DIALOG_CONTENT_CLASS,
-    ADMIN_SECTION_TITLE_CLASS,
-} from "@/features/admin/common/lib/adminStyles.ts";
-import type { AdminProductListingDetail } from "@/data/internal/product/AdminProductListing.ts";
-import { cn } from "@/lib/utils.ts";
-import {
+    useLiftAdminProductListingTakedown,
     useRestoreAdminProductListing,
+    useTakeDownAdminProductListing,
     useWithdrawAdminProductListing,
 } from "../api/useAdminProductListings.ts";
-import { Button, buttonVariants } from "@/components/ui/button.tsx";
-import { Spinner } from "@/components/ui/spinner.tsx";
 
-type LifecycleAction = "withdraw" | "restore";
+type LifecycleAction = "withdraw" | "restore" | "takeDown" | "liftTakedown";
 
 type PendingConfirmation = {
     readonly action: LifecycleAction;
@@ -31,15 +22,33 @@ type PendingConfirmation = {
     readonly expectedVersion: number;
 };
 
-function availableAction(listing: AdminProductListingDetail): LifecycleAction | undefined {
-    if (listing.lifecycle === "ACTIVE") return "withdraw";
-    if (listing.lifecycle === "WITHDRAWN") return "restore";
-    return undefined;
+/**
+ * The header's actions: a taken-down listing offers only Lift takedown (a restore would be
+ * refused); otherwise Withdraw or Restore, and Take down. Unrecognized lifecycles offer none.
+ */
+export function availableLifecycleActions(
+    listing: AdminProductListingDetail,
+): readonly LifecycleAction[] {
+    if (listing.takedown) return ["liftTakedown"];
+    if (listing.lifecycle === "ACTIVE") return ["withdraw", "takeDown"];
+    if (listing.lifecycle === "WITHDRAWN") return ["restore", "takeDown"];
+    return [];
+}
+
+/** Removals open from an oxblood outline and confirm in oxblood; undos are ink. */
+const DANGER_ACTIONS = new Set<LifecycleAction>(["withdraw", "takeDown"]);
+
+/** The toast for a settled command; `UNCHANGED` means the listing already was in that state. */
+function successKey(action: LifecycleAction, result?: AdminProductListingMutationResult): string {
+    if (result?.outcome === "UNCHANGED") {
+        return `adminProductListings.lifecycle.${action}UnchangedToast`;
+    }
+    return `adminProductListings.lifecycle.${action}DoneToast`;
 }
 
 /**
- * The header's Withdraw (oxblood outline) or Restore (ink) action and its confirmation, which
- * shows the version captured when it opened. Unrecognized lifecycles offer no action.
+ * The header's lifecycle actions and their confirmation (board "Admin · Listing sources & product
+ * listings — removals"), which shows the version captured when it opened.
  */
 export function AdminProductListingLifecycleAction({
     listing,
@@ -47,38 +56,33 @@ export function AdminProductListingLifecycleAction({
     readonly listing: AdminProductListingDetail;
 }) {
     const { t } = useTranslation();
-    const withdraw = useWithdrawAdminProductListing(listing.productListingId);
-    const restore = useRestoreAdminProductListing(listing.productListingId);
+    const id = listing.productListingId;
+    const commands = {
+        withdraw: useWithdrawAdminProductListing(id),
+        restore: useRestoreAdminProductListing(id),
+        takeDown: useTakeDownAdminProductListing(id),
+        liftTakedown: useLiftAdminProductListingTakedown(id),
+    };
     const [confirmation, setConfirmation] = useState<PendingConfirmation>();
-    const actionButton = useRef<HTMLButtonElement>(null);
-    const action = availableAction(listing);
-    const pending = withdraw.isPending || restore.isPending;
+    const triggers = useRef<Partial<Record<LifecycleAction, HTMLButtonElement | null>>>({});
+    const returnFocus = useRef<HTMLButtonElement | null>(null);
+    const actions = availableLifecycleActions(listing);
+    const pending = Object.values(commands).some((command) => command.isPending);
 
-    if (!action) return null;
+    if (actions.length === 0) return null;
 
-    const open = () => {
-        withdraw.reset();
-        restore.reset();
+    const open = (action: LifecycleAction) => {
+        for (const command of Object.values(commands)) command.reset();
+        returnFocus.current = triggers.current[action] ?? null;
         setConfirmation({ action, expectedVersion: listing.expectedVersion });
     };
 
     const confirm = async () => {
         if (!confirmation) return;
-        const { expectedVersion } = confirmation;
+        const { action, expectedVersion } = confirmation;
         try {
-            if (confirmation.action === "withdraw") {
-                await withdraw.mutateAsync({ expectedVersion });
-                toast.success(t("adminProductListings.lifecycle.withdrawnToast"));
-            } else {
-                const result = await restore.mutateAsync({ expectedVersion });
-                toast.success(
-                    t(
-                        result.outcome === "CHANGED"
-                            ? "adminProductListings.lifecycle.restoredToast"
-                            : "adminProductListings.lifecycle.restoreUnchangedToast",
-                    ),
-                );
-            }
+            const result = await commands[action].mutateAsync({ expectedVersion });
+            toast.success(t(successKey(action, result ?? undefined)));
         } catch (error) {
             // The listing is refetched; it must be reviewed before another attempt.
             toast.error(
@@ -90,82 +94,51 @@ export function AdminProductListingLifecycleAction({
         setConfirmation(undefined);
     };
 
+    const action = confirmation?.action;
     return (
         <>
-            <Button
-                ref={actionButton}
-                disabled={pending}
-                onClick={open}
-                variant={action === "withdraw" ? "dangerOutline" : "primary"}
-            >
-                {t(`adminProductListings.lifecycle.${action}Action`)}
-            </Button>
-            <AlertDialog
-                open={confirmation !== undefined}
-                onOpenChange={(nextOpen) => {
-                    if (!nextOpen && !pending) setConfirmation(undefined);
-                }}
-            >
-                <AlertDialogContent
-                    className={cn(ADMIN_DIALOG_CONTENT_CLASS, "gap-5 p-6 sm:max-w-[480px] sm:p-7")}
-                    onCloseAutoFocus={(event) => {
-                        if (!actionButton.current) return;
-                        event.preventDefault();
-                        actionButton.current.focus();
+            {actions.map((item) => (
+                <Button
+                    key={item}
+                    ref={(element) => {
+                        triggers.current[item] = element;
                     }}
+                    disabled={pending}
+                    onClick={() => open(item)}
+                    variant={DANGER_ACTIONS.has(item) ? "dangerOutline" : "primary"}
                 >
-                    {confirmation && (
-                        <>
-                            <AlertDialogHeader className="gap-3 text-left">
-                                <AlertDialogTitle className={ADMIN_SECTION_TITLE_CLASS}>
-                                    {t(
-                                        `adminProductListings.lifecycle.${confirmation.action}Title`,
-                                    )}
-                                </AlertDialogTitle>
-                                <AlertDialogDescription asChild>
-                                    <div className="flex flex-col gap-2 text-body-sm text-ink-secondary">
-                                        <p>
-                                            {t(
-                                                `adminProductListings.lifecycle.${confirmation.action}Consequence`,
-                                            )}
-                                        </p>
-                                        <p>{t("adminProductListings.lifecycle.convergence")}</p>
-                                        <p className="font-mono text-meta text-ink-muted">
-                                            {t("adminProductListings.lifecycle.version", {
-                                                version: confirmation.expectedVersion,
-                                            })}
-                                        </p>
-                                    </div>
-                                </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter className="gap-2.5">
-                                <AlertDialogCancel
-                                    disabled={pending}
-                                    className={buttonVariants({ variant: "secondary" })}
-                                >
-                                    {t("adminCommon.cancel")}
-                                </AlertDialogCancel>
-                                {/* A plain button keeps the dialog open until the request settles. */}
-                                <Button
-                                    disabled={pending}
-                                    aria-busy={pending}
-                                    onClick={() => void confirm()}
-                                    variant="primary"
-                                    className={cn(
-                                        confirmation.action === "withdraw" &&
-                                            "bg-oxblood text-on-oxblood",
-                                    )}
-                                >
-                                    {pending && <Spinner className="size-[15px]" />}
-                                    {t(
-                                        `adminProductListings.lifecycle.${confirmation.action}Confirm`,
-                                    )}
-                                </Button>
-                            </AlertDialogFooter>
-                        </>
-                    )}
-                </AlertDialogContent>
-            </AlertDialog>
+                    {t(`adminProductListings.lifecycle.${item}Action`)}
+                </Button>
+            ))}
+            <AdminConfirmDialog
+                open={confirmation !== undefined}
+                onOpenChange={(next) => {
+                    if (!next) setConfirmation(undefined);
+                }}
+                title={action && t(`adminProductListings.lifecycle.${action}Title`)}
+                version={confirmation?.expectedVersion}
+                confirmLabel={action && t(`adminProductListings.lifecycle.${action}Confirm`)}
+                tone={action && DANGER_ACTIONS.has(action) ? "danger" : "primary"}
+                pending={pending}
+                onConfirm={() => void confirm()}
+                returnFocusRef={returnFocus}
+                fallbackFocus={() =>
+                    Object.values(triggers.current).find((element) => element?.isConnected)
+                }
+            >
+                {action && (
+                    <>
+                        <p>{t(`adminProductListings.lifecycle.${action}Consequence`)}</p>
+                        <p>
+                            {t(
+                                action === "takeDown" || action === "liftTakedown"
+                                    ? "adminProductListings.takedown.convergence"
+                                    : "adminProductListings.lifecycle.convergence",
+                            )}
+                        </p>
+                    </>
+                )}
+            </AdminConfirmDialog>
         </>
     );
 }

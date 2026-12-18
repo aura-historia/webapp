@@ -160,7 +160,7 @@ describe("ShopHeader", () => {
             <ShopHeader shop={makePublicListingSource({ name: "  ébéniste Paris" })} />,
         );
 
-        const initial = screen.getByTestId("shop-header-initial");
+        const initial = screen.getByTestId("provider-logo-initial");
         expect(initial).toHaveTextContent(/^É$/);
         expect(initial).toHaveAttribute("aria-hidden", "true");
         expect(container.querySelector("img")).not.toBeInTheDocument();
@@ -176,7 +176,7 @@ describe("ShopHeader", () => {
         const image = container.querySelector("img");
         expect(image).toHaveAttribute("src", "https://example.com/source.jpg");
         expect(image).toHaveAttribute("alt", "");
-        expect(screen.queryByTestId("shop-header-initial")).not.toBeInTheDocument();
+        expect(screen.queryByTestId("provider-logo-initial")).not.toBeInTheDocument();
     });
 
     describe("location (#1382)", () => {

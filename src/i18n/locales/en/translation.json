@@ -1702,7 +1702,7 @@
   "partnerProgram": {
     "hero": {
       "title": "The partner program for dealers and auction houses",
-      "subtitle": "Aura Historia partners are admitted only after careful review. We read every application and admit the specialist dealers and auction houses that enrich our platform. Once admitted, you connect your shop in minutes through a ready-made integration or our REST API, while customers continue to buy on your own website.",
+      "subtitle": "Aura Historia partners are admitted only after careful review. We read every application and admit specialist dealers, auction houses and platforms that meet our published criteria. Once admitted, you connect your shop in minutes through a ready-made integration or our REST API, while customers continue to buy on your own website.",
       "primaryCta": "Apply for admission",
       "secondaryCta": "How admission works",
       "preview": {
@@ -1876,7 +1876,6 @@
     },
     "howEasy": {
       "title": "Admission by review against published standards",
-      "subtitle": "We admit dealers and auction houses only after careful review against the standards below. Once admitted, connect your shop without code through the Shopify or WooCommerce integration, or through our REST API.",
       "steps": {
         "connect": {
           "title": "Connect",
@@ -1884,7 +1883,7 @@
         },
         "review": {
           "title": "Review",
-          "description": "A member of our team reviews your application against these standards and writes to you with the decision, usually within a few days. Not every application is accepted."
+          "description": "A member of our team checks your application against the five criteria and writes to you with the decision, usually within a few days. Not every application is accepted."
         },
         "submit": {
           "title": "Apply",
@@ -1894,26 +1893,31 @@
       "cta": "Apply for admission",
       "pathLabel": "The path to partnership",
       "standards": {
-        "label": "What we look for",
-        "note": "Every application is read by a member of our team.",
         "items": {
-          "specialism": {
-            "title": "A specialist offer",
-            "description": "Art, antiques, design objects or collectibles of historical interest are at the heart of what you sell."
-          },
-          "descriptions": {
-            "title": "Careful descriptions",
-            "description": "Attribution, dating and condition are described with care, so collectors can judge a piece."
-          },
           "business": {
             "title": "A business of your own",
             "description": "An identifiable business with its own website, where buyers complete their purchase or place their bid."
           },
           "conduct": {
-            "title": "Fair dealing",
-            "description": "Clear terms of sale and good standing with the buyers you already serve."
+            "title": "Fair and reputable trading",
+            "description": "You deal honestly, with clear terms of sale, and have a good reputation with your buyers and within the trade."
+          },
+          "catalogue": {
+            "title": "Individual pieces for sale online",
+            "description": "Your website lists individual pieces, each with its own page or entry showing a price, “price on request”, an estimate or its availability."
+          },
+          "oldStock": {
+            "title": "Mostly made before about 1970",
+            "description": "Art, antiques, design objects or collectibles are at the heart of what you sell, and more than half of your stock was made before about 1970."
+          },
+          "contemporary": {
+            "title": "No contemporary art",
+            "description": "Your stock is not mainly the work of living or recently active artists, new prints and editions, reproductions or decorative wall art."
           }
-        }
+        },
+        "kicker": "Before you apply",
+        "title": "Five criteria for admission",
+        "intro": "We review every application against these five criteria. If your business does not meet all of them, apply all the same: a member of our team reads each application and can make exceptions."
       }
     },
     "faq": {
@@ -1949,11 +1953,15 @@
         },
         "admission": {
           "question": "Who is admitted?",
-          "answer": "Dealers, auction houses and platforms that sell art, antiques, design objects or collectibles of historical interest, describe their pieces with care and sell through their own website."
+          "answer": "Dealers, auction houses and platforms whose stock is mostly art, antiques, design objects or collectibles made before about 1970, that trade fairly, have a good reputation and sell through their own website. Contemporary art is not part of the program. Size and auction format do not exclude a business."
         },
         "review": {
           "question": "How long does the review take?",
-          "answer": "Usually a few days. We read each application ourselves and write to you with the decision."
+          "answer": "Usually a few days. We read each application ourselves, check it against the five criteria and write to you with the decision."
+        },
+        "exceptions": {
+          "question": "What if my business does not meet every criterion?",
+          "answer": "Apply all the same. A member of our team reads every application and can make exceptions."
         }
       },
       "contact": "Something else on your mind? Write to <mail>{{email}}</mail>"
@@ -2114,7 +2122,8 @@
       "title": "Apply to become a partner",
       "subtitle": "Tell us about your business. A member of our team reviews every application and writes to you with the decision. Free of charge, with no contract, and you can leave at any time.",
       "primary": "Apply for admission",
-      "secondary": "Email the partner team"
+      "secondary": "Email the partner team",
+      "criteriaLink": "Check the five criteria first"
     },
     "ownership": {
       "title": "Your customers, checkout and revenue stay with you",
@@ -3126,7 +3135,8 @@
         "partnershipsRead": "Read partnerships if the account has administrator access.",
         "partnershipsWrite": "Change or dissolve partnerships and grant or revoke their members and listing sources if the account has administrator access.",
         "adminOverviewRead": "Read the operational admin overview if the account has administrator access.",
-        "contentNoticesRead": "Read content notices, including the name, email and message of the person who sent them, if the account has administrator access."
+        "contentNoticesRead": "Read content notices, including the name, email and message of the person who sent them, if the account has administrator access.",
+        "contentNoticesWrite": "Approve or reject content notices if the account has administrator access. An approval withdraws the provider or takes the listing down, and the person who sent the notice is e-mailed the decision."
       },
       "validation": {
         "nameRequired": "Please enter a token name.",
@@ -3200,7 +3210,8 @@
       "partnershipsRead": "Read partnerships",
       "partnershipsWrite": "Manage partnerships",
       "adminOverviewRead": "Read admin overview",
-      "contentNoticesRead": "Read content notices"
+      "contentNoticesRead": "Read content notices",
+      "contentNoticesWrite": "Decide content notices"
     },
     "scopeGroups": {
       "account": "Account and access tokens",
@@ -3661,6 +3672,7 @@
       "listingSourceId": "Listing source ID",
       "type": "Type",
       "ingestion": "Ingestion",
+      "lifecycle": "Lifecycle",
       "slug": "Slug",
       "operatorId": "Operator ID",
       "country": "Country",
@@ -3893,6 +3905,34 @@
       "operatorId": "Operator ID",
       "created": "Created",
       "updated": "Updated"
+    },
+    "lifecycle": {
+      "states": {
+        "ACTIVE": "Active",
+        "WITHDRAWN": "Withdrawn"
+      },
+      "withdrawnTag": "Withdrawn",
+      "listings": "Listings",
+      "withdrawnStatus": "Withdrawn: hidden publicly, ingestion stopped",
+      "reinstatedStatus": "Reinstated: listed again, ingestion resumed",
+      "withdrawAction": "Withdraw",
+      "reinstateAction": "Reinstate",
+      "withdrawTitle": "Withdraw {{name}}?",
+      "reinstateTitle": "Reinstate {{name}}?",
+      "withdrawConsequence": "Hides the source and all of its listings and stops ingestion. Listings are withdrawn in the background.",
+      "withdrawNote": "Reinstating it later restores the listings this withdrawal withdrew.",
+      "reinstateConsequence": "Lists the source again and resumes ingestion. The listings its withdrawal withdrew are restored in the background; taken-down listings stay down.",
+      "reinstateNote": "An approved content notice stays approved.",
+      "withdrawConfirm": "Withdraw source",
+      "reinstateConfirm": "Reinstate source",
+      "withdrawDoneToast": "Source withdrawn.",
+      "withdrawUnchangedToast": "Already withdrawn; nothing changed.",
+      "reinstateDoneToast": "Source reinstated.",
+      "reinstateUnchangedToast": "Already active; nothing changed.",
+      "errors": {
+        "changed": "This source changed in the meantime. It has been reloaded; check it and try again.",
+        "indefinite": "We could not tell whether this was saved. The source has been reloaded; check it before trying again."
+      }
     }
   },
   "listingSourceTypes": {
@@ -4060,10 +4100,7 @@
         "rejected": "Rejected",
         "withdrawn": "Withdrawn"
       },
-      "label": "Applications",
-      "awaitingReview_one": "<strong>{{value}}</strong> awaiting review",
-      "awaitingReview_other": "<strong>{{value}}</strong> awaiting review",
-      "review": "Review"
+      "label": "Applications"
     },
     "listingSources": {
       "title": "Listing sources"
@@ -4122,10 +4159,7 @@
       "byState": "By state",
       "states": {
         "submitted": "Submitted"
-      },
-      "submitted_one": "<strong>{{value}}</strong> submitted",
-      "submitted_other": "<strong>{{value}}</strong> submitted",
-      "review": "Review"
+      }
     },
     "savedSearches": {
       "title": "Saved searches"
@@ -4150,6 +4184,19 @@
         "activeProductListings": "Active product listings",
         "productListingsCreated": "Product listings created"
       }
+    },
+    "attention": {
+      "title": "Needs attention",
+      "awaitingReview_one": "awaiting review",
+      "awaitingReview_other": "awaiting review",
+      "submitted_one": "{{value}} submitted",
+      "submitted_other": "{{value}} submitted",
+      "inReview": "{{value}} in review",
+      "total": "{{value}} in total",
+      "reviewApplications": "Review applications",
+      "openApplications": "Open applications",
+      "reviewNotices": "Review notices",
+      "openNotices": "Open notices"
     }
   },
   "adminNavigation": {
@@ -6620,12 +6667,23 @@
       "withdrawConsequence": "The listing and its history are retained, but it leaves public search and listing pages and its availability is cleared. You can restore it later.",
       "restoreConsequence": "The listing becomes active again with unspecified availability and returns to public search.",
       "convergence": "Public search and caches update asynchronously, and a later import from the listing source can reverse this change.",
-      "version": "Applies to version {{version}}",
       "withdrawConfirm": "Withdraw",
       "restoreConfirm": "Restore",
       "restoreUnchangedToast": "Already active; nothing changed.",
-      "restoredToast": "Listing restored.",
-      "withdrawnToast": "Listing withdrawn."
+      "withdrawDoneToast": "Listing withdrawn.",
+      "restoreDoneToast": "Listing restored.",
+      "takeDownAction": "Take down",
+      "liftTakedownAction": "Lift takedown",
+      "takeDownTitle": "Take this listing down?",
+      "liftTakedownTitle": "Lift the takedown?",
+      "takeDownConsequence": "Withdraws the listing and keeps it down: no import, partner update or restore brings it back until an admin lifts the takedown.",
+      "liftTakedownConsequence": "Restores the listing as active with unknown availability; the next import refreshes its facts.",
+      "takeDownConfirm": "Take down",
+      "liftTakedownConfirm": "Lift takedown",
+      "takeDownDoneToast": "Listing taken down.",
+      "takeDownUnchangedToast": "Already taken down; nothing changed.",
+      "liftTakedownDoneToast": "Takedown lifted.",
+      "liftTakedownUnchangedToast": "Not taken down; nothing changed."
     },
     "auctionSearch": {
       "label": "Search this source’s auctions",
@@ -6666,7 +6724,9 @@
       "withdrawn": "This listing was withdrawn before your changes were applied. Restore it before editing; your changes are kept.",
       "unavailable": "Product listings are temporarily unavailable. Please try again shortly.",
       "indefinite": "The outcome could not be confirmed. The latest version has been loaded; review it before trying again.",
-      "requestFailed": "The product listing request could not be completed. Please try again."
+      "requestFailed": "The product listing request could not be completed. Please try again.",
+      "takenDown": "This listing is taken down. Lift the takedown before restoring or editing it.",
+      "sourceWithdrawn": "Its listing source is withdrawn. Reinstate the source first."
     },
     "validation": {
       "filterTooLong": "Enter no more than 512 UTF-8 bytes.",
@@ -6698,6 +6758,12 @@
       "biddingOpens": "Bidding opens",
       "scheduledCloses": "Scheduled close",
       "reportedClosedAt": "Reported close"
+    },
+    "takedown": {
+      "badge": "Taken down",
+      "status": "Taken down: hidden and kept down",
+      "note": "No import, partner update or restore brings it back until the takedown is lifted.",
+      "convergence": "Public search and caches update within minutes. An approved content notice stays approved."
     }
   },
   "geography": {
@@ -7124,6 +7190,30 @@
       "remove": "Remove filter {{filter}}",
       "clearAll": "Clear all",
       "clearSearch": "Reset filters"
+    },
+    "confirm": {
+      "version": "Applies to version {{version}}"
+    },
+    "listingJob": {
+      "actions": {
+        "WITHDRAW_LISTINGS": "Listing withdrawal",
+        "RESTORE_LISTINGS": "Listing restore"
+      },
+      "pending": "{{action}}: scheduled",
+      "running": "{{action}}: {{processed}} of {{total}} listings",
+      "completed": "{{action}}: done on {{time}} · {{changed}} changed",
+      "failedAttempts_one": "{{count}} batch failed in a row; it is retried.",
+      "failedAttempts_other": "{{count}} batches failed in a row; they are retried."
+    },
+    "removal": {
+      "reason": "Reason",
+      "reasons": {
+        "ADMIN": "By an admin",
+        "CONTENT_NOTICE": "Content notice"
+      },
+      "openNotice": "Open the notice",
+      "at": "When",
+      "by": "Admin (user ID)"
     }
   },
   "providerStatus": {
@@ -7359,7 +7449,7 @@
     "loading": "Loading notices…",
     "loadingDetail": "Loading the notice…",
     "loadFailed": "Notices could not be loaded.",
-    "emptyTitle": "No content notices yet",
+    "emptyOpen": "No open notices",
     "noMatches": "No notices match.",
     "errors": {
       "missing": "This notice does not exist.",
@@ -7367,6 +7457,8 @@
     },
     "filters": {
       "title": "Filter content notices",
+      "state": "State",
+      "stateAll": "All states",
       "target": "Target",
       "targetAny": "Listings and sources",
       "reason": "Reason",
@@ -7381,6 +7473,7 @@
     },
     "columns": {
       "content": "Reported content",
+      "state": "State",
       "reason": "Reason",
       "notifier": "Notifier",
       "received": "Received"
@@ -7413,7 +7506,9 @@
       "source": "Sources"
     },
     "states": {
-      "submitted": "Submitted",
+      "submitted": "Open",
+      "approved": "Approved",
+      "rejected": "Rejected",
       "unknown": "Not reported"
     },
     "detail": {
@@ -7449,6 +7544,7 @@
       "listing": "Listing",
       "listingUrl": "Listing URL",
       "source": "Source",
+      "sourceLifecycle": "Provider status",
       "sourceUrl": "Source URL",
       "partner": "Partner",
       "ingestion": "Ingestion",
@@ -7492,6 +7588,69 @@
       "failedNote_other": "{{count}} attempts. It is not retried; answer from the contact mailbox.",
       "none": "None",
       "noneNote": "No e-mail address, so no receipt was sent."
+    },
+    "decision": {
+      "prompt": "Read the notice and the content, then decide. A decision is final.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approveTitle": "Approve this notice?",
+      "approveEffectSource": "Withdraws {{provider}} and all of its listings and stops ingestion. You can reinstate the provider later; the decision stays.",
+      "approveEffectListing": "Takes this listing down and keeps it down: no import or partner update brings it back until an admin lifts the takedown.",
+      "approveConfirmSource": "Approve and withdraw",
+      "approveConfirmListing": "Approve and take down",
+      "emailed": "The notifier is e-mailed the decision.",
+      "emailedWithReason": "The notifier is e-mailed the decision with your reason.",
+      "notEmailed": "The notifier gave no e-mail address and is not told.",
+      "rejectTitle": "Reject this notice?",
+      "rejectEffect": "The content stays online. The decision is final.",
+      "reasonLabel": "Reason for the notifier",
+      "reasonHintEmailed": "Write the reason in {{language}}; it is e-mailed to the notifier word for word.",
+      "reasonHint": "Write the reason in {{language}}, the notifier’s language.",
+      "reasonCount": "{{value}} / {{max}} characters",
+      "reasonRequired": "Write a reason.",
+      "reasonTooLong": "Shorten the reason to {{max}} characters.",
+      "rejectConfirm": "Reject notice",
+      "approvedToast": "Notice approved.",
+      "rejectedToast": "Notice rejected.",
+      "errors": {
+        "alreadyDecided": "This notice has already been decided.",
+        "changed": "This notice changed while you were deciding.",
+        "missing": "This notice no longer exists.",
+        "forbidden": "You do not have permission to decide content notices.",
+        "invalid": "The decision was not accepted. Check the reason and try again.",
+        "indefinite": "We could not tell whether the decision was saved.",
+        "requestFailed": "The decision could not be saved. Please try again."
+      },
+      "reloaded": {
+        "alreadyDecidedTitle": "This notice has already been decided.",
+        "alreadyDecidedBody": "It has been reloaded with the decision.",
+        "changedTitle": "This notice changed while you were deciding.",
+        "changedBody": "It has been reloaded. Look at it again, then decide. Nothing was decided.",
+        "missingTitle": "This notice no longer exists.",
+        "missingBody": "Nothing was decided.",
+        "indefiniteTitle": "We could not tell whether the decision was saved.",
+        "indefiniteBody": "The notice has been reloaded. Check it before you decide again."
+      }
+    },
+    "decided": {
+      "title": "Decision",
+      "outcome": "Outcome",
+      "decidedAt": "Decided",
+      "decidedBy": "Decided by (user ID)",
+      "reason": "Rejection reason",
+      "noReason": "None recorded",
+      "email": "Decision e-mail",
+      "emailNone": "No e-mail address, so the notifier was not told.",
+      "emailNotQueued": "No decision e-mail was sent.",
+      "removal": "Removal",
+      "inForceSource": "In force: provider withdrawn",
+      "inForceListing": "In force: listing taken down",
+      "notInForce": "Not in force",
+      "effects": {
+        "removed": "This decision removed the content.",
+        "alreadyRemoved": "The content was already removed for another reason, which stays.",
+        "targetNotFound": "The content no longer existed."
+      }
     }
   },
   "adminSearchFilters": {

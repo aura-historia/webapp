@@ -23,7 +23,7 @@ function withSiteHeaders(response: Response): Response {
 }
 
 /**
- * The Worker's request handler (re-exported by `src/worker.ts`, the Wrangler `main`) and
+ * The Worker's request handler (re-exported by `src/worker.ts`, the Worker's `entrypoint` in `cloudflare.config.ts`) and
  * TanStack Start's server entry in development.
  */
 export default createServerEntry({

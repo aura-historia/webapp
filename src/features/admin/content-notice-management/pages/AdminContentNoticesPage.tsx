@@ -6,9 +6,11 @@ import {
     adminContentNoticeTitle,
     CONTENT_NOTICE_REASONS,
     CONTENT_NOTICE_ROLES,
+    CONTENT_NOTICE_STATES,
     CONTENT_NOTICE_TARGET_TYPES,
     type ContentNoticeReason,
     type ContentNoticeRole,
+    type ContentNoticeStateFilter,
     type ContentNoticeTargetType,
 } from "@/data/internal/content-notice/AdminContentNotice.ts";
 import {
@@ -33,6 +35,7 @@ import { AdminPageHeader } from "@/features/admin/common/components/AdminPageHea
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { ADMIN_TAG_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
 import { formatAdminDateTime } from "@/features/admin/common/lib/adminDates.ts";
+import { StatusMark } from "@/components/ui/status-mark.tsx";
 import { cn, formatShortDate, formatTime, formatNumber } from "@/lib/utils.ts";
 import { Flag } from "lucide-react";
 import {
@@ -43,6 +46,7 @@ import { AdminContentNoticeDialog } from "../components/AdminContentNoticeDialog
 import {
     CONTENT_NOTICE_REASON_KEY,
     CONTENT_NOTICE_ROLE_KEY,
+    CONTENT_NOTICE_STATE,
     CONTENT_NOTICE_TARGET_KEY,
 } from "../lib/adminContentNoticePresentation.ts";
 import {
@@ -51,7 +55,8 @@ import {
 } from "../lib/adminContentNoticeSearch.ts";
 import { Button } from "@/components/ui/button.tsx";
 
-const COLUMNS = "minmax(0, 2.4fr) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 0.9fr) 16px";
+const COLUMNS =
+    "minmax(0, 2.4fr) minmax(0, 0.8fr) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 0.9fr) 16px";
 
 type PanelDraft = Pick<
     AdminContentNoticeFilters,
@@ -85,9 +90,22 @@ function formatReceived(date: Date, language: string): string {
     return `${formatShortDate(date, language, "UTC")}, ${formatTime(date, language, "UTC")}`;
 }
 
+/** The state quick filter's value: open notices without a parameter, "" for every state. */
+function stateSelectValue(state: ContentNoticeStateFilter | undefined): string {
+    if (state === "ALL") return "";
+    return state ?? "SUBMITTED";
+}
+
+function stateFromSelect(value: string): ContentNoticeStateFilter | undefined {
+    if (value === "") return "ALL";
+    if (value === "SUBMITTED") return undefined;
+    return CONTENT_NOTICE_STATES.find((state) => state === value);
+}
+
 /**
- * The content notice review queue (board "Admin · Directory — Content notices"): filters in the
- * URL, rows that open the record dialog (also by URL). Read-only: the API has no decisions yet.
+ * The content notice review queue (boards "Admin · Directory — Content notices" and "Admin ·
+ * Content notices — decide"): open notices by default, filters in the URL, rows that open the
+ * record dialog (also by URL), where open notices are decided.
  */
 export function AdminContentNoticesPage({
     search,
@@ -109,12 +127,17 @@ export function AdminContentNoticesPage({
         onSearchChange(clean({ ...next, notice: search.notice }));
     const update = (patch: Partial<AdminContentNoticeFilters>) =>
         setFilters({ ...filters, ...patch });
+    // Back to the default view: open notices, in the chosen order.
     const resetFilters = () => setFilters(filters.order ? { order: filters.order } : {});
     const openNotice = (id?: string) => onSearchChange(clean({ ...filters, notice: id }));
 
     const reasonOptions = CONTENT_NOTICE_REASONS.map((reason) => ({
         value: reason,
         label: t(CONTENT_NOTICE_REASON_KEY[reason]),
+    }));
+    const stateOptions = CONTENT_NOTICE_STATES.map((state) => ({
+        value: state,
+        label: t(CONTENT_NOTICE_STATE[state].key),
     }));
     const roleOptions = CONTENT_NOTICE_ROLES.map((role) => ({
         value: role,
@@ -151,7 +174,7 @@ export function AdminContentNoticesPage({
                 tone="empty"
                 icon={hasFilters ? undefined : Flag}
                 title={t(
-                    hasFilters ? "adminContentNotices.noMatches" : "adminContentNotices.emptyTitle",
+                    hasFilters ? "adminContentNotices.noMatches" : "adminContentNotices.emptyOpen",
                 )}
             >
                 {hasFilters && (
@@ -169,6 +192,7 @@ export function AdminContentNoticesPage({
                     columns={COLUMNS}
                     headings={[
                         t("adminContentNotices.columns.content"),
+                        t("adminContentNotices.columns.state"),
                         t("adminContentNotices.columns.reason"),
                         t("adminContentNotices.columns.notifier"),
                         t("adminContentNotices.columns.received"),
@@ -202,6 +226,13 @@ export function AdminContentNoticesPage({
                 label={t("adminContentNotices.filters.title")}
                 quickFilters={
                     <>
+                        <AdminQuickSelect
+                            label={t("adminContentNotices.filters.state")}
+                            value={stateSelectValue(filters.state)}
+                            options={stateOptions}
+                            allLabel={t("adminContentNotices.filters.stateAll")}
+                            onChange={(value) => update({ state: stateFromSelect(value) })}
+                        />
                         <AdminQuickSelect
                             label={t("adminContentNotices.filters.reason")}
                             value={filters.reason ?? ""}
@@ -279,6 +310,8 @@ function NoticeRow({
     const who = notice.submitterName ?? notice.submitterEmail;
     const whoLabel = who ?? t("adminContentNotices.list.anonymous");
     const received = formatReceived(notice.created, i18n.language);
+    const state = CONTENT_NOTICE_STATE[notice.state];
+    const stateNode = <StatusMark tone={state.tone} label={t(state.key)} className="text-ink" />;
 
     const titleNode = (
         <span
@@ -303,7 +336,10 @@ function NoticeRow({
             {/* Phones: a card without column labels (reason and date, content, notifier). */}
             <span className="flex min-w-0 basis-full flex-col gap-1.5 lg:hidden">
                 <span className="flex items-center justify-between gap-3">
-                    <span className={ADMIN_TAG_CLASS}>{reason}</span>
+                    <span className="flex flex-wrap items-center gap-2.5">
+                        <span className={ADMIN_TAG_CLASS}>{reason}</span>
+                        <span className="text-meta">{stateNode}</span>
+                    </span>
                     <span className="font-mono text-legend whitespace-nowrap text-ink-muted uppercase">
                         <time dateTime={notice.created.toISOString()}>{received}</time>
                     </span>
@@ -320,6 +356,9 @@ function NoticeRow({
                 <span className="truncate">{titleNode}</span>
                 <span className="truncate text-meta text-ink-secondary">{origin}</span>
             </span>
+            <AdminCell head={t("adminContentNotices.columns.state")} className="hidden lg:flex">
+                {stateNode}
+            </AdminCell>
             <AdminCell head={t("adminContentNotices.columns.reason")} className="hidden lg:flex">
                 <span className={ADMIN_TAG_CLASS}>{reason}</span>
             </AdminCell>
@@ -450,7 +489,20 @@ function noticeChips(
         label: `${label}: ${value}`,
         onRemove: () => update(patch),
     });
+    const state = filters.state;
     return [
+        ...(state
+            ? [
+                  chip(
+                      "state",
+                      t("adminContentNotices.filters.state"),
+                      state === "ALL"
+                          ? t("adminContentNotices.filters.stateAll")
+                          : t(CONTENT_NOTICE_STATE[state].key),
+                      { state: undefined },
+                  ),
+              ]
+            : []),
         ...(filters.targetType
             ? [
                   chip(

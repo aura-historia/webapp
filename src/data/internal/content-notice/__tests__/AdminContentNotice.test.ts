@@ -2,9 +2,13 @@ import { describe, expect, it } from "vitest";
 import type { AdminContentNoticeDetailsData, AdminContentNoticeSummaryData } from "@/client";
 import {
     adminContentNoticeTitle,
+    buildDecideContentNoticeData,
     mapToAdminContentNotice,
+    mapToAdminContentNoticeDecided,
     mapToAdminContentNoticePage,
     mapToAdminContentNoticeSearchQuery,
+    normalizeRejectionReason,
+    rejectionReasonLength,
 } from "../AdminContentNotice.ts";
 
 const summary: AdminContentNoticeSummaryData = {
@@ -134,9 +138,129 @@ describe("mapToAdminContentNotice", () => {
     });
 });
 
+describe("decisions", () => {
+    it("maps an approval with its e-mail, removal and listing job", () => {
+        const notice = mapToAdminContentNotice({
+            ...details,
+            state: "APPROVED",
+            version: 2,
+            currentTarget: {
+                listingSource: {
+                    exists: true,
+                    name: "Galerie Lenbach",
+                    slugId: "galerie-lenbach",
+                    ingestionMethods: [],
+                    partner: false,
+                    lifecycle: "WITHDRAWN",
+                },
+            },
+            decision: {
+                outcome: "APPROVED",
+                decidedAt: "2026-12-16T09:15:30.123456Z",
+                decidedBy: "usr_1",
+                removalEffect: "REMOVED",
+            },
+            decisionEmail: {
+                status: "DELIVERED",
+                attempts: 1,
+                deliveredAt: "2026-12-16T09:16:00Z",
+            },
+            removal: {
+                inForce: true,
+                listingJob: {
+                    action: "WITHDRAW_LISTINGS",
+                    state: "PENDING",
+                    processed: 0,
+                    changed: 0,
+                    failedAttempts: 0,
+                    scheduledAt: "2026-12-16T09:15:30Z",
+                },
+            },
+        });
+        expect(notice.state).toBe("APPROVED");
+        expect(notice.version).toBe(2);
+        expect(notice.current.listingSource).toMatchObject({ lifecycle: "WITHDRAWN" });
+        expect(notice.decision).toEqual({
+            outcome: "APPROVED",
+            decidedAt: new Date("2026-12-16T09:15:30.123456Z"),
+            decidedBy: "usr_1",
+            removalEffect: "REMOVED",
+        });
+        expect(notice.decisionEmail?.status).toBe("DELIVERED");
+        expect(notice.removal).toEqual({
+            inForce: true,
+            listingJob: {
+                action: "WITHDRAW_LISTINGS",
+                state: "PENDING",
+                processed: 0,
+                changed: 0,
+                failedAttempts: 0,
+                scheduledAt: new Date("2026-12-16T09:15:30Z"),
+            },
+        });
+    });
+
+    it("maps a rejection's reason and the decide response", () => {
+        expect(
+            mapToAdminContentNoticeDecided({
+                contentNoticeId: "ntc_1",
+                state: "REJECTED",
+                version: 2,
+                decision: {
+                    outcome: "REJECTED",
+                    decidedAt: "2026-12-16T09:15:30Z",
+                    decidedBy: "usr_1",
+                    rejectionReason: "Keine Rechtsverletzung.",
+                },
+            }),
+        ).toEqual({
+            id: "ntc_1",
+            state: "REJECTED",
+            version: 2,
+            decision: {
+                outcome: "REJECTED",
+                decidedAt: new Date("2026-12-16T09:15:30Z"),
+                decidedBy: "usr_1",
+                rejectionReason: "Keine Rechtsverletzung.",
+            },
+        });
+    });
+
+    it("builds the decide body: no reason for an approval, a trimmed reason for a rejection", () => {
+        expect(buildDecideContentNoticeData({ outcome: "APPROVED", expectedVersion: 3 })).toEqual({
+            outcome: "APPROVED",
+            expectedVersion: 3,
+        });
+        expect(
+            buildDecideContentNoticeData({
+                outcome: "REJECTED",
+                rejectionReason: "  Zeile 1\n\tZeile 2\u0007  ",
+                expectedVersion: 3,
+            }),
+        ).toEqual({
+            outcome: "REJECTED",
+            rejectionReason: "Zeile 1\n\tZeile 2",
+            expectedVersion: 3,
+        });
+    });
+
+    it("counts characters as the API does, after trimming", () => {
+        expect(normalizeRejectionReason("  a\u0000b  ")).toBe("ab");
+        expect(rejectionReasonLength("  🏺 x  ")).toBe(3);
+    });
+});
+
 describe("mapToAdminContentNoticeSearchQuery", () => {
+    it("lists open notices by default, one state on request and every state for ALL", () => {
+        expect(mapToAdminContentNoticeSearchQuery({ state: "REJECTED" })).toEqual({
+            size: 25,
+            state: "REJECTED",
+        });
+        expect(mapToAdminContentNoticeSearchQuery({ state: "ALL" })).toEqual({ size: 25 });
+    });
+
     it("sends only the active filters, newest first by default", () => {
-        expect(mapToAdminContentNoticeSearchQuery({})).toEqual({ size: 25 });
+        expect(mapToAdminContentNoticeSearchQuery({})).toEqual({ size: 25, state: "SUBMITTED" });
     });
 
     it("maps every filter, the day bounds, the oldest-first sort and the cursor", () => {
@@ -156,6 +280,7 @@ describe("mapToAdminContentNoticeSearchQuery", () => {
             ),
         ).toEqual({
             size: 25,
+            state: "SUBMITTED",
             targetType: "LISTING_SOURCE",
             reasonCategory: "PROVIDER_OPT_OUT",
             submitterRole: "PROVIDER",
@@ -172,6 +297,7 @@ describe("mapToAdminContentNoticeSearchQuery", () => {
     it("ignores invalid days", () => {
         expect(mapToAdminContentNoticeSearchQuery({ receivedFrom: "2026-02-30" })).toEqual({
             size: 25,
+            state: "SUBMITTED",
         });
     });
 });

@@ -99,7 +99,7 @@ jobs:
                   path: coverage/
 
             - name: SonarQube Scan
-              uses: SonarSource/sonarqube-scan-action@v8
+              uses: SonarSource/sonarqube-scan-action@v9
               env:
                   SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
@@ -116,7 +116,7 @@ jobs:
             VITE_COGNITO_REDIRECT_SIGN_IN: ${{ vars.VITE_COGNITO_REDIRECT_SIGN_IN }}
             VITE_COGNITO_REDIRECT_SIGN_OUT: ${{ vars.VITE_COGNITO_REDIRECT_SIGN_OUT }}
             # Referrer-restricted browser key for the provider page map (#1382); unset, no map.
-            VITE_GOOGLE_MAPS_EMBED_KEY: ${{ vars.VITE_GOOGLE_MAPS_EMBED_KEY }}
+            VITE_GOOGLE_MAPS_EMBED_KEY: ${{ secrets.VITE_GOOGLE_MAPS_EMBED_KEY }}
         steps:
             - name: Checkout code
               uses: actions/checkout@v7
@@ -141,9 +141,9 @@ jobs:
               uses: actions/upload-artifact@v7
               with:
                   name: build-artifacts
-                  path: |
-                      .output
-                      dist
+                  # The Cloudflare Vite plugin writes its Build Output to a hidden directory.
+                  include-hidden-files: true
+                  path: .cloudflare/output
 
     deploy-staging:
         name: Deploy staging to Cloudflare
@@ -164,7 +164,7 @@ jobs:
             VITE_COGNITO_REDIRECT_SIGN_IN: ${{ vars.VITE_COGNITO_REDIRECT_SIGN_IN }}
             VITE_COGNITO_REDIRECT_SIGN_OUT: ${{ vars.VITE_COGNITO_REDIRECT_SIGN_OUT }}
             # Referrer-restricted browser key for the provider page map (#1382); unset, no map.
-            VITE_GOOGLE_MAPS_EMBED_KEY: ${{ vars.VITE_GOOGLE_MAPS_EMBED_KEY }}
+            VITE_GOOGLE_MAPS_EMBED_KEY: ${{ secrets.VITE_GOOGLE_MAPS_EMBED_KEY }}
         steps:
             - name: Checkout code
               uses: actions/checkout@v7
@@ -185,12 +185,13 @@ jobs:
             - name: Build application
               run: pnpm run build
 
+            # `cloudflare.config.ts` names the staging Worker unless a mode selects another.
             - name: Deploy to Cloudflare Workers
-              uses: cloudflare/wrangler-action@v4
-              with:
-                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-                  command: deploy --name aura-historia-staging
+              run: pnpm exec cf deploy --prebuilt
+              env:
+                  CF_SEND_TELEMETRY: "false"
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
     deploy-production:
         name: Release production to Cloudflare
@@ -214,7 +215,7 @@ jobs:
             VITE_COGNITO_REDIRECT_SIGN_IN: ${{ vars.VITE_COGNITO_REDIRECT_SIGN_IN }}
             VITE_COGNITO_REDIRECT_SIGN_OUT: ${{ vars.VITE_COGNITO_REDIRECT_SIGN_OUT }}
             # Referrer-restricted browser key for the provider page map (#1382); unset, no map.
-            VITE_GOOGLE_MAPS_EMBED_KEY: ${{ vars.VITE_GOOGLE_MAPS_EMBED_KEY }}
+            VITE_GOOGLE_MAPS_EMBED_KEY: ${{ secrets.VITE_GOOGLE_MAPS_EMBED_KEY }}
         steps:
             - name: Checkout release tag
               uses: actions/checkout@v7
@@ -259,19 +260,16 @@ jobs:
             - name: Install dependencies
               run: pnpm install --frozen-lockfile
 
+            # `--mode release` selects the production Worker (`aura-historia`) in
+            # `cloudflare.config.ts`; passing it to `cf deploy --prebuilt` verifies the
+            # Build Output was created in `release` mode.
             - name: Build application
-              run: pnpm run build
+              run: pnpm exec cf build --mode release
 
-            - name: Upload tagged Worker version
-              uses: cloudflare/wrangler-action@v4
-              with:
-                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-                  command: versions upload --name aura-historia --tag ${{ github.ref_name }} --message "Release ${{ github.ref_name }}"
-
-            - name: Deploy tagged Worker version
-              uses: cloudflare/wrangler-action@v4
-              with:
-                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-                  command: versions deploy --yes --name aura-historia --version-tag ${{ github.ref_name }} --message "Release ${{ github.ref_name }}"
+            - name: Upload and deploy tagged Worker version
+              run: pnpm exec cf deploy --prebuilt --mode release --tag "$RELEASE_TAG" --message "Release $RELEASE_TAG"
+              env:
+                  CF_SEND_TELEMETRY: "false"
+                  RELEASE_TAG: ${{ github.ref_name }}
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

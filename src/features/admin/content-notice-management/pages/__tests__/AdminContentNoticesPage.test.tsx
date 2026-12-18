@@ -19,7 +19,7 @@ vi.mock("../../components/AdminContentNoticeDialog.tsx", () => ({
     },
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 const listingNotice: AdminContentNoticeSummary = {
     id: "ntc_1",
@@ -167,6 +167,36 @@ describe("AdminContentNoticesPage", () => {
         });
     });
 
+    it("shows open notices by default and switches the state from its quick pill", async () => {
+        const user = userEvent.setup();
+        const onSearchChange = renderPage();
+        const pill = screen.getByRole("button", {
+            name: new RegExp(`^${t("adminContentNotices.filters.state")}`),
+        });
+        expect(pill).toHaveTextContent(t("adminContentNotices.states.submitted"));
+
+        await user.click(pill);
+        await user.click(
+            await screen.findByRole("menuitemradio", {
+                name: t("adminContentNotices.filters.stateAll"),
+            }),
+        );
+        expect(onSearchChange).toHaveBeenLastCalledWith({ state: "ALL" });
+    });
+
+    it("shows a removable chip for a state other than open", async () => {
+        const user = userEvent.setup();
+        const onSearchChange = renderPage({ state: "REJECTED", order: "asc" });
+        await user.click(
+            screen.getByRole("button", {
+                name: new RegExp(
+                    `${t("adminContentNotices.filters.state")}: ${t("adminContentNotices.states.rejected")}`,
+                ),
+            }),
+        );
+        expect(onSearchChange).toHaveBeenLastCalledWith({ order: "asc" });
+    });
+
     it("applies the panel filters, counts them and resets them", async () => {
         const user = userEvent.setup();
         const onSearchChange = renderPage();
@@ -266,7 +296,7 @@ describe("AdminContentNoticesPage", () => {
         mocks.list.mockReturnValue(listResult({ data: { pages: [{ items: [] }] } }));
         renderPage();
         expect(
-            screen.getByRole("heading", { name: t("adminContentNotices.emptyTitle") }),
+            screen.getByRole("heading", { name: t("adminContentNotices.emptyOpen") }),
         ).toBeInTheDocument();
     });
 

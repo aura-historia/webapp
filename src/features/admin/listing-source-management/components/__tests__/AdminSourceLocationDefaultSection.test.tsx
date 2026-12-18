@@ -31,7 +31,7 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 const KEY = "adminListingSources.locationDefault";
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 const source: AdminListingSourceDetail = {
     listingSourceType: "DEALER",
     listingSourceId: "ls_1",
@@ -40,6 +40,8 @@ const source: AdminListingSourceDetail = {
     operator: { partyId: "pty_1", partySlugId: "antique-house", name: "Antique House Ltd" },
     ingestionMethods: ["WEB_CRAWL"],
     presentation: {},
+    lifecycle: "ACTIVE",
+    version: 1,
     created: new Date("2026-09-01T10:00:00.000Z"),
     updated: new Date("2026-09-01T10:00:00.000Z"),
 };

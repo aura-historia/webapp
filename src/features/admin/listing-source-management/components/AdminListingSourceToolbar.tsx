@@ -11,7 +11,9 @@ import {
 } from "@/features/admin/common/components/AdminDirectory.tsx";
 import {
     ADMIN_LISTING_SOURCE_INGESTION_METHODS,
+    ADMIN_LISTING_SOURCE_LIFECYCLES,
     ADMIN_LISTING_SOURCE_PLATFORM_SUGGESTIONS,
+    type AdminListingSourceLifecycle,
     type AdminListingSourceFilters,
     isOptionalPlatformTechnology,
     normalizePlatformTechnology,
@@ -57,7 +59,7 @@ function optional(value: string): string | undefined {
     return trimmed.length > 0 ? trimmed : undefined;
 }
 
-/** Search, the Type and Ingestion quick filters, the full filter panel and the active chips. */
+/** Search, the Type, Ingestion and Lifecycle quick filters, the filter panel and the active chips. */
 export function AdminListingSourceToolbar({
     filters,
     onFiltersChange,
@@ -85,6 +87,7 @@ export function AdminListingSourceToolbar({
     };
     const typeLabel = t("adminListingSources.filters.type");
     const ingestionLabel = t("adminListingSources.filters.ingestion");
+    const lifecycleLabel = t("adminListingSources.filters.lifecycle");
     const searchLabel = t("adminListingSources.filters.query");
 
     const chips: AdminChip[] = [
@@ -117,6 +120,18 @@ export function AdminListingSourceToolbar({
                           t(`adminListingSources.methods.${filters.ingestionMethod}`),
                       ].join(": "),
                       onRemove: () => apply({ ingestionMethod: undefined }),
+                  },
+              ]
+            : []),
+        ...(filters.lifecycle
+            ? [
+                  {
+                      key: "lifecycle",
+                      label: [
+                          lifecycleLabel,
+                          t(`adminListingSources.lifecycle.states.${filters.lifecycle}`),
+                      ].join(": "),
+                      onRemove: () => apply({ lifecycle: undefined }),
                   },
               ]
             : []),
@@ -180,6 +195,21 @@ export function AdminListingSourceToolbar({
                             apply({
                                 ingestionMethod: (value || undefined) as
                                     | ListingIngestionMethodData
+                                    | undefined,
+                            })
+                        }
+                    />
+                    <AdminQuickSelect
+                        label={lifecycleLabel}
+                        value={filters.lifecycle ?? ""}
+                        options={ADMIN_LISTING_SOURCE_LIFECYCLES.map((lifecycle) => ({
+                            value: lifecycle,
+                            label: t(`adminListingSources.lifecycle.states.${lifecycle}`),
+                        }))}
+                        onChange={(value) =>
+                            apply({
+                                lifecycle: (value || undefined) as
+                                    | AdminListingSourceLifecycle
                                     | undefined,
                             })
                         }

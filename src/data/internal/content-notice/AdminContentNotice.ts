@@ -5,13 +5,22 @@ import type {
     AdminContentNoticeSummaryData,
     AdminContentNoticeTargetData,
     AdminSearchContentNoticesData,
+    ContentNoticeDecisionData,
     ContentNoticeReasonCategoryData,
     ContentNoticeSubmitterRoleData,
+    ContentNoticeStateData,
     ContentNoticeTargetTypeData,
+    DecideContentNoticeData,
+    DecidedContentNoticeData,
     LanguageData,
     ListingIngestionMethodData,
     ListingLifecycleData,
 } from "@/client";
+import {
+    type AdminListingSourceLifecycle,
+    type AdminListingSourceListingJob,
+    mapToAdminListingSourceListingJob,
+} from "@/data/internal/listing-source/AdminListingSource.ts";
 import { isCalendarDay } from "@/data/internal/partner-application/AdminPartnershipApplication.ts";
 
 export const ADMIN_CONTENT_NOTICE_PAGE_SIZE = 25;
@@ -36,12 +45,27 @@ export const CONTENT_NOTICE_ROLES = [
     "OTHER",
 ] as const satisfies readonly ContentNoticeSubmitterRoleData[];
 
+export const CONTENT_NOTICE_STATES = [
+    "SUBMITTED",
+    "APPROVED",
+    "REJECTED",
+] as const satisfies readonly ContentNoticeStateData[];
+
+/** The list's state filter: one state, or `ALL` for none. Without a value the list shows `SUBMITTED`. */
+export const CONTENT_NOTICE_STATE_FILTERS = [...CONTENT_NOTICE_STATES, "ALL"] as const;
+
+/** The longest rejection reason the API accepts, in characters after trimming. */
+export const CONTENT_NOTICE_REJECTION_REASON_MAX_LENGTH = 5000;
+
 export type ContentNoticeTargetType = (typeof CONTENT_NOTICE_TARGET_TYPES)[number];
 export type ContentNoticeReason = (typeof CONTENT_NOTICE_REASONS)[number];
 export type ContentNoticeRole = (typeof CONTENT_NOTICE_ROLES)[number];
-/** Every notice is `SUBMITTED` today; a state this client does not know yet maps to `UNKNOWN`. */
-export type ContentNoticeState = "SUBMITTED" | "UNKNOWN";
+/** `SUBMITTED` until decided; a state this client does not know yet maps to `UNKNOWN`. */
+export type ContentNoticeState = (typeof CONTENT_NOTICE_STATES)[number] | "UNKNOWN";
+export type ContentNoticeStateFilter = (typeof CONTENT_NOTICE_STATE_FILTERS)[number];
 export type ContentNoticeReceiptStatus = AdminContentNoticeReceiptData["status"];
+export type ContentNoticeOutcome = ContentNoticeDecisionData["outcome"];
+export type ContentNoticeRemovalEffect = NonNullable<ContentNoticeDecisionData["removalEffect"]>;
 
 export type AdminContentNoticeTarget = {
     readonly type: ContentNoticeTargetType;
@@ -76,6 +100,7 @@ export type AdminContentNoticeCurrentSource =
           readonly slugId: string;
           readonly ingestionMethods: readonly ListingIngestionMethodData[];
           readonly partner: boolean;
+          readonly lifecycle?: AdminListingSourceLifecycle;
       };
 
 export type AdminContentNoticeCurrentListing =
@@ -88,12 +113,34 @@ export type AdminContentNoticeReceipt = {
     readonly deliveredAt?: Date;
 };
 
+/** An administrator's final decision. Contains personal data when the reason quotes it. */
+export type AdminContentNoticeDecision = {
+    readonly outcome: ContentNoticeOutcome;
+    readonly decidedAt: Date;
+    /** The deciding administrator's user ID. */
+    readonly decidedBy: string;
+    /** What the approval's removal found; present exactly for `APPROVED`. */
+    readonly removalEffect?: ContentNoticeRemovalEffect;
+    /** The reason sent to the notifier; present exactly for `REJECTED`. */
+    readonly rejectionReason?: string;
+};
+
+/** Where an approval's removal stands now. */
+export type AdminContentNoticeRemoval = {
+    /** Whether the source is withdrawn, or the listing taken down, for this notice now. */
+    readonly inForce: boolean;
+    /** The source's listing withdrawal, while it is withdrawn for this notice. */
+    readonly listingJob?: AdminListingSourceListingJob;
+};
+
 /** One notice for review. Contains personal data. */
 export type AdminContentNotice = {
     readonly id: string;
     readonly state: ContentNoticeState;
     readonly created: Date;
     readonly updated: Date;
+    /** The `expectedVersion` of a decision. */
+    readonly version: number;
     readonly target: AdminContentNoticeTarget;
     /** The target as it was at submission; it never changes. */
     readonly snapshot: {
@@ -121,6 +168,20 @@ export type AdminContentNotice = {
     };
     /** Missing when no receipt was enqueued, always the case without an e-mail address. */
     readonly receipt?: AdminContentNoticeReceipt;
+    /** Present exactly when the notice is `APPROVED` or `REJECTED`. */
+    readonly decision?: AdminContentNoticeDecision;
+    /** The decision e-mail; missing while open and when none was enqueued (no e-mail address). */
+    readonly decisionEmail?: AdminContentNoticeReceipt;
+    /** Present exactly when the notice is `APPROVED`. */
+    readonly removal?: AdminContentNoticeRemoval;
+};
+
+/** The result of a decision; read the notice again for its e-mail and removal. */
+export type AdminContentNoticeDecided = {
+    readonly id: string;
+    readonly state: ContentNoticeOutcome;
+    readonly version: number;
+    readonly decision: AdminContentNoticeDecision;
 };
 
 export type AdminContentNoticePage = {
@@ -130,6 +191,8 @@ export type AdminContentNoticePage = {
 
 /** The list filters, as kept in the URL. Each API filter takes one value. */
 export type AdminContentNoticeFilters = {
+    /** Missing means open notices (`SUBMITTED`); `ALL` lists every state. */
+    readonly state?: ContentNoticeStateFilter;
     readonly targetType?: ContentNoticeTargetType;
     readonly reason?: ContentNoticeReason;
     readonly role?: ContentNoticeRole;
@@ -150,7 +213,28 @@ function optionalText(value: string | undefined): string | undefined {
 }
 
 function mapState(state: string): ContentNoticeState {
-    return state === "SUBMITTED" ? "SUBMITTED" : "UNKNOWN";
+    return CONTENT_NOTICE_STATES.find((known) => known === state) ?? "UNKNOWN";
+}
+
+function mapEmail(data: AdminContentNoticeReceiptData): AdminContentNoticeReceipt {
+    return {
+        status: data.status,
+        attempts: data.attempts,
+        deliveredAt: data.deliveredAt ? new Date(data.deliveredAt) : undefined,
+    };
+}
+
+function mapDecision(data: ContentNoticeDecisionData): AdminContentNoticeDecision {
+    const rejectionReason = optionalText(data.rejectionReason);
+    return {
+        outcome: data.outcome,
+        decidedAt: new Date(data.decidedAt),
+        decidedBy: data.decidedBy,
+        ...(data.outcome === "APPROVED" && data.removalEffect
+            ? { removalEffect: data.removalEffect }
+            : {}),
+        ...(data.outcome === "REJECTED" && rejectionReason ? { rejectionReason } : {}),
+    };
 }
 
 function mapTarget(target: AdminContentNoticeTargetData): AdminContentNoticeTarget {
@@ -199,6 +283,7 @@ export function mapToAdminContentNotice(data: AdminContentNoticeDetailsData): Ad
         state: mapState(data.state),
         created: new Date(data.created),
         updated: new Date(data.updated),
+        version: data.version,
         target,
         snapshot: {
             listingSourceName: data.targetSnapshot.listingSourceName,
@@ -216,6 +301,7 @@ export function mapToAdminContentNotice(data: AdminContentNoticeDetailsData): Ad
                           slugId: source.slugId,
                           ingestionMethods: source.ingestionMethods ?? [],
                           partner: source.partner ?? false,
+                          lifecycle: source.lifecycle,
                       }
                     : { exists: false },
             ...(target.type === "PRODUCT_LISTING" && {
@@ -233,12 +319,67 @@ export function mapToAdminContentNotice(data: AdminContentNoticeDetailsData): Ad
             email: optionalText(data.submitter.email),
             language: data.submitter.language,
         },
-        receipt: data.receipt && {
-            status: data.receipt.status,
-            attempts: data.receipt.attempts,
-            deliveredAt: data.receipt.deliveredAt ? new Date(data.receipt.deliveredAt) : undefined,
+        receipt: data.receipt && mapEmail(data.receipt),
+        decision: data.decision && mapDecision(data.decision),
+        decisionEmail: data.decisionEmail && mapEmail(data.decisionEmail),
+        removal: data.removal && {
+            inForce: data.removal.inForce,
+            ...(data.removal.listingJob
+                ? { listingJob: mapToAdminListingSourceListingJob(data.removal.listingJob) }
+                : {}),
         },
     };
+}
+
+export function mapToAdminContentNoticeDecided(
+    data: DecidedContentNoticeData,
+): AdminContentNoticeDecided {
+    return {
+        id: data.contentNoticeId,
+        state: data.state,
+        version: data.version,
+        decision: mapDecision(data.decision),
+    };
+}
+
+/** Whether a code point is a control character the API refuses; line breaks and tabs stay. */
+function isRefusedControlCharacter(codePoint: number): boolean {
+    const allowed = codePoint === 0x09 || codePoint === 0x0a || codePoint === 0x0d;
+    // C0, DEL and C1: every Unicode control character.
+    return !allowed && (codePoint < 0x20 || (codePoint >= 0x7f && codePoint <= 0x9f));
+}
+
+/** The reason as the API stores it: trimmed, without refused control characters. */
+export function normalizeRejectionReason(value: string): string {
+    return [...value]
+        .filter((character) => !isRefusedControlCharacter(character.codePointAt(0) ?? 0))
+        .join("")
+        .trim();
+}
+
+/** Characters as the API counts them (code points, not UTF-16 units), after normalization. */
+export function rejectionReasonLength(value: string): number {
+    return [...normalizeRejectionReason(value)].length;
+}
+
+export type AdminContentNoticeDecisionInput =
+    | { readonly outcome: "APPROVED"; readonly expectedVersion: number }
+    | {
+          readonly outcome: "REJECTED";
+          readonly rejectionReason: string;
+          readonly expectedVersion: number;
+      };
+
+export function buildDecideContentNoticeData(
+    input: AdminContentNoticeDecisionInput,
+): DecideContentNoticeData {
+    return input.outcome === "APPROVED"
+        ? { outcome: "APPROVED", expectedVersion: input.expectedVersion }
+        : {
+              outcome: "REJECTED",
+              rejectionReason: normalizeRejectionReason(input.rejectionReason),
+              expectedVersion: input.expectedVersion,
+          };
 }
 
 function dayBound(day: string | undefined, bound: "start" | "end"): string | undefined {
@@ -253,6 +394,7 @@ export function mapToAdminContentNoticeSearchQuery(
     size = ADMIN_CONTENT_NOTICE_PAGE_SIZE,
 ): AdminContentNoticeSearchQuery {
     const query: AdminContentNoticeSearchQuery = { size };
+    if (filters.state !== "ALL") query.state = filters.state ?? "SUBMITTED";
     if (filters.targetType) query.targetType = filters.targetType;
     if (filters.reason) query.reasonCategory = filters.reason;
     if (filters.role) query.submitterRole = filters.role;

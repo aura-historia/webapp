@@ -2,7 +2,9 @@ import {
     type AdminContentNoticeFilters,
     CONTENT_NOTICE_REASONS,
     CONTENT_NOTICE_ROLES,
+    CONTENT_NOTICE_STATE_FILTERS,
     CONTENT_NOTICE_TARGET_TYPES,
+    type ContentNoticeStateFilter,
 } from "@/data/internal/content-notice/AdminContentNotice.ts";
 import { isCalendarDay } from "@/data/internal/partner-application/AdminPartnershipApplication.ts";
 
@@ -10,6 +12,12 @@ const MAX_ID_LENGTH = 128;
 
 function pickOne<T extends string>(value: unknown, allowed: readonly T[]): T | undefined {
     return allowed.find((option) => option === value);
+}
+
+/** Open notices are the default, so `SUBMITTED` is left out and the URL stays canonical. */
+function pickState(value: unknown): ContentNoticeStateFilter | undefined {
+    const state = pickOne(value, CONTENT_NOTICE_STATE_FILTERS);
+    return state === "SUBMITTED" ? undefined : state;
 }
 
 function pickId(value: unknown): string | undefined {
@@ -32,6 +40,7 @@ export function validateAdminContentNoticeSearch(
     search: Record<string, unknown>,
 ): AdminContentNoticeRouteSearch {
     const entries: AdminContentNoticeRouteSearch = {
+        state: pickState(search.state),
         targetType: pickOne(search.targetType, CONTENT_NOTICE_TARGET_TYPES),
         reason: pickOne(search.reason, CONTENT_NOTICE_REASONS),
         role: pickOne(search.role, CONTENT_NOTICE_ROLES),

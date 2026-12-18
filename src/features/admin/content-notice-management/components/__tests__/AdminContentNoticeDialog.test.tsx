@@ -8,6 +8,13 @@ import { AdminContentNoticeDialog, safeExternalUrl } from "../AdminContentNotice
 
 const mocks = vi.hoisted(() => ({ detail: vi.fn() }));
 vi.mock("../../api/useAdminContentNotices.ts", () => ({
+    AdminContentNoticeDecisionError: class extends Error {},
+    useDecideAdminContentNotice: () => ({
+        mutateAsync: vi.fn(),
+        reset: vi.fn(),
+        isPending: false,
+        error: null,
+    }),
     AdminContentNoticeRequestError: class extends Error {
         constructor(
             message: string,
@@ -45,13 +52,14 @@ vi.mock("@tanstack/react-router", () => ({
     },
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 const notice: AdminContentNotice = {
     id: "ntc_1",
     state: "SUBMITTED",
     created: new Date("2026-11-21T16:42:00Z"),
     updated: new Date("2026-11-21T16:43:00Z"),
+    version: 1,
     target: { type: "PRODUCT_LISTING", listingSourceId: "ls_1", productListingId: "pl_1" },
     snapshot: {
         listingSourceName: "Galerie Lenbach",

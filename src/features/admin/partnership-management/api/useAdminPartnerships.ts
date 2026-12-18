@@ -36,12 +36,7 @@ export const adminPartnershipDetailQueryKey = (partnershipId?: string) =>
     [...ADMIN_PARTNERSHIPS_QUERY_KEY, "detail", partnershipId] as const;
 
 type PartnershipOperation =
-    | "read"
-    | "grantMember"
-    | "revokeMember"
-    | "grantSource"
-    | "revokeSource"
-    | "dissolve";
+    "read" | "grantMember" | "revokeMember" | "grantSource" | "revokeSource" | "dissolve";
 
 export class AdminPartnershipRequestError extends ApiRequestError {
     constructor(

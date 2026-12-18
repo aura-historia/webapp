@@ -129,10 +129,7 @@ export type CorrectPartyLocationInput = {
 };
 
 export type PartyLocationValidationError =
-    | "LABEL_INVALID"
-    | "POSITION_INVALID"
-    | "EVIDENCE_INVALID"
-    | GeographicAssertionsValidationError;
+    "LABEL_INVALID" | "POSITION_INVALID" | "EVIDENCE_INVALID" | GeographicAssertionsValidationError;
 
 function mapEvidence(data: PartyLocationEvidenceDto | null | undefined) {
     if (!data) return undefined;

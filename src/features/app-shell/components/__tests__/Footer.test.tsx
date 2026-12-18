@@ -34,7 +34,7 @@ vi.mock("react-i18next", async () => {
     return {
         ...actual,
         useTranslation: () => ({
-            t: (key: string, options?: Record<string, unknown>) => t(key, options),
+            t: (key: string, options: Record<string, unknown> = {}) => t(key, options),
             i18n: {
                 resolvedLanguage: "de",
                 language: "de",

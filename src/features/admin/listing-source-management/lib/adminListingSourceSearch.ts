@@ -1,6 +1,8 @@
 import type { ListingIngestionMethodData } from "@/client";
 import {
     ADMIN_LISTING_SOURCE_INGESTION_METHODS,
+    ADMIN_LISTING_SOURCE_LIFECYCLES,
+    type AdminListingSourceLifecycle,
     ADMIN_LISTING_SOURCE_SORT_FIELDS,
     type AdminListingSourceFilters,
     type AdminListingSourceSortField,
@@ -27,6 +29,7 @@ export const DEFAULT_ADMIN_LISTING_SOURCE_FILTERS = {
 const SORTS = new Set<string>(ADMIN_LISTING_SOURCE_SORT_FIELDS);
 const TYPES = new Set<string>(LISTING_SOURCE_TYPES);
 const METHODS = new Set<string>(ADMIN_LISTING_SOURCE_INGESTION_METHODS);
+const LIFECYCLES = new Set<string>(ADMIN_LISTING_SOURCE_LIFECYCLES);
 
 function searchString(search: Record<string, unknown>, key: string): string | undefined {
     const value = search[key];
@@ -43,6 +46,7 @@ export function validateAdminListingSourceSearch(
     const type = searchString(search, "listingSourceType");
     const method = searchString(search, "ingestionMethod");
     const platform = searchString(search, "platformTechnology");
+    const lifecycle = searchString(search, "lifecycle");
     return {
         query: searchString(search, "query"),
         name: searchString(search, "name"),
@@ -57,6 +61,10 @@ export function validateAdminListingSourceSearch(
                 ? normalizePlatformTechnology(platform)
                 : undefined,
         country: parseCountryCode(searchString(search, "country")),
+        lifecycle:
+            lifecycle && LIFECYCLES.has(lifecycle)
+                ? (lifecycle as AdminListingSourceLifecycle)
+                : undefined,
         sort: sort && SORTS.has(sort) ? (sort as AdminListingSourceSortField) : "name",
         order: searchString(search, "order") === "desc" ? "desc" : "asc",
         source: searchString(search, "source"),
@@ -84,6 +92,7 @@ export const ADMIN_LISTING_SOURCE_FILTER_KEYS = [
     "operatorPartyId",
     "platformTechnology",
     "country",
+    "lifecycle",
 ] as const satisfies readonly (keyof AdminListingSourceFilters)[];
 
 export function hasAdminListingSourceFilters(filters: AdminListingSourceFilters): boolean {

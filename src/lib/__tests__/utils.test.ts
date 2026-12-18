@@ -19,6 +19,12 @@ describe("utils", () => {
             expect(cn("shadow-field", "shadow-ring")).toBe("shadow-ring");
         });
 
+        it("keeps text-box-cap beside text colours and type styles", () => {
+            expect(cn("text-box-cap text-ink-muted", "text-title-lg")).toBe(
+                "text-box-cap text-ink-muted text-title-lg",
+            );
+        });
+
         it("should merge tailwind classes correctly", () => {
             expect(cn("px-2 py-1", "px-3")).toBe("py-1 px-3");
         });

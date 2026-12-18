@@ -17,6 +17,8 @@ const api = vi.hoisted(() => ({
     useAdminListingSources: vi.fn(),
     useAdminListingSource: vi.fn(),
     useDeleteAdminListingSource: vi.fn(),
+    useAdminListingSourceLifecycle: vi.fn(),
+    lifecycleMutateAsync: vi.fn(),
     formDialog: vi.fn(),
     locationDefaultSection: vi.fn(),
 }));
@@ -24,6 +26,7 @@ vi.mock("../../api/useAdminListingSources.ts", () => ({
     useAdminListingSources: api.useAdminListingSources,
     useAdminListingSource: api.useAdminListingSource,
     useDeleteAdminListingSource: api.useDeleteAdminListingSource,
+    useAdminListingSourceLifecycle: api.useAdminListingSourceLifecycle,
 }));
 vi.mock("../../components/AdminSourceLocationDefaultSection.tsx", () => ({
     AdminSourceLocationDefaultSection: (props: unknown) => {
@@ -79,6 +82,8 @@ const detail: AdminListingSourceDetail = {
     operator: { partyId: "party_01", partySlugId: "antique-house", name: "Antique House Ltd" },
     ingestionMethods: ["WEB_CRAWL", "PARTNER_API"],
     presentation: { url: "https://antique.example" },
+    lifecycle: "ACTIVE",
+    version: 1,
     created: new Date("2026-09-01T10:00:00.000Z"),
     updated,
 };
@@ -163,6 +168,117 @@ describe("AdminListingSourcesPage", () => {
             reset: vi.fn(),
             mutate: vi.fn(),
         });
+        api.useAdminListingSourceLifecycle.mockReturnValue({
+            isPending: false,
+            error: null,
+            reset: vi.fn(),
+            mutateAsync: api.lifecycleMutateAsync,
+        });
+    });
+
+    it("tags a withdrawn source in the list", () => {
+        mockList([{ ...summary, lifecycle: "WITHDRAWN" }, bare]);
+        render(<Harness />);
+        const rows = screen.getAllByText(t("adminListingSources.lifecycle.withdrawnTag"));
+        expect(rows).toHaveLength(1);
+    });
+
+    it("shows a withdrawal with its notice and listing job, and reinstates after confirmation", async () => {
+        api.lifecycleMutateAsync.mockResolvedValue({
+            listingSourceId: "ls_01SOURCE",
+            lifecycle: "ACTIVE",
+            expectedVersion: 5,
+            outcome: "CHANGED",
+        });
+        mockDetail({
+            ...detail,
+            lifecycle: "WITHDRAWN",
+            version: 4,
+            withdrawal: {
+                reason: "CONTENT_NOTICE",
+                contentNoticeId: "ntc_9",
+                withdrawnAt: new Date("2026-12-16T09:15:30Z"),
+                withdrawnBy: "usr_admin",
+            },
+            listingJob: {
+                action: "WITHDRAW_LISTINGS",
+                state: "COMPLETED",
+                processed: 12,
+                changed: 12,
+                total: 12,
+                failedAttempts: 0,
+                scheduledAt: new Date("2026-12-16T09:15:30Z"),
+                completedAt: new Date("2026-12-16T09:16:30Z"),
+            },
+        });
+        render(<Harness source="ls_01SOURCE" />);
+        const dialog = screen.getByRole("dialog", { name: "Antique House" });
+
+        expect(
+            within(dialog).getByText(t("adminListingSources.lifecycle.withdrawnStatus")),
+        ).toBeVisible();
+        expect(within(dialog).getByText("usr_admin")).toBeVisible();
+        expect(
+            within(dialog).getByRole("link", { name: t("adminCommon.removal.openNotice") }),
+        ).toBeVisible();
+        expect(
+            within(dialog).queryByRole("button", {
+                name: t("adminListingSources.lifecycle.withdrawAction"),
+            }),
+        ).toBeNull();
+
+        fireEvent.click(
+            within(dialog).getByRole("button", {
+                name: t("adminListingSources.lifecycle.reinstateAction"),
+            }),
+        );
+        const confirm = await screen.findByRole("alertdialog");
+        expect(
+            within(confirm).getByText(t("adminCommon.confirm.version", { version: 4 })),
+        ).toBeVisible();
+        fireEvent.click(
+            within(confirm).getByRole("button", {
+                name: t("adminListingSources.lifecycle.reinstateConfirm"),
+            }),
+        );
+        await waitFor(() =>
+            expect(api.lifecycleMutateAsync).toHaveBeenCalledWith({
+                action: "reinstate",
+                expectedVersion: 4,
+            }),
+        );
+    });
+
+    it("withdraws an active source only after confirmation", async () => {
+        api.lifecycleMutateAsync.mockResolvedValue({
+            listingSourceId: "ls_01SOURCE",
+            lifecycle: "WITHDRAWN",
+            expectedVersion: 2,
+            outcome: "CHANGED",
+        });
+        render(<Harness source="ls_01SOURCE" />);
+        const dialog = screen.getByRole("dialog", { name: "Antique House" });
+        fireEvent.click(
+            within(dialog).getByRole("button", {
+                name: t("adminListingSources.lifecycle.withdrawAction"),
+            }),
+        );
+        const confirm = await screen.findByRole("alertdialog");
+        expect(api.lifecycleMutateAsync).not.toHaveBeenCalled();
+        expect(
+            within(confirm).getByText(t("adminListingSources.lifecycle.withdrawConsequence")),
+        ).toBeVisible();
+        fireEvent.click(
+            within(confirm).getByRole("button", {
+                name: t("adminListingSources.lifecycle.withdrawConfirm"),
+            }),
+        );
+        await waitFor(() =>
+            expect(api.lifecycleMutateAsync).toHaveBeenCalledWith({
+                action: "withdraw",
+                expectedVersion: 1,
+            }),
+        );
     });
 
     it("lists sources with operator, type, ingestion, platform and the result line", () => {

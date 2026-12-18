@@ -87,7 +87,7 @@ const detail: AdminPartnershipDetails = {
     listingSourceIds: ["ls_1"],
 };
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 function renderDialog(onClose = vi.fn()) {
     const user = userEvent.setup();

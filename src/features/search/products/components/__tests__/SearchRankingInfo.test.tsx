@@ -5,7 +5,7 @@ import { SearchRankingInfo } from "../SearchRankingInfo.tsx";
 
 describe("SearchRankingInfo", () => {
     beforeEach(() => {
-        // vaul reads matchMedia; jsdom has none.
+        // vaul reads matchMedia; stub it so the layout does not depend on jsdom's own.
         vi.stubGlobal("matchMedia", (query: string) => ({
             matches: false,
             media: query,

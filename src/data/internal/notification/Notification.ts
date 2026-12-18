@@ -30,8 +30,7 @@ export type NotificationWatchlistAvailabilityChangePayload = {
 };
 
 export type NotificationWatchlistChangePayload =
-    | NotificationWatchlistPriceChangePayload
-    | NotificationWatchlistAvailabilityChangePayload;
+    NotificationWatchlistPriceChangePayload | NotificationWatchlistAvailabilityChangePayload;
 
 export type NotificationWatchlist = {
     readonly type: "WATCHLIST";

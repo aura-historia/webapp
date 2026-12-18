@@ -57,7 +57,7 @@ vi.mock("../../api/useAdminAuctions.ts", async (importOriginal) => ({
     useUpdateAdminAuction: mocks.useUpdateAdminAuction,
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 const auction: AdminAuction = {
     auctionId: "auc_01",

@@ -209,7 +209,7 @@ export type DeliveryAssessmentGeography = {
 };
 
 /**
- * Required attribution of geographic provider evidence behind the assessed destination.
+ * Attribution of the geographic provider evidence behind the assessed destination, always sent. Clients satisfy it with a conspicuous link to the attribution page in their end-user terms (AWS Service Terms §82.10); they need not display it next to the destination. Never strip copyright notices the data carries.
  */
 export type DeliveryAssessmentAttribution = {
   provider: string;
@@ -1126,6 +1126,32 @@ export type AdminProductListingDetails = AdminProductListingSummary & {
   };
 };
 
+/**
+ * The administrator's view of a listing. Partner reads return `AdminProductListingDetails`, which never carries `takedown`.
+ */
+export type AdminProductListingInspection = AdminProductListingDetails & {
+  /**
+   * Present exactly while the listing is taken down; it is then `WITHDRAWN`.
+   */
+  takedown?: ProductListingTakedownData;
+};
+
+/**
+ * The decision that took the ProductListing down.
+ */
+export type ProductListingTakedownData = {
+  reason: 'ADMIN' | 'CONTENT_NOTICE';
+  /**
+   * The content notice the takedown carries out; present exactly for `CONTENT_NOTICE`. A plain identifier that may name a notice that no longer exists.
+   */
+  contentNoticeId?: string;
+  takenDownAt: string;
+  /**
+   * The deciding administrator. A plain identifier that may name a deleted account.
+   */
+  takenDownBy: string;
+};
+
 export type AdminProductListingAuction = {
   auctionId?: string;
   lotNumber?: string;
@@ -1901,6 +1927,9 @@ export type ProductListingChangedHistoryPayloadData = {
  */
 export type ProductListingHistoryChangeData = ProductListingTitleHistoryChangeData | ProductListingDescriptionHistoryChangeData | ProductListingDeliveryHistoryChangeData | ProductListingMainPriceHistoryChangeData | ProductListingPriceHistoryChangeData | ProductListingAvailabilityHistoryChangeData | ProductListingUrlHistoryChangeData | ProductListingImagesHistoryChangeData | ProductListingAuctionHistoryChangeData | ProductListingWithdrawalHistoryChangeData | ProductListingRestorationHistoryChangeData | ProductListingSaleObservationHistoryChangeData;
 
+/**
+ * The listing title changed. `previous` and `current` are presented in current normalized form, so they can be equal when the stored texts differed only by decorative typography that normalization removes, such as styled letters or emoji. A side made only of such characters has no text and is omitted.
+ */
 export type ProductListingTitleHistoryChangeData = {
   type: 'TITLE_CHANGED';
   previous?: LocalizedTextData;
@@ -2329,7 +2358,7 @@ export type UserSearchFilterCollectionData = {
  * The value is one of the capabilities supported by the canonical access-token and OAuth flows.
  *
  */
-export type AccessTokenScopeData = 'auctions:read' | 'auctions:write' | 'listing-sources:read' | 'parties:read' | 'parties:write' | 'partnership-applications:read' | 'partnership-applications:write' | 'partnerships:read' | 'partnerships:write' | 'admin-overview:read' | 'content-notices:read' | 'search-filters:read' | 'notifications:read' | 'notifications:write' | 'product-listings:read' | 'product-listings:write' | 'listing-sources:write' | 'users:read' | 'users:write' | 'access-tokens:read' | 'access-tokens:write' | 'search-filters:write' | 'watchlist:read' | 'watchlist:write';
+export type AccessTokenScopeData = 'auctions:read' | 'auctions:write' | 'listing-sources:read' | 'parties:read' | 'parties:write' | 'partnership-applications:read' | 'partnership-applications:write' | 'partnerships:read' | 'partnerships:write' | 'admin-overview:read' | 'content-notices:read' | 'content-notices:write' | 'search-filters:read' | 'notifications:read' | 'notifications:write' | 'product-listings:read' | 'product-listings:write' | 'listing-sources:write' | 'users:read' | 'users:write' | 'access-tokens:read' | 'access-tokens:write' | 'search-filters:write' | 'watchlist:read' | 'watchlist:write';
 
 /**
  * Token type returned for Aura Historia access tokens.
@@ -3772,7 +3801,7 @@ export type UpdateProductListingData = {
  * value, `null` clears it, and a concrete value replaces it. The nested Auction/lot-facts patch is omitted
  * to preserve stored facts or supplied as a leaf patch; `null` is invalid. Within an asserted patch, lot/timing leaves
  * omit to preserve, use `null` to clear, or provide a value to set. `auctionId` must identify an existing Auction for this ListingSource; omit it to preserve membership, send `null` to clear it, or send an ID to set it. Upsert restores a withdrawn listing before current
- * facts apply. Images and URL use the field-specific rules documented below.
+ * facts apply, except a taken-down one, which it leaves unchanged. Images and URL use the field-specific rules documented below.
  *
  */
 export type UpsertProductListingData = {
@@ -5196,10 +5225,12 @@ export type AdminOverviewContentNoticesData = {
 };
 
 /**
- * Notices per business state. Every notice is `SUBMITTED` until decision states exist; later states are added as new keys, so clients must ignore unknown keys.
+ * Notices per business state: `submitted` counts the open notices, `approved` and `rejected` the decided ones. Later states are added as new keys, so clients must ignore unknown keys.
  */
 export type AdminOverviewContentNoticeStateCountsData = {
   submitted: number;
+  approved: number;
+  rejected: number;
 };
 
 /**
@@ -5487,11 +5518,37 @@ export type AdminContentNoticeDetailsData = {
    * The delivery of the receipt email to the submitter. Omitted only when no receipt was enqueued, which is always the case for a notice without an email address.
    */
   receipt?: AdminContentNoticeReceiptData;
+  /**
+   * The final decision. Present exactly when `state` is `APPROVED` or `REJECTED`.
+   */
+  decision?: ContentNoticeDecisionData;
+  /**
+   * The delivery of the decision email to the submitter. Omitted while the notice is `SUBMITTED` and when no decision email was enqueued, which is always the case for a notice without an email address.
+   */
+  decisionEmail?: AdminContentNoticeReceiptData;
+  /**
+   * Where the removal of the target stands now. Present exactly when `state` is `APPROVED`.
+   */
+  removal?: AdminContentNoticeRemovalData;
 };
 
 /**
- * Where the receipt email to the submitter stands. `FAILED` means it was not delivered and will not be
- * retried; answer the submitter from the contact mailbox.
+ * The removal an approval applied. An administrator can reinstate the ListingSource or lift the takedown later; the decision stays.
+ */
+export type AdminContentNoticeRemovalData = {
+  /**
+   * Whether the ListingSource is withdrawn, or the ProductListing taken down, for this notice now. `false` when the approval found the target already removed for another reason or gone, and after a reinstatement or lifted takedown.
+   */
+  inForce: boolean;
+  /**
+   * Progress of the job that withdraws the ListingSource's listings (`WITHDRAW_LISTINGS`). Present only while a ListingSource target is withdrawn for this notice.
+   */
+  listingJob?: ListingSourceListingJobData;
+};
+
+/**
+ * Where an email to the submitter, the receipt or the decision email, stands. `FAILED` means it was not
+ * delivered and will not be retried; answer the submitter from the contact mailbox.
  *
  */
 export type AdminContentNoticeReceiptData = {
@@ -5499,7 +5556,7 @@ export type AdminContentNoticeReceiptData = {
    * `PENDING`: waiting for its first or next attempt. `PROCESSING`: an attempt is in progress or its outcome
    * is uncertain. `DELIVERED`: accepted by the email provider. `FAILED`: permanently undeliverable, for
    * example rejected by the email provider; it is not retried. Both `PENDING` and `PROCESSING` normally pass
-   * within minutes; a receipt whose delivery job was dead-lettered (which alarms) keeps its status until
+   * within minutes; an email whose delivery job was dead-lettered (which alarms) keeps its status until
    * the job is redriven.
    *
    */
@@ -5509,7 +5566,7 @@ export type AdminContentNoticeReceiptData = {
    */
   attempts: number;
   /**
-   * When the email provider accepted the receipt. Present exactly when `status` is `DELIVERED`.
+   * When the email provider accepted the email. Present exactly when `status` is `DELIVERED`.
    */
   deliveredAt?: string;
 };
@@ -5557,6 +5614,10 @@ export type AdminContentNoticeCurrentListingSourceData = {
    * Current name. Present exactly when `exists` is `true`.
    */
   name?: string;
+  /**
+   * Current lifecycle; `WITHDRAWN` hides the ListingSource and its listings. Present exactly when `exists` is `true`.
+   */
+  lifecycle?: ListingSourceLifecycleData;
   /**
    * Current slug, which links to the public ListingSource page. Present exactly when `exists` is `true`.
    */
@@ -5609,9 +5670,54 @@ export type AdminContentNoticeTargetData = {
 export type ContentNoticeTargetTypeData = 'LISTING_SOURCE' | 'PRODUCT_LISTING';
 
 /**
- * Every notice is `SUBMITTED` until decisions exist.
+ * `SUBMITTED` until an administrator decides the notice; `APPROVED` and `REJECTED` are final.
  */
-export type ContentNoticeStateData = 'SUBMITTED';
+export type ContentNoticeStateData = 'SUBMITTED' | 'APPROVED' | 'REJECTED';
+
+export type DecideContentNoticeData = {
+  outcome: 'APPROVED' | 'REJECTED';
+  /**
+   * The reason sent to the submitter. Required for `REJECTED` and refused for `APPROVED`; `null` counts as omitted. Trimmed; line breaks and tabs are allowed, other control characters are not. The length counts characters after trimming.
+   */
+  rejectionReason?: string | null;
+  /**
+   * The `version` of the administrator detail.
+   */
+  expectedVersion: number;
+};
+
+export type DecidedContentNoticeData = {
+  /**
+   * ContentNotice ID (prefix `ntc`).
+   */
+  contentNoticeId: string;
+  state: 'APPROVED' | 'REJECTED';
+  /**
+   * Version of the decided notice, as a later detail read returns it.
+   */
+  version: number;
+  decision: ContentNoticeDecisionData;
+};
+
+/**
+ * An administrator's final decision. No automated means decide. Contains personal data when a rejection reason quotes it.
+ */
+export type ContentNoticeDecisionData = {
+  outcome: 'APPROVED' | 'REJECTED';
+  decidedAt: string;
+  /**
+   * User ID of the deciding administrator.
+   */
+  decidedBy: string;
+  /**
+   * What the approval's removal found. `REMOVED`: this decision withdrew the ListingSource or took the ProductListing down. `ALREADY_REMOVED`: it already was, for another reason that stays. `TARGET_NOT_FOUND`: the target no longer existed. Present exactly when `outcome` is `APPROVED`.
+   */
+  removalEffect?: 'REMOVED' | 'ALREADY_REMOVED' | 'TARGET_NOT_FOUND';
+  /**
+   * The reason sent to the submitter. Present exactly when `outcome` is `REJECTED`.
+   */
+  rejectionReason?: string;
+};
 
 export type ListingSourceReferenceData = {
   listingSourceId: string;
@@ -5844,8 +5950,85 @@ export type ListingSourceData = {
   ingestionMethods: Array<ListingIngestionMethodData>;
   url?: string;
   image?: string;
+  lifecycle: ListingSourceLifecycleData;
+  /**
+   * Present exactly while the ListingSource is withdrawn.
+   */
+  withdrawal?: ListingSourceWithdrawalData;
+  /**
+   * Omitted before the ListingSource's first withdrawal.
+   */
+  listingJob?: ListingSourceListingJobData;
+  /**
+   * The `expectedVersion` of the withdraw and reinstate commands.
+   */
+  version: number;
   created: string;
   updated: string;
+};
+
+/**
+ * Whether the ListingSource is listed. A withdrawn source is hidden publicly and refused by every ingestion path.
+ */
+export type ListingSourceLifecycleData = 'ACTIVE' | 'WITHDRAWN';
+
+/**
+ * The decision that withdrew the ListingSource.
+ */
+export type ListingSourceWithdrawalData = {
+  reason: 'ADMIN' | 'CONTENT_NOTICE';
+  /**
+   * The content notice the withdrawal carries out; present exactly for `CONTENT_NOTICE`. A plain identifier that may name a notice that no longer exists.
+   */
+  contentNoticeId?: string;
+  withdrawnAt: string;
+  /**
+   * The deciding administrator. A plain identifier that may name a deleted account.
+   */
+  withdrawnBy: string;
+};
+
+/**
+ * Progress of the background job of the ListingSource's latest lifecycle change: a withdrawal withdraws its active listings, a reinstatement restores the listings that withdrawal withdrew.
+ */
+export type ListingSourceListingJobData = {
+  action: 'WITHDRAW_LISTINGS' | 'RESTORE_LISTINGS';
+  state: 'PENDING' | 'RUNNING' | 'COMPLETED';
+  /**
+   * Listings the job has visited.
+   */
+  processed: number;
+  /**
+   * Visited listings the job withdrew or restored. A reinstatement leaves a listing that changed since its withdrawal as it is.
+   */
+  changed: number;
+  /**
+   * Listings the job visits, counted by its first batch; omitted while `PENDING`.
+   */
+  total?: number;
+  /**
+   * Batches that failed in a row; the job repeats them later, and a successful batch resets the count.
+   */
+  failedAttempts: number;
+  scheduledAt: string;
+  completedAt?: string;
+};
+
+export type ListingSourceLifecycleCommandData = {
+  /**
+   * The `version` of the administrator detail.
+   */
+  expectedVersion: number;
+};
+
+export type ListingSourceLifecycleChangeData = {
+  listingSourceId: string;
+  lifecycle: ListingSourceLifecycleData;
+  /**
+   * The resulting version, which the next lifecycle command expects.
+   */
+  expectedVersion: number;
+  outcome: 'CHANGED' | 'UNCHANGED';
 };
 
 export type AdministeredListingSourcesPageData = {
@@ -5939,6 +6122,7 @@ export type ListingSourceSearchSummaryData = {
    * Safe referral summary; provider credentials are never included.
    */
   referralConfiguration?: ReferralConfigurationData;
+  lifecycle: ListingSourceLifecycleData;
   created: string;
   updated: string;
 };
@@ -6451,7 +6635,7 @@ export type UserAddressResolution = {
 };
 
 /**
- * Display the attribution when showing accepted provider-derived geography.
+ * Provider attribution for the returned geography. Clients satisfy it with a conspicuous link to the attribution page in their end-user terms (AWS Service Terms §82.10); they need not display it next to the geography. Never strip copyright notices the data carries.
  */
 export type UserAddressAttribution = {
   provider: string;
@@ -6936,7 +7120,7 @@ export type PublicPartyLocationData = {
 export type PublicPartyLocationRoles = Array<'BUSINESS_PREMISES' | 'WAREHOUSE' | 'REGISTERED_ADDRESS' | 'CORRESPONDENCE'>;
 
 /**
- * Present whenever any returned geography (country, subdivision or point) is derived from geocoding provider evidence. Display it next to that geography, as for user addresses.
+ * Present whenever any returned geography (country, subdivision or point) is derived from geocoding provider evidence. Clients satisfy it as for user addresses: with a conspicuous link to the attribution page in their end-user terms (AWS Service Terms §82.10), not next to the geography. Never strip copyright notices the data carries.
  */
 export type PublicLocationAttribution = {
   provider: string;
@@ -6951,7 +7135,7 @@ export type PublicListingSourceProfileData = PublicListingSourceData & {
 };
 
 /**
- * Normalized geography of the active site the provider's location default selects, when the default asserts business association or advertised inventory there. Omitted when the source has no default, the default asserts neither, the site is retired or the site has no public geography. There is never address text, label or applicability evidence. `point` and `precision` appear only when the site's roles include `BUSINESS_PREMISES` and the point has `PREMISES` precision. `attribution` follows the returned values, so a withheld derived point needs none.
+ * Normalized geography of the active site the provider's location default selects, when the default asserts business association or advertised inventory there. Omitted when the source has no default, the default asserts neither, the site is retired or the site has no public geography. There is never address text, label or applicability evidence. `point` and `precision` appear only when the point has `PREMISES` precision and the site's roles include `BUSINESS_PREMISES` or, for a `DEALER`, any role other than `CORRESPONDENCE`. `attribution` follows the returned values, so a withheld derived point needs none.
  */
 export type PublicListingSourceLocationData = {
   /**
@@ -6987,6 +7171,16 @@ export type AdminProductListingDetailsWritable = AdminProductListingSummaryWrita
    */
   images: Array<string>;
   auction?: AdminProductListingAuction;
+};
+
+/**
+ * The administrator's view of a listing. Partner reads return `AdminProductListingDetails`, which never carries `takedown`.
+ */
+export type AdminProductListingInspectionWritable = AdminProductListingDetailsWritable & {
+  /**
+   * Present exactly while the listing is taken down; it is then `WITHDRAWN`.
+   */
+  takedown?: ProductListingTakedownData;
 };
 
 export type AdminSearchFilterPageWritable = {
@@ -7575,7 +7769,7 @@ export type ListAuctionsErrors = {
 
 export type ListAuctionsResponses = {
   /**
-   * Bounded Auction directory, newest-created-first by default. Scheduled order uses the chosen role instant, with Auction ID as the final tie-breaker. Anonymous successful 200 responses without Authorization use `public, max-age=0, s-maxage=60, stale-if-error=0`; requests with any Authorization header and all non-200 responses use `private, no-store`.
+   * Bounded Auction directory, newest-created-first by default, without the Auctions of withdrawn ListingSources. Scheduled order uses the chosen role instant, with Auction ID as the final tie-breaker. Anonymous successful 200 responses without Authorization use `public, max-age=0, s-maxage=60, stale-if-error=0`; requests with any Authorization header and all non-200 responses use `private, no-store`.
    */
   200: PublicAuctionDirectoryData;
 };
@@ -7600,7 +7794,7 @@ export type GetAuctionErrors = {
    */
   400: unknown;
   /**
-   * Auction missing (`AUCTION_NOT_FOUND`).
+   * Auction missing
    */
   404: unknown;
 };
@@ -7645,7 +7839,7 @@ export type GetAuctionCatalogueErrors = {
    */
   403: ApiError;
   /**
-   * Auction missing (`AUCTION_NOT_FOUND`).
+   * Auction missing
    */
   404: unknown;
   /**
@@ -7838,9 +8032,9 @@ export type GetAdminProductListingError = GetAdminProductListingErrors[keyof Get
 
 export type GetAdminProductListingResponses = {
   /**
-   * Original retained listing facts and expectedVersion; Cache-Control is private, no-store.
+   * Original retained listing facts, expectedVersion and any takedown; Cache-Control is private, no-store.
    */
-  200: AdminProductListingDetails;
+  200: AdminProductListingInspection;
 };
 
 export type GetAdminProductListingResponse = GetAdminProductListingResponses[keyof GetAdminProductListingResponses];
@@ -7929,7 +8123,7 @@ export type RestoreAdminProductListingErrors = {
    */
   404: ApiError;
   /**
-   * Stale expectedVersion or racing write (`PRODUCT_LISTING_CONCURRENCY_CONFLICT`).
+   * Stale expectedVersion or racing write (`PRODUCT_LISTING_CONCURRENCY_CONFLICT`), the listing's ListingSource is withdrawn and must be reinstated first (`LISTING_SOURCE_WITHDRAWN`), or the listing is taken down and its takedown must be lifted first (`PRODUCT_LISTING_TAKEN_DOWN`).
    */
   409: ApiError;
   /**
@@ -7952,6 +8146,114 @@ export type RestoreAdminProductListingResponses = {
 };
 
 export type RestoreAdminProductListingResponse = RestoreAdminProductListingResponses[keyof RestoreAdminProductListingResponses];
+
+export type TakeDownAdminProductListingData = {
+  body: AdminProductListingVersion;
+  path: {
+    /**
+     * Strict `pl_` UUIDv7 ProductListing TypeID.
+     */
+    productListingId: string;
+  };
+  query?: never;
+  url: '/v1/admin/product-listings/{productListingId}/takedown';
+};
+
+export type TakeDownAdminProductListingErrors = {
+  /**
+   * Invalid ID, JSON or missing/invalid expectedVersion; unknown fields are rejected (`BAD_BODY_VALUE`, `INVALID_OBJECT_ID`).
+   */
+  400: ApiError;
+  /**
+   * Missing/invalid credential (`INVALID_CREDENTIALS`).
+   */
+  401: ApiError;
+  /**
+   * Persisted administrator authority or delegated capability missing, or a service or system principal (`FORBIDDEN`).
+   */
+  403: ApiError;
+  /**
+   * Target listing not found (`PRODUCT_LISTING_NOT_FOUND`).
+   */
+  404: ApiError;
+  /**
+   * Stale expectedVersion or racing write (`PRODUCT_LISTING_CONCURRENCY_CONFLICT`).
+   */
+  409: ApiError;
+  /**
+   * Unexpected failure or invalid persisted state (`PRODUCT_LISTING_INTERNAL_ERROR`).
+   */
+  500: ApiError;
+  /**
+   * Temporary authorization/read/persistence dependency failure (`PRODUCT_LISTING_TEMPORARILY_UNAVAILABLE`).
+   */
+  503: ApiError;
+};
+
+export type TakeDownAdminProductListingError = TakeDownAdminProductListingErrors[keyof TakeDownAdminProductListingErrors];
+
+export type TakeDownAdminProductListingResponses = {
+  /**
+   * Committed resulting/current version and CHANGED or UNCHANGED; Cache-Control is private, no-store.
+   */
+  200: AdminProductListingMutation;
+};
+
+export type TakeDownAdminProductListingResponse = TakeDownAdminProductListingResponses[keyof TakeDownAdminProductListingResponses];
+
+export type LiftAdminProductListingTakedownData = {
+  body: AdminProductListingVersion;
+  path: {
+    /**
+     * Strict `pl_` UUIDv7 ProductListing TypeID.
+     */
+    productListingId: string;
+  };
+  query?: never;
+  url: '/v1/admin/product-listings/{productListingId}/takedown/lift';
+};
+
+export type LiftAdminProductListingTakedownErrors = {
+  /**
+   * Invalid ID, JSON or missing/invalid expectedVersion; unknown fields are rejected (`BAD_BODY_VALUE`, `INVALID_OBJECT_ID`).
+   */
+  400: ApiError;
+  /**
+   * Missing/invalid credential (`INVALID_CREDENTIALS`).
+   */
+  401: ApiError;
+  /**
+   * Persisted administrator authority or delegated capability missing, or a service or system principal (`FORBIDDEN`).
+   */
+  403: ApiError;
+  /**
+   * Target listing not found (`PRODUCT_LISTING_NOT_FOUND`).
+   */
+  404: ApiError;
+  /**
+   * Stale expectedVersion or racing write (`PRODUCT_LISTING_CONCURRENCY_CONFLICT`), or the listing's ListingSource is withdrawn and must be reinstated first (`LISTING_SOURCE_WITHDRAWN`); the takedown then stands.
+   */
+  409: ApiError;
+  /**
+   * Unexpected failure or invalid persisted state (`PRODUCT_LISTING_INTERNAL_ERROR`).
+   */
+  500: ApiError;
+  /**
+   * Temporary authorization/read/persistence dependency failure (`PRODUCT_LISTING_TEMPORARILY_UNAVAILABLE`).
+   */
+  503: ApiError;
+};
+
+export type LiftAdminProductListingTakedownError = LiftAdminProductListingTakedownErrors[keyof LiftAdminProductListingTakedownErrors];
+
+export type LiftAdminProductListingTakedownResponses = {
+  /**
+   * Committed resulting/current version and CHANGED or UNCHANGED; Cache-Control is private, no-store.
+   */
+  200: AdminProductListingMutation;
+};
+
+export type LiftAdminProductListingTakedownResponse = LiftAdminProductListingTakedownResponses[keyof LiftAdminProductListingTakedownResponses];
 
 export type AdminSearchAuctionsData = {
   body?: never;
@@ -8369,7 +8671,7 @@ export type ListPartnerProductListingsErrors = {
    */
   401: ApiError;
   /**
-   * Partnership source grant or delegated capability missing (`FORBIDDEN`).
+   * Partnership source grant or delegated capability missing (`FORBIDDEN`). A withdrawn ListingSource stays readable by its partner.
    */
   403: ApiError;
   /**
@@ -8550,7 +8852,7 @@ export type PutPartnerProductListingsErrors = {
    */
   404: ApiError;
   /**
-   * Conflict — the first failed entry conflicts with current state, such as an Auction that belongs to another listing source (`CONFLICT`)
+   * Conflict — the first failed entry conflicts with current state, such as an Auction that belongs to another listing source (`CONFLICT`), or its listing is taken down (`PRODUCT_LISTING_TAKEN_DOWN`)
    */
   409: ApiError;
   /**
@@ -8604,7 +8906,7 @@ export type WithdrawPartnerProductListingErrors = {
    */
   401: ApiError;
   /**
-   * Partnership source grant or delegated capability missing (`FORBIDDEN`).
+   * Partnership source grant or delegated capability missing, or the ListingSource is withdrawn (`FORBIDDEN`).
    */
   403: ApiError;
   /**
@@ -8662,7 +8964,7 @@ export type GetPartnerProductListingErrors = {
    */
   401: ApiError;
   /**
-   * Partnership source grant or delegated capability missing (`FORBIDDEN`).
+   * Partnership source grant or delegated capability missing (`FORBIDDEN`). A withdrawn ListingSource stays readable by its partner.
    */
   403: ApiError;
   /**
@@ -8716,7 +9018,7 @@ export type UpdatePartnerProductListingErrors = {
    */
   401: ApiError;
   /**
-   * Partnership source grant or delegated capability missing (`FORBIDDEN`).
+   * Partnership source grant or delegated capability missing, or the ListingSource is withdrawn (`FORBIDDEN`).
    */
   403: ApiError;
   /**
@@ -8774,7 +9076,7 @@ export type RestorePartnerProductListingErrors = {
    */
   401: ApiError;
   /**
-   * Partnership source grant or delegated capability missing (`FORBIDDEN`).
+   * Partnership source grant or delegated capability missing, or the ListingSource is withdrawn (`FORBIDDEN`).
    */
   403: ApiError;
   /**
@@ -8782,7 +9084,7 @@ export type RestorePartnerProductListingErrors = {
    */
   404: ApiError;
   /**
-   * Stale expectedVersion or racing write (`PRODUCT_LISTING_CONCURRENCY_CONFLICT`).
+   * Stale expectedVersion or racing write (`PRODUCT_LISTING_CONCURRENCY_CONFLICT`), or an administrator took the listing down and only an administrator can lift the takedown (`PRODUCT_LISTING_TAKEN_DOWN`).
    */
   409: ApiError;
   /**
@@ -9492,7 +9794,7 @@ export type GetProductListingHistoryErrors = {
    */
   400: ApiError;
   /**
-   * Product not found
+   * Product not found, or taken down
    */
   404: ApiError;
   /**
@@ -9551,7 +9853,7 @@ export type GetSimilarProductListingsErrors = {
    */
   403: ApiError;
   /**
-   * Product not found
+   * Product not found, or taken down
    */
   404: ApiError;
   /**
@@ -10364,6 +10666,10 @@ export type AdminSearchListingSourcesData = {
      */
     country?: string;
     /**
+     * Optional exact lifecycle filter. The crawler reads its scope with `ACTIVE`.
+     */
+    lifecycle?: ListingSourceLifecycleData;
+    /**
      * Sort field. Valid values are `name`, `slug`, `created`, and `updated`. The default is `name` ascending.
      */
     sort?: SortListingSourceFieldData;
@@ -10445,7 +10751,7 @@ export type AdminCreateListingSourceErrors = {
    */
   404: ApiError;
   /**
-   * ListingSource or provider configuration conflicts with current state, or every generated slug candidate for a name is already taken.
+   * ListingSource or provider configuration conflicts with current state, or every generated slug candidate for a name is already taken (`CONFLICT`). A withdrawn ListingSource already lists the site of `url`, compared without case, a trailing dot or a leading `www.` (`LISTING_SOURCE_WITHDRAWN`, its ID in `detail`); reinstate it instead.
    */
   409: ApiError;
   /**
@@ -12465,6 +12771,108 @@ export type AdminUpdateListingSourceResponses = {
 
 export type AdminUpdateListingSourceResponse = AdminUpdateListingSourceResponses[keyof AdminUpdateListingSourceResponses];
 
+export type AdminWithdrawListingSourceData = {
+  body: ListingSourceLifecycleCommandData;
+  path: {
+    listingSourceId: string;
+  };
+  query?: never;
+  url: '/v1/admin/listing-sources/{listingSourceId}/withdraw';
+};
+
+export type AdminWithdrawListingSourceErrors = {
+  /**
+   * Invalid ListingSource ID (`INVALID_OBJECT_ID`) or body (`BAD_BODY_VALUE`, `source.field` `expectedVersion` for a missing or non-positive version).
+   */
+  400: ApiError;
+  /**
+   * Missing or invalid bearer credentials.
+   */
+  401: ApiError;
+  /**
+   * Administrator authority is required (`FORBIDDEN`).
+   */
+  403: ApiError;
+  /**
+   * ListingSource was not found (`LISTING_SOURCE_NOT_FOUND`).
+   */
+  404: ApiError;
+  /**
+   * `expectedVersion` is not the current version (`LISTING_SOURCE_CONCURRENCY_CONFLICT`).
+   */
+  409: ApiError;
+  /**
+   * Invalid persisted state or internal failure (`LISTING_SOURCE_INTERNAL_ERROR`).
+   */
+  500: ApiError;
+  /**
+   * Temporary authorization or persistence failure (`LISTING_SOURCE_TEMPORARILY_UNAVAILABLE`).
+   */
+  503: ApiError;
+};
+
+export type AdminWithdrawListingSourceError = AdminWithdrawListingSourceErrors[keyof AdminWithdrawListingSourceErrors];
+
+export type AdminWithdrawListingSourceResponses = {
+  /**
+   * The ListingSource's resulting lifecycle and version, and whether this request changed it.
+   */
+  200: ListingSourceLifecycleChangeData;
+};
+
+export type AdminWithdrawListingSourceResponse = AdminWithdrawListingSourceResponses[keyof AdminWithdrawListingSourceResponses];
+
+export type AdminReinstateListingSourceData = {
+  body: ListingSourceLifecycleCommandData;
+  path: {
+    listingSourceId: string;
+  };
+  query?: never;
+  url: '/v1/admin/listing-sources/{listingSourceId}/reinstate';
+};
+
+export type AdminReinstateListingSourceErrors = {
+  /**
+   * Invalid ListingSource ID (`INVALID_OBJECT_ID`) or body (`BAD_BODY_VALUE`, `source.field` `expectedVersion` for a missing or non-positive version).
+   */
+  400: ApiError;
+  /**
+   * Missing or invalid bearer credentials.
+   */
+  401: ApiError;
+  /**
+   * Administrator authority is required (`FORBIDDEN`).
+   */
+  403: ApiError;
+  /**
+   * ListingSource was not found (`LISTING_SOURCE_NOT_FOUND`).
+   */
+  404: ApiError;
+  /**
+   * `expectedVersion` is not the current version (`LISTING_SOURCE_CONCURRENCY_CONFLICT`).
+   */
+  409: ApiError;
+  /**
+   * Invalid persisted state or internal failure (`LISTING_SOURCE_INTERNAL_ERROR`).
+   */
+  500: ApiError;
+  /**
+   * Temporary authorization or persistence failure (`LISTING_SOURCE_TEMPORARILY_UNAVAILABLE`).
+   */
+  503: ApiError;
+};
+
+export type AdminReinstateListingSourceError = AdminReinstateListingSourceErrors[keyof AdminReinstateListingSourceErrors];
+
+export type AdminReinstateListingSourceResponses = {
+  /**
+   * The ListingSource's resulting lifecycle and version, and whether this request changed it.
+   */
+  200: ListingSourceLifecycleChangeData;
+};
+
+export type AdminReinstateListingSourceResponse = AdminReinstateListingSourceResponses[keyof AdminReinstateListingSourceResponses];
+
 export type GetOAuthMetadataDocumentConsentClientData = {
   body?: never;
   path?: never;
@@ -14471,6 +14879,10 @@ export type AdminSearchContentNoticesData = {
   path?: never;
   query?: {
     /**
+     * Optional business state filter. `SUBMITTED` lists the notices still to decide.
+     */
+    state?: ContentNoticeStateData;
+    /**
      * Optional target kind filter.
      */
     targetType?: ContentNoticeTargetTypeData;
@@ -14601,6 +15013,60 @@ export type AdminGetContentNoticeResponses = {
 };
 
 export type AdminGetContentNoticeResponse = AdminGetContentNoticeResponses[keyof AdminGetContentNoticeResponses];
+
+export type AdminDecideContentNoticeData = {
+  body: DecideContentNoticeData;
+  path: {
+    /**
+     * ContentNotice ID (prefix `ntc`).
+     */
+    contentNoticeId: string;
+  };
+  query?: never;
+  url: '/v1/admin/content-notices/{contentNoticeId}/decision';
+};
+
+export type AdminDecideContentNoticeErrors = {
+  /**
+   * Bad request - invalid ContentNotice ID or decision body.
+   */
+  400: ApiError;
+  /**
+   * Unauthorized - invalid or missing bearer credentials.
+   */
+  401: ApiError;
+  /**
+   * Forbidden - this endpoint requires a person with the ADMIN role and, for delegated access tokens, the `content-notices:write` scope.
+   */
+  403: ApiError;
+  /**
+   * The content notice does not exist.
+   */
+  404: ApiError;
+  /**
+   * Conflict - the notice is already decided, the notice changed since `expectedVersion` was read, or its target changed while the decision ran.
+   */
+  409: ApiError;
+  /**
+   * Internal authentication failure, or the stored notice could not be read or decided.
+   */
+  500: ApiError;
+  /**
+   * Authentication, admin authorization, content notice storage, the removal or the decision email is temporarily unavailable. Nothing is decided, except after a failed commit, whose outcome is unknown; read the notice again before deciding again.
+   */
+  503: ApiError;
+};
+
+export type AdminDecideContentNoticeError = AdminDecideContentNoticeErrors[keyof AdminDecideContentNoticeErrors];
+
+export type AdminDecideContentNoticeResponses = {
+  /**
+   * Content notice decided.
+   */
+  200: DecidedContentNoticeData;
+};
+
+export type AdminDecideContentNoticeResponse = AdminDecideContentNoticeResponses[keyof AdminDecideContentNoticeResponses];
 
 export type AdminSearchPartnershipApplicationsData = {
   body?: never;
@@ -14826,7 +15292,7 @@ export type AdminDecidePartnershipApplicationErrors = {
    */
   404: ApiError;
   /**
-   * Conflict - the PartnershipApplication is not in a decisionable state or was changed concurrently, or every generated slug candidate for the new Party or ListingSource name is already taken.
+   * Conflict - the PartnershipApplication is not in a decisionable state or was changed concurrently, or every generated slug candidate for the new Party or ListingSource name is already taken. Approving a proposed ListingSource whose site a withdrawn ListingSource already lists, compared without case, a trailing dot or a leading `www.`, returns `LISTING_SOURCE_WITHDRAWN` with that source's ID in `detail`; an administrator reinstates it instead.
    */
   409: ApiError;
   /**

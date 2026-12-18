@@ -15,6 +15,8 @@ const api = vi.hoisted(() => ({
     updateAdminProductListing: vi.fn(),
     withdrawAdminProductListing: vi.fn(),
     restoreAdminProductListing: vi.fn(),
+    takeDownAdminProductListing: vi.fn(),
+    liftAdminProductListingTakedown: vi.fn(),
     adminSearchAuctions: vi.fn(),
     getAdminAuction: vi.fn(),
 }));
@@ -49,7 +51,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
     },
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 const detailDto: AdminProductListingDetails = {
     productListingId: "pl_01",
@@ -925,7 +927,7 @@ describe("AdminProductListingDetailPage", () => {
         );
         const dialog = await screen.findByRole("alertdialog");
         expect(
-            within(dialog).getByText(t("adminProductListings.lifecycle.version", { version: 7 })),
+            within(dialog).getByText(t("adminCommon.confirm.version", { version: 7 })),
         ).toBeInTheDocument();
         expect(api.restoreAdminProductListing).not.toHaveBeenCalled();
         fireEvent.click(
@@ -936,7 +938,7 @@ describe("AdminProductListingDetailPage", () => {
 
         await waitFor(() =>
             expect(toasts.success).toHaveBeenCalledWith(
-                t("adminProductListings.lifecycle.restoredToast"),
+                t("adminProductListings.lifecycle.restoreDoneToast"),
             ),
         );
         expect(api.restoreAdminProductListing).toHaveBeenCalledWith({
@@ -978,7 +980,7 @@ describe("AdminProductListingDetailPage", () => {
 
         await waitFor(() =>
             expect(toasts.success).toHaveBeenCalledWith(
-                t("adminProductListings.lifecycle.withdrawnToast"),
+                t("adminProductListings.lifecycle.withdrawDoneToast"),
             ),
         );
         expect(api.withdrawAdminProductListing).toHaveBeenCalledWith({
@@ -989,6 +991,103 @@ describe("AdminProductListingDetailPage", () => {
         expect(
             await screen.findByText(t("adminProductListings.edit.lockedWithdrawn")),
         ).toBeInTheDocument();
+    });
+
+    it("shows a takedown with its notice and offers only lifting it", async () => {
+        api.getAdminProductListing
+            .mockResolvedValueOnce(
+                ok({
+                    ...detailDto,
+                    lifecycle: "WITHDRAWN",
+                    availability: undefined,
+                    takedown: {
+                        reason: "CONTENT_NOTICE",
+                        contentNoticeId: "ntc_9",
+                        takenDownAt: "2026-12-16T09:15:30Z",
+                        takenDownBy: "usr_admin",
+                    },
+                }),
+            )
+            .mockResolvedValue(ok({ ...detailDto, availability: undefined, expectedVersion: 8 }));
+        api.liftAdminProductListingTakedown.mockResolvedValue(
+            ok({ productListingId: "pl_01", expectedVersion: 8, outcome: "CHANGED" }),
+        );
+        renderWithClient(<AdminProductListingDetailPage productListingId="pl_01" language="en" />);
+
+        expect(await screen.findByText(t("adminProductListings.takedown.status"))).toBeVisible();
+        expect(screen.getByText(t("adminProductListings.takedown.badge"))).toBeVisible();
+        expect(screen.getByText("usr_admin")).toBeVisible();
+        expect(
+            screen.getByRole("link", { name: t("adminCommon.removal.openNotice") }),
+        ).toHaveAttribute("href", "/$lng/admin/content-notices");
+        expect(
+            screen.queryByRole("button", {
+                name: t("adminProductListings.lifecycle.restoreAction"),
+            }),
+        ).not.toBeInTheDocument();
+        expect(
+            screen.queryByRole("button", {
+                name: t("adminProductListings.lifecycle.takeDownAction"),
+            }),
+        ).not.toBeInTheDocument();
+
+        fireEvent.click(
+            screen.getByRole("button", {
+                name: t("adminProductListings.lifecycle.liftTakedownAction"),
+            }),
+        );
+        const dialog = await screen.findByRole("alertdialog");
+        fireEvent.click(
+            within(dialog).getByRole("button", {
+                name: t("adminProductListings.lifecycle.liftTakedownConfirm"),
+            }),
+        );
+        await waitFor(() =>
+            expect(toasts.success).toHaveBeenCalledWith(
+                t("adminProductListings.lifecycle.liftTakedownDoneToast"),
+            ),
+        );
+        expect(api.liftAdminProductListingTakedown).toHaveBeenCalledWith({
+            path: { productListingId: "pl_01" },
+            body: { expectedVersion: 7 },
+            cache: "no-store",
+        });
+        await waitFor(() =>
+            expect(screen.queryByText(t("adminProductListings.takedown.status"))).toBeNull(),
+        );
+    });
+
+    it("takes an active listing down with the version shown", async () => {
+        api.getAdminProductListing.mockResolvedValue(ok(detailDto));
+        api.takeDownAdminProductListing.mockResolvedValue(
+            ok({ productListingId: "pl_01", expectedVersion: 7, outcome: "UNCHANGED" }),
+        );
+        renderWithClient(<AdminProductListingDetailPage productListingId="pl_01" language="en" />);
+
+        fireEvent.click(
+            await screen.findByRole("button", {
+                name: t("adminProductListings.lifecycle.takeDownAction"),
+            }),
+        );
+        const dialog = await screen.findByRole("alertdialog");
+        expect(
+            within(dialog).getByText(t("adminProductListings.lifecycle.takeDownConsequence")),
+        ).toBeVisible();
+        fireEvent.click(
+            within(dialog).getByRole("button", {
+                name: t("adminProductListings.lifecycle.takeDownConfirm"),
+            }),
+        );
+        await waitFor(() =>
+            expect(toasts.success).toHaveBeenCalledWith(
+                t("adminProductListings.lifecycle.takeDownUnchangedToast"),
+            ),
+        );
+        expect(api.takeDownAdminProductListing).toHaveBeenCalledWith({
+            path: { productListingId: "pl_01" },
+            body: { expectedVersion: 7 },
+            cache: "no-store",
+        });
     });
 
     it("shows a missing listing with a way back", async () => {

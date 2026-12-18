@@ -1,10 +1,5 @@
-import {
-    type ImgHTMLAttributes,
-    type ReactNode,
-    type RefCallback,
-    useCallback,
-    useState,
-} from "react";
+import type { ImgHTMLAttributes, ReactNode } from "react";
+import { type ImageFallback, useImageFallback } from "@/hooks/common/useImageFallback.ts";
 import { isRestrictedImage, type ProductImage } from "@/data/internal/product/ProductImageData.ts";
 import { cn } from "@/lib/utils.ts";
 
@@ -19,15 +14,7 @@ type ListingImageState =
     | { readonly status: "ready"; readonly src: string };
 
 /** Handlers every `<img>` rendered from {@link useListingImage} must carry. */
-type ListingImageHandlers = {
-    readonly onError: () => void;
-    /**
-     * Catches a load that failed before React attached `onError`. A server-rendered image starts
-     * loading while the HTML is parsed; if it errors before hydration, the `error` event is gone
-     * and the browser's broken-image icon stays (#1497).
-     */
-    readonly imageRef: RefCallback<HTMLImageElement>;
-};
+type ListingImageHandlers = Pick<ImageFallback, "onError" | "imageRef">;
 
 /**
  * The sensitive-content gate for one listing image. Every listing photo goes through it, so the
@@ -38,22 +25,13 @@ export function useListingImage(
     showSensitiveContent: boolean,
 ): ListingImageState & ListingImageHandlers {
     const src = image?.url?.href;
-    // Keyed by URL so a reused component does not carry one image's failure over to the next.
-    const [failedSrc, setFailedSrc] = useState<string>();
-    const onError = useCallback(() => setFailedSrc(src), [src]);
-    const imageRef = useCallback(
-        (img: HTMLImageElement | null) => {
-            // A finished load with no pixels is a broken image (an error page served as the URL).
-            if (img?.complete && img.naturalWidth === 0) setFailedSrc(src);
-        },
-        [src],
-    );
+    const { failed, onError, imageRef } = useImageFallback(src);
     const handlers = { onError, imageRef };
     if (image && isRestrictedImage(image, showSensitiveContent)) {
         return { status: "restricted", ...handlers };
     }
     if (!src) return { status: "missing", ...handlers };
-    if (failedSrc === src) return { status: "failed", ...handlers };
+    if (failed) return { status: "failed", ...handlers };
     return { status: "ready", src, ...handlers };
 }
 

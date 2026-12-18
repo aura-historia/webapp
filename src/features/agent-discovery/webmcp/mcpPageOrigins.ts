@@ -1,6 +1,6 @@
 /**
  * The page origins each hosted MCP server admits, besides gateway CORS (backend
- * `docs/http-api-front-door.md`). Wrangler Previews are not admitted.
+ * `docs/http-api-front-door.md`). Worker Previews are not admitted.
  */
 const HOSTED_MCP_PAGE_ORIGINS: ReadonlyMap<string, readonly string[]> = new Map([
     ["https://mcp.aura-historia.com", ["https://aura-historia.com"]],

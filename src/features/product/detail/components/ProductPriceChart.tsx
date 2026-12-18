@@ -21,19 +21,12 @@ import { Skeleton } from "@/components/ui/skeleton.tsx";
 
 const HEADING_ID = "product-price-history-title";
 /**
- * ApexCharts draws its axis labels as SVG text and needs a concrete size, so the labels read the
- * `tag` type style from the stylesheet. The chart renders on the client only.
+ * Axis labels use the `tag` type style's size (10px at the default root). ApexCharts only reads
+ * pixel sizes (it parses them with `parseInt`; `.625rem` gives NaN and stacks every y-axis label at
+ * the top, #1523), so the size is fixed and does not follow the reader's font size setting.
  */
-function tagTypeSize(): string {
-    if (typeof document === "undefined") return "0.625rem";
-    const size = getComputedStyle(document.documentElement).getPropertyValue("--text-tag").trim();
-    return size || "0.625rem";
-}
-
 const AXIS_FONT = {
-    get fontSize() {
-        return tagTypeSize();
-    },
+    fontSize: "10px",
     fontWeight: 400,
     fontFamily: '"Geist Mono Variable", "Geist Mono", ui-monospace, monospace',
 };

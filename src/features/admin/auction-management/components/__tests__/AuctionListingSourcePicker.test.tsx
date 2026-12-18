@@ -9,7 +9,7 @@ vi.mock("../../api/useAdminAuctions.ts", () => ({
     useAdminAuctionListingSources: mocks.useAdminAuctionListingSources,
 }));
 
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 
 const source: AdminListingSourceSummary = {
     listingSourceType: "DEALER",
@@ -19,6 +19,7 @@ const source: AdminListingSourceSummary = {
     operator: { partyId: "pty_01", partySlugId: "dorotheum", name: "Dorotheum" },
     ingestionMethods: ["WEB_CRAWL"],
     presentation: {},
+    lifecycle: "ACTIVE",
     created: new Date("2026-09-01T00:00:00Z"),
     updated: new Date("2026-09-02T00:00:00Z"),
 };

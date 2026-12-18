@@ -81,7 +81,7 @@ VITE_COGNITO_REDIRECT_SIGN_OUT=http://localhost:3000
 
 After a federated redirect, the app reads email, names and the `identities` claim from the ID token, so the `openid email profile` scopes suffice; it does not call `fetchUserAttributes`, which would also need `aws.cognito.signin.user.admin`.
 
-Provider pages show a Google Maps embed of the provider's business premises once the visitor allows external maps. It needs a Maps Embed API key: a browser key, restricted in Google Cloud to the Maps Embed API and to origin-level referrer patterns (`https://aura-historia.com/*`, plus the staging and local origins), since the page sends Google only its origin as referrer. Without it the page shows the location line but no map.
+Provider pages show a Google Maps embed of the provider's business premises once the visitor allows external maps. It needs a Maps Embed API key: a browser key, restricted in Google Cloud to the Maps Embed API and to origin-level referrer patterns (`https://aura-historia.com/*`, plus the staging and local origins), since the page sends Google only its origin as referrer. Without it the page shows the location line but no map. CI reads it from the `VITE_GOOGLE_MAPS_EMBED_KEY` secret of the `staging` and `production` GitHub environments.
 
 ```dotenv
 VITE_GOOGLE_MAPS_EMBED_KEY=
@@ -170,11 +170,15 @@ The application deploys to Cloudflare Workers after CI succeeds:
 | `develop` | Staging | [stage.aura-historia.com](https://stage.aura-historia.com) |
 | Protected `YYYYMMDD-HHMM` release tag from `develop` history | Production | [aura-historia.com](https://aura-historia.com) |
 
-Release timestamps use UTC. Production deployment is CI-only: create and push a protected, immutable release tag after the corresponding `develop` commit has passed CI. CI validates the tag timestamp and that its commit belongs to `develop` history, uploads it to Cloudflare with the same version tag, then deploys that version. This supports re-deploying or rolling back to a named release in Cloudflare.
+Release timestamps use UTC. Production deployment is CI-only: create and push a protected, immutable release tag after the corresponding `develop` commit has passed CI. CI validates the tag timestamp and that its commit belongs to `develop` history, builds it in the `release` mode, uploads it to Cloudflare with the same version tag and deploys that version. This supports re-deploying or rolling back to a named release in Cloudflare.
 
 To redeploy a previous release, run the **Redeploy production release** workflow from GitHub Actions and provide its release tag. The workflow requires the same production-environment protections and promotes the already-uploaded Cloudflare Worker version without rebuilding it.
 
-Durable Objects, such as the WooCommerce OAuth broker's transaction store, are declared in `exports` in `wrangler.jsonc` rather than as `migrations`, and code reaches them through `exports` from `cloudflare:workers` rather than a `durable_objects` binding. Version uploads, which production releases and Cloudflare's branch builds use, refuse pending migrations and bindings to a class that is not provisioned yet; declarative exports are provisioned when the version is deployed, so releases need no extra step.
+The Worker's runtime configuration (entry point, bindings, Durable Objects, static asset handling, observability) lives in `cloudflare.config.ts`, which the Cloudflare Vite plugin and the `cf` CLI read; Wrangler does not read it, and the repository has no Wrangler configuration file. One definition names two Workers by mode: staging (`aura-historia-staging`) is the default, so a bare `cf build` or `cf deploy` never touches production, and production (`aura-historia`) is selected by `--mode release`, which only the release workflow passes. The **Redeploy production release** workflow is the one place that still runs Wrangler, because `cf` has no option to deploy an uploaded version by its tag.
+
+Cloudflare's Workers Builds (branch builds and Previews of `aura-historia-staging`) keeps its commands in the Cloudflare dashboard (Worker → Settings → Build), not in this repository. They must use `cf`, since Wrangler cannot build from `cloudflare.config.ts`: build command `npx cf build`, deploy command `npx cf deploy --prebuilt`, Preview command `npx cf previews deploy`. The build-time `VITE_*` variables stay as they are.
+
+Durable Objects, such as the WooCommerce OAuth broker's transaction store, are declared in `exports` in `cloudflare.config.ts` rather than as `migrations`, and code reaches them through `exports` from `cloudflare:workers` rather than a `durable_objects` binding. Version uploads, which production releases and Cloudflare's branch builds use, refuse pending migrations and bindings to a class that is not provisioned yet; declarative exports are provisioned when the version is deployed, so releases need no extra step.
 
 <p>
   <a href="https://aura-historia.com"><img src="https://img.shields.io/badge/aura--historia.com-Visit%20Website-8B4513?style=flat" alt="Aura Historia website" /></a>

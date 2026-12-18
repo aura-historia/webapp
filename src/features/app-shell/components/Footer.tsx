@@ -61,7 +61,7 @@ function FooterLink({ link }: { readonly link: FooterLinkConfig }) {
 
     return (
         <Link to={link.to} params={true} from="/$lng" className={className}>
-            {t(link.translationKey, link.translationValues)}
+            {t(link.translationKey, { ...link.translationValues })}
         </Link>
     );
 }

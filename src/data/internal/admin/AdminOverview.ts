@@ -9,11 +9,7 @@ export type AdminOverviewBreakdown<Key extends string> = Readonly<Record<Key, nu
 export type AdminUserTierKey = "free" | "pro" | "ultimate";
 export type AdminUserRoleKey = "user" | "admin";
 export type AdminApplicationStateKey =
-    | "submitted"
-    | "inReview"
-    | "approved"
-    | "rejected"
-    | "withdrawn";
+    "submitted" | "inReview" | "approved" | "rejected" | "withdrawn";
 export type AdminContentNoticeStateKey = "submitted";
 export type AdminIngestionMethodKey = "webCrawl" | "shopify" | "woocommerce" | "partnerApi";
 export type AdminListingLifecycleKey = "active" | "withdrawn";
@@ -45,7 +41,7 @@ export type AdminOverview = {
         readonly total: number;
         readonly byState: AdminOverviewBreakdown<AdminApplicationStateKey>;
     };
-    /** Content notices; every notice is submitted until the backend adds decision states. */
+    /** Content notices; only the open (`submitted`) count is kept, the decided counts are not shown. */
     readonly contentNotices: {
         readonly total: number;
         readonly byState: AdminOverviewBreakdown<AdminContentNoticeStateKey>;
@@ -80,6 +76,20 @@ export type AdminDailyTrends = {
     /** Flow: listings created within the day. */
     readonly productListingsCreated: number;
 };
+
+/**
+ * Applications that still need a decision: submitted and in review. They are distinct states, so
+ * their sum is exact; approved, rejected and withdrawn applications are closed.
+ */
+export function applicationsAwaitingReview(overview: AdminOverview): number {
+    const { submitted, inReview } = overview.partnershipApplications.byState;
+    return submitted + inReview;
+}
+
+/** Content notices that still need a decision: the submitted ones, the only state the overview reads. */
+export function noticesAwaitingReview(overview: AdminOverview): number {
+    return overview.contentNotices.byState.submitted;
+}
 
 /** The response does not match the counter semantics this client understands. */
 export class InvalidAdminOverviewError extends Error {}

@@ -136,10 +136,7 @@ export type ConsentView =
     | { readonly status: "declined" | "answered" | "invalid" };
 
 export type TransitionError =
-    | "invalid_transaction"
-    | "transaction_expired"
-    | "already_answered"
-    | "binding_mismatch";
+    "invalid_transaction" | "transaction_expired" | "already_answered" | "binding_mismatch";
 
 export type TransitionResult<T = undefined> =
     | ({ readonly ok: true } & (T extends undefined ? unknown : { readonly value: T }))

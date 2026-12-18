@@ -51,8 +51,7 @@ export type ListingDeliveryRateInputs = {
 
 /** `INHERIT` removes an override, `CLEAR` removes the assertion, `REPLACE` sets a whole policy. */
 export type ListingDeliveryOverride<T> =
-    | { readonly kind: "INHERIT" | "CLEAR" }
-    | { readonly kind: "REPLACE"; readonly value: T };
+    { readonly kind: "INHERIT" | "CLEAR" } | { readonly kind: "REPLACE"; readonly value: T };
 
 export type ListingDeliveryConfiguration = {
     readonly sourceId: string;
@@ -172,8 +171,7 @@ export function mapToListingDeliveryView(
 
 /** One member of a delivery patch: keep it, clear it, or set it as a whole. */
 export type ListingDeliveryPatchField<T> =
-    | { readonly state: "UNCHANGED" | "CLEAR" }
-    | { readonly state: "SET"; readonly value: T };
+    { readonly state: "UNCHANGED" | "CLEAR" } | { readonly state: "SET"; readonly value: T };
 
 export type ListingDeliveryPatch = {
     readonly integration: ListingDeliveryIntegration;

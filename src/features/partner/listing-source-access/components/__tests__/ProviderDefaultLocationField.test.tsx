@@ -32,7 +32,7 @@ vi.mock("@tanstack/react-router", () => ({
 
 const KEY = "partnerListingSources.defaultLocation";
 const OPERATOR = "pty_11bczr8va9ek4abckdkrqda538";
-const t = (key: string, options?: Record<string, unknown>) => testI18n.t(key, options);
+const t = (key: string, options: Record<string, unknown> = {}) => testI18n.t(key, options);
 const source: OwnListingSource = {
     listingSourceId: "ls_1",
     listingSourceSlugId: "galerie",

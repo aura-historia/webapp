@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { type AdminFact, AdminFacts } from "@/features/admin/common/components/AdminFacts.tsx";
 import { AdminRecordHeader } from "@/features/admin/common/components/AdminPageHeader.tsx";
 
+import { AdminRemovalPanel } from "@/features/admin/common/components/AdminRemovalPanel.tsx";
 import { AdminStatePanel } from "@/features/admin/common/components/AdminStatePanel.tsx";
 import { StatusDot } from "@/components/ui/status-mark.tsx";
 import { ADMIN_PANEL_CLASS, TEXT_LINK_CLASS } from "@/features/admin/common/lib/adminStyles.ts";
@@ -101,6 +102,11 @@ export function AdminProductListingDetailPage({
                         {t("adminProductListings.detail.eyebrowLifecycle", {
                             lifecycle: t(`adminProductListings.lifecycles.${listing.lifecycle}`),
                         })}
+                        {listing.takedown && (
+                            <span className="rounded-sm bg-oxblood px-2 py-0.5 font-mono text-tag text-on-oxblood uppercase">
+                                {t("adminProductListings.takedown.badge")}
+                            </span>
+                        )}
                     </>
                 }
                 title={
@@ -141,6 +147,17 @@ export function AdminProductListingDetailPage({
                     {listing.source.name} ·{" "}
                     <code className="font-mono text-meta break-all">{listing.sourceListingId}</code>
                 </p>
+                {listing.takedown && (
+                    <AdminRemovalPanel
+                        tone="danger"
+                        status={t("adminProductListings.takedown.status")}
+                        reason={listing.takedown.reason}
+                        contentNoticeId={listing.takedown.contentNoticeId}
+                        at={listing.takedown.takenDownAt}
+                        by={listing.takedown.takenDownBy}
+                        note={t("adminProductListings.takedown.note")}
+                    />
+                )}
                 <p className="flex gap-2.5 rounded-md bg-surface-sunken px-4 py-3 text-meta text-ink-secondary">
                     <StatusDot tone="brass" className="mt-[5px] size-2" />
                     {t("adminProductListings.detail.correctionsNote")}

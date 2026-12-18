@@ -1702,7 +1702,7 @@
   "partnerProgram": {
     "hero": {
       "title": "Le programme partenaires pour les marchands et les maisons de ventes",
-      "subtitle": "Les partenaires d’Aura Historia ne sont admis qu’après un examen attentif. Nous lisons chaque candidature et admettons les marchands et maisons de ventes spécialisés qui enrichissent notre plateforme. Une fois admis, vous connectez votre boutique en quelques minutes grâce à une intégration prête à l’emploi ou à notre API REST, et vos clients continuent d’acheter sur votre propre site.",
+      "subtitle": "Les partenaires d’Aura Historia ne sont admis qu’après un examen attentif. Nous lisons chaque candidature et admettons les marchands, maisons de ventes et plateformes spécialisés qui répondent à nos critères publiés. Une fois admis, vous connectez votre boutique en quelques minutes grâce à une intégration prête à l’emploi ou à notre API REST, et vos clients continuent d’acheter sur votre propre site.",
       "primaryCta": "Demander l’admission",
       "secondaryCta": "Comment se passe l’admission",
       "preview": {
@@ -1876,7 +1876,6 @@
     },
     "howEasy": {
       "title": "Une admission sur examen, selon des critères publiés",
-      "subtitle": "Nous n’admettons les marchands et maisons de ventes qu’après un examen attentif, selon les critères ci-dessous. Une fois admis, vous connectez votre boutique sans code avec l’intégration Shopify ou WooCommerce, ou via notre API REST.",
       "steps": {
         "connect": {
           "title": "Connectez",
@@ -1884,7 +1883,7 @@
         },
         "review": {
           "title": "Examen",
-          "description": "Un membre de notre équipe examine votre candidature au regard de ces critères et vous fait part de sa décision, généralement en quelques jours. Toutes les candidatures ne sont pas acceptées."
+          "description": "Un membre de notre équipe examine votre candidature au regard des cinq critères et vous fait part de sa décision, généralement en quelques jours. Toutes les candidatures ne sont pas acceptées."
         },
         "submit": {
           "title": "Candidatez",
@@ -1894,26 +1893,31 @@
       "cta": "Demander l’admission",
       "pathLabel": "Le chemin vers le partenariat",
       "standards": {
-        "label": "Ce que nous recherchons",
-        "note": "Chaque candidature est lue par un membre de notre équipe.",
         "items": {
-          "specialism": {
-            "title": "Une offre spécialisée",
-            "description": "L’art, les antiquités, les objets de design ou les objets de collection d’intérêt historique sont au cœur de ce que vous vendez."
-          },
-          "descriptions": {
-            "title": "Des descriptions soignées",
-            "description": "Attribution, datation et état sont décrits avec soin, pour que les collectionneurs puissent juger une pièce."
-          },
           "business": {
             "title": "Votre propre entreprise",
             "description": "Une entreprise identifiable avec son propre site, où les acheteurs achètent ou enchérissent."
           },
           "conduct": {
-            "title": "Des pratiques loyales",
-            "description": "Des conditions de vente claires et une bonne réputation auprès des acheteurs que vous servez déjà."
+            "title": "Un commerce loyal et réputé",
+            "description": "Vous travaillez avec honnêteté, avec des conditions de vente claires, et jouissez d’une bonne réputation auprès de vos acheteurs et dans la profession."
+          },
+          "catalogue": {
+            "title": "Des pièces à l’unité en vente en ligne",
+            "description": "Votre site présente des pièces à l’unité, chacune avec sa propre page ou fiche indiquant un prix, « prix sur demande », une estimation ou sa disponibilité."
+          },
+          "oldStock": {
+            "title": "Principalement antérieur à 1970 environ",
+            "description": "L’art, les antiquités, les objets de design ou les objets de collection sont au cœur de ce que vous vendez, et plus de la moitié de votre stock date d’avant 1970 environ."
+          },
+          "contemporary": {
+            "title": "Pas d’art contemporain",
+            "description": "Votre stock ne se compose pas principalement d’œuvres d’artistes vivants ou récemment actifs, de nouvelles estampes et éditions, de reproductions ou d’art décoratif mural."
           }
-        }
+        },
+        "kicker": "Avant de candidater",
+        "title": "Cinq critères d’admission",
+        "intro": "Nous examinons chaque candidature au regard de ces cinq critères. Si votre entreprise ne les remplit pas tous, candidatez quand même : un membre de notre équipe lit chaque candidature et peut faire des exceptions."
       }
     },
     "faq": {
@@ -1949,11 +1953,15 @@
         },
         "admission": {
           "question": "Qui est admis ?",
-          "answer": "Les marchands, maisons de ventes et plateformes qui vendent de l’art, des antiquités, des objets de design ou des objets de collection d’intérêt historique, décrivent leurs pièces avec soin et vendent via leur propre site."
+          "answer": "Les marchands, maisons de ventes et plateformes qui vendent surtout de l’art, des antiquités, des objets de design ou des objets de collection datant d’avant 1970 environ, travaillent de façon loyale, jouissent d’une bonne réputation et vendent via leur propre site. L’art contemporain ne fait pas partie du programme. La taille et le format de vente aux enchères n’excluent aucune entreprise."
         },
         "review": {
           "question": "Combien de temps dure l’examen ?",
-          "answer": "Généralement quelques jours. Nous lisons nous-mêmes chaque candidature et vous faisons part de notre décision."
+          "answer": "Généralement quelques jours. Nous lisons nous-mêmes chaque candidature, l’examinons au regard des cinq critères et vous faisons part de notre décision."
+        },
+        "exceptions": {
+          "question": "Et si mon entreprise ne remplit pas tous les critères ?",
+          "answer": "Candidatez quand même. Un membre de notre équipe lit chaque candidature et peut faire des exceptions."
         }
       },
       "contact": "Une autre question ? Écrivez à <mail>{{email}}</mail>"
@@ -1962,7 +1970,8 @@
       "title": "Candidatez pour devenir partenaire",
       "subtitle": "Présentez-nous votre entreprise. Un membre de notre équipe examine chaque candidature et vous fait part de sa décision. Gratuit, sans contrat, et vous pouvez partir à tout moment.",
       "primary": "Demander l’admission",
-      "secondary": "Écrire à l'équipe partenaires"
+      "secondary": "Écrire à l'équipe partenaires",
+      "criteriaLink": "Consulter d’abord les cinq critères"
     },
     "customIntegrationPage": {
       "hero": {
@@ -2629,6 +2638,7 @@
       "listingSourceId": "ID de la source",
       "type": "Type",
       "ingestion": "Import",
+      "lifecycle": "Statut",
       "slug": "Slug",
       "operatorId": "ID de l’opérateur",
       "country": "Pays",
@@ -2861,6 +2871,34 @@
       "operatorId": "ID de l’opérateur",
       "created": "Créée",
       "updated": "Mise à jour"
+    },
+    "lifecycle": {
+      "states": {
+        "ACTIVE": "Active",
+        "WITHDRAWN": "Retirée"
+      },
+      "withdrawnTag": "Retirée",
+      "listings": "Annonces",
+      "withdrawnStatus": "Retirée : masquée publiquement, import arrêté",
+      "reinstatedStatus": "Réintégrée : de nouveau listée, import repris",
+      "withdrawAction": "Retirer",
+      "reinstateAction": "Réintégrer",
+      "withdrawTitle": "Retirer {{name}} ?",
+      "reinstateTitle": "Réintégrer {{name}} ?",
+      "withdrawConsequence": "Masque la source et toutes ses annonces et arrête l’import. Les annonces sont retirées en arrière-plan.",
+      "withdrawNote": "Une réintégration ultérieure rétablit les annonces que ce retrait a retirées.",
+      "reinstateConsequence": "Réaffiche la source et reprend l’import. Les annonces retirées par son retrait sont rétablies en arrière-plan ; les annonces bloquées le restent.",
+      "reinstateNote": "Un signalement approuvé reste approuvé.",
+      "withdrawConfirm": "Retirer la source",
+      "reinstateConfirm": "Réintégrer la source",
+      "withdrawDoneToast": "Source retirée.",
+      "withdrawUnchangedToast": "Déjà retirée ; rien n’a changé.",
+      "reinstateDoneToast": "Source réintégrée.",
+      "reinstateUnchangedToast": "Déjà active ; rien n’a changé.",
+      "errors": {
+        "changed": "Cette source a changé entre-temps. Elle a été rechargée ; vérifiez-la et réessayez.",
+        "indefinite": "Impossible de savoir si cela a été enregistré. La source a été rechargée ; vérifiez-la avant de réessayer."
+      }
     }
   },
   "listingSourceTypes": {
@@ -3028,10 +3066,7 @@
         "rejected": "Refusée",
         "withdrawn": "Retirée"
       },
-      "label": "Demandes",
-      "awaitingReview_one": "<strong>{{value}}</strong> en attente d’examen",
-      "awaitingReview_other": "<strong>{{value}}</strong> en attente d’examen",
-      "review": "Examiner"
+      "label": "Demandes"
     },
     "listingSources": {
       "title": "Sources d’annonces"
@@ -3090,10 +3125,7 @@
       "byState": "Par statut",
       "states": {
         "submitted": "Reçu"
-      },
-      "submitted_one": "<strong>{{value}}</strong> reçu",
-      "submitted_other": "<strong>{{value}}</strong> reçus",
-      "review": "Examiner"
+      }
     },
     "savedSearches": {
       "title": "Recherches enregistrées"
@@ -3118,6 +3150,19 @@
         "activeProductListings": "Annonces de produits actives",
         "productListingsCreated": "Annonces de produits créées"
       }
+    },
+    "attention": {
+      "title": "À traiter",
+      "awaitingReview_one": "en attente d’examen",
+      "awaitingReview_other": "en attente d’examen",
+      "submitted_one": "{{value}} soumise",
+      "submitted_other": "{{value}} soumises",
+      "inReview": "{{value}} en cours d’examen",
+      "total": "{{value}} au total",
+      "reviewApplications": "Examiner les demandes",
+      "openApplications": "Ouvrir les demandes",
+      "reviewNotices": "Examiner les signalements",
+      "openNotices": "Ouvrir les signalements"
     }
   },
   "adminNavigation": {
@@ -5814,7 +5859,8 @@
         "partnershipsRead": "Lire les partenariats si le compte dispose d’un accès administrateur.",
         "partnershipsWrite": "Modifier ou dissoudre des partenariats et accorder ou retirer leurs membres et sources d’annonces si le compte dispose d’un accès administrateur.",
         "adminOverviewRead": "Lire la vue d’ensemble opérationnelle de l’administration si le compte dispose d’un accès administrateur.",
-        "contentNoticesRead": "Lire les signalements de contenus, y compris le nom, l’adresse e-mail et le message de la personne qui les a envoyés, si le compte dispose d’un accès administrateur."
+        "contentNoticesRead": "Lire les signalements de contenus, y compris le nom, l’adresse e-mail et le message de la personne qui les a envoyés, si le compte dispose d’un accès administrateur.",
+        "contentNoticesWrite": "Approuver ou rejeter des signalements si le compte dispose d’un accès administrateur. Une approbation retire le fournisseur ou bloque l’annonce, et la personne qui a envoyé le signalement reçoit la décision par e-mail."
       },
       "validation": {
         "nameRequired": "Veuillez entrer un nom de jeton.",
@@ -5888,7 +5934,8 @@
       "partnershipsRead": "Lire les partenariats",
       "partnershipsWrite": "Gérer les partenariats",
       "adminOverviewRead": "Lire la vue d’ensemble de l’administration",
-      "contentNoticesRead": "Lire les signalements"
+      "contentNoticesRead": "Lire les signalements",
+      "contentNoticesWrite": "Décider des signalements"
     },
     "scopeGroups": {
       "account": "Compte et jetons d’accès",
@@ -6620,12 +6667,23 @@
       "withdrawConsequence": "L’annonce et son historique sont conservés, mais elle quitte la recherche publique et les pages d’annonces, et sa disponibilité est supprimée. Vous pourrez la rétablir plus tard.",
       "restoreConsequence": "L’annonce redevient active sans disponibilité renseignée et réapparaît dans la recherche publique.",
       "convergence": "La recherche publique et les caches sont mis à jour de manière asynchrone, et une importation ultérieure depuis la source peut annuler cette modification.",
-      "version": "S’applique à la version {{version}}",
       "withdrawConfirm": "Retirer",
       "restoreConfirm": "Rétablir",
       "restoreUnchangedToast": "Déjà active ; rien n’a changé.",
-      "restoredToast": "Annonce rétablie.",
-      "withdrawnToast": "Annonce retirée."
+      "withdrawDoneToast": "Annonce retirée.",
+      "restoreDoneToast": "Annonce rétablie.",
+      "takeDownAction": "Bloquer",
+      "liftTakedownAction": "Lever le blocage",
+      "takeDownTitle": "Bloquer cette annonce ?",
+      "liftTakedownTitle": "Lever le blocage ?",
+      "takeDownConsequence": "Retire l’annonce et la garde bloquée : aucun import, mise à jour d’un partenaire ni rétablissement ne la fait revenir tant qu’un administrateur ne lève pas le blocage.",
+      "liftTakedownConsequence": "Rétablit l’annonce comme active avec une disponibilité inconnue ; le prochain import met à jour ses informations.",
+      "takeDownConfirm": "Bloquer",
+      "liftTakedownConfirm": "Lever le blocage",
+      "takeDownDoneToast": "Annonce bloquée.",
+      "takeDownUnchangedToast": "Déjà bloquée ; rien n’a changé.",
+      "liftTakedownDoneToast": "Blocage levé.",
+      "liftTakedownUnchangedToast": "Pas bloquée ; rien n’a changé."
     },
     "auctionSearch": {
       "label": "Rechercher les ventes de cette source",
@@ -6666,7 +6724,9 @@
       "withdrawn": "Cette annonce a été retirée avant que vos modifications ne soient appliquées. Rétablissez-la avant de la modifier ; vos modifications sont conservées.",
       "unavailable": "Les annonces de produits sont temporairement indisponibles. Veuillez réessayer dans un instant.",
       "indefinite": "Le résultat n’a pas pu être confirmé. La dernière version a été chargée ; examinez-la avant de réessayer.",
-      "requestFailed": "La requête concernant l’annonce de produit n’a pas abouti. Veuillez réessayer."
+      "requestFailed": "La requête concernant l’annonce de produit n’a pas abouti. Veuillez réessayer.",
+      "takenDown": "Cette annonce est bloquée. Levez le blocage avant de la rétablir ou de la modifier.",
+      "sourceWithdrawn": "Sa source est retirée. Réintégrez d’abord la source."
     },
     "validation": {
       "filterTooLong": "Saisissez au maximum 512 octets UTF-8.",
@@ -6698,6 +6758,12 @@
       "biddingOpens": "Ouverture des enchères",
       "scheduledCloses": "Clôture prévue",
       "reportedClosedAt": "Clôture signalée"
+    },
+    "takedown": {
+      "badge": "Bloquée",
+      "status": "Bloquée : masquée et maintenue bloquée",
+      "note": "Aucun import, mise à jour d’un partenaire ni rétablissement ne la fait revenir tant que le blocage n’est pas levé.",
+      "convergence": "La recherche publique et les caches sont mis à jour en quelques minutes. Un signalement approuvé reste approuvé."
     }
   },
   "geography": {
@@ -7124,6 +7190,30 @@
       "remove": "Retirer le filtre {{filter}}",
       "clearAll": "Tout retirer",
       "clearSearch": "Réinitialiser les filtres"
+    },
+    "confirm": {
+      "version": "S’applique à la version {{version}}"
+    },
+    "listingJob": {
+      "actions": {
+        "WITHDRAW_LISTINGS": "Retrait des annonces",
+        "RESTORE_LISTINGS": "Rétablissement des annonces"
+      },
+      "pending": "{{action}} : planifié",
+      "running": "{{action}} : {{processed}} annonces sur {{total}}",
+      "completed": "{{action}} : terminé le {{time}} · {{changed}} modifiées",
+      "failedAttempts_one": "{{count}} lot a échoué d’affilée ; il est relancé.",
+      "failedAttempts_other": "{{count}} lots ont échoué d’affilée ; ils sont relancés."
+    },
+    "removal": {
+      "reason": "Motif",
+      "reasons": {
+        "ADMIN": "Par un administrateur",
+        "CONTENT_NOTICE": "Signalement"
+      },
+      "openNotice": "Ouvrir le signalement",
+      "at": "Quand",
+      "by": "Administrateur (ID utilisateur)"
     }
   },
   "providerStatus": {
@@ -7359,7 +7449,7 @@
     "loading": "Chargement des signalements…",
     "loadingDetail": "Chargement du signalement…",
     "loadFailed": "Les signalements n’ont pas pu être chargés.",
-    "emptyTitle": "Aucun signalement pour l’instant",
+    "emptyOpen": "Aucun signalement ouvert",
     "noMatches": "Aucun signalement ne correspond.",
     "errors": {
       "missing": "Ce signalement n’existe pas.",
@@ -7367,6 +7457,8 @@
     },
     "filters": {
       "title": "Filtrer les signalements",
+      "state": "État",
+      "stateAll": "Tous les états",
       "target": "Cible",
       "targetAny": "Annonces et sources",
       "reason": "Motif",
@@ -7381,6 +7473,7 @@
     },
     "columns": {
       "content": "Contenu signalé",
+      "state": "État",
       "reason": "Motif",
       "notifier": "Auteur",
       "received": "Reçu"
@@ -7413,7 +7506,9 @@
       "source": "Sources"
     },
     "states": {
-      "submitted": "Reçu",
+      "submitted": "Ouvert",
+      "approved": "Approuvé",
+      "rejected": "Rejeté",
       "unknown": "Non indiqué"
     },
     "detail": {
@@ -7449,6 +7544,7 @@
       "listing": "Annonce",
       "listingUrl": "URL de l’annonce",
       "source": "Source",
+      "sourceLifecycle": "Statut du fournisseur",
       "sourceUrl": "URL de la source",
       "partner": "Partenaire",
       "ingestion": "Import",
@@ -7492,6 +7588,69 @@
       "failedNote_other": "{{count}} tentatives. Il n’y aura pas de nouvel essai ; répondez depuis la boîte de contact.",
       "none": "Aucun",
       "noneNote": "Pas d’adresse e-mail, donc aucun accusé de réception envoyé."
+    },
+    "decision": {
+      "prompt": "Lisez le signalement et le contenu, puis décidez. La décision est définitive.",
+      "approve": "Approuver",
+      "reject": "Rejeter",
+      "approveTitle": "Approuver ce signalement ?",
+      "approveEffectSource": "Retire {{provider}} et toutes ses annonces et arrête l’import. Vous pourrez réintégrer le fournisseur plus tard ; la décision reste.",
+      "approveEffectListing": "Bloque cette annonce et la garde bloquée : aucun import ni mise à jour d’un partenaire ne la rétablit tant qu’un administrateur ne lève pas le blocage.",
+      "approveConfirmSource": "Approuver et retirer",
+      "approveConfirmListing": "Approuver et bloquer",
+      "emailed": "La personne qui a signalé reçoit la décision par e-mail.",
+      "emailedWithReason": "La personne qui a signalé reçoit la décision avec votre motif par e-mail.",
+      "notEmailed": "La personne qui a signalé n’a pas donné d’adresse e-mail et n’est pas informée.",
+      "rejectTitle": "Rejeter ce signalement ?",
+      "rejectEffect": "Le contenu reste en ligne. La décision est définitive.",
+      "reasonLabel": "Motif pour la personne qui a signalé",
+      "reasonHintEmailed": "Rédigez le motif en {{language}} ; il est envoyé par e-mail tel quel.",
+      "reasonHint": "Rédigez le motif en {{language}}, la langue de la personne qui a signalé.",
+      "reasonCount": "{{value}} / {{max}} caractères",
+      "reasonRequired": "Rédigez un motif.",
+      "reasonTooLong": "Raccourcissez le motif à {{max}} caractères.",
+      "rejectConfirm": "Rejeter le signalement",
+      "approvedToast": "Signalement approuvé.",
+      "rejectedToast": "Signalement rejeté.",
+      "errors": {
+        "alreadyDecided": "Ce signalement a déjà été décidé.",
+        "changed": "Ce signalement a changé pendant votre décision.",
+        "missing": "Ce signalement n’existe plus.",
+        "forbidden": "Vous n’avez pas l’autorisation de décider des signalements.",
+        "invalid": "La décision n’a pas été acceptée. Vérifiez le motif et réessayez.",
+        "indefinite": "Impossible de savoir si la décision a été enregistrée.",
+        "requestFailed": "La décision n’a pas pu être enregistrée. Veuillez réessayer."
+      },
+      "reloaded": {
+        "alreadyDecidedTitle": "Ce signalement a déjà été décidé.",
+        "alreadyDecidedBody": "Il a été rechargé avec la décision.",
+        "changedTitle": "Ce signalement a changé pendant votre décision.",
+        "changedBody": "Il a été rechargé. Relisez-le, puis décidez. Rien n’a été décidé.",
+        "missingTitle": "Ce signalement n’existe plus.",
+        "missingBody": "Rien n’a été décidé.",
+        "indefiniteTitle": "Impossible de savoir si la décision a été enregistrée.",
+        "indefiniteBody": "Le signalement a été rechargé. Vérifiez-le avant de décider à nouveau."
+      }
+    },
+    "decided": {
+      "title": "Décision",
+      "outcome": "Résultat",
+      "decidedAt": "Décidé",
+      "decidedBy": "Décidé par (ID utilisateur)",
+      "reason": "Motif du rejet",
+      "noReason": "Aucun enregistré",
+      "email": "E-mail de décision",
+      "emailNone": "Pas d’adresse e-mail, donc la personne qui a signalé n’a pas été informée.",
+      "emailNotQueued": "Aucun e-mail de décision n’a été envoyé.",
+      "removal": "Retrait",
+      "inForceSource": "En vigueur : fournisseur retiré",
+      "inForceListing": "En vigueur : annonce bloquée",
+      "notInForce": "Pas en vigueur",
+      "effects": {
+        "removed": "Cette décision a retiré le contenu.",
+        "alreadyRemoved": "Le contenu était déjà retiré pour une autre raison, qui reste.",
+        "targetNotFound": "Le contenu n’existait plus."
+      }
     }
   },
   "adminSearchFilters": {

@@ -1020,11 +1020,7 @@ function MethodCard({
 }
 
 type ConfigurationFieldName =
-    | "fallbackCurrency"
-    | "domain"
-    | "currency"
-    | "language"
-    | "webhookSecret";
+    "fallbackCurrency" | "domain" | "currency" | "language" | "webhookSecret";
 
 function configurationFieldNames(index: number) {
     return (name: ConfigurationFieldName) => `configurations.${index}.${name}` as const;

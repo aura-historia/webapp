@@ -30,6 +30,7 @@ const summaryDto: ListingSourceSearchSummaryData = {
     ingestionMethods: ["WEB_CRAWL", "SHOPIFY", "WOOCOMMERCE", "PARTNER_API"],
     presentation: { url: "https://antique.example", image: "https://antique.example/image.jpg" },
     referralConfiguration: { type: "PARTNERIZE", camref: "ref-01" } as const,
+    lifecycle: "ACTIVE",
     created: "2026-09-01T10:00:00.000Z",
     updated: "2026-09-02T11:00:00.000Z",
 };
@@ -48,6 +49,8 @@ const detailDto: ListingSourceData = {
     ingestionMethods: ["WEB_CRAWL", "SHOPIFY", "WOOCOMMERCE", "PARTNER_API"],
     url: "https://antique.example",
     image: "https://antique.example/image.jpg",
+    lifecycle: "ACTIVE",
+    version: 3,
     created: "2026-09-01T10:00:00.000Z",
     updated: "2026-09-02T11:00:00.000Z",
 };
