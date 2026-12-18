@@ -14,10 +14,11 @@ import { useTypewriter } from "@/hooks/common/useTypewriter.ts";
 /** From this width the wall fills the hero behind the copy; below it, a row runs under the search. */
 export const WIDE_WALL_QUERY = "(min-width: 768px)";
 /**
- * Images per step that must fit, and are loaded: the wide wall repeats them across its columns,
- * the phone row shows each once. A refused image brings in the next candidate.
+ * Images per step. Wide screens (steady connections) check the first 20 candidates, every one of
+ * them, so the columns show many different objects. Phones load only until 8 fit, one per card
+ * of the row: a refused image brings in the next candidate.
  */
-export const WIDE_IMAGES_PER_STEP = 10;
+export const WIDE_IMAGES_PER_STEP = 20;
 export const NARROW_IMAGES_PER_STEP = 8;
 /** A step needs this many usable images to answer; fewer leave the previous answer standing. */
 export const MIN_STEP_IMAGES = 6;
@@ -118,9 +119,14 @@ export function useHeroWall(): HeroWallState {
     const wanted = hydrated && queries.length > 0 && !prefersSavingData();
     const showcase = useHeroShowcase(wanted);
 
-    // Each step's candidates, all of them: the layout decides how many must fit, and a wall that
-    // narrows keeps every image already checked.
+    // Each step's listings, all of them, so a wall that narrows keeps every image already checked.
+    // The layout decides which are checked: the first 20 on wide screens, until 8 fit on phones.
     const perStep = wide ? WIDE_IMAGES_PER_STEP : NARROW_IMAGES_PER_STEP;
+    const candidates = useCallback(
+        (step: HeroShowcaseStep) =>
+            wide ? step.listings.slice(0, WIDE_IMAGES_PER_STEP) : step.listings,
+        [wide],
+    );
     const sequence = useMemo((): HeroShowcaseStep[] => {
         const available = queries.flatMap((query) => {
             const step = showcase.data?.steps.find((candidate) => candidate.query === query);
@@ -135,18 +141,20 @@ export function useHeroWall(): HeroWallState {
     const groups = useMemo(
         () =>
             sequence.slice(0, checkThrough + 1).map((step) => ({
-                urls: step.listings.map((listing) => listing.imageUrl),
+                urls: candidates(step).map((listing) => listing.imageUrl),
                 wanted: perStep,
             })),
-        [sequence, checkThrough, perStep],
+        [sequence, checkThrough, perStep, candidates],
     );
     const checks = useVerifiedImages(
         groups,
         wide ? WIDE_IMAGE_CHECKS_AT_ONCE : NARROW_IMAGE_CHECKS_AT_ONCE,
     );
     // Every fitting image counts, also one checked while the wall was wide.
-    const firstCandidates = sequence[0]?.listings ?? [];
-    const firstOk = firstCandidates.filter((l) => checks.get(l.imageUrl) === "ok").length;
+    const firstOk = (sequence[0]?.listings ?? []).filter(
+        (listing) => checks.get(listing.imageUrl) === "ok",
+    ).length;
+    const firstCandidates = sequence[0] ? candidates(sequence[0]) : [];
     // Candidates not answered yet: the most the first step could still gain.
     const firstOpen = firstCandidates.filter((l) => !checks.has(l.imageUrl)).length;
     const firstSettled = firstOk >= perStep || firstOpen === 0;

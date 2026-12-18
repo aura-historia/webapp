@@ -146,8 +146,30 @@ describe("useHeroWall", () => {
         renderWall();
 
         expect(checkedGroups.last[0].wanted).toBe(wanted);
-        expect(WIDE_IMAGES_PER_STEP).toBe(10);
+        expect(WIDE_IMAGES_PER_STEP).toBe(20);
         expect(NARROW_IMAGES_PER_STEP).toBe(8);
+    });
+
+    it("checks the first 20 candidates on wide screens, and every one as a stand-in on phones", () => {
+        mockUseHeroShowcase.mockReturnValue({
+            data: {
+                steps: SHOWCASE.steps.map((step, index) => ({
+                    ...step,
+                    listings: listings(["commode", "meissen", "madonna"][index], 30),
+                })),
+            },
+            isError: false,
+            isSuccess: true,
+        });
+
+        renderWall();
+        expect(checkedGroups.last[0]).toMatchObject({ wanted: 20 });
+        expect(checkedGroups.last[0].urls).toHaveLength(20);
+
+        media.wide = false;
+        renderWall();
+        expect(checkedGroups.last[0]).toMatchObject({ wanted: 8 });
+        expect(checkedGroups.last[0].urls).toHaveLength(30);
     });
 
     it("gives up on the first step once its open images can no longer make up its minimum", () => {
