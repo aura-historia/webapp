@@ -44,6 +44,61 @@ const CTA_SECONDARY = "text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hove
 const CTA_CURRENT = "cursor-default text-ink-secondary shadow-[inset_0_0_0_1px_var(--line)]";
 /** From this many characters (e.g. "1 399 TWD") the prices step down a size to fit the cards. */
 const LONG_PRICE_LENGTH = 9;
+/** The price's type style: a size smaller in the account column, and when any price is long. */
+const PRICE_SIZE_CLASSES: Record<PricingPlansVariant, { short: string; long: string }> = {
+    page: { short: "text-display-section", long: "text-title-lg" },
+    account: { short: "text-title-lg", long: "text-title-md" },
+};
+
+/**
+ * A plan card's ground: Pro on ink on the page, raised parchment beside it; in the account every
+ * card is parchment and the current plan is outlined in ink.
+ */
+function cardGroundClass(variant: PricingPlansVariant, isInk: boolean, isCurrent: boolean): string {
+    if (isInk) return "bg-surface shadow-[0_0_0_1px_rgba(184,147,90,0.45)]";
+    if (variant === "page") return "bg-surface-raised shadow-ring";
+    return isCurrent ? "bg-surface shadow-[0_0_0_1.5px_var(--ink)]" : "bg-surface shadow-ring";
+}
+
+/** A plan's features: a check per row, the accent row with sparkles in ink. */
+function PlanFeatureList({
+    features,
+    isInk,
+}: {
+    readonly features: PricingTier["features"];
+    readonly isInk: boolean;
+}) {
+    const { t } = useTranslation();
+
+    return (
+        <ul className="flex flex-col gap-3 text-body-sm text-ink-secondary">
+            {features.map((feature) => (
+                <li
+                    key={feature.key}
+                    className={cn("flex gap-2.5", feature.isAccent && "font-semibold text-ink")}
+                >
+                    {feature.isAccent ? (
+                        <Sparkles
+                            aria-hidden="true"
+                            className="mt-0.5 size-4 shrink-0 text-brass-ink"
+                            strokeWidth={1.8}
+                        />
+                    ) : (
+                        <Check
+                            aria-hidden="true"
+                            className={cn(
+                                "mt-0.5 size-4 shrink-0",
+                                isInk ? "text-brass" : "text-oxblood",
+                            )}
+                            strokeWidth={2}
+                        />
+                    )}
+                    {t(feature.key)}
+                </li>
+            ))}
+        </ul>
+    );
+}
 
 /**
  * The plan sent to the billing entrypoint. Paid visitors always get the Stripe customer portal,
@@ -291,13 +346,7 @@ export function PricingPlans({ variant, billing, heading, planHeadingLevel }: Pr
     const prices = PRICING_TIERS.map(priceFor);
     // One size for the whole row, so a short free price never outsizes the paid ones.
     const hasLongPrice = prices.some((price) => price.current.length >= LONG_PRICE_LENGTH);
-    const priceSizeClass = isAccount
-        ? hasLongPrice
-            ? "text-title-md"
-            : "text-title-lg"
-        : hasLongPrice
-          ? "text-title-lg"
-          : "text-display-section";
+    const priceSizeClass = PRICE_SIZE_CLASSES[variant][hasLongPrice ? "long" : "short"];
 
     const noteFor = (tier: PricingTier) => {
         if (tier.id === "free") return t("pricing.alwaysFree");
@@ -346,13 +395,7 @@ export function PricingPlans({ variant, billing, heading, planHeadingLevel }: Pr
                                     isAccount
                                         ? "gap-5 rounded-panel p-5"
                                         : "gap-7 rounded-card p-[22px] sm:p-[clamp(24px,3vw,36px)]",
-                                    isInk
-                                        ? "bg-surface shadow-[0_0_0_1px_rgba(184,147,90,0.45)]"
-                                        : isAccount && cta === "current"
-                                          ? "bg-surface shadow-[0_0_0_1.5px_var(--ink)]"
-                                          : isAccount
-                                            ? "bg-surface shadow-ring"
-                                            : "bg-surface-raised shadow-ring",
+                                    cardGroundClass(variant, isInk, cta === "current"),
                                 )}
                             >
                                 <div className="flex flex-col gap-2.5">
@@ -420,35 +463,7 @@ export function PricingPlans({ variant, billing, heading, planHeadingLevel }: Pr
                                     </span>
                                 </div>
 
-                                <ul className="flex flex-col gap-3 text-body-sm text-ink-secondary">
-                                    {tier.features.map((feature) => (
-                                        <li
-                                            key={feature.key}
-                                            className={cn(
-                                                "flex gap-2.5",
-                                                feature.isAccent && "font-semibold text-ink",
-                                            )}
-                                        >
-                                            {feature.isAccent ? (
-                                                <Sparkles
-                                                    aria-hidden="true"
-                                                    className="mt-0.5 size-4 shrink-0 text-brass-ink"
-                                                    strokeWidth={1.8}
-                                                />
-                                            ) : (
-                                                <Check
-                                                    aria-hidden="true"
-                                                    className={cn(
-                                                        "mt-0.5 size-4 shrink-0",
-                                                        isInk ? "text-brass" : "text-oxblood",
-                                                    )}
-                                                    strokeWidth={2}
-                                                />
-                                            )}
-                                            {t(feature.key)}
-                                        </li>
-                                    ))}
-                                </ul>
+                                <PlanFeatureList features={tier.features} isInk={isInk} />
 
                                 <PricingCtaControl
                                     cta={cta}

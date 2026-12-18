@@ -56,7 +56,7 @@ describe("useMovedFragmentRedirect in the router", () => {
         const { router, history } = renderLandingAt("/fr#pricing");
 
         await waitFor(() => expect(router.state.location.pathname).toBe("/fr/pricing"));
-        expect(history.length).toBe(1);
+        expect(history).toHaveLength(1);
     });
 
     it("opens the partner program for the old dealers section", async () => {
