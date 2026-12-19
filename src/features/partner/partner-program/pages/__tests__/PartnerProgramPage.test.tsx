@@ -17,15 +17,13 @@ describe("PartnerProgramPage", () => {
         expect(
             screen.getByRole("heading", {
                 level: 1,
-                name: "Das Partnerprogramm für Händler und Auktionshäuser",
+                name: "Partner als Händler oder Auktionshaus",
             }),
         ).toBeInTheDocument();
         for (const name of [
-            "Was Partner gewinnen",
-            "Auffindbar, während sich die Suche wandelt",
-            "Aufnahme nach Prüfung anhand veröffentlichter Standards",
+            "Warum Partner werden?",
+            "Worauf wir achten",
             "Ihren Bestand anbinden",
-            "Ihre Kunden, Ihr Checkout und Ihre Umsätze bleiben bei Ihnen",
             "Fragen von Partnern",
             "Bewerben Sie sich als Partner",
         ]) {
@@ -33,10 +31,24 @@ describe("PartnerProgramPage", () => {
         }
     });
 
-    it("puts the discovery chapter second, without numbered eyebrows", () => {
-        const chapters = screen.getAllByRole("heading", { level: 2 });
-        expect(chapters[1]).toHaveTextContent("Auffindbar, während sich die Suche wandelt");
+    it("runs the chapters in order, without numbered eyebrows", () => {
+        expect(
+            screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
+        ).toEqual([
+            "Warum Partner werden?",
+            "Worauf wir achten",
+            "Ihren Bestand anbinden",
+            "Fragen von Partnern",
+            "Bewerben Sie sich als Partner",
+        ]);
         expect(screen.queryByText(/^[IVX]+ — /)).not.toBeInTheDocument();
+    });
+
+    it("leaves out the AI discovery and ownership chapters", () => {
+        expect(document.getElementById("discovery")).toBeNull();
+        expect(document.getElementById("what-stays-yours")).toBeNull();
+        expect(screen.queryByText(/Pew Research/)).not.toBeInTheDocument();
+        expect(screen.queryByText("Kundenbeziehung")).not.toBeInTheDocument();
     });
 
     it("drops the unconfirmed partner statistics", () => {
@@ -64,7 +76,7 @@ describe("PartnerProgramPage", () => {
         const section = screen
             .getByRole("heading", {
                 level: 2,
-                name: "Aufnahme nach Prüfung anhand veröffentlichter Standards",
+                name: "Worauf wir achten",
             })
             .closest("section") as HTMLElement;
         expect(
@@ -115,7 +127,6 @@ describe("PartnerProgramPage", () => {
         expect(applyLinks.map((link) => link.getAttribute("href"))).toEqual([
             "#apply",
             "#apply",
-            "#apply",
             "/de/partners/applications",
         ]);
         expect(screen.queryByRole("link", { name: /Partner werden/ })).not.toBeInTheDocument();
@@ -163,83 +174,6 @@ describe("PartnerProgramPage", () => {
         expect(
             screen.getByText(/WooCommerce® und die zugehörigen Designs sind Marken von Automattic/),
         ).toBeInTheDocument();
-    });
-
-    it("cites each discovery figure with a link to its primary source", () => {
-        const figures = within(
-            screen.getByText("Von der Suche zu Agenten · Der Wandel in Zahlen").parentElement
-                ?.parentElement as HTMLElement,
-        );
-        for (const value of ["8 %", "60 %", "42 %", "54 %", "67 %"]) {
-            expect(figures.getByText(value)).toBeInTheDocument();
-        }
-        const bain = figures.getByRole("link", { name: /Bain & Comité Colbert · Juni 2026/ });
-        expect(bain).toHaveAttribute(
-            "href",
-            "https://www.bain.com/insights/winning-over-the-customer-in-the-age-of-ai-a-new-horizon-for-luxury/",
-        );
-        expect(bain).toHaveAttribute("target", "_blank");
-        expect(
-            screen.getByRole("list", { name: "So wurden diese Zahlen erhoben" }),
-        ).toHaveTextContent("Umfrage unter 5.119 Erwachsenen in den USA");
-    });
-
-    it("marks the published assistant apps as available and the others as in development", () => {
-        const appList = screen.getByRole("list", { name: "Unsere Apps für KI-Assistenten" });
-        expect(within(appList).getAllByText("Jetzt verfügbar")).toHaveLength(3);
-        expect(within(appList).getAllByText("In Entwicklung")).toHaveLength(2);
-
-        const apps = within(appList).getAllByRole("listitem");
-        expect(apps.map((app) => app.textContent)).toEqual([
-            expect.stringMatching(/^ChatGPT.*Jetzt verfügbar$/),
-            expect.stringMatching(/^Claude.*Jetzt verfügbar$/),
-            expect.stringMatching(/^Muse.*Jetzt verfügbar$/),
-            expect.stringMatching(/^Google Suche & Gemini.*In Entwicklung$/),
-            expect.stringMatching(/^Grok.*In Entwicklung$/),
-        ]);
-
-        const chatgpt = screen.getByRole("link", { name: /^ChatGPT\s*\(öffnet in neuem Tab\)$/ });
-        expect(chatgpt).toHaveAttribute(
-            "href",
-            "https://chatgpt.com/plugins/plugin_asdk_app_6af43ac294708191b7a6d11b087f823b",
-        );
-        expect(chatgpt).toHaveAttribute("target", "_blank");
-        expect(chatgpt).toHaveAttribute("rel", "noopener noreferrer");
-        expect(screen.getByRole("link", { name: /^Claude/ })).toHaveAttribute(
-            "href",
-            "https://claude.ai/directory/aura-historia",
-        );
-        // Muse lists connectors only inside its own app, so there is no page to link.
-        expect(screen.queryByRole("link", { name: /^Muse/ })).not.toBeInTheDocument();
-        expect(within(apps[2]).getByText("Muse")).toBeInTheDocument();
-        expect(
-            screen.getByText(/mit OpenAI, Anthropic, Google, xAI und Meta weder verbunden/),
-        ).toBeInTheDocument();
-    });
-
-    it("reveals the technical detail behind the AI route on request", () => {
-        const toggle = screen.getByRole("button", { name: /Wie funktioniert das\?/ });
-        const detail = screen.getByText(/Wir betreiben einen öffentlichen MCP-Server/);
-        expect(toggle).toHaveAttribute("aria-expanded", "false");
-        expect(detail).not.toBeVisible();
-
-        fireEvent.click(toggle);
-
-        expect(toggle).toHaveAttribute("aria-expanded", "true");
-        expect(detail).toBeVisible();
-    });
-
-    it("closes the discovery chapter with the application and integration anchors", () => {
-        expect(screen.getByRole("link", { name: "So funktioniert die Anbindung" })).toHaveAttribute(
-            "href",
-            "#integrations",
-        );
-    });
-
-    it("lists what stays with the shop", () => {
-        expect(screen.getByText("Kundenbeziehung")).toBeInTheDocument();
-        expect(screen.getByText("100 % bei Ihnen")).toBeInTheDocument();
-        expect(screen.getByText("Jederzeit beendbar")).toBeInTheDocument();
     });
 
     it("opens the FAQ with who is admitted, exceptions and how long the review takes", () => {

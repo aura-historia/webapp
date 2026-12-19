@@ -111,7 +111,7 @@ function BatchExample() {
 }
 
 /**
- * IV — Connect: the Shopify app above the WooCommerce plugin, as equal options that depend on the
+ * III — Connect: the Shopify app above the WooCommerce plugin, as equal options that depend on the
  * partner's shop system, beside the taller custom API card on the ink ground. Brand marks follow the
  * owners' rules: Shopify's full-colour bag, the WordPress W Mark, and WooCommerce by name only.
  */

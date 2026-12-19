@@ -1545,8 +1545,7 @@
   },
   "partnerProgram": {
     "hero": {
-      "title": "The partner program for dealers and auction houses",
-      "subtitle": "Aura Historia partners are admitted only after careful review. We read every application and admit specialist dealers, auction houses and platforms that meet our published criteria. Once admitted, you connect your shop in minutes through a ready-made integration or our REST API, while customers continue to buy on your own website.",
+      "title": "Partner as dealer or auction house",
       "primaryCta": "Apply for admission",
       "secondaryCta": "How admission works",
       "preview": {
@@ -1578,12 +1577,12 @@
       }
     },
     "motivation": {
-      "title": "What partners gain",
+      "title": "Why become a partner?",
       "subtitle": "Partners are highlighted as especially trustworthy, which helps potential new customers trust you.",
       "items": {
         "audience": {
           "title": "A global collector community",
-          "description": "Reach buyers across many countries who actively search for rare art and antiques, each in their own language."
+          "description": "Reach buyers across many countries who search specifically for rare art and antiques, each in their own language."
         },
         "traffic": {
           "title": "More qualified traffic",
@@ -1591,7 +1590,7 @@
         },
         "highIntent": {
           "title": "Enquiries with intent",
-          "description": "Our search matches collectors with what they are actually looking for, so the visitors you receive arrive ready to buy."
+          "description": "Our search matches collectors with what they are actually looking for, so the visitors who reach you want what you sell."
         },
         "trust": {
           "title": "A partnership that means something",
@@ -1599,7 +1598,7 @@
         },
         "realtime": {
           "title": "Real-time sync",
-          "description": "New pieces appear in our search as soon as you list them, so your buyers are the first to know."
+          "description": "New pieces appear in our search in near real time once you list them, so your buyers are the first to know."
         },
         "noCommission": {
           "title": "No sales commission",
@@ -1607,91 +1606,9 @@
         }
       }
     },
-    "discovery": {
-      "title": "Discoverable as search changes",
-      "subtitle": "More people now discover products through AI answers and assistants rather than classic search. Aura Historia is building for these journeys with structured catalogue data and open access for AI tools, so the pieces you list with us can be found in more ways.",
-      "shift": {
-        "label": "From search to agents · The shift in figures",
-        "title": "Search and discovery are moving from classic search results to AI answers and assistants, including for high-value pieces",
-        "items": {
-          "search": {
-            "stage": "Search",
-            "value": "8%",
-            "claim": "of Google visits with an AI summary led to a click on a regular result. Without one: 15%.",
-            "source": "Pew Research · Jul 2025"
-          },
-          "answers": {
-            "stage": "AI answers",
-            "value": "60%",
-            "claim": "of U.S. adults say they have read AI summaries at the top of search results.",
-            "source": "Pew Research · Jun 2026"
-          },
-          "assistants": {
-            "stage": "Assistants",
-            "value": "42%",
-            "claim": "of U.S. adults use AI chatbots to search for information.",
-            "source": "Pew Research · Jun 2026"
-          },
-          "buying": {
-            "stage": "Buying",
-            "value": "54%",
-            "claim": "of U.S. luxury buyers used AI during their most recent luxury purchase.",
-            "source": "Bain & Comité Colbert · Jun 2026"
-          },
-          "collecting": {
-            "stage": "Collecting",
-            "value": "67%",
-            "claim": "of high-net-worth collectors see AI helping people discover artists and artworks.",
-            "source": "Art Basel & UBS · Oct 2026"
-          }
-        },
-        "notesLabel": "How these figures were measured",
-        "notes": {
-          "search": "Observed Google searches by U.S. adults, March 2025. A comparison across searches, not a measure of total web traffic.",
-          "survey2026": "Survey of 5,119 U.S. adults, 17–23 February 2026. Self-reported.",
-          "buying": "Survey of recent luxury buyers, April 2026; U.S. sample of 559. AI use as defined by the survey.",
-          "collecting": "Survey of 3,100 high-net-worth collectors in ten markets, 2026."
-        }
-      },
-      "routes": {
-        "label": "One connection · Three ways to be found",
-        "status": "Available now",
-        "items": {
-          "aura": {
-            "title": "Aura Historia search",
-            "description": "Collectors search dealers and auction houses in their own language and get alerts when a new piece matches what they are looking for."
-          },
-          "engines": {
-            "title": "Search engines",
-            "description": "Each listing gets its own page with structured product data, open to search engines and their AI features."
-          },
-          "assistants": {
-            "title": "AI assistants and agents",
-            "description": "Assistants that can use outside tools can search our public catalogue, your listings included, with no account needed."
-          }
-        },
-        "detailToggle": "How does this work?",
-        "detailLabel": "Technical detail",
-        "detail": "We run a public MCP server (Model Context Protocol, an open standard AI tools use to read data) and a REST API. There is nothing for you to install or run."
-      },
-      "apps": {
-        "label": "Our apps for AI assistants",
-        "intro": "With our Aura Historia apps, people search the catalogue, your listings included, right inside the assistant they ask. Each app is listed in the assistant’s own directory once the company behind the assistant has reviewed it.",
-        "available": "Available now",
-        "status": "In development",
-        "google": "Google Search & Gemini"
-      },
-      "disclaimer": "We don't control what search engines or AI assistants show: whether and how they present your listings is their decision. Apps in development are not yet available and each depends on the provider's review. Aura Historia is not affiliated with or endorsed by OpenAI, Anthropic, Google, xAI or Meta; product names are trademarks of their respective owners.",
-      "closing": {
-        "title": "No AI set-up on your side",
-        "body": "Connect once through Shopify, WooCommerce or our API. However buyers find your pieces, they continue to your own shop to buy.",
-        "apply": "Apply for admission",
-        "connect": "See how to connect"
-      }
-    },
     "integrations": {
       "title": "Connect your inventory",
-      "subtitle": "Use the app or plugin for the shop system you already run, or build a custom integration with scoped access to your provider.",
+      "subtitle": "Use the app or plugin for the shop system you already use, or build your own integration with our REST API.",
       "woocommerce": {
         "title": "Partner Connect for WooCommerce®",
         "description": "Install our extension directly from the WordPress plugin directory. It handles the sync for you.",
@@ -1719,11 +1636,11 @@
       "trademarks": "Shopify is a trademark of Shopify Inc. WooCommerce® and its associated designs are trademarks of Automattic Inc. WordPress is a trademark of the WordPress Foundation."
     },
     "howEasy": {
-      "title": "Admission by review against published standards",
+      "title": "What we look for",
       "steps": {
         "connect": {
           "title": "Connect",
-          "description": "Once admitted, your provider appears in the partner dashboard. Connect Shopify, WooCommerce or our API, and your pieces then appear in our search."
+          "description": "Once admitted, your provider appears in the partner dashboard. Connect Shopify, WooCommerce or our API, and your pieces then appear in our search. In some cases, partner status is also possible without connecting your shop directly."
         },
         "review": {
           "title": "Review",
@@ -1761,7 +1678,7 @@
         },
         "kicker": "Before you apply",
         "title": "Five criteria for admission",
-        "intro": "We review every application against these five criteria. If your business does not meet all of them, apply all the same: a member of our team reads each application and can make exceptions."
+        "intro": "We review every application against these five criteria. If your business does not meet all of them, apply all the same, as exceptions are sometimes possible."
       }
     },
     "faq": {
@@ -1968,42 +1885,6 @@
       "primary": "Apply for admission",
       "secondary": "Email the partner team",
       "criteriaLink": "Check the five criteria first"
-    },
-    "ownership": {
-      "title": "Your customers, checkout and revenue stay with you",
-      "subtitle": "Aura Historia helps you with discoverability and potential buyers. It does not stand between you and your buyers.",
-      "items": {
-        "customers": {
-          "label": "Customer relationship",
-          "value": "Yours",
-          "detail": "Buyers are sent straight to your shop to complete the purchase."
-        },
-        "checkout": {
-          "label": "Payment & checkout",
-          "value": "Yours",
-          "detail": "Payment processing stays on your website, with your existing provider."
-        },
-        "revenue": {
-          "label": "Revenue",
-          "value": "100% yours",
-          "detail": "No set-up, listing or sales fees. We take no commission."
-        },
-        "channels": {
-          "label": "Other channels",
-          "value": "Unchanged",
-          "detail": "Keep selling on your own site and every platform you already use."
-        },
-        "data": {
-          "label": "Product data",
-          "value": "Public details only",
-          "detail": "We sync publicly visible product information to make it easier to find. You can remove it at any time."
-        },
-        "partnership": {
-          "label": "Partnership",
-          "value": "End it any time",
-          "detail": "No notice and no reason needed. We remove all your products on request right away."
-        }
-      }
     }
   },
   "apiErrors": {

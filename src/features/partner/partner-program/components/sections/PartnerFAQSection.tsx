@@ -19,7 +19,7 @@ const FAQ_KEYS = [
     "support",
 ] as const;
 
-/** VI — Questions: the landing page's FAQ pattern with the partner questions, one answer open at a time. */
+/** IV — Questions: the landing page's FAQ pattern with the partner questions, one answer open at a time. */
 export default function PartnerFAQSection() {
     const { t } = useTranslation();
     const [openIndex, setOpenIndex] = useState(0);

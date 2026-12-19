@@ -1545,8 +1545,7 @@
   },
   "partnerProgram": {
     "hero": {
-      "title": "El programa de socios para comerciantes y casas de subastas",
-      "subtitle": "Los partners de Aura Historia solo son admitidos tras una evaluación cuidadosa. Leemos cada solicitud y admitimos a comerciantes, casas de subastas y plataformas especializados que cumplen nuestros criterios publicados. Una vez admitido, conectas tu tienda en minutos con una integración lista para usar o con nuestra API REST, mientras tus clientes siguen comprando en tu propia web.",
+      "title": "Socio como comerciante o casa de subastas",
       "primaryCta": "Solicitar la admisión",
       "secondaryCta": "Cómo funciona la admisión",
       "preview": {
@@ -1578,12 +1577,12 @@
       }
     },
     "motivation": {
-      "title": "Lo que ganan los socios",
+      "title": "¿Por qué hacerse socio?",
       "subtitle": "Los partners aparecen destacados como especialmente fiables. Eso ayuda a que tus posibles nuevos clientes confíen en ti.",
       "items": {
         "audience": {
           "title": "Comunidad global de coleccionistas",
-          "description": "Llega a compradores de muchos países que buscan activamente arte y antigüedades poco comunes, cada uno en su propio idioma."
+          "description": "Llega a compradores de muchos países que buscan expresamente arte y antigüedades poco comunes, cada uno en su propio idioma."
         },
         "traffic": {
           "title": "Más tráfico cualificado",
@@ -1591,7 +1590,7 @@
         },
         "highIntent": {
           "title": "Consultas con intención de compra",
-          "description": "Nuestra búsqueda conecta a los coleccionistas con lo que realmente buscan, así que las visitas que recibes llegan dispuestas a comprar."
+          "description": "Nuestra búsqueda conecta a los coleccionistas con lo que realmente buscan, así llegan a ti los visitantes que buscan lo que vendes."
         },
         "trust": {
           "title": "Una asociación con peso",
@@ -1599,7 +1598,7 @@
         },
         "realtime": {
           "title": "Sincronización en tiempo real",
-          "description": "Las piezas nuevas aparecen en nuestra búsqueda en cuanto las publicas, para que tus compradores sean los primeros en saberlo."
+          "description": "Las piezas nuevas aparecen en nuestra búsqueda casi en tiempo real en cuanto las publicas, para que tus compradores sean los primeros en saberlo."
         },
         "noCommission": {
           "title": "Sin comisión por venta",
@@ -1607,91 +1606,9 @@
         }
       }
     },
-    "discovery": {
-      "title": "Visible mientras cambia la forma de buscar",
-      "subtitle": "Cada vez más personas descubren productos con respuestas y asistentes de IA, y ya no con una búsqueda clásica. Aura Historia se prepara para estos nuevos recorridos con datos de catálogo estructurados y acceso abierto para herramientas de IA, para que las piezas que publicas con nosotros puedan encontrarse de más maneras.",
-      "shift": {
-        "label": "De la búsqueda a los agentes · El cambio en cifras",
-        "title": "La búsqueda y el descubrimiento pasan de los resultados de búsqueda clásicos a las respuestas y asistentes de IA, también para piezas de alto valor",
-        "items": {
-          "search": {
-            "stage": "Búsqueda",
-            "value": "8 %",
-            "claim": "de las visitas a Google con un resumen de IA terminaron en un clic en un resultado normal. Sin él: 15 %.",
-            "source": "Pew Research · jul. 2025"
-          },
-          "answers": {
-            "stage": "Respuestas de IA",
-            "value": "60 %",
-            "claim": "de los adultos en EE. UU. dicen haber leído resúmenes de IA en la parte superior de los resultados de búsqueda.",
-            "source": "Pew Research · jun. 2026"
-          },
-          "assistants": {
-            "stage": "Asistentes",
-            "value": "42 %",
-            "claim": "de los adultos en EE. UU. usan chatbots de IA para buscar información.",
-            "source": "Pew Research · jun. 2026"
-          },
-          "buying": {
-            "stage": "Compra",
-            "value": "54 %",
-            "claim": "de los compradores de lujo en EE. UU. usaron IA en su compra de lujo más reciente.",
-            "source": "Bain & Comité Colbert · jun. 2026"
-          },
-          "collecting": {
-            "stage": "Coleccionismo",
-            "value": "67 %",
-            "claim": "de los coleccionistas con grandes patrimonios creen que la IA ayuda a descubrir artistas y obras.",
-            "source": "Art Basel & UBS · oct. 2026"
-          }
-        },
-        "notesLabel": "Cómo se midieron estas cifras",
-        "notes": {
-          "search": "Búsquedas en Google observadas de adultos en EE. UU., marzo de 2025. Una comparación entre búsquedas, no una medida del tráfico web total.",
-          "survey2026": "Encuesta a 5119 adultos en EE. UU., 17–23 de febrero de 2026. Datos declarados.",
-          "buying": "Encuesta a compradores recientes de lujo, abril de 2026; muestra de EE. UU. de 559. Uso de IA según la definición de la encuesta.",
-          "collecting": "Encuesta a 3100 coleccionistas con grandes patrimonios en diez mercados, 2026."
-        }
-      },
-      "routes": {
-        "label": "Una conexión · Tres formas de que te encuentren",
-        "status": "Disponible ya",
-        "items": {
-          "aura": {
-            "title": "Búsqueda de Aura Historia",
-            "description": "Los coleccionistas buscan entre marchantes y casas de subastas en su propio idioma y reciben avisos cuando aparece una pieza nueva que encaja con lo que buscan."
-          },
-          "engines": {
-            "title": "Buscadores",
-            "description": "Cada anuncio tiene su propia página con datos de producto estructurados, abierta a los buscadores y a sus funciones de IA."
-          },
-          "assistants": {
-            "title": "Asistentes y agentes de IA",
-            "description": "Los asistentes que pueden usar herramientas externas buscan en nuestro catálogo público, incluidos tus anuncios, sin necesidad de cuenta."
-          }
-        },
-        "detailToggle": "¿Cómo funciona?",
-        "detailLabel": "Detalle técnico",
-        "detail": "Ofrecemos un servidor MCP público (Model Context Protocol, un estándar abierto que las herramientas de IA usan para leer datos) y una API REST. No tienes que instalar ni mantener nada."
-      },
-      "apps": {
-        "label": "Nuestras apps para asistentes de IA",
-        "intro": "Con nuestras apps de Aura Historia, la gente busca en el catálogo, incluidos tus anuncios, dentro del mismo asistente al que pregunta. Cada app aparece en el directorio del asistente una vez que la empresa que lo ofrece la ha revisado.",
-        "available": "Disponible ya",
-        "status": "En desarrollo",
-        "google": "Búsqueda de Google y Gemini"
-      },
-      "disclaimer": "No controlamos lo que muestran los buscadores ni los asistentes de IA: si presentan tus anuncios, y cómo, lo deciden ellos. Las apps en desarrollo aún no están disponibles y cada una depende de la revisión del proveedor. Aura Historia no está afiliada a OpenAI, Anthropic, Google, xAI ni Meta ni cuenta con su respaldo; los nombres de productos son marcas de sus respectivos titulares.",
-      "closing": {
-        "title": "Sin configurar IA por tu parte",
-        "body": "Conecta una vez con Shopify, WooCommerce o nuestra API. Encuentren como encuentren tus piezas, los compradores siguen hasta tu propia tienda para comprar.",
-        "apply": "Solicitar la admisión",
-        "connect": "Ver cómo conectar"
-      }
-    },
     "integrations": {
       "title": "Conecta tu inventario",
-      "subtitle": "Usa la app o el plugin del sistema de tienda que ya utilizas, o crea una integración propia con acceso limitado a tu proveedor.",
+      "subtitle": "Usa la app o el plugin del sistema de tienda que ya utilizas, o crea tu propia integración con nuestra API REST.",
       "woocommerce": {
         "title": "Partner Connect para WooCommerce®",
         "description": "Instala nuestra extensión directamente desde el directorio de plugins de WordPress. Ella se encarga de la sincronización.",
@@ -1719,11 +1636,11 @@
       "trademarks": "Shopify es una marca de Shopify Inc. WooCommerce® y sus diseños asociados son marcas de Automattic Inc. WordPress es una marca de la WordPress Foundation."
     },
     "howEasy": {
-      "title": "Admisión tras una revisión según criterios publicados",
+      "title": "En qué nos fijamos",
       "steps": {
         "connect": {
           "title": "Conecta",
-          "description": "Una vez admitido, tu proveedor aparece en el panel de partners. Conecta Shopify, WooCommerce o nuestra API, y tus piezas aparecerán en nuestra búsqueda."
+          "description": "Una vez admitido, tu proveedor aparece en el panel de partners. Conecta Shopify, WooCommerce o nuestra API, y tus piezas aparecerán en nuestra búsqueda. En algunos casos también es posible obtener el estatus de socio sin conectar tu tienda directamente."
         },
         "review": {
           "title": "Evaluación",
@@ -1761,7 +1678,7 @@
         },
         "kicker": "Antes de solicitar",
         "title": "Cinco criterios de admisión",
-        "intro": "Evaluamos cada solicitud según estos cinco criterios. Si tu negocio no los cumple todos, solicita igualmente: un miembro de nuestro equipo lee cada solicitud y puede hacer excepciones."
+        "intro": "Evaluamos cada solicitud según estos cinco criterios. Si tu negocio no los cumple todos, solicita igualmente, ya que a veces son posibles excepciones."
       }
     },
     "faq": {
@@ -1966,42 +1883,6 @@
           "failures": "Cada entrada tiene su propia transacción, así que las escrituras completadas se conservan y los errores se enumeran en la respuesta. Si fallan todas las entradas, recibe una respuesta de problema.",
           "retry": "Corrija y reenvíe solo las entradas fallidas.",
           "afterwards": "Como sus anuncios se comprueban primero en segundo plano, aparecen en la búsqueda con un breve retraso. Cada anuncio, sin embargo, está disponible de inmediato."
-        }
-      }
-    },
-    "ownership": {
-      "title": "Tus clientes, tu proceso de pago y tus ingresos siguen siendo tuyos",
-      "subtitle": "Aura Historia te ayuda con la visibilidad y con posibles compradores. No se interpone entre tú y tus compradores.",
-      "items": {
-        "customers": {
-          "label": "Relación con el cliente",
-          "value": "Tuya",
-          "detail": "Los compradores van directamente a tu tienda para completar la compra."
-        },
-        "checkout": {
-          "label": "Pago y checkout",
-          "value": "Tuyos",
-          "detail": "El procesamiento de pagos se queda en tu web, con tu proveedor actual."
-        },
-        "revenue": {
-          "label": "Ingresos",
-          "value": "100 % tuyos",
-          "detail": "Sin tarifas de alta, de publicación ni de venta. No cobramos comisión."
-        },
-        "channels": {
-          "label": "Otros canales",
-          "value": "Sin cambios",
-          "detail": "Sigue vendiendo en tu propia web y en todas las plataformas que ya utilizas."
-        },
-        "data": {
-          "label": "Datos de producto",
-          "value": "Solo datos públicos",
-          "detail": "Sincronizamos la información de producto visible públicamente para que sea más fácil de encontrar. Puedes eliminarla en cualquier momento."
-        },
-        "partnership": {
-          "label": "Partnership",
-          "value": "Termínala cuando quieras",
-          "detail": "Sin preaviso ni justificación. Si lo pides, retiramos todos tus productos de inmediato."
         }
       }
     }
