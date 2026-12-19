@@ -261,8 +261,7 @@ export function SaveSearchFilterDialog({ searchArgs, children }: Props) {
                             ))}
                         </ul>
                         <Link
-                            to="/$lng"
-                            hash="pricing"
+                            to="/$lng/pricing"
                             params={true}
                             from="/$lng"
                             className={cn(

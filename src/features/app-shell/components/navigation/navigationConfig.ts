@@ -1,6 +1,6 @@
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 
-export type SiteSectionId = "discover" | "platform" | "dealers" | "pricing" | "faq";
+export type SiteSectionId = "discover" | "dealers" | "faq";
 
 export type SiteSectionLink =
     | {
@@ -16,7 +16,10 @@ export type SiteSectionLink =
           readonly to: "/$lng/partner-program";
       };
 
-/** The site sections of the marketing header and the phone menu. */
+/**
+ * The site sections of the marketing header and the phone menu. Pricing is reached from the
+ * footer only.
+ */
 export const SITE_SECTION_LINKS: readonly SiteSectionLink[] = [
     {
         id: "discover",
@@ -25,22 +28,10 @@ export const SITE_SECTION_LINKS: readonly SiteSectionLink[] = [
         fragment: LANDING_PAGE_FRAGMENTS.hero,
     },
     {
-        id: "platform",
-        translationKey: "header.sections.platform",
-        kind: "landing",
-        fragment: LANDING_PAGE_FRAGMENTS.platform,
-    },
-    {
         id: "dealers",
-        translationKey: "header.sections.dealers",
-        kind: "landing",
-        fragment: LANDING_PAGE_FRAGMENTS.dealers,
-    },
-    {
-        id: "pricing",
-        translationKey: "header.sections.pricing",
-        kind: "landing",
-        fragment: LANDING_PAGE_FRAGMENTS.pricing,
+        translationKey: "header.sections.dealersAndAuctionHouses",
+        kind: "route",
+        to: "/$lng/partner-program",
     },
     {
         id: "faq",

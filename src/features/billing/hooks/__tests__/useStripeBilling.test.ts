@@ -227,6 +227,35 @@ describe("useStripeBilling", () => {
             expect(result.current.isLoading).toBe(false);
         });
 
+        it("names the control that started the session while it is created", async () => {
+            let resolveBillingManage!: (value: unknown) => void;
+            mockPostBillingManage.mockReturnValue(
+                new Promise((resolve) => {
+                    resolveBillingManage = resolve;
+                }),
+            );
+
+            const { result } = renderHook(() => useStripeBilling(), {
+                wrapper: createWrapper(),
+            });
+
+            expect(result.current.pendingSource).toBeNull();
+
+            let subscribePromise!: Promise<void>;
+            act(() => {
+                subscribePromise = result.current.handleSubscribe("PRO", "YEARLY", "manage");
+            });
+
+            expect(result.current.pendingSource).toBe("manage");
+
+            await act(async () => {
+                resolveBillingManage({ data: undefined, error: { status: 500 } });
+                await subscribePromise;
+            });
+
+            expect(result.current.pendingSource).toBeNull();
+        });
+
         describe("Error handling", () => {
             it("should show error toast when billing manage fails", async () => {
                 mockPostBillingManage.mockResolvedValue({

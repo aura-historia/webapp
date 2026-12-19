@@ -169,6 +169,10 @@
     },
     "careerRole": {
       "title": "{{title}} | Karriere bei Aura Historia"
+    },
+    "pricing": {
+      "title": "Tarife und Preise | Aura Historia",
+      "description": "Vergleichen Sie die Tarife Kostenlos, Pro und Ultimate von Aura Historia: Größe der Merkliste, Suchaufträge und wie Treffer gefunden werden, monatlich oder jährlich abgerechnet."
     }
   },
   "validation": {
@@ -210,10 +214,8 @@
     "wordmark": "Aura Historia",
     "sections": {
       "discover": "Entdecken",
-      "platform": "Plattform",
-      "dealers": "Für Händler",
-      "pricing": "Preise",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "dealersAndAuctionHouses": "Für Händler und Auktionshäuser"
     },
     "signIn": "Anmelden",
     "createAccount": "Konto erstellen",
@@ -255,7 +257,6 @@
     },
     "landingPageLinks": {
       "recentlyAdded": "Neueste Zugänge",
-      "discover": "Plattform",
       "howItWorks": "So funktioniert's",
       "pricing": "Preise",
       "newsletter": "Newsletter",
@@ -506,9 +507,12 @@
     },
     "subscription": {
       "title": "Abonnement",
-      "currentPlanLabel": "Aktuelles Abo",
-      "manageButton": "Abo verwalten",
-      "description": "Ändern Sie Ihren Plan, Ihre Zahlungsmethode oder Rechnungsdaten bei unserem Zahlungsanbieter."
+      "descriptionWithPlans": "Ihr Tarif und was jeder Tarif umfasst.",
+      "paidNote": "Zahlungsmethode, Rechnungen und Rechnungsdaten liegen bei unserem Zahlungsanbieter.",
+      "plansHeading": "Tarife",
+      "currentPlanCaption": "Aktuelles Abo",
+      "manageCta": "Abo verwalten",
+      "planUnavailable": "Ihr Tarif konnte nicht geladen werden."
     },
     "addresses": {
       "title": "Gespeicherte Adressen",
@@ -1402,62 +1406,18 @@
         "comparisonPriceDatabase": {
           "question": "Ist Aura Historia eine Preisdatenbank?",
           "answer": "Nein. Historische Zuschlagspreise können hilfreich sein, zeigen aber nicht automatisch, was heute verfügbar ist. Aura Historia konzentriert sich auf aktuelle Verfügbarkeit, Beobachtung und rechtzeitige Marktsignale."
+        },
+        "partnerListing": {
+          "question": "Kann ich meine Objekte als Händler oder Auktionshaus auf Aura Historia zeigen?",
+          "answer": "Ja, über unser Partnerprogramm. Händler, Auktionshäuser und Plattformen bewerben sich um Aufnahme, und wir lesen jede Bewerbung selbst. Nach der Aufnahme verbinden Sie Ihren Shop über WooCommerce, Shopify oder unsere API; gekauft wird weiterhin auf Ihrer eigenen Website."
+        },
+        "partnerCost": {
+          "question": "Was kostet das Partnerprogramm?",
+          "answer": "Nichts. Es fallen keine Einrichtungs-, Listing- oder Verkaufsgebühren an, und Käufer schließen den Kauf in Ihrem Shop ab – Sie behalten 100 % Ihres Umsatzes."
         }
       },
-      "contact": "Noch etwas auf dem Herzen? Schreiben Sie an <mail>{{email}}</mail>"
-    },
-    "pricing": {
-      "title": "Tarife und Preise",
-      "subtitle": "Starten Sie kostenlos und wechseln Sie, sobald Merkliste, Suchaufträge und Marktbeobachtung zu Ihrer regelmäßigen Recherche gehören.",
-      "mostPopular": "Am beliebtesten",
-      "free": {
-        "name": "Kostenlos",
-        "description": "Für erste Recherchen, spontane Funde und eine kleine private Auswahl.",
-        "features": {
-          "search": "Unbegrenzte Suche über alle indexierten Anbieter",
-          "watchlistItems": "50 Objekte in der privaten Merkliste",
-          "searchAlerts": "3 aktive Suchaufträge",
-          "alertCriteria": "Suchaufträge nach Suchbegriff, Verfügbarkeit und Preisspanne",
-          "matching": "Treffer werden mit Titel und Beschreibung des Angebots abgeglichen"
-        }
-      },
-      "pro": {
-        "name": "Pro",
-        "description": "Für Sammler, die ernsthafte Kandidaten über Anbieter und Zeit hinweg verfolgen.",
-        "features": {
-          "search": "Unbegrenzte Suche über alle indexierten Anbieter",
-          "watchlistItems": "200 Objekte in der privaten Merkliste",
-          "searchAlerts": "7 aktive Suchaufträge",
-          "alertCriteria": "Suchaufträge auch nach Anbieter, Auktion, Datum, Standort und Versand",
-          "matching": "Treffer werden zusätzlich mit den Fotos des Angebots abgeglichen"
-        }
-      },
-      "ultimate": {
-        "name": "Ultimate",
-        "description": "Für anspruchsvolle Sammler, die viele Suchaufträge verfolgen und genau beschreiben, wonach sie suchen.",
-        "features": {
-          "search": "Unbegrenzte Suche über alle indexierten Anbieter",
-          "watchlistItems": "Unbegrenzte Merkliste",
-          "searchAlerts": "20 aktive Suchaufträge",
-          "alertCriteria": "Suchaufträge auch nach Anbieter, Auktion, Datum, Standort und Versand",
-          "matching": "Treffer werden zusätzlich mit den Fotos des Angebots abgeglichen",
-          "searchInstructions": "Detaillierte Suchanweisungen für den Abgleich per KI-Agent"
-        }
-      },
-      "alertTiming": "Suchaufträge werden einmal täglich geprüft. Beobachtete Objekte werden aktualisiert, sobald sich etwas ändert.",
-      "monthly": "Monatlich",
-      "yearly": "Jährlich",
-      "yearlySavings": "2 Monate sparen",
-      "billingNoteMonthly": "pro Monat inkl. MwSt.",
-      "billingNoteYearly": "pro Monat, jährlich abgerechnet, inkl. MwSt.",
-      "getStartedFree": "Kostenlos starten",
-      "subscribe": "Abonnieren",
-      "currentPlan": "Aktuelles Abo",
-      "upgrade": "Upgrade",
-      "switchPlan": "Abo wechseln",
-      "alwaysFree": "Dauerhaft kostenlos",
-      "billingInterval": "Abrechnungszeitraum",
-      "regularPrice": "Regulärer Monatspreis:"
+      "contact": "Noch etwas auf dem Herzen? Schreiben Sie an <mail>{{email}}</mail>",
+      "partnerProgramLink": "Zum Partnerprogramm"
     },
     "hero": {
       "title": "Der weltweite Kunst- und Antiquitätenmarkt in einer Suche",
@@ -1486,151 +1446,6 @@
         "playLabel": "Bewegte Objekte abspielen"
       }
     },
-    "opportunity": {
-      "title": "Ein Markt von 59,6 Mrd. $, der noch immer Website für Website durchsucht wird",
-      "body": "Kunst und Antiquitäten sind nicht mehr nur lokal, sondern vor allem auch online zu finden. Aber wie verhält sich die Suche in diesem Online-Markt? Das Angebot verteilt sich auf Händler-Websites, Auktionskataloge und Marktplätze. Alle haben ihre eigene Sprache und Begriffe und meist nur ein kurzes Zeitfenster, in dem ein Objekt verfügbar ist. Aura Historia fügt dieses verstreute Angebot in einer klaren Übersicht zusammen.",
-      "cta": "Markt durchsuchen",
-      "market": {
-        "label": "Weltweite Kunst- & Antiquitätenumsätze · 2025",
-        "value": "59,6 Mrd. $",
-        "transactions": "bei <strong>41,5 Mio.</strong> Transaktionen",
-        "segments": {
-          "dealer": {
-            "value": "34,8 Mrd. $",
-            "label": "Händlerumsätze"
-          },
-          "publicAuction": {
-            "value": "20,7 Mrd. $",
-            "label": "Öffentliche Auktionen"
-          },
-          "privateAuction": {
-            "value": "4,2 Mrd. $",
-            "label": "Privatverkäufe der Auktionshäuser"
-          }
-        },
-        "caption": "Reine Auktionsplattformen sehen etwa ein Drittel des Marktes. <strong>Aura Historia erfasst auch Händler, Fachgeschäfte und Marktplätze.</strong>",
-        "source": "Quelle: Art Basel & UBS Art Market Report 2026"
-      },
-      "sellers": {
-        "value": "94.618",
-        "label": "Unabhängige Anbieter · USA + Europa",
-        "caption": "13.362 Antiquitätengeschäfte in den USA und 81.256 Gebrauchtwaren- und Antiquitätenhändler in Europa – jeder mit eigener Website, Sprache und eigenem Vokabular.",
-        "source": "Quelle: IBISWorld US 2024 · IBISWorld Europe 2025"
-      }
-    },
-    "platform": {
-      "title": "Gemacht für Sammler, Einrichter und Händler",
-      "intro": "Ein Platz für Sammler, Dekorateure und Händler – für einen Markt, der zu groß, zu lokal und zu zersplittert ist, um ihn aus Gewohnheit zu verfolgen.",
-      "moreTools": "Weitere Werkzeuge · {{count}}",
-      "moreToolsLabel": "Weitere Werkzeuge der Plattform",
-      "agent": {
-        "kicker": "Detaillierte Suchanweisungen",
-        "title": "Sie beschreiben, was Sie suchen, und wir beobachten den Markt für Sie",
-        "body": "Ergänzen Sie einen Suchauftrag um Anweisungen für unseren KI-Agenten in Ihren eigenen Worten: Epoche, Form, Maßstab, Zustand, Verwendungszweck. Alle Angebote werden anhand ihres Textes und ihrer Fotos abgeglichen und wir benachrichtigen Sie über Treffer.",
-        "demoLabel": "Beispiel für detaillierte Suchanweisungen in einem Suchauftrag und seine zwei neuesten Treffer",
-        "review": "Ansehen",
-        "examples": {
-          "gustavian": {
-            "brief": "„Ein Paar gustavianischer Beistellstühle, grau gefasst, möglichst in originaler Oberfläche – unter 4.000 €, für ein nach Norden ausgerichtetes Esszimmer.“",
-            "chips": {
-              "region": "Schweden · um 1780–1810",
-              "form": "Sitzmöbel · Paar",
-              "budget": "≤ 4.000 €",
-              "languages": "SV · DA · DE · EN"
-            },
-            "watching": "Beobachtet · <strong>2 neue Treffer</strong> seit Montag"
-          },
-          "meissen": {
-            "brief": "„Ein Meissener Kaffeeservice für sechs Personen im Zwiebelmuster, mit Tassen und Untertassen – unter 3.000 €, für den täglichen Gebrauch.“",
-            "chips": {
-              "region": "Sachsen · 19. Jh.",
-              "form": "Porzellan · für sechs Personen",
-              "budget": "≤ 3.000 €",
-              "languages": "DE · EN · FR · NL"
-            },
-            "watching": "Beobachtet · <strong>4 neue Treffer</strong> diese Woche"
-          },
-          "artDeco": {
-            "brief": "„Eine Art-déco-Tischlampe aus Bronze, französisch oder belgisch, mit Glasschirm – bis 2.500 €, für eine Leseecke.“",
-            "chips": {
-              "region": "Frankreich · Belgien · 1920–1935",
-              "form": "Leuchten · Tischlampe",
-              "budget": "≤ 2.500 €",
-              "languages": "FR · NL · DE · EN"
-            },
-            "watching": "Beobachtet · <strong>1 neuer Treffer</strong> heute"
-          }
-        },
-        "pause": "Anhalten",
-        "play": "Abspielen",
-        "pauseLabel": "Demo anhalten",
-        "playLabel": "Demo abspielen"
-      },
-      "languages": {
-        "kicker": "Jede Sprache",
-        "title": "Angebote in anderen Sprachen in Ihrer eigenen Sprache finden",
-        "body": "Wir lesen internationale Titel und das Vokabular lokaler Händler, damit Sie nicht die Fachbegriffe jedes Landes lernen müssen.",
-        "demoLabel": "Eine Suchanfrage, die Meissener Porzellan in drei Sprachen findet",
-        "query": "Meissener Porzellanservice"
-      },
-      "alerts": {
-        "kicker": "Suchaufträge",
-        "title": "Benachrichtigungen, sobald ein Treffer auftaucht",
-        "body": "Beschreiben Sie einmal, was Sie suchen. Wir beobachten neu erfasste und aktualisierte Angebote und bringen die passenden Objekte in Ihren Blick.",
-        "demoLabel": "Ein aktiver Suchauftrag für Gemälde Alter Meister zwischen 5.000 € und 15.000 €",
-        "name": "Gemälde Alter Meister",
-        "tags": {
-          "price": "5.000–15.000 €",
-          "available": "Verfügbar",
-          "dealers": "Händler"
-        },
-        "matches": "3 neue Treffer diese Woche"
-      },
-      "watchlist": {
-        "kicker": "Private Merkliste",
-        "title": "Eine Merkliste für die Objekte, die Sie verfolgen",
-        "body": "Speichern Sie einzelne Objekte auf Ihrer Merkliste und kehren Sie zurück, wenn sich ein zweiter Blick lohnt. Wir benachrichtigen Sie über Änderungen zu Preis und Verfügbarkeit.",
-        "demoLabel": "Drei gemerkte Objekte mit aktuellen Änderungen: Preis gesenkt, wieder eingestellt und verkauft",
-        "items": {
-          "vanity": "Französische Frisierkommode, um 1800",
-          "sideboard": "Nussbaum-Anrichte",
-          "dressingTable": "Louis-XV-Frisiertisch"
-        },
-        "status": {
-          "priceDrop": "−12 %",
-          "relisted": "Wieder da",
-          "sold": "Verkauft"
-        }
-      },
-      "timeline": {
-        "kicker": "Objektverlauf",
-        "title": "Preis- und Statusverlauf eines Objekts",
-        "body": "Erfasst, versteigert, verkauft, entfernt, wieder eingestellt, neu bepreist – jedes Marktereignis bleibt nach der ersten Entdeckung sichtbar. Das hilft Ihnen besonders bei der Einschätzung eines Preises.",
-        "demoLabel": "Ein Angebotsverlauf: erfasst, bei einer Auktion angeboten und nicht verkauft, von einem Händler wieder eingestellt",
-        "events": {
-          "indexed": {
-            "label": "Erfasst",
-            "date": "Mär"
-          },
-          "auction": {
-            "label": "Bei Auktion angeboten · unverkauft",
-            "date": "Mai"
-          },
-          "relisted": {
-            "label": "Vom Händler wieder eingestellt",
-            "date": "Sep"
-          }
-        }
-      },
-      "marketWatch": {
-        "kicker": "Marktbeobachtung",
-        "title": "Wie sich Preise und Angebote am Markt entwickeln",
-        "body": "Neue Objekte, Preisbewegungen und Änderungen der Verfügbarkeit werden laufend verfolgt – damit relevante Angebote für Sie leichter zu erkennen sind.",
-        "demoLabel": "Preisverlauf: Der mittlere Angebotspreis sinkt über zwölf Monate leicht",
-        "measure": "Mittlerer Angebotspreis",
-        "period": "12 Mon."
-      }
-    },
     "coverage": {
       "title": "Wo Aura Historia heute sucht",
       "lead": "Wir indexieren das Online-Angebot von Kunst- und Antiquitäten-Händlern Land für Land und fügen laufend weitere Länder hinzu. Auktionshäuser und Marktplätze folgen bald. Sehen Sie nach, welche Händler aus Ihrem Land gelistet sind und schlagen Sie uns gern all jene vor, die Sie aktuell noch vermissen.",
@@ -1644,32 +1459,61 @@
       },
       "caption": "Jedes Land ist danach gefärbt, wie viele der dort geschätzt infrage kommenden Händler wir erfassen, auch solche, die gerade keine Objekte online haben.",
       "captionLink": "Zahlen und alle Länder im Überblick"
-    },
-    "dealers": {
-      "title": "Zeigen Sie Ihren Bestand dort, wo Sammler suchen",
-      "body": "Aura Historia ersetzt Ihren Shop nicht – wir schicken qualifizierte Käufer zu Ihnen. Werden Sie Partner, verbinden Sie Ihren Shop und Ihre Objekte erscheinen bei all denen, die bereits danach suchen.",
-      "apply": "Aufnahme beantragen",
-      "overview": "Partnerübersicht",
-      "newTab": "(öffnet in neuem Tab)",
-      "links": {
-        "shopify": {
-          "title": "Partner Connect für Shopify",
-          "description": "Angebote direkt aus Ihrem Shopify-Shop synchronisieren."
-        },
-        "wordpress": {
-          "title": "Partner Connect für WooCommerce®",
-          "description": "Angebote aus Ihrem WooCommerce-Shop auf WordPress synchronisieren."
-        },
-        "custom": {
-          "title": "Eigene Integration per REST API",
-          "description": "Für Auktionshäuser und größere Kataloge."
-        },
-        "dashboard": {
-          "title": "Partner-Dashboard",
-          "description": "Sehen Sie, wie Sammler Ihre Objekte finden und verfolgen."
-        }
-      }
     }
+  },
+  "pricing": {
+    "title": "Tarife und Preise",
+    "subtitle": "Starten Sie kostenlos und wechseln Sie, sobald Merkliste, Suchaufträge und Marktbeobachtung zu Ihrer regelmäßigen Recherche gehören.",
+    "mostPopular": "Am beliebtesten",
+    "free": {
+      "name": "Kostenlos",
+      "description": "Für erste Recherchen, spontane Funde und eine kleine private Auswahl.",
+      "features": {
+        "search": "Unbegrenzte Suche über alle indexierten Anbieter",
+        "watchlistItems": "50 Objekte in der privaten Merkliste",
+        "searchAlerts": "3 aktive Suchaufträge",
+        "alertCriteria": "Suchaufträge nach Suchbegriff, Verfügbarkeit und Preisspanne",
+        "matching": "Treffer werden mit Titel und Beschreibung des Angebots abgeglichen"
+      }
+    },
+    "pro": {
+      "name": "Pro",
+      "description": "Für Sammler, die ernsthafte Kandidaten über Anbieter und Zeit hinweg verfolgen.",
+      "features": {
+        "search": "Unbegrenzte Suche über alle indexierten Anbieter",
+        "watchlistItems": "200 Objekte in der privaten Merkliste",
+        "searchAlerts": "7 aktive Suchaufträge",
+        "alertCriteria": "Suchaufträge auch nach Anbieter, Auktion, Datum, Standort und Versand",
+        "matching": "Treffer werden zusätzlich mit den Fotos des Angebots abgeglichen"
+      }
+    },
+    "ultimate": {
+      "name": "Ultimate",
+      "description": "Für anspruchsvolle Sammler, die viele Suchaufträge verfolgen und genau beschreiben, wonach sie suchen.",
+      "features": {
+        "search": "Unbegrenzte Suche über alle indexierten Anbieter",
+        "watchlistItems": "Unbegrenzte Merkliste",
+        "searchAlerts": "20 aktive Suchaufträge",
+        "alertCriteria": "Suchaufträge auch nach Anbieter, Auktion, Datum, Standort und Versand",
+        "matching": "Treffer werden zusätzlich mit den Fotos des Angebots abgeglichen",
+        "searchInstructions": "Detaillierte Suchanweisungen für den Abgleich per KI-Agent"
+      }
+    },
+    "alertTiming": "Suchaufträge werden einmal täglich geprüft. Beobachtete Objekte werden aktualisiert, sobald sich etwas ändert.",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich",
+    "yearlySavings": "2 Monate sparen",
+    "billingNoteMonthly": "pro Monat inkl. MwSt.",
+    "billingNoteYearly": "pro Monat, jährlich abgerechnet, inkl. MwSt.",
+    "getStartedFree": "Kostenlos starten",
+    "subscribe": "Abonnieren",
+    "currentPlan": "Aktuelles Abo",
+    "upgrade": "Upgrade",
+    "switchPlan": "Abo wechseln",
+    "alwaysFree": "Dauerhaft kostenlos",
+    "billingInterval": "Abrechnungszeitraum",
+    "regularPrice": "Regulärer Monatspreis:",
+    "accountLink": "Ihren Tarif finden Sie auch in Ihrem Konto. <account>Zum Abonnement</account>"
   },
   "newsletter": {
     "purpose": "Ich möchte E-Mails von Aura Historia mit Newslettern, personalisierten Produktempfehlungen sowie Informationen zu Funktionen und Tarifen von Aura Historia erhalten. Ich kann mich jederzeit abmelden.",

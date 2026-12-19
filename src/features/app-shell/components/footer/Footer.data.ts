@@ -16,6 +16,7 @@ export type FooterRoute =
     | "/$lng/press"
     | "/$lng/careers"
     | "/$lng/ai-agents"
+    | "/$lng/pricing"
     | "/$lng/imprint"
     | "/$lng/privacy"
     | "/$lng/terms-and-conditions"
@@ -64,11 +65,6 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
                 translationKey: "footer.landingPageLinks.recentlyAdded",
             },
             {
-                kind: "landing",
-                translationKey: "footer.landingPageLinks.discover",
-                fragment: LANDING_PAGE_FRAGMENTS.platform,
-            },
-            {
                 kind: "route",
                 translationKey: "footer.providerDirectory",
                 to: "/$lng/providers",
@@ -80,9 +76,9 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
                 fragment: LANDING_PAGE_FRAGMENTS.howItWorks,
             },
             {
-                kind: "landing",
+                kind: "route",
                 translationKey: "footer.landingPageLinks.pricing",
-                fragment: LANDING_PAGE_FRAGMENTS.pricing,
+                to: "/$lng/pricing",
             },
             {
                 kind: "landing",

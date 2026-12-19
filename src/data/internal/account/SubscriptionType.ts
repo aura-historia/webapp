@@ -5,9 +5,9 @@ export const SUBSCRIPTION_TYPES = ["free", "pro", "ultimate"] as const;
 export type SubscriptionType = (typeof SUBSCRIPTION_TYPES)[number];
 
 export const SUBSCRIPTION_TYPE_TRANSLATION_KEYS: Record<SubscriptionType, string> = {
-    free: "landingPage.pricing.free.name",
-    pro: "landingPage.pricing.pro.name",
-    ultimate: "landingPage.pricing.ultimate.name",
+    free: "pricing.free.name",
+    pro: "pricing.pro.name",
+    ultimate: "pricing.ultimate.name",
 };
 
 /** Maximum number of active search filters per plan, as enforced by the backend. */

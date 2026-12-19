@@ -108,7 +108,10 @@ describe.each([
         expect(heading).toHaveAttribute("aria-expanded", "false");
         // The lock is a button whose popover holds the upgrade link, so keyboards reach it.
         await user.click(screen.getByRole("button", { name: "Nur für Pro & Ultimate" }));
-        expect(await screen.findByRole("link", { name: "Jetzt upgraden" })).toBeInTheDocument();
+        expect(await screen.findByRole("link", { name: "Jetzt upgraden" })).toHaveAttribute(
+            "href",
+            "/de/pricing",
+        );
         await user.keyboard("{Escape}");
 
         await user.click(heading);

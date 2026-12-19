@@ -18,12 +18,18 @@ export function useStripeBilling() {
     const { lng } = useParams({ from: "/$lng" });
     const { getErrorMessage } = useApiError();
     const [isLoading, setIsLoading] = useState(false);
+    // Which control started the billing session being created, so only that one shows progress.
+    const [pendingSource, setPendingSource] = useState<string | null>(null);
 
     const redirectToBillingUrl = async (url: string) => {
         await navigate({ href: url });
     };
 
-    const handleSubscribe = async (plan: BillingPlan, cycle: BillingCycle) => {
+    /**
+     * Opens the billing session for a plan and cycle. `source` names the control that asked for
+     * it; while the session is created it is returned as `pendingSource`.
+     */
+    const handleSubscribe = async (plan: BillingPlan, cycle: BillingCycle, source?: string) => {
         if (!isAuthenticated) {
             const billingSearch = new URLSearchParams({ plan, cycle });
             await navigate({
@@ -36,6 +42,7 @@ export function useStripeBilling() {
         }
 
         setIsLoading(true);
+        setPendingSource(source ?? null);
 
         try {
             const billingResponse = await postBillingManage({
@@ -53,8 +60,9 @@ export function useStripeBilling() {
             toast.error(getErrorMessage(mapToInternalApiError(billingResponse.error)));
         } finally {
             setIsLoading(false);
+            setPendingSource(null);
         }
     };
 
-    return { handleSubscribe, isLoading };
+    return { handleSubscribe, isLoading, pendingSource };
 }

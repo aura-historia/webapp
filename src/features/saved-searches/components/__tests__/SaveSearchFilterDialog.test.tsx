@@ -165,6 +165,10 @@ describe("SaveSearchFilterDialog", () => {
 
             expect(mockCreateMutate).not.toHaveBeenCalled();
             expect(screen.getByText("Standort")).toBeInTheDocument();
+            expect(screen.getByRole("link", { name: "Jetzt upgraden" })).toHaveAttribute(
+                "href",
+                "/de/pricing",
+            );
 
             await user.click(screen.getByRole("button", { name: "Ohne diese Filter speichern" }));
             const [data] = mockCreateMutate.mock.calls[0];

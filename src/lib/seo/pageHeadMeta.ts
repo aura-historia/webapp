@@ -18,6 +18,7 @@ export type PageMetaKey =
     | "home"
     | "about"
     | "aiAgents"
+    | "pricing"
     | "press"
     | "careers"
     | "search"
@@ -63,6 +64,10 @@ const PAGE_META_KEYS: Record<PageMetaKey, { title: string; description?: string 
     aiAgents: {
         title: "meta.aiAgents.title",
         description: "meta.aiAgents.description",
+    },
+    pricing: {
+        title: "meta.pricing.title",
+        description: "meta.pricing.description",
     },
     press: {
         title: "meta.press.title",

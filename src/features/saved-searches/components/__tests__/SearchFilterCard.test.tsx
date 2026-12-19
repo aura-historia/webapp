@@ -261,7 +261,7 @@ describe("SearchFilterRestingRow", () => {
             await renderRow({ filter: locked });
             expect(screen.getByRole("link", { name: "Upgraden zum Fortsetzen" })).toHaveAttribute(
                 "href",
-                "/de#pricing",
+                "/de/pricing",
             );
             expect(screen.queryByRole("button", { name: "Fortsetzen" })).not.toBeInTheDocument();
         });

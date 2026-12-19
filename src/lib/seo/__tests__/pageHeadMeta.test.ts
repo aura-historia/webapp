@@ -36,6 +36,17 @@ describe("pageHeadMeta", () => {
                 });
             });
 
+            it("should generate basic meta tags for the pricing page", () => {
+                const result = generatePageHeadMeta({ language: "de", pageKey: "pricing" });
+
+                expect(result.meta).toContainEqual({ title: "Tarife und Preise | Aura Historia" });
+                expect(result.meta).toContainEqual({
+                    name: "description",
+                    content:
+                        "Vergleichen Sie die Tarife Kostenlos, Pro und Ultimate von Aura Historia: Größe der Merkliste, Suchaufträge und wie Treffer gefunden werden, monatlich oder jährlich abgerechnet.",
+                });
+            });
+
             it("should generate basic meta tags for login page", () => {
                 const result = generatePageHeadMeta({ language: "de", pageKey: "login" });
 

@@ -21,6 +21,7 @@ import { Route as LngImprintRouteImport } from './routes/$lng.imprint'
 import { Route as LngLoginRouteImport } from './routes/$lng.login'
 import { Route as LngPartnerProgramRouteImport } from './routes/$lng.partner-program'
 import { Route as LngPressRouteImport } from './routes/$lng.press'
+import { Route as LngPricingRouteImport } from './routes/$lng.pricing'
 import { Route as LngPrivacyRouteImport } from './routes/$lng.privacy'
 import { Route as LngSearchRouteImport } from './routes/$lng.search'
 import { Route as LngTermsAndConditionsRouteImport } from './routes/$lng.terms-and-conditions'
@@ -148,6 +149,11 @@ const LngPartnerProgramRoute = LngPartnerProgramRouteImport.update({
 const LngPressRoute = LngPressRouteImport.update({
   id: '/press',
   path: '/press',
+  getParentRoute: () => LngRoute,
+} as any)
+const LngPricingRoute = LngPricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => LngRoute,
 } as any)
 const LngPrivacyRoute = LngPrivacyRouteImport.update({
@@ -545,6 +551,7 @@ export interface FileRoutesByFullPath {
   '/$lng/login': typeof LngLoginRoute
   '/$lng/partner-program': typeof LngPartnerProgramRouteWithChildren
   '/$lng/press': typeof LngPressRoute
+  '/$lng/pricing': typeof LngPricingRoute
   '/$lng/privacy': typeof LngPrivacyRoute
   '/$lng/search': typeof LngSearchRoute
   '/$lng/terms-and-conditions': typeof LngTermsAndConditionsRoute
@@ -625,6 +632,7 @@ export interface FileRoutesByTo {
   '/$lng/imprint': typeof LngImprintRoute
   '/$lng/login': typeof LngLoginRoute
   '/$lng/press': typeof LngPressRoute
+  '/$lng/pricing': typeof LngPricingRoute
   '/$lng/privacy': typeof LngPrivacyRoute
   '/$lng/search': typeof LngSearchRoute
   '/$lng/terms-and-conditions': typeof LngTermsAndConditionsRoute
@@ -706,6 +714,7 @@ export interface FileRoutesById {
   '/$lng/login': typeof LngLoginRoute
   '/$lng/partner-program': typeof LngPartnerProgramRouteWithChildren
   '/$lng/press': typeof LngPressRoute
+  '/$lng/pricing': typeof LngPricingRoute
   '/$lng/privacy': typeof LngPrivacyRoute
   '/$lng/search': typeof LngSearchRoute
   '/$lng/terms-and-conditions': typeof LngTermsAndConditionsRoute
@@ -790,6 +799,7 @@ export interface FileRouteTypes {
     | '/$lng/login'
     | '/$lng/partner-program'
     | '/$lng/press'
+    | '/$lng/pricing'
     | '/$lng/privacy'
     | '/$lng/search'
     | '/$lng/terms-and-conditions'
@@ -870,6 +880,7 @@ export interface FileRouteTypes {
     | '/$lng/imprint'
     | '/$lng/login'
     | '/$lng/press'
+    | '/$lng/pricing'
     | '/$lng/privacy'
     | '/$lng/search'
     | '/$lng/terms-and-conditions'
@@ -950,6 +961,7 @@ export interface FileRouteTypes {
     | '/$lng/login'
     | '/$lng/partner-program'
     | '/$lng/press'
+    | '/$lng/pricing'
     | '/$lng/privacy'
     | '/$lng/search'
     | '/$lng/terms-and-conditions'
@@ -1117,6 +1129,13 @@ declare module '@tanstack/react-router' {
       path: '/press'
       fullPath: '/$lng/press'
       preLoaderRoute: typeof LngPressRouteImport
+      parentRoute: typeof LngRoute
+    }
+    '/$lng/pricing': {
+      id: '/$lng/pricing'
+      path: '/pricing'
+      fullPath: '/$lng/pricing'
+      preLoaderRoute: typeof LngPricingRouteImport
       parentRoute: typeof LngRoute
     }
     '/$lng/privacy': {
@@ -1754,6 +1773,7 @@ interface LngRouteChildren {
   LngLoginRoute: typeof LngLoginRoute
   LngPartnerProgramRoute: typeof LngPartnerProgramRouteWithChildren
   LngPressRoute: typeof LngPressRoute
+  LngPricingRoute: typeof LngPricingRoute
   LngPrivacyRoute: typeof LngPrivacyRoute
   LngSearchRoute: typeof LngSearchRoute
   LngTermsAndConditionsRoute: typeof LngTermsAndConditionsRoute
@@ -1788,6 +1808,7 @@ const LngRouteChildren: LngRouteChildren = {
   LngLoginRoute: LngLoginRoute,
   LngPartnerProgramRoute: LngPartnerProgramRouteWithChildren,
   LngPressRoute: LngPressRoute,
+  LngPricingRoute: LngPricingRoute,
   LngPrivacyRoute: LngPrivacyRoute,
   LngSearchRoute: LngSearchRoute,
   LngTermsAndConditionsRoute: LngTermsAndConditionsRoute,

@@ -845,6 +845,11 @@ describe("CreateSearchFilterWizard", () => {
                     "true",
                 );
                 expect(screen.getByText("Nur für Pro & Ultimate")).toBeInTheDocument();
+                const upgradeLinks = screen.getAllByRole("link", { name: "Jetzt upgraden" });
+                expect(upgradeLinks.length).toBeGreaterThan(0);
+                for (const link of upgradeLinks) {
+                    expect(link).toHaveAttribute("href", "/de/pricing");
+                }
                 const steps = screen.getAllByRole("listitem");
                 expect(steps[2]).toHaveTextContent("Pro & Ultimate");
             });
