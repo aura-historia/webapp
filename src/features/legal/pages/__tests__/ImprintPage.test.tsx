@@ -39,7 +39,7 @@ describe("ImprintPage", () => {
     });
 
     it("renders the owner name", () => {
-        const elements = screen.queryAllByText(/Julian Bruder Einzelunternehmen/);
+        const elements = screen.queryAllByText(/Julian Bruder \(Einzelunternehmer\)/);
         expect(elements.length).toBeGreaterThan(0);
     });
 
@@ -73,11 +73,13 @@ describe("ImprintPage", () => {
     });
 
     it("renders legal section headings", () => {
-        expect(
-            screen.getByRole("heading", { name: "Hinweise zu Inhalten und Haftung" }),
-        ).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Hinweise zu Inhalten" })).toBeInTheDocument();
         expect(screen.getByRole("heading", { name: "Urheberrecht" })).toBeInTheDocument();
-        expect(screen.getByRole("heading", { name: "Anwendbares Recht" })).toBeInTheDocument();
+        expect(
+            screen.getByRole("heading", {
+                name: "Meldung von Rechtsverletzungen und Kontaktstellen",
+            }),
+        ).toBeInTheDocument();
     });
 
     it("links each section from the contents list", () => {
@@ -179,7 +181,7 @@ describe("Imprint Page Logic", () => {
             expect(germanContent).toContain(
                 "Öffentliche Quellen, historische Inhalte und sensible Darstellungen",
             );
-            expect(germanContent).toContain("Hinweise zu Inhalten und Haftung");
+            expect(germanContent).toContain("## Hinweise zu Inhalten\n");
         });
 
         it("should contain expected sections in English content", () => {
@@ -189,13 +191,13 @@ describe("Imprint Page Logic", () => {
             expect(englishContent).toContain(
                 "Public Sources, Historical Content, and Sensitive Depictions",
             );
-            expect(englishContent).toContain("Content Notice and Liability");
+            expect(englishContent).toContain("## Content Notice\n");
         });
 
         it.each([
             ["contact email", "contact@aura-historia.com"],
             ["service name", "Aura Historia"],
-            ["owner name", "Julian Bruder Einzelunternehmen"],
+            ["owner name", "Julian Bruder"],
             ["personal email", "julian.bruder@aura-historia.com"],
             ["VAT ID", "DE463899077"],
             ["Stripe wording", "Stripe"],

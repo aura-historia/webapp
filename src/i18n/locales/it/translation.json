@@ -35,7 +35,7 @@
     },
     "search": {
       "title": "Cerca arte e antiquariato | Aura Historia",
-      "description": "Cerca e scopri arte e oggetti d'antiquariato unici da commercianti affidabili su Aura Historia."
+      "description": "Cerca e scopri arte e oggetti d'antiquariato unici da commercianti su Aura Historia."
     },
     "login": {
       "title": "Accedi | Aura Historia",
@@ -497,7 +497,7 @@
       "deleteButton": "Elimina account",
       "warningText": "Sei sicuro di voler eliminare il tuo account?",
       "warningTitle": "Vuoi eliminare definitivamente il tuo account?",
-      "warningSubtitle": "Questa azione non può essere annullata. Il tuo account non potrà essere ripristinato e tutti i dati salvati andranno persi definitivamente.",
+      "warningSubtitle": "Questa azione non può essere annullata. Il tuo account non potrà essere ripristinato; le tue ricerche salvate, la tua lista dei preferiti e le tue impostazioni andranno perse definitivamente. I dati che siamo tenuti a conservare per legge, ad esempio i dati di fatturazione, restano memorizzati per la durata prescritta.",
       "cancelButton": "Annulla",
       "confirmButton": "Sì, elimina account",
       "successMessage": "Account eliminato con successo!",
@@ -1389,7 +1389,7 @@
         },
         "dealers": {
           "question": "Quali fonti sono incluse?",
-          "answer": "Includiamo commercianti affidabili, negozi specializzati, case d’asta e marketplace, comprese fonti più piccole spesso meno visibili sulle piattaforme orientate alle aste. La copertura viene ampliata continuamente."
+          "answer": "Includiamo commercianti, negozi specializzati, case d’asta e marketplace, comprese fonti più piccole spesso meno visibili sulle piattaforme orientate alle aste. La copertura viene ampliata continuamente."
         },
         "dealerRequest": {
           "question": "Posso suggerire un commerciante o una fonte?",
@@ -1735,7 +1735,7 @@
     },
     "motivation": {
       "title": "Cosa ottengono i partner",
-      "subtitle": "I partner sono evidenziati come particolarmente affidabili. Questo aiuta i tuoi potenziali nuovi clienti a fidarsi di te.",
+      "subtitle": "I partner sono contrassegnati come partner di Aura Historia nei loro annunci e nella loro pagina fornitore. Così gli interessati riconoscono che la tua attività soddisfa i nostri criteri di ammissione pubblicati.",
       "items": {
         "audience": {
           "title": "Community globale di collezionisti",
@@ -1968,7 +1968,7 @@
     },
     "finalCta": {
       "title": "Candidati per diventare partner",
-      "subtitle": "Raccontaci della tua attività. Un membro del nostro team valuta ogni candidatura e ti comunica la decisione. Gratuito, senza contratto, e puoi uscire in qualsiasi momento.",
+      "subtitle": "Raccontaci della tua attività. Un membro del nostro team valuta ogni candidatura e ti comunica la decisione. Gratuito, e puoi uscire in qualsiasi momento.",
       "primary": "Richiedi l’ammissione",
       "secondary": "Scrivi al team partner",
       "criteriaLink": "Prima consulta i cinque criteri"
@@ -7407,7 +7407,7 @@
         },
         "decision": {
           "title": "Decisione",
-          "text": "Ti comunichiamo via e-mail la nostra decisione e i suoi motivi."
+          "text": "Ti comunichiamo via e-mail la nostra decisione e i suoi motivi. Se non sei d’accordo, puoi scriverci; resta ferma la possibilità di adire le vie legali."
         }
       },
       "fallback": "Non puoi usare il modulo? Scrivi a <email>{{email}}</email>."

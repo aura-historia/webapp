@@ -452,7 +452,8 @@ admin workflows in [admin workflows](admin-workflows.md).
     `rel` for affiliate links (listing detail and result cards, provider cards and the provider
     page). The JSON-LD `Offer` falls back to the view link only when it is not an affiliate link,
     else to the raw `url`. No visible affiliate marker yet: it needs a design (see
-    [design guidelines](design-guidelines.md)). The notification center never used `viewUrl`.
+    [design guidelines](design-guidelines.md)) and is tracked in #1560; terms § 9 and privacy § 14
+    disclose the commission in the meantime. The notification center never used `viewUrl`.
     Release with or after backend#2933: the mapper tolerates a response without `viewLink` and
     falls back to `url`, so an older backend loses only the referral tagging on outbound links.
   - **Notification payloads carry `listingSourcePartner`**

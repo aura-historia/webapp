@@ -42,7 +42,7 @@ describe("TermsPage", () => {
     });
 
     it("renders the provider legal form", () => {
-        const matches = screen.getAllByText(/Julian Bruder Einzelunternehmen/);
+        const matches = screen.getAllByText(/Julian Bruder/);
         expect(matches.length).toBeGreaterThanOrEqual(1);
     });
 
@@ -107,7 +107,7 @@ describe("Terms Page Logic", () => {
 
     it("contains the provider legal form in all locales", () => {
         for (const content of Object.values(TERMS_LOCALE_MAP)) {
-            expect(content).toContain("Julian Bruder Einzelunternehmen");
+            expect(content).toContain("Julian Bruder");
         }
     });
 });

@@ -35,7 +35,7 @@
     },
     "search": {
       "title": "Kunst und Antiquitäten suchen | Aura Historia",
-      "description": "Suchen und entdecken Sie einzigartige Kunst und Antiquitäten von vertrauenswürdigen Händlern auf Aura Historia."
+      "description": "Suchen und entdecken Sie einzigartige Kunst und Antiquitäten von Händlern auf Aura Historia."
     },
     "login": {
       "title": "Anmelden | Aura Historia",
@@ -497,7 +497,7 @@
       "deleteButton": "Account löschen",
       "warningText": "Sind Sie sicher, dass Sie Ihren Account löschen möchten?",
       "warningTitle": "Möchten Sie Ihren Account dauerhaft löschen?",
-      "warningSubtitle": "Diese Aktion kann nicht rückgängig gemacht werden. Ihr Account kann nicht wiederhergestellt werden und alle gespeicherten Daten gehen dauerhaft verloren.",
+      "warningSubtitle": "Diese Aktion kann nicht rückgängig gemacht werden. Ihr Account kann nicht wiederhergestellt werden; Ihre gespeicherten Suchen, Ihre Merkliste und Ihre Einstellungen gehen dauerhaft verloren. Daten, die wir gesetzlich aufbewahren müssen, etwa Rechnungsdaten, bleiben für die vorgeschriebene Dauer gespeichert.",
       "cancelButton": "Abbrechen",
       "confirmButton": "Ja, Account löschen",
       "successMessage": "Account wurde erfolgreich gelöscht!",
@@ -1389,7 +1389,7 @@
         },
         "dealers": {
           "question": "Welche Quellen fließen ein?",
-          "answer": "Wir berücksichtigen vertrauenswürdige Händler, spezialisierte Shops, Auktionshäuser und Marktplätze – einschließlich kleinerer Quellen, die auf auktionszentrierten Plattformen oft weniger sichtbar sind. Die Abdeckung wird fortlaufend erweitert."
+          "answer": "Wir berücksichtigen Händler, spezialisierte Shops, Auktionshäuser und Marktplätze – einschließlich kleinerer Quellen, die auf auktionszentrierten Plattformen oft weniger sichtbar sind. Die Abdeckung wird fortlaufend erweitert."
         },
         "dealerRequest": {
           "question": "Kann ich einen Händler oder eine Quelle vorschlagen?",
@@ -1735,7 +1735,7 @@
     },
     "motivation": {
       "title": "Was Partner gewinnen",
-      "subtitle": "Partner sind als besonders vertrauenswürdig hervorgehoben. Das hilft beim Vertrauensaufbau Ihrer potentiellen neuen Kunden.",
+      "subtitle": "Partner sind bei ihren Angeboten und auf ihrer Anbieterseite als Partner von Aura Historia gekennzeichnet. So erkennen Interessenten, dass Ihr Unternehmen unsere veröffentlichten Aufnahmekriterien erfüllt.",
       "items": {
         "audience": {
           "title": "Globale Sammler-Community",
@@ -2120,7 +2120,7 @@
     },
     "finalCta": {
       "title": "Bewerben Sie sich als Partner",
-      "subtitle": "Erzählen Sie uns von Ihrem Unternehmen. Ein Mitglied unseres Teams prüft jede Bewerbung und teilt Ihnen unsere Entscheidung mit. Kostenlos, ohne Vertrag und jederzeit beendbar.",
+      "subtitle": "Erzählen Sie uns von Ihrem Unternehmen. Ein Mitglied unseres Teams prüft jede Bewerbung und teilt Ihnen unsere Entscheidung mit. Kostenlos und jederzeit beendbar.",
       "primary": "Aufnahme beantragen",
       "secondary": "E-Mail an Partner-Team",
       "criteriaLink": "Vorher die fünf Kriterien prüfen"
@@ -7407,7 +7407,7 @@
         },
         "decision": {
           "title": "Entscheidung",
-          "text": "Unsere Entscheidung und ihre Gründe teilen wir Ihnen per E-Mail mit."
+          "text": "Unsere Entscheidung und ihre Gründe teilen wir Ihnen per E-Mail mit. Sind Sie damit nicht einverstanden, können Sie uns schreiben; der Rechtsweg bleibt Ihnen offen."
         }
       },
       "fallback": "Sie können das Formular nicht nutzen? Schreiben Sie an <email>{{email}}</email>."

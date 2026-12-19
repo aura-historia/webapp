@@ -6,8 +6,8 @@ Diese Datenschutzhinweise informieren Sie gemäß Art. 13 und 14 der Datenschutz
 
 Verantwortlicher im Sinne von Art. 4 Nr. 7 DSGVO ist:
 
-**Julian Bruder Einzelunternehmen**  
-(Betriebsbezeichnung: Aura Historia)  
+**Julian Bruder**  
+(Einzelunternehmer; Betriebsbezeichnung: Aura Historia)  
 Hardenbergstraße 80  
 04275 Leipzig  
 Deutschland
@@ -38,6 +38,8 @@ Je nach Nutzung können insbesondere folgende Kategorien betroffen sein:
 - Daten aus öffentlich zugänglichen Quellen einschließlich historischer oder antiquarischer Inhalte
 - Bewerbungsdaten, wenn Sie sich bei Aura Historia bewerben
 
+**Pflicht zur Bereitstellung:** Sie sind weder gesetzlich noch vertraglich verpflichtet, uns personenbezogene Daten bereitzustellen. Für ein Nutzerkonto benötigen wir jedoch Ihre E-Mail-Adresse und für kostenpflichtige Leistungen die für Abrechnung und Zahlung erforderlichen Angaben; ohne sie können wir den jeweiligen Vertrag nicht schließen oder erfüllen. Kennzeichnet ein Formular weitere Angaben als erforderlich, etwa bei einer Partnerbewerbung oder einer Meldung, können wir das jeweilige Anliegen ohne sie nicht bearbeiten. Alle übrigen Angaben sind freiwillig. Für Bewerbungen gilt Abschnitt 9.
+
 ---
 
 ## 3. Zugriff auf Website und technische Bereitstellung
@@ -56,6 +58,8 @@ Die Verarbeitung erfolgt zu folgenden Zwecken:
 - Auslieferung von Inhalten
 - IT-Sicherheit, Missbrauchs- und Angriffserkennung
 - Fehleranalyse, Stabilität und Performance
+
+**Zeitzone:** Unser Auslieferungsdienst Cloudflare leitet aus Ihrer IP-Adresse eine ungefähre Zeitzone ab. Wir verwenden sie nur, um Datums- und Zeitangaben für Sie passend anzuzeigen, und speichern sie nicht.
 
 **Bilder von Anbietern:** Abbildungen von Angeboten liefern wir in der Regel nicht über unsere eigenen Server aus. Ihr Browser ruft sie beim Anzeigen direkt vom Server des jeweiligen Händlers, Auktionshauses oder anderen Anbieters ab. Dabei erhält dieser Anbieter technisch bedingt Ihre IP-Adresse, Browser- bzw. User-Agent-Informationen sowie die Adresse unserer Website, nicht jedoch die aufgerufene Unterseite oder Ihre Suchanfrage. Anbieter können ihren Sitz auch außerhalb der Europäischen Union oder des Europäischen Wirtschaftsraums haben. Auf die Verarbeitung durch den Anbieter haben wir keinen Einfluss; sie richtet sich nach dessen eigenen Datenschutzhinweisen.
 
@@ -76,7 +80,7 @@ Wenn Sie ein Nutzerkonto anlegen oder verwenden, verarbeiten wir insbesondere:
 - Kontoeinstellungen
 - Rollen-, Berechtigungs- und Abonnementstatus
 
-Sie können sich auch mit Google oder Facebook (Meta) anmelden. In diesem Fall erhalten wir vom gewählten Anbieter die Kontoinformationen, die erforderlich sind, um Sie anzumelden und Ihr Aura-Historia-Konto zu erstellen oder zuzuordnen. Dazu können – abhängig vom Anbieter und Ihren dortigen Einstellungen – Ihre E-Mail-Adresse, Ihr Name und eine Kennung Ihres Kontos beim Anbieter gehören. Wir nutzen diese Angaben für die Anmeldung und Kontoverwaltung. Google und Meta verarbeiten Daten außerdem nach ihren eigenen Datenschutzbestimmungen. Diese Anmeldedienste sind von Google Analytics, Google Maps und Facebook-Links zum Teilen von Inhalten getrennt.
+Sie können sich auch mit Google oder Facebook (Meta) anmelden. In diesem Fall erhalten wir vom gewählten Anbieter die Kontoinformationen, die erforderlich sind, um Sie anzumelden und Ihr Aura-Historia-Konto zu erstellen oder zuzuordnen. Dazu können – abhängig vom Anbieter und Ihren dortigen Einstellungen – Ihre E-Mail-Adresse, Ihr Name und eine Kennung Ihres Kontos beim Anbieter gehören. Wir nutzen diese Angaben für die Anmeldung und Kontoverwaltung. Google und Meta verarbeiten Daten außerdem nach ihren eigenen Datenschutzbestimmungen. Diese Anmeldedienste sind von Google Analytics, Google Maps und den Links zum Teilen von Inhalten getrennt.
 
 Weitere Informationen finden Sie in der [Datenschutzerklärung von Google](https://policies.google.com/privacy) und der [Datenschutzrichtlinie von Meta](https://www.facebook.com/privacy/policy/).
 
@@ -116,6 +120,8 @@ Soweit Partner-, Shop- oder Administrationsfunktionen genutzt werden, können zu
 **KI-Assistenten und andere verbundene Anwendungen:** Wenn Sie einen KI-Assistenten oder eine andere Anwendung mit Ihrem Konto verbinden, bittet diese auf unserer Autorisierungsseite um Ihre Zustimmung. Die Seite zeigt den Namen der Anwendung, die Website, über die sie sich ausweist, und die Adresse, an die sie zurückleitet; Sie können die Anfrage ablehnen. Nach Ihrer Zustimmung kann die Anwendung auf die dort angezeigten Daten und Funktionen zugreifen, zum Beispiel auf Ihr Profil und Ihre Adressen, gespeicherte Suchen, Ihre Merkliste und Ihre Benachrichtigungen. Für jede Verbindung speichern wir die Adresse des öffentlichen Client-Dokuments der Anwendung, den Namen, den die Anwendung selbst angibt, die von Ihnen erteilten Berechtigungen sowie den Zeitpunkt der Einrichtung und der letzten Nutzung. Zugriffs- und Aktualisierungstoken speichern wir ausschließlich als Hashwerte. Um eine Anwendung zu prüfen, rufen wir ihr öffentliches Client-Dokument von der Website der Anwendung ab; dabei übermitteln wir keine Daten über Sie und speichern das Dokument höchstens eine Stunde zwischen. Die Autorisierungsseite kann das Logo der Anwendung von der Adresse laden, die ihr Client-Dokument nennt; das kann die Website der Anwendung oder der Server eines Dienstleisters sein, etwa eines Content-Delivery-Netzwerks. Dabei wird Ihre IP-Adresse an den Server übermittelt, der das Logo ausliefert. Anfragen der Anwendung verarbeiten wir wie andere Anfragen an unseren Dienst. Unsere Protokolle erfassen den Host der Anwendung und Sicherheitsereignisse, etwa die erneute Verwendung eines Aktualisierungstokens, niemals jedoch Tokenwerte oder Inhalte von Ergebnissen. Der Anbieter der Anwendung verarbeitet die Ergebnisse, die er erhält, nach seiner eigenen Datenschutzerklärung. Sie können eine Anwendung jederzeit in Ihrem Konto unter „Zugriffstoken“, „Verbundene Apps“ trennen; damit endet ihr gesamter Zugriff sofort. Das Trennen löscht keine Daten, die die Anwendung bereits erhalten hat; wenden Sie sich dazu an deren Anbieter. Die Angaben zum Client-Dokument, zum Logo und zu den gespeicherten Verbindungsdaten betreffen KI-Assistenten, die sich über ein öffentliches Client-Dokument ausweisen. Andere Anwendungen, etwa von uns registrierte Shop-Integrationen, zeigen die angefragten Berechtigungen ebenfalls auf der Autorisierungsseite und lassen sich an derselben Stelle trennen.
 
 **Shopify-Verbindung:** Wenn Sie den Aura Historia-Vertriebskanal in Shopify installieren und Ihr Aura Historia-Konto verbinden, verarbeiten wir die Shop-Domain, Produktdaten, Shop-Sprache und Währung sowie Versandprofile, Zielgebiete, angebotene Versandarten, Bedingungen, Preise und Produkt-/Variantenzuordnungen, um Ihre Angebote und unterstützte Versandangaben auf Aura Historia bereitzustellen. Shopify-Sitzungen und Zugangsdaten sowie begrenzte Importfortschritte werden bei Cloudflare gespeichert. Diese Integration fordert keine Kundendaten an; genaue Fulfillment-Adressen werden nicht importiert. Sie können die Verbindung im Shopify-Kanal trennen oder die App deinstallieren. Dadurch werden weitere Versandimporte gestoppt und die Entfernung eigener importierter Versandangaben sowie der Widerruf der Aura Historia-Zugriffsberechtigung angestoßen; manuelle Partneränderungen bleiben erhalten. Für ausstehende Bereinigungen können die hierfür erforderlichen Aura Historia-Zugangsdaten und begrenzte Auftragsdaten bis zu sieben Tage getrennt vorgehalten werden. Eine Trennung bestätigt nicht automatisch die Löschung bereits übermittelter Angebote oder aller importierten Angaben; bei nicht bestätigter Bereinigung wenden Sie sich bitte an unseren Support.
+
+**WooCommerce-Verbindung:** Wenn Sie Ihren WooCommerce-Shop mit Ihrem Aura Historia-Konto verbinden, bitten wir Sie auf einer Zustimmungsseite um Ihre Freigabe. Für diesen Vorgang speichern wir bei Cloudflare die Kennung Ihres Kontos, den betroffenen Shop, die Rückleitungsadresse Ihres Shops, die angefragten Berechtigungen und kurzzeitig die für Ihren Shop ausgestellte Zugriffsberechtigung. Ein Vorgang läuft nach höchstens 15 Minuten ab; für den Widerruf einer nicht abgeholten Zugriffsberechtigung können die Angaben bis zu eine weitere Stunde vorgehalten werden. Währenddessen setzen wir ein technisch erforderliches Cookie, das nach höchstens 15 Minuten abläuft. Um Missbrauch zu begrenzen, zählen wir Anfragen je IP-Adresse.
 
 **Zwecke der Verarbeitung:**
 
@@ -249,7 +255,16 @@ Finden Sie eine Stelle über eine Jobbörse eines Dritten, verarbeitet deren Anb
 
 ## 10. Cookies, Local Storage und Session Storage
 
-Wir verwenden technisch erforderliche Speicherungen in Ihrem Browser. Sprache, funktionale Präferenzen und Ihre Einwilligungsentscheidungen können in Cookies oder lokalem Speicher abgelegt werden, damit wir Ihre Einstellungen bei späteren Besuchen berücksichtigen können. Für Anmeldung und Registrierung kann außerdem vorübergehend Speicherplatz im Browser erforderlich sein. Optionale Analysefunktionen und externe Karten setzen wir nur im rechtlich zulässigen Umfang und nach Ihrer Einwilligung ein.
+Wir verwenden technisch erforderliche Speicherungen in Ihrem Browser. Optionale Analysefunktionen und externe Karten setzen wir nur im rechtlich zulässigen Umfang und nach Ihrer Einwilligung ein.
+
+Im Einzelnen:
+
+- **Einstellungen und Einwilligungsentscheidungen:** ein Cookie und ein Eintrag im lokalen Speicher, damit wir Ihre Einstellungen bei späteren Besuchen berücksichtigen können; Speicherdauer des Cookies ein Jahr; der Eintrag im lokalen Speicher bleibt bestehen, bis Sie ihn in Ihrem Browser löschen.
+- **Sprache:** ein Cookie mit Ihrer gewählten Sprache; Speicherdauer ein Jahr.
+- **Anmeldung:** Cookies unseres Anmeldedienstes (Amazon Cognito), die Sie angemeldet halten; Speicherdauer bis zu ein Jahr.
+- **Registrierung:** Ihre E-Mail-Adresse im Sitzungsspeicher des Browsers, bis die Registrierung abgeschlossen ist oder Sie den Tab schließen.
+- **WooCommerce-Verbindung:** ein Cookie für die Dauer des Verbindungsvorgangs; höchstens 15 Minuten.
+- **Analyse (nur nach Einwilligung):** Cookies von Google Analytics (`_ga`, `_ga_<Kennung>`), mit denen Google wiederkehrende Besuche erkennt; Speicherdauer nach den Standardeinstellungen von Google bis zu zwei Jahre.
 
 **Rechtsgrundlagen:**
 
@@ -299,14 +314,14 @@ Nach unserem Anspruch werden keine Zugangssperren umgangen und keine offensichtl
 
 **Zwecke der Verarbeitung:**
 
-- Recherche, Indexierung und Auffindbarkeit
-- Dokumentation und Archivierung
-- wissenschaftliche, historische und bildungsbezogene Aufbereitung
+- Recherche, Indexierung und Auffindbarkeit von Angeboten des Kunst- und Antiquitätenhandels
+- Anzeige der Angebote mit Verweis auf den jeweiligen Anbieter
+- Einordnung historischer Objekte in ihren Zusammenhang
 - technische Analyse, Klassifikation und Kontextualisierung
 
 **Rechtsgrundlage:**
 
-- **Art. 6 Abs. 1 lit. f DSGVO** – unser berechtigtes Interesse an der Recherche, Dokumentation, Indexierung und Aufbereitung öffentlich zugänglicher Informationen in einem historischen und antiquarischen Kontext
+- **Art. 6 Abs. 1 lit. f DSGVO** – unser berechtigtes Interesse daran, öffentlich zugängliche Angebote des Kunst- und Antiquitätenhandels auffindbar zu machen und einzuordnen
 
 Soweit personenbezogene Daten nicht direkt bei der betroffenen Person erhoben werden, erfolgt die Information hierüber über diese öffentlich zugänglichen Datenschutzhinweise gemäß Art. 14 DSGVO. Aufgrund der Vielzahl potenzieller Quellen und Datensätze kann eine Individualbenachrichtigung im Einzelfall unmöglich oder nur mit unverhältnismäßigem Aufwand möglich sein.
 
@@ -336,18 +351,19 @@ Diese Verarbeitung unterstützt die Suche und stellt keine ausschließlich autom
 Wir setzen externe Dienstleister und Infrastrukturanbieter ein. Personenbezogene Daten können dabei an folgende Kategorien von Empfängern übermittelt oder offengelegt werden:
 
 - **Amazon Web Services (AWS)** – für Registrierung und Anmeldung sowie für die Geokodierung von Adressen (Amazon Location Service)
-- **Cloudflare** – für Auslieferung und Sicherheit der Website sowie die erweiterte Zuordnung gespeicherter Suchen
+- **Cloudflare** – für Auslieferung und Sicherheit der Website, die erweiterte Zuordnung gespeicherter Suchen sowie die Speicherung von Verbindungsdaten für Shopify- und WooCommerce-Integrationen
 - **Hetzner Online GmbH** – soweit dort Teile unseres Dienstes gehostet werden
 - **Stripe** – für Zahlungsabwicklung, Abonnementverwaltung, Checkout- und Kundenportal
 - **Loops** – für Newsletter und Marketing-E-Mails
 - **Google** – wenn Sie Google Analytics, Google Maps oder Google Login nutzen
 - **Meta/Facebook** – wenn Sie Facebook Login nutzen
+- **Partnerize** – wenn Sie einen Partnerlink zu einem Anbieter anklicken
 - **Anwendungen, die Sie selbst verbinden, etwa KI-Assistenten** – für die Daten und Ergebnisse, auf die Sie ihnen Zugriff gewähren; deren Anbieter verarbeiten diese nach ihren eigenen Datenschutzerklärungen
 - **Händler, Auktionshäuser und andere Anbieter** – deren Bilder Ihr Browser beim Anzeigen von Angeboten direkt von ihren Servern lädt (siehe Abschnitt 3)
 - **weitere technische, rechtliche, steuerliche oder organisatorische Dienstleister** – soweit dies für Betrieb, Support, Sicherheit, Compliance oder Durchsetzung von Ansprüchen erforderlich ist
 - **Behörden, Gerichte und Dritte** – soweit wir hierzu gesetzlich verpflichtet sind oder dies zur Rechtsdurchsetzung erforderlich ist
 
-Einige dieser Anbieter können Daten außerhalb der Europäischen Union oder des Europäischen Wirtschaftsraums verarbeiten oder von dort darauf zugreifen. Dazu können Google, Meta/Facebook, AWS, Stripe, Cloudflare und Loops gehören.
+Einige dieser Anbieter können Daten außerhalb der Europäischen Union oder des Europäischen Wirtschaftsraums verarbeiten oder von dort darauf zugreifen. Dazu können Google, Meta/Facebook, AWS, Stripe, Cloudflare, Loops und Partnerize gehören.
 
 Soweit Drittlandtransfers stattfinden, stützen wir diese – je nach Anbieter und Konstellation – insbesondere auf:
 
@@ -356,6 +372,10 @@ Soweit Drittlandtransfers stattfinden, stützen wir diese – je nach Anbieter u
 - ergänzende vertragliche, technische und organisatorische Schutzmaßnahmen.
 
 Auf Anfrage informieren wir Sie über die Schutzmaßnahmen, die für eine konkrete Übermittlung gelten. Google Analytics und Google Maps sind getrennte Dienste von Google Login; Facebook Login ist vom Teilen von Inhalten über Facebook getrennt.
+
+**Links zum Teilen:** Angebote können Sie über WhatsApp, Facebook, X, Telegram und Reddit teilen. Dabei handelt es sich um einfache Links. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Dienst übermittelt, der sie nach seinen eigenen Datenschutzbestimmungen verarbeitet.
+
+**Links zu Anbietern:** Links zu Händlern, Auktionshäusern und anderen Anbietern können Partnerlinks (Affiliate-Links) sein und eine Kampagnenkennung des Partnernetzwerks Partnerize enthalten. Wenn Sie einen solchen Link anklicken, können der Anbieter und das Partnernetzwerk erkennen, dass Sie von Aura Historia kommen; Ihr Name, Ihre E-Mail-Adresse oder Ihre Suchanfrage werden dabei von uns nicht übermittelt. Führt der Besuch zu einem Kauf, können wir eine Provision erhalten.
 
 ---
 
@@ -386,7 +406,7 @@ Sie haben nach Maßgabe der gesetzlichen Voraussetzungen insbesondere folgende R
 - **Art. 17 DSGVO** – Löschung
 - **Art. 18 DSGVO** – Einschränkung der Verarbeitung
 - **Art. 20 DSGVO** – Datenübertragbarkeit
-- **Art. 21 DSGVO** – Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO
+- **Art. 21 DSGVO** – Widerspruch (siehe den gesonderten Hinweis unten)
 - **Art. 7 Abs. 3 DSGVO** – Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft
 
 Anfragen richten Sie bitte an:
@@ -395,9 +415,17 @@ Anfragen richten Sie bitte an:
 
 Registrierte Nutzer können ihr Konto außerdem über den Account-Bereich löschen:
 
-[https://aura-historia.com/account](https://aura-historia.com/account)
+[https://aura-historia.com/de/me/account](/de/me/account)
 
 Bitte beachten Sie, dass eine Löschung nicht möglich ist, soweit oder solange wir Daten zur Erfüllung gesetzlicher Pflichten, zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen oder aus Gründen der IT-Sicherheit weiterhin benötigen.
+
+### Widerspruchsrecht nach Art. 21 DSGVO
+
+**Sie haben das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit gegen die Verarbeitung Sie betreffender personenbezogener Daten Widerspruch einzulegen, die wir auf Art. 6 Abs. 1 lit. f DSGVO stützen. Wir verarbeiten diese Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe für die Verarbeitung nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.**
+
+**Verarbeiten wir Ihre Daten für Direktwerbung, können Sie dem jederzeit und ohne Angabe von Gründen widersprechen; wir verwenden die Daten dann nicht mehr für diesen Zweck.**
+
+Ihren Widerspruch richten Sie formlos an [contact@aura-historia.com](mailto:contact@aura-historia.com).
 
 ---
 
@@ -422,4 +450,4 @@ Wir können diese Datenschutzhinweise anpassen, wenn dies aufgrund rechtlicher, 
 
 ---
 
-_Stand: 13.12.2026_
+_Stand: 19.12.2026_

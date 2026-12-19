@@ -6,8 +6,8 @@ Estas notas de privacidad explican, de conformidad con los artículos 13 y 14 de
 
 Responsable en el sentido del art. 4 n.º 7 del RGPD:
 
-**Julian Bruder Einzelunternehmen**  
-(Nombre comercial: Aura Historia)  
+**Julian Bruder**  
+(Empresario individual; nombre comercial: Aura Historia)  
 Hardenbergstraße 80  
 04275 Leipzig  
 Alemania
@@ -38,6 +38,8 @@ Según el uso que haga del servicio, esto puede incluir en particular:
 - datos procedentes de fuentes accesibles públicamente, incluidos contenidos históricos o de antigüedades
 - datos de candidaturas, si presenta su candidatura a un puesto en Aura Historia
 
+**Obligación de facilitar los datos:** No está obligado ni legal ni contractualmente a facilitarnos datos personales. No obstante, para una cuenta de usuario necesitamos su dirección de correo electrónico y, para los servicios de pago, los datos necesarios para la facturación y el pago; sin ellos no podemos celebrar ni ejecutar el contrato correspondiente. Si un formulario señala otros datos como obligatorios, por ejemplo en una solicitud de socio o en una notificación, no podremos tramitar la solicitud o notificación correspondiente sin ellos. Todos los demás datos son voluntarios. A las candidaturas se aplica la sección 9.
+
 ---
 
 ## 3. Acceso al sitio web y prestación técnica
@@ -56,6 +58,8 @@ El tratamiento sirve a las siguientes finalidades:
 - entrega de contenidos
 - seguridad informática, prevención de abusos y detección de ataques
 - análisis de errores, estabilidad y rendimiento
+
+**Zona horaria:** Nuestro servicio de entrega Cloudflare deduce de su dirección IP una zona horaria aproximada. La utilizamos únicamente para mostrarle las fechas y horas de forma adecuada y no la almacenamos.
 
 **Imágenes de proveedores:** Por regla general, no servimos las imágenes de los anuncios a través de nuestros propios servidores. Cuando se muestra una imagen, su navegador la obtiene directamente del servidor del comerciante, casa de subastas u otro proveedor correspondiente. Por razones técnicas, dicho proveedor recibe su dirección IP, información del navegador o del agente de usuario y la dirección de nuestro sitio web, pero no la página que está consultando ni su búsqueda. Los proveedores pueden estar establecidos fuera de la Unión Europea o del Espacio Económico Europeo. No tenemos influencia sobre el tratamiento que realiza el proveedor; este se rige por su propia información sobre privacidad.
 
@@ -76,7 +80,7 @@ Si crea o utiliza una cuenta de usuario, tratamos en particular:
 - preferencias de la cuenta
 - roles, permisos y estado de suscripción
 
-También puede iniciar sesión con Google o Facebook (Meta). En ese caso, recibimos del proveedor que elija la información de cuenta necesaria para autenticarle y crear o asociar su cuenta de Aura Historia. Según el proveedor y la configuración de su cuenta con este, puede incluir su correo electrónico, nombre e identificador de su cuenta en el proveedor. Utilizamos esta información para el inicio de sesión y la gestión de la cuenta. Google y Meta también tratan información conforme a sus propias políticas de privacidad. Estas opciones de inicio de sesión son independientes de Google Analytics, Google Maps y los enlaces de Facebook para compartir contenido.
+También puede iniciar sesión con Google o Facebook (Meta). En ese caso, recibimos del proveedor que elija la información de cuenta necesaria para autenticarle y crear o asociar su cuenta de Aura Historia. Según el proveedor y la configuración de su cuenta con este, puede incluir su correo electrónico, nombre e identificador de su cuenta en el proveedor. Utilizamos esta información para el inicio de sesión y la gestión de la cuenta. Google y Meta también tratan información conforme a sus propias políticas de privacidad. Estas opciones de inicio de sesión son independientes de Google Analytics, Google Maps y los enlaces para compartir contenido.
 
 Para más información, consulte la [Política de privacidad de Google](https://policies.google.com/privacy) y la [Política de privacidad de Meta](https://www.facebook.com/privacy/policy/).
 
@@ -116,6 +120,8 @@ Cuando se utilizan funciones para socios, tiendas o administración, también po
 **Asistentes de IA y otras aplicaciones conectadas:** Si conecta un asistente de IA u otra aplicación a su cuenta, esta le pide su aprobación en nuestra página de autorización. La página muestra el nombre de la aplicación, el sitio web que la identifica y la dirección a la que redirige; puede rechazar la solicitud. Una vez que la aprueba, la aplicación puede acceder a los datos y funciones indicados en ella, por ejemplo su perfil y sus direcciones, sus búsquedas guardadas, su lista de seguimiento y sus notificaciones. Para cada conexión almacenamos la dirección del documento público de cliente de la aplicación, el nombre que la propia aplicación indica, los permisos que usted aprobó y cuándo se creó y se usó por última vez la conexión. Los tokens de acceso y de actualización solo se almacenan como valores hash. Para comprobar una aplicación, obtenemos su documento público de cliente del propio sitio web de la aplicación; en esta solicitud no enviamos datos sobre usted y conservamos el documento como máximo una hora. La página de autorización puede cargar el logotipo de la aplicación desde la dirección que indica su documento público de cliente, que puede ser el sitio web de la aplicación o el servidor de un proveedor, por ejemplo una red de distribución de contenidos; esto transmite su dirección IP al servidor que entrega el logotipo. Tratamos las solicitudes de la aplicación como las demás solicitudes a nuestro servicio. Nuestros registros recogen el host de la aplicación y los eventos de seguridad, como la reutilización de un token de actualización, pero nunca valores de tokens ni el contenido de los resultados. El proveedor de la aplicación trata los resultados que recibe conforme a su propia política de privacidad. Puede desconectar una aplicación en cualquier momento en su cuenta, en «Tokens de acceso», «Aplicaciones conectadas»; con ello finaliza todo su acceso de inmediato. Desconectarla no elimina los datos que la aplicación ya haya recibido; para ello, diríjase a su proveedor. Lo indicado sobre el documento de cliente, el logotipo y los datos de conexión se refiere a los asistentes de IA que se identifican con un documento público de cliente. Otras aplicaciones, como las integraciones de tiendas que registramos, también muestran los permisos solicitados en la página de autorización y pueden desconectarse en el mismo lugar.
 
 **Conexión con Shopify:** Cuando instala el canal de ventas de Aura Historia en Shopify y conecta su cuenta de Aura Historia, tratamos el dominio de la tienda, los datos de productos, el idioma y la moneda de la tienda, así como perfiles de envío, zonas de destino, métodos anunciados, condiciones, precios y asignaciones de productos y variantes para publicar sus anuncios y la información de envío compatible en Aura Historia. Las sesiones y credenciales de acceso de Shopify, junto con el progreso limitado de las importaciones, se almacenan en Cloudflare. Esta integración no solicita datos de clientes; no se importan direcciones precisas de preparación de pedidos. Puede desconectar la integración en el canal de Shopify o desinstalar la aplicación. Esto detiene nuevas importaciones de envío e inicia la retirada de las declaraciones de envío importadas que pertenecen a la integración y la revocación del acceso a Aura Historia; se conservan los cambios manuales del socio. Las credenciales y los datos limitados de tareas necesarios para una limpieza pendiente pueden conservarse por separado durante un máximo de siete días. La desconexión no confirma automáticamente la eliminación de los anuncios ya enviados ni de todas las declaraciones importadas; contacte con soporte si la limpieza no se ha confirmado.
+
+**Conexión con WooCommerce:** Cuando conecta su tienda WooCommerce con su cuenta de Aura Historia, le pedimos su aprobación en una página de autorización. Para este proceso almacenamos en Cloudflare el identificador de su cuenta, la tienda afectada, la dirección de retorno de su tienda, los permisos solicitados y, durante un breve tiempo, la autorización de acceso emitida para su tienda. Un proceso expira como máximo a los 15 minutos; para revocar una autorización de acceso no recogida, los datos pueden conservarse hasta una hora más. Mientras tanto, utilizamos una cookie técnicamente necesaria que expira como máximo a los 15 minutos. Para limitar los abusos, contamos las solicitudes por dirección IP.
 
 **Finalidades del tratamiento:**
 
@@ -249,7 +255,16 @@ Si encuentra un puesto en una bolsa de empleo de terceros, su proveedor trata su
 
 ## 10. Cookies, almacenamiento local y almacenamiento de sesión
 
-Utilizamos almacenamiento técnicamente necesario en su navegador. Podemos guardar en cookies o almacenamiento local el idioma elegido, las preferencias funcionales y sus decisiones sobre el consentimiento para recordar y aplicar sus ajustes en visitas posteriores. El inicio de sesión y el registro también pueden requerir almacenamiento temporal en el navegador. Las funciones opcionales de analítica y los mapas externos solo se utilizan cuando la ley lo permite y tras su consentimiento.
+Utilizamos almacenamiento técnicamente necesario en su navegador. Las funciones opcionales de analítica y los mapas externos solo se utilizan cuando la ley lo permite y tras su consentimiento.
+
+En detalle:
+
+- **Ajustes y decisiones sobre el consentimiento:** una cookie y una entrada en el almacenamiento local, para que podamos tener en cuenta sus ajustes en visitas posteriores; período de conservación de la cookie: un año; la entrada en el almacenamiento local se conserva hasta que usted la elimine en su navegador.
+- **Idioma:** una cookie con el idioma que ha elegido; período de conservación: un año.
+- **Inicio de sesión:** cookies de nuestro servicio de inicio de sesión (Amazon Cognito) que mantienen su sesión iniciada; período de conservación: hasta un año.
+- **Registro:** su dirección de correo electrónico en el almacenamiento de sesión del navegador, hasta que finalice el registro o cierre la pestaña.
+- **Conexión con WooCommerce:** una cookie durante el proceso de conexión; como máximo 15 minutos.
+- **Analítica (solo tras su consentimiento):** cookies de Google Analytics (`_ga`, `_ga_<identificador>`) con las que Google reconoce las visitas recurrentes; período de conservación, según la configuración predeterminada de Google: hasta dos años.
 
 **Bases jurídicas:**
 
@@ -299,14 +314,14 @@ Conforme a nuestro modelo operativo previsto, no se eluden restricciones de acce
 
 **Finalidades del tratamiento:**
 
-- investigación, indexación y localización
-- documentación y archivo
-- preparación científica, histórica y educativa
+- investigación, indexación y localización de anuncios del comercio de arte y antigüedades
+- visualización de los anuncios con remisión al proveedor correspondiente
+- situación de los objetos históricos en su contexto
 - análisis técnico, clasificación y contextualización
 
 **Base jurídica:**
 
-- **Art. 6 apdo. 1 letra f RGPD** – nuestro interés legítimo en la investigación, documentación, indexación y preparación de información accesible públicamente en un contexto histórico y de antigüedades
+- **Art. 6 apdo. 1 letra f RGPD** – nuestro interés legítimo en hacer localizables y situar en su contexto los anuncios del comercio de arte y antigüedades accesibles públicamente
 
 Cuando los datos personales no se obtengan directamente del interesado, la información se facilita a través de estas notas de privacidad públicas de conformidad con el art. 14 RGPD. Dado el gran número de posibles fuentes y conjuntos de datos, una notificación individual puede ser imposible o implicar un esfuerzo desproporcionado en casos concretos.
 
@@ -336,18 +351,19 @@ Este tratamiento sirve de apoyo a las búsquedas. No adoptamos decisiones basada
 Utilizamos proveedores de servicios e infraestructura externos. Los datos personales pueden transferirse o revelarse a las siguientes categorías de destinatarios:
 
 - **Amazon Web Services (AWS)** – para el registro y el inicio de sesión, así como para la geocodificación de direcciones (Amazon Location Service)
-- **Cloudflare** – para la entrega y seguridad del sitio web y la mejora de coincidencias con búsquedas guardadas
+- **Cloudflare** – para la entrega y seguridad del sitio web, la mejora de coincidencias con búsquedas guardadas y el almacenamiento de datos de conexión para las integraciones con Shopify y WooCommerce
 - **Hetzner Online GmbH** – cuando allí se alojen partes de nuestro servicio
 - **Stripe** – para procesamiento de pagos, gestión de suscripciones, checkout y portal del cliente
 - **Loops** – para boletines y correos electrónicos de marketing
 - **Google** – si utiliza Google Analytics, Google Maps o el inicio de sesión con Google
 - **Meta/Facebook** – si utiliza el inicio de sesión con Facebook
+- **Partnerize** – si hace clic en un enlace de socio hacia un proveedor
 - **aplicaciones que usted mismo conecta, como asistentes de IA** – para los datos y resultados a los que les permite acceder; sus proveedores los tratan conforme a sus propias políticas de privacidad
 - **comerciantes, casas de subastas y otros proveedores** – cuyas imágenes su navegador carga directamente desde sus servidores al mostrar anuncios (véase la sección 3)
 - **otros proveedores técnicos, jurídicos, fiscales u organizativos** – cuando sea necesario para operaciones, soporte, seguridad, cumplimiento o ejecución de reclamaciones
 - **autoridades, tribunales y terceros** – cuando estemos legalmente obligados a ello o sea necesario para hacer valer derechos legales
 
-Algunos de estos proveedores pueden tratar datos fuera de la Unión Europea o del Espacio Económico Europeo, o acceder a ellos desde fuera de dichas zonas. Esto puede incluir a Google, Meta/Facebook, AWS, Stripe, Cloudflare y Loops.
+Algunos de estos proveedores pueden tratar datos fuera de la Unión Europea o del Espacio Económico Europeo, o acceder a ellos desde fuera de dichas zonas. Esto puede incluir a Google, Meta/Facebook, AWS, Stripe, Cloudflare, Loops y Partnerize.
 
 Cuando se produzcan transferencias a terceros países, nos basamos – según el proveedor y la situación – en particular en:
 
@@ -356,6 +372,10 @@ Cuando se produzcan transferencias a terceros países, nos basamos – según el
 - salvaguardas contractuales, técnicas y organizativas complementarias.
 
 Contacte con nosotros para obtener información sobre las garantías aplicables a una transferencia concreta. Google Analytics y Google Maps son servicios distintos del inicio de sesión con Google; el inicio de sesión con Facebook es distinto de compartir contenido a través de Facebook.
+
+**Enlaces para compartir:** Puede compartir anuncios a través de WhatsApp, Facebook, X, Telegram y Reddit. Se trata de simples enlaces. Solo cuando hace clic en uno de estos enlaces se transmiten datos al servicio correspondiente, que los trata conforme a su propia política de privacidad.
+
+**Enlaces a proveedores:** Los enlaces a comerciantes, casas de subastas y otros proveedores pueden ser enlaces de socios (enlaces de afiliación) y contener un identificador de campaña de la red de afiliación Partnerize. Si hace clic en uno de estos enlaces, el proveedor y la red de afiliación pueden reconocer que usted procede de Aura Historia; nosotros no transmitimos en ese proceso su nombre, su dirección de correo electrónico ni su búsqueda. Si la visita da lugar a una compra, podemos recibir una comisión.
 
 ---
 
@@ -386,7 +406,7 @@ Sujeto a los requisitos legales, usted dispone en particular de los siguientes d
 - **Art. 17 RGPD** – derecho de supresión
 - **Art. 18 RGPD** – derecho a la limitación del tratamiento
 - **Art. 20 RGPD** – derecho a la portabilidad de los datos
-- **Art. 21 RGPD** – derecho de oposición a los tratamientos basados en el art. 6 apdo. 1 letra f RGPD
+- **Art. 21 RGPD** – derecho de oposición (véase la indicación específica más abajo)
 - **Art. 7 apdo. 3 RGPD** – derecho a retirar consentimientos con efecto para el futuro
 
 Las solicitudes pueden dirigirse a:
@@ -395,9 +415,17 @@ Las solicitudes pueden dirigirse a:
 
 Los usuarios registrados también pueden eliminar su cuenta a través del área de cuenta:
 
-[https://aura-historia.com/account](https://aura-historia.com/account)
+[https://aura-historia.com/es/me/account](/es/me/account)
 
 Tenga en cuenta que la eliminación no es posible en la medida o durante el tiempo en que sigamos necesitando los datos para cumplir obligaciones legales, formular, ejercer o defender reclamaciones legales o por motivos de seguridad informática.
+
+### Derecho de oposición conforme al art. 21 RGPD
+
+**Tiene derecho a oponerse en cualquier momento, por motivos relacionados con su situación particular, al tratamiento de los datos personales que le conciernan que basamos en el art. 6 apdo. 1 letra f RGPD. En tal caso dejaremos de tratar dichos datos, salvo que podamos acreditar motivos legítimos imperiosos para el tratamiento que prevalezcan sobre sus intereses, derechos y libertades, o que el tratamiento sirva para la formulación, el ejercicio o la defensa de reclamaciones.**
+
+**Si tratamos sus datos con fines de mercadotecnia directa, puede oponerse a ello en cualquier momento y sin indicar motivos; en tal caso dejaremos de utilizar los datos para dicha finalidad.**
+
+Puede dirigir su oposición, sin requisitos de forma, a [contact@aura-historia.com](mailto:contact@aura-historia.com).
 
 ---
 
@@ -422,4 +450,4 @@ Podemos adaptar estas notas de privacidad cuando sea necesario por cambios legal
 
 ---
 
-_Estado: 13.12.2026_
+_Estado: 19.12.2026_

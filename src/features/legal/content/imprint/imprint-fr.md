@@ -2,7 +2,7 @@ Informations conformément au § 5 DDG et au § 18 al. 2 MStV
 
 ## Fournisseur du Service
 
-**Propriétaire :** Julian Bruder Einzelunternehmen
+**Propriétaire :** Julian Bruder (entrepreneur individuel)
 
 **Nom commercial :** Aura Historia
 
@@ -20,7 +20,7 @@ Informations conformément au § 5 DDG et au § 18 al. 2 MStV
 
 Dans la mesure où des contenus journalistiques et rédactionnels sont publiés sur ce site web ou au sein du service, le responsable est :
 
-Julian Bruder Einzelunternehmen  
+Julian Bruder  
 Hardenbergstraße 80  
 04275 Leipzig  
 Allemagne
@@ -29,14 +29,14 @@ Allemagne
 
 ## Nature de l’offre
 
-Aura Historia exploite une plateforme de type software-as-a-service (SaaS) consacrée à des fonctions numériques de recherche, de découverte et d’analyse de contenus historiques et antiquaires.
+Aura Historia exploite un service numérique de recherche et de découverte consacré à l’art, aux antiquités et aux objets de design. Le service permet de trouver les annonces de marchands, de maisons de ventes et d’autres fournisseurs et renvoie, pour l’achat, l’enchère et les questions, au site web du fournisseur concerné.
 
 L’offre peut notamment comprendre :
 
-- des fonctions de recherche, de filtrage et d’analyse
-- des listes de suivi, notifications et paramètres personnalisés
+- des fonctions de recherche et de filtrage
+- des listes de suivi, recherches enregistrées, notifications et paramètres personnalisés
 - des accès numériques gratuits ou payants
-- des informations préparées de manière éditoriale ou assistée par l’IA
+- des informations préparées de manière automatisée ou assistée par l’IA
 - des fonctions destinées aux boutiques partenaires ou des interfaces techniques, lorsqu’elles sont proposées
 
 Le traitement des paiements pour les services numériques payants ou les abonnements est assuré via [Stripe](https://stripe.com/) (Stripe Payments Europe, Limited, Dublin, Irlande). Aura Historia demeure le cocontractant de l’utilisateur pour les services numériques proposés. Selon les exigences du droit des paiements et du droit de la protection des données, Stripe peut intervenir en partie comme responsable indépendant et en partie comme prestataire de services.
@@ -49,37 +49,31 @@ Lorsque des antiquités, objets de collection ou autres biens de tiers sont affi
 
 La plateforme traite et indexe également des contenus provenant de sources accessibles publiquement sur internet. Il n’est pas envisagé de contourner des restrictions d’accès ni de franchir techniquement des zones manifestement protégées.
 
-Le service est exploité exclusivement à des fins légitimes, notamment :
+Aura Historia est un service commercial de recherche et de découverte. Les objets historiques apparaissent chez nous parce que des marchands et des maisons de ventes les proposent. Il peut s’agir notamment d’objets issus de périodes historiques sensibles, y compris l’époque du national-socialisme, ainsi que de représentations de nus et de représentations érotiques. Aucune approbation politique, idéologique ou propagandiste de tels contenus n’est recherchée.
 
-- documentation
-- recherche et analyse scientifique
-- archivage
-- éducation et information du public
-- analyse technique et contextualisation
-
-Cela peut également inclure des contenus issus de périodes historiques sensibles, y compris des représentations de l’époque du national-socialisme. Aucune approbation politique, idéologique ou propagandiste de tels contenus n’est recherchée.
-
-Lorsque certains contenus peuvent être soumis à des restrictions légales, notamment en lien avec le § 86a StGB, des mesures techniques de protection, des avertissements, des floutages ou des restrictions d’affichage liées à une décision expresse de l’utilisateur peuvent être utilisés.
+Nous masquons par défaut les images qui peuvent montrer des signes au sens du § 86a StGB, des représentations de nus ou des contenus érotiques, ou qui n’ont pas encore été classées. Elles ne sont affichées qu’aux utilisateurs connectés qui l’ont expressément activé dans les paramètres de leur compte. Nous nous réservons d’autres mesures techniques de protection, avertissements ou floutages.
 
 ---
 
-## Avertissement relatif aux contenus et responsabilité
+## Avertissement relatif aux contenus
 
-Nous sommes responsables de nos propres contenus selon les lois générales. Toutefois, nous n’assumons aucune garantie quant à l’exactitude, l’exhaustivité, la licéité ou l’actualité des informations collectées automatiquement, provenant de sources publiques, fournies par des tiers ou analysées avec l’assistance de l’IA.
+Nous sommes responsables de nos propres contenus selon les lois générales.
 
-Malgré une vérification attentive, il ne peut être exclu que des sources de données externes contiennent des informations erronées, obsolètes ou illicites, ou que des procédures automatisées et des systèmes d’IA procèdent à des classifications inexactes.
+Les annonces, descriptions, images et prix proviennent des fournisseurs concernés ou de sources accessibles publiquement et sont collectés de manière automatisée. Aura Historia ne vérifie ni l’exactitude, ni l’authenticité, ni la provenance des annonces. Des sources externes peuvent contenir des contenus erronés, obsolètes ou illicites, et des procédures automatisées et des systèmes d’IA peuvent procéder à des classifications inexactes. Les indications du fournisseur sur son site web font foi.
 
 Dès que nous avons connaissance d’atteintes concrètes au droit, nous examinons les contenus ou liens concernés dans la mesure requise par la loi et, si nécessaire, nous les retirons, les bloquons ou mettons fin au traitement ultérieur.
 
 ---
 
-## Signalement d’atteintes / Notice-and-Takedown
+## Signalement d’atteintes et points de contact
 
-Si vous estimez qu’un contenu présent sur notre site web ou au sein du service porte atteinte à des droits ou est traité de manière illicite, veuillez nous contacter à l’adresse suivante :
+Si vous estimez qu’un contenu présent sur notre site web ou au sein du service est illicite, porte atteinte à des droits ou est traité de manière illicite, vous pouvez le signaler au moyen de notre formulaire de signalement : ouvrez l’annonce ou le fournisseur concerné et choisissez « Signaler cette annonce » ou « Signaler ce fournisseur ». Vous pouvez également nous joindre à l’adresse suivante :
 
 **E-mail :** [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-Merci de décrire le contenu concerné avec le plus de précision possible et, le cas échéant, de joindre des justificatifs de votre qualité ou de votre droit. Nous examinons ces signalements avec la priorité appropriée.
+Merci de décrire le contenu concerné avec le plus de précision possible et, le cas échéant, de joindre des justificatifs de votre qualité ou de votre droit. Si vous utilisez le formulaire de signalement et indiquez une adresse e-mail, vous recevez un accusé de réception comportant un numéro de dossier. Chaque signalement est examiné par un membre de notre équipe ; nous ne prenons aucune décision automatisée à ce sujet. Nous vous communiquons notre décision et ses motifs par e-mail.
+
+**Points de contact au titre du règlement (UE) 2022/2065 (règlement sur les services numériques) :** Le point de contact unique pour les autorités des États membres, la Commission européenne et le Comité européen des services numériques (art. 11) ainsi que pour les utilisateurs du service (art. 12) est [contact@aura-historia.com](mailto:contact@aura-historia.com). Les communications peuvent être effectuées en allemand ou en anglais.
 
 ---
 
@@ -97,10 +91,4 @@ Les contenus provenant de sources publiques ou externes demeurent la propriété
 
 ---
 
-## Droit applicable
-
-Le droit allemand s’applique à ces mentions légales ainsi qu’aux questions juridiques découlant de l’utilisation de ce site web ou en lien avec celle-ci, sauf disposition légale impérative contraire, en particulier en matière de protection des consommateurs.
-
----
-
-_État : 02.11.2026_
+_État : 19.12.2026_

@@ -6,8 +6,8 @@ These privacy notices explain, pursuant to Articles 13 and 14 of the General Dat
 
 Controller within the meaning of Art. 4 No. 7 GDPR:
 
-**Julian Bruder Einzelunternehmen**  
-(Trading as: Aura Historia)  
+**Julian Bruder**  
+(Sole proprietor; trading as: Aura Historia)  
 Hardenbergstraße 80  
 04275 Leipzig  
 Germany
@@ -38,6 +38,8 @@ Depending on your use, this may include in particular:
 - data from publicly accessible sources, including historical or antiquarian content
 - application data, where you apply for a role at Aura Historia
 
+**Obligation to provide data:** You are neither legally nor contractually obliged to provide us with personal data. For a user account, however, we need your email address, and for paid services the information required for billing and payment; without it, we cannot conclude or perform the respective contract. Where a form marks further information as required, for example in a partner application or a report, we cannot process the respective request without it. All other information is voluntary. Section 9 applies to applications.
+
 ---
 
 ## 3. Website Access and Technical Provision
@@ -56,6 +58,8 @@ The processing serves the following purposes:
 - delivery of content
 - IT security, abuse prevention, and attack detection
 - error analysis, stability, and performance
+
+**Time zone:** Our delivery service Cloudflare derives an approximate time zone from your IP address. We use it only to display dates and times in a way that suits you, and we do not store it.
 
 **Images from providers:** As a rule, we do not deliver listing images through our own servers. When an image is displayed, your browser retrieves it directly from the server of the respective dealer, auction house, or other provider. For technical reasons, that provider receives your IP address, browser or user-agent information, and the address of our website, but not the page you are viewing or your search query. Providers may be established outside the European Union or the European Economic Area. We have no influence on the processing by the provider; it is governed by the provider's own privacy notices.
 
@@ -76,7 +80,7 @@ If you create or use a user account, we process in particular:
 - account preferences
 - roles, permissions, and subscription status
 
-You can also sign in with Google or Facebook (Meta). In that case, we receive account information from the provider you choose that is needed to authenticate you and create or associate your Aura Historia account. Depending on the provider and your settings with them, this may include your email address, name, and an identifier for your provider account. We use this information for sign-in and account management. Google and Meta also process information under their own privacy policies. These sign-in options are separate from Google Analytics, Google Maps, and Facebook links for sharing content.
+You can also sign in with Google or Facebook (Meta). In that case, we receive account information from the provider you choose that is needed to authenticate you and create or associate your Aura Historia account. Depending on the provider and your settings with them, this may include your email address, name, and an identifier for your provider account. We use this information for sign-in and account management. Google and Meta also process information under their own privacy policies. These sign-in options are separate from Google Analytics, Google Maps, and the links for sharing content.
 
 For more information, see [Google's Privacy Policy](https://policies.google.com/privacy) and [Meta's Privacy Policy](https://www.facebook.com/privacy/policy/).
 
@@ -116,6 +120,8 @@ Where partner, shop, or administration features are used, we may additionally pr
 **AI assistants and other connected applications:** If you connect an AI assistant or another application to your account, it asks for your approval on our authorization page. The page shows the application's name, the website that identifies it and the address it returns to; you may decline. Once you approve, the application can access the data and functions shown there, for example your profile and addresses, saved searches, watchlist and notifications. For each connection, we store the address of the application's public client document, the name the application gives itself, the permissions you approved, and when the connection was created and last used. We store access and refresh tokens only in hashed form. To check an application, we retrieve its public client document from the application's own website; we send no data about you with this request and keep the document for at most one hour. The authorization page may load the application's logo from the address its client document names, which can be the application's website or the server of a provider, such as a content delivery network; this transmits your IP address to the server that delivers the logo. We process the application's requests like other requests to our service. Our logs record the application's host and security events, such as the reuse of a refresh token, but never token values or the content of results. The application's provider processes the results it receives under its own privacy policy. You can disconnect an application at any time in your account under Access tokens, Connected apps; this ends all of its access at once. Disconnecting does not delete data the application has already received; contact its provider about such data. The client document, the logo and the connection details above concern AI assistants that identify themselves with a public client document. Other applications, such as shop integrations we register, also show the requested permissions on the authorization page and can be disconnected in the same place.
 
 **Shopify connection:** When you install the Aura Historia sales channel in Shopify and connect your Aura Historia account, we process the shop domain, product data, shop language and currency, and shipping profiles, destination areas, advertised methods, conditions, prices and product/variant membership to publish your listings and supported shipping information on Aura Historia. Shopify sessions and access credentials, together with bounded import progress, are stored with Cloudflare. This integration does not request customer data; precise fulfillment addresses are not imported. You can disconnect in the Shopify channel or uninstall the app. This stops further shipping imports and starts removal of owned imported shipping assertions and revocation of Aura Historia access; manual partner edits are preserved. Credentials and bounded job data needed for pending cleanup can be retained separately for up to seven days. Disconnecting does not automatically confirm deletion of listings already submitted or all imported assertions; contact support when cleanup remains unconfirmed.
+
+**WooCommerce connection:** When you connect your WooCommerce shop to your Aura Historia account, we ask for your approval on a consent page. For this process, we store with Cloudflare the identifier of your account, the shop concerned, the redirect address of your shop, the requested permissions, and, for a short time, the access credential issued for your shop. A process expires after at most 15 minutes; to revoke an access credential that has not been collected, the details may be retained for up to one further hour. During this time, we set a technically necessary cookie that expires after at most 15 minutes. To limit abuse, we count requests per IP address.
 
 **Purposes of processing:**
 
@@ -249,7 +255,16 @@ If you find a role on a third-party job board, its provider processes your data 
 
 ## 10. Cookies, Local Storage, and Session Storage
 
-We use technically necessary storage in your browser. We may store your selected language, functional preferences, and consent choices in cookies or local storage so we can remember and apply them on later visits. Sign-in and registration may also require temporary browser storage. Optional analytics features and external maps are used only where legally permitted and after your consent.
+We use technically necessary storage in your browser. Optional analytics features and external maps are used only where legally permitted and after your consent.
+
+In detail:
+
+- **Settings and consent choices:** a cookie and an entry in local storage so that we can apply your settings on later visits; the cookie is stored for one year; the entry in local storage remains until you delete it in your browser.
+- **Language:** a cookie with your selected language; stored for one year.
+- **Sign-in:** cookies from our sign-in service (Amazon Cognito) that keep you signed in; stored for up to one year.
+- **Registration:** your email address in the browser's session storage until registration is complete or you close the tab.
+- **WooCommerce connection:** a cookie for the duration of the connection process; at most 15 minutes.
+- **Analytics (only after consent):** cookies from Google Analytics (`_ga`, `_ga_<ID>`) that Google uses to recognize returning visits; stored for up to two years under Google's default settings.
 
 **Legal bases:**
 
@@ -299,14 +314,14 @@ According to our intended operating model, no access restrictions are circumvent
 
 **Purposes of processing:**
 
-- research, indexing, and discoverability
-- documentation and archiving
-- scholarly, historical, and educational preparation
+- research, indexing, and discoverability of listings from the art and antiques trade
+- display of the listings with a reference to the respective provider
+- placing historical objects in their context
 - technical analysis, classification, and contextualization
 
 **Legal basis:**
 
-- **Art. 6 para. 1 lit. f GDPR** – our legitimate interest in the research, documentation, indexing, and preparation of publicly accessible information in a historical and antiquarian context
+- **Art. 6 para. 1 lit. f GDPR** – our legitimate interest in making publicly accessible listings from the art and antiques trade discoverable and placing them in context
 
 Where personal data are not collected directly from the data subject, information is provided through these publicly available privacy notices in accordance with Art. 14 GDPR. Given the large number of potential sources and datasets, individual notification may in individual cases be impossible or would involve disproportionate effort.
 
@@ -336,18 +351,19 @@ This processing supports search functionality. It does not make decisions based 
 We use external service providers and infrastructure providers. Personal data may be transferred or disclosed to the following categories of recipients:
 
 - **Amazon Web Services (AWS)** – for registration and sign-in, and for geocoding addresses (Amazon Location Service)
-- **Cloudflare** – for website delivery and security, and enhanced matching of saved searches
+- **Cloudflare** – for website delivery and security, enhanced matching of saved searches, and the storage of connection data for Shopify and WooCommerce integrations
 - **Hetzner Online GmbH** – where parts of our service are hosted there
 - **Stripe** – for payment processing, subscription management, checkout, and customer portal functions
 - **Loops** – for newsletters and marketing emails
 - **Google** – if you use Google Analytics, Google Maps, or Google sign-in
 - **Meta/Facebook** – if you use Facebook sign-in
+- **Partnerize** – if you click a partner link to a provider
 - **applications you connect yourself, such as AI assistants** – for the data and results you allow them to access; their providers process these under their own privacy policies
 - **dealers, auction houses, and other providers** – whose images your browser loads directly from their servers when listings are displayed (see section 3)
 - **additional technical, legal, tax, or organizational service providers** – where required for operations, support, security, compliance, or the enforcement of claims
 - **authorities, courts, and third parties** – where we are legally obliged to do so or where this is necessary to enforce legal claims
 
-Some of these providers may process data outside the European Union or European Economic Area, or access it from outside those areas. This may include Google, Meta/Facebook, AWS, Stripe, Cloudflare, and Loops.
+Some of these providers may process data outside the European Union or European Economic Area, or access it from outside those areas. This may include Google, Meta/Facebook, AWS, Stripe, Cloudflare, Loops, and Partnerize.
 
 Where third-country transfers take place, we rely – depending on the provider and situation – in particular on:
 
@@ -356,6 +372,10 @@ Where third-country transfers take place, we rely – depending on the provider 
 - supplementary contractual, technical, and organizational safeguards.
 
 Contact us for information about the safeguards applying to a particular transfer. Google Analytics and Google Maps are separate from Google sign-in; Facebook sign-in is separate from sharing content through Facebook.
+
+**Sharing links:** You can share listings through WhatsApp, Facebook, X, Telegram, and Reddit. These are plain links. Data are transmitted to the respective service only when you click such a link; that service processes them under its own privacy policy.
+
+**Links to providers:** Links to dealers, auction houses, and other providers may be partner links (affiliate links) and may contain a campaign identifier of the partner network Partnerize. If you click such a link, the provider and the partner network can recognize that you come from Aura Historia; we do not transmit your name, your email address, or your search query in the process. If the visit leads to a purchase, we may receive a commission.
 
 ---
 
@@ -386,7 +406,7 @@ Subject to the statutory requirements, you have in particular the following righ
 - **Art. 17 GDPR** – right to erasure
 - **Art. 18 GDPR** – right to restriction of processing
 - **Art. 20 GDPR** – right to data portability
-- **Art. 21 GDPR** – right to object to processing based on Art. 6 para. 1 lit. f GDPR
+- **Art. 21 GDPR** – right to object (see the separate notice below)
 - **Art. 7 para. 3 GDPR** – right to withdraw consents with effect for the future
 
 Requests may be addressed to:
@@ -395,9 +415,17 @@ Requests may be addressed to:
 
 Registered users may also delete their account via the account area:
 
-[https://aura-historia.com/account](https://aura-historia.com/account)
+[https://aura-historia.com/en/me/account](/en/me/account)
 
 Please note that deletion is not possible to the extent or for as long as we still require data to comply with legal obligations, to establish, exercise, or defend legal claims, or for IT-security reasons.
+
+### Right to Object under Art. 21 GDPR
+
+**You have the right to object, on grounds relating to your particular situation, at any time to the processing of personal data concerning you that we base on Art. 6 para. 1 lit. f GDPR. We will then no longer process these data unless we can demonstrate compelling legitimate grounds for the processing which override your interests, rights, and freedoms, or the processing serves the establishment, exercise, or defense of legal claims.**
+
+**If we process your data for direct marketing, you may object to this at any time and without giving reasons; we will then no longer use the data for that purpose.**
+
+Your objection does not require any particular form; please send it to [contact@aura-historia.com](mailto:contact@aura-historia.com).
 
 ---
 
@@ -422,4 +450,4 @@ We may adapt these privacy notices where this becomes necessary due to legal, te
 
 ---
 
-_Status: 13 December 2026_
+_Status: 19 December 2026_
