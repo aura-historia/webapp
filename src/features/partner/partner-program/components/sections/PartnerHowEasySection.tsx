@@ -21,7 +21,7 @@ const STEPS = [
 ] as const;
 
 /**
- * III — Admission: the five published criteria as a ruled list beside their intro, then the path
+ * II — Admission: the five published criteria as a ruled list beside their intro, then the path
  * (apply, review, connect) as Roman-numeral steps on the raised band.
  */
 export default function PartnerHowEasySection() {

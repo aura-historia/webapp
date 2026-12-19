@@ -1607,88 +1607,6 @@
         }
       }
     },
-    "discovery": {
-      "title": "Visibili mentre la ricerca cambia",
-      "subtitle": "Sempre più persone scoprono prodotti tramite risposte e assistenti di IA, non più con una ricerca classica. Aura Historia si prepara a questi nuovi percorsi con dati di catalogo strutturati e accesso aperto per gli strumenti di IA, così i pezzi che pubblichi con noi possono essere trovati in più modi.",
-      "shift": {
-        "label": "Dalla ricerca agli agenti · Il cambiamento in cifre",
-        "title": "Ricerca e scoperta si spostano dai risultati di ricerca classici alle risposte e agli assistenti di IA, anche per i pezzi di valore",
-        "items": {
-          "search": {
-            "stage": "Ricerca",
-            "value": "8%",
-            "claim": "delle visite a Google con un riassunto IA ha portato a un clic su un risultato tradizionale. Senza: 15%.",
-            "source": "Pew Research · lug 2025"
-          },
-          "answers": {
-            "stage": "Risposte IA",
-            "value": "60%",
-            "claim": "degli adulti negli Stati Uniti dichiara di aver letto i riassunti IA in cima ai risultati di ricerca.",
-            "source": "Pew Research · giu 2026"
-          },
-          "assistants": {
-            "stage": "Assistenti",
-            "value": "42%",
-            "claim": "degli adulti negli Stati Uniti usa chatbot di IA per cercare informazioni.",
-            "source": "Pew Research · giu 2026"
-          },
-          "buying": {
-            "stage": "Acquisto",
-            "value": "54%",
-            "claim": "degli acquirenti di lusso negli Stati Uniti ha usato l’IA nel suo ultimo acquisto di lusso.",
-            "source": "Bain & Comité Colbert · giu 2026"
-          },
-          "collecting": {
-            "stage": "Collezionismo",
-            "value": "67%",
-            "claim": "dei collezionisti con grandi patrimoni ritiene che l’IA aiuti a scoprire artisti e opere.",
-            "source": "Art Basel & UBS · ott 2026"
-          }
-        },
-        "notesLabel": "Come sono state misurate queste cifre",
-        "notes": {
-          "search": "Ricerche Google osservate di adulti negli Stati Uniti, marzo 2025. Un confronto tra ricerche, non una misura del traffico web totale.",
-          "survey2026": "Sondaggio su 5.119 adulti negli Stati Uniti, 17–23 febbraio 2026. Dati dichiarati.",
-          "buying": "Sondaggio su acquirenti di lusso recenti, aprile 2026; campione statunitense di 559. Uso dell’IA secondo la definizione del sondaggio.",
-          "collecting": "Sondaggio su 3.100 collezionisti con grandi patrimoni in dieci mercati, 2026."
-        }
-      },
-      "routes": {
-        "label": "Un collegamento · Tre modi per essere trovato",
-        "status": "Disponibile ora",
-        "items": {
-          "aura": {
-            "title": "La ricerca di Aura Historia",
-            "description": "I collezionisti cercano tra mercanti e case d’asta nella loro lingua e ricevono un avviso quando arriva un nuovo pezzo che corrisponde a ciò che cercano."
-          },
-          "engines": {
-            "title": "Motori di ricerca",
-            "description": "Ogni annuncio ha una propria pagina con dati di prodotto strutturati, aperta ai motori di ricerca e alle loro funzioni di IA."
-          },
-          "assistants": {
-            "title": "Assistenti e agenti di IA",
-            "description": "Gli assistenti che possono usare strumenti esterni cercano nel nostro catalogo pubblico, inclusi i tuoi annunci, senza bisogno di un account."
-          }
-        },
-        "detailToggle": "Come funziona?",
-        "detailLabel": "Dettaglio tecnico",
-        "detail": "Gestiamo un server MCP pubblico (Model Context Protocol, uno standard aperto che gli strumenti di IA usano per leggere dati) e un’API REST. Non devi installare né gestire nulla."
-      },
-      "apps": {
-        "label": "Le nostre app per assistenti di IA",
-        "intro": "Con le nostre app di Aura Historia, le persone cercano nel catalogo, inclusi i tuoi annunci, direttamente nell’assistente a cui fanno le loro domande. Ogni app compare nella directory dell’assistente dopo la verifica dell’azienda che lo offre.",
-        "available": "Disponibile ora",
-        "status": "In sviluppo",
-        "google": "Ricerca Google e Gemini"
-      },
-      "disclaimer": "Non decidiamo cosa mostrano i motori di ricerca o gli assistenti di IA: se e come presentare i tuoi annunci lo scelgono loro. Le app in sviluppo non sono ancora disponibili e ciascuna dipende dalla revisione del fornitore. Aura Historia non è affiliata a OpenAI, Anthropic, Google, xAI o Meta né da loro approvata; i nomi dei prodotti sono marchi dei rispettivi titolari.",
-      "closing": {
-        "title": "Nessuna configurazione IA da parte tua",
-        "body": "Collegati una volta tramite Shopify, WooCommerce o la nostra API. In qualunque modo gli acquirenti trovino i tuoi pezzi, acquistano nel tuo negozio.",
-        "apply": "Richiedi l’ammissione",
-        "connect": "Scopri come collegarti"
-      }
-    },
     "integrations": {
       "title": "Collega il tuo inventario",
       "subtitle": "Usa l’app o il plugin del sistema di shop che usi già, oppure crea un’integrazione personalizzata con accesso limitato al tuo fornitore.",
@@ -1966,42 +1884,6 @@
           "failures": "Ogni voce ha una propria transazione, quindi le scritture completate restano salvate e gli errori sono elencati nella risposta. Se tutte le voci falliscono, riceve una risposta di problema.",
           "retry": "Corregga e invii di nuovo solo le voci non riuscite.",
           "afterwards": "Poiché i suoi annunci vengono prima verificati in background, compaiono nella ricerca con un breve ritardo. I singoli annunci sono però disponibili subito."
-        }
-      }
-    },
-    "ownership": {
-      "title": "Clienti, checkout e ricavi restano tuoi",
-      "subtitle": "Aura Historia ti aiuta con la visibilità e con potenziali acquirenti. Non si frappone tra te e i tuoi acquirenti.",
-      "items": {
-        "customers": {
-          "label": "Rapporto con il cliente",
-          "value": "Tuo",
-          "detail": "Gli acquirenti vengono indirizzati direttamente al tuo shop per completare l’acquisto."
-        },
-        "checkout": {
-          "label": "Pagamento e checkout",
-          "value": "Tuoi",
-          "detail": "L’elaborazione dei pagamenti resta sul tuo sito, con il tuo fornitore attuale."
-        },
-        "revenue": {
-          "label": "Fatturato",
-          "value": "100% tuo",
-          "detail": "Nessun costo di attivazione, pubblicazione o vendita. Non prendiamo commissioni."
-        },
-        "channels": {
-          "label": "Altri canali",
-          "value": "Invariati",
-          "detail": "Continua a vendere sul tuo sito e su tutte le piattaforme che già utilizzi."
-        },
-        "data": {
-          "label": "Dati di prodotto",
-          "value": "Solo dati pubblici",
-          "detail": "Sincronizziamo le informazioni di prodotto pubblicamente visibili per renderle più facili da trovare. Puoi rimuoverle in qualsiasi momento."
-        },
-        "partnership": {
-          "label": "Partnership",
-          "value": "Terminabile in qualsiasi momento",
-          "detail": "Senza preavviso né motivazione. Su richiesta rimuoviamo subito tutti i tuoi prodotti."
         }
       }
     }

@@ -1607,88 +1607,6 @@
         }
       }
     },
-    "discovery": {
-      "title": "Auffindbar, während sich die Suche wandelt",
-      "subtitle": "Immer mehr Menschen entdecken Produkte über KI-Antworten und Assistenten, nicht mehr über eine klassische Suche. Aura Historia bereitet sich mit strukturierten Katalogdaten und offenem Zugang für KI-Werkzeuge auf diese neuen Wege vor, damit die Stücke, die Sie bei uns listen, auf mehr Wegen gefunden werden können.",
-      "shift": {
-        "label": "Von der Suche zu Agenten · Der Wandel in Zahlen",
-        "title": "Suche und Discovery wandern von klassischen Suchergebnissen zu KI-Antworten und Assistenten, auch bei hochwertigen Stücken",
-        "items": {
-          "search": {
-            "stage": "Suche",
-            "value": "8 %",
-            "claim": "der Google-Besuche mit KI-Zusammenfassung führten zu einem Klick auf ein reguläres Ergebnis. Ohne: 15 %.",
-            "source": "Pew Research · Juli 2025"
-          },
-          "answers": {
-            "stage": "KI-Antworten",
-            "value": "60 %",
-            "claim": "der Erwachsenen in den USA geben an, KI-Zusammenfassungen über den Suchergebnissen gelesen zu haben.",
-            "source": "Pew Research · Juni 2026"
-          },
-          "assistants": {
-            "stage": "Assistenten",
-            "value": "42 %",
-            "claim": "der Erwachsenen in den USA nutzen KI-Chatbots, um nach Informationen zu suchen.",
-            "source": "Pew Research · Juni 2026"
-          },
-          "buying": {
-            "stage": "Kaufen",
-            "value": "54 %",
-            "claim": "der Luxuskäufer in den USA nutzten KI bei ihrem letzten Luxuskauf.",
-            "source": "Bain & Comité Colbert · Juni 2026"
-          },
-          "collecting": {
-            "stage": "Sammeln",
-            "value": "67 %",
-            "claim": "der vermögenden Sammler sehen, dass KI hilft, Künstler und Kunstwerke zu entdecken.",
-            "source": "Art Basel & UBS · Okt. 2026"
-          }
-        },
-        "notesLabel": "So wurden diese Zahlen erhoben",
-        "notes": {
-          "search": "Beobachtete Google-Suchen von Erwachsenen in den USA, März 2025. Ein Vergleich zwischen Suchen, kein Maß für den gesamten Web-Traffic.",
-          "survey2026": "Umfrage unter 5.119 Erwachsenen in den USA, 17.–23. Februar 2026. Selbstauskunft.",
-          "buying": "Umfrage unter Luxuskäufern mit kürzlichem Kauf, April 2026; US-Stichprobe von 559. KI-Nutzung im Sinne der Umfrage.",
-          "collecting": "Umfrage unter 3.100 vermögenden Sammlern in zehn Märkten, 2026."
-        }
-      },
-      "routes": {
-        "label": "Eine Anbindung · Drei Wege, gefunden zu werden",
-        "status": "Jetzt verfügbar",
-        "items": {
-          "aura": {
-            "title": "Die Suche von Aura Historia",
-            "description": "Sammler durchsuchen Händler und Auktionshäuser in ihrer eigenen Sprache und werden benachrichtigt, wenn ein neues Stück zu dem passt, was sie suchen."
-          },
-          "engines": {
-            "title": "Suchmaschinen",
-            "description": "Jedes Angebot erhält eine eigene Seite mit strukturierten Produktdaten, offen für Suchmaschinen und ihre KI-Funktionen."
-          },
-          "assistants": {
-            "title": "KI-Assistenten und Agenten",
-            "description": "Assistenten, die externe Werkzeuge nutzen können, durchsuchen unseren öffentlichen Katalog, Ihre Angebote eingeschlossen, ganz ohne Konto."
-          }
-        },
-        "detailToggle": "Wie funktioniert das?",
-        "detailLabel": "Technisches Detail",
-        "detail": "Wir betreiben einen öffentlichen MCP-Server (Model Context Protocol, ein offener Standard, mit dem KI-Werkzeuge Daten lesen) und eine REST-API. Sie müssen nichts installieren oder betreiben."
-      },
-      "apps": {
-        "label": "Unsere Apps für KI-Assistenten",
-        "intro": "Mit unseren Apps von Aura Historia durchsuchen Menschen den Katalog, Ihre Angebote eingeschlossen, direkt in dem Assistenten, den sie fragen. Jede App erscheint im Verzeichnis des jeweiligen Assistenten, sobald das Unternehmen dahinter sie geprüft hat.",
-        "available": "Jetzt verfügbar",
-        "status": "In Entwicklung",
-        "google": "Google Suche & Gemini"
-      },
-      "disclaimer": "Wir bestimmen nicht, was Suchmaschinen oder KI-Assistenten anzeigen: Ob und wie sie Ihre Angebote zeigen, entscheiden sie selbst. Apps in Entwicklung sind noch nicht verfügbar und hängen jeweils von der Prüfung durch den Anbieter ab. Aura Historia ist mit OpenAI, Anthropic, Google, xAI und Meta weder verbunden noch wird es von ihnen unterstützt; Produktnamen sind Marken ihrer jeweiligen Inhaber.",
-      "closing": {
-        "title": "Keine KI-Einrichtung auf Ihrer Seite",
-        "body": "Einmal über Shopify, WooCommerce oder unsere API anbinden. Wie auch immer Käufer Ihre Objekte finden: Gekauft wird in Ihrem eigenen Shop.",
-        "apply": "Aufnahme beantragen",
-        "connect": "So funktioniert die Anbindung"
-      }
-    },
     "integrations": {
       "title": "Ihren Bestand anbinden",
       "subtitle": "Nutzen Sie die App oder das Plugin für das Shopsystem, das Sie bereits betreiben oder bauen Sie eine eigene Integration mit gezieltem Zugriff auf Ihren Anbieter.",
@@ -1968,42 +1886,6 @@
       "primary": "Aufnahme beantragen",
       "secondary": "E-Mail an Partner-Team",
       "criteriaLink": "Vorher die fünf Kriterien prüfen"
-    },
-    "ownership": {
-      "title": "Ihre Kunden, Ihr Checkout und Ihre Umsätze bleiben bei Ihnen",
-      "subtitle": "Aura Historia hilft Ihnen mit Auffindbarkeit und potentiellen Käufern. Wir stehen dabei nicht zwischen Ihnen und Ihren Käufern.",
-      "items": {
-        "customers": {
-          "label": "Kundenbeziehung",
-          "value": "Bei Ihnen",
-          "detail": "Käufer werden für den Kauf direkt zu Ihrem Shop weitergeleitet."
-        },
-        "checkout": {
-          "label": "Zahlung & Checkout",
-          "value": "Bei Ihnen",
-          "detail": "Die Zahlungsabwicklung bleibt auf Ihrer Webseite, mit Ihrem bisherigen Anbieter."
-        },
-        "revenue": {
-          "label": "Umsatz",
-          "value": "100 % bei Ihnen",
-          "detail": "Keine Einrichtungs-, Listing- oder Verkaufsgebühren. Wir nehmen keine Provision."
-        },
-        "channels": {
-          "label": "Andere Kanäle",
-          "value": "Unverändert",
-          "detail": "Verkaufen Sie weiter auf Ihrer eigenen Webseite und allen Plattformen, die Sie bereits nutzen."
-        },
-        "data": {
-          "label": "Produktdaten",
-          "value": "Nur öffentliche Angaben",
-          "detail": "Wir synchronisieren öffentlich sichtbare Produktinformationen, um sie besser auffindbar zu machen. Sie können diese jederzeit entfernen."
-        },
-        "partnership": {
-          "label": "Partnerschaft",
-          "value": "Jederzeit beendbar",
-          "detail": "Ohne Frist und ohne Begründung. Auf Wunsch entfernen wir all Ihre Produkte umgehend."
-        }
-      }
     }
   },
   "apiErrors": {
