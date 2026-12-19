@@ -107,9 +107,6 @@ export default function PartnerHeroSection() {
                         >
                             <Trans i18nKey="partnerProgram.hero.title" />
                         </h1>
-                        <p className="max-w-[600px] text-lead text-pretty text-ink-secondary">
-                            {t("partnerProgram.hero.subtitle")}
-                        </p>
                         <div className="mt-1 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
                             <a
                                 href={`#${PARTNER_PROGRAM_FRAGMENTS.apply}`}

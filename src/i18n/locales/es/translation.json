@@ -1545,8 +1545,7 @@
   },
   "partnerProgram": {
     "hero": {
-      "title": "El programa de socios para comerciantes y casas de subastas",
-      "subtitle": "Los partners de Aura Historia solo son admitidos tras una evaluación cuidadosa. Leemos cada solicitud y admitimos a comerciantes, casas de subastas y plataformas especializados que cumplen nuestros criterios publicados. Una vez admitido, conectas tu tienda en minutos con una integración lista para usar o con nuestra API REST, mientras tus clientes siguen comprando en tu propia web.",
+      "title": "Socio como comerciante o casa de subastas",
       "primaryCta": "Solicitar la admisión",
       "secondaryCta": "Cómo funciona la admisión",
       "preview": {
@@ -1578,12 +1577,12 @@
       }
     },
     "motivation": {
-      "title": "Lo que ganan los socios",
+      "title": "¿Por qué hacerse socio?",
       "subtitle": "Los partners aparecen destacados como especialmente fiables. Eso ayuda a que tus posibles nuevos clientes confíen en ti.",
       "items": {
         "audience": {
           "title": "Comunidad global de coleccionistas",
-          "description": "Llega a compradores de muchos países que buscan activamente arte y antigüedades poco comunes, cada uno en su propio idioma."
+          "description": "Llega a compradores de muchos países que buscan expresamente arte y antigüedades poco comunes, cada uno en su propio idioma."
         },
         "traffic": {
           "title": "Más tráfico cualificado",
@@ -1591,7 +1590,7 @@
         },
         "highIntent": {
           "title": "Consultas con intención de compra",
-          "description": "Nuestra búsqueda conecta a los coleccionistas con lo que realmente buscan, así que las visitas que recibes llegan dispuestas a comprar."
+          "description": "Nuestra búsqueda conecta a los coleccionistas con lo que realmente buscan, así llegan a ti los visitantes que buscan lo que vendes."
         },
         "trust": {
           "title": "Una asociación con peso",
@@ -1599,7 +1598,7 @@
         },
         "realtime": {
           "title": "Sincronización en tiempo real",
-          "description": "Las piezas nuevas aparecen en nuestra búsqueda en cuanto las publicas, para que tus compradores sean los primeros en saberlo."
+          "description": "Las piezas nuevas aparecen en nuestra búsqueda casi en tiempo real en cuanto las publicas, para que tus compradores sean los primeros en saberlo."
         },
         "noCommission": {
           "title": "Sin comisión por venta",
@@ -1609,7 +1608,7 @@
     },
     "integrations": {
       "title": "Conecta tu inventario",
-      "subtitle": "Usa la app o el plugin del sistema de tienda que ya utilizas, o crea una integración propia con acceso limitado a tu proveedor.",
+      "subtitle": "Usa la app o el plugin del sistema de tienda que ya utilizas, o crea tu propia integración con nuestra API REST.",
       "woocommerce": {
         "title": "Partner Connect para WooCommerce®",
         "description": "Instala nuestra extensión directamente desde el directorio de plugins de WordPress. Ella se encarga de la sincronización.",
@@ -1637,11 +1636,11 @@
       "trademarks": "Shopify es una marca de Shopify Inc. WooCommerce® y sus diseños asociados son marcas de Automattic Inc. WordPress es una marca de la WordPress Foundation."
     },
     "howEasy": {
-      "title": "Admisión tras una revisión según criterios publicados",
+      "title": "En qué nos fijamos",
       "steps": {
         "connect": {
           "title": "Conecta",
-          "description": "Una vez admitido, tu proveedor aparece en el panel de partners. Conecta Shopify, WooCommerce o nuestra API, y tus piezas aparecerán en nuestra búsqueda."
+          "description": "Una vez admitido, tu proveedor aparece en el panel de partners. Conecta Shopify, WooCommerce o nuestra API, y tus piezas aparecerán en nuestra búsqueda. En algunos casos también es posible obtener el estatus de socio sin conectar tu tienda directamente."
         },
         "review": {
           "title": "Evaluación",
@@ -1679,7 +1678,7 @@
         },
         "kicker": "Antes de solicitar",
         "title": "Cinco criterios de admisión",
-        "intro": "Evaluamos cada solicitud según estos cinco criterios. Si tu negocio no los cumple todos, solicita igualmente: un miembro de nuestro equipo lee cada solicitud y puede hacer excepciones."
+        "intro": "Evaluamos cada solicitud según estos cinco criterios. Si tu negocio no los cumple todos, solicita igualmente, ya que a veces son posibles excepciones."
       }
     },
     "faq": {

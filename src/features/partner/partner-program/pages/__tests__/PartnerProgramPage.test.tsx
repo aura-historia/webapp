@@ -17,12 +17,12 @@ describe("PartnerProgramPage", () => {
         expect(
             screen.getByRole("heading", {
                 level: 1,
-                name: "Das Partnerprogramm für Händler und Auktionshäuser",
+                name: "Partner als Händler oder Auktionshaus",
             }),
         ).toBeInTheDocument();
         for (const name of [
-            "Was Partner gewinnen",
-            "Aufnahme nach Prüfung anhand veröffentlichter Standards",
+            "Warum Partner werden?",
+            "Worauf wir achten",
             "Ihren Bestand anbinden",
             "Fragen von Partnern",
             "Bewerben Sie sich als Partner",
@@ -35,8 +35,8 @@ describe("PartnerProgramPage", () => {
         expect(
             screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
         ).toEqual([
-            "Was Partner gewinnen",
-            "Aufnahme nach Prüfung anhand veröffentlichter Standards",
+            "Warum Partner werden?",
+            "Worauf wir achten",
             "Ihren Bestand anbinden",
             "Fragen von Partnern",
             "Bewerben Sie sich als Partner",
@@ -76,7 +76,7 @@ describe("PartnerProgramPage", () => {
         const section = screen
             .getByRole("heading", {
                 level: 2,
-                name: "Aufnahme nach Prüfung anhand veröffentlichter Standards",
+                name: "Worauf wir achten",
             })
             .closest("section") as HTMLElement;
         expect(

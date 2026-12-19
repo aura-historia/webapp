@@ -1545,8 +1545,7 @@
   },
   "partnerProgram": {
     "hero": {
-      "title": "Das Partnerprogramm für Händler und Auktionshäuser",
-      "subtitle": "Partner von Aura Historia werden erst nach sorgfältiger Prüfung aufgenommen. Wir lesen jede Bewerbung und nehmen spezialisierte Händler, Auktionshäuser und Plattformen auf, die unsere veröffentlichten Kriterien erfüllen. Nach der Aufnahme binden Sie Ihren Shop in wenigen Minuten durch fertige Integrationen oder unsere REST API an, während Kunden weiterhin auf Ihrer eigenen Webseite kaufen.",
+      "title": "Partner als Händler oder Auktionshaus",
       "primaryCta": "Aufnahme beantragen",
       "secondaryCta": "So funktioniert die Aufnahme",
       "preview": {
@@ -1578,12 +1577,12 @@
       }
     },
     "motivation": {
-      "title": "Was Partner gewinnen",
+      "title": "Warum Partner werden?",
       "subtitle": "Partner sind als besonders vertrauenswürdig hervorgehoben. Das hilft beim Vertrauensaufbau Ihrer potentiellen neuen Kunden.",
       "items": {
         "audience": {
           "title": "Globale Sammler-Community",
-          "description": "Erreichen Sie Käufer in vielen Ländern, die gezielt nach seltener Kunst und seltenen Antiquitäten suchen, jeweils in ihrer eigenen Sprache."
+          "description": "Erreichen Sie Käufer in vielen Ländern, die gezielt nach seltener Kunst und Antiquitäten suchen, jeweils in ihrer eigenen Sprache."
         },
         "traffic": {
           "title": "Mehr qualifizierter Traffic",
@@ -1591,7 +1590,7 @@
         },
         "highIntent": {
           "title": "Anfragen mit Kaufabsicht",
-          "description": "Unsere Suche bringt Sammler zu dem, wonach sie tatsächlich suchen. So kommen Besucher zu Ihnen, die kaufbereit sind."
+          "description": "Unsere Suche bringt Sammler zu dem, wonach sie tatsächlich suchen. So kommen die Besucher zu Ihnen, die das wollen, was Sie verkaufen."
         },
         "trust": {
           "title": "Eine Partnerschaft mit Gewicht",
@@ -1599,7 +1598,7 @@
         },
         "realtime": {
           "title": "Echtzeit-Synchronisation",
-          "description": "Neue Stücke erscheinen in unserer Suche, sobald Sie sie einstellen. So erfahren Ihre Käufer als Erste davon."
+          "description": "Neue Stücke erscheinen in nahezu Echtzeit in unserer Suche, sobald Sie sie einstellen. So erfahren Ihre Käufer als Erste davon."
         },
         "noCommission": {
           "title": "Keine Verkaufsprovision",
@@ -1609,7 +1608,7 @@
     },
     "integrations": {
       "title": "Ihren Bestand anbinden",
-      "subtitle": "Nutzen Sie die App oder das Plugin für das Shopsystem, das Sie bereits betreiben oder bauen Sie eine eigene Integration mit gezieltem Zugriff auf Ihren Anbieter.",
+      "subtitle": "Nutzen Sie die App oder das Plugin für das Shopsystem, das Sie bereits benutzen oder bauen Sie mithilfe unserer REST API eine eigene Integration.",
       "woocommerce": {
         "title": "Partner Connect für WooCommerce®",
         "description": "Installieren Sie unsere Erweiterung direkt über das WordPress-Plugin-Verzeichnis. Diese übernimmt die Synchronisation für Sie.",
@@ -1637,11 +1636,11 @@
       "trademarks": "Shopify ist eine Marke von Shopify Inc. WooCommerce® und die zugehörigen Designs sind Marken von Automattic Inc. WordPress ist eine Marke der WordPress Foundation."
     },
     "howEasy": {
-      "title": "Aufnahme nach Prüfung anhand veröffentlichter Standards",
+      "title": "Worauf wir achten",
       "steps": {
         "connect": {
           "title": "Anbinden",
-          "description": "Nach der Aufnahme erscheint Ihr Anbieter im Partner-Dashboard. Binden Sie Shopify, WooCommerce oder unsere API an, danach erscheinen Ihre Objekte in unserer Suche."
+          "description": "Nach der Aufnahme erscheint Ihr Anbieter im Partner-Dashboard. Binden Sie Shopify, WooCommerce oder unsere API an, danach erscheinen Ihre Objekte in unserer Suche. Mitunter besteht auch die Möglichkeit, den Partner-Status zu erlangen, ohne Ihren Shop direkt anzubinden."
         },
         "review": {
           "title": "Prüfung",
@@ -1679,7 +1678,7 @@
         },
         "kicker": "Vor Ihrer Bewerbung",
         "title": "Fünf Kriterien für die Aufnahme",
-        "intro": "Wir prüfen jede Bewerbung anhand dieser fünf Kriterien. Erfüllt Ihr Unternehmen nicht alle, bewerben Sie sich trotzdem: Ein Mitglied unseres Teams liest jede Bewerbung und kann Ausnahmen machen."
+        "intro": "Wir prüfen jede Bewerbung anhand dieser fünf Kriterien. Falls Ihr Unternehmen nicht alle davon erfüllt, bewerben Sie sich trotzdem, da mitunter Ausnahmen möglich sind."
       }
     },
     "faq": {

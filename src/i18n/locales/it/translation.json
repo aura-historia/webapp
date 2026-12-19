@@ -1545,8 +1545,7 @@
   },
   "partnerProgram": {
     "hero": {
-      "title": "Il programma partner per commercianti e case d’asta",
-      "subtitle": "I partner di Aura Historia vengono ammessi solo dopo un’attenta valutazione. Leggiamo ogni candidatura e ammettiamo mercanti, case d’asta e piattaforme specializzati che soddisfano i nostri criteri pubblicati. Una volta ammesso, colleghi il tuo shop in pochi minuti con un’integrazione pronta o con la nostra API REST, mentre i clienti continuano ad acquistare sul tuo sito.",
+      "title": "Partner come commerciante o casa d’asta",
       "primaryCta": "Richiedi l’ammissione",
       "secondaryCta": "Come funziona l’ammissione",
       "preview": {
@@ -1578,12 +1577,12 @@
       }
     },
     "motivation": {
-      "title": "Cosa ottengono i partner",
+      "title": "Perché diventare partner?",
       "subtitle": "I partner sono evidenziati come particolarmente affidabili. Questo aiuta i tuoi potenziali nuovi clienti a fidarsi di te.",
       "items": {
         "audience": {
           "title": "Community globale di collezionisti",
-          "description": "Raggiungi acquirenti di molti paesi che cercano attivamente arte e pezzi d’antiquariato rari, ciascuno nella propria lingua."
+          "description": "Raggiungi acquirenti di molti paesi che cercano espressamente arte e pezzi d’antiquariato rari, ciascuno nella propria lingua."
         },
         "traffic": {
           "title": "Più traffico qualificato",
@@ -1591,7 +1590,7 @@
         },
         "highIntent": {
           "title": "Richieste con intenzione d’acquisto",
-          "description": "La nostra ricerca collega i collezionisti a ciò che cercano davvero, così i visitatori che ricevi arrivano pronti ad acquistare."
+          "description": "La nostra ricerca collega i collezionisti a ciò che cercano davvero, così arrivano da te i visitatori che vogliono ciò che vendi."
         },
         "trust": {
           "title": "Una partnership che conta",
@@ -1599,7 +1598,7 @@
         },
         "realtime": {
           "title": "Sincronizzazione in tempo reale",
-          "description": "I nuovi pezzi compaiono nella nostra ricerca non appena li pubblichi, così i tuoi acquirenti sono i primi a saperlo."
+          "description": "I nuovi pezzi compaiono nella nostra ricerca quasi in tempo reale non appena li pubblichi, così i tuoi acquirenti sono i primi a saperlo."
         },
         "noCommission": {
           "title": "Nessuna commissione di vendita",
@@ -1609,7 +1608,7 @@
     },
     "integrations": {
       "title": "Collega il tuo inventario",
-      "subtitle": "Usa l’app o il plugin del sistema di shop che usi già, oppure crea un’integrazione personalizzata con accesso limitato al tuo fornitore.",
+      "subtitle": "Usa l’app o il plugin del sistema di shop che usi già, oppure crea una tua integrazione con la nostra API REST.",
       "woocommerce": {
         "title": "Partner Connect per WooCommerce®",
         "description": "Installa la nostra estensione direttamente dalla directory dei plugin di WordPress. Pensa lei alla sincronizzazione.",
@@ -1637,11 +1636,11 @@
       "trademarks": "Shopify è un marchio di Shopify Inc. WooCommerce® e i design associati sono marchi di Automattic Inc. WordPress è un marchio della WordPress Foundation."
     },
     "howEasy": {
-      "title": "Ammissione previa verifica secondo criteri pubblicati",
+      "title": "Cosa valutiamo",
       "steps": {
         "connect": {
           "title": "Collega",
-          "description": "Una volta ammesso, il tuo fornitore compare nella dashboard partner. Collega Shopify, WooCommerce o la nostra API e i tuoi pezzi compariranno nella nostra ricerca."
+          "description": "Una volta ammesso, il tuo fornitore compare nella dashboard partner. Collega Shopify, WooCommerce o la nostra API e i tuoi pezzi compariranno nella nostra ricerca. In alcuni casi è anche possibile ottenere lo status di partner senza collegare direttamente il tuo shop."
         },
         "review": {
           "title": "Valutazione",
@@ -1679,7 +1678,7 @@
         },
         "kicker": "Prima di candidarti",
         "title": "Cinque criteri di ammissione",
-        "intro": "Valutiamo ogni candidatura secondo questi cinque criteri. Se la tua attività non li soddisfa tutti, candidati comunque: un membro del nostro team legge ogni candidatura e può fare eccezioni."
+        "intro": "Valutiamo ogni candidatura secondo questi cinque criteri. Se la tua attività non li soddisfa tutti, candidati comunque, perché a volte sono possibili eccezioni."
       }
     },
     "faq": {

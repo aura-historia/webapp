@@ -1545,8 +1545,7 @@
   },
   "partnerProgram": {
     "hero": {
-      "title": "Le programme partenaires pour les marchands et les maisons de ventes",
-      "subtitle": "Les partenaires d’Aura Historia ne sont admis qu’après un examen attentif. Nous lisons chaque candidature et admettons les marchands, maisons de ventes et plateformes spécialisés qui répondent à nos critères publiés. Une fois admis, vous connectez votre boutique en quelques minutes grâce à une intégration prête à l’emploi ou à notre API REST, et vos clients continuent d’acheter sur votre propre site.",
+      "title": "Partenaire en tant que marchand ou maison de ventes",
       "primaryCta": "Demander l’admission",
       "secondaryCta": "Comment se passe l’admission",
       "preview": {
@@ -1578,12 +1577,12 @@
       }
     },
     "motivation": {
-      "title": "Ce que les partenaires y gagnent",
+      "title": "Pourquoi devenir partenaire ?",
       "subtitle": "Les partenaires sont mis en avant comme particulièrement dignes de confiance. Cela aide vos futurs clients à vous faire confiance.",
       "items": {
         "audience": {
           "title": "Communauté mondiale de collectionneurs",
-          "description": "Touchez des acheteurs de nombreux pays qui recherchent activement de l’art et des antiquités rares, chacun dans sa propre langue."
+          "description": "Touchez des acheteurs de nombreux pays qui recherchent précisément de l’art et des antiquités rares, chacun dans sa propre langue."
         },
         "traffic": {
           "title": "Plus de trafic qualifié",
@@ -1591,7 +1590,7 @@
         },
         "highIntent": {
           "title": "Des demandes avec intention d’achat",
-          "description": "Notre recherche relie les collectionneurs à ce qu’ils cherchent réellement : les visiteurs que vous recevez arrivent prêts à acheter."
+          "description": "Notre recherche relie les collectionneurs à ce qu’ils cherchent réellement : les visiteurs qui viennent à vous veulent ce que vous vendez."
         },
         "trust": {
           "title": "Un partenariat qui a du poids",
@@ -1599,7 +1598,7 @@
         },
         "realtime": {
           "title": "Synchronisation en temps réel",
-          "description": "Les nouvelles pièces apparaissent dans notre recherche dès que vous les publiez : vos acheteurs sont les premiers informés."
+          "description": "Les nouvelles pièces apparaissent dans notre recherche quasiment en temps réel dès que vous les publiez : vos acheteurs sont les premiers informés."
         },
         "noCommission": {
           "title": "Sans commission de vente",
@@ -1609,7 +1608,7 @@
     },
     "integrations": {
       "title": "Connectez votre inventaire",
-      "subtitle": "Utilisez l’application ou le plugin du système de boutique que vous utilisez déjà, ou créez une intégration sur mesure avec un accès limité à votre fournisseur.",
+      "subtitle": "Utilisez l’application ou le plugin du système de boutique que vous utilisez déjà, ou créez votre propre intégration avec notre API REST.",
       "woocommerce": {
         "title": "Partner Connect pour WooCommerce®",
         "description": "Installez notre extension directement depuis le répertoire des plugins WordPress. Elle se charge de la synchronisation.",
@@ -1637,11 +1636,11 @@
       "trademarks": "Shopify est une marque de Shopify Inc. WooCommerce® et ses designs associés sont des marques d’Automattic Inc. WordPress est une marque de la WordPress Foundation."
     },
     "howEasy": {
-      "title": "Une admission sur examen, selon des critères publiés",
+      "title": "Ce que nous examinons",
       "steps": {
         "connect": {
           "title": "Connectez",
-          "description": "Une fois admis, votre fournisseur apparaît dans le tableau de bord partenaire. Connectez Shopify, WooCommerce ou notre API, et vos pièces apparaissent ensuite dans notre recherche."
+          "description": "Une fois admis, votre fournisseur apparaît dans le tableau de bord partenaire. Connectez Shopify, WooCommerce ou notre API, et vos pièces apparaissent ensuite dans notre recherche. Dans certains cas, il est aussi possible d’obtenir le statut de partenaire sans connecter directement votre boutique."
         },
         "review": {
           "title": "Examen",
@@ -1679,7 +1678,7 @@
         },
         "kicker": "Avant de candidater",
         "title": "Cinq critères d’admission",
-        "intro": "Nous examinons chaque candidature au regard de ces cinq critères. Si votre entreprise ne les remplit pas tous, candidatez quand même : un membre de notre équipe lit chaque candidature et peut faire des exceptions."
+        "intro": "Nous examinons chaque candidature au regard de ces cinq critères. Si votre entreprise ne les remplit pas tous, candidatez quand même, car des exceptions sont parfois possibles."
       }
     },
     "faq": {
