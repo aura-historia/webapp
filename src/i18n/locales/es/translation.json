@@ -1406,9 +1406,18 @@
         "comparisonPriceDatabase": {
           "question": "¿Aura Historia es una base de datos de precios?",
           "answer": "No. Los precios históricos de subastas pueden ser útiles, pero no muestran automáticamente qué está disponible hoy. Aura Historia se centra en disponibilidad actual, seguimiento y señales de mercado a tiempo."
+        },
+        "partnerListing": {
+          "question": "¿Puedo mostrar mis objetos en Aura Historia como comerciante o casa de subastas?",
+          "answer": "Sí, a través de nuestro programa de socios. Comerciantes, casas de subastas y plataformas solicitan la admisión, y leemos cada solicitud nosotros mismos. Una vez admitido, conectas tu tienda mediante WooCommerce, Shopify o nuestra API; los compradores siguen comprando en tu propia web."
+        },
+        "partnerCost": {
+          "question": "¿Cuánto cuesta el programa de socios?",
+          "answer": "Nada. No hay tarifas de alta, de publicación ni de venta, y los compradores finalizan la compra en tu tienda, así que conservas el 100 % de tus ingresos."
         }
       },
-      "contact": "¿Tienes otra pregunta? Escribe a <mail>{{email}}</mail>"
+      "contact": "¿Tienes otra pregunta? Escribe a <mail>{{email}}</mail>",
+      "partnerProgramLink": "Sobre el programa de socios"
     },
     "hero": {
       "title": "El mercado mundial de arte y antigüedades en una sola búsqueda",

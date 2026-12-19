@@ -53,4 +53,21 @@ describe("buildLandingStructuredData", () => {
             acceptedAnswer: { "@type": "Answer", text: testI18n.t(FAQ_DATA[0].answerKey) },
         });
     });
+
+    it("publishes the partner questions with their plain answers, without the link", () => {
+        const [, faqPage] = build();
+        const partner = FAQ_DATA.filter((item) => item.linksPartnerProgram);
+
+        expect(partner).toHaveLength(2);
+        for (const item of partner) {
+            expect(faqPage.mainEntity).toContainEqual({
+                "@type": "Question",
+                name: testI18n.t(item.questionKey),
+                acceptedAnswer: { "@type": "Answer", text: testI18n.t(item.answerKey) },
+            });
+        }
+        expect(JSON.stringify(faqPage)).not.toContain(
+            testI18n.t("landingPage.faq.partnerProgramLink"),
+        );
+    });
 });

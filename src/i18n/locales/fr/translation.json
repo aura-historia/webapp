@@ -1406,9 +1406,18 @@
         "comparisonPriceDatabase": {
           "question": "Aura Historia est-elle une base de données de prix ?",
           "answer": "Non. Les prix d’adjudication historiques peuvent être utiles, mais ils ne montrent pas automatiquement ce qui est disponible aujourd’hui. Aura Historia se concentre sur la disponibilité actuelle, le suivi et les signaux de marché au bon moment."
+        },
+        "partnerListing": {
+          "question": "Puis-je présenter mes objets sur Aura Historia en tant que marchand ou maison de ventes ?",
+          "answer": "Oui, grâce à notre programme partenaires. Marchands, maisons de ventes et plateformes demandent leur admission, et nous lisons nous-mêmes chaque candidature. Une fois admis, vous connectez votre boutique via WooCommerce, Shopify ou notre API ; les acheteurs continuent d’acheter sur votre propre site."
+        },
+        "partnerCost": {
+          "question": "Combien coûte le programme partenaires ?",
+          "answer": "Rien. Aucun frais d’inscription, de mise en ligne ou de vente, et les acheteurs finalisent leur achat dans votre boutique : vous conservez 100 % de votre chiffre d’affaires."
         }
       },
-      "contact": "Une autre question ? Écrivez à <mail>{{email}}</mail>"
+      "contact": "Une autre question ? Écrivez à <mail>{{email}}</mail>",
+      "partnerProgramLink": "Découvrir le programme partenaires"
     },
     "hero": {
       "title": "Le marché mondial de l’art et des antiquités en une seule recherche",

@@ -1,21 +1,27 @@
-import { useId, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { type ReactNode, useId, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { LandingSection } from "@/components/common/LandingSection.tsx";
 import { SectionHeading } from "@/components/common/SectionHeading.tsx";
 import { FAQ_DATA } from "@/features/landing/components/faq-section/FAQSection.data.ts";
 import { LANDING_PAGE_FRAGMENTS } from "@/features/landing/config/landingPageFragments.ts";
 import { useHiddenUntilFound } from "@/hooks/common/useHiddenUntilFound.ts";
+import { buttonVariants } from "@/components/ui/button.tsx";
 import { cn } from "@/lib/utils.ts";
 import { CONTACT_EMAIL } from "@/lib/contact.ts";
 
 export function FaqItem({
     question,
     answer,
+    link,
     isOpen,
     onToggle,
 }: {
     readonly question: string;
     readonly answer: string;
+    /** A link under the answer, to the page that tells more. */
+    readonly link?: ReactNode;
     readonly isOpen: boolean;
     readonly onToggle: () => void;
 }) {
@@ -65,8 +71,26 @@ export function FaqItem({
                 )}
             >
                 {answer}
+                {link && <span className="mt-3 block">{link}</span>}
             </p>
         </div>
+    );
+}
+
+/** The link under the answers for dealers and auction houses. */
+function PartnerProgramLink() {
+    const { t } = useTranslation();
+
+    return (
+        <Link
+            to="/$lng/partner-program"
+            params={true}
+            from="/$lng"
+            className={buttonVariants({ variant: "link", size: "md" })}
+        >
+            {t("landingPage.faq.partnerProgramLink")}
+            <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+        </Link>
     );
 }
 
@@ -107,6 +131,7 @@ export default function FAQSection() {
                         key={item.questionKey}
                         question={t(item.questionKey)}
                         answer={t(item.answerKey)}
+                        link={item.linksPartnerProgram && <PartnerProgramLink />}
                         isOpen={openIndex === index}
                         onToggle={() => setOpenIndex((current) => (current === index ? -1 : index))}
                     />

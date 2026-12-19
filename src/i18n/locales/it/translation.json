@@ -1406,9 +1406,18 @@
         "comparisonPriceDatabase": {
           "question": "Aura Historia è un database dei prezzi?",
           "answer": "No. I prezzi storici d’asta possono essere utili, ma non mostrano automaticamente cosa è disponibile oggi. Aura Historia si concentra sulla disponibilità attuale, sull’osservazione e su segnali di mercato tempestivi."
+        },
+        "partnerListing": {
+          "question": "Posso mostrare i miei oggetti su Aura Historia come commerciante o casa d’asta?",
+          "answer": "Sì, tramite il nostro programma partner. Commercianti, case d’asta e piattaforme chiedono l’ammissione e leggiamo noi ogni candidatura. Una volta ammesso, colleghi il tuo shop tramite WooCommerce, Shopify o la nostra API; gli acquirenti continuano a comprare sul tuo sito."
+        },
+        "partnerCost": {
+          "question": "Quanto costa il programma partner?",
+          "answer": "Niente. Nessun costo di attivazione, di pubblicazione o di vendita, e gli acquirenti concludono l’acquisto nel tuo shop: mantieni il 100 % dei ricavi."
         }
       },
-      "contact": "Hai un’altra domanda? Scrivi a <mail>{{email}}</mail>"
+      "contact": "Hai un’altra domanda? Scrivi a <mail>{{email}}</mail>",
+      "partnerProgramLink": "Scopri il programma partner"
     },
     "hero": {
       "title": "Il mercato mondiale dell’arte e dell’antiquariato in un’unica ricerca",

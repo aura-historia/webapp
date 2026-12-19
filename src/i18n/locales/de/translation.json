@@ -1406,9 +1406,18 @@
         "comparisonPriceDatabase": {
           "question": "Ist Aura Historia eine Preisdatenbank?",
           "answer": "Nein. Historische Zuschlagspreise können hilfreich sein, zeigen aber nicht automatisch, was heute verfügbar ist. Aura Historia konzentriert sich auf aktuelle Verfügbarkeit, Beobachtung und rechtzeitige Marktsignale."
+        },
+        "partnerListing": {
+          "question": "Kann ich meine Objekte als Händler oder Auktionshaus auf Aura Historia zeigen?",
+          "answer": "Ja, über unser Partnerprogramm. Händler, Auktionshäuser und Plattformen bewerben sich um Aufnahme, und wir lesen jede Bewerbung selbst. Nach der Aufnahme verbinden Sie Ihren Shop über WooCommerce, Shopify oder unsere API; gekauft wird weiterhin auf Ihrer eigenen Website."
+        },
+        "partnerCost": {
+          "question": "Was kostet das Partnerprogramm?",
+          "answer": "Nichts. Es fallen keine Einrichtungs-, Listing- oder Verkaufsgebühren an, und Käufer schließen den Kauf in Ihrem Shop ab – Sie behalten 100 % Ihres Umsatzes."
         }
       },
-      "contact": "Noch etwas auf dem Herzen? Schreiben Sie an <mail>{{email}}</mail>"
+      "contact": "Noch etwas auf dem Herzen? Schreiben Sie an <mail>{{email}}</mail>",
+      "partnerProgramLink": "Zum Partnerprogramm"
     },
     "hero": {
       "title": "Der weltweite Kunst- und Antiquitätenmarkt in einer Suche",

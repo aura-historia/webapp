@@ -33,9 +33,39 @@ describe("FAQSection", () => {
             screen.getByText("Kann ich einen Händler oder eine Quelle vorschlagen?"),
         ).toBeInTheDocument();
         expect(
+            screen.getByText(
+                "Kann ich meine Objekte als Händler oder Auktionshaus auf Aura Historia zeigen?",
+            ),
+        ).toBeInTheDocument();
+        expect(screen.getByText("Was kostet das Partnerprogramm?")).toBeInTheDocument();
+        expect(
             screen.getByText("Worin unterscheidet sich Aura Historia von Auktionsaggregatoren?"),
         ).toBeInTheDocument();
         expect(screen.getByText("Ist Aura Historia eine Preisdatenbank?")).toBeInTheDocument();
+    });
+
+    it("links the partner program under the answers for dealers and auction houses", async () => {
+        const user = userEvent.setup();
+        // Only the open answer is shown; the first answer has no link.
+        expect(screen.queryByRole("link", { name: "Zum Partnerprogramm" })).not.toBeInTheDocument();
+
+        await user.click(
+            screen.getByRole("button", {
+                name: /Kann ich meine Objekte als Händler oder Auktionshaus/,
+            }),
+        );
+        expect(screen.getByText(/Ja, über unser Partnerprogramm/)).toBeVisible();
+        expect(screen.getByRole("link", { name: "Zum Partnerprogramm" })).toHaveAttribute(
+            "href",
+            "/de/partner-program",
+        );
+
+        await user.click(screen.getByRole("button", { name: /Was kostet das Partnerprogramm/ }));
+        expect(screen.getByText(/Nichts\. Es fallen keine/)).toBeVisible();
+        expect(screen.getByRole("link", { name: "Zum Partnerprogramm" })).toHaveAttribute(
+            "href",
+            "/de/partner-program",
+        );
     });
 
     it("opens the first answer by default", () => {

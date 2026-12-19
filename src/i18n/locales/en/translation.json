@@ -1406,9 +1406,18 @@
         "comparisonPriceDatabase": {
           "question": "Is Aura Historia a price database?",
           "answer": "No. Historical auction prices can be useful, but they do not automatically show what is available now. Aura Historia focuses on current discovery, monitoring, and timely market signals."
+        },
+        "partnerListing": {
+          "question": "Can I list my objects as a dealer or auction house?",
+          "answer": "Yes, through our partner program. Dealers, auction houses and platforms apply for admission, and we read every application ourselves. Once admitted, you connect your shop through WooCommerce, Shopify or our API; buyers still purchase on your own website."
+        },
+        "partnerCost": {
+          "question": "What does the partner program cost?",
+          "answer": "Nothing. There are no setup, listing or sales fees, and buyers complete their purchase in your shop, so you keep 100% of your revenue."
         }
       },
-      "contact": "Something else on your mind? Write to <mail>{{email}}</mail>"
+      "contact": "Something else on your mind? Write to <mail>{{email}}</mail>",
+      "partnerProgramLink": "About the partner program"
     },
     "hero": {
       "title": "The world's art and antiques market in one search",
