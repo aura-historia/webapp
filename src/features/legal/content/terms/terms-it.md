@@ -4,7 +4,7 @@ I presenti Termini e Condizioni (i "Termini") disciplinano l’utilizzo del sito
 
 ## 1. Fornitore e ambito di applicazione
 
-Il fornitore dei servizi è **Julian Bruder Einzelunternehmen**, operante con il nome commerciale **Aura Historia**, Hardenbergstraße 80, 04275 Lipsia, Germania ("Aura Historia", "noi").
+Il fornitore dei servizi è **Julian Bruder**, imprenditore individuale, operante con il nome commerciale **Aura Historia**, Hardenbergstraße 80, 04275 Lipsia, Germania ("Aura Historia", "noi").
 
 I presenti Termini si applicano a:
 
@@ -32,7 +32,7 @@ L’utente è tenuto a:
 
 I contratti a pagamento possono essere conclusi solo da persone pienamente capaci di agire o con il necessario consenso dei rispettivi rappresentanti legali.
 
-Possiamo sospendere un account utente o limitare temporaneamente singole funzionalità quando sussista un motivo oggettivo, in particolare in caso di incidenti di sicurezza, sospetto abuso, violazioni di legge o problemi di pagamento non risolti.
+Possiamo sospendere un account utente o limitare temporaneamente singole funzionalità quando sussista un motivo oggettivo, in particolare in caso di incidenti di sicurezza, sospetto abuso o violazioni di legge. Per i mancati pagamenti si applica la sezione 6.
 
 ---
 
@@ -100,7 +100,7 @@ Dopo l’efficacia della disdetta, l’accesso ai servizi già pagati rimane nor
 
 Se un pagamento non va a buon fine, possiamo limitare l’accesso alle funzionalità a pagamento dopo avervi informato del mancato pagamento e una volta decorso un termine adeguato per il saldo dell’importo dovuto. La limitazione cessa non appena l’importo dovuto è saldato.
 
-In caso di disdetta ordinaria da parte vostra, non rimborsiamo pro rata i corrispettivi già pagati per il periodo di fatturazione in corso; l’accesso rimane disponibile fino alla fine di tale periodo. Ciò non vale nella misura in cui abbiate diritto per legge a un rimborso, in particolare dopo un recesso (sezione 7), dopo la cessazione del contratto a seguito di una modifica ai sensi della sezione 14, dopo una vostra legittima risoluzione straordinaria oppure se poniamo fine al rapporto contrattuale senza che ciò sia a voi imputabile.
+In caso di disdetta ordinaria da parte vostra, non rimborsiamo pro rata i corrispettivi già pagati per il periodo di fatturazione in corso; l’accesso rimane disponibile fino alla fine di tale periodo. Ciò non vale nella misura in cui abbiate diritto per legge a un rimborso, in particolare dopo un recesso (sezione 7), quando esercitate i vostri diritti legali in caso di difetti (sezione 8), dopo la cessazione del contratto a seguito di una modifica ai sensi della sezione 14, dopo una vostra legittima risoluzione straordinaria oppure se poniamo fine al rapporto contrattuale senza che ciò sia a voi imputabile.
 
 ---
 
@@ -112,44 +112,44 @@ Nei contratti a distanza i consumatori dispongono di un diritto legale di recess
 
 **Diritto di recesso**
 
-Avete il diritto di recedere dal presente contratto entro quattordici giorni senza dover fornire alcuna motivazione.
+Lei ha il diritto di recedere dal contratto, senza indicarne le ragioni, entro 14 giorni.
 
-Il periodo di recesso è di quattordici giorni a partire dal giorno della conclusione del contratto.
+Il periodo di recesso scade dopo 14 giorni dal giorno della conclusione del contratto.
 
-Per esercitare il diritto di recesso, dovete informarci a:
+Per esercitare il diritto di recesso, Lei è tenuto a informarci
 
-**Julian Bruder Einzelunternehmen / Aura Historia**  
+**Julian Bruder / Aura Historia**  
 Hardenbergstraße 80  
 04275 Lipsia  
 Germania  
 Email: [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-mediante una dichiarazione esplicita (ad esempio via email o lettera) della vostra decisione di recedere dal presente contratto. A tal fine potete utilizzare il modulo tipo di recesso allegato, ma non è obbligatorio.
+della sua decisione di recedere dal presente contratto tramite una dichiarazione esplicita (ad esempio lettera inviata per posta o posta elettronica). A tal fine può utilizzare il modulo tipo di recesso allegato, ma non è obbligatorio.
 
-Per rispettare il termine di recesso, è sufficiente che inviate la comunicazione relativa all’esercizio del diritto prima della scadenza del periodo di recesso.
+Per rispettare il termine di recesso, è sufficiente che Lei invii la comunicazione relativa all’esercizio del diritto di recesso prima della scadenza del periodo di recesso.
 
 ### 7.2 Effetti del recesso
 
-Se recedete dal presente contratto, vi rimborseremo tutti i pagamenti ricevuti da voi, inclusi eventuali costi di consegna (nella misura in cui tali costi siano effettivamente sorti), senza indebito ritardo e comunque entro quattordici giorni dal giorno in cui riceviamo la comunicazione del vostro recesso.
+Se Lei recede dal presente contratto, Le saranno rimborsati tutti i pagamenti che ha effettuato a nostro favore, compresi i costi di consegna (ad eccezione dei costi supplementari derivanti dalla Sua eventuale scelta di un tipo di consegna diverso dal tipo meno costoso di consegna standard da noi offerto), senza indebito ritardo e in ogni caso non oltre 14 giorni dal giorno in cui siamo informati della Sua decisione di recedere dal presente contratto. Detti rimborsi saranno effettuati utilizzando lo stesso mezzo di pagamento da Lei usato per la transazione iniziale, salvo che Lei non abbia espressamente convenuto altrimenti; in ogni caso, non dovrà sostenere alcun costo quale conseguenza di tale rimborso.
 
-Effettueremo tale rimborso utilizzando lo stesso mezzo di pagamento da voi usato per la transazione iniziale, salvo che abbiate espressamente convenuto altrimenti; in ogni caso non sosterrete alcun costo quale conseguenza del rimborso.
-
-Se avete chiesto che la prestazione dei servizi iniziasse durante il periodo di recesso, dovrete pagarci un importo proporzionale a quanto già fornito fino al momento in cui ci avete informato dell’esercizio del diritto di recesso, in rapporto all’insieme delle prestazioni previste dal contratto.
-
-Il diritto di recesso può estinguersi anticipatamente nel caso di servizi se abbiamo eseguito integralmente il servizio e abbiamo iniziato l’esecuzione solo dopo che avete prestato il vostro consenso espresso e confermato contestualmente di perdere il diritto di recesso una volta eseguito integralmente il contratto.
+Se Lei ha chiesto di iniziare la prestazione di servizi durante il periodo di recesso, è tenuto a pagarci un importo proporzionale a quanto fornito fino al momento in cui Lei ci ha comunicato il Suo recesso dal presente contratto, rispetto a tutte le prestazioni previste dal contratto.
 
 ### 7.3 Modulo tipo di recesso
 
 Compilare e restituire il presente modulo solo se si desidera recedere dal contratto.
 
-> A Julian Bruder Einzelunternehmen / Aura Historia, Hardenbergstraße 80, 04275 Lipsia, Germania, email: contact@aura-historia.com  
+> Destinatario: Julian Bruder / Aura Historia, Hardenbergstraße 80, 04275 Lipsia, Germania, email: contact@aura-historia.com  
 > Con la presente io/noi (*) notifichiamo il recesso dal mio/nostro (*) contratto di vendita dei seguenti beni/servizi (*)  
 > Ordinato il (*) / ricevuto il (*)  
-> Nome del/dei consumatore/i  
-> Indirizzo del/dei consumatore/i  
-> Firma del/dei consumatore/i (solo se il presente modulo è notificato in versione cartacea)  
+> Nome del/dei consumatore(i)  
+> Indirizzo del/dei consumatore(i)  
+> Firma del/dei consumatore(i) (solo se il presente modulo è notificato in versione cartacea)  
 > Data  
 > (*) Cancellare la dicitura inutile.
+
+### 7.4 Estinzione anticipata del diritto di recesso
+
+La presente indicazione non fa parte dell’informativa sul diritto di recesso che precede. Il diritto di recesso può estinguersi anticipatamente nel caso di servizi se abbiamo eseguito integralmente il servizio e abbiamo iniziato l’esecuzione solo dopo che avete prestato il vostro consenso espresso e confermato contestualmente di perdere il diritto di recesso una volta eseguito integralmente il contratto.
 
 ---
 
@@ -221,9 +221,9 @@ La piattaforma tratta contenuti provenienti da fonti di terzi pubblicamente acce
 
 Non verifichiamo l’esattezza, l’autenticità, la provenienza o la liceità degli annunci. I contenuti esterni nonché le classificazioni e le traduzioni assistite dall’IA possono essere incompleti, inesatti o non aggiornati. Fanno fede le indicazioni del fornitore sul suo sito web.
 
-**Contenuti sensibili:** Gli annunci del commercio d’arte e d’antiquariato possono comprendere oggetti provenienti da contesti storici sensibili, compresa l’epoca del nazionalsocialismo, nonché rappresentazioni di nudo e rappresentazioni erotiche. Tali oggetti compaiono perché sono offerti in commercio; ciò non comporta alcuna approvazione dei contenuti rappresentati. Le immagini classificate come sensibili o non ancora classificate sono da noi nascoste per impostazione predefinita. Vengono mostrate solo agli utenti che hanno effettuato l’accesso e che lo hanno espressamente attivato nelle impostazioni del proprio account. Questa impostazione è riservata alle persone di età pari o superiore a 18 anni. Il servizio si rivolge ad adulti e non a bambini. Ci riserviamo ulteriori misure tecniche di protezione e avvertenze.
+**Contenuti sensibili:** Gli annunci del commercio d’arte e d’antiquariato possono comprendere oggetti provenienti da contesti storici sensibili, compresa l’epoca del nazionalsocialismo, nonché rappresentazioni di nudo e rappresentazioni erotiche. Tali oggetti compaiono perché sono offerti in commercio; ciò non comporta alcuna approvazione dei contenuti rappresentati. Le immagini classificate come sensibili o non ancora classificate sono da noi nascoste per impostazione predefinita. Vengono mostrate solo agli utenti che hanno effettuato l’accesso e che lo hanno espressamente attivato nelle impostazioni del proprio account. Questa impostazione è riservata alle persone di età pari o superiore a 18 anni. Il servizio si rivolge ad adulti. Ci riserviamo ulteriori misure tecniche di protezione e avvertenze.
 
-**Moderazione e segnalazioni:** Possiamo nascondere, rimuovere o escludere dalla visualizzazione, in tutto o in parte, annunci, immagini o fornitori se violano la legge applicabile o i presenti Termini, ledono diritti di terzi o se il fornitore ne richiede la rimozione. La classificazione delle immagini avviene in modo automatizzato. Chiunque può segnalare contenuti tramite la funzione «Segnala questo annuncio» o «Segnala questo fornitore» oppure via e-mail a [contact@aura-historia.com](mailto:contact@aura-historia.com). Ogni segnalazione è esaminata da un membro del nostro team; non adottiamo al riguardo decisioni automatizzate. Chi indica un indirizzo e-mail riceve una conferma di ricezione nonché la nostra decisione e i relativi motivi. Se non siete d’accordo con una decisione, potete scriverci allo stesso indirizzo; resta ferma la possibilità di adire le vie legali.
+**Moderazione e segnalazioni:** Possiamo nascondere, rimuovere o escludere dalla visualizzazione, in tutto o in parte, annunci, immagini o fornitori se violano la legge applicabile o i presenti Termini, ledono diritti di terzi o se il fornitore ne richiede la rimozione. La classificazione delle immagini avviene in modo automatizzato. Chiunque può segnalare contenuti tramite la funzione «Segnala questo annuncio» o «Segnala questo fornitore» oppure via e-mail a [contact@aura-historia.com](mailto:contact@aura-historia.com). Ogni segnalazione è esaminata da un membro del nostro team; non adottiamo al riguardo decisioni automatizzate. Chi utilizza il modulo di segnalazione e indica un indirizzo e-mail riceve una conferma di ricezione con un numero di riferimento; comunichiamo via e-mail la nostra decisione e i relativi motivi. Se non siete d’accordo con una decisione, potete scriverci allo stesso indirizzo; resta ferma la possibilità di adire le vie legali.
 
 ---
 
@@ -270,6 +270,8 @@ Per il resto, la responsabilità per colpa lieve è esclusa.
 
 Riportiamo i dati provenienti da fonti pubbliche o esterne nonché le valutazioni assistite dall’IA così come descritto nelle sezioni 3 e 12. La loro esattezza materiale, completezza e attualità non fanno parte della prestazione dovuta. Le regole sulla responsabilità di cui sopra si applicano anche a questo riguardo.
 
+Nella misura in cui la nostra responsabilità è limitata o esclusa, ciò vale anche per la responsabilità personale dei nostri collaboratori, dei nostri rappresentanti legali e dei nostri ausiliari nell’adempimento.
+
 Resta ferma la responsabilità prevista da disposizioni di legge inderogabili, in particolare dai §§ 327 e seguenti del Codice Civile tedesco (BGB) e dal Regolamento Generale sulla Protezione dei Dati (GDPR).
 
 ---
@@ -290,9 +292,9 @@ Possiamo modificare i presenti Termini con effetto per il futuro nella misura in
 
 Le modifiche che spostano a vostro svantaggio il rapporto tra prestazione e corrispettivo, in particolare gli aumenti di prezzo per un abbonamento in corso, non vengono da noi effettuate in questo modo. Esse richiedono il vostro consenso espresso. Per le modifiche del servizio stesso si applica la sezione 14.
 
-Vi comunichiamo le modifiche in forma testuale, ad esempio via e-mail, almeno 30 giorni prima della loro entrata in vigore. Le modifiche diventano efficaci se le accettate. Il vostro consenso si considera prestato se non vi opponete in forma testuale entro 30 giorni dal ricevimento della comunicazione. Nella comunicazione vi segnaliamo in modo specifico tale effetto e il vostro diritto di opposizione. Se vi opponete, continuano ad applicarsi i Termini precedenti; in tal caso voi e noi possiamo porre fine al rapporto contrattuale alla fine del periodo di fatturazione in corso.
+Vi comunichiamo le modifiche in forma testuale, ad esempio via e-mail, almeno sei settimane prima della loro entrata in vigore. Le modifiche diventano efficaci se le accettate. Il vostro consenso si considera prestato se non vi opponete in forma testuale entro 30 giorni dal ricevimento della comunicazione. Nella comunicazione vi segnaliamo in modo specifico tale effetto e il vostro diritto di opposizione. Se vi opponete, continuano ad applicarsi i Termini precedenti; in tal caso voi e noi possiamo porre fine al rapporto contrattuale alla fine del periodo di fatturazione in corso.
 
-I partner e gli altri utenti commerciali che mettono a disposizione annunci tramite Aura Historia possono porre fine al rapporto contrattuale prima della scadenza del termine di preavviso.
+I partner e gli altri utenti commerciali che mettono a disposizione annunci tramite Aura Historia possono porre fine al rapporto contrattuale prima della scadenza del termine di preavviso; la cessazione diventa efficace entro 15 giorni dal ricevimento della comunicazione.
 
 ---
 
@@ -310,4 +312,4 @@ Se siete commercianti, persone giuridiche di diritto pubblico o patrimoni separa
 
 ---
 
-_Stato: 18.12.2026_
+_Stato: 19.12.2026_

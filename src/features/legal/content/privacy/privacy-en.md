@@ -6,8 +6,8 @@ These privacy notices explain, pursuant to Articles 13 and 14 of the General Dat
 
 Controller within the meaning of Art. 4 No. 7 GDPR:
 
-**Julian Bruder Einzelunternehmen**  
-(Trading as: Aura Historia)  
+**Julian Bruder**  
+(Sole proprietor; trading as: Aura Historia)  
 Hardenbergstraße 80  
 04275 Leipzig  
 Germany
@@ -38,7 +38,7 @@ Depending on your use, this may include in particular:
 - data from publicly accessible sources, including historical or antiquarian content
 - application data, where you apply for a role at Aura Historia
 
-**Obligation to provide data:** You are neither legally nor contractually obliged to provide us with personal data. For a user account, however, we need your email address, and for paid services the information required for billing and payment; without it, we cannot conclude or perform the respective contract. All other information is voluntary. Section 9 applies to applications.
+**Obligation to provide data:** You are neither legally nor contractually obliged to provide us with personal data. For a user account, however, we need your email address, and for paid services the information required for billing and payment; without it, we cannot conclude or perform the respective contract. Where a form marks further information as required, for example in a partner application or a report, we cannot process the respective request without it. All other information is voluntary. Section 9 applies to applications.
 
 ---
 
@@ -259,7 +259,7 @@ We use technically necessary storage in your browser. Optional analytics feature
 
 In detail:
 
-- **Settings and consent choices:** a cookie and an entry in local storage so that we can apply your settings on later visits; the cookie is stored for one year.
+- **Settings and consent choices:** a cookie and an entry in local storage so that we can apply your settings on later visits; the cookie is stored for one year; the entry in local storage remains until you delete it in your browser.
 - **Language:** a cookie with your selected language; stored for one year.
 - **Sign-in:** cookies from our sign-in service (Amazon Cognito) that keep you signed in; stored for up to one year.
 - **Registration:** your email address in the browser's session storage until registration is complete or you close the tab.
@@ -314,14 +314,14 @@ According to our intended operating model, no access restrictions are circumvent
 
 **Purposes of processing:**
 
-- research, indexing, and discoverability
-- documentation and archiving
-- scholarly, historical, and educational preparation
+- research, indexing, and discoverability of listings from the art and antiques trade
+- display of the listings with a reference to the respective provider
+- placing historical objects in their context
 - technical analysis, classification, and contextualization
 
 **Legal basis:**
 
-- **Art. 6 para. 1 lit. f GDPR** – our legitimate interest in the research, documentation, indexing, and preparation of publicly accessible information in a historical and antiquarian context
+- **Art. 6 para. 1 lit. f GDPR** – our legitimate interest in making publicly accessible listings from the art and antiques trade discoverable and placing them in context
 
 Where personal data are not collected directly from the data subject, information is provided through these publicly available privacy notices in accordance with Art. 14 GDPR. Given the large number of potential sources and datasets, individual notification may in individual cases be impossible or would involve disproportionate effort.
 
@@ -351,18 +351,19 @@ This processing supports search functionality. It does not make decisions based 
 We use external service providers and infrastructure providers. Personal data may be transferred or disclosed to the following categories of recipients:
 
 - **Amazon Web Services (AWS)** – for registration and sign-in, and for geocoding addresses (Amazon Location Service)
-- **Cloudflare** – for website delivery and security, and enhanced matching of saved searches
+- **Cloudflare** – for website delivery and security, enhanced matching of saved searches, and the storage of connection data for Shopify and WooCommerce integrations
 - **Hetzner Online GmbH** – where parts of our service are hosted there
 - **Stripe** – for payment processing, subscription management, checkout, and customer portal functions
 - **Loops** – for newsletters and marketing emails
 - **Google** – if you use Google Analytics, Google Maps, or Google sign-in
 - **Meta/Facebook** – if you use Facebook sign-in
+- **Partnerize** – if you click a partner link to a provider
 - **applications you connect yourself, such as AI assistants** – for the data and results you allow them to access; their providers process these under their own privacy policies
 - **dealers, auction houses, and other providers** – whose images your browser loads directly from their servers when listings are displayed (see section 3)
 - **additional technical, legal, tax, or organizational service providers** – where required for operations, support, security, compliance, or the enforcement of claims
 - **authorities, courts, and third parties** – where we are legally obliged to do so or where this is necessary to enforce legal claims
 
-Some of these providers may process data outside the European Union or European Economic Area, or access it from outside those areas. This may include Google, Meta/Facebook, AWS, Stripe, Cloudflare, and Loops.
+Some of these providers may process data outside the European Union or European Economic Area, or access it from outside those areas. This may include Google, Meta/Facebook, AWS, Stripe, Cloudflare, Loops, and Partnerize.
 
 Where third-country transfers take place, we rely – depending on the provider and situation – in particular on:
 
@@ -372,7 +373,7 @@ Where third-country transfers take place, we rely – depending on the provider 
 
 Contact us for information about the safeguards applying to a particular transfer. Google Analytics and Google Maps are separate from Google sign-in; Facebook sign-in is separate from sharing content through Facebook.
 
-**Sharing links:** You can share listings through WhatsApp, Facebook, Telegram, and Reddit. These are plain links. Data are transmitted to the respective service only when you click such a link; that service processes them under its own privacy policy.
+**Sharing links:** You can share listings through WhatsApp, Facebook, X, Telegram, and Reddit. These are plain links. Data are transmitted to the respective service only when you click such a link; that service processes them under its own privacy policy.
 
 **Links to providers:** Links to dealers, auction houses, and other providers may be partner links (affiliate links) and may contain a campaign identifier of the partner network Partnerize. If you click such a link, the provider and the partner network can recognize that you come from Aura Historia; we do not transmit your name, your email address, or your search query in the process. If the visit leads to a purchase, we may receive a commission.
 
@@ -449,4 +450,4 @@ We may adapt these privacy notices where this becomes necessary due to legal, te
 
 ---
 
-_Status: 18 December 2026_
+_Status: 19 December 2026_

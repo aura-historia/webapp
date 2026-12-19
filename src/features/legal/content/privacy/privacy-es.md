@@ -6,8 +6,8 @@ Estas notas de privacidad explican, de conformidad con los artículos 13 y 14 de
 
 Responsable en el sentido del art. 4 n.º 7 del RGPD:
 
-**Julian Bruder Einzelunternehmen**  
-(Nombre comercial: Aura Historia)  
+**Julian Bruder**  
+(Empresario individual; nombre comercial: Aura Historia)  
 Hardenbergstraße 80  
 04275 Leipzig  
 Alemania
@@ -38,7 +38,7 @@ Según el uso que haga del servicio, esto puede incluir en particular:
 - datos procedentes de fuentes accesibles públicamente, incluidos contenidos históricos o de antigüedades
 - datos de candidaturas, si presenta su candidatura a un puesto en Aura Historia
 
-**Obligación de facilitar los datos:** No está obligado ni legal ni contractualmente a facilitarnos datos personales. No obstante, para una cuenta de usuario necesitamos su dirección de correo electrónico y, para los servicios de pago, los datos necesarios para la facturación y el pago; sin ellos no podemos celebrar ni ejecutar el contrato correspondiente. Todos los demás datos son voluntarios. A las candidaturas se aplica la sección 9.
+**Obligación de facilitar los datos:** No está obligado ni legal ni contractualmente a facilitarnos datos personales. No obstante, para una cuenta de usuario necesitamos su dirección de correo electrónico y, para los servicios de pago, los datos necesarios para la facturación y el pago; sin ellos no podemos celebrar ni ejecutar el contrato correspondiente. Si un formulario señala otros datos como obligatorios, por ejemplo en una solicitud de socio o en una notificación, no podremos tramitar la solicitud o notificación correspondiente sin ellos. Todos los demás datos son voluntarios. A las candidaturas se aplica la sección 9.
 
 ---
 
@@ -259,7 +259,7 @@ Utilizamos almacenamiento técnicamente necesario en su navegador. Las funciones
 
 En detalle:
 
-- **Ajustes y decisiones sobre el consentimiento:** una cookie y una entrada en el almacenamiento local, para que podamos tener en cuenta sus ajustes en visitas posteriores; período de conservación de la cookie: un año.
+- **Ajustes y decisiones sobre el consentimiento:** una cookie y una entrada en el almacenamiento local, para que podamos tener en cuenta sus ajustes en visitas posteriores; período de conservación de la cookie: un año; la entrada en el almacenamiento local se conserva hasta que usted la elimine en su navegador.
 - **Idioma:** una cookie con el idioma que ha elegido; período de conservación: un año.
 - **Inicio de sesión:** cookies de nuestro servicio de inicio de sesión (Amazon Cognito) que mantienen su sesión iniciada; período de conservación: hasta un año.
 - **Registro:** su dirección de correo electrónico en el almacenamiento de sesión del navegador, hasta que finalice el registro o cierre la pestaña.
@@ -314,14 +314,14 @@ Conforme a nuestro modelo operativo previsto, no se eluden restricciones de acce
 
 **Finalidades del tratamiento:**
 
-- investigación, indexación y localización
-- documentación y archivo
-- preparación científica, histórica y educativa
+- investigación, indexación y localización de anuncios del comercio de arte y antigüedades
+- visualización de los anuncios con remisión al proveedor correspondiente
+- situación de los objetos históricos en su contexto
 - análisis técnico, clasificación y contextualización
 
 **Base jurídica:**
 
-- **Art. 6 apdo. 1 letra f RGPD** – nuestro interés legítimo en la investigación, documentación, indexación y preparación de información accesible públicamente en un contexto histórico y de antigüedades
+- **Art. 6 apdo. 1 letra f RGPD** – nuestro interés legítimo en hacer localizables y situar en su contexto los anuncios del comercio de arte y antigüedades accesibles públicamente
 
 Cuando los datos personales no se obtengan directamente del interesado, la información se facilita a través de estas notas de privacidad públicas de conformidad con el art. 14 RGPD. Dado el gran número de posibles fuentes y conjuntos de datos, una notificación individual puede ser imposible o implicar un esfuerzo desproporcionado en casos concretos.
 
@@ -351,18 +351,19 @@ Este tratamiento sirve de apoyo a las búsquedas. No adoptamos decisiones basada
 Utilizamos proveedores de servicios e infraestructura externos. Los datos personales pueden transferirse o revelarse a las siguientes categorías de destinatarios:
 
 - **Amazon Web Services (AWS)** – para el registro y el inicio de sesión, así como para la geocodificación de direcciones (Amazon Location Service)
-- **Cloudflare** – para la entrega y seguridad del sitio web y la mejora de coincidencias con búsquedas guardadas
+- **Cloudflare** – para la entrega y seguridad del sitio web, la mejora de coincidencias con búsquedas guardadas y el almacenamiento de datos de conexión para las integraciones con Shopify y WooCommerce
 - **Hetzner Online GmbH** – cuando allí se alojen partes de nuestro servicio
 - **Stripe** – para procesamiento de pagos, gestión de suscripciones, checkout y portal del cliente
 - **Loops** – para boletines y correos electrónicos de marketing
 - **Google** – si utiliza Google Analytics, Google Maps o el inicio de sesión con Google
 - **Meta/Facebook** – si utiliza el inicio de sesión con Facebook
+- **Partnerize** – si hace clic en un enlace de socio hacia un proveedor
 - **aplicaciones que usted mismo conecta, como asistentes de IA** – para los datos y resultados a los que les permite acceder; sus proveedores los tratan conforme a sus propias políticas de privacidad
 - **comerciantes, casas de subastas y otros proveedores** – cuyas imágenes su navegador carga directamente desde sus servidores al mostrar anuncios (véase la sección 3)
 - **otros proveedores técnicos, jurídicos, fiscales u organizativos** – cuando sea necesario para operaciones, soporte, seguridad, cumplimiento o ejecución de reclamaciones
 - **autoridades, tribunales y terceros** – cuando estemos legalmente obligados a ello o sea necesario para hacer valer derechos legales
 
-Algunos de estos proveedores pueden tratar datos fuera de la Unión Europea o del Espacio Económico Europeo, o acceder a ellos desde fuera de dichas zonas. Esto puede incluir a Google, Meta/Facebook, AWS, Stripe, Cloudflare y Loops.
+Algunos de estos proveedores pueden tratar datos fuera de la Unión Europea o del Espacio Económico Europeo, o acceder a ellos desde fuera de dichas zonas. Esto puede incluir a Google, Meta/Facebook, AWS, Stripe, Cloudflare, Loops y Partnerize.
 
 Cuando se produzcan transferencias a terceros países, nos basamos – según el proveedor y la situación – en particular en:
 
@@ -372,7 +373,7 @@ Cuando se produzcan transferencias a terceros países, nos basamos – según el
 
 Contacte con nosotros para obtener información sobre las garantías aplicables a una transferencia concreta. Google Analytics y Google Maps son servicios distintos del inicio de sesión con Google; el inicio de sesión con Facebook es distinto de compartir contenido a través de Facebook.
 
-**Enlaces para compartir:** Puede compartir anuncios a través de WhatsApp, Facebook, Telegram y Reddit. Se trata de simples enlaces. Solo cuando hace clic en uno de estos enlaces se transmiten datos al servicio correspondiente, que los trata conforme a su propia política de privacidad.
+**Enlaces para compartir:** Puede compartir anuncios a través de WhatsApp, Facebook, X, Telegram y Reddit. Se trata de simples enlaces. Solo cuando hace clic en uno de estos enlaces se transmiten datos al servicio correspondiente, que los trata conforme a su propia política de privacidad.
 
 **Enlaces a proveedores:** Los enlaces a comerciantes, casas de subastas y otros proveedores pueden ser enlaces de socios (enlaces de afiliación) y contener un identificador de campaña de la red de afiliación Partnerize. Si hace clic en uno de estos enlaces, el proveedor y la red de afiliación pueden reconocer que usted procede de Aura Historia; nosotros no transmitimos en ese proceso su nombre, su dirección de correo electrónico ni su búsqueda. Si la visita da lugar a una compra, podemos recibir una comisión.
 
@@ -449,4 +450,4 @@ Podemos adaptar estas notas de privacidad cuando sea necesario por cambios legal
 
 ---
 
-_Estado: 18.12.2026_
+_Estado: 19.12.2026_

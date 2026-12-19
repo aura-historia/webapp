@@ -93,7 +93,7 @@ describe("PrivacyPage", () => {
     });
 
     it("renders the controller name", () => {
-        expect(screen.getByText(/Julian Bruder Einzelunternehmen/)).toBeInTheDocument();
+        expect(screen.getByText(/^Julian Bruder$/)).toBeInTheDocument();
     });
 
     it("links each section from the contents list", () => {
@@ -150,7 +150,7 @@ describe("Privacy Page Logic", () => {
 
     describe("Markdown content structure", () => {
         it.each([
-            ["controller name", "Julian Bruder Einzelunternehmen"],
+            ["controller name", "Julian Bruder"],
             ["personal email", "julian.bruder@aura-historia.com"],
             ["contact email", "contact@aura-historia.com"],
         ])("should contain %s in all locales", (_description, expectedPhrase) => {

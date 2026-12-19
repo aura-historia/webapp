@@ -6,8 +6,8 @@ Diese Datenschutzhinweise informieren Sie gemäß Art. 13 und 14 der Datenschutz
 
 Verantwortlicher im Sinne von Art. 4 Nr. 7 DSGVO ist:
 
-**Julian Bruder Einzelunternehmen**  
-(Betriebsbezeichnung: Aura Historia)  
+**Julian Bruder**  
+(Einzelunternehmer; Betriebsbezeichnung: Aura Historia)  
 Hardenbergstraße 80  
 04275 Leipzig  
 Deutschland
@@ -38,7 +38,7 @@ Je nach Nutzung können insbesondere folgende Kategorien betroffen sein:
 - Daten aus öffentlich zugänglichen Quellen einschließlich historischer oder antiquarischer Inhalte
 - Bewerbungsdaten, wenn Sie sich bei Aura Historia bewerben
 
-**Pflicht zur Bereitstellung:** Sie sind weder gesetzlich noch vertraglich verpflichtet, uns personenbezogene Daten bereitzustellen. Für ein Nutzerkonto benötigen wir jedoch Ihre E-Mail-Adresse und für kostenpflichtige Leistungen die für Abrechnung und Zahlung erforderlichen Angaben; ohne sie können wir den jeweiligen Vertrag nicht schließen oder erfüllen. Alle übrigen Angaben sind freiwillig. Für Bewerbungen gilt Abschnitt 9.
+**Pflicht zur Bereitstellung:** Sie sind weder gesetzlich noch vertraglich verpflichtet, uns personenbezogene Daten bereitzustellen. Für ein Nutzerkonto benötigen wir jedoch Ihre E-Mail-Adresse und für kostenpflichtige Leistungen die für Abrechnung und Zahlung erforderlichen Angaben; ohne sie können wir den jeweiligen Vertrag nicht schließen oder erfüllen. Kennzeichnet ein Formular weitere Angaben als erforderlich, etwa bei einer Partnerbewerbung oder einer Meldung, können wir das jeweilige Anliegen ohne sie nicht bearbeiten. Alle übrigen Angaben sind freiwillig. Für Bewerbungen gilt Abschnitt 9.
 
 ---
 
@@ -259,7 +259,7 @@ Wir verwenden technisch erforderliche Speicherungen in Ihrem Browser. Optionale 
 
 Im Einzelnen:
 
-- **Einstellungen und Einwilligungsentscheidungen:** ein Cookie und ein Eintrag im lokalen Speicher, damit wir Ihre Einstellungen bei späteren Besuchen berücksichtigen können; Speicherdauer des Cookies ein Jahr.
+- **Einstellungen und Einwilligungsentscheidungen:** ein Cookie und ein Eintrag im lokalen Speicher, damit wir Ihre Einstellungen bei späteren Besuchen berücksichtigen können; Speicherdauer des Cookies ein Jahr; der Eintrag im lokalen Speicher bleibt bestehen, bis Sie ihn in Ihrem Browser löschen.
 - **Sprache:** ein Cookie mit Ihrer gewählten Sprache; Speicherdauer ein Jahr.
 - **Anmeldung:** Cookies unseres Anmeldedienstes (Amazon Cognito), die Sie angemeldet halten; Speicherdauer bis zu ein Jahr.
 - **Registrierung:** Ihre E-Mail-Adresse im Sitzungsspeicher des Browsers, bis die Registrierung abgeschlossen ist oder Sie den Tab schließen.
@@ -314,14 +314,14 @@ Nach unserem Anspruch werden keine Zugangssperren umgangen und keine offensichtl
 
 **Zwecke der Verarbeitung:**
 
-- Recherche, Indexierung und Auffindbarkeit
-- Dokumentation und Archivierung
-- wissenschaftliche, historische und bildungsbezogene Aufbereitung
+- Recherche, Indexierung und Auffindbarkeit von Angeboten des Kunst- und Antiquitätenhandels
+- Anzeige der Angebote mit Verweis auf den jeweiligen Anbieter
+- Einordnung historischer Objekte in ihren Zusammenhang
 - technische Analyse, Klassifikation und Kontextualisierung
 
 **Rechtsgrundlage:**
 
-- **Art. 6 Abs. 1 lit. f DSGVO** – unser berechtigtes Interesse an der Recherche, Dokumentation, Indexierung und Aufbereitung öffentlich zugänglicher Informationen in einem historischen und antiquarischen Kontext
+- **Art. 6 Abs. 1 lit. f DSGVO** – unser berechtigtes Interesse daran, öffentlich zugängliche Angebote des Kunst- und Antiquitätenhandels auffindbar zu machen und einzuordnen
 
 Soweit personenbezogene Daten nicht direkt bei der betroffenen Person erhoben werden, erfolgt die Information hierüber über diese öffentlich zugänglichen Datenschutzhinweise gemäß Art. 14 DSGVO. Aufgrund der Vielzahl potenzieller Quellen und Datensätze kann eine Individualbenachrichtigung im Einzelfall unmöglich oder nur mit unverhältnismäßigem Aufwand möglich sein.
 
@@ -351,18 +351,19 @@ Diese Verarbeitung unterstützt die Suche und stellt keine ausschließlich autom
 Wir setzen externe Dienstleister und Infrastrukturanbieter ein. Personenbezogene Daten können dabei an folgende Kategorien von Empfängern übermittelt oder offengelegt werden:
 
 - **Amazon Web Services (AWS)** – für Registrierung und Anmeldung sowie für die Geokodierung von Adressen (Amazon Location Service)
-- **Cloudflare** – für Auslieferung und Sicherheit der Website sowie die erweiterte Zuordnung gespeicherter Suchen
+- **Cloudflare** – für Auslieferung und Sicherheit der Website, die erweiterte Zuordnung gespeicherter Suchen sowie die Speicherung von Verbindungsdaten für Shopify- und WooCommerce-Integrationen
 - **Hetzner Online GmbH** – soweit dort Teile unseres Dienstes gehostet werden
 - **Stripe** – für Zahlungsabwicklung, Abonnementverwaltung, Checkout- und Kundenportal
 - **Loops** – für Newsletter und Marketing-E-Mails
 - **Google** – wenn Sie Google Analytics, Google Maps oder Google Login nutzen
 - **Meta/Facebook** – wenn Sie Facebook Login nutzen
+- **Partnerize** – wenn Sie einen Partnerlink zu einem Anbieter anklicken
 - **Anwendungen, die Sie selbst verbinden, etwa KI-Assistenten** – für die Daten und Ergebnisse, auf die Sie ihnen Zugriff gewähren; deren Anbieter verarbeiten diese nach ihren eigenen Datenschutzerklärungen
 - **Händler, Auktionshäuser und andere Anbieter** – deren Bilder Ihr Browser beim Anzeigen von Angeboten direkt von ihren Servern lädt (siehe Abschnitt 3)
 - **weitere technische, rechtliche, steuerliche oder organisatorische Dienstleister** – soweit dies für Betrieb, Support, Sicherheit, Compliance oder Durchsetzung von Ansprüchen erforderlich ist
 - **Behörden, Gerichte und Dritte** – soweit wir hierzu gesetzlich verpflichtet sind oder dies zur Rechtsdurchsetzung erforderlich ist
 
-Einige dieser Anbieter können Daten außerhalb der Europäischen Union oder des Europäischen Wirtschaftsraums verarbeiten oder von dort darauf zugreifen. Dazu können Google, Meta/Facebook, AWS, Stripe, Cloudflare und Loops gehören.
+Einige dieser Anbieter können Daten außerhalb der Europäischen Union oder des Europäischen Wirtschaftsraums verarbeiten oder von dort darauf zugreifen. Dazu können Google, Meta/Facebook, AWS, Stripe, Cloudflare, Loops und Partnerize gehören.
 
 Soweit Drittlandtransfers stattfinden, stützen wir diese – je nach Anbieter und Konstellation – insbesondere auf:
 
@@ -372,7 +373,7 @@ Soweit Drittlandtransfers stattfinden, stützen wir diese – je nach Anbieter u
 
 Auf Anfrage informieren wir Sie über die Schutzmaßnahmen, die für eine konkrete Übermittlung gelten. Google Analytics und Google Maps sind getrennte Dienste von Google Login; Facebook Login ist vom Teilen von Inhalten über Facebook getrennt.
 
-**Links zum Teilen:** Angebote können Sie über WhatsApp, Facebook, Telegram und Reddit teilen. Dabei handelt es sich um einfache Links. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Dienst übermittelt, der sie nach seinen eigenen Datenschutzbestimmungen verarbeitet.
+**Links zum Teilen:** Angebote können Sie über WhatsApp, Facebook, X, Telegram und Reddit teilen. Dabei handelt es sich um einfache Links. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Dienst übermittelt, der sie nach seinen eigenen Datenschutzbestimmungen verarbeitet.
 
 **Links zu Anbietern:** Links zu Händlern, Auktionshäusern und anderen Anbietern können Partnerlinks (Affiliate-Links) sein und eine Kampagnenkennung des Partnernetzwerks Partnerize enthalten. Wenn Sie einen solchen Link anklicken, können der Anbieter und das Partnernetzwerk erkennen, dass Sie von Aura Historia kommen; Ihr Name, Ihre E-Mail-Adresse oder Ihre Suchanfrage werden dabei von uns nicht übermittelt. Führt der Besuch zu einem Kauf, können wir eine Provision erhalten.
 
@@ -449,4 +450,4 @@ Wir können diese Datenschutzhinweise anpassen, wenn dies aufgrund rechtlicher, 
 
 ---
 
-_Stand: 18.12.2026_
+_Stand: 19.12.2026_

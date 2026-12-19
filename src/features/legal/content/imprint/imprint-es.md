@@ -71,7 +71,7 @@ Si considera que algún contenido de nuestro sitio web o del servicio es ilícit
 
 **Correo electrónico:** [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-Le rogamos que describa el contenido afectado con la mayor precisión posible y que, cuando proceda, adjunte pruebas de su afectación o legitimación. Si indica una dirección de correo electrónico, recibirá un acuse de recibo con un número de referencia. Un miembro de nuestro equipo examina cada notificación; no adoptamos decisiones automatizadas al respecto. Le comunicamos por correo electrónico nuestra decisión y sus motivos.
+Le rogamos que describa el contenido afectado con la mayor precisión posible y que, cuando proceda, adjunte pruebas de su afectación o legitimación. Si utiliza el formulario de notificación e indica una dirección de correo electrónico, recibirá un acuse de recibo con un número de referencia. Un miembro de nuestro equipo examina cada notificación; no adoptamos decisiones automatizadas al respecto. Le comunicamos por correo electrónico nuestra decisión y sus motivos.
 
 **Puntos de contacto conforme al Reglamento (UE) 2022/2065 (Reglamento de Servicios Digitales):** El punto de contacto único para las autoridades de los Estados miembros, la Comisión Europea y la Junta Europea de Servicios Digitales (art. 11), así como para los destinatarios del servicio (art. 12), es [contact@aura-historia.com](mailto:contact@aura-historia.com). Las comunicaciones pueden realizarse en alemán o en inglés.
 
@@ -91,4 +91,4 @@ Los contenidos procedentes de fuentes públicas o externas siguen perteneciendo 
 
 ---
 
-_Estado: 18.12.2026_
+_Estado: 19.12.2026_

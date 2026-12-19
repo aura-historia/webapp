@@ -6,8 +6,8 @@ Le presenti note sulla privacy spiegano, ai sensi degli articoli 13 e 14 del Reg
 
 Titolare del trattamento ai sensi dell’art. 4 n. 7 GDPR:
 
-**Julian Bruder Einzelunternehmen**  
-(Nome commerciale: Aura Historia)  
+**Julian Bruder**  
+(Imprenditore individuale; nome commerciale: Aura Historia)  
 Hardenbergstraße 80  
 04275 Lipsia  
 Germania
@@ -38,7 +38,7 @@ A seconda dell’utilizzo, ciò può includere in particolare:
 - dati provenienti da fonti pubblicamente accessibili, inclusi contenuti storici o antiquariali
 - dati delle candidature, se vi candidate a una posizione in Aura Historia
 
-**Obbligo di fornire i dati:** Non siete obbligati né per legge né per contratto a fornirci dati personali. Per un account utente abbiamo tuttavia bisogno del vostro indirizzo email e, per i servizi a pagamento, dei dati necessari per la fatturazione e il pagamento; senza di essi non possiamo concludere o eseguire il relativo contratto. Tutti gli altri dati sono facoltativi. Per le candidature si applica la sezione 9.
+**Obbligo di fornire i dati:** Non siete obbligati né per legge né per contratto a fornirci dati personali. Per un account utente abbiamo tuttavia bisogno del vostro indirizzo email e, per i servizi a pagamento, dei dati necessari per la fatturazione e il pagamento; senza di essi non possiamo concludere o eseguire il relativo contratto. Se un modulo indica come obbligatori ulteriori dati, ad esempio per una candidatura partner o per una segnalazione, senza di essi non possiamo trattare la relativa richiesta. Tutti gli altri dati sono facoltativi. Per le candidature si applica la sezione 9.
 
 ---
 
@@ -259,7 +259,7 @@ Utilizziamo memorizzazioni tecnicamente necessarie nel vostro browser. Le funzio
 
 Nel dettaglio:
 
-- **Impostazioni e scelte di consenso:** un cookie e una voce nell’archiviazione locale, per poter tenere conto delle vostre impostazioni nelle visite successive; durata di conservazione del cookie: un anno.
+- **Impostazioni e scelte di consenso:** un cookie e una voce nell’archiviazione locale, per poter tenere conto delle vostre impostazioni nelle visite successive; durata di conservazione del cookie: un anno; la voce nell’archiviazione locale resta finché non la cancellate nel vostro browser.
 - **Lingua:** un cookie con la lingua da voi scelta; durata di conservazione: un anno.
 - **Accesso:** cookie del nostro servizio di autenticazione (Amazon Cognito), che vi mantengono connessi; durata di conservazione: fino a un anno.
 - **Registrazione:** il vostro indirizzo email nell’archiviazione di sessione del browser, fino al completamento della registrazione o alla chiusura della scheda.
@@ -314,14 +314,14 @@ Conformemente al nostro modello operativo previsto, non vengono aggirate restriz
 
 **Finalità del trattamento:**
 
-- ricerca, indicizzazione e reperibilità
-- documentazione e archiviazione
-- preparazione scientifica, storica ed educativa
+- ricerca, indicizzazione e reperibilità di annunci del commercio d’arte e d’antiquariato
+- visualizzazione degli annunci con rinvio al rispettivo fornitore
+- inquadramento degli oggetti storici nel loro contesto
 - analisi tecnica, classificazione e contestualizzazione
 
 **Base giuridica:**
 
-- **Art. 6 par. 1 lett. f GDPR** – nostro interesse legittimo alla ricerca, documentazione, indicizzazione e preparazione di informazioni pubblicamente accessibili in un contesto storico e antiquariale
+- **Art. 6 par. 1 lett. f GDPR** – nostro interesse legittimo a rendere reperibili e a inquadrare gli annunci pubblicamente accessibili del commercio d’arte e d’antiquariato
 
 Quando i dati personali non sono raccolti direttamente presso l’interessato, l’informazione viene fornita tramite le presenti note sulla privacy pubblicamente accessibili ai sensi dell’art. 14 GDPR. Considerato l’elevato numero di possibili fonti e set di dati, una notifica individuale può, in casi singoli, essere impossibile o comportare uno sforzo sproporzionato.
 
@@ -351,18 +351,19 @@ Questo trattamento supporta le ricerche. Non adottiamo decisioni basate esclusiv
 Ci avvaliamo di prestatori di servizi e fornitori di infrastruttura esterni. I dati personali possono essere trasferiti o comunicati alle seguenti categorie di destinatari:
 
 - **Amazon Web Services (AWS)** – per la registrazione e l’accesso, nonché per la geocodifica degli indirizzi (Amazon Location Service)
-- **Cloudflare** – per distribuzione e sicurezza del sito web e la corrispondenza avanzata delle ricerche salvate
+- **Cloudflare** – per distribuzione e sicurezza del sito web, la corrispondenza avanzata delle ricerche salvate nonché la memorizzazione dei dati di collegamento per le integrazioni Shopify e WooCommerce
 - **Hetzner Online GmbH** – quando parti del nostro servizio sono ospitate presso tale fornitore
 - **Stripe** – per elaborazione dei pagamenti, gestione degli abbonamenti, checkout e portale clienti
 - **Loops** – per newsletter ed email di marketing
 - **Google** – se utilizzate Google Analytics, Google Maps o il login con Google
 - **Meta/Facebook** – se utilizzate il login con Facebook
+- **Partnerize** – se fate clic su un link di affiliazione verso un fornitore
 - **applicazioni che collegate voi stessi, come gli assistenti IA** – per i dati e i risultati a cui consentite loro di accedere; i loro fornitori li trattano secondo le proprie informative sulla privacy
 - **commercianti, case d’asta e altri fornitori** – le cui immagini il vostro browser carica direttamente dai loro server quando vengono visualizzati gli annunci (vedere la sezione 3)
 - **altri prestatori tecnici, legali, fiscali o organizzativi** – quando necessari per operatività, supporto, sicurezza, compliance o difesa di diritti
 - **autorità, tribunali e terzi** – quando siamo legalmente obbligati a farlo o quando ciò è necessario per la tutela di diritti in sede legale
 
-Alcuni di questi provider possono trattare dati al di fuori dell’Unione europea o dello Spazio economico europeo, oppure accedervi dall’esterno di tali aree. Ciò può includere Google, Meta/Facebook, AWS, Stripe, Cloudflare e Loops.
+Alcuni di questi provider possono trattare dati al di fuori dell’Unione europea o dello Spazio economico europeo, oppure accedervi dall’esterno di tali aree. Ciò può includere Google, Meta/Facebook, AWS, Stripe, Cloudflare, Loops e Partnerize.
 
 Quando avvengono trasferimenti verso paesi terzi, ci basiamo – a seconda del prestatore e della situazione – in particolare su:
 
@@ -372,7 +373,7 @@ Quando avvengono trasferimenti verso paesi terzi, ci basiamo – a seconda del p
 
 Contattateci per informazioni sulle garanzie applicabili a uno specifico trasferimento. Google Analytics e Google Maps sono servizi distinti dal login con Google; il login con Facebook è distinto dalla condivisione di contenuti tramite Facebook.
 
-**Link di condivisione:** Potete condividere gli annunci tramite WhatsApp, Facebook, Telegram e Reddit. Si tratta di semplici link. Solo quando fate clic su uno di questi link vengono trasmessi dati al rispettivo servizio, che li tratta secondo la propria informativa sulla privacy.
+**Link di condivisione:** Potete condividere gli annunci tramite WhatsApp, Facebook, X, Telegram e Reddit. Si tratta di semplici link. Solo quando fate clic su uno di questi link vengono trasmessi dati al rispettivo servizio, che li tratta secondo la propria informativa sulla privacy.
 
 **Link ai fornitori:** I link a commercianti, case d’asta e altri fornitori possono essere link di affiliazione (link affiliate) e contenere un identificativo di campagna della rete di affiliazione Partnerize. Se fate clic su un link di questo tipo, il fornitore e la rete di affiliazione possono riconoscere che provenite da Aura Historia; in tale occasione non trasmettiamo il vostro nome, il vostro indirizzo email né la vostra ricerca. Se la visita porta a un acquisto, possiamo ricevere una commissione.
 
@@ -449,4 +450,4 @@ Possiamo adeguare le presenti note sulla privacy quando ciò si renda necessario
 
 ---
 
-_Stato: 18.12.2026_
+_Stato: 19.12.2026_

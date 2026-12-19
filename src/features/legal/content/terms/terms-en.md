@@ -4,7 +4,7 @@ These Terms & Conditions ("Terms") govern the use of the website, user accounts,
 
 ## 1. Provider and Scope
 
-The provider of the services is **Julian Bruder Einzelunternehmen**, trading as **Aura Historia**, Hardenbergstraße 80, 04275 Leipzig, Germany ("Aura Historia", "we", "us").
+The provider of the services is **Julian Bruder**, sole proprietor, trading as **Aura Historia**, Hardenbergstraße 80, 04275 Leipzig, Germany ("Aura Historia", "we", "us").
 
 These Terms apply to:
 
@@ -32,7 +32,7 @@ You are obliged to:
 
 Paid contracts may only be concluded by persons with full legal capacity or with the required consent of their legal representatives.
 
-We may suspend a user account or temporarily restrict individual features where there is an objective reason to do so, in particular in the event of security incidents, suspected misuse, legal violations, or unresolved payment disruptions.
+We may suspend a user account or temporarily restrict individual features where there is an objective reason to do so, in particular in the event of security incidents, suspected misuse, or legal violations. Section 6 applies to failed payments.
 
 ---
 
@@ -100,7 +100,7 @@ After effective cancellation, access to already paid services generally remains 
 
 If a payment fails, we may restrict access to paid features after we have notified you of the failed payment and a reasonable period for settling the outstanding amount has expired. The restriction ends as soon as the outstanding amount has been settled.
 
-If you cancel by ordinary notice, we do not refund on a pro rata basis fees already paid for the current billing period; access remains available until the end of that period. This does not apply to the extent you are entitled to a refund by law, in particular after a withdrawal (Section 7), after termination of the contract because of a change under Section 14, after a justified extraordinary termination by you, or if we end the contractual relationship for reasons for which you are not responsible.
+If you cancel by ordinary notice, we do not refund on a pro rata basis fees already paid for the current billing period; access remains available until the end of that period. This does not apply to the extent you are entitled to a refund by law, in particular after a withdrawal (Section 7), when you exercise your statutory rights in the event of defects (Section 8), after termination of the contract because of a change under Section 14, after a justified extraordinary termination by you, or if we end the contractual relationship for reasons for which you are not responsible.
 
 ---
 
@@ -112,44 +112,44 @@ Consumers have a statutory right of withdrawal for distance contracts in accorda
 
 **Right of withdrawal**
 
-You have the right to withdraw from this contract within fourteen days without giving any reason.
+You have the right to withdraw from this contract within 14 days without giving any reason.
 
-The withdrawal period is fourteen days from the date of conclusion of the contract.
+The withdrawal period will expire after 14 days from the day of the conclusion of the contract.
 
-To exercise your right of withdrawal, you must inform us:
+To exercise the right of withdrawal, you must inform us
 
-**Julian Bruder Einzelunternehmen / Aura Historia**  
+**Julian Bruder / Aura Historia**  
 Hardenbergstraße 80  
 04275 Leipzig  
 Germany  
 Email: [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-by means of a clear statement (for example by email or letter) of your decision to withdraw from this contract. You may use the attached model withdrawal form, but it is not obligatory.
+of your decision to withdraw from this contract by an unequivocal statement (e.g. a letter sent by post or an e-mail). You may use the attached model withdrawal form, but it is not obligatory.
 
 To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.
 
 ### 7.2 Effects of Withdrawal
 
-If you withdraw from this contract, we will reimburse to you all payments received from you, including any delivery costs (to the extent any such costs were incurred at all), without undue delay and no later than fourteen days from the day on which we receive notice of your withdrawal.
+If you withdraw from this contract, we shall reimburse to you all payments received from you, including the costs of delivery (with the exception of the supplementary costs resulting from your choice of a type of delivery other than the least expensive type of standard delivery offered by us), without undue delay and in any event not later than 14 days from the day on which we are informed about your decision to withdraw from this contract. We will carry out such reimbursement using the same means of payment as you used for the initial transaction, unless you have expressly agreed otherwise; in any event, you will not incur any fees as a result of such reimbursement.
 
-For this reimbursement, we will use the same means of payment that you used for the original transaction unless expressly agreed otherwise with you. In no event will you be charged any fees because of this reimbursement.
-
-If you requested that the services begin during the withdrawal period, you must pay us an appropriate amount corresponding to the proportion of the services already provided up to the time at which you inform us of the exercise of the right of withdrawal in comparison with the total scope of the services provided for in the contract.
-
-Your right of withdrawal may expire early in the case of services if we have fully performed the service and only began performance after you gave your express consent and at the same time confirmed your knowledge that you lose your right of withdrawal upon full performance of the contract.
+If you requested to begin the performance of services during the withdrawal period, you shall pay us an amount which is in proportion to what has been provided until you have communicated us your withdrawal from this contract, in comparison with the full coverage of the contract.
 
 ### 7.3 Model Withdrawal Form
 
-If you wish to withdraw from the contract, please complete and return this form.
+Complete and return this form only if you wish to withdraw from the contract.
 
-> To Julian Bruder Einzelunternehmen / Aura Historia, Hardenbergstraße 80, 04275 Leipzig, Germany, email: contact@aura-historia.com  
-> I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract of sale of the following goods (*)/for the provision of the following service (*)  
-> Ordered on (*) / received on (*)  
-> Name of consumer(s)  
-> Address of consumer(s)  
-> Signature of consumer(s) (only if this form is notified on paper)  
+> To Julian Bruder / Aura Historia, Hardenbergstraße 80, 04275 Leipzig, Germany, e-mail: contact@aura-historia.com  
+> I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract of sale of the following goods (*)/for the provision of the following service (*),  
+> Ordered on (*)/received on (*),  
+> Name of consumer(s),  
+> Address of consumer(s),  
+> Signature of consumer(s) (only if this form is notified on paper),  
 > Date  
 > (*) Delete as appropriate.
+
+### 7.4 Early Expiry of the Right of Withdrawal
+
+This note is not part of the above withdrawal instructions. Your right of withdrawal may expire early in the case of services if we have fully performed the service and only began performance after you gave your express consent and at the same time confirmed your knowledge that you lose your right of withdrawal upon full performance of the contract.
 
 ---
 
@@ -221,9 +221,9 @@ The platform processes content from publicly accessible third-party sources and 
 
 We do not check listings for accuracy, authenticity, provenance, or lawfulness. External content and AI-assisted classifications and translations may be incomplete, inaccurate, or out of date. The information given by the provider on its website is authoritative.
 
-**Sensitive content:** Listings from the art and antiques trade may include objects from sensitive historical contexts, including the era of National Socialism, as well as depictions of nudity and erotic depictions. Such objects appear because they are offered in the trade; this does not imply any endorsement of the content depicted. By default, we hide images that are classified as sensitive or have not yet been classified. They are displayed only to signed-in users who have expressly enabled this in their account settings. This setting is reserved for persons aged 18 or over. The service is intended for adults and not for children. We reserve the right to use further technical safeguards and warnings.
+**Sensitive content:** Listings from the art and antiques trade may include objects from sensitive historical contexts, including the era of National Socialism, as well as depictions of nudity and erotic depictions. Such objects appear because they are offered in the trade; this does not imply any endorsement of the content depicted. By default, we hide images that are classified as sensitive or have not yet been classified. They are displayed only to signed-in users who have expressly enabled this in their account settings. This setting is reserved for persons aged 18 or over. The service is intended for adults. We reserve the right to use further technical safeguards and warnings.
 
-**Moderation and reports:** We may hide, remove, or exclude from display listings, images, or providers, in whole or in part, if they violate applicable law or these Terms, infringe third-party rights, or the provider requests removal. Images are classified by automated means. Anyone may report content through the "Report this listing" or "Report this provider" function or by email to [contact@aura-historia.com](mailto:contact@aura-historia.com). Every report is reviewed by a member of our team; we do not make automated decisions on reports. Anyone who provides an email address receives an acknowledgement of receipt as well as our decision and the reasons for it. If you disagree with a decision, you may write to us at the same address; recourse to the courts remains open to you.
+**Moderation and reports:** We may hide, remove, or exclude from display listings, images, or providers, in whole or in part, if they violate applicable law or these Terms, infringe third-party rights, or the provider requests removal. Images are classified by automated means. Anyone may report content through the "Report this listing" or "Report this provider" function or by email to [contact@aura-historia.com](mailto:contact@aura-historia.com). Every report is reviewed by a member of our team; we do not make automated decisions on reports. Anyone who uses the report form and provides an email address receives an acknowledgement of receipt with a reference number; we communicate our decision and the reasons for it by email. If you disagree with a decision, you may write to us at the same address; recourse to the courts remains open to you.
 
 ---
 
@@ -270,6 +270,8 @@ Otherwise, liability for slight negligence is excluded.
 
 We reproduce data from public or external sources and AI-assisted evaluations as described in Sections 3 and 12. Their substantive accuracy, completeness, and timeliness are not part of the service owed. The above liability rules also apply to them.
 
+To the extent our liability is limited or excluded, this also applies to the personal liability of our employees, legal representatives, and vicarious agents.
+
 Liability under mandatory statutory provisions, in particular under Sections 327 et seq. German Civil Code (BGB) and the General Data Protection Regulation, remains in place.
 
 ---
@@ -290,9 +292,9 @@ We may amend these Terms with future effect to the extent this is necessary to a
 
 We do not make changes in this way that shift the relationship between performance and consideration to your disadvantage, in particular price increases for a current subscription. Such changes require your express consent. Section 14 applies to changes to the service itself.
 
-We notify you of changes in text form, for example by email, at least 30 days before they take effect. The changes become effective if you consent to them. Your consent is deemed to have been given if you do not object in text form within 30 days of receiving the notification. In the notification, we specifically draw your attention to this effect and to your right to object. If you object, the previous Terms continue to apply; you and we may then terminate the contractual relationship at the end of the current billing period.
+We notify you of changes in text form, for example by email, at least six weeks before they take effect. The changes become effective if you consent to them. Your consent is deemed to have been given if you do not object in text form within 30 days of receiving the notification. In the notification, we specifically draw your attention to this effect and to your right to object. If you object, the previous Terms continue to apply; you and we may then terminate the contractual relationship at the end of the current billing period.
 
-Partners and other business users who provide listings through Aura Historia may terminate the contractual relationship before the notice period expires.
+Partners and other business users who provide listings through Aura Historia may terminate the contractual relationship before the notice period expires; the termination takes effect within 15 days of receipt of the notification.
 
 ---
 
@@ -310,4 +312,4 @@ If you are a merchant, a legal entity under public law, or a special fund under 
 
 ---
 
-_Status: 18 December 2026_
+_Status: 19 December 2026_

@@ -71,7 +71,7 @@ If you believe that content on our website or within the service is unlawful, in
 
 **Email:** [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-Please describe the affected content as specifically as possible and, where available, attach proof of your affected status or entitlement. If you provide an email address, you will receive an acknowledgement of receipt with a reference number. Every report is reviewed by a member of our team; we do not make automated decisions on reports. We tell you our decision and the reasons for it by email.
+Please describe the affected content as specifically as possible and, where available, attach proof of your affected status or entitlement. If you use the report form and provide an email address, you will receive an acknowledgement of receipt with a reference number. Every report is reviewed by a member of our team; we do not make automated decisions on reports. We tell you our decision and the reasons for it by email.
 
 **Points of contact under Regulation (EU) 2022/2065 (Digital Services Act):** The single point of contact for the authorities of the Member States, the European Commission, and the European Board for Digital Services (Art. 11) and for users of the service (Art. 12) is [contact@aura-historia.com](mailto:contact@aura-historia.com). Communications may be made in German or English.
 
@@ -91,4 +91,4 @@ Content originating from public or external sources remains with the respective 
 
 ---
 
-_Status: 18 December 2026_
+_Status: 19 December 2026_

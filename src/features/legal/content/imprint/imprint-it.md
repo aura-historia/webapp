@@ -71,7 +71,7 @@ Se ritenete che contenuti presenti sul nostro sito web o all’interno del servi
 
 **E-mail:** [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-Vi preghiamo di descrivere il contenuto interessato nel modo più preciso possibile e, ove disponibile, di allegare prove della vostra legittimazione o del vostro coinvolgimento. Se indicate un indirizzo e-mail, riceverete una conferma di ricezione con un numero di riferimento. Ogni segnalazione è esaminata da un membro del nostro team; non adottiamo al riguardo decisioni automatizzate. Vi comunichiamo via e-mail la nostra decisione e i relativi motivi.
+Vi preghiamo di descrivere il contenuto interessato nel modo più preciso possibile e, ove disponibile, di allegare prove della vostra legittimazione o del vostro coinvolgimento. Se utilizzate il modulo di segnalazione e indicate un indirizzo e-mail, riceverete una conferma di ricezione con un numero di riferimento. Ogni segnalazione è esaminata da un membro del nostro team; non adottiamo al riguardo decisioni automatizzate. Vi comunichiamo via e-mail la nostra decisione e i relativi motivi.
 
 **Punti di contatto ai sensi del regolamento (UE) 2022/2065 (regolamento sui servizi digitali):** Il punto di contatto unico per le autorità degli Stati membri, la Commissione europea e il comitato europeo per i servizi digitali (art. 11) nonché per gli utenti del servizio (art. 12) è [contact@aura-historia.com](mailto:contact@aura-historia.com). Le comunicazioni possono avvenire in tedesco o in inglese.
 
@@ -91,4 +91,4 @@ I contenuti provenienti da fonti pubbliche o esterne restano di titolarità dei 
 
 ---
 
-_Stato: 18.12.2026_
+_Stato: 19.12.2026_

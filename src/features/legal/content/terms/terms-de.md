@@ -4,7 +4,7 @@ Diese Allgemeinen Geschäftsbedingungen („AGB“) regeln die Nutzung der von A
 
 ## 1. Anbieter und Geltungsbereich
 
-Anbieter der Dienste ist **Julian Bruder Einzelunternehmen**, handelnd unter **Aura Historia**, Hardenbergstraße 80, 04275 Leipzig, Deutschland („Aura Historia“, „wir“).
+Anbieter der Dienste ist **Julian Bruder**, Einzelunternehmer, handelnd unter **Aura Historia**, Hardenbergstraße 80, 04275 Leipzig, Deutschland („Aura Historia“, „wir“).
 
 Diese AGB gelten für:
 
@@ -32,7 +32,7 @@ Sie sind verpflichtet,
 
 Kostenpflichtige Verträge dürfen nur von unbeschränkt geschäftsfähigen Personen oder mit der erforderlichen Zustimmung ihrer gesetzlichen Vertreter geschlossen werden.
 
-Wir dürfen ein Nutzerkonto sperren oder einzelne Funktionen vorübergehend einschränken, wenn hierfür ein sachlicher Grund besteht, insbesondere bei Sicherheitsvorfällen, Missbrauchsverdacht, Rechtsverstößen oder offenen Zahlungsstörungen.
+Wir dürfen ein Nutzerkonto sperren oder einzelne Funktionen vorübergehend einschränken, wenn hierfür ein sachlicher Grund besteht, insbesondere bei Sicherheitsvorfällen, Missbrauchsverdacht oder Rechtsverstößen. Für Zahlungsausfälle gilt Abschnitt 6.
 
 ---
 
@@ -100,7 +100,7 @@ Nach wirksamer Kündigung bleibt der Zugang zu bereits bezahlten Leistungen grun
 
 Schlägt eine Zahlung fehl, dürfen wir den Zugriff auf kostenpflichtige Funktionen einschränken, nachdem wir Sie auf den Zahlungsausfall hingewiesen haben und eine angemessene Frist zum Ausgleich des offenen Betrags abgelaufen ist. Die Einschränkung endet, sobald der offene Betrag ausgeglichen ist.
 
-Kündigen Sie ordentlich, erstatten wir bereits gezahlte Entgelte für den laufenden Abrechnungszeitraum nicht anteilig; der Zugang bleibt bis zu dessen Ende bestehen. Das gilt nicht, soweit Ihnen eine Erstattung gesetzlich zusteht, insbesondere nach einem Widerruf (Abschnitt 7), nach einer Vertragsbeendigung wegen einer Änderung nach Abschnitt 14, nach einer berechtigten außerordentlichen Kündigung durch Sie oder wenn wir das Vertragsverhältnis beenden, ohne dass Sie dies zu vertreten haben.
+Kündigen Sie ordentlich, erstatten wir bereits gezahlte Entgelte für den laufenden Abrechnungszeitraum nicht anteilig; der Zugang bleibt bis zu dessen Ende bestehen. Das gilt nicht, soweit Ihnen eine Erstattung gesetzlich zusteht, insbesondere nach einem Widerruf (Abschnitt 7), bei Ausübung Ihrer gesetzlichen Rechte bei Mängeln (Abschnitt 8), nach einer Vertragsbeendigung wegen einer Änderung nach Abschnitt 14, nach einer berechtigten außerordentlichen Kündigung durch Sie oder wenn wir das Vertragsverhältnis beenden, ohne dass Sie dies zu vertreten haben.
 
 ---
 
@@ -114,35 +114,31 @@ Verbrauchern steht bei Fernabsatzverträgen ein gesetzliches Widerrufsrecht nach
 
 Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.
 
-Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsschlusses.
+Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.
 
 Um Ihr Widerrufsrecht auszuüben, müssen Sie uns
 
-**Julian Bruder Einzelunternehmen / Aura Historia**  
+**Julian Bruder / Aura Historia**  
 Hardenbergstraße 80  
 04275 Leipzig  
 Deutschland  
 E-Mail: [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-mittels einer eindeutigen Erklärung (z. B. per E-Mail oder Brief) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.
+mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.
 
 Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.
 
 ### 7.2 Folgen des Widerrufs
 
-Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich etwaiger Lieferkosten (soweit solche überhaupt angefallen sind), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf bei uns eingegangen ist.
+Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.
 
-Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart. In keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.
-
-Haben Sie verlangt, dass die Dienstleistung während der Widerrufsfrist beginnen soll, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Leistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Leistungen entspricht.
-
-Ihr Widerrufsrecht kann bei Dienstleistungen vorzeitig erlöschen, wenn wir die Dienstleistung vollständig erbracht haben und wir mit der Ausführung erst begonnen haben, nachdem Sie dazu ausdrücklich zugestimmt und gleichzeitig Ihre Kenntnis davon bestätigt haben, dass Sie bei vollständiger Vertragserfüllung Ihr Widerrufsrecht verlieren.
+Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen soll, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht.
 
 ### 7.3 Muster-Widerrufsformular
 
 Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.
 
-> An Julian Bruder Einzelunternehmen / Aura Historia, Hardenbergstraße 80, 04275 Leipzig, Deutschland, E-Mail: contact@aura-historia.com  
+> An Julian Bruder / Aura Historia, Hardenbergstraße 80, 04275 Leipzig, Deutschland, E-Mail: contact@aura-historia.com  
 > Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)  
 > Bestellt am (*) / erhalten am (*)  
 > Name des / der Verbraucher(s)  
@@ -150,6 +146,10 @@ Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular a
 > Unterschrift des / der Verbraucher(s) (nur bei Mitteilung auf Papier)  
 > Datum  
 > (*) Unzutreffendes streichen.
+
+### 7.4 Vorzeitiges Erlöschen des Widerrufsrechts
+
+Dieser Hinweis ist nicht Teil der vorstehenden Widerrufsbelehrung. Ihr Widerrufsrecht kann bei Dienstleistungen vorzeitig erlöschen, wenn wir die Dienstleistung vollständig erbracht haben und wir mit der Ausführung erst begonnen haben, nachdem Sie dazu ausdrücklich zugestimmt und gleichzeitig Ihre Kenntnis davon bestätigt haben, dass Sie bei vollständiger Vertragserfüllung Ihr Widerrufsrecht verlieren.
 
 ---
 
@@ -221,9 +221,9 @@ Die Plattform verarbeitet Inhalte aus öffentlich zugänglichen Drittquellen sow
 
 Wir prüfen Angebote nicht auf Richtigkeit, Echtheit, Provenienz oder Rechtmäßigkeit. Externe Inhalte sowie KI-gestützte Einordnungen und Übersetzungen können unvollständig, unrichtig oder nicht aktuell sein. Maßgeblich sind die Angaben des Anbieters auf dessen Website.
 
-**Sensible Inhalte:** Angebote des Kunst- und Antiquitätenhandels können Objekte aus sensiblen historischen Zusammenhängen, einschließlich der Zeit des Nationalsozialismus, sowie Nacktdarstellungen und erotische Darstellungen umfassen. Solche Objekte erscheinen, weil sie im Handel angeboten werden; eine Billigung der dargestellten Inhalte ist damit nicht verbunden. Bilder, die als sensibel eingeordnet oder noch nicht eingeordnet sind, blenden wir standardmäßig aus. Angezeigt werden sie nur angemeldeten Nutzern, die dies in ihren Kontoeinstellungen ausdrücklich aktiviert haben. Diese Einstellung ist Personen ab 18 Jahren vorbehalten. Der Dienst richtet sich an Erwachsene und nicht an Kinder. Weitere technische Schutzmaßnahmen und Warnhinweise bleiben vorbehalten.
+**Sensible Inhalte:** Angebote des Kunst- und Antiquitätenhandels können Objekte aus sensiblen historischen Zusammenhängen, einschließlich der Zeit des Nationalsozialismus, sowie Nacktdarstellungen und erotische Darstellungen umfassen. Solche Objekte erscheinen, weil sie im Handel angeboten werden; eine Billigung der dargestellten Inhalte ist damit nicht verbunden. Bilder, die als sensibel eingeordnet oder noch nicht eingeordnet sind, blenden wir standardmäßig aus. Angezeigt werden sie nur angemeldeten Nutzern, die dies in ihren Kontoeinstellungen ausdrücklich aktiviert haben. Diese Einstellung ist Personen ab 18 Jahren vorbehalten. Der Dienst richtet sich an Erwachsene. Weitere technische Schutzmaßnahmen und Warnhinweise bleiben vorbehalten.
 
-**Moderation und Meldungen:** Wir können Angebote, Bilder oder Anbieter ganz oder teilweise ausblenden, entfernen oder von der Anzeige ausschließen, wenn sie gegen geltendes Recht oder diese AGB verstoßen, Rechte Dritter verletzen oder der Anbieter die Entfernung verlangt. Die Einordnung von Bildern erfolgt automatisiert. Jede Person kann Inhalte über die Funktion „Angebot melden“ oder „Anbieter melden“ oder per E-Mail an [contact@aura-historia.com](mailto:contact@aura-historia.com) melden. Jede Meldung prüft ein Mitglied unseres Teams; wir treffen darüber keine automatisierten Entscheidungen. Wer eine E-Mail-Adresse angibt, erhält eine Eingangsbestätigung sowie unsere Entscheidung und ihre Gründe. Sind Sie mit einer Entscheidung nicht einverstanden, können Sie uns unter derselben Adresse schreiben; der Rechtsweg bleibt Ihnen offen.
+**Moderation und Meldungen:** Wir können Angebote, Bilder oder Anbieter ganz oder teilweise ausblenden, entfernen oder von der Anzeige ausschließen, wenn sie gegen geltendes Recht oder diese AGB verstoßen, Rechte Dritter verletzen oder der Anbieter die Entfernung verlangt. Die Einordnung von Bildern erfolgt automatisiert. Jede Person kann Inhalte über die Funktion „Angebot melden“ oder „Anbieter melden“ oder per E-Mail an [contact@aura-historia.com](mailto:contact@aura-historia.com) melden. Jede Meldung prüft ein Mitglied unseres Teams; wir treffen darüber keine automatisierten Entscheidungen. Wer das Meldeformular nutzt und eine E-Mail-Adresse angibt, erhält eine Eingangsbestätigung mit einem Aktenzeichen; unsere Entscheidung und ihre Gründe teilen wir per E-Mail mit. Sind Sie mit einer Entscheidung nicht einverstanden, können Sie uns unter derselben Adresse schreiben; der Rechtsweg bleibt Ihnen offen.
 
 ---
 
@@ -270,6 +270,8 @@ Im Übrigen ist die Haftung bei leichter Fahrlässigkeit ausgeschlossen.
 
 Daten aus öffentlichen oder externen Quellen sowie KI-gestützte Auswertungen geben wir so wieder, wie in den Abschnitten 3 und 12 beschrieben. Ihre inhaltliche Richtigkeit, Vollständigkeit und Aktualität gehören nicht zur geschuldeten Leistung. Die vorstehenden Haftungsregeln gelten auch hierfür.
 
+Soweit unsere Haftung beschränkt oder ausgeschlossen ist, gilt dies auch für die persönliche Haftung unserer Mitarbeitenden, gesetzlichen Vertreter und Erfüllungsgehilfen.
+
 Die Haftung nach zwingenden gesetzlichen Vorschriften, insbesondere nach den §§ 327 ff. BGB und der Datenschutz-Grundverordnung, bleibt bestehen.
 
 ---
@@ -290,9 +292,9 @@ Wir können diese AGB mit Wirkung für die Zukunft ändern, soweit dies erforder
 
 Änderungen, die das Verhältnis von Leistung und Gegenleistung zu Ihrem Nachteil verschieben, insbesondere Preiserhöhungen für ein laufendes Abonnement, nehmen wir auf diesem Weg nicht vor. Sie bedürfen Ihrer ausdrücklichen Zustimmung. Für Änderungen des Dienstes selbst gilt Abschnitt 14.
 
-Wir teilen Ihnen Änderungen mindestens 30 Tage vor ihrem Inkrafttreten in Textform mit, zum Beispiel per E-Mail. Die Änderungen werden wirksam, wenn Sie ihnen zustimmen. Ihre Zustimmung gilt als erteilt, wenn Sie nicht innerhalb von 30 Tagen nach Zugang der Mitteilung in Textform widersprechen. Auf diese Wirkung und auf Ihr Widerspruchsrecht weisen wir Sie in der Mitteilung besonders hin. Widersprechen Sie, gelten die bisherigen AGB fort; Sie und wir können das Vertragsverhältnis dann zum Ende des laufenden Abrechnungszeitraums beenden.
+Wir teilen Ihnen Änderungen mindestens sechs Wochen vor ihrem Inkrafttreten in Textform mit, zum Beispiel per E-Mail. Die Änderungen werden wirksam, wenn Sie ihnen zustimmen. Ihre Zustimmung gilt als erteilt, wenn Sie nicht innerhalb von 30 Tagen nach Zugang der Mitteilung in Textform widersprechen. Auf diese Wirkung und auf Ihr Widerspruchsrecht weisen wir Sie in der Mitteilung besonders hin. Widersprechen Sie, gelten die bisherigen AGB fort; Sie und wir können das Vertragsverhältnis dann zum Ende des laufenden Abrechnungszeitraums beenden.
 
-Partner und andere gewerbliche Nutzer, die Angebote über Aura Historia bereitstellen, können das Vertragsverhältnis vor Ablauf der Mitteilungsfrist beenden.
+Partner und andere gewerbliche Nutzer, die Angebote über Aura Historia bereitstellen, können das Vertragsverhältnis vor Ablauf der Mitteilungsfrist beenden; die Beendigung wird innerhalb von 15 Tagen nach Zugang der Mitteilung wirksam.
 
 ---
 
@@ -310,4 +312,4 @@ Sind Sie Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-
 
 ---
 
-_Stand: 18.12.2026_
+_Stand: 19.12.2026_

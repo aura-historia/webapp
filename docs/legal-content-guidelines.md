@@ -23,6 +23,7 @@ Apply this guide to terms, imprint, and privacy content in every locale.
 
 ## Statutory Wording
 
-- Terms § 7 (withdrawal instruction and model form) follows the statutory model in Anlage 1 and 2 EGBGB. Keep its wording; a deviation loses the protection the model gives.
+- Terms § 7.1 to 7.3 (withdrawal instruction and model form) reproduce the statutory model in Anlage 1 and 2 EGBGB; the other locales use the official wording of Annex I of Directive 2011/83/EU. Keep the wording: a deviation loses the protection the model gives. Two gaps remain until they are closed (#1573, #1553): the model expects the trader's phone number, and the sentence on the online withdrawal function is missing. Anything that is not part of the model, such as the note on early expiry in § 7.4, stays outside § 7.1 to 7.3.
+- The provider is a sole proprietor and is named as the natural person, "Julian Bruder", trading as Aura Historia, in all three documents.
 - The imprint names the owner as a natural person (§ 5 DDG) and the contact points under Art. 11 and 12 of Regulation (EU) 2022/2065, with the languages accepted.
 - Open legal work from the #1243 audit is tracked in #1551.

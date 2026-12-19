@@ -4,7 +4,7 @@ Les présentes Conditions générales (les « Conditions ») régissent l’util
 
 ## 1. Prestataire et champ d'application
 
-Le prestataire des services est **Julian Bruder Einzelunternehmen**, exerçant sous le nom commercial **Aura Historia**, Hardenbergstraße 80, 04275 Leipzig, Allemagne (« Aura Historia », « nous »).
+Le prestataire des services est **Julian Bruder**, entrepreneur individuel, exerçant sous le nom commercial **Aura Historia**, Hardenbergstraße 80, 04275 Leipzig, Allemagne (« Aura Historia », « nous »).
 
 Les présentes Conditions s’appliquent à :
 
@@ -32,7 +32,7 @@ Vous êtes tenu de :
 
 Les contrats payants ne peuvent être conclus que par des personnes pleinement capables juridiquement ou avec le consentement requis de leurs représentants légaux.
 
-Nous pouvons suspendre un compte utilisateur ou restreindre temporairement certaines fonctionnalités lorsqu’il existe une raison objective de le faire, notamment en cas d’incident de sécurité, de soupçon d’abus, de violation du droit ou d’incident de paiement non résolu.
+Nous pouvons suspendre un compte utilisateur ou restreindre temporairement certaines fonctionnalités lorsqu’il existe une raison objective de le faire, notamment en cas d’incident de sécurité, de soupçon d’abus ou de violation du droit. Les défauts de paiement sont régis par la section 6.
 
 ---
 
@@ -100,7 +100,7 @@ Après résiliation effective, l’accès aux services déjà payés reste en pr
 
 En cas d’échec d’un paiement, nous pouvons restreindre l’accès aux fonctionnalités payantes après vous avoir informé du défaut de paiement et après l’expiration d’un délai raisonnable pour régler le montant dû. La restriction prend fin dès que le montant dû est réglé.
 
-Si vous résiliez de manière ordinaire, nous ne remboursons pas au prorata les montants déjà payés pour la période de facturation en cours ; l’accès reste disponible jusqu’à la fin de celle-ci. Cela ne s’applique pas dans la mesure où un remboursement vous est dû en vertu de la loi, notamment après une rétractation (section 7), après la fin du contrat en raison d’une modification visée à la section 14, après une résiliation extraordinaire justifiée de votre part ou lorsque nous mettons fin à la relation contractuelle sans que cela vous soit imputable.
+Si vous résiliez de manière ordinaire, nous ne remboursons pas au prorata les montants déjà payés pour la période de facturation en cours ; l’accès reste disponible jusqu’à la fin de celle-ci. Cela ne s’applique pas dans la mesure où un remboursement vous est dû en vertu de la loi, notamment après une rétractation (section 7), lors de l’exercice de vos droits légaux en cas de défaut (section 8), après la fin du contrat en raison d’une modification visée à la section 14, après une résiliation extraordinaire justifiée de votre part ou lorsque nous mettons fin à la relation contractuelle sans que cela vous soit imputable.
 
 ---
 
@@ -112,44 +112,44 @@ Les consommateurs disposent, pour les contrats à distance, d’un droit légal 
 
 **Droit de rétractation**
 
-Vous avez le droit de vous rétracter du présent contrat dans un délai de quatorze jours sans donner de motif.
+Vous avez le droit de vous rétracter du présent contrat sans donner de motif dans un délai de quatorze jours.
 
 Le délai de rétractation expire quatorze jours après le jour de la conclusion du contrat.
 
-Pour exercer le droit de rétractation, vous devez nous notifier à :
+Pour exercer le droit de rétractation, vous devez nous notifier
 
-**Julian Bruder Einzelunternehmen / Aura Historia**  
+**Julian Bruder / Aura Historia**  
 Hardenbergstraße 80  
 04275 Leipzig  
 Allemagne  
 E-mail : [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-votre décision de rétractation du présent contrat au moyen d’une déclaration dénuée d’ambiguïté (par exemple par e-mail ou courrier). Vous pouvez utiliser le modèle de formulaire de rétractation ci-joint mais ce n’est pas obligatoire.
+votre décision de rétractation du présent contrat au moyen d’une déclaration dénuée d’ambiguïté (par exemple, lettre envoyée par la poste ou courrier électronique). Vous pouvez utiliser le modèle de formulaire de rétractation mais ce n’est pas obligatoire.
 
-Pour que le délai de rétractation soit respecté, il suffit que vous transmettiez votre communication relative à l’exercice du droit de rétractation avant l’expiration du délai.
+Pour que le délai de rétractation soit respecté, il suffit que vous transmettiez votre communication relative à l’exercice du droit de rétractation avant l’expiration du délai de rétractation.
 
 ### 7.2 Effets de la rétractation
 
-En cas de rétractation du présent contrat, nous vous rembourserons tous les paiements reçus de votre part, y compris, le cas échéant, les frais de livraison (dans la mesure où de tels frais ont effectivement été engagés), sans retard injustifié et, en tout état de cause, au plus tard quatorze jours à compter du jour où nous recevons notification de votre rétractation.
+En cas de rétractation de votre part du présent contrat, nous vous rembourserons tous les paiements reçus de vous, y compris les frais de livraison (à l’exception des frais supplémentaires découlant du fait que vous avez choisi, le cas échéant, un mode de livraison autre que le mode moins coûteux de livraison standard proposé par nous) sans retard excessif et, en tout état de cause, au plus tard quatorze jours à compter du jour où nous sommes informés de votre décision de rétractation du présent contrat. Nous procéderons au remboursement en utilisant le même moyen de paiement que celui que vous aurez utilisé pour la transaction initiale, sauf si vous convenez expressément d’un moyen différent ; en tout état de cause, ce remboursement n’occasionnera pas de frais pour vous.
 
-Nous procéderons au remboursement en utilisant le même moyen de paiement que celui utilisé pour la transaction initiale, sauf si vous avez expressément convenu d’un moyen différent ; en tout état de cause, ce remboursement n’occasionnera pas de frais pour vous.
-
-Si vous avez demandé que la prestation des services commence pendant le délai de rétractation, vous devrez nous payer un montant proportionnel à ce qui a été fourni jusqu’au moment où vous nous avez informés de votre rétractation, par rapport à l’ensemble des prestations prévues au contrat.
-
-Le droit de rétractation peut s’éteindre de manière anticipée pour les services si nous avons pleinement exécuté le service et n’avons commencé l’exécution qu’après que vous avez donné votre consentement exprès et confirmé dans le même temps que vous perdiez votre droit de rétractation en cas d’exécution intégrale du contrat.
+Si vous avez demandé de commencer la prestation de services pendant le délai de rétractation, vous devrez nous payer un montant proportionnel à ce qui vous a été fourni jusqu’au moment où vous nous avez informé de votre rétractation du présent contrat, par rapport à l’ensemble des prestations prévues par le contrat.
 
 ### 7.3 Modèle de formulaire de rétractation
 
 Veuillez compléter et renvoyer le présent formulaire uniquement si vous souhaitez vous rétracter du contrat.
 
-> À Julian Bruder Einzelunternehmen / Aura Historia, Hardenbergstraße 80, 04275 Leipzig, Allemagne, e-mail : contact@aura-historia.com  
-> Je/nous (*) vous notifie/notifions (*) par la présente ma/notre (*) rétractation du contrat portant sur la vente du bien (*)/pour la prestation de services (*) ci-dessous  
+> À l’attention de Julian Bruder / Aura Historia, Hardenbergstraße 80, 04275 Leipzig, Allemagne, e-mail : contact@aura-historia.com  
+> Je/Nous (*) vous notifie/notifions (*) par la présente ma/notre (*) rétractation du contrat portant sur la vente du bien (*)/pour la prestation de service (*) ci-dessous  
 > Commandé le (*) / reçu le (*)  
 > Nom du (des) consommateur(s)  
 > Adresse du (des) consommateur(s)  
-> Signature du (des) consommateur(s) (uniquement en cas de notification sur papier)  
+> Signature du (des) consommateur(s) (uniquement en cas de notification du présent formulaire sur papier)  
 > Date  
-> (*) Rayez la mention inutile.
+> (*) Biffez la mention inutile.
+
+### 7.4 Extinction anticipée du droit de rétractation
+
+La présente mention ne fait pas partie de l’information sur le droit de rétractation qui précède. Le droit de rétractation peut s’éteindre de manière anticipée pour les services si nous avons pleinement exécuté le service et n’avons commencé l’exécution qu’après que vous avez donné votre consentement exprès et confirmé dans le même temps que vous perdiez votre droit de rétractation en cas d’exécution intégrale du contrat.
 
 ---
 
@@ -221,9 +221,9 @@ La plateforme traite des contenus provenant de sources publiques de tiers ainsi 
 
 Nous ne vérifions ni l’exactitude, ni l’authenticité, ni la provenance, ni la licéité des annonces. Les contenus externes ainsi que les classifications et traductions assistées par l’IA peuvent être incomplets, inexacts ou ne pas être à jour. Les indications du fournisseur sur son site web font foi.
 
-**Contenus sensibles :** Les annonces du commerce de l’art et des antiquités peuvent comprendre des objets issus de contextes historiques sensibles, y compris l’époque du national-socialisme, ainsi que des représentations de nus et des représentations érotiques. Ces objets apparaissent parce qu’ils sont proposés dans le commerce ; cela n’implique aucune approbation des contenus représentés. Nous masquons par défaut les images classées comme sensibles ou qui n’ont pas encore été classées. Elles ne sont affichées qu’aux utilisateurs connectés qui l’ont expressément activé dans les paramètres de leur compte. Ce paramètre est réservé aux personnes âgées de 18 ans ou plus. Le service s’adresse aux adultes et non aux enfants. Nous nous réservons d’autres mesures techniques de protection et avertissements.
+**Contenus sensibles :** Les annonces du commerce de l’art et des antiquités peuvent comprendre des objets issus de contextes historiques sensibles, y compris l’époque du national-socialisme, ainsi que des représentations de nus et des représentations érotiques. Ces objets apparaissent parce qu’ils sont proposés dans le commerce ; cela n’implique aucune approbation des contenus représentés. Nous masquons par défaut les images classées comme sensibles ou qui n’ont pas encore été classées. Elles ne sont affichées qu’aux utilisateurs connectés qui l’ont expressément activé dans les paramètres de leur compte. Ce paramètre est réservé aux personnes âgées de 18 ans ou plus. Le service s’adresse aux adultes. Nous nous réservons d’autres mesures techniques de protection et avertissements.
 
-**Modération et signalements :** Nous pouvons masquer, retirer ou exclure de l’affichage, en tout ou en partie, des annonces, des images ou des fournisseurs lorsqu’ils enfreignent le droit applicable ou les présentes Conditions, portent atteinte aux droits de tiers ou lorsque le fournisseur en demande le retrait. La classification des images est automatisée. Toute personne peut signaler des contenus au moyen de la fonction « Signaler cette annonce » ou « Signaler ce fournisseur » ou par e-mail à [contact@aura-historia.com](mailto:contact@aura-historia.com). Chaque signalement est examiné par un membre de notre équipe ; nous ne prenons aucune décision automatisée à ce sujet. Toute personne qui indique une adresse e-mail reçoit un accusé de réception ainsi que notre décision et ses motifs. Si vous n’êtes pas d’accord avec une décision, vous pouvez nous écrire à la même adresse ; la voie judiciaire vous reste ouverte.
+**Modération et signalements :** Nous pouvons masquer, retirer ou exclure de l’affichage, en tout ou en partie, des annonces, des images ou des fournisseurs lorsqu’ils enfreignent le droit applicable ou les présentes Conditions, portent atteinte aux droits de tiers ou lorsque le fournisseur en demande le retrait. La classification des images est automatisée. Toute personne peut signaler des contenus au moyen de la fonction « Signaler cette annonce » ou « Signaler ce fournisseur » ou par e-mail à [contact@aura-historia.com](mailto:contact@aura-historia.com). Chaque signalement est examiné par un membre de notre équipe ; nous ne prenons aucune décision automatisée à ce sujet. Toute personne qui utilise le formulaire de signalement et indique une adresse e-mail reçoit un accusé de réception comportant un numéro de dossier ; nous communiquons notre décision et ses motifs par e-mail. Si vous n’êtes pas d’accord avec une décision, vous pouvez nous écrire à la même adresse ; la voie judiciaire vous reste ouverte.
 
 ---
 
@@ -270,6 +270,8 @@ Pour le reste, la responsabilité pour négligence légère est exclue.
 
 Nous restituons les données provenant de sources publiques ou externes ainsi que les évaluations assistées par l’IA de la manière décrite aux sections 3 et 12. Leur exactitude matérielle, leur exhaustivité et leur actualité ne font pas partie de la prestation due. Les règles de responsabilité qui précèdent s’y appliquent également.
 
+Dans la mesure où notre responsabilité est limitée ou exclue, cela vaut également pour la responsabilité personnelle de nos collaborateurs, de nos représentants légaux et de nos auxiliaires d’exécution.
+
 La responsabilité découlant de dispositions légales impératives, notamment des §§ 327 et suivants du Code civil allemand (BGB) et du Règlement général sur la protection des données, subsiste.
 
 ---
@@ -290,9 +292,9 @@ Nous pouvons modifier les présentes Conditions pour l’avenir dans la mesure o
 
 Nous ne procédons pas par cette voie à des modifications qui déplacent à votre détriment le rapport entre prestation et contrepartie, en particulier à des augmentations de prix pour un abonnement en cours. Elles nécessitent votre consentement exprès. Les modifications du service lui-même sont régies par la section 14.
 
-Nous vous communiquons les modifications au moins 30 jours avant leur entrée en vigueur sous forme de texte, par exemple par e-mail. Les modifications prennent effet si vous y consentez. Votre consentement est réputé donné si vous ne vous y opposez pas sous forme de texte dans un délai de 30 jours à compter de la réception de la communication. Nous attirons spécialement votre attention, dans la communication, sur cet effet et sur votre droit d’opposition. Si vous vous y opposez, les Conditions antérieures continuent de s’appliquer ; vous et nous pouvons alors mettre fin à la relation contractuelle à la fin de la période de facturation en cours.
+Nous vous communiquons les modifications au moins six semaines avant leur entrée en vigueur sous forme de texte, par exemple par e-mail. Les modifications prennent effet si vous y consentez. Votre consentement est réputé donné si vous ne vous y opposez pas sous forme de texte dans un délai de 30 jours à compter de la réception de la communication. Nous attirons spécialement votre attention, dans la communication, sur cet effet et sur votre droit d’opposition. Si vous vous y opposez, les Conditions antérieures continuent de s’appliquer ; vous et nous pouvons alors mettre fin à la relation contractuelle à la fin de la période de facturation en cours.
 
-Les partenaires et autres utilisateurs professionnels qui proposent des annonces via Aura Historia peuvent mettre fin à la relation contractuelle avant l’expiration du délai de préavis.
+Les partenaires et autres utilisateurs professionnels qui proposent des annonces via Aura Historia peuvent mettre fin à la relation contractuelle avant l’expiration du délai de préavis ; la fin de la relation contractuelle prend effet dans un délai de 15 jours à compter de la réception de la communication.
 
 ---
 
@@ -310,4 +312,4 @@ Si vous êtes commerçant, personne morale de droit public ou patrimoine spécia
 
 ---
 
-_Version du 18.12.2026_
+_Version du 19.12.2026_

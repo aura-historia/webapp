@@ -6,8 +6,8 @@ Les présentes notices de confidentialité expliquent, conformément aux article
 
 Responsable au sens de l’art. 4, point 7 du RGPD :
 
-**Julian Bruder Einzelunternehmen**  
-(Nom commercial : Aura Historia)  
+**Julian Bruder**  
+(Entrepreneur individuel ; nom commercial : Aura Historia)  
 Hardenbergstraße 80  
 04275 Leipzig  
 Allemagne
@@ -38,7 +38,7 @@ Selon votre utilisation, cela peut notamment inclure :
 - des données provenant de sources accessibles publiquement, y compris des contenus historiques ou d’antiquités
 - des données de candidature, si vous postulez à un poste chez Aura Historia
 
-**Obligation de fournir les données :** Vous n’êtes tenu par aucune obligation légale ou contractuelle de nous fournir des données à caractère personnel. Pour un compte utilisateur, nous avons toutefois besoin de votre adresse e-mail et, pour les services payants, des informations nécessaires à la facturation et au paiement ; sans elles, nous ne pouvons pas conclure ou exécuter le contrat concerné. Toutes les autres informations sont facultatives. Les candidatures sont régies par la section 9.
+**Obligation de fournir les données :** Vous n’êtes tenu par aucune obligation légale ou contractuelle de nous fournir des données à caractère personnel. Pour un compte utilisateur, nous avons toutefois besoin de votre adresse e-mail et, pour les services payants, des informations nécessaires à la facturation et au paiement ; sans elles, nous ne pouvons pas conclure ou exécuter le contrat concerné. Lorsqu’un formulaire signale d’autres informations comme obligatoires, par exemple pour une candidature de partenaire ou un signalement, nous ne pouvons pas traiter la demande concernée sans elles. Toutes les autres informations sont facultatives. Les candidatures sont régies par la section 9.
 
 ---
 
@@ -259,7 +259,7 @@ Nous utilisons des stockages techniquement nécessaires dans votre navigateur. L
 
 Dans le détail :
 
-- **Paramètres et choix de consentement :** un cookie et une entrée dans le stockage local, afin que nous puissions tenir compte de vos paramètres lors de vos prochaines visites ; durée de conservation du cookie : un an.
+- **Paramètres et choix de consentement :** un cookie et une entrée dans le stockage local, afin que nous puissions tenir compte de vos paramètres lors de vos prochaines visites ; durée de conservation du cookie : un an ; l’entrée dans le stockage local est conservée jusqu’à ce que vous la supprimiez dans votre navigateur.
 - **Langue :** un cookie contenant la langue que vous avez choisie ; durée de conservation : un an.
 - **Connexion :** des cookies de notre service de connexion (Amazon Cognito) qui vous maintiennent connecté ; durée de conservation : jusqu’à un an.
 - **Inscription :** votre adresse e-mail dans le stockage de session du navigateur, jusqu’à ce que l’inscription soit terminée ou que vous fermiez l’onglet.
@@ -314,14 +314,14 @@ Conformément à notre modèle d’exploitation prévu, aucune restriction d’a
 
 **Finalités du traitement :**
 
-- recherche, indexation et trouvabilité
-- documentation et archivage
-- préparation scientifique, historique et éducative
+- recherche, indexation et trouvabilité des annonces du commerce de l’art et des antiquités
+- affichage des annonces avec renvoi au fournisseur concerné
+- mise en contexte des objets historiques
 - analyse technique, classification et contextualisation
 
 **Base juridique :**
 
-- **Art. 6, par. 1, point f RGPD** – notre intérêt légitime à la recherche, à la documentation, à l’indexation et à la préparation d’informations accessibles publiquement dans un contexte historique et d’antiquités
+- **Art. 6, par. 1, point f RGPD** – notre intérêt légitime à rendre trouvables et à mettre en contexte les annonces accessibles publiquement du commerce de l’art et des antiquités
 
 Lorsque les données à caractère personnel ne sont pas collectées directement auprès de la personne concernée, l’information est fournie par le biais des présentes notices de confidentialité publiques conformément à l’art. 14 RGPD. Compte tenu du grand nombre de sources et d’ensembles de données potentiels, une notification individuelle peut, dans certains cas, être impossible ou impliquer un effort disproportionné.
 
@@ -351,18 +351,19 @@ Ce traitement facilite les recherches. Il ne sert pas à prendre des décisions 
 Nous faisons appel à des prestataires de services et d’infrastructure externes. Les données à caractère personnel peuvent être transférées ou divulguées aux catégories de destinataires suivantes :
 
 - **Amazon Web Services (AWS)** – pour l’inscription et la connexion, ainsi que pour le géocodage d’adresses (Amazon Location Service)
-- **Cloudflare** – pour la diffusion et la sécurité du site web et la mise en correspondance améliorée des recherches enregistrées
+- **Cloudflare** – pour la diffusion et la sécurité du site web, la mise en correspondance améliorée des recherches enregistrées ainsi que le stockage des données de connexion pour les intégrations Shopify et WooCommerce
 - **Hetzner Online GmbH** – lorsque des parties de notre service y sont hébergées
 - **Stripe** – pour le traitement des paiements, la gestion des abonnements, le checkout et le portail client
 - **Loops** – pour les newsletters et les e-mails marketing
 - **Google** – si vous utilisez Google Analytics, Google Maps ou la connexion Google
 - **Meta/Facebook** – si vous utilisez la connexion Facebook
+- **Partnerize** – si vous cliquez sur un lien partenaire vers un fournisseur
 - **les applications que vous connectez vous-même, comme les assistants IA** – pour les données et résultats auxquels vous leur donnez accès ; leurs fournisseurs les traitent conformément à leurs propres politiques de confidentialité
 - **marchands, maisons de ventes et autres fournisseurs** – dont votre navigateur charge les images directement depuis leurs serveurs lors de l’affichage des annonces (voir la section 3)
 - **d’autres prestataires techniques, juridiques, fiscaux ou organisationnels** – lorsque cela est nécessaire pour l’exploitation, l’assistance, la sécurité, la conformité ou la défense de droits
 - **autorités, juridictions et tiers** – lorsque nous y sommes légalement tenus ou lorsque cela est nécessaire à la défense de droits en justice
 
-Certains de ces prestataires peuvent traiter des données en dehors de l’Union européenne ou de l’Espace économique européen, ou y accéder depuis l’extérieur. Cela peut concerner Google, Meta/Facebook, AWS, Stripe, Cloudflare et Loops.
+Certains de ces prestataires peuvent traiter des données en dehors de l’Union européenne ou de l’Espace économique européen, ou y accéder depuis l’extérieur. Cela peut concerner Google, Meta/Facebook, AWS, Stripe, Cloudflare, Loops et Partnerize.
 
 Lorsque des transferts vers des pays tiers ont lieu, nous nous appuyons – selon le prestataire et la situation – notamment sur :
 
@@ -372,7 +373,7 @@ Lorsque des transferts vers des pays tiers ont lieu, nous nous appuyons – selo
 
 Contactez-nous pour obtenir des informations sur les garanties applicables à un transfert donné. Google Analytics et Google Maps sont distincts de la connexion Google ; la connexion Facebook est distincte du partage de contenu via Facebook.
 
-**Liens de partage :** Vous pouvez partager des annonces via WhatsApp, Facebook, Telegram et Reddit. Il s’agit de simples liens. Ce n’est que lorsque vous cliquez sur un tel lien que des données sont transmises au service concerné, qui les traite conformément à sa propre politique de confidentialité.
+**Liens de partage :** Vous pouvez partager des annonces via WhatsApp, Facebook, X, Telegram et Reddit. Il s’agit de simples liens. Ce n’est que lorsque vous cliquez sur un tel lien que des données sont transmises au service concerné, qui les traite conformément à sa propre politique de confidentialité.
 
 **Liens vers les fournisseurs :** Les liens vers les marchands, maisons de ventes et autres fournisseurs peuvent être des liens partenaires (liens d’affiliation) et contenir un identifiant de campagne du réseau d’affiliation Partnerize. Lorsque vous cliquez sur un tel lien, le fournisseur et le réseau d’affiliation peuvent reconnaître que vous venez d’Aura Historia ; nous ne transmettons à cette occasion ni votre nom, ni votre adresse e-mail, ni votre recherche. Si la visite aboutit à un achat, nous pouvons recevoir une commission.
 
@@ -449,4 +450,4 @@ Nous pouvons adapter les présentes notices de confidentialité lorsque cela dev
 
 ---
 
-_État : 18.12.2026_
+_État : 19.12.2026_

@@ -71,7 +71,7 @@ Si vous estimez qu’un contenu présent sur notre site web ou au sein du servic
 
 **E-mail :** [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-Merci de décrire le contenu concerné avec le plus de précision possible et, le cas échéant, de joindre des justificatifs de votre qualité ou de votre droit. Si vous indiquez une adresse e-mail, vous recevez un accusé de réception comportant un numéro de dossier. Chaque signalement est examiné par un membre de notre équipe ; nous ne prenons aucune décision automatisée à ce sujet. Nous vous communiquons notre décision et ses motifs par e-mail.
+Merci de décrire le contenu concerné avec le plus de précision possible et, le cas échéant, de joindre des justificatifs de votre qualité ou de votre droit. Si vous utilisez le formulaire de signalement et indiquez une adresse e-mail, vous recevez un accusé de réception comportant un numéro de dossier. Chaque signalement est examiné par un membre de notre équipe ; nous ne prenons aucune décision automatisée à ce sujet. Nous vous communiquons notre décision et ses motifs par e-mail.
 
 **Points de contact au titre du règlement (UE) 2022/2065 (règlement sur les services numériques) :** Le point de contact unique pour les autorités des États membres, la Commission européenne et le Comité européen des services numériques (art. 11) ainsi que pour les utilisateurs du service (art. 12) est [contact@aura-historia.com](mailto:contact@aura-historia.com). Les communications peuvent être effectuées en allemand ou en anglais.
 
@@ -91,4 +91,4 @@ Les contenus provenant de sources publiques ou externes demeurent la propriété
 
 ---
 
-_État : 18.12.2026_
+_État : 19.12.2026_

@@ -71,7 +71,7 @@ Wenn Sie der Auffassung sind, dass Inhalte auf unserer Website oder innerhalb de
 
 **E-Mail:** [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-Bitte beschreiben Sie den betroffenen Inhalt möglichst konkret und fügen Sie, soweit vorhanden, Nachweise Ihrer Betroffenheit oder Berechtigung bei. Wenn Sie eine E-Mail-Adresse angeben, erhalten Sie eine Eingangsbestätigung mit einem Aktenzeichen. Jede Meldung prüft ein Mitglied unseres Teams; wir treffen darüber keine automatisierten Entscheidungen. Unsere Entscheidung und ihre Gründe teilen wir Ihnen per E-Mail mit.
+Bitte beschreiben Sie den betroffenen Inhalt möglichst konkret und fügen Sie, soweit vorhanden, Nachweise Ihrer Betroffenheit oder Berechtigung bei. Wenn Sie das Meldeformular nutzen und eine E-Mail-Adresse angeben, erhalten Sie eine Eingangsbestätigung mit einem Aktenzeichen. Jede Meldung prüft ein Mitglied unseres Teams; wir treffen darüber keine automatisierten Entscheidungen. Unsere Entscheidung und ihre Gründe teilen wir Ihnen per E-Mail mit.
 
 **Kontaktstellen nach der Verordnung (EU) 2022/2065 (Gesetz über digitale Dienste):** Zentrale Kontaktstelle für die Behörden der Mitgliedstaaten, die Europäische Kommission und das Europäische Gremium für digitale Dienste (Art. 11) sowie für Nutzer des Dienstes (Art. 12) ist [contact@aura-historia.com](mailto:contact@aura-historia.com). Mitteilungen können auf Deutsch oder Englisch erfolgen.
 
@@ -91,4 +91,4 @@ Inhalte aus öffentlichen oder externen Quellen verbleiben bei den jeweiligen Re
 
 ---
 
-_Stand: 18.12.2026_
+_Stand: 19.12.2026_

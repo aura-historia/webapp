@@ -4,7 +4,7 @@ Estos Términos y Condiciones (los "Términos") regulan el uso del sitio web, la
 
 ## 1. Proveedor y ámbito de aplicación
 
-El proveedor de los servicios es **Julian Bruder Einzelunternehmen**, que opera bajo el nombre comercial **Aura Historia**, Hardenbergstraße 80, 04275 Leipzig, Alemania ("Aura Historia", "nosotros").
+El proveedor de los servicios es **Julian Bruder**, empresario individual, que opera bajo el nombre comercial **Aura Historia**, Hardenbergstraße 80, 04275 Leipzig, Alemania ("Aura Historia", "nosotros").
 
 Estos Términos se aplican a:
 
@@ -32,7 +32,7 @@ Usted está obligado a:
 
 Los contratos de pago solo pueden celebrarse por personas con plena capacidad jurídica o con el consentimiento necesario de sus representantes legales.
 
-Podemos suspender una cuenta de usuario o restringir temporalmente determinadas funciones cuando exista una razón objetiva para ello, en particular en caso de incidentes de seguridad, sospecha de abuso, infracciones legales o incidencias de pago no resueltas.
+Podemos suspender una cuenta de usuario o restringir temporalmente determinadas funciones cuando exista una razón objetiva para ello, en particular en caso de incidentes de seguridad, sospecha de abuso o infracciones legales. A los impagos se aplica la sección 6.
 
 ---
 
@@ -100,7 +100,7 @@ Tras una cancelación efectiva, el acceso a los servicios ya pagados seguirá es
 
 Si un pago falla, podremos restringir el acceso a las funciones de pago después de haberle informado del impago y una vez transcurrido un plazo razonable para saldar el importe pendiente. La restricción finaliza en cuanto se haya saldado el importe pendiente.
 
-Si usted cancela de forma ordinaria, no reembolsamos de forma prorrateada los importes ya abonados correspondientes al período de facturación en curso; el acceso se mantiene hasta el final de dicho período. Esto no se aplica en la medida en que la ley le reconozca un derecho a reembolso, en particular tras un desistimiento (sección 7), tras la terminación del contrato a raíz de una modificación conforme a la sección 14, tras una terminación extraordinaria justificada por su parte o cuando pongamos fin a la relación contractual sin que ello le sea imputable.
+Si usted cancela de forma ordinaria, no reembolsamos de forma prorrateada los importes ya abonados correspondientes al período de facturación en curso; el acceso se mantiene hasta el final de dicho período. Esto no se aplica en la medida en que la ley le reconozca un derecho a reembolso, en particular tras un desistimiento (sección 7), al ejercer sus derechos legales en caso de defectos (sección 8), tras la terminación del contrato a raíz de una modificación conforme a la sección 14, tras una terminación extraordinaria justificada por su parte o cuando pongamos fin a la relación contractual sin que ello le sea imputable.
 
 ---
 
@@ -112,44 +112,44 @@ Los consumidores disponen, en los contratos a distancia, de un derecho legal de 
 
 **Derecho de desistimiento**
 
-Tiene derecho a desistir del presente contrato en un plazo de catorce días sin necesidad de justificación.
+Tiene usted derecho a desistir del presente contrato en un plazo de 14 días sin necesidad de justificación.
 
-El plazo de desistimiento expirará a los catorce días del día de la celebración del contrato.
+El plazo de desistimiento expirará a los 14 días del día de la celebración del contrato.
 
-Para ejercer el derecho de desistimiento, deberá informarnos a:
+Para ejercer el derecho de desistimiento, deberá usted notificarnos
 
-**Julian Bruder Einzelunternehmen / Aura Historia**  
+**Julian Bruder / Aura Historia**  
 Hardenbergstraße 80  
 04275 Leipzig  
 Alemania  
 Correo electrónico: [contact@aura-historia.com](mailto:contact@aura-historia.com)
 
-mediante una declaración inequívoca (por ejemplo, por correo electrónico o carta) de su decisión de desistir del presente contrato. Podrá utilizar el modelo de formulario de desistimiento que figura a continuación, aunque su uso no es obligatorio.
+su decisión de desistir del contrato a través de una declaración inequívoca (por ejemplo, una carta enviada por correo postal o correo electrónico). Podrá utilizar el modelo de formulario de desistimiento que figura a continuación, aunque su uso no es obligatorio.
 
-Para cumplir el plazo de desistimiento, basta con que la comunicación relativa al ejercicio de este derecho sea enviada antes de que venza el plazo correspondiente.
+Para cumplir el plazo de desistimiento, basta con que la comunicación relativa al ejercicio por su parte del derecho de desistimiento sea enviada antes de que venza el plazo de desistimiento.
 
 ### 7.2 Consecuencias del desistimiento
 
-Si desiste del presente contrato, le reembolsaremos todos los pagos recibidos de usted, incluidos los eventuales gastos de entrega (en la medida en que tales gastos se hayan producido), sin ninguna demora indebida y, en todo caso, a más tardar catorce días a partir de la fecha en la que recibamos la notificación de su desistimiento.
+En caso de desistimiento por su parte, le devolveremos todos los pagos recibidos de usted, incluidos los gastos de entrega (con la excepción de los gastos adicionales resultantes de la elección por su parte de una modalidad de entrega diferente a la modalidad menos costosa de entrega ordinaria que ofrezcamos) sin ninguna demora indebida y, en todo caso, a más tardar 14 días a partir de la fecha en la que se nos informe de su decisión de desistir del presente contrato. Procederemos a efectuar dicho reembolso utilizando el mismo medio de pago empleado por usted para la transacción inicial, a no ser que haya usted dispuesto expresamente lo contrario; en todo caso, no incurrirá en ningún gasto como consecuencia del reembolso.
 
-Procederemos a efectuar dicho reembolso utilizando el mismo medio de pago empleado por usted para la transacción inicial, salvo que haya dispuesto expresamente lo contrario; en todo caso, no incurrirá en ningún gasto como consecuencia del reembolso.
-
-Si usted solicitó que la prestación de los servicios comenzara durante el período de desistimiento, deberá abonarnos un importe proporcional a la parte ya prestada del servicio hasta el momento en que nos comunique el ejercicio del derecho de desistimiento, en comparación con el alcance total de los servicios previstos en el contrato.
-
-El derecho de desistimiento puede extinguirse anticipadamente en el caso de servicios si hemos prestado totalmente el servicio y solo comenzamos la ejecución después de que usted hubiera dado su consentimiento expreso y confirmado al mismo tiempo que perdería su derecho de desistimiento una vez ejecutado íntegramente el contrato.
+Si usted ha solicitado que la prestación de servicios dé comienzo durante el período de desistimiento, nos abonará un importe proporcional a la parte ya prestada del servicio en el momento en que nos haya comunicado su desistimiento, en relación con el objeto total del contrato.
 
 ### 7.3 Modelo de formulario de desistimiento
 
 Solo debe cumplimentar y enviar el presente formulario si desea desistir del contrato.
 
-> A Julian Bruder Einzelunternehmen / Aura Historia, Hardenbergstraße 80, 04275 Leipzig, Alemania, correo electrónico: contact@aura-historia.com  
+> A la atención de Julian Bruder / Aura Historia, Hardenbergstraße 80, 04275 Leipzig, Alemania, correo electrónico: contact@aura-historia.com  
 > Por la presente le comunico/comunicamos (*) que desisto de mi/desistimos de nuestro (*) contrato de venta del siguiente bien/prestación del siguiente servicio (*)  
-> Pedido el (*) / recibido el (*)  
+> Pedido el/recibido el (*)  
 > Nombre del consumidor o de los consumidores  
 > Dirección del consumidor o de los consumidores  
 > Firma del consumidor o de los consumidores (solo si el presente formulario se presenta en papel)  
 > Fecha  
 > (*) Táchese lo que no proceda.
+
+### 7.4 Extinción anticipada del derecho de desistimiento
+
+Esta indicación no forma parte de las instrucciones sobre el desistimiento que anteceden. El derecho de desistimiento puede extinguirse anticipadamente en el caso de servicios si hemos prestado totalmente el servicio y solo comenzamos la ejecución después de que usted hubiera dado su consentimiento expreso y confirmado al mismo tiempo que perdería su derecho de desistimiento una vez ejecutado íntegramente el contrato.
 
 ---
 
@@ -221,9 +221,9 @@ La plataforma procesa contenidos procedentes de fuentes públicas de terceros, a
 
 No comprobamos la exactitud, la autenticidad, la procedencia ni la licitud de los anuncios. Los contenidos externos, así como las clasificaciones y traducciones asistidas por IA, pueden ser incompletos, inexactos o no estar actualizados. Prevalecen las indicaciones del proveedor en su sitio web.
 
-**Contenidos sensibles:** Los anuncios del comercio de arte y antigüedades pueden incluir objetos de contextos históricos sensibles, incluida la época del nacionalsocialismo, así como desnudos y representaciones eróticas. Dichos objetos aparecen porque se ofrecen en el comercio; ello no implica una aprobación de los contenidos representados. Ocultamos por defecto las imágenes clasificadas como sensibles o aún no clasificadas. Solo se muestran a los usuarios que hayan iniciado sesión y lo hayan activado expresamente en los ajustes de su cuenta. Este ajuste está reservado a personas a partir de 18 años. El servicio se dirige a adultos y no a niños. Nos reservamos otras salvaguardas técnicas y advertencias.
+**Contenidos sensibles:** Los anuncios del comercio de arte y antigüedades pueden incluir objetos de contextos históricos sensibles, incluida la época del nacionalsocialismo, así como desnudos y representaciones eróticas. Dichos objetos aparecen porque se ofrecen en el comercio; ello no implica una aprobación de los contenidos representados. Ocultamos por defecto las imágenes clasificadas como sensibles o aún no clasificadas. Solo se muestran a los usuarios que hayan iniciado sesión y lo hayan activado expresamente en los ajustes de su cuenta. Este ajuste está reservado a personas a partir de 18 años. El servicio se dirige a adultos. Nos reservamos otras salvaguardas técnicas y advertencias.
 
-**Moderación y notificaciones:** Podemos ocultar, retirar o excluir de la visualización, total o parcialmente, anuncios, imágenes o proveedores cuando infrinjan la legislación aplicable o estos Términos, vulneren derechos de terceros o el proveedor solicite su retirada. La clasificación de las imágenes se realiza de forma automatizada. Cualquier persona puede notificar contenidos mediante la función «Denunciar este anuncio» o «Denunciar a este proveedor» o por correo electrónico a [contact@aura-historia.com](mailto:contact@aura-historia.com). Un miembro de nuestro equipo examina cada notificación; no adoptamos decisiones automatizadas al respecto. Quien indique una dirección de correo electrónico recibirá un acuse de recibo, así como nuestra decisión y sus motivos. Si no está de acuerdo con una decisión, puede escribirnos a la misma dirección; la vía judicial sigue abierta para usted.
+**Moderación y notificaciones:** Podemos ocultar, retirar o excluir de la visualización, total o parcialmente, anuncios, imágenes o proveedores cuando infrinjan la legislación aplicable o estos Términos, vulneren derechos de terceros o el proveedor solicite su retirada. La clasificación de las imágenes se realiza de forma automatizada. Cualquier persona puede notificar contenidos mediante la función «Denunciar este anuncio» o «Denunciar a este proveedor» o por correo electrónico a [contact@aura-historia.com](mailto:contact@aura-historia.com). Un miembro de nuestro equipo examina cada notificación; no adoptamos decisiones automatizadas al respecto. Quien utilice el formulario de notificación e indique una dirección de correo electrónico recibirá un acuse de recibo con un número de referencia; comunicamos por correo electrónico nuestra decisión y sus motivos. Si no está de acuerdo con una decisión, puede escribirnos a la misma dirección; la vía judicial sigue abierta para usted.
 
 ---
 
@@ -270,6 +270,8 @@ En lo demás, queda excluida la responsabilidad por negligencia leve.
 
 Reproducimos los datos procedentes de fuentes públicas o externas, así como las evaluaciones asistidas por IA, tal como se describe en las secciones 3 y 12. Su exactitud material, integridad y actualidad no forman parte de la prestación debida. Las reglas de responsabilidad anteriores se aplican también a este respecto.
 
+En la medida en que nuestra responsabilidad esté limitada o excluida, ello se aplica también a la responsabilidad personal de nuestros empleados, representantes legales y auxiliares de cumplimiento.
+
 La responsabilidad conforme a disposiciones legales imperativas, en particular conforme a los §§ 327 y ss. del Código Civil alemán (BGB) y al Reglamento General de Protección de Datos, se mantiene.
 
 ---
@@ -290,9 +292,9 @@ Podremos modificar estos Términos con efectos para el futuro en la medida en qu
 
 No realizamos por esta vía modificaciones que alteren en su perjuicio la relación entre prestación y contraprestación, en particular aumentos de precio de una suscripción en curso. Estas requieren su consentimiento expreso. A las modificaciones del propio servicio se aplica la sección 14.
 
-Le notificaremos las modificaciones en forma de texto, por ejemplo por correo electrónico, al menos 30 días antes de su entrada en vigor. Las modificaciones surtirán efecto cuando usted las acepte. Su aceptación se considerará otorgada si no se opone en forma de texto en un plazo de 30 días desde la recepción de la notificación. En la notificación le advertiremos especialmente de este efecto y de su derecho de oposición. Si se opone, seguirán aplicándose los Términos anteriores; en tal caso, tanto usted como nosotros podremos poner fin a la relación contractual al término del período de facturación en curso.
+Le notificaremos las modificaciones en forma de texto, por ejemplo por correo electrónico, al menos seis semanas antes de su entrada en vigor. Las modificaciones surtirán efecto cuando usted las acepte. Su aceptación se considerará otorgada si no se opone en forma de texto en un plazo de 30 días desde la recepción de la notificación. En la notificación le advertiremos especialmente de este efecto y de su derecho de oposición. Si se opone, seguirán aplicándose los Términos anteriores; en tal caso, tanto usted como nosotros podremos poner fin a la relación contractual al término del período de facturación en curso.
 
-Los socios y otros usuarios profesionales que ofrezcan anuncios a través de Aura Historia podrán poner fin a la relación contractual antes de que expire el plazo de notificación.
+Los socios y otros usuarios profesionales que ofrezcan anuncios a través de Aura Historia podrán poner fin a la relación contractual antes de que expire el plazo de notificación; la terminación surtirá efecto en un plazo de 15 días desde la recepción de la notificación.
 
 ---
 
@@ -310,4 +312,4 @@ Si usted es comerciante, una persona jurídica de derecho público o un patrimon
 
 ---
 
-_Estado: 18.12.2026_
+_Estado: 19.12.2026_
